@@ -147,7 +147,8 @@ ZIP="build/Sysbar-$VERSION.zip"
 NOTES="build/notes-$VERSION.md"
 
 CURRENT_STEP="committing and pushing v$VERSION"
-git commit -m "chore: release $VERSION" Resources/Info.plist packaging/homebrew/Casks/sysbar.rb docs/index.html
+git add docs
+git commit -m "chore: release $VERSION" Resources/Info.plist packaging/homebrew/Casks/sysbar.rb docs
 git tag -a "v$VERSION" -m "Sysbar $VERSION"
 git push --follow-tags
 

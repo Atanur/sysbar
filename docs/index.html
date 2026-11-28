@@ -12,6 +12,22 @@
 <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sysbar.atanur.dev/">
+<!-- hreflang:start -->
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/">
+<link rel="alternate" hreflang="ar" href="https://sysbar.atanur.dev/ar/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/">
+<link rel="alternate" hreflang="es" href="https://sysbar.atanur.dev/es/">
+<link rel="alternate" hreflang="fr" href="https://sysbar.atanur.dev/fr/">
+<link rel="alternate" hreflang="it" href="https://sysbar.atanur.dev/it/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://sysbar.atanur.dev/ko/">
+<link rel="alternate" hreflang="nl" href="https://sysbar.atanur.dev/nl/">
+<link rel="alternate" hreflang="pt-BR" href="https://sysbar.atanur.dev/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://sysbar.atanur.dev/ru/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/">
+<!-- hreflang:end -->
 <link rel="icon" href="assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="alternate" type="application/atom+xml" title="Sysbar releases" href="https://github.com/Atanur/sysbar/releases.atom">
@@ -171,6 +187,9 @@
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
+/* links inside a section's lead sentence: to the guide page about it */
+.th-sub a, .sy-sub a { color: var(--accent); white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.th-sub a:hover, .sy-sub a:hover { text-decoration-color: currentColor; }
 button { font: inherit; color: inherit; }
 
 /* --------------------------------------------------------------------------
@@ -233,7 +252,6 @@ button { font: inherit; color: inherit; }
 .mbar .r svg { height: 15px; width: auto; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .mbar .clock { font-variant-numeric: tabular-nums; }
 .si { width: 188px; height: 24px; position: relative; display: flex; align-items: center; justify-content: center; gap: 11px; border-radius: 6px; opacity: 0; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 12.5px; }
-.si.lit { background: rgba(255,255,255,.2); }
 .si .rd { display: flex; align-items: center; gap: 6px; }
 .si .tr { width: 3px; height: 14px; border-radius: 2px; background: rgba(255,255,255,.32); position: relative; overflow: hidden; }
 .si .tr i { position: absolute; inset: 0; background: #fff; transform-origin: 50% 100%; border-radius: 2px; }
@@ -489,7 +507,7 @@ button { font: inherit; color: inherit; }
    Page chrome (assembled site). Everything the sections do not own: the persistent nav, the generic
    reveal, the changelog section, print. Section fragments stay scoped under their own ids.
    ========================================================================== */
-:root { --section-pad: clamp(72px, 10vw, 128px); --nav-h: 60px; }
+:root { --section-pad: clamp(72px, 10vw, 128px); --nav-h: 68px; }
 /* anchors land with the heading visible under the fixed nav; smooth only when motion is welcome */
 html { scroll-padding-top: calc(var(--nav-h) + 12px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -513,9 +531,30 @@ section[id] { scroll-margin-top: 0; }
 .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(3,4,8,.7) 0, rgba(3,4,8,.7) 50%, rgba(3,4,8,0) 100%); transition: opacity .25s ease; }
 .nav.solid::before { opacity: 0; }
 .nav.solid { background: var(--nav); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-bottom-color: var(--line); color: var(--text); }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 17px; letter-spacing: -.01em; border-radius: 8px; }
-.brand svg { width: 26px; height: 26px; }
-.nav .links { display: flex; align-items: center; gap: clamp(14px, 1.9vw, 26px); font-size: 14px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 650; font-size: 18px; letter-spacing: -.01em; border-radius: 8px; }
+.brand svg { width: 30px; height: 30px; }
+/* the hero fades the nav in, so the bars rise once it is there */
+.nav .logo { --logo-delay: .9s; }
+/* ---- the logo in the nav: its three bars rise as the page opens, then move like live readings, the middle one
+        turning from amber to orange as it climbs. Still bars when motion is reduced. ---- */
+.logo .lv, .logo .rise { transform-box: fill-box; transform-origin: 50% 100%; }
+.logo .b1 { transform: scaleY(.44); } .logo .b2 { transform: scaleY(.75); } .logo .b3 { transform: scaleY(.31); }
+@media (prefers-reduced-motion: no-preference) {
+  .logo .rise { animation: logo-rise .9s cubic-bezier(.2,.7,.2,1) var(--logo-delay, .15s) both; }
+  .logo .rise:nth-of-type(2) { animation-delay: calc(var(--logo-delay, .15s) + .12s); }
+  .logo .rise:nth-of-type(3) { animation-delay: calc(var(--logo-delay, .15s) + .24s); }
+  .logo .b1 { animation: logo-b1 7.3s ease-in-out calc(var(--logo-delay, .15s) + 1.2s) infinite; }
+  .logo .b2 { animation: logo-b2 9.1s ease-in-out calc(var(--logo-delay, .15s) + 1.4s) infinite; }
+  .logo .b3 { animation: logo-b3 5.9s ease-in-out calc(var(--logo-delay, .15s) + 1.6s) infinite; }
+}
+/* over the dark hero, and on a dark page, the icon's dark square would vanish into it */
+.nav:not(.solid) .logo > rect:first-of-type { fill: #2a2c31; }
+@media (prefers-color-scheme: dark) { .logo > rect:first-of-type { fill: #2a2c31; } }
+@keyframes logo-rise { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes logo-b1 { 0%, 100% { transform: scaleY(.44); } 30% { transform: scaleY(.62); } 55% { transform: scaleY(.36); } 80% { transform: scaleY(.52); } }
+@keyframes logo-b2 { 0%, 100% { transform: scaleY(.75); fill: #e8874a; } 25% { transform: scaleY(.56); fill: #e0b352; } 50% { transform: scaleY(.88); fill: #e8874a; } 75% { transform: scaleY(.62); fill: #e0b352; } }
+@keyframes logo-b3 { 0%, 100% { transform: scaleY(.31); } 35% { transform: scaleY(.5); } 65% { transform: scaleY(.22); } }
+.nav .links { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); font-size: 15px; }
 .nav .links a { position: relative; color: rgba(245,245,247,.72); transition: color .2s ease; padding: 6px 0; border-radius: 6px; }
 .nav .links a:hover, .nav .links a.on { color: #fff; }
 .nav .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: currentColor; opacity: .9; transform: scaleX(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
@@ -589,36 +628,58 @@ section[id] { scroll-margin-top: 0; }
 #changelog .cl-eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 #changelog .cl-h2 { margin: 0 0 16px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; max-width: 15em; }
 #changelog .cl-sub { margin: 0; max-width: 34em; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: var(--muted); }
-#changelog .cl-list { display: grid; gap: 12px; min-width: 0; align-content: start; }
+#changelog .cl-wrap { grid-template-areas: "side" "notes" "snake"; }
+#changelog .cl-side { grid-area: side; }
+#changelog .cl-notes { grid-area: notes; min-width: 0; }
+#changelog .cl-snake { grid-area: snake; }
 #changelog .cl-more { margin: 18px 0 0; }
 #changelog .cl-more a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--accent); border-radius: 8px; }
 #changelog .cl-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
 #changelog .cl-more a:hover svg { transform: translateX(3px); }
 @media (min-width: 960px) {
-  #changelog .cl-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 96px); align-items: start; }
-  #changelog .cl-side { position: sticky; top: calc(var(--nav-h) + 40px); }
+  #changelog .cl-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "side snake" "notes snake"; grid-template-rows: auto 1fr; column-gap: clamp(40px, 6vw, 96px); align-items: start; }
+  #changelog .cl-notes { position: sticky; top: calc(var(--nav-h) + 24px); }
 }
-/* generated markup */
-#changelog .release { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; transition: border-color .25s ease; }
-#changelog .release + .release { margin-top: 0; }
-#changelog .release summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: clamp(18px, 2.2vw, 24px) clamp(20px, 2.4vw, 28px); border-radius: 21px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-#changelog .release summary::-webkit-details-marker { display: none; }
-#changelog .release summary::after { content: ""; width: 8px; height: 8px; margin-left: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg); transition: transform .3s cubic-bezier(.2,.7,.2,1); flex: none; }
-#changelog .release[open]:not(.closing) summary::after { transform: translateY(2px) rotate(-135deg); }
-#changelog .release:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
-#changelog .release h3 { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.15; letter-spacing: -.02em; font-weight: 650; }
+
+/* ---- the timeline: every release, newest first, winding down the page five to a row (three on a phone). The
+        script places the releases, draws the path through their dots and shows the notes of the one picked. ---- */
+#changelog .cl-snake { --cols: 5; position: relative; display: none; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: 30px; list-style: none; margin: 0; padding: 10px clamp(30px, 4vw, 52px); }
+.js #changelog .cl-snake { display: grid; }
+@media (max-width: 599px) { #changelog .cl-snake { --cols: 3; row-gap: 26px; padding: 10px 34px; } }
+#changelog .cl-snake li { min-width: 0; display: flex; justify-content: center; }
+#changelog .cl-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#changelog .cl-path path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#changelog .cl-path .cl-road { stroke: color-mix(in srgb, var(--text) 16%, transparent); }
+#changelog .cl-path .cl-trail { stroke: var(--accent); stroke-width: 2.5; }
+#changelog .cl-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; max-width: 100%; padding: 0 6px 4px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#changelog .cl-dot { width: 16px; height: 16px; margin-bottom: 4px; border-radius: 50%; background: var(--bg); border: 2px solid color-mix(in srgb, var(--text) 32%, transparent); transition: transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+#changelog .cl-node b { color: var(--text); font-size: 15px; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; transition: color .2s ease; }
+#changelog .cl-node time { font-size: 12.5px; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#changelog .cl-node:hover .cl-dot { border-color: var(--accent); transform: scale(1.15); }
+#changelog .cl-node[aria-pressed="true"] .cl-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); transform: scale(1.1); }
+#changelog .cl-node[aria-pressed="true"] b { color: var(--accent); }
+#changelog .cl-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* the notes of the release picked; without script, every release in turn */
+#changelog .release { padding: clamp(22px, 2.6vw, 30px); border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+#changelog .release + .release { margin-top: 12px; }
+.js #changelog .release[hidden] { display: none; }
+#changelog .release.cl-enter { animation: cl-enter .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes cl-enter { from { opacity: 0; transform: translateY(8px); } }
+#changelog .release h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; letter-spacing: -.025em; font-weight: 700; }
 #changelog .release .version { font-variant-numeric: tabular-nums; }
 #changelog .release time { color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-#changelog .release .count { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-#changelog .release ul { margin: 0; padding: 0 clamp(20px, 2.4vw, 28px) clamp(20px, 2.4vw, 28px); list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+#changelog .release .count { margin: 6px 0 18px; color: var(--muted); font-size: 14px; }
+#changelog .release ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: 16px; line-height: 1.55; }
 #changelog .release li { position: relative; padding-left: 20px; max-width: 40em; }
 #changelog .release li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .7; }
 #changelog .release b { color: var(--text); font-weight: 600; }
 #changelog .release a { color: var(--accent); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s ease; }
 #changelog .release a:hover { text-decoration-color: currentColor; }
 #changelog .release code { font: .88em ui-monospace, "SF Mono", Menlo, monospace; padding: .12em .4em; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-wrap: anywhere; }
-#changelog .release summary:focus-visible, #changelog .cl-more a:focus-visible, #changelog .release a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { #changelog .release, #changelog .release summary::after, #changelog .cl-more svg, #changelog .release a { transition: none; } }
+#changelog .cl-more a:focus-visible, #changelog .release a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { #changelog .cl-dot, #changelog .cl-node b, #changelog .cl-more svg, #changelog .release a { transition: none; } #changelog .release.cl-enter { animation: none; } }
+@media print { #changelog .cl-snake { display: none !important; } #changelog .release[hidden] { display: block !important; } }
 
 /* ---- print: light, static, no nav, everything visible ---- */
 @media print {
@@ -675,7 +736,7 @@ section[id] { scroll-margin-top: 0; }
 <header class="top">
 <nav class="nav" aria-label="Main">
       <a class="brand keep" href="#top" aria-label="Sysbar home">
-        <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="6" y="14" width="3" height="7" rx="1.5" fill="#f5f5f7"/><rect x="11.5" y="9" width="3" height="12" rx="1.5" fill="#e8874a"/><rect x="17" y="16" width="3" height="5" rx="1.5" fill="#f5f5f7"/></svg>Sysbar</a>
+        <svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg>Sysbar</a>
       <button class="nav-btn" type="button" id="nav-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
       <div class="links" id="nav-links"><a href="#placement" data-also="system features customize private">Features</a><a href="#changelog">What's new</a><a class="keep" href="https://github.com/atanur/sysbar">GitHub</a><a class="keep nav-cta" href="#install">Install</a></div>
 </nav>
@@ -863,7 +924,6 @@ section[id] { scroll-margin-top: 0; }
 #placement .th-mbar .logo { width: 14px; height: 16px; fill: #fff; margin-right: -2px; }
 #placement .th-mbar .r svg { height: 15px; width: auto; fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; display: block; }
 #placement .th-si { width: 176px; height: 24px; display: flex; align-items: center; justify-content: center; gap: 11px; border-radius: 6px; opacity: 0; font-weight: 600; font-size: 12.5px; }
-#placement .th-si.lit { background: rgba(255,255,255,.2); }
 #placement .th-rd { display: flex; align-items: center; gap: 6px; }
 #placement .th-tr { width: 3px; height: 14px; border-radius: 2px; background: rgba(255,255,255,.32); position: relative; overflow: hidden; }
 #placement .th-tr i, #placement .th-bar i { position: absolute; inset: 0; background: #fff; transform-origin: 50% 100%; border-radius: 2px; transform: scaleY(.3); }
@@ -1105,7 +1165,7 @@ section[id] { scroll-margin-top: 0; }
   <header class="th-head">
     <p class="th-eyebrow rv">Where it lives</p>
     <h2 class="th-h2 rv" id="th-title" style="--rv-d:80ms">In the menu bar, or <span class="th-u">around the notch.</span></h2>
-    <p class="th-sub rv" style="--rv-d:160ms">Sysbar starts in the menu bar. Move it around the notch whenever you like: Settings › General › Location.</p>
+    <p class="th-sub rv" style="--rv-d:160ms">Sysbar starts in the menu bar. Move it around the notch whenever you like: Settings › General › Location. <a href="/notch/">How the notch works</a></p>
   </header>
 
   <div class="th-switch" id="th-switch" data-home="notch" role="group" aria-label="Where Sysbar lives">
@@ -1465,7 +1525,7 @@ function render() {
   const ex = f2((1 - F.ear) * 26) + "px", exn = f2(-(1 - F.ear) * 26) + "px";
   earSys.style.setProperty("--ex", ex); earStash.style.setProperty("--ex", exn); earClip.style.setProperty("--ex", exn);
   panel.style.opacity = f2(clamp(F.f * 1.4)); panel.style.visibility = F.f < .01 ? "hidden" : "visible";
-  si.style.opacity = f2(F.status); si.style.transform = `translateY(${f2((1 - F.status) * -4)}px)`; si.classList.toggle("lit", F.pop > .5);
+  si.style.opacity = f2(F.status); si.style.transform = `translateY(${f2((1 - F.status) * -4)}px)`;
   pop.style.opacity = f2(clamp(F.pop * 1.5)); pop.style.visibility = F.pop < .01 ? "hidden" : "visible";
   pop.style.transform = `translateY(${f2((1 - F.pop) * -10)}px) scale(${f2(.94 + .06 * F.pop)})`;
   const pan = narrow ? NARROW_FROM + (NARROW_TO - NARROW_FROM) * F.pan : 0;
@@ -1758,7 +1818,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   <header class="sy-head">
     <p class="sy-eyebrow rv">System</p>
     <h2 class="sy-h2 rv" id="sy-title" style="--rv-d:80ms">A card for <span class="sy-glance-u">every part</span> of your Mac.</h2>
-    <p class="sy-sub rv" style="--rv-d:160ms">CPU, GPU, memory, power, disk and network, each with a live graph.</p>
+    <p class="sy-sub rv" style="--rv-d:160ms">CPU, GPU, memory, power, disk and network, each with a live graph. <a href="/system-monitor/">More about the readouts</a></p>
   </header>
 
   <div class="sy-glance">
@@ -1803,7 +1863,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   <div class="sy-remote" aria-labelledby="sy-remote-title" role="group">
     <h3 class="sy-h3" id="sy-remote-title">Your servers, when you ask.</h3>
-    <p class="sy-sub">Add a Linux server or another Mac and it gets its own tab beside This Mac. Sysbar sends a small read-only script over your existing SSH setup.</p>
+    <p class="sy-sub">Add a Linux server or another Mac and it gets its own tab beside This Mac. Sysbar sends a small read-only script over your existing SSH setup. <a href="/server-monitoring/">Servers over SSH</a></p>
 
     <div class="sy-rgrid">
       <div class="sy-side">
@@ -2251,6 +2311,14 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-promise { margin-top: 14px; font-size: 17px; line-height: 1.4; font-weight: 600; letter-spacing: -.012em; text-wrap: pretty; }
 #features .ft-points { display: grid; gap: 10px; }
 #features .ft-points li { position: relative; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+/* each card ends on its guide link, a footer row pinned to the card's bottom edge: the links of two cards side by
+   side line up, and whatever room a shorter card has is above it */
+#features .ft-points { margin-bottom: 22px; }
+#features .ft-more { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: auto -22px -22px; padding: 16px 22px; border-top: 1px solid var(--line); border-radius: 0 0 21px 21px; font-weight: 600; font-size: 15px; color: var(--accent); text-decoration: none; transition: background-color .2s ease; }
+#features .ft-more:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+#features .ft-more:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#features .ft-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+#features .ft-more:hover svg { transform: translateX(3px); }
 #features .ft-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .5; }
 #features .ft-foot { margin-top: 44px; max-width: 46em; font-size: 14px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
 
@@ -2483,6 +2551,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 }
 @media (max-width: 560px) {
   #features .ft-card { padding: 18px 16px; border-radius: 20px; }
+  #features .ft-more { margin: auto -16px -18px; padding: 14px 16px; border-radius: 0 0 19px 19px; }
   #features .ft-tag { margin-left: 0; }
   #features .ft-stage { padding: 0 12px; margin-left: -4px; margin-right: -4px; min-height: 384px; }
   #features .ft-toast { right: 12px; }
@@ -2578,6 +2647,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
           <li>Files are remembered by bookmark, not copied, so a file you move or rename in Finder is still found.</li>
           <li>Drag files onto the notch and drop them on a tile to choose the stash. Drag them out again and they stay.</li>
         </ul>
+        <a class="ft-more" href="/stash/">More about Stash<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </article>
     </div>
 
@@ -2629,6 +2699,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
           <li>A shortcut you choose opens a panel at the pointer: type to search, ⌘1 to ⌘5 to filter, Return to copy it back.</li>
           <li>Copies that password managers mark as concealed are never kept. Ignore any app, choose how long to keep things, and it all stays on this Mac.</li>
         </ul>
+        <a class="ft-more" href="/clipboard-history/">More about clipboard history<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </article>
     </div>
 
@@ -2677,6 +2748,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
           <li>Manual control with one slider, from each fan's minimum to its maximum. Fans return to automatic when Sysbar quits, crashes or the Mac sleeps.</li>
           <li>The heat warning shows only when the heat is out of the ordinary. Set it to Off, Early, Default or Late.</li>
         </ul>
+        <a class="ft-more" href="/fan-control/">More about temperatures and fans<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </article>
     </div>
 
@@ -2719,6 +2791,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
           <li>It ends by itself when the time is up or the battery runs low, and says why.</li>
           <li>Optional: move the mouse when you're idle, so chat apps don't show you as away. Nothing is clicked or typed, and it asks for the Accessibility permission only when you turn it on.</li>
         </ul>
+        <a class="ft-more" href="/keep-awake/">More about keep awake<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </article>
     </div>
 
@@ -4209,7 +4282,19 @@ new ResizeObserver(() => { const w = stage.clientWidth; if (w !== lastW) { lastW
 /* the pictures in a block: drawn in the page's own colors, never carrying a claim the text does not */
 #private .pv-vis { margin-top: auto; padding-top: 18px; }
 #private .pv-art { display: block; width: 100%; max-width: 270px; height: auto; overflow: visible; }
-#private .pv-seal { max-width: 150px; }
+#private .pv-seal { max-width: 104px; }
+/* the accessible block: a control with VoiceOver's focus ring around it, and what VoiceOver says */
+#private .pv-tx { fill: var(--text); font: 600 15px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+#private .pv-sw { fill: var(--accent); }
+#private .pv-knob { fill: var(--surface); }
+#private .pv-focus { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+#private .pv-cap { fill: #1d1f22; }
+#private .pv-captx { fill: #f5f5f7; font: 500 13px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { #private .pv-cap { fill: #000; } }
+#private.pv-js .pv-focus { stroke-dasharray: 1; stroke-dashoffset: 1; }
+#private.pv-js .pv-in .pv-focus { stroke-dashoffset: 0; transition: stroke-dashoffset .9s cubic-bezier(.215,.61,.355,1) .45s; }
+#private .pv-vis + .pv-link { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { #private.pv-js .pv-focus { stroke-dashoffset: 0; transition: none; } }
 #private .pv-st { fill: none; stroke: var(--muted); stroke-opacity: .55; stroke-width: 1.5; stroke-linecap: round; }
 #private .pv-acc { fill: none; stroke: var(--accent); stroke-width: .75; stroke-linecap: round; stroke-linejoin: round; }
 #private .pv-badge { fill: var(--accent); }
@@ -4300,6 +4385,15 @@ new ResizeObserver(() => { const w = stage.clientWidth; if (w !== lastW) { lastW
       <span class="pv-ico" aria-hidden="true"><svg class="pv-i" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="1.8"/><path d="M4.8 8.4l7.2 1.6 7.2-1.6M12 10v4.6l-3.2 5.6M12 14.6l3.2 5.6"/></svg></span>
       <h3>Accessible</h3>
       <p>Every control is named for VoiceOver, nothing relies on color alone, and Reduce Motion is respected. The aim is WCAG 2.2 level AA.</p>
+      <div class="pv-vis"><svg class="pv-art" viewBox="0 0 260 118" aria-hidden="true">
+        <rect class="pv-st" x="30" y="14" width="200" height="44" rx="12"/>
+        <text class="pv-tx" x="48" y="41">Keep awake</text>
+        <rect class="pv-sw" x="174" y="26" width="40" height="20" rx="10"/>
+        <circle class="pv-knob" cx="204" cy="36" r="7.5"/>
+        <rect class="pv-focus" x="23" y="7" width="214" height="58" rx="17" pathLength="1"/>
+        <rect class="pv-cap" x="40" y="80" width="180" height="30" rx="9"/>
+        <text class="pv-captx" x="130" y="99" text-anchor="middle">Keep awake, switch, on</text>
+      </svg></div>
       <a class="pv-link" href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md" aria-label="Read the details of Sysbar's accessibility">Read the details<svg class="pv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </article>
 
@@ -4382,21 +4476,103 @@ if (!reduced() && "IntersectionObserver" in window) {
       <h2 class="cl-h2 rv" id="cl-title" style="--rv-d:80ms">What's new</h2>
       <p class="cl-sub rv" style="--rv-d:160ms">Every release, in plain words. Sysbar offers each one in the app as it comes out.</p>
     </header>
-    <p class="cl-more rv" style="--rv-d:200ms"><a href="https://github.com/Atanur/sysbar/blob/main/CHANGELOG.md">Full history on GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+    <p class="cl-more rv" style="--rv-d:200ms"><a href="/changelog/">Every release<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
   </div>
-  <div class="cl-list rv" style="--rv-d:200ms">
 <!-- changelog:start -->
-<details class="release" open><summary><h3><span class="version">0.6.3</span> <time datetime="2026-11-28">Nov 28, 2026</time></h3><span class="count">5 changes</span></summary><ul><li>Settings is easier to find your way around: General, Readouts, Menu Bar, Notch and Panel come first, then Features and Devices, with About at the end. Whether Sysbar lives in the menu bar or around the notch is chosen in General, next to the update checks, and the page of the place in use is marked <b>In use</b>.</li><li>Each feature&#x27;s page starts with one switch and a line on what it does. The Stash page groups its settings by what they are for, and This Mac shows its cards and refresh rate before its details.</li><li>The notch shows the readouts chosen on the Readouts page; its own page only sets how many fit beside it. Readouts hidden for the notch alone show again.</li><li>A remote device&#x27;s cards can be put in any order by dragging, like this Mac&#x27;s.</li><li>Move the mouse when idle can be turned on or off on the Keep awake page as well.</li></ul></details>
-<details class="release"><summary><h3><span class="version">0.6.2</span> <time datetime="2026-11-28">Nov 28, 2026</time></h3><span class="count">2 changes</span></summary><ul><li>Sysbar is lighter: in the menu bar it now uses under 1% of one core, and after the panel closes the memory it used is handed back to macOS.</li><li>The panel that opens under the notch has the same rounded corners at the bottom as at the top.</li></ul></details>
-<details class="release"><summary><h3><span class="version">0.6.1</span> <time datetime="2026-11-27">Nov 27, 2026</time></h3><span class="count">8 changes</span></summary><ul><li>Resting the pointer on the notch opens it again when it is set to open on hover, on the tab of the item under the pointer.</li><li>From the menu bar, the panel opens in place at its full size, and grows or shrinks with the page you switch to or the panel you unfold.</li><li>Keep awake has one menu: choose how long to start it, or Off to stop it. The separate switch and its &quot;When switched on&quot; setting are gone.</li><li>Fans set by hand show a fan beside the notch, like Keep awake does, and fans that are not turning say Stopped instead of 0 rpm.</li><li>Clipboard history keeps images of any size. Its rows are one line each, with the whole text in the tooltip, and lists end on a whole row.</li><li>The notch&#x27;s background is black, glass, or automatic; the transparent option is gone.</li><li>The Notch settings page shows a true-to-scale miniature of the top of your screen, closed or open.</li><li>General and About are at the top of the Settings sidebar.</li></ul></details>
-<details class="release"><summary><h3><span class="version">0.6.0</span> <time datetime="2026-11-27">Nov 27, 2026</time></h3><span class="count">5 changes</span></summary><ul><li>Sysbar can live <b>around the notch</b> instead of in the menu bar (Settings › Menu Bar › Appearance › Location). The readings sit beside the notch and the features as icons; click one and a panel grows down from under the notch, on that page. Displays without a notch get a small capsule in the middle of the menu bar that works the same way.</li><li>The notch is yours to arrange on the new <b>Notch</b> settings page: which items sit left or right of it and in what order, which show only once it is open, which displays show it, a black, glass or clear background, coloured or one-ink icons in three sizes, and whether it opens when the pointer rests on it or only on a click. In full screen it hides until the pointer reaches it, and it can hide like that all the time too.</li><li><b>Clipboard history</b>, a feature of its own: text, links, rich text, images and files you copy are kept on this Mac, searchable and filtered by kind, and put back with a click. A shortcut opens it beside the pointer. Copies that password managers mark as concealed are never kept, and you choose which apps to ignore, how long and how much to keep, and where.</li><li>The file shelf is now the <b>Stash</b>: named stashes such as Work or School, each with its colour, that keep their files (followed even when moved or renamed) and copied text and links. Drag files onto the notch and pick the stash they go in; drag them out and they stay.</li><li>Fans and Keep awake are buttons beside Settings in the System page again, and unfold right there. More of their details can be set: how long the switch keeps the Mac awake, when low battery ends it, how soon the mouse moves, and how early the heat warning comes.</li></ul></details>
-<details class="release"><summary><h3><span class="version">0.5.13</span> <time datetime="2026-11-08">Nov 8, 2026</time></h3><span class="count">1 change</span></summary><ul><li>File shelves hold files while you move them between apps: shake the pointer during a drag to open one, then drop files on it and take them out in any other app.</li></ul></details>
-<details class="release"><summary><h3><span class="version">0.5.12</span> <time datetime="2026-11-06">Nov 6, 2026</time></h3><span class="count">1 change</span></summary><ul><li>A remote Mac can show a <b>Power</b> card, built like this Mac&#x27;s: the watts it draws with a graph, and for a laptop the charge, time left, adapter and what goes into the battery. The tooltip splits the draw into CPU, GPU and Neural Engine. It needs passwordless <code>sudo</code> for <code>powermetrics</code> on that Mac, and shows the chip&#x27;s draw rather than the wall&#x27;s. Turn it on in the device&#x27;s page in Settings.</li></ul></details>
-<details class="release"><summary><h3><span class="version">0.5.11</span> <time datetime="2026-10-30">Oct 30, 2026</time></h3><span class="count">1 change</span></summary><ul><li>The add button beside Devices in Settings is grey in dark mode too, instead of black, and shows its round background.</li></ul></details>
-<details class="release"><summary><h3><span class="version">0.5.10</span> <time datetime="2026-10-30">Oct 30, 2026</time></h3><span class="count">3 changes</span></summary><ul><li>The Settings sidebar is translucent, so the desktop shows through it as in System Settings.</li><li>Each sidebar group has a chevron that is always visible: click it or the group&#x27;s name to fold the group away. The add button beside Devices no longer moves when the pointer passes over it.</li><li>The bottom of the sidebar shows Quit and the version on one line.</li></ul></details>
+<ol class="cl-snake rv" style="--rv-d:200ms" aria-label="Releases, newest first"><li><button type="button" class="cl-node" data-v="0.6.3" aria-pressed="true" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.6.3</b> <time datetime="2026-11-28">Nov 28, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.6.2" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.6.2</b> <time datetime="2026-11-28">Nov 28, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.6.1" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.6.1</b> <time datetime="2026-11-27">Nov 27, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.6.0" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.6.0</b> <time datetime="2026-11-27">Nov 27, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.13" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.13</b> <time datetime="2026-11-08">Nov 8, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.12" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.12</b> <time datetime="2026-11-06">Nov 6, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.11" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.11</b> <time datetime="2026-10-30">Oct 30, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.10" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.10</b> <time datetime="2026-10-30">Oct 30, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.9" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.9</b> <time datetime="2026-10-30">Oct 30, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.8" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.8</b> <time datetime="2026-10-29">Oct 29, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.7" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.7</b> <time datetime="2026-10-28">Oct 28, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.6" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.6</b> <time datetime="2026-10-28">Oct 28, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.5" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.5</b> <time datetime="2026-10-28">Oct 28, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.4" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.4</b> <time datetime="2026-10-27">Oct 27, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.3" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.3</b> <time datetime="2026-10-27">Oct 27, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.2" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.2</b> <time datetime="2026-10-27">Oct 27, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.1" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.1</b> <time datetime="2026-10-26">Oct 26, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.5.0" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.5.0</b> <time datetime="2026-10-26">Oct 26, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.4.0" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.4.0</b> <time datetime="2026-10-26">Oct 26, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.3.3" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.3.3</b> <time datetime="2026-10-26">Oct 26, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.3.2" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.3.2</b> <time datetime="2026-10-24">Oct 24, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.3.1" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.3.1</b> <time datetime="2026-10-24">Oct 24, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.3.0" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.3.0</b> <time datetime="2026-10-23">Oct 23, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.2.0" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.2.0</b> <time datetime="2026-10-23">Oct 23, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.1.2" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.1.2</b> <time datetime="2026-10-22">Oct 22, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.1.1" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.1.1</b> <time datetime="2026-10-22">Oct 22, 2026</time></button></li><li><button type="button" class="cl-node" data-v="0.1.0" aria-pressed="false" aria-controls="cl-notes"><span class="cl-dot" aria-hidden="true"></span><b>0.1.0</b> <time datetime="2026-10-22">Oct 22, 2026</time></button></li></ol>
+<div class="cl-notes rv" id="cl-notes" style="--rv-d:240ms" aria-live="polite"><article class="release" data-v="0.6.3"><h3><span class="version">0.6.3</span> <time datetime="2026-11-28">Nov 28, 2026</time></h3><p class="count">5 changes</p><ul><li>Settings is easier to find your way around: General, Readouts, Menu Bar, Notch and Panel come first, then Features and Devices, with About at the end. Whether Sysbar lives in the menu bar or around the notch is chosen in General, next to the update checks, and the page of the place in use is marked <b>In use</b>.</li><li>Each feature&#x27;s page starts with one switch and a line on what it does. The Stash page groups its settings by what they are for, and This Mac shows its cards and refresh rate before its details.</li><li>The notch shows the readouts chosen on the Readouts page; its own page only sets how many fit beside it. Readouts hidden for the notch alone show again.</li><li>A remote device&#x27;s cards can be put in any order by dragging, like this Mac&#x27;s.</li><li>Move the mouse when idle can be turned on or off on the Keep awake page as well.</li></ul></article><article class="release" data-v="0.6.2"><h3><span class="version">0.6.2</span> <time datetime="2026-11-28">Nov 28, 2026</time></h3><p class="count">2 changes</p><ul><li>Sysbar is lighter: in the menu bar it now uses under 1% of one core, and after the panel closes the memory it used is handed back to macOS.</li><li>The panel that opens under the notch has the same rounded corners at the bottom as at the top.</li></ul></article><article class="release" data-v="0.6.1"><h3><span class="version">0.6.1</span> <time datetime="2026-11-27">Nov 27, 2026</time></h3><p class="count">8 changes</p><ul><li>Resting the pointer on the notch opens it again when it is set to open on hover, on the tab of the item under the pointer.</li><li>From the menu bar, the panel opens in place at its full size, and grows or shrinks with the page you switch to or the panel you unfold.</li><li>Keep awake has one menu: choose how long to start it, or Off to stop it. The separate switch and its &quot;When switched on&quot; setting are gone.</li><li>Fans set by hand show a fan beside the notch, like Keep awake does, and fans that are not turning say Stopped instead of 0 rpm.</li><li>Clipboard history keeps images of any size. Its rows are one line each, with the whole text in the tooltip, and lists end on a whole row.</li><li>The notch&#x27;s background is black, glass, or automatic; the transparent option is gone.</li><li>The Notch settings page shows a true-to-scale miniature of the top of your screen, closed or open.</li><li>General and About are at the top of the Settings sidebar.</li></ul></article><article class="release" data-v="0.6.0"><h3><span class="version">0.6.0</span> <time datetime="2026-11-27">Nov 27, 2026</time></h3><p class="count">5 changes</p><ul><li>Sysbar can live <b>around the notch</b> instead of in the menu bar (Settings › Menu Bar › Appearance › Location). The readings sit beside the notch and the features as icons; click one and a panel grows down from under the notch, on that page. Displays without a notch get a small capsule in the middle of the menu bar that works the same way.</li><li>The notch is yours to arrange on the new <b>Notch</b> settings page: which items sit left or right of it and in what order, which show only once it is open, which displays show it, a black, glass or clear background, coloured or one-ink icons in three sizes, and whether it opens when the pointer rests on it or only on a click. In full screen it hides until the pointer reaches it, and it can hide like that all the time too.</li><li><b>Clipboard history</b>, a feature of its own: text, links, rich text, images and files you copy are kept on this Mac, searchable and filtered by kind, and put back with a click. A shortcut opens it beside the pointer. Copies that password managers mark as concealed are never kept, and you choose which apps to ignore, how long and how much to keep, and where.</li><li>The file shelf is now the <b>Stash</b>: named stashes such as Work or School, each with its colour, that keep their files (followed even when moved or renamed) and copied text and links. Drag files onto the notch and pick the stash they go in; drag them out and they stay.</li><li>Fans and Keep awake are buttons beside Settings in the System page again, and unfold right there. More of their details can be set: how long the switch keeps the Mac awake, when low battery ends it, how soon the mouse moves, and how early the heat warning comes.</li></ul></article><article class="release" data-v="0.5.13"><h3><span class="version">0.5.13</span> <time datetime="2026-11-08">Nov 8, 2026</time></h3><p class="count">1 change</p><ul><li>File shelves hold files while you move them between apps: shake the pointer during a drag to open one, then drop files on it and take them out in any other app.</li></ul></article><article class="release" data-v="0.5.12"><h3><span class="version">0.5.12</span> <time datetime="2026-11-06">Nov 6, 2026</time></h3><p class="count">1 change</p><ul><li>A remote Mac can show a <b>Power</b> card, built like this Mac&#x27;s: the watts it draws with a graph, and for a laptop the charge, time left, adapter and what goes into the battery. The tooltip splits the draw into CPU, GPU and Neural Engine. It needs passwordless <code>sudo</code> for <code>powermetrics</code> on that Mac, and shows the chip&#x27;s draw rather than the wall&#x27;s. Turn it on in the device&#x27;s page in Settings.</li></ul></article><article class="release" data-v="0.5.11"><h3><span class="version">0.5.11</span> <time datetime="2026-10-30">Oct 30, 2026</time></h3><p class="count">1 change</p><ul><li>The add button beside Devices in Settings is grey in dark mode too, instead of black, and shows its round background.</li></ul></article><article class="release" data-v="0.5.10"><h3><span class="version">0.5.10</span> <time datetime="2026-10-30">Oct 30, 2026</time></h3><p class="count">3 changes</p><ul><li>The Settings sidebar is translucent, so the desktop shows through it as in System Settings.</li><li>Each sidebar group has a chevron that is always visible: click it or the group&#x27;s name to fold the group away. The add button beside Devices no longer moves when the pointer passes over it.</li><li>The bottom of the sidebar shows Quit and the version on one line.</li></ul></article><article class="release" data-v="0.5.9"><h3><span class="version">0.5.9</span> <time datetime="2026-10-30">Oct 30, 2026</time></h3><p class="count">6 changes</p><ul><li>The Top apps table has a <b>Net</b> column: each app&#x27;s network use, with download and upload split in the tooltip and read by VoiceOver. Click the heading to sort by it.</li><li>With three or more table columns shown, memory and power stay short: <code>0.7G</code> rather than <code>700M</code>, and <code>0.7W</code> rather than <code>743mW</code>. With fewer columns the longer values come back.</li><li>VoiceOver names every switch, menu and slider in Settings after its setting, and moves between pages and groups by their headings. Popover cards and each row of the apps table are read as one item, with rates in words, and the results of checking a device or copying a command are announced.</li><li>Reduce Motion now also stops the values counting up in the popover and the pulse of a live device&#x27;s dot. With Differentiate Without Color on, a device&#x27;s status dot draws a different symbol for each state.</li><li>Text fields in Settings take the usual ⌘C, ⌘V, ⌘A and ⌘Z, and ⌘W closes the window.</li><li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">ACCESSIBILITY.md</a> describes what works and what is still missing, and security problems can be reported privately on GitHub.</li></ul></article><article class="release" data-v="0.5.8"><h3><span class="version">0.5.8</span> <time datetime="2026-10-29">Oct 29, 2026</time></h3><p class="count">4 changes</p><ul><li>Settings is laid out around your devices. The sidebar lists this Mac and every remote device, each with a page of its own, and the + beside Devices adds one by hand or from those found on your network. Menu Bar and Window are split into short pages, and Temperature and fans and Keep awake have their own under Tools.</li><li>A device&#x27;s page checks it as it opens and shows whether it answers, with a green or red dot in the sidebar. Its cards, refresh rate and keep-monitoring time are set right there, and you can give it an icon: server, cloud, NAS, PC or a Mac.</li><li>This Mac&#x27;s page shows what the Mac is, which cards its tab shows and how often it is sampled.</li><li>Sysbar suggests devices to add: Macs with Remote Login on in this network, and your Macs and Linux machines in Tailscale, each with the commands to connect it filled in.</li></ul></article><article class="release" data-v="0.5.7"><h3><span class="version">0.5.7</span> <time datetime="2026-10-28">Oct 28, 2026</time></h3><p class="count">1 change</p><ul><li>This Mac is listed first in Settings › Devices, and you can rename it: its tab in the popover shows the name you give it instead of This Mac. Leave the name empty to go back.</li></ul></article><article class="release" data-v="0.5.6"><h3><span class="version">0.5.6</span> <time datetime="2026-10-28">Oct 28, 2026</time></h3><p class="count">2 changes</p><ul><li>Remote Macs list their apps the way Activity Monitor does: helper processes count toward their app, and memory is each app&#x27;s footprint, so Arc or Claude show their full size instead of one helper&#x27;s.</li><li>The processes table of a remote device is right whichever column it is sorted by: Sysbar now gets the busiest apps and the largest ones, from every process rather than the first twelve. Linux servers no longer list idle kernel threads.</li></ul></article><article class="release" data-v="0.5.5"><h3><span class="version">0.5.5</span> <time datetime="2026-10-28">Oct 28, 2026</time></h3><p class="count">1 change</p><ul><li>Settings › Devices has a short guide, How to connect a device, folded under the list: the few commands to run once on a Mac or a Linux server and on this Mac, each with a copy button. It notices a key you already have and works on a local network or over a VPN such as Tailscale. Sysbar runs none of it and never sees your password.</li></ul></article><article class="release" data-v="0.5.4"><h3><span class="version">0.5.4</span> <time datetime="2026-10-27">Oct 27, 2026</time></h3><p class="count">3 changes</p><ul><li>What&#x27;s new, in the app: Settings › About shows the changes in the version you run, and the update banner&#x27;s <b>What&#x27;s new</b> unfolds the notes of the new release before you install it.</li><li>A changelog for every release, on the website and in <a href="https://github.com/Atanur/sysbar/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</li><li>The website and the README describe everything Sysbar does today, from temperature and fans to keep awake.</li></ul></article><article class="release" data-v="0.5.3"><h3><span class="version">0.5.3</span> <time datetime="2026-10-27">Oct 27, 2026</time></h3><p class="count">1 change</p><ul><li>The Power card&#x27;s corner shows a bolt whenever the Mac runs on its adapter: green while the battery charges, plain once it is full or macOS holds the charge. A Mac without a battery always shows the plain bolt.</li></ul></article><article class="release" data-v="0.5.2"><h3><span class="version">0.5.2</span> <time datetime="2026-10-27">Oct 27, 2026</time></h3><p class="count">2 changes</p><ul><li>CPU in the Top apps table is now a share of the whole Mac, like the CPU card above it, so the apps no longer seem to add up to more than the total. Shares under 10% keep one decimal.</li><li>Remote devices divide their processes&#x27; CPU over the server&#x27;s cores in the same way.</li></ul></article><article class="release" data-v="0.5.1"><h3><span class="version">0.5.1</span> <time datetime="2026-10-26">Oct 26, 2026</time></h3><p class="count">3 changes</p><ul><li>Lighter on the CPU: the kind of network connection is looked up once per connection instead of on every sample.</li><li>The fan icon no longer spins. It is drawn still, and turns amber, orange and red as the fans work harder.</li><li>App memory switches to gigabytes from 1000 MB, so &quot;1023M&quot; reads &quot;1.0G&quot;.</li></ul></article><article class="release" data-v="0.5.0"><h3><span class="version">0.5.0</span> <time datetime="2026-10-26">Oct 26, 2026</time></h3><p class="count">4 changes</p><ul><li>A calmer look: cards are black, white and grey, and colour appears only where it means something, as load turns amber, orange and red, and charge turns green.</li><li>Disk, Network and Power draw both directions either side of a zero line: read and write, download and upload, and what the Mac uses next to what goes into the battery.</li><li>The Disk card shows the room left on the disk, the Network card whether you are on Wi-Fi or Ethernet, and the GPU card its temperature.</li><li>Right-click the menu bar item for Settings, Check for updates, About and Quit.</li></ul></article><article class="release" data-v="0.4.0"><h3><span class="version">0.4.0</span> <time datetime="2026-10-26">Oct 26, 2026</time></h3><p class="count">1 change</p><ul><li>Keep awake can move the mouse when the Mac is idle, so chat apps do not show you as away. About once a minute the cursor takes a short curved trip and comes back. Nothing is clicked or typed, and it needs the Accessibility permission, which Sysbar asks for only when you turn it on.</li></ul></article><article class="release" data-v="0.3.3"><h3><span class="version">0.3.3</span> <time datetime="2026-10-26">Oct 26, 2026</time></h3><p class="count">3 changes</p><ul><li>Keep awake works on Macs without a lid (Mac mini, Studio, iMac): it keeps them from sleeping while idle.</li><li>A new MacBook icon for keep awake, struck through while the Mac is kept awake.</li><li>The popover closes when you click outside it.</li></ul></article><article class="release" data-v="0.3.2"><h3><span class="version">0.3.2</span> <time datetime="2026-10-24">Oct 24, 2026</time></h3><p class="count">2 changes</p><ul><li>Keep awake has a menu with two new choices: until a time of day, and while the charger is connected.</li><li>&quot;While an app is open&quot; no longer ends when the app briefly disappears, and keep awake records why it ended by itself.</li></ul></article><article class="release" data-v="0.3.1"><h3><span class="version">0.3.1</span> <time datetime="2026-10-24">Oct 24, 2026</time></h3><p class="count">1 change</p><ul><li>Fixed: while the fans ran, the spinning fan icon made the whole popover slide around and use a lot of CPU.</li></ul></article><article class="release" data-v="0.3.0"><h3><span class="version">0.3.0</span> <time datetime="2026-10-23">Oct 23, 2026</time></h3><p class="count">4 changes</p><ul><li>Keep the Mac awake with its lid closed: for 1 hour, 4 hours, until you turn it off, or while an app you pick stays open. It never stays on by itself: it ends when Sysbar quits or crashes, and on low battery.</li><li>Three menu bar styles: bars and values, bars only, or values only.</li><li>Small animations throughout: bars glide to new levels, the logo waves until the first reading, and pickers and tabs slide. All of them follow Reduce Motion.</li><li>The fan and keep-awake buttons can each be hidden in Settings.</li></ul></article><article class="release" data-v="0.2.0"><h3><span class="version">0.2.0</span> <time datetime="2026-10-23">Oct 23, 2026</time></h3><p class="count">4 changes</p><ul><li>A temperature panel that names what is warming the Mac, such as processor work, graphics work or cooling down, with CPU, GPU, memory and battery temperatures and the fans.</li><li>A thermometer appears in the menu bar only when the heat is out of the ordinary.</li><li>Manual fan control with one slider, through a small helper you approve once. The fans return to automatic when Sysbar quits, crashes or the Mac sleeps.</li><li>The popover frees its memory completely when it closes.</li></ul></article><article class="release" data-v="0.1.2"><h3><span class="version">0.1.2</span> <time datetime="2026-10-22">Oct 22, 2026</time></h3><p class="count">4 changes</p><ul><li>Drag the menu bar readouts and the popover cards into any order.</li><li>Lay the cards out automatically, in one column or in two.</li><li>A fuller About page: version, links, problem and idea forms with your Mac filled in, and Copy diagnostic info.</li><li>Reset all settings, with or without your remote devices.</li></ul></article><article class="release" data-v="0.1.1"><h3><span class="version">0.1.1</span> <time datetime="2026-10-22">Oct 22, 2026</time></h3><p class="count">3 changes</p><ul><li>The battery charge can join the menu bar while unplugged, once it drops to a level you choose.</li><li>In-app updates: Sysbar checks GitHub once a day and installs a new release only if it is signed by the same developer.</li><li>Decimals follow the app&#x27;s language, such as &quot;10,9G&quot; in Turkish and German.</li></ul></article><article class="release" data-v="0.1.0"><h3><span class="version">0.1.0</span> <time datetime="2026-10-22">Oct 22, 2026</time></h3><p class="count">1 change</p><ul><li>First release: CPU, GPU, memory, power, disk and network in the menu bar, a popover with live graphs and the busiest apps, remote Linux servers and Macs over SSH, and 13 languages.</li></ul></article></div>
 <!-- changelog:end -->
-  </div>
 </div>
+<script>
+/* The release timeline: places the releases five to a row (three on a phone), each row running the other way,
+   draws the road through their dots with a bend at each row's end, and shows the notes of the release picked.
+   The road from the newest release to the picked one is drawn in the accent colour. */
+(() => {
+"use strict";
+const root = document.getElementById("changelog");
+const snake = root && root.querySelector(".cl-snake");
+if (!snake) return;
+const nodes = Array.from(snake.querySelectorAll(".cl-node"));
+const notes = Array.from(root.querySelectorAll(".cl-notes .release"));
+const panel = root.querySelector(".cl-notes");
+if (!nodes.length || !notes.length) return;
+const moves = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.createElementNS(NS, "svg"), road = document.createElementNS(NS, "path"), trail = document.createElementNS(NS, "path");
+svg.setAttribute("class", "cl-path"); svg.setAttribute("aria-hidden", "true");
+road.setAttribute("class", "cl-road"); trail.setAttribute("class", "cl-trail");
+svg.append(road, trail); snake.prepend(svg);
+let picked = 0, cols = 5;
+
+/* a row's releases run left to right, the next row's right to left */
+const place = () => {
+  cols = parseInt(getComputedStyle(snake).getPropertyValue("--cols"), 10) || 5;
+  nodes.forEach((node, i) => {
+    const row = Math.floor(i / cols), pos = i % cols;
+    node.parentElement.style.gridRow = String(row + 1);
+    node.parentElement.style.gridColumn = String(row % 2 ? cols - pos : pos + 1);
+  });
+};
+const centres = () => {
+  const box = snake.getBoundingClientRect();
+  return nodes.map(node => { const r = node.querySelector(".cl-dot").getBoundingClientRect(); return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top }; });
+};
+/* straight along a row; between rows a bend that swings out past the row's end */
+const route = (points, count) => {
+  let d = `M${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+  for (let i = 1; i < count; i++) {
+    const a = points[i - 1], b = points[i];
+    if (Math.abs(a.y - b.y) < 2) { d += ` L${b.x.toFixed(1)} ${b.y.toFixed(1)}`; continue; }
+    const side = Math.floor((i - 1) / cols) % 2 ? -1 : 1, out = side * (b.y - a.y) * .62;
+    d += ` C${(a.x + out).toFixed(1)} ${a.y.toFixed(1)} ${(b.x + out).toFixed(1)} ${b.y.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+  }
+  return d;
+};
+let points = [];
+const draw = () => {
+  place();
+  points = centres();
+  road.setAttribute("d", route(points, points.length));
+  trail.setAttribute("d", route(points, picked + 1));
+};
+const pick = (index, fromUser) => {
+  picked = index;
+  const version = nodes[index].dataset.v;
+  nodes.forEach((node, i) => node.setAttribute("aria-pressed", String(i === index)));
+  notes.forEach(article => {
+    const on = article.dataset.v === version;
+    article.hidden = !on;
+    if (on && moves && fromUser) { article.classList.remove("cl-enter"); void article.offsetWidth; article.classList.add("cl-enter"); }
+  });
+  if (points.length) trail.setAttribute("d", route(points, picked + 1));
+  /* on one column the notes sit above the timeline; bring them into view */
+  if (fromUser && matchMedia("(max-width: 959px)").matches) {
+    const top = panel.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * .6) panel.scrollIntoView({ block: "start", behavior: moves ? "smooth" : "auto" });
+  }
+};
+nodes.forEach((node, i) => node.addEventListener("click", () => pick(i, true)));
+pick(0, false);
+draw();
+if ("ResizeObserver" in window) new ResizeObserver(() => requestAnimationFrame(draw)).observe(snake);
+else addEventListener("resize", draw);
+
+/* the road draws itself in once, the first time the timeline comes into view */
+if (moves && "IntersectionObserver" in window) {
+  [road, trail].forEach(path => { path.setAttribute("pathLength", "1"); path.style.strokeDasharray = "1"; path.style.strokeDashoffset = "1"; });
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    [road, trail].forEach((path, k) => {
+      path.style.transition = `stroke-dashoffset ${k ? 1 : 1.8}s cubic-bezier(.4,0,.2,1) ${k ? 1.2 : .2}s`;
+      path.style.strokeDashoffset = "0";
+      path.addEventListener("transitionend", () => { path.removeAttribute("pathLength"); path.style.strokeDasharray = ""; path.style.strokeDashoffset = ""; path.style.transition = ""; }, { once: true });
+    });
+  }, { rootMargin: "0px 0px -15% 0px" });
+  io.observe(snake);
+}
+})();
+</script>
 </section>
 
 <section id="install" aria-labelledby="in-title">
@@ -4440,7 +4616,18 @@ if (!reduced() && "IntersectionObserver" in window) {
 #install .in-dots { display: flex; gap: 7px; }
 #install .in-dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.16); }
 #install .in-term-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-#install .in-cmdrow { margin: auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+#install .in-cmdrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+/* what Homebrew prints for the command, line by line once the card is on screen */
+#install .in-out { margin: 0; padding: 0 2px; display: grid; gap: 6px; align-content: start; flex: 1; font: 500 12.5px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: var(--in-sec); white-space: pre-wrap; overflow-wrap: anywhere; }
+#install .in-out b { color: #6ea8ff; font-weight: 700; }
+#install .in-out i { font-style: normal; }
+#install .in-out span:nth-last-child(2) { color: var(--in-ink); }
+#install .in-out em { font-style: normal; }
+#install .in-caret::after { content: ""; display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: currentColor; opacity: .7; }
+#install.in-js .in-out span { opacity: 0; transform: translateY(4px); }
+#install.in-js .in-in .in-out span { opacity: 1; transform: none; transition: opacity .35s ease, transform .35s ease; transition-delay: calc(700ms + var(--i) * 520ms); }
+@media (prefers-reduced-motion: no-preference) { #install.in-js .in-in .in-caret::after { animation: in-blink 1.1s steps(1) calc(700ms + 6 * 520ms) infinite; } }
+@keyframes in-blink { 50% { opacity: 0; } }
 #install .in-cmd { flex: 1 1 280px; min-width: 0; margin: 0; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.06); font: 500 clamp(13px, 1.25vw, 15px)/1.55 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--in-ink); }
 #install .in-cmd .in-prompt { color: var(--in-sec); user-select: none; -webkit-user-select: none; margin-right: .7ch; }
 #install .in-cmd code { font: inherit; user-select: all; -webkit-user-select: all; }
@@ -4469,6 +4656,8 @@ if (!reduced() && "IntersectionObserver" in window) {
 
 /* build from source, why not the App Store: native disclosures */
 #install .in-more { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+/* two columns that grow on their own: opening a question moves only the ones under it */
+#install .in-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 #install details { border-radius: 18px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
 #install summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; font-weight: 600; font-size: 16px; cursor: pointer; list-style: none; border-radius: 18px; }
 #install summary::-webkit-details-marker { display: none; }
@@ -4519,6 +4708,7 @@ if (!reduced() && "IntersectionObserver" in window) {
         <pre class="in-cmd" id="in-cmd"><span class="in-prompt" aria-hidden="true">$</span><code id="in-code">brew install --cask atanur/sysbar/sysbar</code></pre>
         <button class="in-copy" type="button" id="in-copy" aria-label="Copy the Homebrew install command"><svg class="in-i" aria-hidden="true"><use id="in-copy-ico" href="#in-i-copy"/></svg><span id="in-copy-txt">Copy</span></button>
       </div>
+      <pre class="in-out" aria-hidden="true"><span style="--i:0"><b>==&gt;</b> Tapping atanur/sysbar</span><span style="--i:1"><b>==&gt;</b> Downloading https://github.com/Atanur/sysbar/releases/download/…</span><span style="--i:2"><b>==&gt;</b> Installing Cask sysbar</span><span style="--i:3"><b>==&gt;</b> Moving App 'Sysbar.app' to '/Applications/Sysbar.app'</span><span style="--i:4"><i>🍺</i> sysbar was successfully installed!</span><span class="in-caret" style="--i:5"><em>$</em> </span></pre>
     </div>
 
     <div class="in-card in-dl in-r" style="--in-d:100ms">
@@ -4552,30 +4742,34 @@ if (!reduced() && "IntersectionObserver" in window) {
   </div>
 
   <div class="in-more in-r">
-    <details>
-      <summary>Is Sysbar free?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
-      <div class="in-body"><p>Yes. Sysbar is free and open source under the MIT license, with no accounts, ads or in-app purchases.</p></div>
-    </details>
-    <details>
-      <summary>Does it work on Intel Macs?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
-      <div class="in-body"><p>No. Sysbar needs macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or newer).</p></div>
-    </details>
-    <details>
-      <summary>Does Sysbar send any data?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
-      <div class="in-body"><p>No analytics and no accounts. Its only request is a daily check for a new release on GitHub, which you can turn off, besides the SSH sessions you set up yourself.</p></div>
-    </details>
-    <details>
-      <summary>Can it watch my servers?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
-      <div class="in-body"><p>Yes. Add a Linux server or another Mac over SSH, with your own keys or ssh-agent, and see its CPU, memory, load, network, disk and NVIDIA GPU. Nothing is installed on the server.</p></div>
-    </details>
-    <details>
-      <summary>Build from source<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
-      <div class="in-body"><pre class="in-src"><span>git clone https://github.com/atanur/sysbar.git</span><span>cd sysbar &amp;&amp; ./scripts/bundle.sh</span><span>open build/Sysbar.app</span></pre></div>
-    </details>
-    <details>
-      <summary>Why not the App Store?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
-      <div class="in-body"><p>Sysbar reads power data through a system interface the App Store doesn't allow.</p></div>
-    </details>
+    <div class="in-col">
+      <details>
+        <summary>Is Sysbar free?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
+        <div class="in-body"><p>Yes. Sysbar is free and open source under the MIT license, with no accounts, ads or in-app purchases.</p></div>
+      </details>
+      <details>
+        <summary>Does Sysbar send any data?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
+        <div class="in-body"><p>No analytics and no accounts. Its only request is a daily check for a new release on GitHub, which you can turn off, besides the SSH sessions you set up yourself.</p></div>
+      </details>
+      <details>
+        <summary>Build from source<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
+        <div class="in-body"><pre class="in-src"><span>git clone https://github.com/atanur/sysbar.git</span><span>cd sysbar &amp;&amp; ./scripts/bundle.sh</span><span>open build/Sysbar.app</span></pre></div>
+      </details>
+    </div>
+    <div class="in-col">
+      <details>
+        <summary>Does it work on Intel Macs?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
+        <div class="in-body"><p>No. Sysbar needs macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or newer).</p></div>
+      </details>
+      <details>
+        <summary>Can it watch my servers?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
+        <div class="in-body"><p>Yes. Add a Linux server or another Mac over SSH, with your own keys or ssh-agent, and see its CPU, memory, load, network, disk and NVIDIA GPU. Nothing is installed on the server.</p></div>
+      </details>
+      <details>
+        <summary>Why not the App Store?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
+        <div class="in-body"><p>Sysbar reads power data through a system interface the App Store doesn't allow.</p></div>
+      </details>
+    </div>
   </div>
 
   <p class="in-sr" id="in-live" role="status" aria-live="polite"></p>
@@ -4650,15 +4844,21 @@ btn.addEventListener("click", async () => {
 #site-footer .sf-brand svg { width: 26px; height: 26px; flex: none; }
 #site-footer .sf-tag { margin: 10px 0 0; max-width: 24em; }
 #site-footer .sf-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+#site-footer .sf-nav > div:last-child { grid-column: 1 / -1; }
 #site-footer h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
 #site-footer ul { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
 #site-footer ul a { display: inline-block; padding: 3px 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .2s ease, text-decoration-color .2s ease; }
 #site-footer ul a:hover { color: var(--text); text-decoration-color: currentColor; }
 #site-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; color: var(--text); }
-#site-footer .sf-base { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; }
+#site-footer .sf-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; }
+#site-footer .sf-base p { margin: 0; }
+#site-footer .sf-langs [aria-current] { color: var(--text); }
+#site-footer .sf-base a { color: inherit; }
+#site-footer .sf-base a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 720px) {
-  #site-footer .sf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-  #site-footer .sf-nav { gap: 40px; }
+  #site-footer .sf-top { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+  #site-footer .sf-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  #site-footer .sf-nav > div:last-child { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { #site-footer ul a { transition: none; } }
 </style>
@@ -4682,17 +4882,35 @@ btn.addEventListener("click", async () => {
         </ul>
       </div>
       <div>
+        <h2>Guides</h2>
+        <ul>
+<!-- guides:start -->
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+<!-- guides:end -->
+        </ul>
+      </div>
+      <div>
         <h2>Project</h2>
         <ul>
           <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
-          <li><a href="https://github.com/Atanur/sysbar/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
           <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
           <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
         </ul>
       </div>
     </nav>
   </div>
-  <p class="sf-base">© 2026 Atanur</p>
+  <div class="sf-base"><p>© 2026 Atanur</p><p class="sf-langs">
+<!-- languages:start -->
+<span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a>
+<!-- languages:end -->
+</p></div>
 </div>
 </footer>
 
@@ -5241,7 +5459,8 @@ function introState(t) {
     sheet: OPEN(sstep(t, 1950, 2850)),
     card, spark: i => easeOut(sstep(t, 2380 + i * 85, 2380 + i * 85 + 950)),
     app: i => sstep(t, 2640 + i * 90, 2640 + i * 90 + 480),
-    copy: i => easeOut(sstep(t, 2450 + i * 130, 2450 + i * 130 + 800)),
+    /* the words come first, while the screen wakes behind them: the headline is the page's largest paint */
+    copy: i => easeOut(sstep(t, 350 + i * 110, 350 + i * 110 + 800)),
     dolly: 1 + .06 * (1 - easeOut(sstep(t, 0, 3400))),
   };
 }
@@ -5388,7 +5607,6 @@ function applyStory() {
     if (locked) { island.setAttribute("inert", ""); clearTimeout(openTimer); } else island.removeAttribute("inert");
   }
   si.style.opacity = f2(statusP);
-  si.classList.toggle("lit", popP > .5);
   pop.style.opacity = f2(clamp(popP * 1.4));
   pop.style.transform = `translateY(${f2((1 - popP) * -8)}px) scale(${f2(.97 + .03 * popP)})`;
   const popVisible = popP > .01;

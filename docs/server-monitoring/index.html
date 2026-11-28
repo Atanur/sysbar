@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monitor a Linux server from the Mac menu bar — Sysbar</title>
+<meta name="description" content="Watch Linux servers and other Macs over SSH from the Mac menu bar or notch: CPU, memory, load, network, disk and NVIDIA GPU. Nothing to install on the server.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/server-monitoring/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/server-monitoring/">
+<meta property="og:title" content="Monitor a Linux server from the Mac menu bar — Sysbar">
+<meta property="og:description" content="Watch Linux servers and other Macs over SSH from the Mac menu bar or notch: CPU, memory, load, network, disk and NVIDIA GPU. Nothing to install on the server.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monitor a Linux server from the Mac menu bar — Sysbar">
+<meta name="twitter:description" content="Watch Linux servers and other Macs over SSH from the Mac menu bar or notch: CPU, memory, load, network, disk and NVIDIA GPU. Nothing to install on the server.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/server-monitoring/",
+   "url": "https://sysbar.atanur.dev/server-monitoring/",
+   "name": "Monitor a Linux server from the Mac menu bar — Sysbar",
+   "description": "Watch Linux servers and other Macs over SSH from the Mac menu bar or notch: CPU, memory, load, network, disk and NVIDIA GPU. Nothing to install on the server.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Servers over SSH",
+     "item": "https://sysbar.atanur.dev/server-monitoring/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How can I monitor a Linux server from my Mac menu bar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add it in Settings › Devices with its address and your user name. Sysbar connects over SSH with your own key or ssh-agent, and the server gets its own tab beside This Mac with CPU, memory, load average, network, disk and NVIDIA GPU where available, plus its busiest processes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to install an agent on the server?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Sysbar sends a small read-only script over ssh for each sample. Nothing is installed on the server."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it use passwords or SSH keys?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your ssh keys or ssh-agent. Sysbar never asks for a password and never stores one, and it never accepts an unknown host key on its own, so connect once from Terminal first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I monitor another Mac remotely?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Turn on Remote Login on that Mac and add it like a server. It can also show a Power card, which needs passwordless sudo for powermetrics on that Mac."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it keep watching after I close the panel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For as long as you choose, per device: off, 1, 5, 15 or 60 minutes, or always. The default is 5 minutes, so the graphs are still there when you come back."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Servers over SSH</span></nav>
+<header class="hero">
+    <p class="eyebrow">Servers over SSH</p>
+    <h1>Watch your servers from the Mac menu bar.</h1>
+    <p class="lead">Add a Linux server or another Mac and it gets its own tab beside This Mac, with its CPU, memory, load, network and busiest processes. Sysbar reads it over SSH with your own keys, and installs nothing on it.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Nothing to install on the server</h2>
+      <p>For each sample, Sysbar sends a small read-only script to the machine over <code>ssh</code>. The script prints a few numbers and ends. No agent is installed and nothing on the server is changed.</p>
+      <p>The connection uses the <code>ssh</code> already on your Mac:</p>
+      <ul>
+        <li><strong>your ssh keys or ssh-agent</strong>. Sysbar never asks for a password and never stores one;</li>
+        <li><strong>known host keys only</strong>. An unknown host key is never accepted automatically, so you connect once from Terminal first;</li>
+        <li><strong>no retries</strong>. A failed login isn't tried again, so it won't trip fail2ban.</li>
+      </ul>
+      <p>The ssh connection is shared between samples, so reopening the panel does not log in again.</p>
+    </section>
+
+    <section>
+      <h2>What you see</h2>
+      <p>Each device has its own cards, with a graph for each:</p>
+      <ul>
+        <li><strong>CPU</strong> and <strong>memory</strong>;</li>
+        <li><strong>load average</strong>;</li>
+        <li><strong>network</strong>, download and upload;</li>
+        <li><strong>disk</strong> and <strong>NVIDIA GPU</strong>, where the machine reports them;</li>
+        <li>a table of the <strong>busiest processes</strong>.</li>
+      </ul>
+      <p>On a Linux server the table leaves out idle kernel threads. On a remote Mac it lists apps the way Activity Monitor does, with helper processes counted toward their app.</p>
+    </section>
+
+    <section>
+      <h2>Another Mac, with a Power card</h2>
+      <p>A Mac with Remote Login turned on works like a server. It can also show a <strong>Power</strong> card: the watts it draws with a graph and, for a laptop, the charge, the time left, the adapter and what goes into the battery. Hovering splits the draw into CPU, GPU and Neural Engine.</p>
+      <p>The Power card needs passwordless <code>sudo</code> for <code>powermetrics</code> on that Mac. It shows the chip's draw, not the wall's. Turn it on on the device's page in Settings.</p>
+    </section>
+
+    <section>
+      <h2>Find devices instead of typing addresses</h2>
+      <p>In Settings › Devices, the add button offers <strong>Add manually…</strong> and <strong>Find on this network…</strong>. Finding lists the Macs with Remote Login on in your network, and your Macs and Linux machines in Tailscale, each with the commands to connect it already filled in. Sysbar only reads these lists and connects to nothing until you add a device. macOS asks once to allow Sysbar on the local network, and a Tailscale address also works away from this network.</p>
+      <p>The same page has <strong>How to connect a device</strong>: the few commands to run once on a server and on this Mac, each with a copy button. Sysbar runs none of them and never sees your password.</p>
+    </section>
+
+    <section>
+      <h2>Set each device up on its own</h2>
+      <p>A device's page in Settings checks it when you open it and shows a green or red dot in the sidebar. There you choose:</p>
+      <ul>
+        <li><strong>its cards</strong>, turned on or off and dragged into any order;</li>
+        <li><strong>its refresh rate</strong>, from 2 to 30 seconds (5 by default);</li>
+        <li><strong>keep monitoring after closing</strong>: off, 1, 5, 15 or 60 minutes, or always (5 minutes by default);</li>
+        <li><strong>its icon</strong>: a server, cloud, NAS, PC or a Mac.</li>
+      </ul>
+      <p>A device is sampled while its tab is shown, and for the keep-monitoring time after the panel closes, so its graphs are still there when you come back. Removing a device only makes Sysbar forget it. Nothing changes on the device.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>How can I monitor a Linux server from my Mac menu bar?</summary>
+        <div><p>Add it in Settings › Devices with its address and your user name. Sysbar connects over SSH with your own key or ssh-agent, and the server gets its own tab beside This Mac with CPU, memory, load average, network, disk and NVIDIA GPU where available, plus its busiest processes.</p></div></details>
+      <details class="q"><summary>Do I need to install an agent on the server?</summary>
+        <div><p>No. Sysbar sends a small read-only script over ssh for each sample. Nothing is installed on the server.</p></div></details>
+      <details class="q"><summary>Does it use passwords or SSH keys?</summary>
+        <div><p>Your ssh keys or ssh-agent. Sysbar never asks for a password and never stores one, and it never accepts an unknown host key on its own, so connect once from Terminal first.</p></div></details>
+      <details class="q"><summary>Can I monitor another Mac remotely?</summary>
+        <div><p>Yes. Turn on Remote Login on that Mac and add it like a server. It can also show a Power card, which needs passwordless sudo for powermetrics on that Mac.</p></div></details>
+      <details class="q"><summary>Does it keep watching after I close the panel?</summary>
+        <div><p>For as long as you choose, per device: off, 1, 5, 15 or 60 minutes, or always. The default is 5 minutes, so the graphs are still there when you come back.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clipboard history for Mac, free and open source — Sysbar</title>
+<meta name="description" content="A free, open-source clipboard manager for Mac. Keeps text, links, images and files, opens from a shortcut, skips concealed password copies. macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/clipboard-history/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/clipboard-history/">
+<meta property="og:title" content="Clipboard history for Mac, free and open source — Sysbar">
+<meta property="og:description" content="A free, open-source clipboard manager for Mac. Keeps text, links, images and files, opens from a shortcut, skips concealed password copies. macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clipboard history for Mac, free and open source — Sysbar">
+<meta name="twitter:description" content="A free, open-source clipboard manager for Mac. Keeps text, links, images and files, opens from a shortcut, skips concealed password copies. macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/clipboard-history/",
+   "url": "https://sysbar.atanur.dev/clipboard-history/",
+   "name": "Clipboard history for Mac, free and open source — Sysbar",
+   "description": "A free, open-source clipboard manager for Mac. Keeps text, links, images and files, opens from a shortcut, skips concealed password copies. macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Clipboard history",
+     "item": "https://sysbar.atanur.dev/clipboard-history/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is there a free clipboard manager for Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Sysbar is free and open source under the MIT license, and clipboard history is one of its features. It needs macOS 14 or later on a Mac with Apple silicon, and the history is off until you turn it on in Settings › Features › Clipboard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I see my clipboard history on a Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the Clipboard tab in Sysbar's panel, or press the shortcut you recorded for Show Clipboard History. The shortcut opens a panel at the pointer where you type to search, press ⌘1 to ⌘5 to filter by kind, and press Return to copy an item back."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a clipboard manager keep my passwords?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar never keeps copies that password managers mark as concealed, nor anything copied in Keychain Access, Passwords or the other apps you ignore."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is my clipboard history stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only on your Mac, in a folder that only your account can read. The default is ~/Library/Application Support/Sysbar/Clipboard, and Settings can move it. Turning the history off deletes it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need any permission from macOS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It checks the clipboard's change count twice a second and needs no permission."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Clipboard history</span></nav>
+<header class="hero">
+    <p class="eyebrow">Clipboard history</p>
+    <h1>Clipboard history for your Mac, kept on your Mac.</h1>
+    <p class="lead">Sysbar remembers what you copy: text, links, rich text, images and files. Search it, and put anything back on the clipboard later. One shortcut opens the list at the pointer. Nothing leaves the Mac, concealed copies from password managers are never kept, and it stays off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>What it keeps</h2>
+      <p>Everything you copy, newest first:</p>
+      <ul>
+        <li><strong>text</strong> and <strong>links</strong>;</li>
+        <li><strong>rich text</strong>, with its formatting;</li>
+        <li><strong>images</strong>, of any size;</li>
+        <li><strong>files</strong>.</li>
+      </ul>
+      <p>Each kind can be switched off in Settings › Features › Clipboard. Kinds that are off are not recorded at all, except that rich text turned off is kept as plain text. With the history on, Sysbar's panel has a Clipboard tab where you search the copies, filter them by kind and clear them. If the Stash is on too, a copied file, text or link can go from the history into any stash.</p>
+    </section>
+
+    <section>
+      <h2>One shortcut, at the pointer</h2>
+      <p>Record a shortcut under <strong>Show Clipboard History</strong> in the same settings page. Press it and a small panel opens at the pointer:</p>
+      <ul>
+        <li>type to search the copies;</li>
+        <li><kbd>⌘1</kbd> to <kbd>⌘5</kbd> filter by kind;</li>
+        <li>the arrow keys move through the list;</li>
+        <li><kbd>Return</kbd> puts the item back on the clipboard, ready to paste with <kbd>⌘V</kbd>.</li>
+      </ul>
+      <p>Sysbar reads the clipboard's change count twice a second and needs no permission from macOS.</p>
+    </section>
+
+    <section>
+      <h2>How much it keeps</h2>
+      <p>You choose how many items to keep, from 25 to 200 (50 by default), and for how long: 1 day, 1 week, 1 month, 3 months or forever, which is the default. Older copies are deleted, counted from the last time an item was copied. When you copy the same thing twice, the first copy moves to the top, or you can keep both.</p>
+    </section>
+
+    <section>
+      <h2>Concealed copies are never kept</h2>
+      <p>When a password manager marks a copy as concealed, Sysbar never records it. Anything copied in Keychain Access or Passwords is skipped too, and you can add other apps to the list of ignored applications.</p>
+    </section>
+
+    <section>
+      <h2>Stored only on this Mac</h2>
+      <p>The history lives in <code>~/Library/Application Support/Sysbar/Clipboard</code>, in a folder only your account can read, unless you pick another folder in Settings. Moving the folder carries the history with it. Sysbar has no accounts and no analytics, and nothing you copy is sent anywhere.</p>
+      <p><strong>Clear Clipboard History</strong> deletes every copy. Turning the history off deletes it as well, and Settings says so.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free clipboard manager for Mac?</summary>
+        <div><p>Yes. Sysbar is free and open source under the MIT license, and clipboard history is one of its features. It needs macOS 14 or later on a Mac with Apple silicon, and the history is off until you turn it on in Settings › Features › Clipboard.</p></div></details>
+      <details class="q"><summary>How do I see my clipboard history on a Mac?</summary>
+        <div><p>Open the Clipboard tab in Sysbar's panel, or press the shortcut you recorded for Show Clipboard History. The shortcut opens a panel at the pointer where you type to search, press ⌘1 to ⌘5 to filter by kind, and press Return to copy an item back.</p></div></details>
+      <details class="q"><summary>Does a clipboard manager keep my passwords?</summary>
+        <div><p>Sysbar never keeps copies that password managers mark as concealed, nor anything copied in Keychain Access, Passwords or the other apps you ignore.</p></div></details>
+      <details class="q"><summary>Where is my clipboard history stored?</summary>
+        <div><p>Only on your Mac, in a folder that only your account can read. The default is <code>~/Library/Application Support/Sysbar/Clipboard</code>, and Settings can move it. Turning the history off deletes it.</p></div></details>
+      <details class="q"><summary>Does it need any permission from macOS?</summary>
+        <div><p>No. It checks the clipboard's change count twice a second and needs no permission.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

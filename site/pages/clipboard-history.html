@@ -1,0 +1,69 @@
+<!--
+title: Clipboard history for Mac, free and open source — Sysbar
+description: A free, open-source clipboard manager for Mac. Keeps text, links, images and files, opens from a shortcut, skips concealed password copies. macOS 14+.
+path: /clipboard-history/
+crumb: Clipboard history
+card: Search what you copied, on this Mac only. Off until you turn it on.
+order: 20
+-->
+  <header class="hero">
+    <p class="eyebrow">Clipboard history</p>
+    <h1>Clipboard history for your Mac, kept on your Mac.</h1>
+    <p class="lead">Sysbar remembers what you copy: text, links, rich text, images and files. Search it, and put anything back on the clipboard later. One shortcut opens the list at the pointer. Nothing leaves the Mac, concealed copies from password managers are never kept, and it stays off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>What it keeps</h2>
+      <p>Everything you copy, newest first:</p>
+      <ul>
+        <li><strong>text</strong> and <strong>links</strong>;</li>
+        <li><strong>rich text</strong>, with its formatting;</li>
+        <li><strong>images</strong>, of any size;</li>
+        <li><strong>files</strong>.</li>
+      </ul>
+      <p>Each kind can be switched off in Settings › Features › Clipboard. Kinds that are off are not recorded at all, except that rich text turned off is kept as plain text. With the history on, Sysbar's panel has a Clipboard tab where you search the copies, filter them by kind and clear them. If the Stash is on too, a copied file, text or link can go from the history into any stash.</p>
+    </section>
+
+    <section>
+      <h2>One shortcut, at the pointer</h2>
+      <p>Record a shortcut under <strong>Show Clipboard History</strong> in the same settings page. Press it and a small panel opens at the pointer:</p>
+      <ul>
+        <li>type to search the copies;</li>
+        <li><kbd>⌘1</kbd> to <kbd>⌘5</kbd> filter by kind;</li>
+        <li>the arrow keys move through the list;</li>
+        <li><kbd>Return</kbd> puts the item back on the clipboard, ready to paste with <kbd>⌘V</kbd>.</li>
+      </ul>
+      <p>Sysbar reads the clipboard's change count twice a second and needs no permission from macOS.</p>
+    </section>
+
+    <section>
+      <h2>How much it keeps</h2>
+      <p>You choose how many items to keep, from 25 to 200 (50 by default), and for how long: 1 day, 1 week, 1 month, 3 months or forever, which is the default. Older copies are deleted, counted from the last time an item was copied. When you copy the same thing twice, the first copy moves to the top, or you can keep both.</p>
+    </section>
+
+    <section>
+      <h2>Concealed copies are never kept</h2>
+      <p>When a password manager marks a copy as concealed, Sysbar never records it. Anything copied in Keychain Access or Passwords is skipped too, and you can add other apps to the list of ignored applications.</p>
+    </section>
+
+    <section>
+      <h2>Stored only on this Mac</h2>
+      <p>The history lives in <code>~/Library/Application Support/Sysbar/Clipboard</code>, in a folder only your account can read, unless you pick another folder in Settings. Moving the folder carries the history with it. Sysbar has no accounts and no analytics, and nothing you copy is sent anywhere.</p>
+      <p><strong>Clear Clipboard History</strong> deletes every copy. Turning the history off deletes it as well, and Settings says so.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free clipboard manager for Mac?</summary>
+        <div><p>Yes. Sysbar is free and open source under the MIT license, and clipboard history is one of its features. It needs macOS 14 or later on a Mac with Apple silicon, and the history is off until you turn it on in Settings › Features › Clipboard.</p></div></details>
+      <details class="q"><summary>How do I see my clipboard history on a Mac?</summary>
+        <div><p>Open the Clipboard tab in Sysbar's panel, or press the shortcut you recorded for Show Clipboard History. The shortcut opens a panel at the pointer where you type to search, press ⌘1 to ⌘5 to filter by kind, and press Return to copy an item back.</p></div></details>
+      <details class="q"><summary>Does a clipboard manager keep my passwords?</summary>
+        <div><p>Sysbar never keeps copies that password managers mark as concealed, nor anything copied in Keychain Access, Passwords or the other apps you ignore.</p></div></details>
+      <details class="q"><summary>Where is my clipboard history stored?</summary>
+        <div><p>Only on your Mac, in a folder that only your account can read. The default is <code>~/Library/Application Support/Sysbar/Clipboard</code>, and Settings can move it. Turning the history off deletes it.</p></div></details>
+      <details class="q"><summary>Does it need any permission from macOS?</summary>
+        <div><p>No. It checks the clipboard's change count twice a second and needs no permission.</p></div></details>
+    </section>
+  </div>

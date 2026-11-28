@@ -24,6 +24,32 @@ Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts
 - 13 languages: English, Türkçe, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Русский, 日本語, 한국어, 简体中文, العربية.
 - Accessibility: every control is named for VoiceOver, nothing relies on colour alone, Reduce Motion is respected. The aim is WCAG 2.2 level AA.
 
+## Guides
+
+- [Menu bar system monitor](https://sysbar.atanur.dev/system-monitor/)
+- [A system monitor around the MacBook notch](https://sysbar.atanur.dev/notch/)
+- [Keep a Mac awake with the lid closed](https://sysbar.atanur.dev/keep-awake/)
+- [Temperatures and fan control](https://sysbar.atanur.dev/fan-control/)
+- [Clipboard history](https://sysbar.atanur.dev/clipboard-history/)
+- [Stash, a shelf for files, text and links](https://sysbar.atanur.dev/stash/)
+- [Monitor Linux servers and Macs over SSH](https://sysbar.atanur.dev/server-monitoring/)
+- [Every release](https://sysbar.atanur.dev/changelog/)
+
+## Other languages
+
+- [العربية](https://sysbar.atanur.dev/ar/)
+- [Deutsch](https://sysbar.atanur.dev/de/)
+- [Español](https://sysbar.atanur.dev/es/)
+- [Français](https://sysbar.atanur.dev/fr/)
+- [Italiano](https://sysbar.atanur.dev/it/)
+- [日本語](https://sysbar.atanur.dev/ja/)
+- [한국어](https://sysbar.atanur.dev/ko/)
+- [Nederlands](https://sysbar.atanur.dev/nl/)
+- [Português (Brasil)](https://sysbar.atanur.dev/pt-br/)
+- [Русский](https://sysbar.atanur.dev/ru/)
+- [Türkçe](https://sysbar.atanur.dev/tr/)
+- [简体中文](https://sysbar.atanur.dev/zh-hans/)
+
 ## Links
 
 - [Website](https://sysbar.atanur.dev/)

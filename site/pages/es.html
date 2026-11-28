@@ -1,0 +1,80 @@
+<!--
+title: Sysbar — monitor del sistema gratuito y nativo para Mac
+description: Sysbar muestra CPU, memoria, energía y temperatura en el notch o en la barra de menús, y vigila tus servidores por SSH. Gratuito, de código abierto, macOS 14+.
+path: /es/
+crumb: Español
+card: Conoce Sysbar en español: un monitor del sistema gratuito y de código abierto para el notch y la barra de menús del Mac.
+lang: es
+order: 0
+translation-of: /
+-->
+  <header class="hero">
+    <p class="eyebrow">Sysbar para macOS</p>
+    <h1>Mira lo que hace tu Mac.</h1>
+    <p class="lead">Sysbar es un monitor del sistema nativo que se coloca junto al notch o en la barra de menús. Muestra CPU, GPU, memoria, energía, disco, red y temperaturas y, si quieres, también vigila tus servidores por SSH. Es gratuito y de código abierto (MIT).</p>
+  </header>
+
+  <div class="body">
+    <section id="features">
+      <h2>Funciones</h2>
+      <p>En su base, Sysbar muestra valores del sistema. A eso se suman unas pocas herramientas pequeñas, y tú activas solo las que necesitas.</p>
+
+      <h3>En la barra de menús o junto al notch</h3>
+      <p>Sysbar empieza en la barra de menús. Si eliges «Notch» en Ajustes › General › Ubicación, pasa a colocarse junto al notch: los valores quedan a ambos lados, con un icono para cada herramienta. Deja el puntero sobre un icono y se abre debajo un panel que forma con el notch una sola figura negra. En las pantallas sin notch, como una pantalla externa, una pequeña cápsula de cristal en el centro de la barra de menús hace lo mismo. Sysbar respeta las apps a pantalla completa: permanece oculto hasta que el puntero llega al borde superior de la pantalla.</p>
+      <p>En la barra de menús, cada valor es una barra de nivel fina con un número de ancho fijo, así que nada se mueve entre el 3&nbsp;% y el 100&nbsp;%. Entre CPU, GPU, memoria, energía, disco y red eliges lo que quieres ver y arrastras los valores al orden que prefieras (Ajustes › Indicadores). Hay tres presentaciones: barras y valores, solo barras y solo valores. Al hacer clic se abre el panel.</p>
+
+      <h3>Valores del sistema</h3>
+      <p>El panel tiene una tarjeta para CPU, GPU, memoria, energía, disco y red, cada una con una gráfica en directo. La gráfica guarda las últimas 150 muestras: 15 segundos con la frecuencia de actualización más alta, 5 minutos con la predeterminada. Al hacer clic en una tarjeta se abre la pestaña correspondiente del Monitor de Actividad (los ajustes de Batería, en el caso de la energía). La tabla «Apps principales», bajo las tarjetas, muestra por app la CPU, la memoria, la GPU, la red y la energía estimada; los procesos auxiliares se agrupan en su app.</p>
+      <p>El color solo aparece cuando significa algo. Las tarjetas son negras, blancas y grises; la gráfica pasa a ámbar, naranja y rojo cuando el Mac trabaja más, y la energía que entra en la batería mientras se carga se ve en verde.</p>
+
+      <h3>Herramientas pequeñas</h3>
+      <p>Todas son opcionales; puedes activarlas o desactivarlas una a una en Ajustes › Funciones. El escondite y el historial del portapapeles empiezan desactivados.</p>
+      <ul>
+        <li><strong>Escondite.</strong> Reúne archivos, texto y enlaces en escondites a los que pones nombre (por ejemplo, Trabajo o Escuela). Arrastras los archivos hasta el notch, los sueltas sobre un escondite y luego los sacas arrastrándolos de nuevo. Los archivos no se copian: se recuerdan con un marcador, así que Sysbar los encuentra aunque los muevas o les cambies el nombre en el Finder. Siempre existe un escondite llamado «Principal».</li>
+        <li><strong>Historial del portapapeles.</strong> Lo que copias (texto, enlaces, texto enriquecido, imágenes y archivos) se guarda, con lo más reciente primero. Puedes buscar y filtrar por tipo. Un atajo que defines tú abre un panel junto al puntero: escribe para buscar, elige el tipo con ⌘1 a ⌘5 y vuelve a copiar con la tecla Retorno. Las copias que los gestores de contraseñas marcan como ocultas no se guardan nunca.</li>
+        <li><strong>Temperatura y ventiladores.</strong> Muestra las temperaturas de CPU, GPU, memoria y batería, y explica con palabras sencillas por qué se calienta el Mac. El aviso de calor solo aparece cuando el calor se sale de lo normal. También puedes ajustar los ventiladores a mano con un único control deslizante; vuelven a automático cuando Sysbar se cierra, falla o el Mac entra en reposo. El control de los ventiladores usa un pequeño asistente que macOS te pide aprobar una vez.</li>
+        <li><strong>Mantener activo.</strong> Mantiene el Mac activo aunque la tapa esté cerrada: 1 hora, 4 horas, hasta la hora que elijas, hasta que lo apagues, mientras el cargador esté conectado o mientras siga abierta una app que elijas. Cuando se acaba el tiempo o la batería baja, se desactiva solo y te dice el motivo. Con «Mover el ratón en reposo» también puedes evitar que las apps de mensajería te muestren como «ausente»; el permiso de Accesibilidad solo se pide cuando activas esa opción. Encontrarás más detalles en la <a href="/keep-awake/">guía de Keep awake</a> (en inglés).</li>
+      </ul>
+
+      <h3>Dispositivos remotos: tus servidores, por SSH</h3>
+      <p>Añade un servidor Linux u otro Mac en Ajustes › Dispositivos; tendrá su propia pestaña junto a «Este Mac». Sysbar muestra CPU, memoria, carga media, red, disco y, si la hay, la GPU NVIDIA, además de los procesos más activos. En cada muestra se envía por <code>ssh</code> un pequeño script de solo lectura; en el servidor no se instala nada. Sysbar usa tus propias claves ssh o ssh-agent, nunca pide ni guarda contraseñas y nunca acepta por sí solo una clave de host desconocida.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privado y ligero</h2>
+      <p>No hay cuentas ni analíticas. Aparte de las sesiones SSH que configuras tú, la única petición de Sysbar es una comprobación diaria de nueva versión en GitHub, que puedes desactivar. No se envía nada sobre tu Mac. El escondite y el historial del portapapeles se quedan en este Mac, en carpetas que solo tu cuenta puede leer.</p>
+      <p>En reposo, en la barra de menús o junto al notch, usa menos del 1&nbsp;% de un núcleo de CPU y unos 20&nbsp;MB de memoria; una vez abierto el panel, la memoria se estabiliza en unos 35&nbsp;MB. No mide nada mientras el Mac o sus pantallas están en reposo.</p>
+      <p>Sysbar está firmado con un Developer ID y notarizado por Apple. Las actualizaciones solo se instalan si las ha firmado el mismo desarrollador.</p>
+    </section>
+
+    <section>
+      <h2>13 idiomas</h2>
+      <p>Sysbar sigue el idioma del sistema; si quieres, puedes elegir otro en Ajustes › General. Idiomas: English, Türkçe, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Русский, 日本語, 한국어, 简体中文 y العربية.</p>
+    </section>
+
+    <section id="install">
+      <h2>Instalación</h2>
+      <ul>
+        <li><strong>Requisitos.</strong> macOS 14 Sonoma o posterior en un Mac con Apple silicon (M1 o posterior). Los Mac con procesador Intel no son compatibles.</li>
+        <li><strong>Homebrew.</strong> Un solo comando en Terminal: <code>brew install --cask atanur/sysbar/sysbar</code></li>
+        <li><strong>Descarga directa.</strong> <a href="https://github.com/Atanur/sysbar/releases/latest">Descarga la última versión desde GitHub</a>, descomprime el zip y arrastra Sysbar a la carpeta Aplicaciones.</li>
+        <li><strong>Primer arranque.</strong> Sysbar empieza en la barra de menús. En Ajustes › General puedes pasarlo junto al notch y activar «Abrir al iniciar sesión».</li>
+        <li><strong>Actualizaciones.</strong> Sysbar consulta GitHub una vez al día y ofrece la nueva versión dentro de la app. Solo instala las versiones firmadas por el mismo desarrollador.</li>
+      </ul>
+      <p>Sysbar no está en el Mac App Store porque lee los datos de energía a través de una interfaz del sistema que el App Store no permite. Si prefieres compilarlo desde el código fuente, consulta el <a href="https://github.com/Atanur/sysbar">repositorio de GitHub</a>.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <details class="q"><summary>¿Sysbar es gratuito?</summary>
+        <div><p>Sí. Sysbar es gratuito y de código abierto, con licencia MIT; no hay cuentas, anuncios ni compras dentro de la app.</p></div></details>
+      <details class="q"><summary>¿Funciona en Mac con procesador Intel?</summary>
+        <div><p>No. Sysbar requiere macOS 14 Sonoma o posterior en un Mac con Apple silicon (M1 o posterior).</p></div></details>
+      <details class="q"><summary>¿Sysbar envía datos?</summary>
+        <div><p>No. No hay cuentas ni analíticas. Aparte de las sesiones SSH que configuras tú, su única petición es una comprobación diaria de nueva versión en GitHub, que puedes desactivar. No se envía nada sobre tu Mac.</p></div></details>
+      <details class="q"><summary>¿Puede vigilar mis servidores?</summary>
+        <div><p>Sí. Añade un servidor Linux u otro Mac por SSH; Sysbar usa tus propias claves o ssh-agent. Verás CPU, memoria, carga, red, disco y GPU NVIDIA. En el servidor no se instala nada.</p></div></details>
+      <details class="q"><summary>¿Por qué Sysbar no está en el Mac App Store?</summary>
+        <div><p>Porque lee los datos de energía a través de una interfaz del sistema que el App Store no permite.</p></div></details>
+    </section>
+  </div>

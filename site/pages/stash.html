@@ -1,0 +1,75 @@
+<!--
+title: Mac file shelf: stash files, text and links — Sysbar
+description: A free, open-source file shelf for Mac. Drag files to the notch, drop them on a named stash, drag them out later. Files are followed, not copied. macOS 14+.
+path: /stash/
+crumb: Stash
+card: Park files, text and links in named stashes, and drag files to the notch to file them.
+order: 25
+-->
+  <header class="hero">
+    <p class="eyebrow">Stash</p>
+    <h1>A file shelf at the top of your Mac's screen.</h1>
+    <p class="lead">Stash holds files, text and links while you move between apps. Drag files to the notch, drop them on a stash you named, and drag them out again when you need them. Nothing is copied: Sysbar remembers where each file is. It is free and open source, and it is off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Named stashes, each with a colour</h2>
+      <p>A stash is a named place for things you want close at hand: Work, School, Project. There is always a <strong>Main</strong> stash, which cannot be renamed or deleted. Add as many others as you like, and each gets its own colour from a fixed palette, so you can tell them apart by colour as well as by name.</p>
+      <p>Turn Stash on in Settings › Features › Stash and Sysbar's panel gets a Stash tab. A tab bar along its top has one tab per stash, with its colour, name and number of items, and a <strong>New Stash</strong> tab at the end. Choose a tab to see what is in that stash, or drop files on it to add them. Double-click a stash, or use its menu, to rename it, change its colour or delete it. Two stashes cannot share a name.</p>
+    </section>
+
+    <section>
+      <h2>Files are followed, not copied</h2>
+      <p>A file in a stash is remembered by where it is. If you move or rename it in Finder, Sysbar still finds it. If it is gone, the item says <strong>File not found</strong>. Text and links go into a stash too, from the clipboard.</p>
+      <p>Each item can be:</p>
+      <ul>
+        <li><strong>dragged out</strong> into any other app, and it stays in the stash;</li>
+        <li><strong>opened</strong>, or previewed with Quick Look, or shown in Finder;</li>
+        <li><strong>moved</strong> to another stash from its Move to menu;</li>
+        <li><strong>removed</strong>.</li>
+      </ul>
+      <p>A double-click opens a link or copies text back to the clipboard.</p>
+    </section>
+
+    <section>
+      <h2>Pick a stash while you drag</h2>
+      <p>Stashes live in Sysbar's island or panel, not in windows of their own, so nothing else appears on your desktop. Start dragging files, then do any one of these:</p>
+      <ul>
+        <li><strong>drag them over the notch</strong>, and the island opens downward into a picker;</li>
+        <li><strong>shake the pointer</strong> during the drag;</li>
+        <li><strong>hold a modifier key</strong>, <kbd>⇧</kbd> by default (Shift, Option, Control or Command).</li>
+      </ul>
+      <p>The picker shows one coloured tile per stash, plus New Stash. Drop the files on a tile and they are filed there. Dropping on New Stash makes a stash with the next free name, adds the files and brings up the Stash tab so you can name it. With Sysbar in the menu bar rather than around the notch, shaking or the modifier key opens the Stash tab of the popover instead.</p>
+      <p>In Settings › Features › Stash you can set how sensitive the shake is, which key opens the picker, whether dragging over the island opens it, and which apps never bring it up. Shaking and the modifier key read mouse events only, so Stash needs no permission.</p>
+    </section>
+
+    <section>
+      <h2>Keyboard shortcuts</h2>
+      <p>Record two global shortcuts under Settings › Features › Stash › Keyboard shortcuts:</p>
+      <ul>
+        <li><strong>New Stash</strong> makes one and brings up its tab with the name ready to type;</li>
+        <li><strong>Add Clipboard to Stash</strong> puts the files or text you just copied in a stash: the one that last took something, Main, or one you name in Settings.</li>
+      </ul>
+      <p>Add Clipboard to Stash reads the clipboard itself, so it works even with clipboard history off.</p>
+    </section>
+
+    <section>
+      <h2>Where stashes are kept</h2>
+      <p>Stashes are saved in <code>~/Library/Application Support/Sysbar/Stashes</code>, in a folder only your account can read. You can keep them in another folder under Storage in the same settings page. Turning Stash off, or resetting Settings, does not delete them.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free file shelf for Mac?</summary>
+        <div><p>Yes. Sysbar's Stash is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Features › Stash.</p></div></details>
+      <details class="q"><summary>How do I drag files to the notch on a Mac?</summary>
+        <div><p>Turn on Stash, and put Sysbar around the notch in Settings › General › Location. Then drag files toward the notch. It opens downward into a picker with one tile per stash, and you drop the files on the one you want.</p></div></details>
+      <details class="q"><summary>Does a stash copy or move my files?</summary>
+        <div><p>Neither. A stash remembers where each file is, so the file stays where it was, and Sysbar follows it if you move or rename it in Finder.</p></div></details>
+      <details class="q"><summary>Does it work on a Mac or display without a notch?</summary>
+        <div><p>Yes. On a display without a notch, such as an external one, a small glass capsule in the middle of the menu bar does the same job. If Sysbar lives in the menu bar, shaking the pointer or holding a modifier key while you drag opens the Stash tab of its popover.</p></div></details>
+      <details class="q"><summary>What happens to my files when I delete a stash?</summary>
+        <div><p>Sysbar asks first if the stash holds items. By default its items move to Main, and you can choose in Settings to delete them with it. The files themselves are never touched.</p></div></details>
+    </section>
+  </div>

@@ -1,0 +1,80 @@
+<!--
+title: Sysbar — Mac için ücretsiz, yerel sistem izleyici
+description: Sysbar, Mac'in çentiğinde ya da menü çubuğunda CPU, bellek, güç ve sıcaklığı gösterir; sunucularınızı SSH ile izler. Ücretsiz, açık kaynak, macOS 14+.
+path: /tr/
+crumb: Türkçe
+card: Sysbar'ı Türkçe tanıyın: çentik ve menü çubuğu için ücretsiz, açık kaynaklı sistem izleyici.
+lang: tr
+translation-of: /
+order: 0
+-->
+  <header class="hero">
+    <p class="eyebrow">macOS için Sysbar</p>
+    <h1>Mac'inizin ne yaptığını görün.</h1>
+    <p class="lead">Sysbar, çentiğin çevresinde ya da menü çubuğunda duran yerel bir sistem izleyicidir. CPU, GPU, bellek, güç, disk, ağ ve sıcaklıkları gösterir; isterseniz sunucularınızı da SSH üzerinden izler. Ücretsizdir, kaynak kodu açıktır (MIT).</p>
+  </header>
+
+  <div class="body">
+    <section id="ozellikler">
+      <h2>Özellikler</h2>
+      <p>Sysbar'ın temelinde sistem değerleri vardır. Üstüne, istediğiniz kadarını açabileceğiniz birkaç küçük araç eklenir.</p>
+
+      <h3>Menü çubuğunda ya da çentiğin çevresinde</h3>
+      <p>Sysbar menü çubuğunda başlar. Ayarlar › Genel › Konum'dan Çentik'i seçerseniz çentiğin çevresine geçer: değerler çentiğin iki yanında durur, her araç için bir simge de yer alır. İmleci birinin üzerinde bekletin; çentikle tek bir siyah şekil olacak biçimde altından bir panel açılır. Çentiği olmayan ekranlarda, örneğin harici bir ekranda, menü çubuğunun ortasındaki küçük cam bir kapsül aynı işi görür. Tam ekran uygulamalar rahatsız edilmez: imleç ekranın üstüne gelene kadar Sysbar gizlenir.</p>
+      <p>Menü çubuğunda her değer ince bir seviye çubuğu ve sabit genişlikli bir sayıdır, bu yüzden %3 ile %100 arasında hiçbir şey kaymaz. CPU, GPU, bellek, güç, disk ve ağdan istediklerinizi seçip sürükleyerek sıralayabilirsiniz (Ayarlar › Göstergeler). Üç görünüm vardır: çubuklar ve değerler, yalnızca çubuklar, yalnızca değerler. Tıklayınca panel açılır.</p>
+
+      <h3>Sistem değerleri</h3>
+      <p>Panelde CPU, GPU, bellek, güç, disk ve ağ için birer kart vardır; her kartta canlı bir grafik bulunur. Grafik son 150 örneği tutar: en hızlı yenilemede 15 saniye, varsayılan ayarda 5 dakika. Bir karta tıklarsanız Etkinlik Monitörü'nde ilgili sekme (güç için Pil ayarları) açılır. Kartların altındaki En çok kullanan uygulamalar tablosu, uygulama başına CPU, bellek, GPU, ağ ve tahmini enerjiyi gösterir; yardımcı işlemler kendi uygulamasının içinde toplanır.</p>
+      <p>Renk yalnızca bir anlam taşıdığında kullanılır. Kartlar siyah, beyaz ve gridir; yük arttıkça grafik sarıya, turuncuya ve kırmızıya döner; pile giren şarj yeşil görünür.</p>
+
+      <h3>Küçük araçlar</h3>
+      <p>Araçların hepsi isteğe bağlıdır; Ayarlar › Özellikler'den tek tek açıp kapatabilirsiniz. Zula ve Pano geçmişi kapalı başlar.</p>
+      <ul>
+        <li><strong>Zula.</strong> Adlandırdığınız zulalarda (İş, Okul gibi) dosya, metin ve bağlantı biriktirin. Dosyaları çentiğe sürükleyip bir zulanın üzerine bırakırsınız, sonra yine sürükleyerek çıkarırsınız. Dosyalar kopyalanmaz, yer imiyle hatırlanır; Finder'da taşısanız ya da adını değiştirseniz bile bulunur. Ana Zula her zaman vardır.</li>
+        <li><strong>Pano geçmişi.</strong> Kopyaladıklarınız (metin, bağlantı, zengin metin, görsel ve dosya) en yenisi başta olmak üzere saklanır. Arayabilir, türüne göre süzebilirsiniz. Seçtiğiniz bir kısayol imlecin yanında bir panel açar: yazarak arayın, ⌘1 ile ⌘5 arasındaki tuşlarla türü seçin, Return ile geri kopyalayın. Parola yöneticilerinin gizli olarak işaretlediği kopyalar hiç saklanmaz.</li>
+        <li><strong>Sıcaklık ve fanlar.</strong> CPU, GPU, bellek ve pil sıcaklıklarını gösterir; Mac ısındığında nedenini düz sözlerle söyler. Isı uyarısı yalnızca ısı olağan dışı olduğunda görünür. Fanları tek bir kaydırıcıyla elle de ayarlayabilirsiniz; Sysbar kapandığında, çöktüğünde ya da Mac uyuduğunda fanlar otomatiğe döner. Fan denetimi, macOS'un bir kez onaylamanızı istediği küçük bir yardımcı kullanır.</li>
+        <li><strong>Uyanık tut.</strong> Mac'i kapak kapalıyken bile uyanık tutar: 1 saat, 4 saat, belirlediğiniz saate kadar, siz kapatana kadar, şarj aleti takılıyken ya da seçtiğiniz bir uygulama açık kaldıkça. Süre dolunca ya da pil azalınca kendiliğinden kapanır ve nedenini söyler. İsterseniz Boştayken fareyi oynat seçeneğiyle sohbet uygulamalarının sizi "uzakta" göstermesini de önleyebilirsiniz; bunun için Erişilebilirlik izni yalnızca o seçeneği açtığınızda istenir. Ayrıntılar için İngilizce <a href="/keep-awake/">Keep awake rehberine</a> bakın.</li>
+      </ul>
+
+      <h3>Uzak cihazlar: sunucularınız, SSH ile</h3>
+      <p>Bir Linux sunucusunu ya da başka bir Mac'i Ayarlar › Cihazlar'dan ekleyin; Bu Mac'in yanında kendi sekmesini alır. CPU, bellek, yük ortalaması, ağ, disk ve varsa NVIDIA GPU ile en çok çalışan işlemleri gösterir. Her örnekte <code>ssh</code> üzerinden küçük, salt okunur bir betik gönderilir; sunucuya hiçbir şey kurulmaz. Sysbar kendi ssh anahtarlarınızı ya da ssh-agent'ı kullanır, parola istemez ve saklamaz, bilinmeyen bir ana makine anahtarını da kendiliğinden kabul etmez.</p>
+    </section>
+
+    <section id="gizlilik">
+      <h2>Gizli ve hafif</h2>
+      <p>Hesap ve analitik yoktur. Sizin kurduğunuz SSH oturumları dışında Sysbar'ın tek isteği, GitHub'da günde bir kez yeni sürüm denetlemesidir; bunu kapatabilirsiniz. Mac'iniz hakkında hiçbir şey gönderilmez. Zula ve pano geçmişi bu Mac'te, yalnızca sizin hesabınızın okuyabildiği klasörlerde durur.</p>
+      <p>Menü çubuğunda ya da çentiğin yanında beklerken bir CPU çekirdeğinin %1'inden azını ve yaklaşık 20 MB bellek kullanır; panel bir kez açıldıktan sonra bellek kullanımı yaklaşık 35 MB'de durur. Mac ya da ekranları uyurken örnekleme yapmaz.</p>
+      <p>Sysbar bir Developer ID ile imzalıdır ve Apple tarafından notarize edilmiştir. Güncellemeler yalnızca aynı geliştirici tarafından imzalanmışsa kurulur.</p>
+    </section>
+
+    <section>
+      <h2>13 dil</h2>
+      <p>Sysbar sistem dilinizi izler; isterseniz Ayarlar › Genel'den başka bir dil seçebilirsiniz. Diller: English, Türkçe, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Русский, 日本語, 한국어, 简体中文 ve العربية.</p>
+    </section>
+
+    <section id="kurulum">
+      <h2>Kurulum</h2>
+      <ul>
+        <li><strong>Gereksinimler.</strong> Apple silicon işlemcili (M1 veya daha yenisi) bir Mac'te macOS 14 Sonoma ya da sonrası. Intel işlemcili Mac'ler desteklenmez.</li>
+        <li><strong>Homebrew.</strong> Terminal'de tek komut: <code>brew install --cask atanur/sysbar/sysbar</code></li>
+        <li><strong>Doğrudan indirme.</strong> <a href="https://github.com/Atanur/sysbar/releases/latest">GitHub'dan son sürümü indirin</a>, zip dosyasını açın ve Sysbar'ı Uygulamalar klasörüne sürükleyin.</li>
+        <li><strong>İlk açılış.</strong> Sysbar menü çubuğunda başlar. Ayarlar › Genel, onu çentiğin çevresine taşır ve Oturum açılışında başlat seçeneğini açar.</li>
+        <li><strong>Güncellemeler.</strong> Sysbar günde bir kez GitHub'a bakar ve yeni sürümü uygulamanın içinde önerir. Yalnızca aynı geliştiricinin imzaladığı sürümleri kurar.</li>
+      </ul>
+      <p>Sysbar Mac App Store'da yoktur, çünkü güç verilerini App Store'un izin vermediği bir sistem arayüzünden okur. Kaynak koddan derlemek isterseniz <a href="https://github.com/Atanur/sysbar">GitHub deposuna</a> bakın.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Sık sorulanlar</h2>
+      <details class="q"><summary>Sysbar ücretsiz mi?</summary>
+        <div><p>Evet. Sysbar, MIT lisansıyla ücretsiz ve açık kaynaktır; hesap, reklam ya da uygulama içi satın alma yoktur.</p></div></details>
+      <details class="q"><summary>Intel işlemcili Mac'lerde çalışır mı?</summary>
+        <div><p>Hayır. Sysbar, Apple silicon işlemcili (M1 veya daha yeni) Mac'lerde macOS 14 Sonoma ve sonrasını gerektirir.</p></div></details>
+      <details class="q"><summary>Sysbar veri gönderiyor mu?</summary>
+        <div><p>Hayır. Hesap ve analitik yoktur. Kendi kurduğunuz SSH oturumları dışındaki tek isteği, GitHub'da günde bir kez yeni sürüm denetlemesidir; bunu kapatabilirsiniz. Mac'iniz hakkında hiçbir şey gönderilmez.</p></div></details>
+      <details class="q"><summary>Sunucularımı izleyebilir mi?</summary>
+        <div><p>Evet. Bir Linux sunucusunu ya da başka bir Mac'i SSH ile ekleyin; Sysbar kendi anahtarlarınızı ya da ssh-agent'ı kullanır. CPU, bellek, yük, ağ, disk ve NVIDIA GPU değerlerini görürsünüz. Sunucuya hiçbir şey kurulmaz.</p></div></details>
+      <details class="q"><summary>Sysbar neden Mac App Store'da yok?</summary>
+        <div><p>Güç verilerini, App Store'un izin vermediği bir sistem arayüzünden okuduğu için.</p></div></details>
+    </section>
+  </div>

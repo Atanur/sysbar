@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A system monitor for the MacBook notch — Sysbar</title>
+<meta name="description" content="Put the MacBook notch to use: Sysbar shows readings and tool icons in two ears beside it and opens a panel from under it. Free, open source, macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/notch/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/notch/">
+<meta property="og:title" content="A system monitor for the MacBook notch — Sysbar">
+<meta property="og:description" content="Put the MacBook notch to use: Sysbar shows readings and tool icons in two ears beside it and opens a panel from under it. Free, open source, macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A system monitor for the MacBook notch — Sysbar">
+<meta name="twitter:description" content="Put the MacBook notch to use: Sysbar shows readings and tool icons in two ears beside it and opens a panel from under it. Free, open source, macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/notch/",
+   "url": "https://sysbar.atanur.dev/notch/",
+   "name": "A system monitor for the MacBook notch — Sysbar",
+   "description": "Put the MacBook notch to use: Sysbar shows readings and tool icons in two ears beside it and opens a panel from under it. Free, open source, macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Around the notch",
+     "item": "https://sysbar.atanur.dev/notch/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is there a Dynamic Island for the Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar gives the Mac's notch a similar job. Readings and tool icons sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. It is a system monitor with a few small tools, free and open source, for macOS 14 or later on Apple silicon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What can I put beside the MacBook notch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your system readings (CPU, GPU, memory, power, disk, network and the battery) on one side, and an icon for each tool you turn on, Stash and Clipboard, on the other. You choose which go in which ear, in what order, and how many readings fit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on an external display or a Mac without a notch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Where there is no notch, Sysbar shows a small glass capsule in the middle of the menu bar that opens into a card, the same way. With the setting for all displays on, each display has its own island."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the notch app get in the way of full-screen video?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It stays out of the way. While a full-screen app is on a display, that display's island is hidden until you move the pointer to the notch or the very top of the screen. You can also set the island to show only while the pointer is on it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I move Sysbar back to the menu bar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open Settings › General › Location and choose Menu bar. The readings go back to the menu bar, and the island at the top of the screen goes away."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Around the notch</span></nav>
+<header class="hero">
+    <p class="eyebrow">Around the notch</p>
+    <h1>Put the MacBook notch to work.</h1>
+    <p class="lead">Sysbar can leave the menu bar and live at the top of the screen. Readings and tool icons sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. On a display without a notch, a small capsule does the same job.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Two ears and a panel</h2>
+      <p>The strip at the top of the screen is black by default and continues the notch, so the notch, the ears and the open panel read as one shape. In the default layout:</p>
+      <ul>
+        <li>the <strong>left ear</strong> shows your readings, with the battery among them when it is shown;</li>
+        <li>the <strong>right ear</strong> holds an icon for each tool that is switched on: Stash and Clipboard;</li>
+        <li>while the heat is out of the ordinary, a <strong>heat-warning glyph</strong> shows first in the right ear, and while keep awake is on, a <strong>keep-awake glyph</strong> does.</li>
+      </ul>
+      <p>The strip never moves. The items in it are tabs: the readings open System, the icons open Stash and Clipboard.</p>
+    </section>
+
+    <section>
+      <h2>A panel that grows from under the notch</h2>
+      <p>Rest the pointer on an item, or click it, and the panel is drawn down from under the strip, on that item's tab. Rest it on the readings and it opens on System. Move away and it closes, or click to keep it open until you click outside it or press <kbd>Esc</kbd>. Click an item again to close the panel.</p>
+      <p>Each page has the height of its own content, so the panel grows or shrinks when you change tab. System has a card with a graph for each metric, the busiest apps, and buttons for temperatures and fans and for keep awake. Right-click the island for Settings and Quit.</p>
+      <p>In Settings › Notch, <strong>Open on</strong> is hover by default, or click only. <strong>Show the island</strong> is always, or only while the pointer is on it, for when you want the top of the screen clear.</p>
+    </section>
+
+    <section>
+      <h2>Arrange the ears</h2>
+      <p>Settings › Notch shows a true-to-scale preview of the top of your screen, closed or open, as you change things.</p>
+      <ul>
+        <li><strong>Left and right of the notch:</strong> put System, Stash and Clipboard in either ear, in the order you like. Drag a row, or use its menu to move it up, down or to the other side.</li>
+        <li><strong>Always or only when open:</strong> an item can show on the closed island, or appear only once the island opens.</li>
+        <li><strong>Readouts shown:</strong> from none to four, as many as fit beside the notch. Which readings, and in what order, is set in Settings › Readouts.</li>
+        <li><strong>Icons:</strong> colored or monochrome, and small, medium or large.</li>
+      </ul>
+      <p>An ear is never wider than the room beside the notch. When its items don't fit, the ones farthest from the notch are left out, and the readings give way first. Every item is also a tab of the open panel, so none can be hidden for good. To remove a tool, turn it off on its own page in Settings › Features.</p>
+    </section>
+
+    <section>
+      <h2>Which displays, and what background</h2>
+      <p>Settings › Notch › <strong>Show on</strong> chooses the built-in display only (the default), all displays, each with its own island, or the display with the active menu bar. Sysbar measures the notch from the display each time, so it fits every model and scaling.</p>
+      <p>A display without a notch, such as an external display, a Mac without a notch, or a MacBook with its lid closed, gets a small glass capsule in the middle of the menu bar. It opens into a card that grows beneath it.</p>
+      <p>The <strong>background</strong> is automatic by default: black around the notch, glass on a display without one. You can also pick black, which always uses the dark look, or glass, which follows the system's light or dark look.</p>
+    </section>
+
+    <section>
+      <h2>Out of the way in full screen</h2>
+      <p>While a full-screen app, such as a video or a game, is on a display, that display's island is hidden. Move the pointer onto the notch, or to the very top of the screen above it, and it comes back until the pointer leaves. Each display is judged on its own.</p>
+    </section>
+
+    <section>
+      <h2>Switch between the notch and the menu bar</h2>
+      <p>Sysbar starts in the menu bar. To move it around the notch, open Settings › General › Location and choose Notch. On a Mac without a notch the choice reads Top of screen. Sysbar then leaves the menu bar. Choose Menu bar to put it back whenever you like.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a Dynamic Island for the Mac?</summary>
+        <div><p>Sysbar gives the Mac's notch a similar job. Readings and tool icons sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. It is a system monitor with a few small tools, free and open source, for macOS 14 or later on Apple silicon.</p></div></details>
+      <details class="q"><summary>What can I put beside the MacBook notch?</summary>
+        <div><p>Your system readings (CPU, GPU, memory, power, disk, network and the battery) on one side, and an icon for each tool you turn on, Stash and Clipboard, on the other. You choose which go in which ear, in what order, and how many readings fit.</p></div></details>
+      <details class="q"><summary>Does it work on an external display or a Mac without a notch?</summary>
+        <div><p>Yes. Where there is no notch, Sysbar shows a small glass capsule in the middle of the menu bar that opens into a card, the same way. With the setting for all displays on, each display has its own island.</p></div></details>
+      <details class="q"><summary>Does the notch app get in the way of full-screen video?</summary>
+        <div><p>It stays out of the way. While a full-screen app is on a display, that display's island is hidden until you move the pointer to the notch or the very top of the screen. You can also set the island to show only while the pointer is on it.</p></div></details>
+      <details class="q"><summary>How do I move Sysbar back to the menu bar?</summary>
+        <div><p>Open Settings › General › Location and choose Menu bar. The readings go back to the menu bar, and the island at the top of the screen goes away.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac file shelf: stash files, text and links — Sysbar</title>
+<meta name="description" content="A free, open-source file shelf for Mac. Drag files to the notch, drop them on a named stash, drag them out later. Files are followed, not copied. macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/stash/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/stash/">
+<meta property="og:title" content="Mac file shelf: stash files, text and links — Sysbar">
+<meta property="og:description" content="A free, open-source file shelf for Mac. Drag files to the notch, drop them on a named stash, drag them out later. Files are followed, not copied. macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac file shelf: stash files, text and links — Sysbar">
+<meta name="twitter:description" content="A free, open-source file shelf for Mac. Drag files to the notch, drop them on a named stash, drag them out later. Files are followed, not copied. macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/stash/",
+   "url": "https://sysbar.atanur.dev/stash/",
+   "name": "Mac file shelf: stash files, text and links — Sysbar",
+   "description": "A free, open-source file shelf for Mac. Drag files to the notch, drop them on a named stash, drag them out later. Files are followed, not copied. macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Stash",
+     "item": "https://sysbar.atanur.dev/stash/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is there a free file shelf for Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Sysbar's Stash is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Features › Stash."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I drag files to the notch on a Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Turn on Stash, and put Sysbar around the notch in Settings › General › Location. Then drag files toward the notch. It opens downward into a picker with one tile per stash, and you drop the files on the one you want."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a stash copy or move my files?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Neither. A stash remembers where each file is, so the file stays where it was, and Sysbar follows it if you move or rename it in Finder."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on a Mac or display without a notch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. On a display without a notch, such as an external one, a small glass capsule in the middle of the menu bar does the same job. If Sysbar lives in the menu bar, shaking the pointer or holding a modifier key while you drag opens the Stash tab of its popover."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to my files when I delete a stash?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar asks first if the stash holds items. By default its items move to Main, and you can choose in Settings to delete them with it. The files themselves are never touched."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Stash</span></nav>
+<header class="hero">
+    <p class="eyebrow">Stash</p>
+    <h1>A file shelf at the top of your Mac's screen.</h1>
+    <p class="lead">Stash holds files, text and links while you move between apps. Drag files to the notch, drop them on a stash you named, and drag them out again when you need them. Nothing is copied: Sysbar remembers where each file is. It is free and open source, and it is off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Named stashes, each with a colour</h2>
+      <p>A stash is a named place for things you want close at hand: Work, School, Project. There is always a <strong>Main</strong> stash, which cannot be renamed or deleted. Add as many others as you like, and each gets its own colour from a fixed palette, so you can tell them apart by colour as well as by name.</p>
+      <p>Turn Stash on in Settings › Features › Stash and Sysbar's panel gets a Stash tab. A tab bar along its top has one tab per stash, with its colour, name and number of items, and a <strong>New Stash</strong> tab at the end. Choose a tab to see what is in that stash, or drop files on it to add them. Double-click a stash, or use its menu, to rename it, change its colour or delete it. Two stashes cannot share a name.</p>
+    </section>
+
+    <section>
+      <h2>Files are followed, not copied</h2>
+      <p>A file in a stash is remembered by where it is. If you move or rename it in Finder, Sysbar still finds it. If it is gone, the item says <strong>File not found</strong>. Text and links go into a stash too, from the clipboard.</p>
+      <p>Each item can be:</p>
+      <ul>
+        <li><strong>dragged out</strong> into any other app, and it stays in the stash;</li>
+        <li><strong>opened</strong>, or previewed with Quick Look, or shown in Finder;</li>
+        <li><strong>moved</strong> to another stash from its Move to menu;</li>
+        <li><strong>removed</strong>.</li>
+      </ul>
+      <p>A double-click opens a link or copies text back to the clipboard.</p>
+    </section>
+
+    <section>
+      <h2>Pick a stash while you drag</h2>
+      <p>Stashes live in Sysbar's island or panel, not in windows of their own, so nothing else appears on your desktop. Start dragging files, then do any one of these:</p>
+      <ul>
+        <li><strong>drag them over the notch</strong>, and the island opens downward into a picker;</li>
+        <li><strong>shake the pointer</strong> during the drag;</li>
+        <li><strong>hold a modifier key</strong>, <kbd>⇧</kbd> by default (Shift, Option, Control or Command).</li>
+      </ul>
+      <p>The picker shows one coloured tile per stash, plus New Stash. Drop the files on a tile and they are filed there. Dropping on New Stash makes a stash with the next free name, adds the files and brings up the Stash tab so you can name it. With Sysbar in the menu bar rather than around the notch, shaking or the modifier key opens the Stash tab of the popover instead.</p>
+      <p>In Settings › Features › Stash you can set how sensitive the shake is, which key opens the picker, whether dragging over the island opens it, and which apps never bring it up. Shaking and the modifier key read mouse events only, so Stash needs no permission.</p>
+    </section>
+
+    <section>
+      <h2>Keyboard shortcuts</h2>
+      <p>Record two global shortcuts under Settings › Features › Stash › Keyboard shortcuts:</p>
+      <ul>
+        <li><strong>New Stash</strong> makes one and brings up its tab with the name ready to type;</li>
+        <li><strong>Add Clipboard to Stash</strong> puts the files or text you just copied in a stash: the one that last took something, Main, or one you name in Settings.</li>
+      </ul>
+      <p>Add Clipboard to Stash reads the clipboard itself, so it works even with clipboard history off.</p>
+    </section>
+
+    <section>
+      <h2>Where stashes are kept</h2>
+      <p>Stashes are saved in <code>~/Library/Application Support/Sysbar/Stashes</code>, in a folder only your account can read. You can keep them in another folder under Storage in the same settings page. Turning Stash off, or resetting Settings, does not delete them.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free file shelf for Mac?</summary>
+        <div><p>Yes. Sysbar's Stash is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Features › Stash.</p></div></details>
+      <details class="q"><summary>How do I drag files to the notch on a Mac?</summary>
+        <div><p>Turn on Stash, and put Sysbar around the notch in Settings › General › Location. Then drag files toward the notch. It opens downward into a picker with one tile per stash, and you drop the files on the one you want.</p></div></details>
+      <details class="q"><summary>Does a stash copy or move my files?</summary>
+        <div><p>Neither. A stash remembers where each file is, so the file stays where it was, and Sysbar follows it if you move or rename it in Finder.</p></div></details>
+      <details class="q"><summary>Does it work on a Mac or display without a notch?</summary>
+        <div><p>Yes. On a display without a notch, such as an external one, a small glass capsule in the middle of the menu bar does the same job. If Sysbar lives in the menu bar, shaking the pointer or holding a modifier key while you drag opens the Stash tab of its popover.</p></div></details>
+      <details class="q"><summary>What happens to my files when I delete a stash?</summary>
+        <div><p>Sysbar asks first if the stash holds items. By default its items move to Main, and you can choose in Settings to delete them with it. The files themselves are never touched.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

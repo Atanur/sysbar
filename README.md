@@ -19,6 +19,10 @@
   <a href="CHANGELOG.md">What's new</a>
 </p>
 
+<p align="center">
+  <img src="docs/assets/shots/panel.png" width="366" alt="Sysbar's panel: cards for CPU, GPU, memory, power, disk and network, each with a graph">
+</p>
+
 ---
 
 ## Why Sysbar
@@ -176,7 +180,7 @@ Diagnostic flags, handy when checking a new Mac or server:
 
 ## Website
 
-[sysbar.atanur.dev](https://sysbar.atanur.dev) is the single page in `docs/`, served by Cloudflare. Its "What's new" section, between the `changelog:start` and `changelog:end` comments, is written by `scripts/changelog.py site`; edit CHANGELOG.md rather than the page. `wrangler.jsonc` deploys it as static assets on that custom domain:
+[sysbar.atanur.dev](https://sysbar.atanur.dev) is `docs/`, served by Cloudflare. The landing page is `docs/index.html`; its "What's new" section, between the `changelog:start` and `changelog:end` comments, is written by `scripts/changelog.py site`, so edit CHANGELOG.md rather than the page. The guide pages (keep awake, clipboard history, the Turkish page and the rest) are HTML fragments in `site/pages/`, which `scripts/pages.py` builds into `docs/` with `site/template.html`, together with `docs/changelog/`, `docs/sitemap.xml` and the guide links in the landing page's footer. Both scripts run as part of a release. `wrangler.jsonc` deploys the folder as static assets on that custom domain:
 
 ```bash
 npx wrangler deploy

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sysbar — Mac のノッチとメニューバーの無料システムモニタ</title>
+<meta name="description" content="Sysbar は、Mac のノッチまたはメニューバーに CPU、メモリ、電力、温度を表示し、SSH でサーバも監視します。無料のオープンソースで、macOS 14 以降に対応しています。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/ja/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/">
+<link rel="alternate" hreflang="ar" href="https://sysbar.atanur.dev/ar/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/">
+<link rel="alternate" hreflang="es" href="https://sysbar.atanur.dev/es/">
+<link rel="alternate" hreflang="fr" href="https://sysbar.atanur.dev/fr/">
+<link rel="alternate" hreflang="it" href="https://sysbar.atanur.dev/it/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://sysbar.atanur.dev/ko/">
+<link rel="alternate" hreflang="nl" href="https://sysbar.atanur.dev/nl/">
+<link rel="alternate" hreflang="pt-BR" href="https://sysbar.atanur.dev/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://sysbar.atanur.dev/ru/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/ja/">
+<meta property="og:title" content="Sysbar — Mac のノッチとメニューバーの無料システムモニタ">
+<meta property="og:description" content="Sysbar は、Mac のノッチまたはメニューバーに CPU、メモリ、電力、温度を表示し、SSH でサーバも監視します。無料のオープンソースで、macOS 14 以降に対応しています。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sysbar — Mac のノッチとメニューバーの無料システムモニタ">
+<meta name="twitter:description" content="Sysbar は、Mac のノッチまたはメニューバーに CPU、メモリ、電力、温度を表示し、SSH でサーバも監視します。無料のオープンソースで、macOS 14 以降に対応しています。">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/ja/",
+   "url": "https://sysbar.atanur.dev/ja/",
+   "name": "Sysbar — Mac のノッチとメニューバーの無料システムモニタ",
+   "description": "Sysbar は、Mac のノッチまたはメニューバーに CPU、メモリ、電力、温度を表示し、SSH でサーバも監視します。無料のオープンソースで、macOS 14 以降に対応しています。",
+   "inLanguage": "ja",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/ja/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Sysbar は無料ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。Sysbar は MIT ライセンスの無料のオープンソースで、アカウント、広告、アプリ内課金はありません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Intel チップの Mac で動作しますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。Sysbar には、macOS 14 Sonoma 以降を搭載した、Apple シリコン（M1 以降）の Mac が必要です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sysbar はデータを送信しますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。アカウントもアナリティクスもありません。ご自身で設定した SSH セッションを除くと、通信は GitHub で 1 日に 1 回、新しいバージョンを確認するだけで、これはオフにできます。Mac に関する情報は何も送信されません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "サーバを監視できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。Linux サーバや別の Mac を SSH で追加してください。Sysbar はご自身の鍵または ssh-agent を使います。CPU、メモリ、負荷、ネットワーク、ディスク、NVIDIA GPU の数値を確認できます。サーバには何もインストールしません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sysbar が Mac App Store にないのはなぜですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "電力のデータを、App Store が許可していないシステムインターフェースから読み取るためです。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <nav class="nav" aria-label="メインメニュー">
+    <a class="brand" href="/ja/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/ja/#features">機能</a>
+      <a href="/changelog/">新機能</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/ja/#install">インストール</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/ja/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">日本語</span></nav>
+<header class="hero">
+    <p class="eyebrow">macOS 用 Sysbar</p>
+    <h1>Mac の動作状況が見えます。</h1>
+    <p class="lead">Sysbar は、ノッチの周りまたはメニューバーに置いて使う、ネイティブなシステムモニタです。CPU、GPU、メモリ、電力、ディスク、ネットワーク、温度を表示し、必要なら SSH 経由でサーバも監視します。無料で、ソースコードも MIT ライセンスで公開されています。</p>
+  </header>
+
+  <div class="body">
+    <section id="features">
+      <h2>機能</h2>
+      <p>Sysbar の中心はシステムの数値です。その上に、必要な分だけ有効にできる小さな機能がいくつかあります。</p>
+
+      <h3>メニューバーに置くか、ノッチの周りに置くか</h3>
+      <p>Sysbar は最初、メニューバーで起動します。「設定 › 一般 › 場所」で「ノッチ」を選ぶと、ノッチの周りに移ります。数値はノッチの両側に並び、機能ごとのアイコンも並びます。どれかにポインタを置いたままにすると、その下にパネルが開き、ノッチと一体の黒い形になります。ノッチのないディスプレイ（外部ディスプレイなど）では、メニューバーの中央にある小さなガラス状のカプセルが同じ役目を果たします。フルスクリーンのアプリの邪魔はしません。ポインタが画面の上端に届くまで、Sysbar は非表示になります。</p>
+      <p>メニューバーでは、それぞれの値が細いレベルバーと固定幅の数字で表示されるため、3% から 100% の間で何も動きません。CPU、GPU、メモリ、電力、ディスク、ネットワークから好きなものを選び、ドラッグして並べ替えられます（設定 › 表示項目）。表示は、バーと数値、バーのみ、数値のみの 3 種類です。クリックするとパネルが開きます。</p>
+
+      <h3>システムの数値</h3>
+      <p>パネルには、CPU、GPU、メモリ、電力、ディスク、ネットワークのカードが 1 枚ずつあり、それぞれにリアルタイムのグラフが付いています。グラフは直近 150 サンプルを保持します。最も速い更新頻度では 15 秒分、標準の設定では 5 分分です。カードをクリックすると、アクティビティモニタの該当するタブが開きます（電力はバッテリー設定）。カードの下の「上位のアプリ」の表には、アプリごとの CPU、メモリ、GPU、ネットワーク、推定エネルギーが表示されます。ヘルパープロセスは、それぞれのアプリにまとめられます。</p>
+      <p>色は意味があるときだけ使います。カードは黒、白、グレーです。負荷が上がるとグラフは黄色、オレンジ、赤に変わり、バッテリーに入る充電は緑で表示されます。</p>
+
+      <h3>小さな機能</h3>
+      <p>どの機能も任意で、「設定 › 機能」で 1 つずつオン／オフできます。「スタッシュ」と「クリップボード履歴」は、最初はオフです。</p>
+      <ul>
+        <li><strong>スタッシュ。</strong>「仕事」や「学校」のように名前を付けたスタッシュに、ファイル、テキスト、リンクをためておけます。ファイルはノッチにドラッグしてスタッシュの上にドロップし、取り出すときはもう一度ドラッグします。ファイルはコピーされず、ブックマークで記憶されるため、Finder で移動したり名前を変えたりしても見つかります。「メイン」のスタッシュは常にあります。</li>
+        <li><strong>クリップボード履歴。</strong>コピーしたもの（テキスト、リンク、リッチテキスト、画像、ファイル）が、新しい順に保存されます。検索したり、種類で絞り込んだりできます。自分で決めたショートカットを押すと、ポインタの横にパネルが開きます。入力して検索し、⌘1 から ⌘5 までのキーで種類を選び、Return キーでコピーし直せます。パスワードマネージャが非表示とマークしたコピーは、保存されません。</li>
+        <li><strong>温度とファン。</strong>CPU、GPU、メモリ、バッテリーの温度を表示し、Mac が温かくなると、その理由を平易な言葉で伝えます。高温の警告は、熱が通常とは異なるときだけ表示されます。ファンは 1 本のスライダーで手動設定もできます。Sysbar を終了したとき、Sysbar がクラッシュしたとき、Mac がスリープしたときは、ファンは自動に戻ります。ファンの制御には、macOS が一度だけ承認を求める小さなヘルパーを使います。</li>
+        <li><strong>スリープさせない。</strong>蓋を閉じていても Mac をスリープさせません。1時間、4時間、指定した時刻まで、オフにするまで、充電器をつないでいる間、選んだアプリが開いている間から選べます。時間が来るかバッテリーが少なくなると自動的に終了し、その理由を表示します。「アイドル時にマウスを動かす」をオンにすると、チャットアプリで「離席中」と表示されるのを防げます。この設定をオンにしたときに限り、アクセシビリティの許可を求めます。詳しくは、英語の<a href="/keep-awake/">Keep awake のガイド</a>をご覧ください。</li>
+      </ul>
+
+      <h3>リモートデバイス: SSH でサーバを監視</h3>
+      <p>Linux サーバや別の Mac を「設定 › デバイス」から追加すると、「この Mac」の隣に専用のタブができます。CPU、メモリ、ロードアベレージ、ネットワーク、ディスク、（あれば）NVIDIA GPU と、負荷の高いプロセスを表示します。サンプルのたびに、読み取り専用の小さなスクリプトを <code>ssh</code> で送るだけで、サーバには何もインストールしません。Sysbar はご自身の ssh 鍵または ssh-agent を使い、パスワードの入力を求めることも保存することもなく、未知のホスト鍵を自動で受け入れることもありません。</p>
+    </section>
+
+    <section id="privacy">
+      <h2>プライバシーと軽さ</h2>
+      <p>アカウントもアナリティクスもありません。ご自身で設定した SSH セッションを除くと、Sysbar の通信は、GitHub で 1 日に 1 回、新しいバージョンを確認するだけで、これはオフにできます。Mac に関する情報は何も送信されません。スタッシュとクリップボード履歴は、この Mac の中の、ご自身のアカウントだけが読めるフォルダに保存されます。</p>
+      <p>メニューバーまたはノッチの横で待機している間は、CPU の 1 コアの 1% 未満と約 20 MB のメモリしか使いません。パネルを一度開くと、メモリ使用量は約 35 MB で落ち着きます。Mac やディスプレイがスリープしている間は、サンプリングしません。</p>
+      <p>Sysbar は Developer ID で署名され、Apple の公証を受けています。アップデートは、同じ開発者が署名したものだけがインストールされます。</p>
+    </section>
+
+    <section>
+      <h2>13 言語に対応</h2>
+      <p>Sysbar はシステムの言語に従います。別の言語を使いたいときは、「設定 › 一般」で選べます。対応言語: English、Türkçe、Deutsch、Français、Español、Italiano、Português (Brasil)、Nederlands、Русский、日本語、한국어、简体中文、العربية。</p>
+    </section>
+
+    <section id="install">
+      <h2>インストール</h2>
+      <ul>
+        <li><strong>動作環境。</strong>macOS 14 Sonoma 以降を搭載した、Apple シリコン（M1 以降）の Mac が必要です。Intel チップの Mac には対応していません。</li>
+        <li><strong>Homebrew。</strong>ターミナルで次のコマンドを 1 つ実行します: <code>brew install --cask atanur/sysbar/sysbar</code></li>
+        <li><strong>直接ダウンロード。</strong><a href="https://github.com/Atanur/sysbar/releases/latest">GitHub から最新版をダウンロード</a>し、zip ファイルを展開して、Sysbar を「アプリケーション」フォルダにドラッグします。</li>
+        <li><strong>初回の起動。</strong>Sysbar はメニューバーで起動します。「設定 › 一般」で、ノッチの周りに移したり、「ログイン時に起動」をオンにしたりできます。</li>
+        <li><strong>アップデート。</strong>Sysbar は 1 日に 1 回 GitHub を確認し、新しいバージョンをアプリの中でお知らせします。同じ開発者が署名したバージョンだけをインストールします。</li>
+      </ul>
+      <p>Sysbar は Mac App Store にはありません。電力のデータを、App Store が許可していないシステムインターフェースから読み取るためです。ソースコードからビルドしたい場合は、<a href="https://github.com/Atanur/sysbar">GitHub のリポジトリ</a>をご覧ください。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details class="q"><summary>Sysbar は無料ですか？</summary>
+        <div><p>はい。Sysbar は MIT ライセンスの無料のオープンソースで、アカウント、広告、アプリ内課金はありません。</p></div></details>
+      <details class="q"><summary>Intel チップの Mac で動作しますか？</summary>
+        <div><p>いいえ。Sysbar には、macOS 14 Sonoma 以降を搭載した、Apple シリコン（M1 以降）の Mac が必要です。</p></div></details>
+      <details class="q"><summary>Sysbar はデータを送信しますか？</summary>
+        <div><p>いいえ。アカウントもアナリティクスもありません。ご自身で設定した SSH セッションを除くと、通信は GitHub で 1 日に 1 回、新しいバージョンを確認するだけで、これはオフにできます。Mac に関する情報は何も送信されません。</p></div></details>
+      <details class="q"><summary>サーバを監視できますか？</summary>
+        <div><p>はい。Linux サーバや別の Mac を SSH で追加してください。Sysbar はご自身の鍵または ssh-agent を使います。CPU、メモリ、負荷、ネットワーク、ディスク、NVIDIA GPU の数値を確認できます。サーバには何もインストールしません。</p></div></details>
+      <details class="q"><summary>Sysbar が Mac App Store にないのはなぜですか？</summary>
+        <div><p>電力のデータを、App Store が許可していないシステムインターフェースから読み取るためです。</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar を入手</h2>
+    <p>無料のオープンソースで、Apple シリコンを搭載した Mac の macOS 14 以降に対応しています。Homebrew でインストールするか、アプリをダウンロードしてください。</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">macOS 用をダウンロード</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" aria-label="サイト">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Mac のノッチとメニューバーのための、ネイティブなシステムモニタ。</p>
+    </div>
+    <nav class="foot-nav" aria-label="フッター">
+      <div>
+        <h2>ガイド（英語）</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>プロジェクト</h2>
+        <ul>
+          <li><a href="/changelog/">リリースノート</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub のソースコード</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">アクセシビリティ</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT ライセンス</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><span aria-current="page" lang="ja">日本語</span><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

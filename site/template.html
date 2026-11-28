@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{{url}}">
+{{alternates}}<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v={{css_version}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="{{url}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:locale" content="{{og_locale}}">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{{jsonld}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">{{t_skip}}</a>
+<header class="top">
+  <nav class="nav" aria-label="{{t_main}}">
+    <a class="brand" href="{{home}}"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="{{features_href}}">{{t_features}}</a>
+      <a href="/changelog/">{{t_whats_new}}</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="{{install_href}}">{{t_install}}</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="{{t_breadcrumb}}"><a href="{{home}}">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">{{crumb}}</span></nav>
+{{content}}
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">{{t_get_title}}</h2>
+    <p>{{t_get_text}}</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">{{t_download}}</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+{{related}}
+</main>
+
+<footer class="foot" aria-label="{{t_site}}">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">{{t_tagline}}</p>
+    </div>
+    <nav class="foot-nav" aria-label="{{t_footer}}">
+      <div>
+        <h2>{{t_guides}}</h2>
+        <ul>
+{{guide_links}}
+        </ul>
+      </div>
+      <div>
+        <h2>{{t_project}}</h2>
+        <ul>
+          <li><a href="/changelog/">{{t_changelog}}</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">{{t_source}}</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">{{t_accessibility}}</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">{{t_license}}</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs">{{languages}}</p></div>
+</footer>
+</body>
+</html>

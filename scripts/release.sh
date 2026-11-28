@@ -57,6 +57,7 @@ fi
 NOTES="build/notes-$VERSION.md"
 ./scripts/changelog.py notes "$VERSION" > "$NOTES"
 ./scripts/changelog.py site
+./scripts/pages.py
 
 SHA256="$(shasum -a 256 "$ZIP" | awk '{print $1}')"
 mkdir -p packaging/homebrew/Casks
@@ -70,11 +71,11 @@ Release $VERSION is ready (nothing has been published):
   sha256 $SHA256
   packaging/homebrew/Casks/sysbar.rb
   $NOTES
-  docs/index.html (What's new)
+  docs/index.html (What's new) and docs/changelog/
 
 To publish:
   1. Commit the version bump and tag it:
-       git commit -m "chore: release $VERSION" Resources/Info.plist packaging/homebrew/Casks/sysbar.rb docs/index.html && git tag v$VERSION && git push --follow-tags
+       git commit -m "chore: release $VERSION" Resources/Info.plist packaging/homebrew/Casks/sysbar.rb docs && git tag v$VERSION && git push --follow-tags
   2. Create the GitHub release with the zip and the notes from CHANGELOG.md:
        gh release create v$VERSION "$ZIP" --title "Sysbar $VERSION" --notes-file "$NOTES"
   3. Copy the cask into your tap (github.com/$OWNER/homebrew-sysbar, folder Casks/) and push it.

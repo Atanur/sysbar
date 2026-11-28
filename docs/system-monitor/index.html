@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Mac menu bar system monitor — Sysbar</title>
+<meta name="description" content="A free, open-source system monitor for the Mac menu bar: CPU, GPU, memory, power, disk and network, with graphs and the busiest apps. For macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/system-monitor/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/system-monitor/">
+<meta property="og:title" content="Free Mac menu bar system monitor — Sysbar">
+<meta property="og:description" content="A free, open-source system monitor for the Mac menu bar: CPU, GPU, memory, power, disk and network, with graphs and the busiest apps. For macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Mac menu bar system monitor — Sysbar">
+<meta name="twitter:description" content="A free, open-source system monitor for the Mac menu bar: CPU, GPU, memory, power, disk and network, with graphs and the busiest apps. For macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/system-monitor/",
+   "url": "https://sysbar.atanur.dev/system-monitor/",
+   "name": "Free Mac menu bar system monitor — Sysbar",
+   "description": "A free, open-source system monitor for the Mac menu bar: CPU, GPU, memory, power, disk and network, with graphs and the busiest apps. For macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Menu bar monitor",
+     "item": "https://sysbar.atanur.dev/system-monitor/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is there a free system monitor for the Mac menu bar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Sysbar is free and open source under the MIT license, with no accounts, ads or in-app purchases. It shows CPU, GPU, memory, power, disk and network in the menu bar, on macOS 14 or later with Apple silicon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I show CPU usage in the Mac menu bar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Install Sysbar, right-click its menu bar item, choose Settings and pick CPU under Readouts. It appears as a thin level bar with a percentage. Settings › Menu Bar chooses bars, values or both."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I see GPU usage in the Mac menu bar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pick GPU in Settings › Readouts and it sits in the menu bar beside the other readouts. Its figure comes from the graphics driver's statistics. The panel gives it a card with a graph, and the Top apps table has a GPU column."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will a system monitor slow my Mac down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar is written in Swift against the system's own counters. At rest it uses under 1% of one core and about 20 MB of memory, and it stops sampling while the Mac sleeps. A faster refresh rate uses more CPU."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on Intel Macs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Sysbar needs macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or newer)."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Menu bar monitor</span></nav>
+<header class="hero">
+    <p class="eyebrow">Menu bar monitor</p>
+    <h1>A system monitor for the Mac menu bar.</h1>
+    <p class="lead">Sysbar shows CPU, GPU, memory, power, disk and network in the menu bar as thin level bars and numbers. Click it for a panel of graphs and the busiest apps. It uses under 1% of one core and about 20 MB of memory while it waits.</p>
+    <figure class="shot">
+      <img src="/assets/shots/panel.png" width="366" height="402" alt="Sysbar's panel on a MacBook Pro: cards for CPU at 27%, GPU at 2%, 12.3 GB of memory in use, 13 W of power while charging, disk and network traffic, each with a graph.">
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Pick the readouts you want</h2>
+      <p>Choose any of these in Settings › Readouts, and drag them into the order you like:</p>
+      <ul>
+        <li><strong>CPU</strong> and <strong>GPU</strong> load;</li>
+        <li><strong>memory</strong> use;</li>
+        <li><strong>power</strong> the Mac draws;</li>
+        <li><strong>disk</strong> and <strong>network</strong> activity.</li>
+      </ul>
+      <p>Each one is a thin level bar and a fixed-width number, such as <code>3%</code>, <code>9.7G</code> or <code>12W</code>, so the menu bar never shifts when a value goes from 3% to 100%.</p>
+      <p>The battery joins them only when it matters. On battery power, its charge appears once it drops to a level you choose: always, 80%, 50% (the default) or 20%. It stays neutral at first, then turns amber and red as the charge runs low.</p>
+    </section>
+
+    <section>
+      <h2>Styles and colors</h2>
+      <p>Settings › Menu Bar has three styles: <strong>bars and values</strong>, <strong>bars only</strong>, which is the smallest, or <strong>values only</strong>. The bars glide to a new level instead of jumping.</p>
+      <p>Turn on colored bars and each bar starts neutral, then turns amber, orange and red as load rises. Turn it off and the bars follow the menu bar's own color. Both adapt to light and dark menu bars.</p>
+    </section>
+
+    <section>
+      <h2>A panel with a card for each metric</h2>
+      <p>Click the readouts and a panel opens with one card per metric. Each card has a graph of its last 150 samples.</p>
+      <ul>
+        <li>Cards are black, white and gray. Color appears only where it means something: a graph turns amber, orange and red as its load rises, and the charge going into the battery is green.</li>
+        <li>Disk, Network and Power draw two lines either side of a zero line: read and write, download and upload, what the Mac uses and what goes into the battery while it charges.</li>
+        <li>The Disk card's corner shows the room left, amber under 15% and red under 5%. The Network card's shows Wi-Fi or Ethernet.</li>
+        <li>Power shows the charge and time left on battery. On the adapter, a bolt sits beside the percentage, green while it charges.</li>
+      </ul>
+      <p>Click a card to open Activity Monitor on the matching tab, or Battery settings for Power. If Activity Monitor is already running, it comes to the front. Settings › Panel lays the cards out in one column or two. Right-click the menu bar item for Settings, Check for updates, About and Quit.</p>
+    </section>
+
+    <section>
+      <h2>The busiest apps</h2>
+      <p>Below the cards, a Top apps table shows CPU, memory, GPU, network and estimated energy for each app. Helper processes fold into their app. CPU is a share of the whole Mac, like the CPU card, so the rows never add up to more than the total. Settings › Panel sets the columns and the number of rows, or hides the table.</p>
+      <p>Per-app figures cover your own user's processes. Energy is macOS's own estimate, so it is lower than the total power. Network counts TCP and UDP sockets and leaves out local loopback traffic, and a VPN can make an app's figure differ from the Network card.</p>
+    </section>
+
+    <section>
+      <h2>Light enough to leave on</h2>
+      <p>At rest, in the menu bar or beside the notch, Sysbar uses under 1% of a single core and about 20 MB of memory. Once the panel has been opened it settles at around 35 MB. It stops sampling while the Mac or its screens sleep.</p>
+      <p>You choose the refresh rate with a slider in Settings › Devices › This Mac, from 0.1 to 5 seconds. The default is 2 seconds. Faster refreshes use more CPU. A graph holds 150 samples, so it covers 15 seconds at the fastest rate and 5 minutes at the default. The apps table refreshes at most once a second.</p>
+    </section>
+
+    <section>
+      <h2>Only what can be measured</h2>
+      <p>CPU, memory, disk and network come from macOS kernel counters. GPU usage comes from the graphics driver's statistics, and total power from the System Management Controller. On current macOS, CPU and memory power can't be read without root, so Sysbar leaves them out rather than guess. Values that are estimates say so.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free system monitor for the Mac menu bar?</summary>
+        <div><p>Yes. Sysbar is free and open source under the MIT license, with no accounts, ads or in-app purchases. It shows CPU, GPU, memory, power, disk and network in the menu bar, on macOS 14 or later with Apple silicon.</p></div></details>
+      <details class="q"><summary>How do I show CPU usage in the Mac menu bar?</summary>
+        <div><p>Install Sysbar, right-click its menu bar item, choose Settings and pick CPU under Readouts. It appears as a thin level bar with a percentage. Settings › Menu Bar chooses bars, values or both.</p></div></details>
+      <details class="q"><summary>How do I see GPU usage in the Mac menu bar?</summary>
+        <div><p>Pick GPU in Settings › Readouts and it sits in the menu bar beside the other readouts. Its figure comes from the graphics driver's statistics. The panel gives it a card with a graph, and the Top apps table has a GPU column.</p></div></details>
+      <details class="q"><summary>Will a system monitor slow my Mac down?</summary>
+        <div><p>Sysbar is written in Swift against the system's own counters. At rest it uses under 1% of one core and about 20 MB of memory, and it stops sampling while the Mac sleeps. A faster refresh rate uses more CPU.</p></div></details>
+      <details class="q"><summary>Does it work on Intel Macs?</summary>
+        <div><p>No. Sysbar needs macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or newer).</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

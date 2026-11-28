@@ -1,0 +1,78 @@
+<!--
+title: Monitor a Linux server from the Mac menu bar — Sysbar
+description: Watch Linux servers and other Macs over SSH from the Mac menu bar or notch: CPU, memory, load, network, disk and NVIDIA GPU. Nothing to install on the server.
+path: /server-monitoring/
+crumb: Servers over SSH
+card: Watch Linux servers and other Macs over SSH, with nothing installed on them.
+order: 30
+-->
+  <header class="hero">
+    <p class="eyebrow">Servers over SSH</p>
+    <h1>Watch your servers from the Mac menu bar.</h1>
+    <p class="lead">Add a Linux server or another Mac and it gets its own tab beside This Mac, with its CPU, memory, load, network and busiest processes. Sysbar reads it over SSH with your own keys, and installs nothing on it.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Nothing to install on the server</h2>
+      <p>For each sample, Sysbar sends a small read-only script to the machine over <code>ssh</code>. The script prints a few numbers and ends. No agent is installed and nothing on the server is changed.</p>
+      <p>The connection uses the <code>ssh</code> already on your Mac:</p>
+      <ul>
+        <li><strong>your ssh keys or ssh-agent</strong>. Sysbar never asks for a password and never stores one;</li>
+        <li><strong>known host keys only</strong>. An unknown host key is never accepted automatically, so you connect once from Terminal first;</li>
+        <li><strong>no retries</strong>. A failed login isn't tried again, so it won't trip fail2ban.</li>
+      </ul>
+      <p>The ssh connection is shared between samples, so reopening the panel does not log in again.</p>
+    </section>
+
+    <section>
+      <h2>What you see</h2>
+      <p>Each device has its own cards, with a graph for each:</p>
+      <ul>
+        <li><strong>CPU</strong> and <strong>memory</strong>;</li>
+        <li><strong>load average</strong>;</li>
+        <li><strong>network</strong>, download and upload;</li>
+        <li><strong>disk</strong> and <strong>NVIDIA GPU</strong>, where the machine reports them;</li>
+        <li>a table of the <strong>busiest processes</strong>.</li>
+      </ul>
+      <p>On a Linux server the table leaves out idle kernel threads. On a remote Mac it lists apps the way Activity Monitor does, with helper processes counted toward their app.</p>
+    </section>
+
+    <section>
+      <h2>Another Mac, with a Power card</h2>
+      <p>A Mac with Remote Login turned on works like a server. It can also show a <strong>Power</strong> card: the watts it draws with a graph and, for a laptop, the charge, the time left, the adapter and what goes into the battery. Hovering splits the draw into CPU, GPU and Neural Engine.</p>
+      <p>The Power card needs passwordless <code>sudo</code> for <code>powermetrics</code> on that Mac. It shows the chip's draw, not the wall's. Turn it on on the device's page in Settings.</p>
+    </section>
+
+    <section>
+      <h2>Find devices instead of typing addresses</h2>
+      <p>In Settings › Devices, the add button offers <strong>Add manually…</strong> and <strong>Find on this network…</strong>. Finding lists the Macs with Remote Login on in your network, and your Macs and Linux machines in Tailscale, each with the commands to connect it already filled in. Sysbar only reads these lists and connects to nothing until you add a device. macOS asks once to allow Sysbar on the local network, and a Tailscale address also works away from this network.</p>
+      <p>The same page has <strong>How to connect a device</strong>: the few commands to run once on a server and on this Mac, each with a copy button. Sysbar runs none of them and never sees your password.</p>
+    </section>
+
+    <section>
+      <h2>Set each device up on its own</h2>
+      <p>A device's page in Settings checks it when you open it and shows a green or red dot in the sidebar. There you choose:</p>
+      <ul>
+        <li><strong>its cards</strong>, turned on or off and dragged into any order;</li>
+        <li><strong>its refresh rate</strong>, from 2 to 30 seconds (5 by default);</li>
+        <li><strong>keep monitoring after closing</strong>: off, 1, 5, 15 or 60 minutes, or always (5 minutes by default);</li>
+        <li><strong>its icon</strong>: a server, cloud, NAS, PC or a Mac.</li>
+      </ul>
+      <p>A device is sampled while its tab is shown, and for the keep-monitoring time after the panel closes, so its graphs are still there when you come back. Removing a device only makes Sysbar forget it. Nothing changes on the device.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>How can I monitor a Linux server from my Mac menu bar?</summary>
+        <div><p>Add it in Settings › Devices with its address and your user name. Sysbar connects over SSH with your own key or ssh-agent, and the server gets its own tab beside This Mac with CPU, memory, load average, network, disk and NVIDIA GPU where available, plus its busiest processes.</p></div></details>
+      <details class="q"><summary>Do I need to install an agent on the server?</summary>
+        <div><p>No. Sysbar sends a small read-only script over ssh for each sample. Nothing is installed on the server.</p></div></details>
+      <details class="q"><summary>Does it use passwords or SSH keys?</summary>
+        <div><p>Your ssh keys or ssh-agent. Sysbar never asks for a password and never stores one, and it never accepts an unknown host key on its own, so connect once from Terminal first.</p></div></details>
+      <details class="q"><summary>Can I monitor another Mac remotely?</summary>
+        <div><p>Yes. Turn on Remote Login on that Mac and add it like a server. It can also show a Power card, which needs passwordless sudo for powermetrics on that Mac.</p></div></details>
+      <details class="q"><summary>Does it keep watching after I close the panel?</summary>
+        <div><p>For as long as you choose, per device: off, 1, 5, 15 or 60 minutes, or always. The default is 5 minutes, so the graphs are still there when you come back.</p></div></details>
+    </section>
+  </div>

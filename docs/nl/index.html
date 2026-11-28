@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="nl" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sysbar — gratis, native systeemmonitor voor de Mac</title>
+<meta name="description" content="Sysbar toont CPU, geheugen, vermogen en temperatuur bij de notch of in de menubalk van je Mac en volgt je servers via SSH. Gratis, open source, macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/nl/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/">
+<link rel="alternate" hreflang="ar" href="https://sysbar.atanur.dev/ar/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/">
+<link rel="alternate" hreflang="es" href="https://sysbar.atanur.dev/es/">
+<link rel="alternate" hreflang="fr" href="https://sysbar.atanur.dev/fr/">
+<link rel="alternate" hreflang="it" href="https://sysbar.atanur.dev/it/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/">
+<link rel="alternate" hreflang="ko" href="https://sysbar.atanur.dev/ko/">
+<link rel="alternate" hreflang="nl" href="https://sysbar.atanur.dev/nl/">
+<link rel="alternate" hreflang="pt-BR" href="https://sysbar.atanur.dev/pt-br/">
+<link rel="alternate" hreflang="ru" href="https://sysbar.atanur.dev/ru/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/nl/">
+<meta property="og:title" content="Sysbar — gratis, native systeemmonitor voor de Mac">
+<meta property="og:description" content="Sysbar toont CPU, geheugen, vermogen en temperatuur bij de notch of in de menubalk van je Mac en volgt je servers via SSH. Gratis, open source, macOS 14+.">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sysbar — gratis, native systeemmonitor voor de Mac">
+<meta name="twitter:description" content="Sysbar toont CPU, geheugen, vermogen en temperatuur bij de notch of in de menubalk van je Mac en volgt je servers via SSH. Gratis, open source, macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/nl/",
+   "url": "https://sysbar.atanur.dev/nl/",
+   "name": "Sysbar — gratis, native systeemmonitor voor de Mac",
+   "description": "Sysbar toont CPU, geheugen, vermogen en temperatuur bij de notch of in de menubalk van je Mac en volgt je servers via SSH. Gratis, open source, macOS 14+.",
+   "inLanguage": "nl",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/nl/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Sysbar gratis?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Sysbar is gratis en open source onder de MIT-licentie; er zijn geen accounts, advertenties of in-app-aankopen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Werkt het op Macs met een Intel-processor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nee. Sysbar vereist macOS 14 Sonoma of nieuwer op een Mac met Apple silicon (M1 of nieuwer)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Verstuurt Sysbar gegevens?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nee. Geen accounts en geen analytics. Behalve de SSH-sessies die je zelf instelt, is het enige verzoek een dagelijkse controle op een nieuwe versie bij GitHub, die je kunt uitzetten. Er wordt niets over je Mac verstuurd."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan het mijn servers volgen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Voeg een Linux-server of een andere Mac toe via SSH; Sysbar gebruikt je eigen sleutels of ssh-agent. Je ziet CPU, geheugen, belasting, netwerk, schijf en NVIDIA-GPU. Op de server wordt niets geïnstalleerd."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Waarom staat Sysbar niet in de Mac App Store?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Omdat het vermogensgegevens uitleest via een systeeminterface die de App Store niet toestaat."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="top">
+  <nav class="nav" aria-label="Hoofdmenu">
+    <a class="brand" href="/nl/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/nl/#features">Functies</a>
+      <a href="/changelog/">Wat is er nieuw</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/nl/#install">Installeren</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="/nl/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Nederlands</span></nav>
+<header class="hero">
+    <p class="eyebrow">Sysbar voor macOS</p>
+    <h1>Zie wat je Mac doet.</h1>
+    <p class="lead">Sysbar is een native systeemmonitor die rond de notch of in de menubalk staat. Hij toont CPU, GPU, geheugen, vermogen, schijf, netwerk en temperaturen en volgt desgewenst ook je servers via SSH. Hij is gratis en open source (MIT).</p>
+  </header>
+
+  <div class="body">
+    <section id="features">
+      <h2>Functies</h2>
+      <p>De basis van Sysbar zijn de systeemwaarden. Daarbovenop komen een paar kleine hulpmiddelen, waarvan je er zoveel aanzet als je wilt.</p>
+
+      <h3>In de menubalk of rond de notch</h3>
+      <p>Sysbar start in de menubalk. Kies je in Instellingen › Algemeen › Locatie voor Notch, dan verhuist hij naar de notch: de meetwaarden staan aan beide kanten ervan, met voor elk hulpmiddel een icoon. Laat de aanwijzer op een item rusten en er opent een paneel onder, dat samen met de notch één zwart geheel vormt. Op schermen zonder notch, zoals een extern scherm, doet een kleine glazen capsule midden in de menubalk hetzelfde. Apps op volledig scherm blijven met rust: Sysbar blijft verborgen tot de aanwijzer de bovenkant van het scherm bereikt.</p>
+      <p>In de menubalk is elke waarde een dunne niveaubalk met een getal van vaste breedte, dus er verschuift niets tussen 3% en 100%. Kies uit CPU, GPU, geheugen, vermogen, schijf en netwerk wat je wilt en sleep ze in de gewenste volgorde (Instellingen › Weergaven). Er zijn drie stijlen: balken en waarden, alleen balken, alleen waarden. Met een klik opent het paneel.</p>
+
+      <h3>Systeemwaarden</h3>
+      <p>Het paneel heeft een kaart voor CPU, GPU, geheugen, vermogen, schijf en netwerk, elk met een live grafiek. De grafiek bewaart de laatste 150 metingen: 15 seconden bij de hoogste verversingssnelheid, 5 minuten bij de standaardinstelling. Klik je op een kaart, dan opent het bijbehorende tabblad van Activiteitenweergave (voor vermogen de Batterij-instellingen). Onder de kaarten toont de tabel Belangrijkste apps per app CPU, geheugen, GPU, netwerk en geschat energieverbruik; hulpprocessen worden samengevoegd met hun eigen app.</p>
+      <p>Kleur verschijnt alleen als het iets betekent. De kaarten zijn zwart, wit en grijs; naarmate de belasting stijgt, wordt de grafiek amber, oranje en rood; lading die de batterij in gaat is groen.</p>
+
+      <h3>Kleine hulpmiddelen</h3>
+      <p>Alle hulpmiddelen zijn optioneel; je zet ze een voor een aan of uit via Instellingen › Functies. Bergplaats en Klembordgeschiedenis staan standaard uit.</p>
+      <ul>
+        <li><strong>Bergplaats.</strong> Verzamel bestanden, tekst en links in bergplaatsen waarvan je zelf de naam kiest (bijvoorbeeld Werk of School). Je sleept bestanden naar de notch en laat ze op een bergplaats vallen, en sleept ze later weer naar buiten. Bestanden worden niet gekopieerd: met een bladwijzer wordt onthouden waar ze staan, dus je vindt ze ook terug als je ze in de Finder verplaatst of hernoemt. De bergplaats Hoofd is er altijd.</li>
+        <li><strong>Klembordgeschiedenis.</strong> Wat je kopieert (tekst, links, opgemaakte tekst, afbeeldingen en bestanden) wordt bewaard, de nieuwste bovenaan. Je kunt erin zoeken en op soort filteren. Een toetscombinatie naar keuze opent een paneel naast de aanwijzer: typ om te zoeken, kies de soort met ⌘1 tot en met ⌘5 en druk op Return om terug te kopiëren. Wat wachtwoordbeheerders als verborgen markeren, wordt nooit bewaard.</li>
+        <li><strong>Temperatuur en ventilatoren.</strong> Toont de temperaturen van CPU, GPU, geheugen en batterij en zegt in gewone woorden waarom de Mac warm wordt. De hitte-waarschuwing verschijnt alleen als de hitte ongewoon is. De ventilatoren kun je ook met één schuifregelaar handmatig instellen; als Sysbar stopt, crasht of de Mac in slaap valt, gaan ze terug naar automatisch. Voor de ventilatorbediening is een klein hulpprogramma nodig dat macOS je één keer laat goedkeuren.</li>
+        <li><strong>Wakker houden.</strong> Houdt de Mac wakker, ook met gesloten scherm: 1 uur, 4 uur, tot een tijdstip dat je zelf kiest, tot je het uitzet, zolang de oplader is aangesloten of zolang een app die je kiest openstaat. Het schakelt zichzelf uit als de tijd om is of de batterij bijna leeg is, en zegt waarom. Met Muis bewegen bij inactiviteit voorkom je bovendien dat chat-apps je als “afwezig” tonen; de toestemming voor Toegankelijkheid wordt pas gevraagd als je die optie aanzet. Meer uitleg staat in de Engelstalige gids <a href="/keep-awake/">Keep awake</a>.</li>
+      </ul>
+
+      <h3>Externe apparaten: je servers, via SSH</h3>
+      <p>Voeg via Instellingen › Apparaten een Linux-server of een andere Mac toe; die krijgt een eigen tabblad naast Deze Mac. Je ziet CPU, geheugen, gemiddelde belasting, netwerk, schijf en, als die er is, de NVIDIA-GPU, plus de drukste processen. Voor elke meting wordt via <code>ssh</code> een klein, alleen-lezen script verstuurd; op de server wordt niets geïnstalleerd. Sysbar gebruikt je eigen ssh-sleutels of ssh-agent, vraagt nooit om een wachtwoord en slaat er geen op, en accepteert niet uit zichzelf een onbekende hostsleutel.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privé en licht</h2>
+      <p>Geen accounts en geen analytics. Behalve de SSH-sessies die je zelf instelt, is het enige verzoek van Sysbar een dagelijkse controle op een nieuwe versie bij GitHub, die je kunt uitzetten. Er wordt niets over je Mac verstuurd. Bergplaatsen en klembordgeschiedenis blijven op deze Mac, in mappen die alleen jouw account kan lezen.</p>
+      <p>Terwijl het in de menubalk of naast de notch wacht, gebruikt het minder dan 1% van één CPU-kern en ongeveer 20 MB geheugen; zodra het paneel één keer is geopend, blijft het geheugengebruik rond 35 MB hangen. Het meet niet terwijl de Mac of zijn schermen slapen.</p>
+      <p>Sysbar is ondertekend met een Developer ID en genotariseerd door Apple. Updates worden alleen geïnstalleerd als ze door dezelfde ontwikkelaar zijn ondertekend.</p>
+    </section>
+
+    <section>
+      <h2>13 talen</h2>
+      <p>Sysbar volgt de taal van je systeem; als je wilt, kies je in Instellingen › Algemeen een andere taal. Talen: English, Türkçe, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Русский, 日本語, 한국어, 简体中文 en العربية.</p>
+    </section>
+
+    <section id="install">
+      <h2>Installatie</h2>
+      <ul>
+        <li><strong>Vereisten.</strong> macOS 14 Sonoma of nieuwer op een Mac met Apple silicon (M1 of nieuwer). Macs met een Intel-processor worden niet ondersteund.</li>
+        <li><strong>Homebrew.</strong> Eén opdracht in Terminal: <code>brew install --cask atanur/sysbar/sysbar</code></li>
+        <li><strong>Direct downloaden.</strong> <a href="https://github.com/Atanur/sysbar/releases/latest">Download de nieuwste versie van GitHub</a>, pak het zip-bestand uit en sleep Sysbar naar de map Programma's.</li>
+        <li><strong>Eerste keer openen.</strong> Sysbar start in de menubalk. Via Instellingen › Algemeen verplaats je hem naar de notch en zet je Openen bij inloggen aan.</li>
+        <li><strong>Updates.</strong> Sysbar kijkt één keer per dag op GitHub en biedt een nieuwe versie in de app aan. Hij installeert alleen versies die door dezelfde ontwikkelaar zijn ondertekend.</li>
+      </ul>
+      <p>Sysbar staat niet in de Mac App Store, omdat het vermogensgegevens uitleest via een systeeminterface die de App Store niet toestaat. Wil je het zelf uit de broncode bouwen, kijk dan in de <a href="https://github.com/Atanur/sysbar">GitHub-repository</a>.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Veelgestelde vragen</h2>
+      <details class="q"><summary>Is Sysbar gratis?</summary>
+        <div><p>Ja. Sysbar is gratis en open source onder de MIT-licentie; er zijn geen accounts, advertenties of in-app-aankopen.</p></div></details>
+      <details class="q"><summary>Werkt het op Macs met een Intel-processor?</summary>
+        <div><p>Nee. Sysbar vereist macOS 14 Sonoma of nieuwer op een Mac met Apple silicon (M1 of nieuwer).</p></div></details>
+      <details class="q"><summary>Verstuurt Sysbar gegevens?</summary>
+        <div><p>Nee. Geen accounts en geen analytics. Behalve de SSH-sessies die je zelf instelt, is het enige verzoek een dagelijkse controle op een nieuwe versie bij GitHub, die je kunt uitzetten. Er wordt niets over je Mac verstuurd.</p></div></details>
+      <details class="q"><summary>Kan het mijn servers volgen?</summary>
+        <div><p>Ja. Voeg een Linux-server of een andere Mac toe via SSH; Sysbar gebruikt je eigen sleutels of ssh-agent. Je ziet CPU, geheugen, belasting, netwerk, schijf en NVIDIA-GPU. Op de server wordt niets geïnstalleerd.</p></div></details>
+      <details class="q"><summary>Waarom staat Sysbar niet in de Mac App Store?</summary>
+        <div><p>Omdat het vermogensgegevens uitleest via een systeeminterface die de App Store niet toestaat.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar downloaden</h2>
+    <p>Gratis en open source, voor macOS 14 of nieuwer op een Mac met Apple silicon. Installeer het met Homebrew of download de app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Downloaden voor macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Een native systeemmonitor voor de notch en de menubalk van de Mac.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Voettekst">
+      <div>
+        <h2>Gidsen (in het Engels)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Releaseopmerkingen</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Broncode op GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Toegankelijkheid</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT-licentie</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><span aria-current="page" lang="nl">Nederlands</span><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
   scripts/changelog.py draft [VERSION]  prints the feat, fix and perf commits since the last tag, to write the notes from
   scripts/changelog.py check VERSION    fails unless CHANGELOG.md has notes for VERSION
   scripts/changelog.py notes VERSION    prints VERSION's notes as Markdown, for `gh release create --notes-file`
-  scripts/changelog.py site             writes the newest releases into docs/index.html between its changelog markers
+  scripts/changelog.py site             writes every release into docs/index.html between its changelog markers
 
 CHANGELOG.md has a `## 0.5.3 — 2026-10-27` heading per release, newest first, each followed by
 `- ` items written for people who use the app rather than copied from commits.
@@ -22,8 +22,6 @@ SITE = ROOT / "docs" / "index.html"
 START, END = "<!-- changelog:start -->", "<!-- changelog:end -->"
 SOFTWARE_VERSION = re.compile(r'("softwareVersion": ")[^"]*(")')
 HEADING = re.compile(r"^## (\d+\.\d+\.\d+)(?:\s+[—–-]\s+(\d{4}-\d{2}-\d{2}))?\s*$")
-OPEN_RELEASES = 1
-SITE_RELEASES = 8
 USER_FACING = re.compile(r"^(feat|fix|perf)(\(.+\))?!?: ")
 
 
@@ -74,25 +72,41 @@ def inline(text):
     return re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", escaped)
 
 
-def article(version, date, items, expanded):
-    """One release as a disclosure: its version, date and number of changes, and the changes when open."""
-    when = ""
-    if date:
-        shown = datetime.date.fromisoformat(date).strftime("%b %-d, %Y")
-        when = f' <time datetime="{date}">{shown}</time>'
-    count = f'<span class="count">{len(items)} {"change" if len(items) == 1 else "changes"}</span>'
-    rows = "".join(f"<li>{inline(item)}</li>" for item in items)
-    state = " open" if expanded else ""
+def when(date):
+    if not date:
+        return ""
+    shown = datetime.date.fromisoformat(date).strftime("%b %-d, %Y")
+    return f' <time datetime="{date}">{shown}</time>'
+
+
+def node(version, date, items, current):
+    """One release on the website's timeline: a button that shows its notes."""
+    pressed = "true" if current else "false"
     return (
-        f'<details class="release"{state}><summary><h3><span class="version">{version}</span>{when}</h3>{count}</summary>'
-        f"<ul>{rows}</ul></details>"
+        f'<li><button type="button" class="cl-node" data-v="{version}" aria-pressed="{pressed}" aria-controls="cl-notes">'
+        f'<span class="cl-dot" aria-hidden="true"></span><b>{version}</b>{when(date)}</button></li>'
+    )
+
+
+def notes(version, date, items):
+    """One release's notes, which the timeline shows one at a time (all of them without script)."""
+    count = f"{len(items)} {'change' if len(items) == 1 else 'changes'}"
+    rows = "".join(f"<li>{inline(item)}</li>" for item in items)
+    return (
+        f'<article class="release" data-v="{version}"><h3><span class="version">{version}</span>{when(date)}</h3>'
+        f'<p class="count">{count}</p><ul>{rows}</ul></article>'
     )
 
 
 def site():
-    """The newest releases, folded except the first `OPEN_RELEASES`, so the list stays short."""
-    shown = releases()[:SITE_RELEASES]
-    lines = [article(*release, expanded=index < OPEN_RELEASES) for index, release in enumerate(shown)]
+    """Every release: a timeline that winds down the page, newest first, and the notes of the one picked."""
+    shown = releases()
+    timeline = "".join(node(*release, current=index == 0) for index, release in enumerate(shown))
+    lines = [
+        f'<ol class="cl-snake rv" style="--rv-d:200ms" aria-label="Releases, newest first">{timeline}</ol>',
+        '<div class="cl-notes rv" id="cl-notes" style="--rv-d:240ms" aria-live="polite">'
+        + "".join(notes(*release) for release in shown) + "</div>",
+    ]
     page = SITE.read_text(encoding="utf-8")
     if page.count(START) != 1 or page.count(END) != 1:
         sys.exit(f"{SITE.relative_to(ROOT)} needs exactly one {START} and one {END}")

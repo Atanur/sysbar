@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keep your Mac awake with the lid closed — Sysbar</title>
+<meta name="description" content="Keep a MacBook awake with its lid closed, for an hour, until a set time, while charging or while an app runs. Free and open source, for macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/keep-awake/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/keep-awake/">
+<meta property="og:title" content="Keep your Mac awake with the lid closed — Sysbar">
+<meta property="og:description" content="Keep a MacBook awake with its lid closed, for an hour, until a set time, while charging or while an app runs. Free and open source, for macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keep your Mac awake with the lid closed — Sysbar">
+<meta name="twitter:description" content="Keep a MacBook awake with its lid closed, for an hour, until a set time, while charging or while an app runs. Free and open source, for macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/keep-awake/",
+   "url": "https://sysbar.atanur.dev/keep-awake/",
+   "name": "Keep your Mac awake with the lid closed — Sysbar",
+   "description": "Keep a MacBook awake with its lid closed, for an hour, until a set time, while charging or while an app runs. Free and open source, for macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Keep awake",
+     "item": "https://sysbar.atanur.dev/keep-awake/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can a MacBook stay awake with the lid closed without an external display?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. macOS normally sleeps when the lid closes unless a display, keyboard and power are connected. Sysbar keeps it awake with the lid closed on battery or on power, for the time you choose."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it drain my battery?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Keeping awake ends by itself when the battery falls to 20% on battery power, or 10 or 30% if you choose. It can't be set to run the battery flat."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is it different from caffeinate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "caffeinate keeps the Mac from going to sleep while idle, but closing the lid still puts a MacBook to sleep. Sysbar keeps a closed MacBook awake, ends on its own, and lives with the rest of your system readings."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need administrator rights?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only once: macOS asks you to approve Sysbar's helper in System Settings the first time. On a Mac without a lid no helper is needed."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Keep awake</span></nav>
+<header class="hero">
+    <p class="eyebrow">Keep awake</p>
+    <h1>Keep your Mac awake, even with the lid closed.</h1>
+    <p class="lead">Sysbar keeps a MacBook awake with its lid shut, for an hour, until a time you set, while it is charging or for as long as an app stays open. It turns itself off when the time is up or the battery runs low, and tells you why.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>One menu, the time you need</h2>
+      <p>The keep-awake button sits on Sysbar's System page, around the notch or in the menu bar. Its menu turns keeping awake off, or on for:</p>
+      <ul>
+        <li><strong>1 hour</strong> or <strong>4 hours</strong>;</li>
+        <li><strong>until a time you set</strong>, today, or tomorrow if that time has passed;</li>
+        <li><strong>until you turn it off</strong>;</li>
+        <li><strong>while the charger is connected</strong>;</li>
+        <li><strong>while an app stays open</strong>, picked from the apps that are running.</li>
+      </ul>
+      <p>On a laptop this keeps the Mac running with the lid closed, so a download, a build or a call carries on in your bag or on an external display. On a Mac without a lid, such as a Mac mini, Mac Studio or iMac, the same menu keeps it from going to sleep while idle.</p>
+    </section>
+
+    <section>
+      <h2>It never stays on by accident</h2>
+      <p>A closed Mac in a bag can get warm, so keeping awake always ends by itself:</p>
+      <ul>
+        <li>when its time is up, or when the charger is unplugged for "while charging";</li>
+        <li>when the battery falls to 20% on battery power (10, 20 or 30% in Settings, and never off);</li>
+        <li>when Sysbar quits, crashes or stops responding.</li>
+      </ul>
+      <p>The panel says why it ended. If keeping awake is switched off elsewhere, Sysbar notices within seconds.</p>
+    </section>
+
+    <section>
+      <h2>No password every time</h2>
+      <p>On a laptop, Sysbar sets the system's own sleep switch (<code>pmset disablesleep</code>) through a small helper that you approve once in System Settings. After that there is no password prompt. The helper only runs while Sysbar uses it, and can only set fan speeds and keep the Mac awake with the lid closed.</p>
+    </section>
+
+    <section>
+      <h2>Stay "active" in chat apps</h2>
+      <p>Optionally, Sysbar moves the mouse when you are away, so chat apps don't show you as idle. After a minute without input (30 seconds, 1, 2 or 5 minutes in Settings) the pointer takes a short curved trip and comes back. Nothing is clicked or typed, it waits while the screen is locked or off, and it asks for the Accessibility permission only when you turn it on.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Can a MacBook stay awake with the lid closed without an external display?</summary>
+        <div><p>Yes. macOS normally sleeps when the lid closes unless a display, keyboard and power are connected. Sysbar keeps it awake with the lid closed on battery or on power, for the time you choose.</p></div></details>
+      <details class="q"><summary>Will it drain my battery?</summary>
+        <div><p>Keeping awake ends by itself when the battery falls to 20% on battery power, or 10 or 30% if you choose. It can't be set to run the battery flat.</p></div></details>
+      <details class="q"><summary>How is it different from caffeinate?</summary>
+        <div><p><code>caffeinate</code> keeps the Mac from going to sleep while idle, but closing the lid still puts a MacBook to sleep. Sysbar keeps a closed MacBook awake, ends on its own, and lives with the rest of your system readings.</p></div></details>
+      <details class="q"><summary>Does it need administrator rights?</summary>
+        <div><p>Only once: macOS asks you to approve Sysbar's helper in System Settings the first time. On a Mac without a lid no helper is needed.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

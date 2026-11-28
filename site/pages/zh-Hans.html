@@ -1,0 +1,80 @@
+<!--
+title: Sysbar — Mac 刘海与菜单栏的免费系统监视器
+description: Sysbar 在 Mac 的刘海旁或菜单栏中显示 CPU、内存、功耗和温度，还能通过 SSH 监视你的服务器。免费开源，支持 macOS 14 及更高版本。
+path: /zh-hans/
+crumb: 简体中文
+card: 用简体中文了解 Sysbar：为刘海和菜单栏打造的免费开源系统监视器。
+lang: zh-Hans
+translation-of: /
+order: 0
+-->
+  <header class="hero">
+    <p class="eyebrow">macOS 版 Sysbar</p>
+    <h1>看清你的 Mac 在做什么。</h1>
+    <p class="lead">Sysbar 是一款原生系统监视器，位于刘海周围或菜单栏中。它显示 CPU、GPU、内存、功耗、磁盘、网络和温度；需要时，还能通过 SSH 监视你的服务器。免费使用，源代码以 MIT 许可证开放。</p>
+  </header>
+
+  <div class="body">
+    <section id="features">
+      <h2>功能</h2>
+      <p>Sysbar 的核心是系统读数。在此之上，还有几个可以按需开启的小工具。</p>
+
+      <h3>在菜单栏，或在刘海周围</h3>
+      <p>Sysbar 默认从菜单栏启动。在“设置 › 通用 › 位置”中选择“刘海”，它就会移到刘海周围：读数排在刘海两侧，每个工具对应一个图标。把指针停在其中一个上面，下方会展开一个面板，与刘海连成一个整体的黑色形状。在没有刘海的显示器（例如外接显示器）上，菜单栏中间的一个玻璃质感小胶囊起同样的作用。全屏应用不会被打扰：在指针移到屏幕顶端之前，Sysbar 会一直隐藏。</p>
+      <p>在菜单栏中，每项读数是一条细细的电平条加上定宽数字，所以从 3% 到 100% 都不会错位。你可以从 CPU、GPU、内存、功耗、磁盘和网络中挑选想要的项目，并拖移排序（“设置 › 读数”）。有三种显示方式：电平条加数值、仅电平条、仅数值。点按即可打开面板。</p>
+
+      <h3>系统读数</h3>
+      <p>面板中，CPU、GPU、内存、功耗、磁盘和网络各有一张卡片，每张都带有实时图表。图表保留最近 150 个样本：刷新频率最高时为 15 秒，默认设置下为 5 分钟。点按某张卡片，会打开活动监视器中对应的标签页（功耗则打开电池设置）。卡片下方的“主要应用”表格按应用显示 CPU、内存、GPU、网络和估算的能耗；辅助进程会并入所属的应用。</p>
+      <p>只有在颜色有意义时才会用到颜色。卡片是黑、白、灰三色；负载升高时，图表依次变为琥珀色、橙色和红色；充入电池的电量显示为绿色。</p>
+
+      <h3>小工具</h3>
+      <p>这些工具都是可选的，可以在“设置 › 功能”中逐个开启或关闭。暂存箱和剪贴板历史记录默认是关闭的。</p>
+      <ul>
+        <li><strong>暂存箱。</strong>用你起的名字（比如“工作”“学校”）分组存放文件、文本和链接。把文件拖到刘海处，放到某个暂存箱上；要取出时再拖出来即可。文件不会被拷贝，而是以书签的方式记住，所以在访达中移动或改名后仍能找到。“主暂存箱”始终存在。</li>
+        <li><strong>剪贴板历史记录。</strong>你拷贝的内容（文本、链接、富文本、图片和文件）按从新到旧的顺序保存。可以搜索，也可以按类型筛选。你设定的快捷键会在指针旁打开一个面板：输入即可搜索，用 ⌘1 到 ⌘5 选择类型，按 Return 键就能拷贝回去。密码管理器标记为隐藏的拷贝内容从不保存。</li>
+        <li><strong>温度与风扇。</strong>显示 CPU、GPU、内存和电池的温度；Mac 发热时，用通俗的话告诉你原因。发热警告只在温度异常时才会出现。你也可以用一个滑块手动调节风扇；Sysbar 退出、崩溃或 Mac 进入睡眠时，风扇会恢复为自动。风扇控制使用一个小助手，macOS 会请你批准一次。</li>
+        <li><strong>保持唤醒。</strong>即使合上盖子，也能让 Mac 保持唤醒。可以选择 1 小时、4 小时、直到你设定的时间、直到你关闭、连接充电器期间，或者你所选的某个应用保持打开期间。时间到或电量不足时会自动结束，并告诉你原因。你还可以开启“闲置时移动鼠标”，避免聊天应用把你显示为“离开”；只有在你开启这个选项时，才会请求辅助功能权限。详情请参阅英文版的 <a href="/keep-awake/">Keep awake 指南</a>。</li>
+      </ul>
+
+      <h3>远程设备：通过 SSH 查看服务器</h3>
+      <p>在“设置 › 设备”中添加一台 Linux 服务器或另一台 Mac，它会在“此 Mac”旁边获得自己的标签页。它显示 CPU、内存、平均负载、网络、磁盘，以及（如果有）NVIDIA GPU，还有最忙的进程。每次采样都通过 <code>ssh</code> 发送一个小型的只读脚本，服务器上不会安装任何东西。Sysbar 使用你自己的 ssh 密钥或 ssh-agent，不会索要也不会保存密码，也不会自动接受未知的主机密钥。</p>
+    </section>
+
+    <section id="privacy">
+      <h2>私密且轻量</h2>
+      <p>没有账户，也没有数据分析。除了你自己设置的 SSH 会话，Sysbar 唯一的请求是每天一次在 GitHub 上检查新版本，你可以把它关闭。关于你的 Mac 的任何信息都不会被发送。暂存箱和剪贴板历史记录保存在这台 Mac 上、仅你的账户可以读取的文件夹中。</p>
+      <p>在菜单栏中或刘海旁待机时，它占用不到单个 CPU 核心的 1%，内存约为 20 MB；面板打开过一次之后，内存稳定在约 35 MB。Mac 或显示器进入睡眠时，它不会采样。</p>
+      <p>Sysbar 使用 Developer ID 签名，并已通过 Apple 公证。只有由同一位开发者签名的更新才会被安装。</p>
+    </section>
+
+    <section>
+      <h2>13 种语言</h2>
+      <p>Sysbar 会跟随系统语言；你也可以在“设置 › 通用”中选择其他语言。支持的语言：English、Türkçe、Deutsch、Français、Español、Italiano、Português (Brasil)、Nederlands、Русский、日本語、한국어、简体中文、العربية。</p>
+    </section>
+
+    <section id="install">
+      <h2>安装</h2>
+      <ul>
+        <li><strong>系统要求。</strong>搭载 Apple 芯片（M1 或更新）、运行 macOS 14 Sonoma 或更高版本的 Mac。不支持搭载 Intel 处理器的 Mac。</li>
+        <li><strong>Homebrew。</strong>在“终端”中运行一条命令：<code>brew install --cask atanur/sysbar/sysbar</code></li>
+        <li><strong>直接下载。</strong><a href="https://github.com/Atanur/sysbar/releases/latest">从 GitHub 下载最新版本</a>，解压 zip 文件，再把 Sysbar 拖到“应用程序”文件夹。</li>
+        <li><strong>首次运行。</strong>Sysbar 从菜单栏启动。在“设置 › 通用”中，可以把它移到刘海周围，并开启“登录时打开”。</li>
+        <li><strong>更新。</strong>Sysbar 每天检查一次 GitHub，并在应用内提示新版本。它只会安装由同一位开发者签名的版本。</li>
+      </ul>
+      <p>Sysbar 不在 Mac App Store 上，因为它通过 App Store 不允许使用的系统接口读取功耗数据。如果想从源代码构建，请查看 <a href="https://github.com/Atanur/sysbar">GitHub 仓库</a>。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>Sysbar 免费吗？</summary>
+        <div><p>免费。Sysbar 以 MIT 许可证开源，没有账户、广告或应用内购买。</p></div></details>
+      <details class="q"><summary>能在搭载 Intel 处理器的 Mac 上运行吗？</summary>
+        <div><p>不能。Sysbar 需要搭载 Apple 芯片（M1 或更新）、运行 macOS 14 Sonoma 或更高版本的 Mac。</p></div></details>
+      <details class="q"><summary>Sysbar 会发送数据吗？</summary>
+        <div><p>不会。没有账户，也没有数据分析。除了你自己设置的 SSH 会话，它唯一的请求是每天一次在 GitHub 上检查新版本，你可以把它关闭。关于你的 Mac 的任何信息都不会被发送。</p></div></details>
+      <details class="q"><summary>能监视我的服务器吗？</summary>
+        <div><p>可以。通过 SSH 添加一台 Linux 服务器或另一台 Mac；Sysbar 使用你自己的密钥或 ssh-agent。你可以看到 CPU、内存、负载、网络、磁盘和 NVIDIA GPU 的读数。服务器上不会安装任何东西。</p></div></details>
+      <details class="q"><summary>Sysbar 为什么不在 Mac App Store 上？</summary>
+        <div><p>因为它通过 App Store 不允许使用的系统接口读取功耗数据。</p></div></details>
+    </section>
+  </div>

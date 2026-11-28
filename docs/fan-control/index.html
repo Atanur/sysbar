@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac temperature monitor and fan control — Sysbar</title>
+<meta name="description" content="See CPU, GPU, memory and battery temperatures, find out why your Mac is hot, and set the fans by hand on Apple silicon. Free, open source, macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/fan-control/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/fan-control/">
+<meta property="og:title" content="Mac temperature monitor and fan control — Sysbar">
+<meta property="og:description" content="See CPU, GPU, memory and battery temperatures, find out why your Mac is hot, and set the fans by hand on Apple silicon. Free, open source, macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac temperature monitor and fan control — Sysbar">
+<meta name="twitter:description" content="See CPU, GPU, memory and battery temperatures, find out why your Mac is hot, and set the fans by hand on Apple silicon. Free, open source, macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/fan-control/",
+   "url": "https://sysbar.atanur.dev/fan-control/",
+   "name": "Mac temperature monitor and fan control — Sysbar",
+   "description": "See CPU, GPU, memory and battery temperatures, find out why your Mac is hot, and set the fans by hand on Apple silicon. Free, open source, macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Temperatures and fans",
+     "item": "https://sysbar.atanur.dev/fan-control/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why is my Mac so hot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the fan button on Sysbar's System page. It names the cause: processor work, graphics work such as a language model, rendering or a game, both at once, heat left from earlier work or warm surroundings, or macOS slowing down to cool. If it says the Mac is cooling at its limit, check that the vents are free and the Mac is on a hard surface."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I check my Mac's temperature?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Click the fan button beside the settings gear on the System page. It shows the CPU, GPU, memory and battery temperatures, in Celsius or Fahrenheit. A thermometer joins the menu bar only when the heat is out of the ordinary."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I control the fans on an Apple silicon Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on a Mac with fans. Switch the fan panel from Automatic to Manual and drag one slider between the fans' minimum and maximum speed. Sysbar needs macOS 14 or later and a small helper that you approve once."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do the fans go back to automatic if the app quits?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. They return to automatic when Sysbar quits, crashes or stops responding, and when the Mac sleeps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does fan control need administrator rights?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only once: macOS asks you to approve Sysbar's helper in System Settings the first time. Reading the temperatures needs no helper."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Temperatures and fans</span></nav>
+<header class="hero">
+    <p class="eyebrow">Temperatures and fans</p>
+    <h1>Know why your Mac is warm, and set the fans yourself.</h1>
+    <p class="lead">Sysbar shows the CPU, GPU, memory and battery temperatures, and says in plain words what is warming the Mac. It warns only when the heat is out of the ordinary. On a Mac with fans, one slider sets them by hand.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Temperatures, and the reason for them</h2>
+      <p>The fan button, to the left of the settings gear on Sysbar's System page, unfolds a panel with the <strong>CPU</strong>, <strong>GPU</strong>, <strong>memory</strong> and <strong>battery</strong> temperatures. Each is the mean of the hotter half of that part's sensors. Celsius or Fahrenheit is chosen in Settings › Features › Temperature and fans.</p>
+      <p>Above the numbers, the panel names what is warming the Mac:</p>
+      <ul>
+        <li><strong>processor work</strong>: the cores are the warmest part;</li>
+        <li><strong>graphics work</strong>: language models, rendering, games;</li>
+        <li><strong>heavy work</strong>: the processor and the graphics processor are both busy;</li>
+        <li><strong>cooling down</strong>: the load has dropped and the temperature is falling;</li>
+        <li><strong>warm at rest</strong>: little is running, but the Mac stays warm;</li>
+        <li><strong>cooling at its limit</strong>: the fans are working hard and the heat isn't going away;</li>
+        <li><strong>slowing down to cool</strong>: macOS is lowering performance to bring the temperature down.</li>
+      </ul>
+      <p>When all is well, it says Normal or Cool. If a Mac's sensors can't be read, the panel says so, and the fan button only appears on a Mac that reads its temperatures.</p>
+    </section>
+
+    <section>
+      <h2>A warning that waits for a reason</h2>
+      <p>A thermometer appears in the menu bar only when the heat is out of the ordinary. A busy chip in the 80s is not. Around the notch, a heat-warning glyph shows first in the right ear. Click it and the island opens on System with the fan panel already unfolded.</p>
+      <p>Settings › Features › Temperature and fans has a <strong>Heat warning</strong> choice:</p>
+      <ul>
+        <li><strong>Off</strong>, <strong>Early</strong> (about 10° sooner), <strong>Default</strong> or <strong>Late</strong> (about 5° later);</li>
+        <li>macOS slowing the Mac down, and cooling that can't keep up, count at every setting except Off.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Fan control with one slider</h2>
+      <p>On a Mac with fans, the panel shows their speed in rpm, or Stopped when they aren't turning. A switch sets them to <strong>Automatic</strong>, where macOS runs them, or <strong>Manual</strong>. Manual has one slider, from each fan's minimum speed to its maximum. Switching to Manual starts from the fans' current speed, so nothing jumps.</p>
+      <p>The fan button's icon is drawn still. It is an outline while macOS runs the fans, amber, orange and red as they work harder, dimmed when they stand still, and filled while you set them by hand.</p>
+    </section>
+
+    <section>
+      <h2>Fans go back to automatic</h2>
+      <p>Manual control never outlives Sysbar. The fans return to automatic when:</p>
+      <ul>
+        <li>Sysbar quits, crashes or stops responding, within 15 seconds;</li>
+        <li>the Mac goes to sleep;</li>
+        <li>you turn Temperature and fans off in Settings, which also gives the fans back to macOS.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Approve the helper once</h2>
+      <p>Setting fan speeds needs a small helper, which macOS asks you to approve once in System Settings. After that there is no password prompt. The helper can only set fan speeds and keep the Mac awake, and it accepts only Sysbar signed by the same developer.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Why is my Mac so hot?</summary>
+        <div><p>Open the fan button on Sysbar's System page. It names the cause: processor work, graphics work such as a language model, rendering or a game, both at once, heat left from earlier work or warm surroundings, or macOS slowing down to cool. If it says the Mac is cooling at its limit, check that the vents are free and the Mac is on a hard surface.</p></div></details>
+      <details class="q"><summary>How do I check my Mac's temperature?</summary>
+        <div><p>Click the fan button beside the settings gear on the System page. It shows the CPU, GPU, memory and battery temperatures, in Celsius or Fahrenheit. A thermometer joins the menu bar only when the heat is out of the ordinary.</p></div></details>
+      <details class="q"><summary>Can I control the fans on an Apple silicon Mac?</summary>
+        <div><p>Yes, on a Mac with fans. Switch the fan panel from Automatic to Manual and drag one slider between the fans' minimum and maximum speed. Sysbar needs macOS 14 or later and a small helper that you approve once.</p></div></details>
+      <details class="q"><summary>Do the fans go back to automatic if the app quits?</summary>
+        <div><p>Yes. They return to automatic when Sysbar quits, crashes or stops responding, and when the Mac sleeps.</p></div></details>
+      <details class="q"><summary>Does fan control need administrator rights?</summary>
+        <div><p>Only once: macOS asks you to approve Sysbar's helper in System Settings the first time. Reading the temperatures needs no helper.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>
