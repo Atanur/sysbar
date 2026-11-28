@@ -3,6 +3,11 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.6.4 — 2026-11-28
+
+- While a remote device connects, its tab shows its cards and process rows as blanks that fill in when the first numbers arrive, so the panel keeps its shape.
+- With the island open, the highlight behind the System tab's readouts has room on both sides instead of touching the notch and the island's edge.
+
 ## 0.6.3 — 2026-11-28
 
 - Settings is easier to find your way around: General, Readouts, Menu Bar, Notch and Panel come first, then Features and Devices, with About at the end. Whether Sysbar lives in the menu bar or around the notch is chosen in General, next to the update checks, and the page of the place in use is marked **In use**.
