@@ -42,6 +42,24 @@ import Testing
         #expect(frame == CGRect(x: 790 - left, y: 1169 - 38, width: left + 220 + right, height: 38))
     }
 
+    @Test func theOpenRowGivesTheSystemCapsuleRoomOnBothSides() {
+        let closed = notched.collapsedFrame(left: 80, right: 40)
+        let open = notched.collapsedFrame(left: 80, right: 40, open: true)
+        let reach = NotchGeometry.openClearance + NotchGeometry.openEarReach
+        #expect(open == closed.insetBy(dx: -reach, dy: 0))
+        // The capsule stops at the notch on one side and short of the island's edge on the other.
+        #expect(NotchGeometry.clearance(open: true) >= NotchGeometry.highlightPadding)
+        let outside = 80 + NotchGeometry.earPadding + reach - NotchGeometry.clearance(open: true) - 80
+        #expect(outside > NotchGeometry.highlightPadding)
+        #expect(notched.collapsedFrame(left: 0, right: 0, open: true) == notched.anchor)
+    }
+
+    @Test func anOpenCapsuleRowLeavesTheSystemCapsuleClearOfTheIcons() {
+        #expect(NotchGeometry.capsuleGap(open: true) > NotchGeometry.highlightPadding)
+        #expect(NotchGeometry.capsuleRowWidth(left: 100, right: 60, open: true) == 160 + NotchGeometry.capsuleGap(open: true))
+        #expect(plain.collapsedFrame(left: 100, right: 60, open: true).width > plain.collapsedFrame(left: 100, right: 60).width)
+    }
+
     @Test func withNothingToShowOnlyTheNotchIsCovered() {
         #expect(notched.collapsedFrame(left: 0, right: 0) == notched.anchor)
     }

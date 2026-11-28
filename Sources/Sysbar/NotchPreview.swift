@@ -111,7 +111,7 @@ struct NotchPreview: View {
     private func layout(geometry: NotchGeometry, ears: (left: [Entry], right: [Entry]), width: CGFloat, size: CGFloat) -> Layout {
         let leftWidth = NotchGeometry.earWidth(ears.left.map(\.core))
         let rightWidth = NotchGeometry.earWidth(ears.right.map(\.core))
-        let collapsed = geometry.collapsedFrame(left: leftWidth, right: rightWidth)
+        let collapsed = geometry.collapsedFrame(left: leftWidth, right: rightWidth, open: open)
         // The visible part is centred on the notch; screen x becomes picture x by this shift.
         let shift = geometry.anchor.midX - width / 2
         func local(_ rect: CGRect) -> CGRect {
@@ -269,11 +269,12 @@ struct NotchPreview: View {
         let width = NotchGeometry.earWidth(cores)
         let x: CGFloat
         if layout.geometry.shape == .notch {
-            x = ear == .left ? layout.notch.minX - NotchGeometry.notchClearance - width : layout.notch.maxX + NotchGeometry.notchClearance
+            let clearance = NotchGeometry.clearance(open: open)
+            x = ear == .left ? layout.notch.minX - clearance - width : layout.notch.maxX + clearance
         } else {
             let rightWidth = NotchGeometry.earWidth(layout.rightCores)
-            let start = layout.notch.midX - NotchGeometry.capsuleRowWidth(left: leftWidth, right: rightWidth) / 2
-            x = ear == .left ? start : start + leftWidth + (leftWidth > 0 && rightWidth > 0 ? NotchGeometry.capsuleGap : 0)
+            let start = layout.notch.midX - NotchGeometry.capsuleRowWidth(left: leftWidth, right: rightWidth, open: open) / 2
+            x = ear == .left ? start : start + leftWidth + (leftWidth > 0 && rightWidth > 0 ? NotchGeometry.capsuleGap(open: open) : 0)
         }
         let side = NotchGeometry.featureIconSide(scale: size)
         let offsets = NotchGeometry.earOffsets(cores)

@@ -42,9 +42,17 @@ public struct NotchGeometry: Equatable, Sendable {
     public static let featureIconSide: CGFloat = 22
     public static let featureIconGap: CGFloat = 2
     /// How far the System tab's capsule reaches past the readouts on either side.
-    public static let highlightPadding: CGFloat = 6
-    /// Between the notch and what sits beside it: the readouts closed, the tabs open.
+    public static let highlightPadding: CGFloat = 10
+    /// Between the notch and what sits beside it, closed.
     public static let notchClearance: CGFloat = 6
+    /// Open, the tabs sit this much farther from the notch and each ear reaches `openEarReach` farther
+    /// out, so the System tab's capsule has room on both sides of its readouts. The closed island
+    /// keeps its size.
+    public static let openClearance: CGFloat = 4
+    public static let openEarReach: CGFloat = 8
+
+    /// Between the notch and the ears' items, closed or open.
+    public static func clearance(open: Bool) -> CGFloat { notchClearance + (open ? openClearance : 0) }
 
     public let shape: Shape
     public let screen: CGRect
@@ -71,12 +79,14 @@ public struct NotchGeometry: Equatable, Sendable {
         return NotchGeometry(shape: .capsule, screen: frame, anchor: anchor, barHeight: barHeight)
     }
 
-    /// The closed island, with `left` and `right` points of content in its two halves.
-    public func collapsedFrame(left: CGFloat, right: CGFloat) -> CGRect {
+    /// The closed island, with `left` and `right` points of content in its two halves; with `open`, the
+    /// row the open island keeps on top, whose ears reach a little farther (see `openClearance`).
+    public func collapsedFrame(left: CGFloat, right: CGFloat, open: Bool = false) -> CGRect {
+        let reach = open ? Self.openClearance + Self.openEarReach : 0
         switch shape {
         case .notch:
-            let leftEar = left > 0 ? min(left + Self.earPadding, Self.maxEarWidth) : 0
-            let rightEar = right > 0 ? min(right + Self.earPadding, Self.maxEarWidth) : 0
+            let leftEar = left > 0 ? min(left + Self.earPadding, Self.maxEarWidth) + reach : 0
+            let rightEar = right > 0 ? min(right + Self.earPadding, Self.maxEarWidth) + reach : 0
             return CGRect(
                 x: anchor.minX - leftEar, y: anchor.minY,
                 width: leftEar + anchor.width + rightEar, height: anchor.height
@@ -84,7 +94,8 @@ public struct NotchGeometry: Equatable, Sendable {
         case .capsule:
             let height = barHeight - 2 * Self.capsuleInset
             let width = max(
-                min(Self.capsuleRowWidth(left: left, right: right) + 2 * Self.earPadding, 2 * Self.maxEarWidth),
+                min(Self.capsuleRowWidth(left: left, right: right, open: open) + 2 * Self.earPadding, 2 * Self.maxEarWidth)
+                    + (open ? 2 * Self.openEarReach : 0),
                 Self.capsuleMinimumWidth
             )
             return CGRect(x: screen.midX - width / 2, y: screen.maxY - Self.capsuleInset - height, width: width, height: height)
@@ -160,7 +171,10 @@ public struct NotchGeometry: Equatable, Sendable {
 
     /// The width of a capsule's one row of `left` and `right` points of content: a gap between them
     /// only when both halves have something.
-    public static func capsuleRowWidth(left: CGFloat, right: CGFloat) -> CGFloat {
-        left + right + (left > 0 && right > 0 ? capsuleGap : 0)
+    public static func capsuleRowWidth(left: CGFloat, right: CGFloat, open: Bool = false) -> CGFloat {
+        left + right + (left > 0 && right > 0 ? capsuleGap(open: open) : 0)
     }
+
+    /// Between a capsule's two halves; wider open, so the System tab's capsule clears the icons beside it.
+    public static func capsuleGap(open: Bool) -> CGFloat { capsuleGap + (open ? 2 * openClearance : 0) }
 }

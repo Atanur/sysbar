@@ -247,13 +247,13 @@ final class IslandView: NSView {
         let leftEnd: CGFloat
         let rightStart: CGFloat
         if shape == .notch {
-            leftEnd = notch.lowerBound - NotchGeometry.notchClearance
-            rightStart = notch.upperBound + NotchGeometry.notchClearance
+            leftEnd = notch.lowerBound - NotchGeometry.clearance(open: open)
+            rightStart = notch.upperBound + NotchGeometry.clearance(open: open)
         } else {
             // One row centred on the screen's middle.
-            let total = NotchGeometry.capsuleRowWidth(left: leftWidth, right: rightWidth)
+            let total = NotchGeometry.capsuleRowWidth(left: leftWidth, right: rightWidth, open: open)
             leftEnd = notch.lowerBound - total / 2 + leftWidth
-            rightStart = leftEnd + (leftWidth > 0 && rightWidth > 0 ? NotchGeometry.capsuleGap : 0)
+            rightStart = leftEnd + (leftWidth > 0 && rightWidth > 0 ? NotchGeometry.capsuleGap(open: open) : 0)
         }
         place(leftEntries, from: leftEnd - leftWidth)
         place(rightEntries, from: rightStart)

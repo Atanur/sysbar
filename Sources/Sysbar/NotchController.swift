@@ -435,7 +435,8 @@ final class NotchController {
         let size = scale(geometry)
         return geometry.collapsedFrame(
             left: width(of: entries(on: .left, open: open, scale: size)),
-            right: width(of: entries(on: .right, open: open, scale: size))
+            right: width(of: entries(on: .right, open: open, scale: size)),
+            open: open
         )
     }
 
