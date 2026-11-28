@@ -255,6 +255,9 @@ public struct RemoteSnapshot: Equatable, Sendable {
 public enum RemoteCard: String, CaseIterable, Sendable {
     case cpu, memory, load, network, disk, gpu, power
 
+    /// Cards every machine reports, so they can be drawn before its first sample arrives.
+    public static let alwaysReported: [RemoteCard] = [.cpu, .memory, .load, .network]
+
     /// Cards that have something to show for these samples. Disk and GPU exist only on machines
     /// that report them (Linux servers report disk, those with an NVIDIA card report GPU).
     public static func available(in samples: [RemoteSnapshot]) -> [RemoteCard] {
@@ -263,7 +266,7 @@ public enum RemoteCard: String, CaseIterable, Sendable {
             case .disk: samples.contains { $0.reportsDisk }
             case .gpu: samples.contains { $0.gpuUsage != nil }
             case .power: samples.contains { $0.headlinePower != nil || $0.battery != nil }
-            case .cpu, .memory, .load, .network: true
+            case .cpu, .memory, .load, .network: alwaysReported.contains(card)
             }
         }
     }

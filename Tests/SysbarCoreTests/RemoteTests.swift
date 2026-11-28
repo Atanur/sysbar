@@ -307,6 +307,10 @@ proc=1.0 3000 ps
         #expect(OrderedSelection.toggling(RemoteCard.cpu, in: [.cpu], minimum: 0) == [])
     }
 
+    @Test func cardsEveryMachineReportsAreKnownBeforeItsFirstSample() {
+        #expect(RemoteCard.available(in: []) == RemoteCard.alwaysReported)
+    }
+
     @Test func visibleCardsAreChosenAndAvailableInTheChosenOrder() {
         let visible = RemoteCard.visible(chosen: [.gpu, .disk, .cpu], available: [.cpu, .memory, .gpu])
 

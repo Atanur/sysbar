@@ -37,6 +37,8 @@ struct RemoteView: View {
                     apps: Self.apps(from: latest.processes, cores: latest.cores),
                     columns: [.cpu, .memory], rowLimit: rowLimit, sort: sort, onSort: { sort = $0 }
                 )
+            } else if case .connecting = monitor.state {
+                RemoteSkeleton(cards: cards, layout: layout, rowLimit: rowLimit)
             }
         }
     }
