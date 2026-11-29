@@ -19,10 +19,46 @@ tools). Sysbar has no outside dependencies.
 swift build                  # debug build
 swift test                   # unit tests
 ./scripts/bundle.sh          # release app in build/Sysbar.app
+./scripts/make-icon.sh       # redraw the icon from scripts/make-icon.swift
+./scripts/strings.py extract # refresh the English source strings
+./scripts/strings.py check   # verify every translation is complete
 ```
 
-The diagnostic flags in the [README](README.md#development) help when checking sensors, fans or a
-remote server.
+### Diagnostic flags
+
+Pass these to the app's binary when checking sensors, fans or a remote server:
+
+| Flag | What it does |
+|---|---|
+| `--probe` | prints every raw sensor reading once |
+| `--remote-test HOST [USER [PORT [KEY]]]` | samples a server twice over ssh, exactly as the app does |
+| `--remote-script` | prints the script sent to servers |
+| `--smc-keys=PREFIX` | lists readable SMC keys, e.g. `Tp` for CPU temperatures |
+| `--smc-raw=KEY,KEY` | prints SMC keys' types and raw bytes, read only |
+| `--fan-test` | sets the fans to manual 60 %, prints the SMC readings, then returns them to automatic |
+| `--thermal-panel-test` | opens the popover, shows and hides the thermal panel, and prints its frame |
+| `--no-lid` | makes a laptop act like a Mac without a lid, to try its keep-awake menu |
+| `--l10n-sample` | prints a few strings and numbers in the current language |
+| `--render-menubar PATH` | writes the menu bar readout as a PNG in light and dark |
+| `--open-popover` | opens the popover right after launch, for measuring its cost |
+| `--popover-cycles N` | opens and closes the popover N times and prints the memory footprint after each close |
+| `--settings-cycles N` | does the same with the settings window, showing every page |
+| `--update-now` | checks for a release at once and installs it, as the Update button does |
+
+### Where the numbers come from
+
+| Metric | Source |
+|---|---|
+| CPU, memory, disk, network | macOS kernel counters |
+| GPU usage | the graphics driver's statistics |
+| Total power | the System Management Controller |
+| GPU and Neural Engine power | energy counters |
+| Battery | the battery's registry entry |
+| Per-app values | the kernel, and `nettop` for network, for your own user's processes |
+
+CPU and memory power cannot be read without root on current macOS, so Sysbar leaves them out
+rather than guess. Per-app energy is the system's own estimate and is lower than total power.
+Per-app network covers TCP and UDP sockets without loopback traffic.
 
 ## How the code is laid out
 
@@ -50,6 +86,30 @@ remote server.
 
 Keep Sysbar light: it runs all day, so new work should not sample more often, keep more in memory,
 or wake the CPU when nothing is shown.
+
+## Website
+
+[sysbar.atanur.dev](https://sysbar.atanur.dev) is the `docs/` folder, deployed to Cloudflare with
+`npx wrangler deploy`.
+
+- `docs/index.html` is the landing page. Its "What's new" section is written by
+  `scripts/changelog.py site`, so edit CHANGELOG.md rather than the page.
+- The guide pages and the other languages' pages are fragments in `site/pages/`, which
+  `scripts/pages.py` builds into `docs/` with `site/template.html`, along with `docs/changelog/`
+  and `docs/sitemap.xml`.
+
+## Releasing
+
+1. Write the notes in [CHANGELOG.md](CHANGELOG.md): a `## <version> — <date>` heading and a few
+   `- ` items for people who use the app. `scripts/changelog.py draft` lists the commits to write
+   them from. Commit them as `docs: changelog for <version>` and push.
+2. Run `scripts/ship.sh` to see the plan, then `scripts/ship.sh --publish`. It sets the version,
+   builds, signs and notarizes the app, tags and publishes the GitHub release, updates the Homebrew
+   tap, and deploys the website.
+
+Signing needs `SIGN_IDENTITY` (a Developer ID Application certificate) and `NOTARY_PROFILE` (from
+`xcrun notarytool store-credentials`), set in the environment or in `~/.config/sysbar/release.env`.
+Without them the build is ad-hoc signed and the in-app updater will not accept it.
 
 ## Code of conduct
 
