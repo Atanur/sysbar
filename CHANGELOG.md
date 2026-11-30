@@ -3,6 +3,14 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.8.0 — 2026-12-01
+
+- **Switcher**, a window switcher under the notch. Hold ⌘ and press Tab to see every open window of every app, on every desktop, as a row of icons; press Tab again (or hold it) to move along, ⇧ to go back, and let go to switch. Windows on another desktop, minimized windows and hidden apps are marked, and apps without windows come last. While it is open, 1 to 9 switch straight to a window, Q, W, M and H quit, close, minimize and hide, and other letters search. Its shortcut can be changed in Settings; with ⌘Tab, macOS's own app switcher comes back when the Switcher is turned off or Sysbar quits.
+- **Arrange** moves and sizes the front window from the keyboard: halves, quarters, thirds and two thirds, maximize, center, restore, and the previous or next display. Pressing a half again makes it two thirds, then one third. Every shortcut is held with ⌃⌥ unless you record other keys, each one can be changed, and each group can be turned off.
+- Both need Accessibility access, which the welcome and their Settings pages ask for. The welcome has a new step for them.
+- Settings starts with General and About, followed by Readouts, Menu Bar, Notch and Panel.
+- While a Sysbar window is open, the app menu can hide Sysbar and other apps, and the Window menu can zoom, bring all windows to the front and list them.
+
 ## 0.7.0 — 2026-11-30
 
 - **Timers**, a feature of its own: focus rounds with short and long breaks, and countdowns. Click a length to start; Custom offers more. A running focus shows a dial with pause, skip and stop, and running timers show as rings on the island and, in the menu bar, as an item of their own. Settings choose the break lengths, whether the next part starts by itself, pausing when you step away, a Focus mode during focus rounds, the sound, and keeping the Mac awake while a timer runs.
