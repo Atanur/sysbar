@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.8.1 — 2026-12-01
+
+- The Switcher offers Finder only for its open windows: with none open, it no longer shows as an app to switch to, since it is always running to draw the desktop. Q no longer quits Finder.
+
 ## 0.8.0 — 2026-12-01
 
 - **Switcher**, a window switcher under the notch. Hold ⌘ and press Tab to see every open window of every app, on every desktop, as a row of icons; press Tab again (or hold it) to move along, ⇧ to go back, and let go to switch. Windows on another desktop, minimized windows and hidden apps are marked, and apps without windows come last. While it is open, 1 to 9 switch straight to a window, Q, W, M and H quit, close, minimize and hide, and other letters search. Its shortcut can be changed in Settings; with ⌘Tab, macOS's own app switcher comes back when the Switcher is turned off or Sysbar quits.
