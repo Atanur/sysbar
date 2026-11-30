@@ -3,6 +3,15 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.7.0 — 2026-11-30
+
+- **Timers**, a feature of its own: focus rounds with short and long breaks, and countdowns. Click a length to start; Custom offers more. A running focus shows a dial with pause, skip and stop, and running timers show as rings on the island and, in the menu bar, as an item of their own. Settings choose the break lengths, whether the next part starts by itself, pausing when you step away, a Focus mode during focus rounds, the sound, and keeping the Mac awake while a timer runs.
+- The notch can show a preview when the pointer rests on it: the island grows a little to show what is running, and a click opens the panel.
+- A first-run welcome introduces Sysbar and sets it up in three steps: where it lives, which pages it has, and the optional extras such as opening at login and the fan helper.
+- In the island, the Timers and Stash pages list their modes and stashes down the left side. The stash list scrolls, with a scroll bar that shows how many there are.
+- The fan and keep awake buttons sit in the open island's right ear, on every tab, and open their panel on This Mac.
+- The settings button opens the settings of the page you are on.
+
 ## 0.6.4 — 2026-11-28
 
 - While a remote device connects, its tab shows its cards and process rows as blanks that fill in when the first numbers arrive, so the panel keeps its shape.
