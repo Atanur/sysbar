@@ -20,7 +20,7 @@ struct IslandEntry: Equatable {
 /// the system look, which is what the desktop behind it is likely to follow.
 @MainActor
 final class IslandView: NSView {
-    private static let closedCorner: CGFloat = 10
+    static let closedCorner: CGFloat = 10
     /// The open panel's bottom corners, the same as its top ones.
     private static let openCorner: CGFloat = NotchOutline.preferredCorner
     var onEnter: () -> Void = {}

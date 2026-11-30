@@ -24,6 +24,10 @@ final class StatusController: NSObject, NSPopoverDelegate {
     /// The pomodoro, countdowns and stopwatch, and their own menu bar item.
     private let timers: TimerController
     private let timerItem: TimerStatusItem
+    /// The window switcher under the notch.
+    private let switcher: SwitcherController
+    /// Arrange's shortcuts move and size the front window.
+    private let arranger = WindowArranger()
     /// Redraws the island's timers item when timers come or go.
     private var timerCountSubscription: AnyCancellable?
     /// The menu bar item the popover hangs from: Sysbar's, or the timers' when that was clicked.
@@ -87,6 +91,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
         clipboard = ClipboardController(preferences: preferences)
         timers = TimerController(preferences: preferences)
         timerItem = TimerStatusItem(timers: timers)
+        switcher = SwitcherController(preferences: preferences)
         super.init()
         timers.onAlert = { [weak self] _ in self?.showSection(.timer) }
         timerItem.onClick = { [weak self] button in self?.timerItemClicked(button) }
@@ -149,6 +154,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 self?.shelf.appWillTerminate()
                 self?.clipboard.stop()
                 self?.timers.appWillTerminate()
+                self?.switcher.appWillTerminate()
             }
         }
 
@@ -350,7 +356,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
         return controls
     }
 
-    /// Starts or stops the stash and the clipboard history to match Settings, and registers their shortcuts.
+    /// Starts or stops the features to match Settings, and registers their shortcuts.
     private func syncFeatures() {
         shelf.sync()
         clipboard.sync()
@@ -364,13 +370,27 @@ final class StatusController: NSObject, NSPopoverDelegate {
         if preferences.clipboardHistoryEnabled {
             shortcuts[ShelfHotKeys.clipboardHistory] = preferences.clipboardShortcut
         }
+        if preferences.arrangeEnabled {
+            for placement in ArrangePlacement.allCases where preferences.isArrangeGroupOn(placement.group) {
+                shortcuts[ShelfHotKeys.arrange(placement)] = preferences.arrangeShortcut(placement)
+            }
+        }
+        if let switching = switcher.shortcuts {
+            shortcuts[ShelfHotKeys.switcher] = switching.forward
+            shortcuts[ShelfHotKeys.switcherBackward] = switching.backward
+        }
         hotKeys.apply(shortcuts.compactMapValues { $0 })
+        // After registering: a shortcut another app holds leaves the system's ⌘Tab where it was.
+        switcher.sync(registered: !hotKeys.failed.contains(ShelfHotKeys.switcher))
     }
 
     private func shortcutPressed(_ id: UInt32) {
+        if let placement = ShelfHotKeys.placement(for: id) { return arranger.perform(placement) }
         switch id {
         case ShelfHotKeys.newShelf: shelf.createStash(startRenaming: true, reveal: true)
         case ShelfHotKeys.clipboardHistory: clipboard.showPanel()
+        case ShelfHotKeys.switcher: switcher.pressed(backward: false)
+        case ShelfHotKeys.switcherBackward: switcher.pressed(backward: true)
         default: shelf.addClipboard()
         }
     }

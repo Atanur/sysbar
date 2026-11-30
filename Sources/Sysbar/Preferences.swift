@@ -69,6 +69,12 @@ final class Preferences: ObservableObject {
         static let timerSound = "timerSound"
         static let timerMenuBar = "timerMenuBar"
         static let timerKeepsAwake = "timerKeepsAwake"
+        static let switcherEnabled = "switcherEnabled"
+        static let switcherShortcut = "switcherShortcut"
+        static let arrangeEnabled = "arrangeEnabled"
+        static let arrangeShortcuts = "arrangeShortcuts"
+        static let arrangeModifiers = "arrangeModifiers"
+        static let arrangeOffGroups = "arrangeOffGroups"
         static let thisMacName = "thisMacName"
         static let searchesLocalNetwork = "searchesLocalNetwork"
         static let hiddenSuggestions = "hiddenSuggestions"
@@ -288,6 +294,50 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(heatWarning.rawValue, forKey: Key.heatWarning) }
     }
 
+    /// The window switcher, under the notch. Off until the user turns it on.
+    @Published var switcherEnabled: Bool {
+        didSet { defaults.set(switcherEnabled, forKey: Key.switcherEnabled) }
+    }
+    /// What opens the switcher; ⌘Tab until another is recorded, nil once it is cleared.
+    @Published var switcherShortcut: KeyShortcut? {
+        didSet { defaults.set(try? JSONEncoder().encode(switcherShortcut), forKey: Key.switcherShortcut) }
+    }
+
+    /// Arrange: shortcuts that move and size the front window. Off until the user turns it on.
+    @Published var arrangeEnabled: Bool {
+        didSet { defaults.set(arrangeEnabled, forKey: Key.arrangeEnabled) }
+    }
+    /// Shortcuts changed from the defaults, by placement; a placement whose shortcut was cleared is here as nil.
+    @Published var arrangeShortcuts: [String: KeyShortcut?] {
+        didSet { defaults.set(try? JSONEncoder().encode(arrangeShortcuts), forKey: Key.arrangeShortcuts) }
+    }
+
+    /// The keys Arrange's shortcuts are held with, unless one was recorded on its own.
+    @Published var arrangeModifiers: ArrangeModifiers {
+        didSet { defaults.set(Int(arrangeModifiers.flags), forKey: Key.arrangeModifiers) }
+    }
+    /// The groups of placements turned off, whose shortcuts are not registered.
+    @Published var arrangeOffGroups: Set<ArrangePlacement.Group> {
+        didSet { defaults.set(arrangeOffGroups.map(\.rawValue).sorted(), forKey: Key.arrangeOffGroups) }
+    }
+
+    /// The placement's shortcut: the one recorded, none once cleared, otherwise the default held with
+    /// the chosen keys.
+    func arrangeShortcut(_ placement: ArrangePlacement) -> KeyShortcut? {
+        if let stored = arrangeShortcuts[placement.rawValue] { return stored }
+        return placement.defaultShortcut(base: arrangeModifiers)
+    }
+
+    func isArrangeGroupOn(_ group: ArrangePlacement.Group) -> Bool { !arrangeOffGroups.contains(group) }
+
+    func setArrangeGroup(_ group: ArrangePlacement.Group, on: Bool) {
+        if on { arrangeOffGroups.remove(group) } else { arrangeOffGroups.insert(group) }
+    }
+
+    func setArrangeShortcut(_ shortcut: KeyShortcut?, for placement: ArrangePlacement) {
+        arrangeShortcuts[placement.rawValue] = .some(shortcut)
+    }
+
     /// Timers: a pomodoro, countdowns and a stopwatch, with a tab of their own. Off until the user turns them on.
     @Published var timerEnabled: Bool {
         didSet { defaults.set(timerEnabled, forKey: Key.timerEnabled) }
@@ -422,6 +472,15 @@ final class Preferences: ObservableObject {
         timerSound = defaults.string(forKey: Key.timerSound) ?? TimerSound.standard
         timerMenuBar = defaults.string(forKey: Key.timerMenuBar).flatMap(TimerMenuBarItem.init(rawValue:)) ?? .whileRunning
         timerKeepsAwake = defaults.bool(forKey: Key.timerKeepsAwake)
+        switcherEnabled = defaults.bool(forKey: Key.switcherEnabled)
+        arrangeEnabled = defaults.bool(forKey: Key.arrangeEnabled)
+        arrangeShortcuts = defaults.data(forKey: Key.arrangeShortcuts)
+            .flatMap { try? JSONDecoder().decode([String: KeyShortcut?].self, from: $0) } ?? [:]
+        arrangeModifiers = (defaults.object(forKey: Key.arrangeModifiers) as? Int)
+            .flatMap { ArrangeModifiers(flags: UInt($0)) } ?? .standard
+        arrangeOffGroups = Set((defaults.stringArray(forKey: Key.arrangeOffGroups) ?? []).compactMap(ArrangePlacement.Group.init(rawValue:)))
+        switcherShortcut = defaults.data(forKey: Key.switcherShortcut)
+            .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandTab } ?? .commandTab
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
@@ -544,6 +603,12 @@ final class Preferences: ObservableObject {
         timerSound = TimerSound.standard
         timerMenuBar = .whileRunning
         timerKeepsAwake = false
+        switcherEnabled = false
+        switcherShortcut = .commandTab
+        arrangeEnabled = false
+        arrangeShortcuts = [:]
+        arrangeModifiers = .standard
+        arrangeOffGroups = []
         if !keepingDevices {
             thisMacName = ""
             searchesLocalNetwork = false

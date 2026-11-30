@@ -2,13 +2,27 @@ import AppKit
 import Carbon.HIToolbox
 import SysbarCore
 
-/// Global shortcuts for the stash and the clipboard history, registered together by the app. Carbon hot
+/// Global shortcuts for the stash, the clipboard history, the switcher and Arrange, registered together by the app. Carbon hot
 /// keys need no permission and fire in any app.
 @MainActor
 final class ShelfHotKeys {
     static let newShelf: UInt32 = 1
     static let newShelfFromClipboard: UInt32 = 2
     static let clipboardHistory: UInt32 = 3
+    static let switcher: UInt32 = 4
+    static let switcherBackward: UInt32 = 5
+    /// Arrange's shortcuts start here, one per placement in its declared order.
+    static let arrangeBase: UInt32 = 100
+
+    static func arrange(_ placement: ArrangePlacement) -> UInt32 {
+        arrangeBase + UInt32(ArrangePlacement.allCases.firstIndex(of: placement) ?? 0)
+    }
+
+    static func placement(for id: UInt32) -> ArrangePlacement? {
+        guard id >= arrangeBase else { return nil }
+        let index = Int(id - arrangeBase)
+        return ArrangePlacement.allCases.indices.contains(index) ? ArrangePlacement.allCases[index] : nil
+    }
 
     private static weak var current: ShelfHotKeys?
 
@@ -16,6 +30,8 @@ final class ShelfHotKeys {
     private var handler: EventHandlerRef?
     private var registered: [EventHotKeyRef] = []
     private var applied: [UInt32: KeyShortcut] = [:]
+    /// The shortcuts that could not be registered, as another app already owns them.
+    private(set) var failed: Set<UInt32> = []
 
     init(onTrigger: @escaping (UInt32) -> Void) {
         self.onTrigger = onTrigger
@@ -28,6 +44,7 @@ final class ShelfHotKeys {
         applied = shortcuts
         registered.forEach { UnregisterEventHotKey($0) }
         registered = []
+        failed = []
         guard !shortcuts.isEmpty else { return }
         if handler == nil {
             var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
@@ -45,11 +62,11 @@ final class ShelfHotKeys {
         for (number, shortcut) in shortcuts {
             var ref: EventHotKeyRef?
             // A shortcut another app already owns fails here; the feature just does not get it.
-            RegisterEventHotKey(
+            let status = RegisterEventHotKey(
                 UInt32(shortcut.keyCode), Self.carbonModifiers(shortcut.modifiers),
                 EventHotKeyID(signature: OSType(0x5342_5348), id: number), GetApplicationEventTarget(), 0, &ref
             )
-            if let ref { registered.append(ref) }
+            if status == noErr, let ref { registered.append(ref) } else { failed.insert(number) }
         }
     }
 

@@ -8,7 +8,7 @@ public enum SettingsPage: Hashable, Sendable {
     /// Devices found on this network and in Tailscale, opened from the devices section's add button.
     case findDevices
     case general, menuBarReadouts, menuBarAppearance, notch, panel
-    case fans, keepAwake, shelf, clipboard, timer
+    case fans, keepAwake, shelf, clipboard, timer, switcher, arrange
     case about
 
     /// Where the settings window opens when no page is asked for: the first page of the sidebar.
@@ -35,20 +35,20 @@ public enum SettingsPage: Hashable, Sendable {
     }
 }
 
-/// A group of pages in the settings sidebar, in its order: how Sysbar shows itself first, then its
-/// features, the devices it watches, and About on its own at the end.
+/// A group of pages in the settings sidebar, in its order: General and About first, then how Sysbar
+/// shows itself, its features, and the devices it watches.
 public enum SettingsSection: CaseIterable, Sendable {
-    case display, features, devices, about
+    case app, display, features, devices
 
     public func pages(deviceIDs: [UUID]) -> [SettingsPage] {
         switch self {
-        case .display: [.general, .menuBarReadouts, .menuBarAppearance, .notch, .panel]
-        case .features: [.fans, .keepAwake, .shelf, .clipboard, .timer]
+        case .app: [.general, .about]
+        case .display: [.menuBarReadouts, .menuBarAppearance, .notch, .panel]
+        case .features: [.fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .arrange]
         case .devices: [.thisMac] + deviceIDs.map(SettingsPage.device)
-        case .about: [.about]
         }
     }
 
-    /// Whether the section has a titled header that folds it away; the first and last stand on their own.
+    /// Whether the section has a titled header that folds it away; the first two stand on their own.
     public var hasHeader: Bool { self == .features || self == .devices }
 }

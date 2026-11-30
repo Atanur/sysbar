@@ -169,6 +169,27 @@ if let flag = CommandLine.arguments.first(where: { $0.hasPrefix("--smc-log=") })
     exit(0)
 }
 
+// `open Sysbar.app --args --switcher-list PATH` writes the windows the switcher finds to PATH, each
+// update on its own block. Opened as the app, so its Accessibility permission applies.
+if let flag = CommandLine.arguments.firstIndex(of: "--switcher-list"), flag + 1 < CommandLine.arguments.count {
+    MainActor.assumeIsolated {
+        let apps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
+            .map { SwitcherApp(pid: $0.processIdentifier, name: $0.localizedName ?? "", isHidden: $0.isHidden) }
+        var report = "trusted: \(AXIsProcessTrusted())\n"
+        let started = ContinuousClock.now
+        WindowInventory().scan(apps) { list in
+            report += "-- after \(ContinuousClock.now - started)\n"
+            for item in list.items {
+                let flags = [item.isMinimized ? "minimized" : "", item.isHidden ? "hidden" : "", item.isElsewhere ? "elsewhere" : ""]
+                report += "\(item.window.map(String.init) ?? "-")\t\(item.appName)\t\(item.title)\t\(flags.filter { !$0.isEmpty }.joined(separator: ","))\n"
+            }
+        }
+        RunLoop.main.run(until: Date().addingTimeInterval(2))
+        try? report.write(toFile: CommandLine.arguments[flag + 1], atomically: true, encoding: .utf8)
+    }
+    exit(0)
+}
+
 // `Sysbar --probe` prints raw readings once and exits; handy for verifying sensors.
 if let flag = CommandLine.arguments.first(where: { $0.hasPrefix("--probe") }) {
     let seconds = Double(flag.dropFirst("--probe=".count)) ?? 1

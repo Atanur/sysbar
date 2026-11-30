@@ -21,6 +21,10 @@ enum MainMenu {
     static func make() -> NSMenu {
         let main = NSMenu()
         main.addItem(submenu(title: "Sysbar", items: [
+            NSMenuItem(title: L("Hide Sysbar"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h"),
+            optioned(NSMenuItem(title: L("Hide Others"), action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")),
+            NSMenuItem(title: L("Show All"), action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: ""),
+            .separator(),
             NSMenuItem(title: L("Quit Sysbar"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"),
         ]))
         main.addItem(submenu(title: L("Edit"), items: [
@@ -32,10 +36,16 @@ enum MainMenu {
             NSMenuItem(title: L("Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v"),
             NSMenuItem(title: L("Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a"),
         ]))
-        main.addItem(submenu(title: L("Window"), items: [
+        let window = submenu(title: L("Window"), items: [
             NSMenuItem(title: L("Minimize"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m"),
+            NSMenuItem(title: L("Zoom"), action: #selector(NSWindow.performZoom(_:)), keyEquivalent: ""),
             NSMenuItem(title: L("Close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"),
-        ]))
+            .separator(),
+            NSMenuItem(title: L("Bring All to Front"), action: #selector(NSApplication.arrangeInFront(_:)), keyEquivalent: ""),
+        ])
+        main.addItem(window)
+        // AppKit then lists the open windows at the end of this menu.
+        NSApp.windowsMenu = window.submenu
         return main
     }
 
@@ -44,6 +54,11 @@ enum MainMenu {
         let menu = NSMenu(title: title)
         items.forEach(menu.addItem)
         item.submenu = menu
+        return item
+    }
+
+    private static func optioned(_ item: NSMenuItem) -> NSMenuItem {
+        item.keyEquivalentModifierMask = [.command, .option]
         return item
     }
 

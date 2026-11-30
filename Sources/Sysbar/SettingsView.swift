@@ -19,6 +19,8 @@ extension SettingsPage {
         case .shelf: Stash.title
         case .clipboard: L("Clipboard")
         case .timer: L("Timers")
+        case .switcher: L("Switcher")
+        case .arrange: L("Arrange")
         case .general: L("General")
         case .about: L("About")
         }
@@ -37,6 +39,8 @@ extension SettingsPage {
         case .shelf: L("Keeps files and copies close at hand")
         case .clipboard: L("Keeps what you copy, on this Mac only")
         case .timer: L("Focus rounds, countdowns and a stopwatch, in their own tab")
+        case .switcher: L("Every open window under the notch, with a shortcut")
+        case .arrange: L("Moves and sizes the front window with shortcuts")
         case .general: L("Where Sysbar lives, language, startup, updates and reset")
         case .about: L("What's new, help, privacy and data sources")
         }
@@ -56,6 +60,8 @@ extension SettingsPage {
         case .shelf: Stash.symbol
         case .clipboard: "doc.on.clipboard"
         case .timer: "timer"
+        case .switcher: "rectangle.stack"
+        case .arrange: "rectangle.split.2x1"
         case .general: "gearshape"
         case .about: "info.circle"
         }
@@ -68,7 +74,7 @@ extension SettingsSection {
         switch self {
         case .features: L("Features")
         case .devices: L("Devices")
-        case .display, .about: ""
+        case .app, .display: ""
         }
     }
 }
@@ -321,6 +327,8 @@ struct SettingsView: View {
         case .shelf: ShelfPage(preferences: preferences, shelf: shelf)
         case .clipboard: ClipboardSettingsPage(preferences: preferences, clipboard: clipboard)
         case .timer: TimerSettingsPage(preferences: preferences)
+        case .switcher: SwitcherSettingsPage(preferences: preferences)
+        case .arrange: ArrangeSettingsPage(preferences: preferences)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .about: AboutPage(updater: updater, preferences: preferences)
         }

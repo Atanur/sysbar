@@ -36,6 +36,8 @@ extension DragShake.Sensitivity {
 /// Records a global shortcut: click, then press the keys. Escape cancels; Delete clears.
 struct ShortcutRecorder: View {
     @Binding var shortcut: KeyShortcut?
+    /// A function key alone is refused too, for a shortcut whose modifiers have to be held.
+    var needsModifier = false
     @State private var recording = false
     @State private var monitor: Any?
     @Environment(\.settingsRowTitle) private var title
@@ -65,17 +67,18 @@ struct ShortcutRecorder: View {
     }
 
     private func handle(_ event: NSEvent) {
+        let flags = event.modifierFlags.intersection([.command, .option, .control, .shift])
         switch event.keyCode {
         case 53: return stop()
-        case 51, 117:
+        // Delete alone clears; with modifiers it is a shortcut like any other.
+        case 51, 117 where flags.isEmpty:
             shortcut = nil
             return stop()
         default: break
         }
-        let flags = event.modifierFlags.intersection([.command, .option, .control, .shift])
         let key = Self.name(of: event)
         // A bare letter or ⇧ plus a letter would swallow typing in every app.
-        let isFunctionKey = key.hasPrefix("F") && key.count > 1
+        let isFunctionKey = key.hasPrefix("F") && key.count > 1 && !needsModifier
         guard isFunctionKey || !flags.intersection([.command, .option, .control]).isEmpty else {
             return NSSound.beep()
         }
@@ -85,11 +88,69 @@ struct ShortcutRecorder: View {
 
     private static func name(of event: NSEvent) -> String {
         let names: [UInt16: String] = [
-            49: "Space", 36: "↩", 48: "⇥", 123: "←", 124: "→", 125: "↓", 126: "↑",
+            49: "Space", 36: "↩", 48: "⇥", 51: "⌫", 117: "⌦", 123: "←", 124: "→", 125: "↓", 126: "↑",
             122: "F1", 120: "F2", 99: "F3", 118: "F4", 96: "F5", 97: "F6",
             98: "F7", 100: "F8", 101: "F9", 109: "F10", 103: "F11", 111: "F12",
         ]
         return names[event.keyCode] ?? event.charactersIgnoringModifiers?.uppercased() ?? "?"
+    }
+}
+
+/// Records the modifiers a set of shortcuts is held with: click, hold the keys, let go. Two or three
+/// of ⌃⌥⇧⌘ are taken; anything else beeps and waits for another try. Escape cancels.
+struct ModifierRecorder: View {
+    @Binding var modifiers: ArrangeModifiers
+    @State private var recording = false
+    /// The most keys held at once in this try, kept until all are let go.
+    @State private var held: NSEvent.ModifierFlags = []
+    @State private var monitor: Any?
+    @Environment(\.settingsRowTitle) private var title
+
+    var body: some View {
+        Button(recording ? (held.isEmpty ? L("Hold keys…") : Self.text(held)) : modifiers.display) {
+            recording ? stop() : start()
+        }
+        .monospacedDigit()
+        .accessibilityLabel(title.isEmpty ? L("Record keys") : title)
+        .accessibilityValue(modifiers.display)
+        .onDisappear(perform: stop)
+    }
+
+    private func start() {
+        recording = true
+        held = []
+        monitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown]) { event in
+            handle(event)
+            return nil
+        }
+    }
+
+    private func stop() {
+        recording = false
+        held = []
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+    }
+
+    private func handle(_ event: NSEvent) {
+        if event.type == .keyDown {
+            return event.keyCode == 53 ? stop() : NSSound.beep()
+        }
+        let now = event.modifierFlags.intersection([.command, .option, .control, .shift])
+        if now.isEmpty {
+            guard let recorded = ArrangeModifiers(flags: held.rawValue) else {
+                held = []
+                return NSSound.beep()
+            }
+            modifiers = recorded
+            stop()
+        } else {
+            held.formUnion(now)
+        }
+    }
+
+    private static func text(_ flags: NSEvent.ModifierFlags) -> String {
+        KeyShortcut(keyCode: 0, modifiers: flags.rawValue, key: "").display
     }
 }
 

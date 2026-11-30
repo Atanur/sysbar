@@ -29,15 +29,15 @@ import Testing
         #expect(Set(pages).count == pages.count)
         let expected: [SettingsPage] = [
             .thisMac, .device(first), .findDevices, .general, .menuBarReadouts, .menuBarAppearance, .notch,
-            .panel, .fans, .keepAwake, .shelf, .clipboard, .timer, .about,
+            .panel, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .arrange, .about,
         ]
         #expect(Set(pages) == Set(expected))
     }
 
-    @Test func theSidebarStartsWithHowSysbarShowsItselfAndEndsWithAbout() {
-        #expect(SettingsSection.allCases == [.display, .features, .devices, .about])
-        #expect(SettingsSection.display.pages(deviceIDs: []) == [.general, .menuBarReadouts, .menuBarAppearance, .notch, .panel])
-        #expect(SettingsSection.allCases.last?.pages(deviceIDs: [first]) == [.about])
+    @Test func theSidebarStartsWithGeneralAndAboutThenHowSysbarShowsItself() {
+        #expect(SettingsSection.allCases == [.app, .display, .features, .devices])
+        #expect(SettingsSection.app.pages(deviceIDs: []) == [.general, .about])
+        #expect(SettingsSection.display.pages(deviceIDs: []) == [.menuBarReadouts, .menuBarAppearance, .notch, .panel])
     }
 
     @Test func onlyTheFeaturesAndTheDevicesHaveAHeader() {
@@ -49,9 +49,9 @@ import Testing
         #expect(!sidebar.contains(.findDevices))
     }
 
-    @Test func theClipboardAndTheTimersHaveTheirOwnPagesAfterTheStash() {
+    @Test func theClipboardTheTimersAndTheWindowFeaturesHaveTheirOwnPagesAfterTheStash() {
         let features = SettingsSection.features.pages(deviceIDs: [])
-        #expect(features == [.fans, .keepAwake, .shelf, .clipboard, .timer])
+        #expect(features == [.fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .arrange])
     }
 
     @Test func onlyTheMenuBarAndNotchPagesBelongToAPlacement() {

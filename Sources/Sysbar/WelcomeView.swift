@@ -1,9 +1,10 @@
 import AppKit
+import ApplicationServices
 import SysbarCore
 import SwiftUI
 
-/// The first-run welcome: a greeting, where Sysbar lives, which pages it has, and the optional
-/// permissions. Each choice applies at once, so the top of the screen shows it while the window is open.
+/// The first-run welcome: a greeting, where Sysbar lives, which pages it has, the window features,
+/// and the optional permissions. Each choice applies at once, so the top of the screen shows it while the window is open.
 struct WelcomeView: View {
     static let size = CGSize(width: 600, height: 440)
 
@@ -16,6 +17,7 @@ struct WelcomeView: View {
     @State private var forward = true
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var launchError: String?
+    @State private var isTrusted = AXIsProcessTrusted()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -34,6 +36,7 @@ struct WelcomeView: View {
             // Back from System Settings, where the helper or Accessibility may have been allowed.
             helper.refreshState()
             keepAwake.refreshMouseAccess()
+            isTrusted = AXIsProcessTrusted()
         }
     }
 
@@ -43,6 +46,7 @@ struct WelcomeView: View {
         case .hello: hello
         case .placement: placement
         case .features: features
+        case .windows: windows
         case .finish: finishing
         }
     }
@@ -157,6 +161,48 @@ struct WelcomeView: View {
             }
             .modifier(WelcomeSurface())
         }
+    }
+
+    /// The Switcher and Arrange, with the keys Arrange is held with, and the permission both need.
+    private var windows: some View {
+        stepPage(title: L("Switch and arrange windows"), subtitle: L("Both work from the keyboard. You can change them later in Settings.")) {
+            VStack(spacing: 0) {
+                WelcomeRow(symbol: "rectangle.stack", title: L("Switcher"), detail: L("Every window under the notch, with ⌘⇥")) {
+                    WelcomeSwitch(title: L("Switcher"), isOn: $preferences.switcherEnabled)
+                }
+                WelcomeDivider()
+                WelcomeRow(symbol: "rectangle.split.2x1", title: L("Arrange"), detail: L("Halves, thirds and corners of the screen")) {
+                    WelcomeSwitch(title: L("Arrange"), isOn: $preferences.arrangeEnabled)
+                }
+                if preferences.arrangeEnabled {
+                    WelcomeDivider()
+                    WelcomeRow(
+                        symbol: "command", title: L("Arrange keys"),
+                        detail: L("%@ with ← puts a window on the left half", preferences.arrangeModifiers.display)
+                    ) {
+                        ModifierRecorder(modifiers: $preferences.arrangeModifiers)
+                            .controlSize(.small)
+                            .environment(\.settingsRowTitle, L("Arrange keys"))
+                    }
+                }
+                if preferences.switcherEnabled || preferences.arrangeEnabled {
+                    WelcomeDivider()
+                    WelcomeRow(symbol: "lock", title: L("Accessibility"), detail: L("Lets Sysbar see other apps' windows and move them.")) {
+                        if isTrusted {
+                            Label(L("On"), systemImage: "checkmark").font(.callout.weight(.medium)).foregroundStyle(.green)
+                        } else {
+                            Button(L("Allow…"), action: askForAccessibility).controlSize(.small)
+                        }
+                    }
+                }
+            }
+            .modifier(WelcomeSurface())
+        }
+    }
+
+    private func askForAccessibility() {
+        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
+        isTrusted = AXIsProcessTrustedWithOptions(options)
     }
 
     private var finishing: some View {

@@ -2,7 +2,7 @@ import Foundation
 
 /// A page of the first-run welcome, in order: a greeting, then the choices, each counted as a step.
 public enum WelcomeStep: Int, CaseIterable, Sendable {
-    case hello, placement, features, finish
+    case hello, placement, features, windows, finish
 
     public var next: WelcomeStep? { WelcomeStep(rawValue: rawValue + 1) }
     public var previous: WelcomeStep? { WelcomeStep(rawValue: rawValue - 1) }
