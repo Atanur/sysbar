@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sysbar — a system monitor for the Mac notch and menu bar</title>
-<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history and SSH servers.">
+<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history, timers, a window switcher, window arranging and SSH servers.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Atanur">
 <meta name="application-name" content="Sysbar">
@@ -50,7 +50,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://sysbar.atanur.dev/#app",
    "name": "Sysbar",
-   "description": "A free, open-source system monitor for macOS that lives around the MacBook notch or in the menu bar. It shows CPU, GPU, memory, power, disk, network and temperatures, watches Linux servers and other Macs over SSH, and adds clipboard history, Stash, fan control and keep awake.",
+   "description": "A free, open-source system monitor for macOS that lives around the MacBook notch or in the menu bar. It shows CPU, GPU, memory, power, disk, network and temperatures, watches Linux servers and other Macs over SSH, and adds clipboard history, Stash, fan control, keep awake, timers, a window switcher and window arranging.",
    "url": "https://sysbar.atanur.dev/",
    "image": "https://sysbar.atanur.dev/assets/og.png",
    "applicationCategory": "UtilitiesApplication",
@@ -98,6 +98,9 @@
     "Clipboard history",
     "Stash for files, text and links",
     "Keep awake, also with the lid closed",
+    "Timers: focus rounds with breaks, and countdowns",
+    "Window switcher under the notch, opened with ⌘ Tab",
+    "Window arranging from the keyboard: halves, quarters, thirds, displays",
     "13 languages, VoiceOver and Reduce Motion support"
    ]
   },
@@ -154,7 +157,7 @@
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/">
 <meta property="og:title" content="Sysbar — see what your Mac is doing">
-<meta property="og:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control and keep awake.">
+<meta property="og:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control, keep awake, timers, a window switcher and window arranging.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
 <meta property="og:image:type" content="image/png">
@@ -163,7 +166,7 @@
 <meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sysbar — see what your Mac is doing">
-<meta name="twitter:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control and keep awake.">
+<meta name="twitter:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control, keep awake, timers, a window switcher and window arranging.">
 <meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
 <meta name="twitter:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
 <script>document.documentElement.classList.add("js")</script>
@@ -281,7 +284,10 @@ button { font: inherit; color: inherit; }
 .ear:focus-visible { outline: 0 !important; box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--focus); }
 .ear-sys { left: 126px; width: 67px; gap: 9px; }
 .ear-ico { width: 22px; }
-.ear-ico.s1 { left: 403px; } .ear-ico.s2 { left: 427px; }
+.ear-ico.s1, .ear-ico.sf { left: 403px; } .ear-ico.s2, .ear-ico.sk { left: 427px; }
+.ear-ctl { visibility: hidden; }
+.ear-ctl[aria-expanded="true"] { background: rgba(255,255,255,.14); }
+.ear-ctl.accent { color: var(--focus); }
 .ear .i { width: 15px; height: 15px; }
 .bars { display: flex; align-items: center; gap: 9px; }
 .bar { width: 3px; height: 17px; border-radius: 2px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
@@ -376,13 +382,16 @@ button { font: inherit; color: inherit; }
 .sw.on { background: #0a84ff; } .sw.on::after { transform: translateX(12px); }
 
 /* stash */
-.stabs { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-.stab { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 14px; color: var(--sec); transition: background-color .2s ease, color .2s ease; }
-.stab.sel { background: rgba(255,255,255,.1); color: #fff; font-weight: 600; }
-.stab .d { width: 10px; height: 10px; border-radius: 50%; }
-.stab small { font-size: 11px; font-weight: 400; color: var(--sec); font-variant-numeric: tabular-nums; }
-.newstash { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.28); }
-.newstash .i { width: 11px; height: 11px; }
+.sgrid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; min-height: 166px; }
+.srail { display: flex; flex-direction: column; gap: 4px; }
+.srow { display: flex; align-items: center; gap: 6px; width: 100%; height: 30px; padding: 0 9px; border-radius: 8px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px transparent; transition: background-color .15s ease, box-shadow .15s ease; }
+.srow:hover { background: rgba(255,255,255,.08); }
+.srow.sel { font-weight: 600; background: color-mix(in srgb, var(--c) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
+.srow .d { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.srow .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srow small { margin-left: auto; font-size: 11px; font-weight: 400; color: var(--sec); font-variant-numeric: tabular-nums; }
+.srow.new { color: var(--sec); }
+.srow.new .i { width: 10px; height: 10px; flex: none; }
 .sdetail { background: rgba(255,255,255,.05); border-radius: 10px; padding: 8px; }
 .sdetail .sh { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--sec); margin-bottom: 6px; }
 .sdetail .sh button { display: inline-flex; gap: 6px; align-items: center; color: var(--sec); }
@@ -802,6 +811,8 @@ section[id] { scroll-margin-top: 0; }
                 <span class="bars" aria-hidden="true"><span class="bar"><i data-bar="cpu"></i></span><span class="bar"><i data-bar="mem"></i></span><span class="bar"><i data-bar="pwr"></i></span></span>
                 <svg class="batt" viewBox="0 0 21 11" aria-hidden="true"><rect class="shell" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="lvl" id="battLvl" x="2" y="2" width="14" height="7" rx="1.6"/><path class="nub" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/><path class="bolt" id="battBolt" d="M9.7 1.9 6.6 6.1h2.2l-.5 3 3.3-4.3H9.4z"/></svg>
               </button>
+              <button class="ear ear-ico ear-ctl sf" id="btnFan" type="button" aria-label="Temperature and fans" aria-expanded="false" aria-controls="dw-fan"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg></button>
+              <button class="ear ear-ico ear-ctl sk" id="btnKeep" type="button" aria-label="Keep awake" aria-expanded="false" aria-controls="dw-keep"><svg class="i" viewBox="0 0 18 16" aria-hidden="true"><use href="#i-laptop"/></svg></button>
               <button class="ear ear-ico s1" id="earStash" type="button" data-tab="stash" aria-label="Stash" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-stash"/></svg></button>
               <button class="ear ear-ico s2" id="earClip" type="button" data-tab="clipboard" aria-label="Clipboard" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg></button>
             </div>
@@ -810,8 +821,6 @@ section[id] { scroll-margin-top: 0; }
                 <div class="hdr">
                   <div class="mtabs" aria-hidden="true"><span class="mtab sel">This Mac</span><span class="mtab">vps</span><span class="mtab">mini</span></div>
                   <div class="ctl">
-                    <button class="ibtn" type="button" id="btnFan" aria-label="Temperature and fans" aria-expanded="false" aria-controls="dw-fan"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg></button>
-                    <button class="ibtn" type="button" id="btnKeep" aria-label="Keep awake" aria-expanded="false" aria-controls="dw-keep"><svg class="i" viewBox="0 0 18 16" aria-hidden="true"><use href="#i-laptop"/></svg></button>
                     <button class="ibtn" type="button" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
                   </div>
                 </div>
@@ -836,7 +845,7 @@ section[id] { scroll-margin-top: 0; }
                     <div class="med">Keep awake</div>
                     <button class="dd" type="button" id="keepDD" aria-haspopup="listbox" aria-expanded="false" aria-label="Keep awake duration"><span id="keepLabel">Off</span><svg class="i" aria-hidden="true"><use href="#i-updown"/></svg></button>
                     <div class="menu" id="keepMenu" role="listbox" aria-label="Keep awake"></div>
-                    <div class="cap" id="keepStatus" style="margin-top:8px;min-height:14px">The Mac may sleep when the lid is closed.</div>
+                    <div class="cap" id="keepStatus" style="margin-top:8px;min-height:14px"></div>
                     <div class="tgl"><span class="sw on" aria-hidden="true"></span><span>Move the mouse when idle</span></div>
                   </div>
                 </div></div>
@@ -1016,17 +1025,20 @@ section[id] { scroll-margin-top: 0; }
     radial-gradient(240px 140px at 10% 10%, rgba(92,118,255,.55), rgba(92,118,255,0) 70%),
     linear-gradient(165deg, #1a2160 0%, #321d6c 55%, #51236a 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
 #placement .th-vbar { position: absolute; left: 0; right: 0; top: 0; height: 11px; background: rgba(8,10,24,.45); }
-#placement .th-vstrip { position: absolute; top: 0; left: 50%; width: 112px; margin-left: -56px; height: 17px; background: #000; border-radius: 0 0 6px 6px; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; }
+#placement .th-vstrip { z-index: 2; position: absolute; top: 0; left: 50%; width: 112px; margin-left: -56px; height: 17px; background: #000; border-radius: 0 0 6px 6px; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; }
 #placement .th-vstrip em { display: flex; gap: 2.5px; align-items: center; font-style: normal; }
 #placement .th-vstrip em i { display: block; width: 1.6px; height: 7px; border-radius: 1px; background: rgba(255,255,255,.85); }
 #placement .th-vstrip em i:nth-child(2) { height: 4px; } #placement .th-vstrip em i:nth-child(3) { height: 6px; }
 #placement .th-vstrip b { display: block; width: 7px; height: 7px; border-radius: 2px; background: rgba(255,255,255,.55); border-radius: 2px; margin-left: 3px; }
 #placement .th-vstrip .rt { display: flex; align-items: center; }
 #placement .th-vear { position: absolute; top: 2px; left: 50%; margin-left: 38px; width: 15px; height: 13px; border-radius: 6px; background: rgba(255,255,255,.26); }
-#placement .th-vpanel { position: absolute; top: 17px; left: 50%; width: 144px; margin-left: -72px; height: 68px; background: #000; border-radius: 0 0 12px 12px; box-shadow: 0 10px 24px -6px rgba(0,0,0,.6); }
-#placement .th-vpanel::before, #placement .th-vpanel::after { content: ""; position: absolute; top: calc(var(--vr) * -1); width: var(--vr); height: var(--vr); }
-#placement .th-vpanel::before { left: 16px; background: radial-gradient(circle at 0 0, transparent var(--vr), #000 calc(var(--vr) + .5px)); }
-#placement .th-vpanel::after { right: 16px; background: radial-gradient(circle at 100% 0, transparent var(--vr), #000 calc(var(--vr) + .5px)); }
+#placement .th-vclosed { position: absolute; top: 0; left: 50%; width: 176px; height: 85px; margin-left: -88px; overflow: visible; }
+#placement .th-vstrip.nobg { background: none; width: 96px; margin-left: -48px; }
+#placement .th-vstrip.nobg + .th-vear { margin-left: 26px; }
+#placement .th-a-cur { transform: translate(34px, 9px); }
+#placement .th-vopen { position: absolute; top: 0; left: 50%; width: 176px; height: 85px; margin-left: -88px; clip-path: inset(0 -30px -40px -30px); }
+#placement .th-vopen svg { position: absolute; inset: 0; display: block; overflow: visible; filter: drop-shadow(0 10px 12px rgba(0,0,0,.45)); }
+#placement .th-vopen .th-vin { position: absolute; left: 0; top: 17px; width: 176px; height: 68px; padding: 10px 12px 0; }
 #placement .th-vin { height: 100%; overflow: hidden; padding: 8px 8px 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 20px; gap: 4px; }
 #placement .th-vin i { display: block; border-radius: 5px; background: rgba(255,255,255,.1); }
 #placement .th-vin i:nth-child(n+4) { grid-column: span 3; height: 5px; align-self: center; border-radius: 3px; background: rgba(255,255,255,.14); }
@@ -1034,11 +1046,12 @@ section[id] { scroll-margin-top: 0; }
 #placement .th-cur path { fill: #fff; stroke: #000; stroke-width: 1.2; stroke-linejoin: round; }
 
 /* capsule on a display without a notch */
+#placement .th-vbar.tall { height: 16px; }
 #placement .th-vcap { position: absolute; top: 2px; left: 50%; width: 64px; margin-left: -32px; height: 12px; border-radius: 6px; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 6px;
   background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 #placement .th-vcap i { display: block; width: 1.8px; height: 6px; border-radius: 1px; background: #fff; }
 #placement .th-vcap i:nth-child(2) { height: 4px; } #placement .th-vcap i:nth-child(3) { height: 5px; }
-#placement .th-vcard { position: absolute; top: 10px; left: 50%; width: 120px; margin-left: -60px; height: 62px; border-radius: 0 0 14px 14px; padding: 12px 8px 0; z-index: 1; overflow: hidden;
+#placement .th-vcard { position: absolute; top: 21px; left: 50%; width: 120px; margin-left: -60px; height: 62px; border-radius: 12px; padding: 8px 8px 0; z-index: 1; overflow: hidden;
   background: rgba(44,46,66,.78); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 10px 24px -6px rgba(0,0,0,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 #placement .th-vcard .th-vin { padding: 0; height: auto; grid-auto-rows: 18px; }
 
@@ -1088,7 +1101,6 @@ section[id] { scroll-margin-top: 0; }
 #placement:not(.th-run) .th-vig *, #placement:not(.th-run) .th-vig *::before, #placement:not(.th-run) .th-vig *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
   #placement .th-a-panel { animation: th-hover-panel 7s infinite; }
-  #placement .th-a-panel::before, #placement .th-a-panel::after { animation: th-fillet 7s infinite; }
   #placement .th-a-cur { animation: th-hover-cur 7s infinite; }
   #placement .th-a-ear { animation: th-hover-ear 7s infinite; }
   #placement .th-a-card { animation: th-cap-card 7s infinite; }
@@ -1100,25 +1112,23 @@ section[id] { scroll-margin-top: 0; }
   #placement .th-a-lvl { animation: th-lvl 5s infinite; }
 }
 @keyframes th-hover-panel {
-  0%, 30% { height: 0; opacity: 0; animation-timing-function: var(--ease-open); }
-  31% { opacity: 1; }
-  42%, 72% { height: 68px; opacity: 1; animation-timing-function: var(--ease-close); }
-  82%, 100% { height: 0; opacity: 1; }
+  0%, 30% { clip-path: inset(0 -30px 100% -30px); animation-timing-function: var(--ease-open); }
+  42%, 72% { clip-path: inset(0 -30px -40px -30px); animation-timing-function: var(--ease-close); }
+  82%, 100% { clip-path: inset(0 -30px 100% -30px); }
 }
-@keyframes th-fillet { 0%, 30% { opacity: 0; } 34%, 78% { opacity: 1; } 82%, 100% { opacity: 0; } }
 @keyframes th-hover-cur {
   0%, 6% { transform: translate(84px, 92px); opacity: 0; animation-timing-function: ease-in-out; }
   10% { opacity: 1; }
-  22%, 70% { transform: translate(44px, 9px); opacity: 1; animation-timing-function: ease-in-out; }
+  22%, 70% { transform: translate(34px, 9px); opacity: 1; animation-timing-function: ease-in-out; }
   84% { transform: translate(92px, 84px); opacity: 1; }
   92%, 100% { transform: translate(92px, 84px); opacity: 0; }
 }
 @keyframes th-hover-ear { 0%, 22% { background: rgba(255,255,255,0); } 26%, 74% { background: rgba(255,255,255,.26); } 80%, 100% { background: rgba(255,255,255,0); } }
 @keyframes th-cap-card {
-  0%, 18% { height: 0; opacity: 0; animation-timing-function: var(--ease-open); }
+  0%, 18% { height: 0; opacity: 0; padding-top: 0; animation-timing-function: var(--ease-open); }
   19% { opacity: 1; }
-  32%, 76% { height: 62px; opacity: 1; animation-timing-function: var(--ease-close); }
-  88%, 100% { height: 0; opacity: 1; }
+  32%, 76% { height: 62px; opacity: 1; padding-top: 8px; animation-timing-function: var(--ease-close); }
+  88%, 100% { height: 0; opacity: 0; padding-top: 0; }
 }
 @keyframes th-cap-glow { 0%, 16% { background: rgba(255,255,255,.2); } 22%, 80% { background: rgba(255,255,255,.34); } 88%, 100% { background: rgba(255,255,255,.2); } }
 @keyframes th-disp-b { 0%, 30% { opacity: 0; transform: translateY(-3px); } 42%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-3px); } }
@@ -1224,15 +1234,16 @@ section[id] { scroll-margin-top: 0; }
       <ul class="th-pts">
         <li>
           <div class="th-vig" aria-hidden="true"><i class="th-vbar"></i>
-            <div class="th-vpanel th-a-panel"><div class="th-vin"><i></i><i></i><i></i><i></i></div></div>
-            <div class="th-vstrip"><em><i></i><i></i><i></i></em><span class="rt"><b></b></span></div>
+            <svg class="th-vclosed" viewBox="0 0 176 85" aria-hidden="true"><path fill="#000" d="M40 -4L136 -4L136 7.83L136 7.83C136 10.47 136 11.79 135.55 13.21 C134.99 14.76 133.76 15.99 132.21 16.55 C130.79 17 129.47 17 126.83 17 L49.17 17L49.17 17C46.53 17 45.21 17 43.79 16.55 C42.24 15.99 41.01 14.76 40.45 13.21 C40 11.79 40 10.47 40 7.83 L40 -4Z"/></svg>
+            <div class="th-vopen th-a-panel"><svg viewBox="0 0 176 85" aria-hidden="true"><path fill="#000" d="M40 -4L136 -4L136 4.77L136 4.77C136 8.29 136 10.05 136.6 11.95 C137.35 14.02 138.98 15.65 141.05 16.4 C142.95 17 144.71 17 148.23 17 L162.24 17L162.24 17C166.2 17 168.18 17 170.32 17.67 C172.64 18.52 174.48 20.36 175.33 22.68 C176 24.82 176 26.8 176 30.76 L176 71.24L176 71.24C176 75.2 176 77.18 175.33 79.32 C174.48 81.64 172.64 83.48 170.32 84.33 C168.18 85 166.2 85 162.24 85 L13.76 85L13.76 85C9.8 85 7.82 85 5.68 84.33 C3.36 83.48 1.52 81.64 0.67 79.32 C0 77.18 0 75.2 0 71.24 L0 30.76L0 30.76C0 26.8 0 24.82 0.67 22.68 C1.52 20.36 3.36 18.52 5.68 17.67 C7.82 17 9.8 17 13.76 17 L27.77 17L27.77 17C31.29 17 33.05 17 34.95 16.4 C37.02 15.65 38.65 14.02 39.4 11.95 C40 10.05 40 8.29 40 4.77 L40 -4Z"/></svg><div class="th-vin"><i></i><i></i><i></i><i></i></div></div>
+            <div class="th-vstrip nobg"><em><i></i><i></i><i></i></em><span class="rt"><b></b></span></div>
             <i class="th-vear th-a-ear"></i>
             <svg class="th-cur th-a-cur" viewBox="0 0 13 18"><path d="M1.2 1.2v13l3.3-3 2.4 5.4 2.3-1-2.4-5.3h4.4z"/></svg>
           </div>
           <span>Opens when the pointer rests on it, or only on a click.</span>
         </li>
         <li>
-          <div class="th-vig" aria-hidden="true"><i class="th-vbar"></i>
+          <div class="th-vig" aria-hidden="true"><i class="th-vbar tall"></i>
             <div class="th-vcap th-a-capi"><i></i><i></i><i></i></div>
             <div class="th-vcard th-a-card"><div class="th-vin"><i></i><i></i><i></i><i></i></div></div>
           </div>
@@ -2358,6 +2369,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-ears-r { display: inline-flex; gap: 2px; }
 #features .ft-ear-ico { width: 28px; padding: 0; }
 #features .ft-ear-ico .ft-i { width: 15px; height: 15px; }
+#features .ft-ear-ctl { transition: color .2s ease; }
+#features .ft-ear-ctl.ft-on { color: var(--ft-blue); }
 #features .ft-bars { display: flex; align-items: center; gap: 7px; }
 #features .ft-bars i { position: relative; overflow: hidden; width: 3px; height: 14px; border-radius: 2px; background: rgba(255,255,255,.3); }
 #features .ft-bars i::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: #fff; transform: scaleY(var(--l, .5)); transform-origin: 50% 100%; }
@@ -2388,19 +2401,31 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-body { display: grid; }
 #features .ft-body > * { grid-area: 1 / 1; min-width: 0; transition: opacity .2s ease, visibility 0s; }
 #features .ft-body[data-picking] > .ft-page, #features .ft-body:not([data-picking]) > .ft-picker { visibility: hidden; opacity: 0; transition: opacity .12s ease, visibility 0s .12s; pointer-events: none; }
-#features .ft-tabs { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 2px; overflow-x: auto; scrollbar-width: none; }
-#features .ft-tabs::-webkit-scrollbar { display: none; }
-#features .ft-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 15px; color: var(--ft-sec); transition: background-color .2s ease, color .2s ease, box-shadow .15s ease; }
-#features .ft-tab small { font-size: 11px; color: var(--ft-sec); font-variant-numeric: tabular-nums; }
-#features .ft-tab:hover { color: #fff; }
-#features .ft-tab[aria-pressed="true"] { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
-#features .ft-tab:focus-visible, #features .ft-tile:focus-visible, #features .ft-chip:focus-visible, #features .ft-crow:focus-visible, #features .ft-frow:focus-visible { outline-offset: -2px; }
-#features .ft-tab.ft-over { background: rgba(255,255,255,.24); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.85); }
-#features .ft-stage.ft-dragging .ft-tab[data-ft-stash] { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3); }
-#features .ft-stage.ft-dragging .ft-tab.ft-over { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.85); }
-#features .ft-newtab { margin-left: auto; border: 1px dashed rgba(255,255,255,.3); }
+#features .ft-rrow:focus-visible, #features .ft-tile:focus-visible, #features .ft-chip:focus-visible, #features .ft-crow:focus-visible, #features .ft-frow:focus-visible { outline-offset: -2px; }
+/* the stash page: the stashes down the left as a rail (150 wide, rows 30 tall, 4 apart, like the app), the items beside it */
+#features .ft-pgrid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; min-height: 166px; }
+#features .ft-rail { position: relative; min-height: 0; }
+#features .ft-rail-in { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+#features .ft-rail-in::-webkit-scrollbar { display: none; }
+#features .ft-rail.ft-scrolls .ft-rail-in { padding-right: 8px; }
+#features .ft-rail.ft-fade-b .ft-rail-in { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 22px), transparent); }
+#features .ft-rail.ft-fade-t .ft-rail-in { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px); mask-image: linear-gradient(180deg, transparent, #000 22px); }
+#features .ft-rail.ft-fade-t.ft-fade-b .ft-rail-in { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); }
+#features .ft-rbar { position: absolute; top: 0; right: 0; bottom: 0; width: 3px; border-radius: 2px; background: rgba(255,255,255,.08); pointer-events: none; }
+#features .ft-rbar u { position: absolute; left: 0; right: 0; top: 0; border-radius: 2px; background: rgba(255,255,255,.35); }
+#features .ft-rrow { flex: none; display: flex; align-items: center; gap: 6px; width: 100%; height: 30px; padding: 0 9px; border-radius: 8px; text-align: left; color: #fff; font-size: 13px;
+  background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px transparent; transition: background-color .15s ease, box-shadow .15s ease; }
+#features .ft-rrow > span:not(.ft-dot):not(.ft-sr) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#features .ft-rrow small { margin-left: auto; font-size: 11px; color: var(--ft-sec); font-variant-numeric: tabular-nums; }
+#features .ft-rrow:hover { background: rgba(255,255,255,.08); }
+#features .ft-rrow[aria-pressed="true"] { font-weight: 600; background: color-mix(in srgb, var(--c, #fff) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, #fff) 45%, transparent); }
+#features .ft-rrow.ft-over, #features .ft-rrow.ft-over[aria-pressed="true"] { background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+#features .ft-newtab { color: var(--ft-sec); }
 #features .ft-newtab[disabled] { opacity: .45; cursor: default; }
-#features .ft-newtab .ft-i { width: 11px; height: 11px; }
+#features .ft-newtab .ft-i { width: 10px; height: 10px; flex: none; }
+#features .ft-addclip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ft-sec); border-radius: 6px; padding: 2px 4px; margin: -2px -4px -2px 0; }
+#features .ft-addclip:hover { color: #fff; }
+#features .ft-addclip .ft-i { width: 12px; height: 12px; }
 #features .ft-slist { padding: 8px 8px 6px; }
 #features .ft-shead { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--ft-sec); padding: 0 4px; height: 18px; margin-bottom: 4px; }
 #features .ft-rows { height: 114px; overflow-y: auto; scrollbar-width: none; }
@@ -2516,9 +2541,9 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-dock-col { flex-direction: column; align-items: flex-start; gap: 8px; }
 
 /* ---- Keep awake ---- */
-#features .ft-kpanel { padding: 12px; }
+#features .ft-kpanel { padding: 10px; }
 #features .ft-ddwrap { position: relative; margin-top: 8px; }
-#features .ft-dd { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 32px; padding: 0 12px; border-radius: 16px; background: rgba(255,255,255,.08); font-size: 12px; font-weight: 500; transition: background-color .2s ease; }
+#features .ft-dd { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 28px; padding: 0 10px; border-radius: 14px; background: rgba(255,255,255,.06); font-size: 11.5px; font-weight: 500; transition: background-color .2s ease; }
 #features .ft-dd:hover, #features .ft-dd[aria-expanded="true"] { background: rgba(255,255,255,.14); }
 #features .ft-dd .ft-i { width: 11px; height: 11px; color: var(--ft-sec); }
 #features .ft-menu { position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 4px); padding: 4px; border-radius: 10px; background: #1b1b1f; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.6); }
@@ -2526,22 +2551,160 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-opt:hover, #features .ft-opt:focus-visible { background: #0a62d6; outline: 0; }
 #features .ft-opt .ft-i { width: 11px; height: 11px; opacity: 0; }
 #features .ft-opt[aria-selected="true"] .ft-i { opacity: 1; }
-#features .ft-kstatus { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
-#features .ft-lap { width: 64px; height: 44px; flex: none; color: #fff; overflow: visible; }
-#features .ft-lap .ft-lid { fill: rgba(255,255,255,.06); stroke: currentColor; stroke-width: 1.4; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: 50% 100%; transition: transform .55s var(--ft-ease); }
-#features .ft-lap .ft-base { fill: rgba(255,255,255,.12); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
-#features .ft-lap .ft-led { fill: var(--ft-ter); transition: fill .3s ease; }
-#features .ft-kpanel[data-awake="1"] .ft-lid { transform: scaleY(.1); }
-#features .ft-kpanel[data-awake="1"] .ft-led { fill: var(--ft-charge); }
-#features .ft-tgl { display: flex; align-items: center; gap: 10px; min-height: 32px; margin-top: 10px; padding-top: 10px; width: 100%; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; transition: opacity .3s ease; }
+#features .ft-tgl { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-top: 8px; width: 100%; text-align: left; font-size: 11px; transition: opacity .3s ease; }
 #features .ft-sw { position: relative; width: 28px; height: 16px; flex: none; border-radius: 8px; background: rgba(255,255,255,.2); transition: background-color .2s ease; }
 #features .ft-sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .2s var(--ft-ease); }
 #features .ft-tgl[aria-checked="true"] .ft-sw { background: var(--ft-blue); }
 #features .ft-tgl[aria-checked="true"] .ft-sw::after { transform: translateX(12px); }
 #features .ft-kpanel[data-awake="0"] .ft-tgl { opacity: .55; }
-#features .ft-kmain { font-weight: 600; font-size: 14px; line-height: 1.25; }
-#features .ft-ksub { margin-top: 3px; font-size: 12px; color: var(--ft-sec); }
-#features .ft-ksub b { font-weight: 600; font-size: 15px; color: #fff; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+#features .ft-kstatus { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11px; line-height: 1.3; color: var(--ft-sec); font-variant-numeric: tabular-nums; }
+#features .ft-kstatus:empty { display: none; }
+#features .ft-kstatus .ft-app { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(160deg, #4ab0ff, #1a63d6); flex: none; }
+
+/* ---- Timers, Switcher, Arrange (the third row) ---- */
+#features .ft-tpanel { padding: 8px 12px 12px; }
+#features .ft-whead { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin-bottom: 8px; }
+#features .ft-wtitle { padding: 0 10px; font-size: 13px; font-weight: 600; color: var(--ft-sec); }
+#features .ft-wgear { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: #fff; }
+#features .ft-wgear .ft-i { width: 15px; height: 15px; }
+#features .ft-tgrid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: start; }
+#features .ft-tiles4[hidden] { display: none; }
+#features .ft-trail { display: grid; gap: 4px; }
+#features .ft-trail .ft-i { width: 16px; height: 16px; color: var(--ft-sec); flex: none; }
+#features .ft-trail .ft-rrow[aria-pressed="true"] .ft-i { color: var(--c); }
+#features .ft-trail .ft-rrow small { color: var(--c); }
+#features .ft-trail .ft-rrow small:empty { display: none; }
+#features .ft-trail .ft-rrow[data-paused] small { opacity: .55; }
+#features .ft-tmain { min-width: 0; display: grid; gap: 10px; align-content: start; }
+#features .ft-tiles4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+#features .ft-tile4 { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1px; min-width: 0; height: 64px; padding: 0 10px; border-radius: 10px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px transparent; text-align: left; transition: background-color .15s ease, transform .12s ease; }
+#features .ft-tile4.ft-short { height: 52px; }
+#features .ft-tile4:hover { background: rgba(255,255,255,.11); }
+#features .ft-tile4:active { transform: scale(.96); }
+#features .ft-tile4.ft-lit { color: #ff9f0a; background: rgba(255,159,10,.16); box-shadow: inset 0 0 0 1px rgba(255,159,10,.45); }
+#features .ft-tn { display: flex; align-items: baseline; gap: 3px; max-width: 100%; white-space: nowrap; }
+#features .ft-tn b { font: 600 20px/1.15 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#features .ft-tn span { font-size: 11px; font-weight: 500; color: var(--ft-sec); }
+#features .ft-tile4 > small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--ft-sec); }
+#features .ft-tile4.ft-custom { color: var(--ft-sec); gap: 3px; font-size: 11px; font-weight: 500; }
+#features .ft-tile4.ft-custom .ft-i { width: 16px; height: 16px; }
+#features .ft-tile4.ft-custom em { font-style: normal; display: inline-flex; align-items: center; gap: 3px; }
+#features .ft-tile4.ft-custom em svg { width: 7px; height: 7px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#features .ft-trun { display: flex; align-items: center; gap: 18px; padding-top: 2px; }
+#features .ft-trun[hidden] { display: none; }
+#features .ft-tdial { position: relative; flex: none; width: 100px; height: 100px; color: #ff9f0a; transition: opacity .2s ease; }
+#features .ft-tdial svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+#features .ft-tdial circle { fill: none; stroke-width: 6; }
+#features .ft-tdial .ft-tt { stroke: rgba(255,255,255,.22); }
+#features .ft-tdial .ft-ta { stroke: currentColor; stroke-linecap: round; }
+#features .ft-ttime { position: absolute; inset: 0; display: grid; place-items: center; font: 600 26px/1 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+#features .ft-ttime.ft-long { font-size: 20px; }
+#features .ft-trun[data-kind="break"] .ft-tdial { color: #30d158; }
+#features .ft-trun[data-paused] .ft-tdial { opacity: .45; }
+#features .ft-trun[data-paused] .ft-ttime { opacity: .55; }
+#features .ft-tinfo { min-width: 0; display: grid; gap: 14px; }
+#features .ft-thead { display: grid; gap: 5px; }
+#features .ft-tkind { display: flex; align-items: baseline; gap: 6px; font-size: 16px; line-height: 1.2; font-weight: 600; }
+#features .ft-tkind small { font-size: 11px; font-weight: 600; color: var(--ft-sec); }
+#features .ft-tkind small:empty { display: none; }
+#features .ft-tdash { display: flex; align-items: center; gap: 5px; }
+#features .ft-tdash i { flex: none; width: 14px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); }
+#features .ft-tdash i.ft-done { background: #ff9f0a; }
+#features .ft-tdash i.ft-now { background: rgba(255,159,10,.45); }
+#features .ft-trun[data-kind="break"] .ft-tdash i.ft-done { background: #30d158; }
+#features .ft-trun[data-kind="break"] .ft-tdash i.ft-now { background: rgba(48,209,88,.45); }
+#features .ft-tsub { margin-left: 3px; font-size: 11px; color: var(--ft-sec); white-space: nowrap; }
+#features .ft-tbtns { display: flex; align-items: center; gap: 10px; }
+#features .ft-rbtn { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; transition: background-color .15s ease, transform .12s ease; }
+#features .ft-rbtn:hover { background: rgba(255,255,255,.16); }
+#features .ft-rbtn:active { transform: scale(.92); }
+#features .ft-rbtn.ft-main { width: 44px; height: 44px; background: rgba(255,159,10,.9); }
+#features .ft-rbtn.ft-main:hover { background: #ff9f0a; }
+#features .ft-trun[data-kind="break"] .ft-rbtn.ft-main { background: rgba(48,209,88,.9); }
+#features .ft-rbtn svg { width: 15px; height: 15px; fill: currentColor; stroke: none; }
+#features .ft-rbtn.ft-main svg { width: 17px; height: 17px; }
+#features .ft-trows { border-top: 1px solid rgba(255,255,255,.1); padding-top: 2px; }
+#features .ft-trow { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+#features .ft-trow .ft-ring { width: 16px; height: 16px; color: #fff; }
+#features .ft-trname { min-width: 0; flex: 1; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#features .ft-trtime { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#features .ft-trow[data-paused] .ft-trtime { color: var(--ft-sec); }
+#features .ft-chip2 { flex: none; display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: rgba(255,255,255,.1); font-size: 11px; font-weight: 600; transition: background-color .15s ease; }
+#features .ft-chip2:hover { background: rgba(255,255,255,.18); }
+#features .ft-chip2 svg { width: 10px; height: 10px; fill: currentColor; stroke: none; }
+#features .ft-chip2 svg.ft-st { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+#features .ft-trow[data-ended] .ft-trtime { color: #ff9f0a; }
+#features .ft-tlen:focus-visible, #features .ft-tbtn:focus-visible, #features .ft-kc:focus-visible, #features .ft-akey:focus-visible,
+#features .ft-tile4:focus-visible, #features .ft-rbtn:focus-visible, #features .ft-chip2:focus-visible, #features .ft-wgear:focus-visible { outline-offset: 2px; }
+#features .ft-ear-timer { gap: 6px; color: var(--ft-high); }
+#features .ft-ear-timer small { font-size: 11px; color: #fff; font-variant-numeric: tabular-nums; }
+#features .ft-ring { width: 17px; height: 17px; flex: none; transform: rotate(-90deg); }
+#features .ft-ring circle { fill: none; stroke-width: 2.6; }
+#features .ft-ring .ft-rt { stroke: rgba(255,255,255,.28); }
+#features .ft-ring .ft-ra { stroke: currentColor; stroke-linecap: round; }
+
+#features .ft-keys { display: flex; flex-wrap: wrap; gap: 8px; }
+#features .ft-kc { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 10px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 2px 0 rgba(0,0,0,.35); font-weight: 600; touch-action: none; transition: transform .1s ease, background-color .15s ease; }
+#features .ft-kc:hover { background: rgba(255,255,255,.24); }
+#features .ft-kc.ft-down { background: rgba(255,255,255,.36); transform: translateY(1px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+#features .ft-swdrop { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .2s var(--ft-ease); }
+#features .ft-swdrop[data-open] { grid-template-rows: 1fr; }
+#features .ft-swin { min-height: 0; overflow: hidden; }
+#features .ft-swpanel { padding: 4px 0 2px; opacity: 0; transform: translateY(-10px); transition: opacity .2s var(--ft-ease), transform .2s var(--ft-ease); }
+#features .ft-swdrop[data-open] .ft-swpanel { opacity: 1; transform: none; }
+#features .ft-swview { overflow: hidden; padding: 6px 0 8px; }
+#features .ft-swtrack { position: relative; display: flex; gap: 6px; width: max-content; transition: transform .2s var(--ft-ease); }
+#features .ft-swi { position: relative; flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; transition: background-color .15s ease; }
+#features .ft-swi.ft-on { background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+#features .ft-swi > svg { width: 40px; height: 40px; }
+#features .ft-swnum { position: absolute; left: 0; top: 0; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.55); color: rgba(255,255,255,.75); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.16), 0 .5px 1px rgba(0,0,0,.25); font-size: 9px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+#features .ft-swmark { position: absolute; right: 2px; bottom: 5px; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: #1d1d22; box-shadow: 0 0 0 1px rgba(255,255,255,.4); color: #fff; }
+#features .ft-swmark .ft-i { width: 10px; height: 10px; stroke-width: 1.5; }
+#features .ft-swdot { position: absolute; left: 50%; bottom: 1px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(255,255,255,.8); }
+#features .ft-swinfo { display: flex; justify-content: space-between; gap: 12px; padding: 6px 12px 6px; font-size: 12px; }
+#features .ft-swinfo span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+#features .ft-swinfo small { flex: none; font-size: 11px; color: var(--ft-sec); }
+#features .ft-swinfo small:empty { display: none; }
+#features .ft-swinfo em { font-style: normal; color: var(--ft-sec); }
+#features .ft-swidle { padding: 4px 12px 8px; font-size: 12px; color: var(--ft-sec); }
+
+#features .ft-adesk { position: relative; margin: 16px 0 0; aspect-ratio: 16 / 9; border-radius: 10px; background: rgba(0,0,0,.38); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); overflow: hidden; }
+#features .ft-adesk::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; background: #000; }
+#features .ft-aarea { position: absolute; inset: 14px 5px 5px; }
+#features .ft-win { position: absolute; border-radius: 6px; overflow: hidden; background: #f4f4f7; box-shadow: 0 8px 20px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.3);
+  transition: left .35s var(--ft-ease), top .35s var(--ft-ease), width .35s var(--ft-ease), height .35s var(--ft-ease); }
+#features .ft-wbar { display: flex; align-items: center; gap: 3px; height: 11px; padding: 0 5px; background: #dcdde3; }
+#features .ft-wbar i { width: 5px; height: 5px; border-radius: 50%; background: #ff5f57; }
+#features .ft-wbar i:nth-child(2) { background: #febc2e; }
+#features .ft-wbar i:nth-child(3) { background: #28c840; }
+#features .ft-wbody { display: grid; gap: 5px; padding: 8px 8px; }
+#features .ft-wbody b { display: block; height: 4px; border-radius: 2px; background: #c9cad2; }
+#features .ft-wbody b:nth-child(1) { width: 44%; background: #7c8cff; }
+#features .ft-wbody b:nth-child(3) { width: 72%; }
+#features .ft-wbody b:nth-child(4) { width: 58%; }
+#features .ft-acombo { display: flex; align-items: center; gap: 5px; min-height: 30px; margin-top: 12px; }
+#features .ft-kcap { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 7px; background: rgba(255,255,255,.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 1px 0 rgba(0,0,0,.35); font-size: 12px; font-weight: 600; }
+#features .ft-aname { margin-left: 8px; font-weight: 600; font-size: 13px; }
+#features .ft-agroups { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 12px; }
+#features .ft-arow { display: flex; gap: 4px; margin-top: 4px; }
+#features .ft-akey { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 34px; height: 40px; padding: 0 5px; border-radius: 8px; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); font-size: 11px; font-weight: 600; text-align: center; transition: background-color .15s ease; }
+#features .ft-akey:hover { background: rgba(255,255,255,.26); }
+#features .ft-akey.ft-hit { background: rgba(255,255,255,.42); }
+#features .ft-ag { position: relative; width: 16px; height: 11px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); }
+#features .ft-ag b { position: absolute; border-radius: 1px; background: #fff; }
+#features .ft-dock-a { padding-top: 12px; min-height: 0; }
+#features .ft-stage[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* the last of an odd number of cards takes the whole row, text on the left, demo on the right */
+@media (min-width: 901px) {
+  #features .ft-slot-wide { grid-column: 1 / -1; }
+  #features .ft-slot-wide .ft-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr auto; column-gap: 32px; }
+  #features .ft-slot-wide .ft-chead { grid-area: 1 / 1; align-self: start; }
+  #features .ft-slot-wide .ft-promise { grid-area: 2 / 1; }
+  #features .ft-slot-wide .ft-points { grid-area: 3 / 1; align-self: start; margin-top: 18px; }
+  #features .ft-slot-wide .ft-stage { grid-area: 1 / 2 / 4 / 3; margin: 0 0 22px; }
+  #features .ft-slot-wide .ft-more { grid-area: 4 / 1 / 5 / 3; }
+}
 
 /* ---- responsive ---- */
 @media (max-width: 900px) {
@@ -2555,7 +2718,15 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
   #features .ft-tag { margin-left: 0; }
   #features .ft-stage { padding: 0 12px; margin-left: -4px; margin-right: -4px; min-height: 384px; }
   #features .ft-toast { right: 12px; }
-  #features .ft-newtab span { display: none; }
+  #features .ft-pgrid { grid-template-columns: 108px minmax(0, 1fr); gap: 8px; }
+  #features .ft-addclip span { display: none; }
+  #features .ft-tgrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #features .ft-trail { grid-template-columns: 1fr 1fr; }
+  #features .ft-tiles4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #features .ft-trun { gap: 16px; }
+  #features .ft-tdial { width: 92px; height: 92px; }
+  #features .ft-ttime { font-size: 22px; }
+  #features .ft-ttime.ft-long { font-size: 17px; }
   #features .ft-fanrow .ft-seg { margin-left: 0; }
 }
 
@@ -2584,6 +2755,17 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
     <symbol id="ft-i-check" viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></symbol>
     <symbol id="ft-i-updown" viewBox="0 0 16 16"><path d="m5 6.2 3-2.8 3 2.8M5 9.8l3 2.8 3-2.8"/></symbol>
     <symbol id="ft-i-lock" viewBox="0 0 16 16"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.5"/><path d="M5.4 7V5.4a2.6 2.6 0 0 1 5.2 0V7"/></symbol>
+    <symbol id="ft-i-sliders" viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12"/><circle cx="5.5" cy="4.5" r="1.5" fill="#0f0f0f"/><circle cx="10.5" cy="8" r="1.5" fill="#0f0f0f"/><circle cx="6.5" cy="11.5" r="1.5" fill="#0f0f0f"/></symbol>
+    <symbol id="ft-i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3.4"/><circle cx="8" cy="8" r=".9" fill="currentColor"/></symbol>
+    <symbol id="ft-i-timer" viewBox="0 0 16 16"><circle cx="8" cy="9" r="5"/><path d="M8 9V6.4M6.4 1.9h3.2M12.2 3.6l1 1"/></symbol>
+    <symbol id="ft-i-pause" viewBox="0 0 16 16"><path d="M5.8 3.8v8.4M10.2 3.8v8.4"/></symbol>
+    <symbol id="ft-i-play" viewBox="0 0 16 16"><path d="M5.2 3.4v9.2l7.4-4.6z"/></symbol>
+    <symbol id="ft-i-skip" viewBox="0 0 16 16"><path d="M3.8 3.6v8.8l6-4.4zM12.2 3.6v8.8"/></symbol>
+    <symbol id="ft-i-stop" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.6"/></symbol>
+    <symbol id="ft-i-switch" viewBox="0 0 16 16"><rect x="1.8" y="4.4" width="6.4" height="6.4" rx="1.6"/><rect x="7.8" y="5.2" width="6.4" height="6.4" rx="1.6"/></symbol>
+    <symbol id="ft-i-arrange" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M8 2.8v10.4M8 8h6.2"/></symbol>
+    <symbol id="ft-i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+    <symbol id="ft-i-desks" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8" rx="1.4"/><path d="M5.5 13.5h5"/></symbol>
   </defs>
 </svg>
 
@@ -2614,20 +2796,18 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
             </div>
             <div class="ft-body" data-ft-body>
               <div class="ft-page" data-ft-page>
-                <div class="ft-tabs" role="group" aria-label="Stashes" data-ft-tabs>
-                  <button class="ft-tab" type="button" aria-pressed="true" data-ft-stash="main" data-ft-drop="stash:main"><span class="ft-dot" style="--c:#0a84ff"></span>Main <small>4<span class="ft-sr"> items</span></small></button>
-                  <button class="ft-tab" type="button" aria-pressed="false" data-ft-stash="work" data-ft-drop="stash:work"><span class="ft-dot" style="--c:#ff9f0a"></span>Work <small>3<span class="ft-sr"> items</span></small></button>
-                  <button class="ft-tab" type="button" aria-pressed="false" data-ft-stash="school" data-ft-drop="stash:school"><span class="ft-dot" style="--c:#30d158"></span>School <small>1<span class="ft-sr"> item</span></small></button>
-                  <button class="ft-tab ft-newtab" type="button" aria-label="New Stash" data-ft-new><svg class="ft-i" aria-hidden="true"><use href="#ft-i-plus"/></svg><span>New Stash</span></button>
-                </div>
+                <div class="ft-whead" aria-hidden="true"><span class="ft-wtitle">Stash</span><span class="ft-wgear"><svg class="ft-i"><use href="#ft-i-gear"/></svg></span></div>
+                <div class="ft-pgrid">
+                <div class="ft-rail" data-ft-rail><div class="ft-rail-in" role="group" aria-label="Stashes" data-ft-tabs></div><i class="ft-rbar" aria-hidden="true" hidden><u></u></i></div>
                 <div class="ft-box ft-slist">
-                  <div class="ft-shead"><span data-ft-count>4 items</span></div>
+                  <div class="ft-shead"><span data-ft-count>4 items</span><button class="ft-addclip" type="button" data-ft-addclip aria-label="Add Clipboard to Stash"><svg class="ft-i" aria-hidden="true"><use href="#ft-i-clip"/></svg><span>Add Clipboard to Stash</span></button></div>
                   <div class="ft-rows" data-ft-rows>
                     <button class="ft-frow" type="button" data-ft-drag="item" data-ft-i="0" aria-describedby="ft-stash-hint"><svg class="ft-fi" viewBox="0 0 20 26" aria-hidden="true"><path d="M1.5 3A1.5 1.5 0 0 1 3 1.5h8.5L18.5 8.5V23A1.5 1.5 0 0 1 17 24.5H3A1.5 1.5 0 0 1 1.5 23z" fill="#f2f2f5"/><path d="M11.5 1.5l7 7h-5.5A1.5 1.5 0 0 1 11.5 7z" fill="#c7c8d0"/><rect x="4.5" y="15" width="11" height="6" rx="1.4" fill="#e5484d"/></svg><span class="ft-fn"><span>Q4 roadmap.pdf</span><small>Documents</small></span></button>
                     <button class="ft-frow" type="button" data-ft-drag="item" data-ft-i="1" aria-describedby="ft-stash-hint"><svg class="ft-fi" viewBox="0 0 20 26" aria-hidden="true"><path d="M1.5 3A1.5 1.5 0 0 1 3 1.5h8.5L18.5 8.5V23A1.5 1.5 0 0 1 17 24.5H3A1.5 1.5 0 0 1 1.5 23z" fill="#f2f2f5"/><path d="M11.5 1.5l7 7h-5.5A1.5 1.5 0 0 1 11.5 7z" fill="#c7c8d0"/><rect x="4.5" y="15" width="11" height="6" rx="1.4" fill="#8e4ec6"/></svg><span class="ft-fn"><span>hero-final.fig</span><small>Design</small></span></button>
                     <button class="ft-frow" type="button" data-ft-drag="item" data-ft-i="2" aria-describedby="ft-stash-hint"><svg class="ft-fi" viewBox="0 0 20 26" aria-hidden="true"><path d="M1.5 3A1.5 1.5 0 0 1 3 1.5h8.5L18.5 8.5V23A1.5 1.5 0 0 1 17 24.5H3A1.5 1.5 0 0 1 1.5 23z" fill="#f2f2f5"/><path d="M11.5 1.5l7 7h-5.5A1.5 1.5 0 0 1 11.5 7z" fill="#c7c8d0"/><rect x="4.5" y="15" width="11" height="6" rx="1.4" fill="#e5484d"/></svg><span class="ft-fn"><span>invoice-0412.pdf</span><small>Downloads</small></span></button>
                     <button class="ft-frow" type="button" data-ft-drag="item" data-ft-i="3" aria-describedby="ft-stash-hint"><svg class="ft-fi" viewBox="0 0 20 26" aria-hidden="true"><path d="M1.5 3A1.5 1.5 0 0 1 3 1.5h8.5L18.5 8.5V23A1.5 1.5 0 0 1 17 24.5H3A1.5 1.5 0 0 1 1.5 23z" fill="#f2f2f5"/><path d="M11.5 1.5l7 7h-5.5A1.5 1.5 0 0 1 11.5 7z" fill="#c7c8d0"/><rect x="4.5" y="15" width="11" height="6" rx="1.4" fill="#6e6e78"/></svg><span class="ft-fn"><span>sprint-notes.md</span><small>Notes</small></span></button>
                   </div>
+                </div>
                 </div>
               </div>
               <div class="ft-picker" data-ft-picker>
@@ -2709,7 +2889,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
         <header class="ft-chead">
           <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-fan"/></svg></span>
           <h3 class="ft-name" id="ft-n-fans">Fans</h3>
-          <span class="ft-tag">A button on the System page</span>
+          <span class="ft-tag">A button beside the notch</span>
         </header>
         <p class="ft-promise">Know why your Mac is warm, and set the fans yourself.</p>
         <div class="ft-stage" role="group" aria-label="Fans demo, with sample numbers" style="--ft-bp: 40% 70%">
@@ -2717,9 +2897,9 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
             <div class="ft-strip" aria-hidden="true">
               <span class="ft-ear ft-sel"><span class="ft-bars"><i style="--l:.7"></i><i style="--l:.4"></i><i style="--l:.2"></i></span><svg class="ft-batt" viewBox="0 0 21 11"><rect class="a" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="c" x="2" y="2" width="14" height="7" rx="1.6"/><path class="b" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/></svg></span>
               <span class="ft-notch"></span>
-              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico ft-ear-ctl" data-ft-earfan><svg class="ft-i"><use href="#ft-i-fan"/></svg></span><span class="ft-ear ft-ear-ico ft-ear-ctl"><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
             </div>
-            <div class="ft-hdr" aria-hidden="true"><span class="ft-mtab">This Mac</span><span class="ft-ctl"><i class="ft-sel"><svg class="ft-i"><use href="#ft-i-fan"/></svg></i><i><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></i><i><svg class="ft-i"><use href="#ft-i-gear"/></svg></i></span></div>
+            <div class="ft-hdr" aria-hidden="true"><span class="ft-mtab">This Mac</span><span class="ft-ctl"><i><svg class="ft-i"><use href="#ft-i-gear"/></svg></i></span></div>
             <div class="ft-box ft-fpanel" data-ft-fpanel data-heat="0">
               <div class="ft-frow1"><span class="ft-dot" data-ft-fdot style="--c:var(--ft-charge)"></span><span class="ft-med" data-ft-cause>Cool</span><span class="ft-flag" data-ft-flag hidden>Heat warning</span></div>
               <div class="ft-temps">
@@ -2758,7 +2938,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
         <header class="ft-chead">
           <span class="ft-glyph" aria-hidden="true"><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></span>
           <h3 class="ft-name" id="ft-n-keep">Keep awake</h3>
-          <span class="ft-tag">A button on the System page</span>
+          <span class="ft-tag">A button beside the notch</span>
         </header>
         <p class="ft-promise">Keep the Mac awake, even with the lid closed.</p>
         <div class="ft-stage" role="group" aria-label="Keep awake demo, with a live countdown" style="--ft-bp: 90% 60%">
@@ -2766,20 +2946,17 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
             <div class="ft-strip" aria-hidden="true">
               <span class="ft-ear ft-sel"><span class="ft-bars"><i style="--l:.4"></i><i style="--l:.3"></i><i style="--l:.15"></i></span><svg class="ft-batt" viewBox="0 0 21 11"><rect class="a" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="c" x="2" y="2" width="14" height="7" rx="1.6"/><path class="b" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/></svg></span>
               <span class="ft-notch"></span>
-              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico ft-ear-ctl"><svg class="ft-i"><use href="#ft-i-fan"/></svg></span><span class="ft-ear ft-ear-ico ft-ear-ctl ft-on" data-ft-earkeep><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
             </div>
-            <div class="ft-hdr" aria-hidden="true"><span class="ft-mtab">This Mac</span><span class="ft-ctl"><i><svg class="ft-i"><use href="#ft-i-fan"/></svg></i><i class="ft-sel"><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></i><i><svg class="ft-i"><use href="#ft-i-gear"/></svg></i></span></div>
+            <div class="ft-hdr" aria-hidden="true"><span class="ft-mtab">This Mac</span><span class="ft-ctl"><i><svg class="ft-i"><use href="#ft-i-gear"/></svg></i></span></div>
             <div class="ft-box ft-kpanel" data-ft-kpanel data-awake="1">
               <div class="ft-med" id="ft-keep-title">Keep awake</div>
               <div class="ft-ddwrap">
                 <button class="ft-dd" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ft-keep-title ft-keep-label" data-ft-dd><span id="ft-keep-label" data-ft-klabel>1 hour</span><svg class="ft-i" aria-hidden="true"><use href="#ft-i-updown"/></svg></button>
                 <div class="ft-menu" role="listbox" aria-labelledby="ft-keep-title" data-ft-menu hidden></div>
               </div>
-              <div class="ft-kstatus">
-                <svg class="ft-lap" viewBox="0 0 52 36" aria-hidden="true"><rect class="ft-lid" x="10" y="3" width="32" height="20" rx="3"/><path class="ft-base" d="M4 26.5h44l-2.2 4.5H6.2z"/><circle class="ft-led" cx="26" cy="28.8" r="1.1"/></svg>
-                <div><p class="ft-kmain" role="status" data-ft-kmain>Lid closed, Mac awake</p><p class="ft-ksub ft-num" data-ft-ksub><b>0:59:59</b> left</p></div>
-              </div>
               <button class="ft-tgl" type="button" role="switch" aria-checked="true" data-ft-mouse><span class="ft-sw" aria-hidden="true"></span><span>Move the mouse when idle</span></button>
+              <p class="ft-kstatus" role="status" data-ft-ksub></p>
             </div>
           </div>
           <div class="ft-dock">
@@ -2795,16 +2972,150 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
       </article>
     </div>
 
+    <!-- ============ Timers ============ -->
+    <div class="ft-slot ft-rv" style="--ft-d:0ms">
+      <article class="ft-card" data-ft="timers" aria-labelledby="ft-n-timers">
+        <header class="ft-chead">
+          <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-timer"/></svg></span>
+          <h3 class="ft-name" id="ft-n-timers">Timers</h3>
+          <span class="ft-tag">Off until you turn it on</span>
+        </header>
+        <p class="ft-promise">Focus rounds and countdowns, right in the island.</p>
+        <div class="ft-stage" role="group" aria-label="Timers demo, sped up" style="--ft-bp: 74% 30%">
+          <div class="ft-sheet">
+            <div class="ft-strip" aria-hidden="true">
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.5"></i><i style="--l:.34"></i><i style="--l:.2"></i></span><svg class="ft-batt" viewBox="0 0 21 11"><rect class="a" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="c" x="2" y="2" width="14" height="7" rx="1.6"/><path class="b" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/></svg></span>
+              <span class="ft-notch"></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-timer" data-ft-ear hidden><svg class="ft-ring" viewBox="0 0 20 20"><circle class="ft-rt" cx="10" cy="10" r="7.5" pathLength="100"/><circle class="ft-ra" data-ft-earc cx="10" cy="10" r="7.5" pathLength="100" stroke-dasharray="100 100"/></svg><small data-ft-eartime>25:00</small></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+            </div>
+            <div class="ft-tpanel" data-ft-tpanel>
+              <div class="ft-whead" aria-hidden="true"><span class="ft-wtitle">Timers</span><span class="ft-wgear"><svg class="ft-i"><use href="#ft-i-gear"/></svg></span></div>
+              <div class="ft-tgrid">
+                <div class="ft-trail" role="group" aria-label="Timer type">
+                  <button class="ft-rrow" type="button" aria-pressed="true" style="--c:#ff9f0a" data-ft-tmode="focus"><svg class="ft-i" aria-hidden="true"><use href="#ft-i-target"/></svg><span>Focus</span><small data-ft-rtime="focus"></small></button>
+                  <button class="ft-rrow" type="button" aria-pressed="false" style="--c:#f5f5f7" data-ft-tmode="count"><svg class="ft-i" aria-hidden="true"><use href="#ft-i-timer"/></svg><span>Timer</span><small data-ft-rtime="count"></small></button>
+                </div>
+                <div class="ft-tmain">
+                  <div class="ft-tiles4" role="group" aria-label="Lengths" data-ft-tlens></div>
+                  <div class="ft-trun" data-ft-trun hidden data-kind="focus">
+                    <div class="ft-tdial" aria-hidden="true"><svg viewBox="0 0 108 108"><circle class="ft-tt" cx="54" cy="54" r="51" pathLength="100"/><circle class="ft-ta" data-ft-tarc cx="54" cy="54" r="51" pathLength="100" stroke-dasharray="100 100"/></svg><span class="ft-ttime" data-ft-ttime>25:00</span></div>
+                    <div class="ft-tinfo">
+                      <div class="ft-thead">
+                        <p class="ft-tkind"><span data-ft-tkind>Focus</span><small data-ft-tpaused></small></p>
+                        <div class="ft-tdash" data-ft-tdots><i></i><i></i><i></i><i></i><span class="ft-tsub" data-ft-tsub>Round 1 of 4</span></div>
+                      </div>
+                      <div class="ft-tbtns">
+                        <button class="ft-rbtn ft-main" type="button" aria-label="Pause" data-ft-tpause><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="2.4" width="3.6" height="11.2" rx="1"/><rect x="9.2" y="2.4" width="3.6" height="11.2" rx="1"/></svg></button>
+                        <button class="ft-rbtn" type="button" aria-label="Skip to break" data-ft-tskip><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.6 3.2c0-.8.9-1.3 1.6-.9l6.2 4.3c.6.4.6 1.2 0 1.6l-6.2 4.3c-.7.4-1.6-.1-1.6-.9z"/><rect x="11.4" y="2.4" width="2.2" height="11.2" rx="1"/></svg></button>
+                        <button class="ft-rbtn" type="button" aria-label="Stop" data-ft-tstop><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.4" y="3.4" width="9.2" height="9.2" rx="2"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ft-trows" data-ft-trows hidden></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ft-dock">
+            <p class="ft-hint">Try it — pick a length. The sample runs 30 times faster.</p>
+          </div>
+          <p class="ft-sr" role="status" data-ft-tsay></p>
+          <div class="ft-toast" role="status" data-ft-toast><span class="ft-tdot"></span><span class="ft-ttx"></span></div>
+        </div>
+        <ul class="ft-points">
+          <li>Focus rounds with short and long breaks, and plain countdowns. Click a length to start; Custom offers more.</li>
+          <li>A running focus shows a dial with pause, skip and stop. Running timers appear as rings beside the notch, and in the menu bar mode as an item of their own.</li>
+          <li>Optional: break lengths, start the next part by itself, pause when you step away, turn on a Focus mode during focus rounds, a sound, and keep the Mac awake while a timer runs.</li>
+        </ul>
+        <a class="ft-more" href="/timers/">More about timers<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+
+    <!-- ============ Switcher ============ -->
+    <div class="ft-slot ft-rv" style="--ft-d:90ms">
+      <article class="ft-card" data-ft="switcher" aria-labelledby="ft-n-switcher">
+        <header class="ft-chead">
+          <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-switch"/></svg></span>
+          <h3 class="ft-name" id="ft-n-switcher">Switcher</h3>
+          <span class="ft-tag">Off until you turn it on</span>
+        </header>
+        <p class="ft-promise">A window switcher that drops down from the notch.</p>
+        <div class="ft-stage" role="group" tabindex="0" aria-label="Switcher demo, with sample windows" aria-describedby="ft-sw-hint" style="--ft-bp: 30% 70%" data-ft-swstage>
+          <div class="ft-sheet">
+            <div class="ft-strip" aria-hidden="true">
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.45"></i><i style="--l:.3"></i><i style="--l:.18"></i></span><svg class="ft-batt" viewBox="0 0 21 11"><rect class="a" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="c" x="2" y="2" width="14" height="7" rx="1.6"/><path class="b" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/></svg></span>
+              <span class="ft-notch"></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+            </div>
+            <div class="ft-swdrop" data-ft-swdrop>
+              <div class="ft-swin">
+                <div class="ft-swpanel" data-ft-swpanel>
+                  <div class="ft-swview" data-ft-swview><div class="ft-swtrack" role="listbox" aria-label="Windows" data-ft-swtrack></div></div>
+                  <div class="ft-swinfo" aria-hidden="true"><span data-ft-swtitle></span><small data-ft-swstate></small></div>
+                </div>
+              </div>
+            </div>
+            <p class="ft-swidle" data-ft-swidle aria-hidden="true">Hold ⌘ and press Tab.</p>
+          </div>
+          <div class="ft-dock ft-dock-col">
+            <div class="ft-keys">
+              <button class="ft-kc" type="button" data-ft-kc="1" aria-label="Command Tab. Hold to open the switcher and keep stepping; let go to switch."><span aria-hidden="true">⌘ Tab</span></button>
+              <button class="ft-kc" type="button" data-ft-kc="-1" aria-label="Shift Command Tab. Hold to open the switcher and step back; let go to switch."><span aria-hidden="true">⇧ ⌘ Tab</span></button>
+            </div>
+            <p class="ft-hint" id="ft-sw-hint">Try it — hold a key, then let go. With the demo focused: ← → move, 1 to 5 jump, Return switches, Esc cancels.</p>
+          </div>
+          <p class="ft-sr" role="status" data-ft-swsay></p>
+          <div class="ft-toast" role="status" data-ft-toast><span class="ft-tdot"></span><span class="ft-ttx"></span></div>
+        </div>
+        <ul class="ft-points">
+          <li>Hold ⌘ and press Tab. A panel drops from the notch with one icon per window, on every desktop. An app with two windows appears twice.</li>
+          <li>Tab moves along, ⇧ goes back, and letting go of ⌘ switches. Press 1 to 9, or 0, to jump straight to a window.</li>
+          <li>Marks show minimized windows and windows on another desktop. While it is open: Q quits, W closes, M minimizes, H hides, other letters search, Esc cancels.</li>
+          <li>Change the shortcut in Settings. With ⌘Tab, macOS's own switcher comes back when Switcher is off or Sysbar quits. It shows icons and titles, not thumbnails, so it needs Accessibility but not Screen Recording.</li>
+        </ul>
+        <a class="ft-more" href="/window-switcher/">More about the window switcher<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+
+    <!-- ============ Arrange ============ -->
+    <div class="ft-slot ft-slot-wide ft-rv" style="--ft-d:0ms">
+      <article class="ft-card" data-ft="arrange" aria-labelledby="ft-n-arrange">
+        <header class="ft-chead">
+          <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-arrange"/></svg></span>
+          <h3 class="ft-name" id="ft-n-arrange">Arrange</h3>
+          <span class="ft-tag">Off until you turn it on</span>
+        </header>
+        <p class="ft-promise">Move and size the front window from the keyboard.</p>
+        <div class="ft-stage" role="group" tabindex="0" aria-label="Arrange demo, with one sample window" aria-describedby="ft-ar-hint" style="--ft-bp: 60% 40%" data-ft-arstage>
+          <div class="ft-adesk" aria-hidden="true">
+            <div class="ft-aarea"><div class="ft-win" data-ft-win><div class="ft-wbar"><i></i><i></i><i></i></div><div class="ft-wbody"><b></b><b></b><b></b><b></b></div></div></div>
+          </div>
+          <div class="ft-acombo" aria-hidden="true"><span class="ft-kcap">⌃</span><span class="ft-kcap">⌥</span><span class="ft-kcap" data-ft-ackey>←</span><span class="ft-aname" data-ft-aname>Left half</span></div>
+          <div class="ft-agroups" data-ft-agroups></div>
+          <div class="ft-dock ft-dock-a">
+            <p class="ft-hint" id="ft-ar-hint">Try it — click a key. With the demo focused, press the real keys; press ← again for two thirds, then one third.</p>
+          </div>
+          <p class="ft-sr" role="status" data-ft-arsay></p>
+        </div>
+        <ul class="ft-points">
+          <li>Hold ⌃⌥ and press ← → ↑ ↓ for halves. Press a half again for two thirds, then one third. U I J K are quarters, D F G thirds, E T two thirds.</li>
+          <li>↩ maximizes, C centers, ⌫ puts the window back where it was before you first arranged it. Add ⌘ to ← → to send it to the previous or next display.</li>
+          <li>Record your own two or three modifiers for the held keys, re-record any single shortcut, or turn off a whole group. It needs the Accessibility permission.</li>
+        </ul>
+        <a class="ft-more" href="/arrange-windows/">More about arranging windows<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+
   </div>
 
-  <p class="ft-foot ft-rv">Fans and Keep awake use a small helper that macOS asks you to approve once. It can only set fan speeds and keep the Mac awake. On a Mac without a lid, Keep awake needs no helper.</p>
+  <p class="ft-foot ft-rv">Fans and Keep awake use a small helper that macOS asks you to approve once. It can only set fan speeds and keep the Mac awake. On a Mac without a lid, Keep awake needs no helper. Switcher and Arrange need the Accessibility permission.</p>
 </div>
 
 <script>
 (() => {
 "use strict";
 /* ==========================================================================
-   Features shelf: four small live demos. Everything is local to this IIFE.
+   Features shelf: seven small live demos. Everything is local to this IIFE.
    Each demo is created once and gets start()/stop() from a visibility manager,
    so nothing runs while the card is off screen or the tab is hidden.
    ========================================================================== */
@@ -2840,7 +3151,7 @@ const touchedOnce = (el, fn) => { const f = () => { fn(); el.removeEventListener
    1. Stash: named stashes, drag a file onto a tab or the notch, items stay when dragged out
    ========================================================================== */
 function stashDemo(card) {
-  const stage = $(".ft-stage", card), body = $("[data-ft-body]", card), tabs = $("[data-ft-tabs]", card);
+  const stage = $(".ft-stage", card), body = $("[data-ft-body]", card), tabs = $("[data-ft-tabs]", card), rail = $("[data-ft-rail]", card), rbar = $(".ft-rbar", rail), addClip = $("[data-ft-addclip]", card);
   const rowsEl = $("[data-ft-rows]", card), countEl = $("[data-ft-count]", card), picker = $("[data-ft-picker]", card), tilesEl = $("[data-ft-tiles]", card);
   const file = $("[data-ft-file]", card), fileName = $("[data-ft-filename]", card), notch = $("[data-ft-notch]", card);
   const toast = toaster(stage);
@@ -2859,12 +3170,25 @@ function stashDemo(card) {
     const had = tabs.contains(document.activeElement) ? document.activeElement : null;
     const key = had ? (had.dataset.ftStash || (had.hasAttribute("data-ft-new") ? "new" : "")) : "";
     const full = stashes.length >= MAX;
-    tabs.innerHTML = stashes.map(s => `<button class="ft-tab" type="button" aria-pressed="${s.id === sel}" data-ft-stash="${s.id}" data-ft-drop="stash:${s.id}"><span class="ft-dot" style="--c:${s.color}"></span>${s.name} <small>${s.items.length}<span class="ft-sr"> ${s.items.length === 1 ? "item" : "items"}</span></small></button>`).join("")
-      + `<button class="ft-tab ft-newtab" type="button" aria-label="New Stash" data-ft-new${full ? " disabled" : ""}>${icon("plus")}<span>New Stash</span></button>`;
+    tabs.innerHTML = stashes.map(s => `<button class="ft-rrow" type="button" aria-pressed="${s.id === sel}" style="--c:${s.color}" data-ft-stash="${s.id}" data-ft-drop="stash:${s.id}"><span class="ft-dot" style="--c:${s.color}"></span><span>${s.name}</span><small>${s.items.length}<span class="ft-sr"> ${s.items.length === 1 ? "item" : "items"}</span></small></button>`).join("")
+      + `<button class="ft-rrow ft-newtab" type="button" aria-label="New Stash" data-ft-new${full ? " disabled" : ""}>${icon("plus")}<span>New Stash</span></button>`;
     if (key) { const b = key === "new" ? $("[data-ft-new]", tabs) : $(`[data-ft-stash="${key}"]`, tabs); if (b && !b.disabled) b.focus({ preventScroll: true }); }
     const on = $('[aria-pressed="true"]', tabs);
-    if (on) tabs.scrollLeft = Math.max(0, on.offsetLeft - 24);
+    if (on) { const top = on.offsetTop, bot = top + on.offsetHeight; if (top < tabs.scrollTop) tabs.scrollTop = top; else if (bot > tabs.scrollTop + tabs.clientHeight) tabs.scrollTop = bot - tabs.clientHeight; }
+    updateRail();
   }
+  /* The rail scrolls when there are more stashes than room, with a thin bar that stays and a fade where more rows lie past the edge. */
+  function updateRail() {
+    const vh = tabs.clientHeight, ch = tabs.scrollHeight, scrolls = ch > vh + 1;
+    rail.classList.toggle("ft-scrolls", scrolls); rbar.hidden = !scrolls;
+    rail.classList.toggle("ft-fade-t", scrolls && tabs.scrollTop > 1);
+    rail.classList.toggle("ft-fade-b", scrolls && tabs.scrollTop < ch - vh - 1);
+    if (!scrolls) return;
+    const thumb = Math.max(vh * vh / ch, 16), travel = vh - thumb, prog = Math.min(Math.max(tabs.scrollTop / (ch - vh), 0), 1), u = rbar.firstElementChild;
+    u.style.height = thumb + "px"; u.style.transform = `translateY(${travel * prog}px)`;
+  }
+  tabs.addEventListener("scroll", updateRail, { passive: true });
+  addEventListener("resize", updateRail);
   function renderRows(fresh) {
     const s = get(sel);
     countEl.textContent = itemsLabel(s.items.length);
@@ -2963,6 +3287,9 @@ function stashDemo(card) {
   stage.addEventListener("dragstart", e => e.preventDefault());
 
   /* ---- click / keyboard paths (the same outcomes, no dragging needed) ---- */
+  addClip.addEventListener("click", () => {
+    const s = get(sel); s.items.unshift(["Copied text", "Clipboard", "#6e6e78"]); renderAll(true); toast("Clipboard added to " + s.name, s.color);
+  });
   stage.addEventListener("click", e => {
     const quiet = performance.now() < suppressUntil;
     const tab = e.target.closest("[data-ft-stash]"), add = e.target.closest("[data-ft-new]"), tile = e.target.closest(".ft-tile"), f = e.target.closest("[data-ft-file]"), row = e.target.closest(".ft-frow");
@@ -2977,6 +3304,7 @@ function stashDemo(card) {
   document.addEventListener("pointerdown", e => { if (picking && !picker.contains(e.target) && !file.contains(e.target) && !notch.contains(e.target)) closePicker(false); });
 
   renderAll();
+  if (window.ResizeObserver) new ResizeObserver(updateRail).observe(rail);
   return { el: stage, card, start() { card.setAttribute("data-ft-live", ""); }, stop() { card.removeAttribute("data-ft-live"); } };
 }
 
@@ -3042,7 +3370,7 @@ function clipDemo(card) {
    ========================================================================== */
 function fansDemo(card) {
   const stage = $(".ft-stage", card), panel = $("[data-ft-fpanel]", card), dot = $("[data-ft-fdot]", card), cause = $("[data-ft-cause]", card), flag = $("[data-ft-flag]", card);
-  const rpmEl = $("[data-ft-rpm]", card), rotor = $("[data-ft-rotor]", card), arc = $("[data-ft-arc]", card), dial = $("[data-ft-dial]", card), status = $("[data-ft-fstatus]", card);
+  const earFan = $("[data-ft-earfan]", card), rpmEl = $("[data-ft-rpm]", card), rotor = $("[data-ft-rotor]", card), arc = $("[data-ft-arc]", card), dial = $("[data-ft-dial]", card), status = $("[data-ft-fstatus]", card);
   const temps = { cpu: $('[data-ft-t="cpu"]', card), gpu: $('[data-ft-t="gpu"]', card), mem: $('[data-ft-t="mem"]', card), bat: $('[data-ft-t="bat"]', card) };
   const modeBtns = $$("[data-ft-mode]", card), loadBtns = $$("[data-ft-load]", card), sliderRow = $("[data-ft-sliderrow]", card), range = $("[data-ft-range]", card), pctEl = $("[data-ft-pct]", card);
   const LOAD = { idle: .06, busy: .55, heavy: 1.1 }, MIN_RPM = 1300, SPAN = 4900, WARN = 78, HOT = 90;
@@ -3073,6 +3401,8 @@ function fansDemo(card) {
     const rpm = fanNow.on ? Math.round(MIN_RPM + fanNow.f * SPAN) : 0;
     const rpmText = rpm ? rpm.toLocaleString("en-US") + " rpm" : "Stopped";
     cause.textContent = why;
+    earFan.classList.toggle("ft-on", mode === "manual" && level === 0);
+    earFan.style.color = level === 2 ? "var(--ft-crit)" : level === 1 ? "var(--ft-high)" : "";
     panel.setAttribute("data-heat", String(level)); flag.hidden = level === 0;
     dot.style.setProperty("--c", level === 2 ? "var(--ft-crit)" : level === 1 ? "var(--ft-high)" : loadKey === "busy" ? "var(--ft-mid)" : "var(--ft-charge)");
     for (const k in temps) temps[k].textContent = Math.round(T[k]) + "°";
@@ -3150,7 +3480,7 @@ function fansDemo(card) {
    ========================================================================== */
 function keepDemo(card) {
   const stage = $(".ft-stage", card), panel = $("[data-ft-kpanel]", card), dd = $("[data-ft-dd]", card), menu = $("[data-ft-menu]", card);
-  const labelEl = $("[data-ft-klabel]", card), mainEl = $("[data-ft-kmain]", card), subEl = $("[data-ft-ksub]", card);
+  const labelEl = $("[data-ft-klabel]", card), subEl = $("[data-ft-ksub]", card), earKeep = $("[data-ft-earkeep]", card);
   const H = 3600e3;
   const OPTS = [
     { k: "off", t: "Off" }, { k: "1h", t: "1 hour", ms: H }, { k: "4h", t: "4 hours", ms: 4 * H }, { k: "time", t: "Until a time…" },
@@ -3169,14 +3499,11 @@ function keepDemo(card) {
     panel.setAttribute("data-awake", on ? "1" : "0");
     labelEl.textContent = o.k === "time" ? "Until " + clock(endAt) : o.t;
     optEls.forEach((b, i) => b.setAttribute("aria-selected", String(i === cur)));
-    const main = on ? "Lid closed, Mac awake" : "Lid open, Mac may sleep";
-    if (mainEl.textContent !== main) mainEl.textContent = main;
-    let sub;
-    if (!on) sub = endedWhy ? `Ended: ${endedWhy}.` : "The Mac may sleep when the lid is closed.";
-    else if (o.k === "until") sub = `Until you turn it off · on for <b>${hms(now - startAt)}</b>`;
-    else if (o.k === "charge") sub = "While the charger is connected";
-    else if (o.k === "app") sub = "While Safari stays open";
-    else sub = `<b>${hms(endAt - now)}</b> left` + (o.k === "time" ? ` · until ${clock(endAt)}` : "");
+    earKeep.classList.toggle("ft-on", on);
+    let sub = "";
+    if (!on) sub = endedWhy;
+    else if (o.k === "app") sub = `<span class="ft-app" aria-hidden="true"></span>While Safari is open`;
+    else if (o.ms || o.k === "time") sub = `Turns off in <span>${hms(endAt - now)}</span>`;
     if (subEl.innerHTML !== sub) subEl.innerHTML = sub;
   }
   function choose(i) {
@@ -3186,7 +3513,7 @@ function keepDemo(card) {
   }
   function tick() {
     const o = OPTS[cur];
-    if (o.k !== "off" && endAt && Date.now() >= endAt) { cur = 0; endedWhy = "time is up"; endAt = 0; }
+    if (o.k !== "off" && endAt && Date.now() >= endAt) { cur = 0; endedWhy = "Turned off: the time was up."; endAt = 0; }
     render(); syncTick();
   }
   function syncTick() {
@@ -3230,10 +3557,333 @@ function keepDemo(card) {
 }
 
 /* ==========================================================================
+   5. Timers: focus rounds with breaks, and countdowns (sample time runs 30x faster)
+   ========================================================================== */
+function timersDemo(card) {
+  const stage = $(".ft-stage", card), lensEl = $("[data-ft-tlens]", card), runEl = $("[data-ft-trun]", card), rowsEl = $("[data-ft-trows]", card);
+  const modeBtns = $$("[data-ft-tmode]", card), rtime = { focus: $('[data-ft-rtime="focus"]', card), count: $('[data-ft-rtime="count"]', card) };
+  const arc = $("[data-ft-tarc]", card), timeEl = $("[data-ft-ttime]", card), kindEl = $("[data-ft-tkind]", card), pausedEl = $("[data-ft-tpaused]", card), subEl = $("[data-ft-tsub]", card), dashEl = $("[data-ft-tdots]", card);
+  const pauseBtn = $("[data-ft-tpause]", card), skipBtn = $("[data-ft-tskip]", card), stopBtn = $("[data-ft-tstop]", card);
+  const ear = $("[data-ft-ear]", card), earArc = $("[data-ft-earc]", card), earTime = $("[data-ft-eartime]", card), say = $("[data-ft-tsay]", card);
+  const toast = toaster(stage);
+  const SPEED = 30, ROUNDS = 4, LONG = 15;
+  const PLANS = [[25, 5], [50, 10], [90, 15]], QUICK = [1, 5, 10, 15, 30, 45, 60];
+  const NAMES = { focus: "Focus", short: "Short break", long: "Long break" };
+  const SVG_PAUSE = pauseBtn.innerHTML, SVG_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.8 2.9c0-.9 1-1.4 1.7-.9l7.2 4.6c.7.4.7 1.4 0 1.8l-7.2 4.6c-.7.5-1.7 0-1.7-.9z"/></svg>';
+  let mode = "focus", focus = null, count = null, round = 1, plan = PLANS[0], running = false, tickId = 0, last = 0, auto = !motion.reduce, autoId = 0, began = false;
+  const mmss = s => { const t = Math.max(0, Math.ceil(s)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+  const speak = t => { say.textContent = t; };
+  const until = m => new Date(Date.now() + m * 60000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const CUSTOM = `<button class="ft-tile4 ft-custom%S" type="button" data-ft-custom aria-label="Custom"><svg class="ft-i" aria-hidden="true"><use href="#ft-i-sliders"/></svg><em>Custom<svg viewBox="0 0 8 8" aria-hidden="true"><path d="m1 2.5 3 3 3-3"/></svg></em></button>`;
+
+  function renderLens() {
+    lensEl.innerHTML = (mode === "focus"
+      ? PLANS.map(p => `<button class="ft-tile4${p === plan ? " ft-lit" : ""}" type="button" data-ft-len="${p[0]}" aria-label="${p[0]} minutes of focus, then a ${p[1]} minute break"><span class="ft-tn"><b>${p[0]}</b><span>min</span></span><small>${p[1]} min break</small></button>`).join("") + CUSTOM.replace("%S", "")
+      : QUICK.map(m => `<button class="ft-tile4 ft-short" type="button" data-ft-len="${m}" aria-label="${m} minute${m === 1 ? "" : "s"}"><span class="ft-tn"><b>${m}</b><span>min</span></span><small>until ${until(m)}</small></button>`).join("") + CUSTOM.replace("%S", " ft-short"));
+  }
+  function setRun(el, on) { if (el.hidden === on) el.hidden = !on; }
+  function paint() {
+    modeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ftTmode === mode)));
+    rtime.focus.textContent = focus ? mmss(focus.left) : ""; rtime.count.textContent = count ? mmss(count.left) : "";
+    rtime.focus.parentNode.toggleAttribute("data-paused", !!(focus && focus.paused)); rtime.count.parentNode.toggleAttribute("data-paused", !!(count && count.paused));
+    const shown = focus || count;
+    ear.hidden = !shown;
+    if (shown) {
+      const frac = clamp(shown.left / shown.total, 0, 1), dash = `${(frac * 100).toFixed(2)} 100`;
+      earArc.setAttribute("stroke-dasharray", dash); earTime.textContent = mmss(shown.left);
+      ear.style.color = shown.kind === "focus" ? "#ff9f0a" : shown.kind === "count" ? "#fff" : "#30d158";
+    }
+    const showRun = mode === "focus" && !!focus;
+    setRun(runEl, showRun); lensEl.hidden = showRun;
+    if (showRun) paintRun();
+    const showRows = mode === "count" && !!count;
+    setRun(rowsEl, showRows);
+    if (showRows) paintRows();
+  }
+  function paintRun() {
+    const k = focus.kind, isBreak = k !== "focus", frac = clamp(focus.left / focus.total, 0, 1);
+    runEl.dataset.kind = isBreak ? "break" : "focus";
+    runEl.toggleAttribute("data-paused", focus.paused);
+    arc.setAttribute("stroke-dasharray", `${Math.max(.02, frac) * 100} 100`);
+    const t = mmss(focus.left); timeEl.textContent = t; timeEl.classList.toggle("ft-long", t.length > 5);
+    kindEl.textContent = NAMES[k]; pausedEl.textContent = focus.paused ? "Paused" : "";
+    subEl.textContent = `Round ${round} of ${ROUNDS}`;
+    $$("i", dashEl).forEach((d, i) => { const done = i + 1 < round || (i + 1 === round && isBreak); d.className = done ? "ft-done" : i + 1 === round ? "ft-now" : ""; });
+    const pl = focus.paused ? "Resume" : "Pause";
+    if (pauseBtn.getAttribute("aria-label") !== pl) { pauseBtn.setAttribute("aria-label", pl); pauseBtn.innerHTML = focus.paused ? SVG_PLAY : SVG_PAUSE; }
+    skipBtn.setAttribute("aria-label", isBreak ? "Skip break" : "Skip to break");
+  }
+  function paintRows() {
+    const frac = clamp(count.left / count.total, 0, 1), t = mmss(count.left), name = `${count.total / 60} min`;
+    if (!rowsEl.firstElementChild) {
+      rowsEl.innerHTML = `<div class="ft-trow"><svg class="ft-ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="ft-rt" cx="10" cy="10" r="7.5" pathLength="100"/><circle class="ft-ra" data-ft-carc cx="10" cy="10" r="7.5" pathLength="100"/></svg><span class="ft-trname" data-ft-cname></span><span class="ft-trtime" data-ft-ctime></span>`
+        + `<button class="ft-chip2" type="button" data-ft-cpause aria-label="Pause"></button><button class="ft-chip2" type="button" data-ft-cplus aria-label="Add a minute">+1</button><button class="ft-chip2" type="button" data-ft-cx aria-label="Remove"><svg class="ft-st" viewBox="0 0 10 10" aria-hidden="true"><path d="m2 2 6 6M8 2 2 8"/></svg></button></div>`;
+    }
+    const row = rowsEl.firstElementChild;
+    $("[data-ft-carc]", row).setAttribute("stroke-dasharray", `${Math.max(.02, frac) * 100} 100`);
+    $("[data-ft-cname]", row).textContent = name; $("[data-ft-ctime]", row).textContent = t;
+    row.toggleAttribute("data-paused", count.paused);
+    const pb = $("[data-ft-cpause]", row), pl = count.paused ? "Resume" : "Pause";
+    if (pb.getAttribute("aria-label") !== pl || !pb.firstChild) { pb.setAttribute("aria-label", pl); pb.innerHTML = count.paused ? SVG_PLAY : SVG_PAUSE; }
+  }
+  function nextFocus() {
+    if (!focus) return;
+    if (focus.kind === "focus") { const long = round >= ROUNDS; focus = mk(long ? "long" : "short", long ? LONG : plan[1]); }
+    else { round = focus.kind === "long" ? 1 : round + 1; focus = mk("focus", plan[0]); }
+    speak(`${NAMES[focus.kind]}, ${focus.total / 60} minutes.`);
+  }
+  const mk = (kind, minutes) => ({ kind, total: minutes * 60, left: minutes * 60, paused: false });
+  function tick(now) {
+    const dt = last ? (now - last) / 1000 : 0; last = now;
+    if (focus && !focus.paused) { focus.left -= dt * SPEED; if (focus.left <= 0) nextFocus(); }
+    if (count && !count.paused) { count.left -= dt * SPEED; if (count.left <= 0) { count = null; rowsEl.innerHTML = ""; speak("Time is up."); toast("Time is up", "#f5f5f7"); } }
+    paint(); sync();
+  }
+  function sync() {
+    const needs = running && ((focus && !focus.paused) || (count && !count.paused));
+    if (needs && !tickId) { last = 0; tickId = setInterval(() => tick(performance.now()), motion.reduce ? 1000 : 100); }
+    else if (!needs && tickId) { clearInterval(tickId); tickId = 0; last = 0; }
+  }
+  function begin(m) {
+    began = true;
+    if (mode === "focus") { plan = PLANS.find(p => p[0] === m) || plan; round = 1; focus = mk("focus", m); speak(`Focus started, ${m} minutes.`); }
+    else { count = mk("count", m); rowsEl.innerHTML = ""; speak(`Timer started, ${m} minutes.`); }
+    renderLens(); paint(); sync();
+  }
+  const stopAuto = () => { auto = false; clearTimeout(autoId); };
+
+  lensEl.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    stopAuto();
+    if (b.hasAttribute("data-ft-custom")) { toast("Custom offers more lengths"); return; }
+    begin(+b.dataset.ftLen);
+    const next = mode === "focus" ? pauseBtn : $("[data-ft-cpause]", rowsEl); if (next) next.focus({ preventScroll: true });
+  });
+  modeBtns.forEach(b => b.addEventListener("click", () => { stopAuto(); mode = b.dataset.ftTmode; renderLens(); paint(); }));
+  pauseBtn.addEventListener("click", () => { stopAuto(); if (!focus) return; focus.paused = !focus.paused; speak(focus.paused ? "Paused." : "Resumed."); paint(); sync(); });
+  skipBtn.addEventListener("click", () => { stopAuto(); nextFocus(); paint(); sync(); });
+  stopBtn.addEventListener("click", () => {
+    stopAuto(); focus = null; round = 1; paint(); sync(); speak("Stopped.");
+    const b = $("[data-ft-len]", lensEl); if (b) b.focus({ preventScroll: true });
+  });
+  rowsEl.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || !count) return;
+    stopAuto();
+    if (b.hasAttribute("data-ft-cpause")) { count.paused = !count.paused; speak(count.paused ? "Paused." : "Resumed."); }
+    else if (b.hasAttribute("data-ft-cplus")) { count.total += 60; count.left += 60; }
+    else if (b.hasAttribute("data-ft-cx")) { count = null; rowsEl.innerHTML = ""; speak("Timer removed."); const t = $("[data-ft-len]", lensEl); if (t) t.focus({ preventScroll: true }); }
+    paint(); sync();
+  });
+  motionSubs.push(() => { if (tickId) { clearInterval(tickId); tickId = 0; } sync(); });
+
+  renderLens(); paint();
+  return {
+    el: stage, card,
+    start() {
+      running = true; card.setAttribute("data-ft-live", "");
+      if (auto && !focus && !began) autoId = setTimeout(() => { if (auto && !focus) begin(25); }, 1200);
+      sync();
+    },
+    stop() { running = false; card.removeAttribute("data-ft-live"); clearTimeout(autoId); sync(); },
+  };
+}
+
+/* ==========================================================================
+   6. Switcher: hold the key, the panel drops from the notch, let go to switch
+   ========================================================================== */
+function switcherDemo(card) {
+  const stage = $("[data-ft-swstage]", card), drop = $("[data-ft-swdrop]", card), view = $("[data-ft-swview]", card), track = $("[data-ft-swtrack]", card);
+  const titleEl = $("[data-ft-swtitle]", card), stateEl = $("[data-ft-swstate]", card), idleEl = $("[data-ft-swidle]", card), say = $("[data-ft-swsay]", card);
+  const kcs = $$("[data-ft-kc]", card), toast = toaster(stage);
+  const app = (bg, glyph) => `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="${bg}"/>${glyph}</svg>`;
+  const ICONS = {
+    safari: app("#2f8cff", `<circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M26 14l-4.5 8-7.5 4 4.5-8z" fill="#ff5a4d"/><path d="M26 14l-4.5 8-3-4z" fill="#fff"/>`),
+    mail: app("#3d9bf2", `<rect x="8" y="12" width="24" height="17" rx="3" fill="#fff"/><path d="M9.5 14.5l10.5 8 10.5-8" fill="none" stroke="#3d9bf2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`),
+    notes: app("#f7c948", `<rect x="10" y="8" width="20" height="24" rx="3" fill="#fff"/><path d="M14 15h12M14 20h12M14 25h7" stroke="#d9a21b" stroke-width="2" stroke-linecap="round"/>`),
+    finder: app("#e9f3ff", `<path d="M0 9a9 9 0 0 1 9-9h11v40H9a9 9 0 0 1-9-9z" fill="#4fb0ff"/><path d="M13 14v5M27 14v5" stroke="#12304f" stroke-width="2.2" stroke-linecap="round"/><path d="M11 26c4 4 14 4 18 0" fill="none" stroke="#12304f" stroke-width="2.2" stroke-linecap="round"/>`),
+  };
+  let wins = [
+    { app: "Safari", t: "Apple", st: "", ico: "safari" },
+    { app: "Mail", t: "Inbox", st: "Hidden", ico: "mail" },
+    { app: "Notes", t: "Groceries", st: "Minimized", ico: "notes", mark: "down" },
+    { app: "Safari", t: "Docs", st: "Other desktop", ico: "safari", mark: "desks" },
+    { app: "Finder", t: "", st: "No windows", ico: "finder", none: true },
+  ];
+  let isOpen = false, sel = 0, held = false, autoOpened = false, auto = !motion.reduce, autoId = 0, began = false, running = false, repT = 0, repI = 0, hideT = 0, jumpT = 0;
+  const label = w => (w.t ? `${w.t}, ${w.app}` : w.app) + (w.st ? `, ${w.st}` : "");
+  const idleText = "Hold ⌘ and press Tab.";
+
+  function build() {
+    track.innerHTML = wins.map((w, i) => `<div class="ft-swi" role="option" aria-selected="false" aria-label="${label(w)}">${ICONS[w.ico]}<span class="ft-swnum" aria-hidden="true">${(i + 1) % 10}</span>`
+      + (w.mark ? `<span class="ft-swmark" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-${w.mark}"/></svg></span>` : "") + (w.none ? "" : `<span class="ft-swdot" aria-hidden="true"></span>`) + `</div>`).join("");
+  }
+  function center() {
+    const el = track.children[sel]; if (!el) return;
+    const vw = view.clientWidth, tw = track.scrollWidth;
+    const x = tw <= vw ? (vw - tw) / 2 : clamp(vw / 2 - (el.offsetLeft + el.offsetWidth / 2), vw - tw, 0);
+    track.style.transform = `translateX(${x}px)`;
+  }
+  function paint() {
+    Array.from(track.children).forEach((el, i) => { el.classList.toggle("ft-on", isOpen && i === sel); el.setAttribute("aria-selected", String(isOpen && i === sel)); });
+    const w = wins[sel];
+    titleEl.innerHTML = w.t ? `${w.t} <em>· ${w.app}</em>` : w.app; stateEl.textContent = w.st;
+    center();
+  }
+  function setOpen(v) {
+    isOpen = v;
+    if (v) drop.setAttribute("data-open", ""); else drop.removeAttribute("data-open");
+    idleEl.hidden = v;
+    paint();
+  }
+  function announce() { say.textContent = `${label(wins[sel])}. ${sel + 1} of ${wins.length}.`; }
+  const open = d => { sel = d > 0 ? Math.min(1, wins.length - 1) : wins.length - 1; setOpen(true); announce(); };
+  const step = d => { sel = (sel + d + wins.length) % wins.length; paint(); announce(); };
+  function commit(i) {
+    if (typeof i === "number") sel = i;
+    const w = wins[sel];
+    if (w.none) { toast("Finder has no windows", "#e6e6eb"); say.textContent = "Finder has no windows."; }
+    else {
+      wins = [{ ...w, st: "", mark: "" }, ...wins.filter((_, k) => k !== sel)];
+      toast(`Switched to ${w.t || w.app}`, "#61cc85"); say.textContent = `Switched to ${w.t}, ${w.app}.`;
+    }
+    close(w.none ? 0 : -1);
+  }
+  function close(keep) {
+    clearTimeout(jumpT); clearTimeout(repT); clearInterval(repI);
+    setOpen(false); held = false; autoOpened = false;
+    if (keep === -1) { sel = 0; clearTimeout(hideT); hideT = setTimeout(() => { build(); sel = 0; paint(); }, motion.reduce ? 0 : 220); }
+  }
+  function cancel() { if (!isOpen) return; say.textContent = "Cancelled."; close(0); }
+  function stopAuto() { auto = false; clearTimeout(autoId); if (autoOpened && isOpen) cancel(); }
+
+  /* the two key caps: hold = ⌘ down; stepping repeats while held; letting go switches */
+  function press(d, btn) {
+    stopAuto();
+    btn.classList.add("ft-down");
+    if (!isOpen) { open(d); held = true; } else step(d);
+    clearTimeout(repT); clearInterval(repI);
+    repT = setTimeout(() => { repI = setInterval(() => step(d), 330); }, 450);
+  }
+  function release(btn) {
+    btn.classList.remove("ft-down");
+    clearTimeout(repT); clearInterval(repI);
+    if (held && isOpen) commit();
+  }
+  kcs.forEach(btn => {
+    const d = +btn.dataset.ftKc;
+    btn.addEventListener("pointerdown", e => { if (e.button) return; e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (_) {} press(d, btn); });
+    ["pointerup", "pointercancel"].forEach(t => btn.addEventListener(t, () => release(btn)));
+    btn.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (!e.repeat) press(d, btn); } });
+    btn.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") { e.stopPropagation(); release(btn); } });
+    btn.addEventListener("blur", () => { clearTimeout(repT); clearInterval(repI); btn.classList.remove("ft-down"); });
+  });
+
+  /* with the demo focused: the keys the real switcher uses */
+  stage.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key, onStage = e.target === stage;
+    const go = d => { e.preventDefault(); stopAuto(); if (isOpen) step(d); else open(d); };
+    if (k === "ArrowRight") go(1);
+    else if (k === "ArrowLeft") go(-1);
+    else if (k === "Tab" && isOpen) go(e.shiftKey ? -1 : 1);
+    else if (k === "Escape" && isOpen) { e.preventDefault(); cancel(); }
+    else if ((k === "Enter" || k === " ") && onStage) { e.preventDefault(); stopAuto(); if (isOpen) commit(); else open(1); }
+    else if (/^[0-9]$/.test(k)) {
+      const i = (+k + 9) % 10;
+      if (i < wins.length) { e.preventDefault(); stopAuto(); sel = i; if (!isOpen) setOpen(true); announce(); clearTimeout(jumpT); jumpT = setTimeout(() => { if (isOpen) commit(i); }, motion.reduce ? 0 : 260); }
+    }
+  });
+  track.addEventListener("click", e => { const el = e.target.closest(".ft-swi"); if (!el) return; stopAuto(); commit(Array.from(track.children).indexOf(el)); });
+  new ResizeObserver(() => { if (isOpen) center(); }).observe(view);
+  motionSubs.push(() => { if (motion.reduce) stopAuto(); });
+
+  build(); paint();
+  return {
+    el: stage, card,
+    start() {
+      running = true; card.setAttribute("data-ft-live", "");
+      if (auto && !began) {
+        began = true;
+        const seq = [[1300, () => { autoOpened = true; open(1); }], [1000, () => step(1)], [1000, () => step(1)], [1100, () => { if (autoOpened) commit(); autoOpened = false; auto = false; }]];
+        let i = 0; const next = () => { if (!auto || i >= seq.length) return; const [ms, fn] = seq[i++]; autoId = setTimeout(() => { fn(); next(); }, ms); }; next();
+      }
+    },
+    stop() { running = false; card.removeAttribute("data-ft-live"); clearTimeout(autoId); if (autoOpened && isOpen) cancel(); auto = auto && !began; clearTimeout(repT); clearInterval(repI); },
+  };
+}
+
+/* ==========================================================================
+   7. Arrange: one window, the same keys the app listens for
+   ========================================================================== */
+function arrangeDemo(card) {
+  const stage = $("[data-ft-arstage]", card), win = $("[data-ft-win]", card), groupsEl = $("[data-ft-agroups]", card);
+  const keyEl = $("[data-ft-ackey]", card), nameEl = $("[data-ft-aname]", card), say = $("[data-ft-arsay]", card);
+  const T = 1 / 3, TT = 2 / 3;
+  const ORIG = [.12, .12, .5, .66];
+  const ACT = {
+    left: { cyc: [[0, 0, .5, 1], [0, 0, TT, 1], [0, 0, T, 1]], names: ["Left half", "Left two thirds", "Left third"], key: "←", code: "ArrowLeft" },
+    right: { cyc: [[.5, 0, .5, 1], [T, 0, TT, 1], [TT, 0, T, 1]], names: ["Right half", "Right two thirds", "Right third"], key: "→", code: "ArrowRight" },
+    up: { cyc: [[0, 0, 1, .5], [0, 0, 1, TT], [0, 0, 1, T]], names: ["Top half", "Top two thirds", "Top third"], key: "↑", code: "ArrowUp" },
+    down: { cyc: [[0, .5, 1, .5], [0, T, 1, TT], [0, TT, 1, T]], names: ["Bottom half", "Bottom two thirds", "Bottom third"], key: "↓", code: "ArrowDown" },
+    tl: { rect: [0, 0, .5, .5], name: "Top left quarter", key: "U", code: "KeyU" }, tr: { rect: [.5, 0, .5, .5], name: "Top right quarter", key: "I", code: "KeyI" },
+    bl: { rect: [0, .5, .5, .5], name: "Bottom left quarter", key: "J", code: "KeyJ" }, br: { rect: [.5, .5, .5, .5], name: "Bottom right quarter", key: "K", code: "KeyK" },
+    t1: { rect: [0, 0, T, 1], name: "First third", key: "D", code: "KeyD" }, t2: { rect: [T, 0, T, 1], name: "Middle third", key: "F", code: "KeyF" }, t3: { rect: [TT, 0, T, 1], name: "Last third", key: "G", code: "KeyG" },
+    l23: { rect: [0, 0, TT, 1], name: "Left two thirds", key: "E", code: "KeyE" }, r23: { rect: [T, 0, TT, 1], name: "Right two thirds", key: "T", code: "KeyT" },
+    max: { rect: [0, 0, 1, 1], name: "Maximize", key: "↩", code: "Enter" }, center: { name: "Center", key: "C", code: "KeyC" }, restore: { rect: ORIG, name: "Restore", key: "⌫", code: "Backspace" },
+  };
+  const GROUPS = [["Halves", ["left", "right", "up", "down"]], ["Quarters", ["tl", "tr", "bl", "br"]], ["Thirds", ["t1", "t2", "t3"]], ["Two thirds", ["l23", "r23"]], ["Size and position", ["max", "center", "restore"]]];
+  const byCode = {}; Object.entries(ACT).forEach(([id, a]) => { byCode[a.code] = id; });
+  let rect = ORIG.slice(), cycle = { id: "", n: 0 }, auto = !motion.reduce, autoId = 0, began = false;
+  const glyph = r => `<i class="ft-ag" aria-hidden="true"><b style="left:${r[0] * 100}%;top:${r[1] * 100}%;width:${r[2] * 100}%;height:${r[3] * 100}%"></b></i>`;
+  const first = a => (a.cyc ? a.cyc[0] : a.rect || [.2, .15, .6, .7]);
+  groupsEl.innerHTML = GROUPS.map(([cap, ids]) => `<div role="group" aria-label="${cap}"><div class="ft-cap" aria-hidden="true">${cap}</div><div class="ft-arow">`
+    + ids.map(id => { const a = ACT[id]; return `<button class="ft-akey" type="button" tabindex="-1" data-ft-act="${id}" aria-label="${a.name || a.names[0]}, Control Option ${a.key}">${glyph(first(a))}<span aria-hidden="true">${a.key}</span></button>`; }).join("") + `</div></div>`).join("");
+  const keyBtn = id => $(`[data-ft-act="${id}"]`, groupsEl);
+
+  function place(r) {
+    rect = r;
+    win.style.left = r[0] * 100 + "%"; win.style.top = r[1] * 100 + "%"; win.style.width = r[2] * 100 + "%"; win.style.height = r[3] * 100 + "%";
+  }
+  function run(id, silent) {
+    const a = ACT[id]; let name;
+    if (a.cyc) { cycle = cycle.id === id ? { id, n: (cycle.n + 1) % 3 } : { id, n: 0 }; place(a.cyc[cycle.n]); name = a.names[cycle.n]; }
+    else {
+      cycle = { id: "", n: 0 }; name = a.name;
+      place(id === "center" ? [(1 - rect[2]) / 2, (1 - rect[3]) / 2, rect[2], rect[3]] : a.rect);
+    }
+    keyEl.textContent = a.key; nameEl.textContent = name;
+    if (!silent) say.textContent = name + ".";
+    const b = keyBtn(id); if (b) { b.classList.add("ft-hit"); setTimeout(() => b.classList.remove("ft-hit"), 220); }
+  }
+  const stopAuto = () => { auto = false; clearTimeout(autoId); };
+  groupsEl.addEventListener("click", e => { const b = e.target.closest("[data-ft-act]"); if (!b) return; stopAuto(); run(b.dataset.ftAct); stage.focus({ preventScroll: true }); });
+  stage.addEventListener("keydown", e => {
+    if (e.target !== stage || e.metaKey) return;
+    const id = byCode[e.code]; if (!id) return;
+    e.preventDefault(); stopAuto(); run(id);
+  });
+  motionSubs.push(() => { if (motion.reduce) stopAuto(); });
+
+  place(ORIG);
+  return {
+    el: stage, card,
+    start() {
+      card.setAttribute("data-ft-live", "");
+      if (auto && !began) {
+        began = true;
+        const seq = [[1300, "left"], [1100, "left"], [1100, "left"], [1100, "tr"], [1100, "max"], [1100, "restore"]];
+        let i = 0; const next = () => { if (!auto || i >= seq.length) return; const [ms, id] = seq[i++]; autoId = setTimeout(() => { run(id, true); next(); }, ms); }; next();
+      }
+    },
+    stop() { card.removeAttribute("data-ft-live"); clearTimeout(autoId); if (auto && began) { auto = false; } },
+  };
+}
+
+/* ==========================================================================
    Visibility: demos run only while on screen and the tab is visible
    ========================================================================== */
 /* One demo failing to build must not take the others (or the section's visibility) down with it. */
-const demos = [["stash", stashDemo], ["clip", clipDemo], ["fans", fansDemo], ["keep", keepDemo]].map(([k, make]) => {
+const demos = [["stash", stashDemo], ["clip", clipDemo], ["fans", fansDemo], ["keep", keepDemo], ["timers", timersDemo], ["switcher", switcherDemo], ["arrange", arrangeDemo]].map(([k, make]) => {
   try { const card = $(`[data-ft="${k}"]`); return card ? make(card) : null; } catch (err) { console.error("features:", k, err); return null; }
 }).filter(Boolean);
 const watched = new Map();               /* element -> { on(bool) } */
@@ -4891,6 +5541,9 @@ btn.addEventListener("click", async () => {
           <li><a href="/fan-control/">Temperatures and fans</a></li>
           <li><a href="/clipboard-history/">Clipboard history</a></li>
           <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
 <!-- guides:end -->
         </ul>
@@ -4958,7 +5611,7 @@ const SCREEN_W = 1512, SCREEN_H = 982, BZ = 24;
 const BAR = 38;                         /* the strip's height: the notch's */
 const NOTCH_W = 204, PANEL_W = 590;
 const CX = PANEL_W / 2, NL = CX - NOTCH_W / 2, NR = CX + NOTCH_W / 2;   /* notch edges, island-local */
-const EAR_L = 69, EAR_R = 60;           /* left ear (readouts + battery), right ear (two icons) */
+const EAR_L = 69, EAR_R = 60, CTL_W = 48;   /* left ear (readouts + battery), right ear (two icons; open, the fan and keep-awake buttons join it, 24 each) */
 const ISLAND_X = SCREEN_W / 2 - CX;     /* island's left edge on screen */
 const REACH = 1.52866483;               /* how far a continuous corner reaches along an edge, per unit radius */
 const FILLET = 12, CORNER = 14, OPEN_CORNER = CORNER, CLOSED_CORNER = 10, TOP = -30;
@@ -5102,11 +5755,11 @@ let stashSel = "main", stashSeq = 3;
 const fileIcon = c => `<svg class="fi" viewBox="0 0 20 26" aria-hidden="true"><path d="M1.5 3A1.5 1.5 0 0 1 3 1.5h8.5L18.5 8.5V23A1.5 1.5 0 0 1 17 24.5H3A1.5 1.5 0 0 1 1.5 23z" fill="#f2f2f5"/><path d="M11.5 1.5l7 7h-5.5A1.5 1.5 0 0 1 11.5 7z" fill="#c7c8d0"/><rect x="4.5" y="15" width="11" height="6" rx="1.4" fill="${c}"/></svg>`;
 function stashHTML() {
   const cur = stashes.find(s => s.id === stashSel);
-  const tabs = stashes.map(s => `<button class="stab${s.id === stashSel ? " sel" : ""}" type="button" data-stash="${s.id}" aria-pressed="${s.id === stashSel}"><span class="d" style="background:${s.color}"></span>${s.name}<small>${s.items.length}</small></button>`).join("");
+  const tabs = stashes.map(s => `<button class="srow${s.id === stashSel ? " sel" : ""}" type="button" style="--c:${s.color}" data-stash="${s.id}" aria-pressed="${s.id === stashSel}"><span class="d" style="background:${s.color}"></span><span class="nm">${s.name}</span><small>${s.items.length}</small></button>`).join("");
   const rows = cur.items.length ? cur.items.map(i => `<div class="frow">${fileIcon(i[2])}<div class="n">${i[0]}<small>${i[1]}</small></div></div>`).join("") : `<div class="empty">Drop files here</div>`;
   return `<div class="hdr"><span class="ttl">Stash</span><div class="ctl"><button class="ibtn" type="button" aria-label="Settings">${ico("gear")}</button></div></div>
-<div class="stabs">${tabs}<button class="newstash" type="button" id="newStash">${ico("plus")}New Stash</button></div>
-<div class="sdetail"><div class="sh"><span>${cur.items.length === 1 ? "1 item" : cur.items.length + " items"}</span><button type="button" id="addClip">${ico("clip")}Add Clipboard to Stash</button></div>${rows}</div>`;
+<div class="sgrid"><div class="srail">${tabs}<button class="srow new" type="button" id="newStash">${ico("plus")}<span class="nm">New Stash</span></button></div>
+<div class="sdetail"><div class="sh"><span>${cur.items.length === 1 ? "1 item" : cur.items.length + " items"}</span><button type="button" id="addClip">${ico("clip")}Add Clipboard to Stash</button></div>${rows}</div></div>`;
 }
 const clips = [
   ["text", "brew install --cask atanur/sysbar/sysbar", "Terminal", "2 min. ago"], ["link", "https://sysbar.atanur.dev", "Safari", "6 min. ago"],
@@ -5196,14 +5849,14 @@ function runTweens(now) {
   }
 }
 
-const earSys = $("#earSys"), earStash = $("#earStash"), earClip = $("#earClip");
+const earSys = $("#earSys"), earStash = $("#earStash"), earClip = $("#earClip"), ctlEars = [$("#btnFan"), $("#btnKeep")];
 const outPath = $("#outPath"), shade = $("#shade"), ears = $("#ears"), stripHit = $("#stripHit"), hint = $("#hint");
 const pageH = name => Math.ceil(pages[name].offsetHeight);
 let cam = null;                                        /* camera layout, set by fit() */
 
 function renderIsland() {
   const ear = vis.ear * earScroll, f = vis.f * fScroll, h = f * vis.H;
-  const x0 = NL - EAR_L * ear, x1 = NR + EAR_R * ear;
+  const x0 = NL - EAR_L * ear, x1 = NR + (EAR_R + CTL_W * f) * ear;
   const d = islandPath(x0, x1, h);
   if (d !== lastD) {
     lastD = d; outPath.setAttribute("d", d);
@@ -5217,7 +5870,9 @@ function renderIsland() {
   if (clipE !== lastClip) { lastClip = clipE; ears.style.clipPath = clipE; stripHit.style.left = f2(x0) + "px"; stripHit.style.width = f2(x1 - x0) + "px"; }
   ears.style.opacity = f2(vis.earA * smooth(clamp((ear - .28) / .55)));
   const ex = f2((1 - ear) * 26) + "px", exn = f2(-(1 - ear) * 26) + "px";
-  earSys.style.setProperty("--ex", ex); earStash.style.setProperty("--ex", exn); earClip.style.setProperty("--ex", exn);
+  const shift = f2(-(1 - ear) * 26 + CTL_W * f) + "px";
+  earSys.style.setProperty("--ex", ex); earStash.style.setProperty("--ex", shift); earClip.style.setProperty("--ex", shift);
+  for (const b of ctlEars) { b.style.setProperty("--ex", exn); b.style.opacity = f2(clamp((f - .3) / .6)); b.style.visibility = f > .3 && st.open ? "visible" : "hidden"; }
   const a = f2(clamp(f * 1.4));
   panel.style.opacity = a;
   panel.style.visibility = f < .01 ? "hidden" : "visible";
@@ -5239,7 +5894,7 @@ function fitHeight(animate = true, dur = 340) {
 }
 function syncUI() {
   const showTab = st.open && !st.picker ? st.tab : null;
-  $$(".ear", $("#stage")).forEach(b => { const on = b.dataset.tab === showTab; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+  $$(".ear[data-tab]", $("#stage")).forEach(b => { const on = b.dataset.tab === showTab; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   hint.classList.toggle("is-open", st.open);
 }
 function openIsland(tab, { pin = false } = {}) {
@@ -5275,7 +5930,7 @@ function hoverLeave(e) {
   clearTimeout(closeTimer);
   closeTimer = setTimeout(() => { if (!st.pinned && !st.picker) closeIsland(); }, CLOSE_DELAY);
 }
-$$(".ear", $("#stage")).forEach(b => {
+$$(".ear[data-tab]", $("#stage")).forEach(b => {
   b.addEventListener("pointerenter", e => hoverEnter(b.dataset.tab, e));
   b.addEventListener("pointerleave", hoverLeave);
   b.addEventListener("click", () => {
@@ -5325,8 +5980,17 @@ function setDrawer(which) {
   follow = performance.now() + 460;               /* the island follows the page's height while the drawer unfolds */
   dirty = true;
 }
-$("#btnFan").addEventListener("click", () => setDrawer("fan"));
-$("#btnKeep").addEventListener("click", () => setDrawer("keep"));
+/* The buttons sit in the open island's right ear, on every tab; one opens its panel on the System page. */
+function ctlClick(which) {
+  clearTimeout(openTimer); clearTimeout(closeTimer);
+  if (st.picker) return;
+  if (st.open && st.tab === "system") { setDrawer(which); return; }
+  openIsland("system", { pin: true });
+  if (st.drawer !== which) setDrawer(which);
+}
+$("#btnFan").addEventListener("click", () => ctlClick("fan"));
+$("#btnKeep").addEventListener("click", () => ctlClick("keep"));
+for (const b of ctlEars) { b.addEventListener("pointerenter", () => clearTimeout(closeTimer)); b.addEventListener("pointerleave", hoverLeave); }
 const setSeg = () => {
   const btns = $$("#fanSeg button"), on = btns.find(b => b.dataset.mode === st.fan);
   btns.forEach(b => b.setAttribute("aria-pressed", String(b === on)));
@@ -5355,7 +6019,7 @@ $("#keepMenu").addEventListener("click", e => {
 });
 function updateKeep() {
   const el = $("#keepStatus");
-  if (!st.keep) { el.textContent = "The Mac may sleep when the lid is closed."; return; }
+  if (!st.keep) { el.textContent = ""; return; }
   if (st.keep > 0) {
     const s = Math.max(0, Math.round((st.keepEnd - performance.now()) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
     el.textContent = `Turns off in ${h ? h + ":" : ""}${String(m).padStart(h ? 2 : 1, "0")}:${String(s % 60).padStart(2, "0")}`;

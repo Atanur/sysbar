@@ -1,0 +1,63 @@
+<!--
+title: Window switcher for Mac that shows every window — Sysbar
+description: A free, open-source window switcher for Mac under the notch. Hold ⌘ and press Tab to see every window on every desktop, then switch. Needs only Accessibility.
+path: /window-switcher/
+crumb: Switcher
+card: Hold ⌘ and press Tab for a row of every window, on every desktop, under the notch.
+order: 27
+-->
+  <header class="hero">
+    <p class="eyebrow">Switcher</p>
+    <h1>A window switcher that drops down from the notch.</h1>
+    <p class="lead">Hold <kbd>⌘</kbd> and press <kbd>Tab</kbd>. A panel drops down from the notch with a row of icons, one for each window of every app, on every desktop. Release <kbd>⌘</kbd> to switch. It is free and open source, and it is off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>One icon per window</h2>
+      <p>The row has an icon for every window, not only for every app. An app with three windows shows three times. Apps that have no windows come last, because <kbd>⌘</kbd><kbd>Tab</kbd> shows every running app. Windows on other desktops, minimized windows and hidden apps are all in the row.</p>
+      <p>Under the row, the title and app of the selected window are on the left. On the right is its state when it has one: <strong>Hidden</strong>, <strong>Minimized</strong>, <strong>Other desktop</strong> or <strong>No windows</strong>.</p>
+    </section>
+
+    <section>
+      <h2>Keys</h2>
+      <ul>
+        <li><kbd>Tab</kbd> moves along the row, and holding it keeps moving. <kbd>⇧</kbd> goes back.</li>
+        <li>Release <kbd>⌘</kbd> to switch, including to a window on another desktop, a minimized window or a hidden app.</li>
+        <li>A <strong>quick press and release</strong> goes back to the previous window without showing the panel.</li>
+        <li>Each icon has a number badge. <kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> switch straight to that window.</li>
+        <li><kbd>Q</kbd> quits the app, <kbd>W</kbd> closes the window, <kbd>M</kbd> minimizes it and <kbd>H</kbd> hides the app.</li>
+        <li>Other letters search by title and app. <kbd>Esc</kbd> cancels.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Looks and shortcut</h2>
+      <p>The panel follows the island's background, black or glass. On a display without a notch it is a card under the menu bar. You can change the shortcut in Settings › Features › Switcher.</p>
+    </section>
+
+    <section>
+      <h2>Using <kbd>⌘</kbd><kbd>Tab</kbd></h2>
+      <p>If you keep the shortcut as <kbd>⌘</kbd><kbd>Tab</kbd>, macOS's own app switcher is turned off while Switcher is on. It comes back when you turn Switcher off or quit Sysbar, and if Sysbar crashed, at the next launch.</p>
+    </section>
+
+    <section>
+      <h2>Permission</h2>
+      <p>Switcher needs the Accessibility permission, to read window titles and raise windows. It does not need Screen Recording, because it shows icons and titles, not thumbnails. Nothing leaves the Mac.</p>
+      <p>Turn it on in Settings › Features › Switcher. The first-run welcome offers it too.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free window switcher for Mac?</summary>
+        <div><p>Yes. Switcher is part of Sysbar, which is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Features › Switcher.</p></div></details>
+      <details class="q"><summary>How do I switch between windows of the same app on a Mac?</summary>
+        <div><p>With Switcher on, every window has its own icon in the row, so an app with several windows appears several times. Press <kbd>Tab</kbd> to the one you want, or press its number, and release <kbd>⌘</kbd>.</p></div></details>
+      <details class="q"><summary>Does it need Screen Recording permission?</summary>
+        <div><p>No. It needs Accessibility only. It shows icons and titles, not thumbnails, so it never records the screen.</p></div></details>
+      <details class="q"><summary>What happens to the built-in ⌘Tab?</summary>
+        <div><p>While Switcher is on and uses <kbd>⌘</kbd><kbd>Tab</kbd>, macOS's app switcher is turned off. It comes back when Switcher is turned off or Sysbar quits, and after a crash it comes back at the next launch. You can also choose a different shortcut for Switcher.</p></div></details>
+      <details class="q"><summary>Does it work on a display without a notch?</summary>
+        <div><p>Yes. There the panel is a card under the menu bar.</p></div></details>
+    </section>
+  </div>

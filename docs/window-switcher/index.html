@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Window switcher for Mac that shows every window — Sysbar</title>
+<meta name="description" content="A free, open-source window switcher for Mac under the notch. Hold ⌘ and press Tab to see every window on every desktop, then switch. Needs only Accessibility.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/window-switcher/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/window-switcher/">
+<meta property="og:title" content="Window switcher for Mac that shows every window — Sysbar">
+<meta property="og:description" content="A free, open-source window switcher for Mac under the notch. Hold ⌘ and press Tab to see every window on every desktop, then switch. Needs only Accessibility.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Window switcher for Mac that shows every window — Sysbar">
+<meta name="twitter:description" content="A free, open-source window switcher for Mac under the notch. Hold ⌘ and press Tab to see every window on every desktop, then switch. Needs only Accessibility.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/window-switcher/",
+   "url": "https://sysbar.atanur.dev/window-switcher/",
+   "name": "Window switcher for Mac that shows every window — Sysbar",
+   "description": "A free, open-source window switcher for Mac under the notch. Hold ⌘ and press Tab to see every window on every desktop, then switch. Needs only Accessibility.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Switcher",
+     "item": "https://sysbar.atanur.dev/window-switcher/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is there a free window switcher for Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Switcher is part of Sysbar, which is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Features › Switcher."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I switch between windows of the same app on a Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "With Switcher on, every window has its own icon in the row, so an app with several windows appears several times. Press Tab to the one you want, or press its number, and release ⌘."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need Screen Recording permission?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It needs Accessibility only. It shows icons and titles, not thumbnails, so it never records the screen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to the built-in ⌘Tab?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "While Switcher is on and uses ⌘Tab, macOS's app switcher is turned off. It comes back when Switcher is turned off or Sysbar quits, and after a crash it comes back at the next launch. You can also choose a different shortcut for Switcher."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work on a display without a notch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. There the panel is a card under the menu bar."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Switcher</span></nav>
+<header class="hero">
+    <p class="eyebrow">Switcher</p>
+    <h1>A window switcher that drops down from the notch.</h1>
+    <p class="lead">Hold <kbd>⌘</kbd> and press <kbd>Tab</kbd>. A panel drops down from the notch with a row of icons, one for each window of every app, on every desktop. Release <kbd>⌘</kbd> to switch. It is free and open source, and it is off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>One icon per window</h2>
+      <p>The row has an icon for every window, not only for every app. An app with three windows shows three times. Apps that have no windows come last, because <kbd>⌘</kbd><kbd>Tab</kbd> shows every running app. Windows on other desktops, minimized windows and hidden apps are all in the row.</p>
+      <p>Under the row, the title and app of the selected window are on the left. On the right is its state when it has one: <strong>Hidden</strong>, <strong>Minimized</strong>, <strong>Other desktop</strong> or <strong>No windows</strong>.</p>
+    </section>
+
+    <section>
+      <h2>Keys</h2>
+      <ul>
+        <li><kbd>Tab</kbd> moves along the row, and holding it keeps moving. <kbd>⇧</kbd> goes back.</li>
+        <li>Release <kbd>⌘</kbd> to switch, including to a window on another desktop, a minimized window or a hidden app.</li>
+        <li>A <strong>quick press and release</strong> goes back to the previous window without showing the panel.</li>
+        <li>Each icon has a number badge. <kbd>1</kbd> to <kbd>9</kbd> and <kbd>0</kbd> switch straight to that window.</li>
+        <li><kbd>Q</kbd> quits the app, <kbd>W</kbd> closes the window, <kbd>M</kbd> minimizes it and <kbd>H</kbd> hides the app.</li>
+        <li>Other letters search by title and app. <kbd>Esc</kbd> cancels.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Looks and shortcut</h2>
+      <p>The panel follows the island's background, black or glass. On a display without a notch it is a card under the menu bar. You can change the shortcut in Settings › Features › Switcher.</p>
+    </section>
+
+    <section>
+      <h2>Using <kbd>⌘</kbd><kbd>Tab</kbd></h2>
+      <p>If you keep the shortcut as <kbd>⌘</kbd><kbd>Tab</kbd>, macOS's own app switcher is turned off while Switcher is on. It comes back when you turn Switcher off or quit Sysbar, and if Sysbar crashed, at the next launch.</p>
+    </section>
+
+    <section>
+      <h2>Permission</h2>
+      <p>Switcher needs the Accessibility permission, to read window titles and raise windows. It does not need Screen Recording, because it shows icons and titles, not thumbnails. Nothing leaves the Mac.</p>
+      <p>Turn it on in Settings › Features › Switcher. The first-run welcome offers it too.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free window switcher for Mac?</summary>
+        <div><p>Yes. Switcher is part of Sysbar, which is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Features › Switcher.</p></div></details>
+      <details class="q"><summary>How do I switch between windows of the same app on a Mac?</summary>
+        <div><p>With Switcher on, every window has its own icon in the row, so an app with several windows appears several times. Press <kbd>Tab</kbd> to the one you want, or press its number, and release <kbd>⌘</kbd>.</p></div></details>
+      <details class="q"><summary>Does it need Screen Recording permission?</summary>
+        <div><p>No. It needs Accessibility only. It shows icons and titles, not thumbnails, so it never records the screen.</p></div></details>
+      <details class="q"><summary>What happens to the built-in ⌘Tab?</summary>
+        <div><p>While Switcher is on and uses <kbd>⌘</kbd><kbd>Tab</kbd>, macOS's app switcher is turned off. It comes back when Switcher is turned off or Sysbar quits, and after a crash it comes back at the next launch. You can also choose a different shortcut for Switcher.</p></div></details>
+      <details class="q"><summary>Does it work on a display without a notch?</summary>
+        <div><p>Yes. There the panel is a card under the menu bar.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/timers/"><b>Timers</b><span>Focus rounds with breaks, and countdowns, shown as rings beside the notch.</span></a></li>
+      <li><a href="/arrange-windows/"><b>Arrange</b><span>Halves, thirds, quarters and displays: move and size the front window from the keyboard.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>
