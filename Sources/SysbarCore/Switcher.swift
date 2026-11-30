@@ -73,6 +73,12 @@ public enum SwitcherOrder {
         return (1, position)
     }
 
+    /// Leaves out the bare row of an app that is always running, such as Finder, which draws the desktop:
+    /// with no window of its own open it is not something to switch to. Its windows stay.
+    public static func withoutIdle(_ items: [SwitcherItem], alwaysRunning: Set<Int32>) -> [SwitcherItem] {
+        items.filter { $0.window != nil || !alwaysRunning.contains($0.pid) }
+    }
+
     /// Rows whose app name or window title contains `query`, ignoring case and accents. A blank query matches all.
     public static func matching(_ query: String, in items: [SwitcherItem]) -> [SwitcherItem] {
         let needle = folded(query.trimmingCharacters(in: .whitespacesAndNewlines))

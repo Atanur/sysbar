@@ -19,6 +19,14 @@ import Testing
         #expect(sorted.first?.window == 2)
     }
 
+    @Test func anAppThatAlwaysRunsShowsOnlyWithAWindow() {
+        let finderWindow = window(5, pid: 9, app: "Finder", title: "Downloads")
+        let bareFinder = SwitcherItem(window: nil, pid: 9, appName: "Finder", title: "")
+        let bareNotes = SwitcherItem(window: nil, pid: 3, appName: "Notes", title: "")
+        #expect(SwitcherOrder.withoutIdle([bareFinder, bareNotes], alwaysRunning: [9]).map(\.pid) == [3])
+        #expect(SwitcherOrder.withoutIdle([finderWindow, bareNotes], alwaysRunning: [9]).map(\.pid) == [9, 3])
+    }
+
     @Test func theSelectionStartsOnTheSecondItemAndWraps() {
         var selection = SwitcherSelection(count: 3)
         #expect(selection.index == 1)

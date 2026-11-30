@@ -166,7 +166,14 @@ final class SwitcherController {
     }
 
     private func arranged(_ items: [SwitcherItem]) -> [SwitcherItem] {
-        SwitcherOrder.arranged(items, recent: recency.windows)
+        SwitcherOrder.arranged(SwitcherOrder.withoutIdle(items, alwaysRunning: Self.alwaysRunning()), recent: recency.windows)
+    }
+
+    /// Finder draws the desktop and is never meant to be quit, so it is offered only for its windows.
+    private static let finder = "com.apple.finder"
+
+    private static func alwaysRunning() -> Set<Int32> {
+        Set(NSRunningApplication.runningApplications(withBundleIdentifier: finder).map(\.processIdentifier))
     }
 
     private func received(_ list: WindowList) {
@@ -339,6 +346,8 @@ final class SwitcherController {
             close()
             return NSApp.terminate(nil)
         }
+        // Quitting Finder would take the desktop with it.
+        guard !Self.alwaysRunning().contains(item.pid) else { return NSSound.beep() }
         NSRunningApplication(processIdentifier: item.pid)?.terminate()
         model.update { $0.removeAll { $0.pid == item.pid } }
     }
