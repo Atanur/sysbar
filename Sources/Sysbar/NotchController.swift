@@ -26,6 +26,8 @@ final class NotchController {
     /// Builds the panel's content each time it opens, given this island's top row and the tab (and
     /// the panel on the System page) asked for, if any; it is released when the panel closes.
     var makeContent: (NotchRowModel, PanelTarget?) -> NSViewController = { _, _ in NSViewController() }
+    /// Builds what resting the pointer shows when the island previews: nil when there is nothing to show.
+    var makePreview: () -> NSViewController? = { nil }
     /// About to open: the other displays' islands close, as the panel is one at a time.
     var onWillOpen: () -> Void = {}
     var onClose: () -> Void = {}
@@ -43,14 +45,16 @@ final class NotchController {
     let row = NotchRowModel()
     /// What fills the island and how its icons look.
     var look = NotchLook() { didSet { if look != oldValue { layout(animated: false) } } }
-    /// Resting the pointer on the island opens it; without, only a click does.
-    var opensOnHover = true
+    /// What resting the pointer on the island does; a click always opens it.
+    var opening = NotchOpening.hover
     /// The island is hidden until the pointer reaches it: in full screen, or when it is set to show only
     /// then. Hidden, it draws nothing and takes no clicks; `pointerMoved` brings it back.
     var concealed = false { didSet { if concealed != oldValue { concealmentChanged() } } }
 
     private var panel: IslandPanel?
     private var content: NSViewController?
+    /// The content is the preview, not the panel: a click swaps the panel in.
+    private var previewing = false
     /// The content of a panel that is closing, which stays in view while the island is pulled up.
     private var retiring: NSViewController?
     /// The island's size when it was last open, which closing starts from.
@@ -91,7 +95,8 @@ final class NotchController {
     }
 
     var isRunning: Bool { panel != nil }
-    var isOpen: Bool { content != nil }
+    /// The panel is open; a preview is not.
+    var isOpen: Bool { content != nil && !previewing }
     /// Open and kept open: opened by a click, or clicked since.
     var isPinned: Bool { content != nil && pinned }
 
@@ -165,6 +170,8 @@ final class NotchController {
     /// Opens the island into the stash picker. `summoned` ones, from a shake or a key, stay until the
     /// drag ends; one opened by dragging over the island closes when the pointer leaves it.
     func showPicker(summoned: Bool) {
+        // Dragged files matter more than the preview, which gives way to the picker.
+        closePreview()
         guard panel != nil, content == nil else { return }
         hideToken += 1
         pendingOpen?.cancel()
@@ -260,10 +267,21 @@ final class NotchController {
         isOpen ? close() : open(pinned: true)
     }
 
+    /// Closes the preview, as when nothing is left to preview.
+    func closePreview() {
+        guard previewing else { return }
+        close()
+    }
+
     func open(pinned: Bool) {
         pendingOpen?.cancel()
         pendingClose?.cancel()
         guard let panel else { return }
+        // The preview gives way to the panel, which grows from it.
+        if previewing {
+            previewing = false
+            content = nil
+        }
         if content == nil {
             onWillOpen()
             offersStashes = false
@@ -288,6 +306,8 @@ final class NotchController {
         pendingOpen?.cancel()
         pendingClose?.cancel()
         guard content != nil else { return hidePicker() }
+        let wasPreview = previewing
+        previewing = false
         clickMonitors.forEach(NSEvent.removeMonitor)
         clickMonitors = []
         pinned = false
@@ -298,7 +318,26 @@ final class NotchController {
         retiring = content
         content = nil
         layout(animated: true)
-        onClose()
+        if !wasPreview { onClose() }
+    }
+
+    /// Grows the closed island to show what is running, until the pointer leaves it or a click opens
+    /// the panel. Nothing happens when there is nothing to preview.
+    private func showPreview() {
+        guard let panel, content == nil, !offersStashes, let preview = makePreview() else { return }
+        onWillOpen()
+        retiring = nil
+        previewing = true
+        content = preview
+        panel.island.setContent(preview.view)
+        preview.view.layoutSubtreeIfNeeded()
+        layout(animated: true)
+    }
+
+    /// The preview's content wants another height, as when a timer is added or ends.
+    func previewSizeChanged() {
+        guard previewing else { return }
+        contentSizeChanged()
     }
 
     /// The content changed height, as when another page is shown or a panel unfolds: the island follows,
@@ -322,8 +361,12 @@ final class NotchController {
 
     private func pointerEntered() {
         pendingClose?.cancel()
-        guard opensOnHover, content == nil, !offersStashes else { return }
-        schedule(&pendingOpen, after: Self.openDelay) { [weak self] in self?.open(pinned: false) }
+        guard content == nil, !offersStashes else { return }
+        switch opening {
+        case .hover: schedule(&pendingOpen, after: Self.openDelay) { [weak self] in self?.open(pinned: false) }
+        case .preview: schedule(&pendingOpen, after: Self.openDelay) { [weak self] in self?.showPreview() }
+        case .click: break
+        }
     }
 
     private func pointerExited() {
@@ -405,14 +448,14 @@ final class NotchController {
     /// What is in one ear while the island is closed or open, at this display's scale: the items the
     /// layout shows in that state that are on, the System item as the readouts' bars (or, open and with
     /// no bars, as an icon, so the System tab is still there), and as many as fit the ear. The closed
-    /// island's right ear starts with the status glyphs that apply.
+    /// island's right ear starts with the status glyphs that apply, the open one's with the controls.
     private func entries(on ear: NotchEar, open: Bool, scale: CGFloat) -> [IslandEntry] {
         let available = Set(features.features.map(\.item)).union([.system])
         let shown = ears.ears(available: available, open: open)
         let side = NotchGeometry.featureIconSide(scale: scale)
         let all: [IslandEntry] = (ear == .left ? shown.left : shown.right).compactMap { item in
             let reveal = ears.visibility(of: item) == .whenOpen
-            guard item == .system else { return IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: reveal) }
+            guard item == .system else { return IslandEntry(core: NotchEarEntry(item: item, width: width(of: item, side: side)), revealed: reveal) }
             if let left {
                 return IslandEntry(
                     core: NotchEarEntry(item: item, width: left.size.width * scale, isBars: true), readouts: left, revealed: reveal
@@ -420,7 +463,8 @@ final class NotchController {
             }
             return open ? IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: true) : nil
         }
-        let glyphs: [IslandEntry] = open || ear != .right ? [] : features.statuses.map {
+        // Closed, the signals that apply; open, this Mac's fan and keep-awake buttons.
+        let glyphs: [IslandEntry] = ear != .right ? [] : (open ? features.controls : features.statuses).map {
             IslandEntry(core: NotchEarEntry(slot: .status($0.status), width: side))
         }
         let fitted = NotchGeometry.fit((glyphs + all).map(\.core), ear: ear)
@@ -428,6 +472,12 @@ final class NotchController {
     }
 
     private func width(of entries: [IslandEntry]) -> CGFloat { NotchGeometry.earWidth(entries.map(\.core)) }
+
+    /// A feature's icon is as wide as it is tall; the timers' item is a row of rings while there are timers.
+    private func width(of item: NotchItem, side: CGFloat) -> CGFloat {
+        guard item == .timer, case .timer(let count) = features.features.first(where: { $0.item == .timer })?.kind else { return side }
+        return TimerRings.width(count: count, side: side)
+    }
 
     /// The closed island, or with `open` the row the open one keeps on top, which has the items
     /// that show only while it is open as well.

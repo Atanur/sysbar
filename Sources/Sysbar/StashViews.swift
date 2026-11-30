@@ -8,12 +8,16 @@ enum Stash {
     static let symbol = "archivebox"
 }
 
-/// The Stash tab: a tab bar of the stashes, each with its colour and name, and the items of the one
-/// selected below it, as wide as the panel. Dropped files go to the selected stash. The tab is as tall
-/// as the items it holds, up to `maxHeight`, and the list scrolls beyond that; an empty stash is compact.
+/// The Stash tab: the stashes, each with its colour and name, and the items of the one selected.
+/// Narrow, the stashes are a tab bar above the items; on the island's wide panel, a rail beside them
+/// that scrolls when there are many. Dropped files go to the selected stash. The tab is as tall as the
+/// items it holds, up to `maxHeight`, and the list scrolls beyond that; an empty stash is compact.
 struct StashPage: View {
     /// What the tab bar, the stash's header and their insets take of the page's height.
     private static let chrome: CGFloat = 96
+    /// The same without the tab bar, which the wide panel moves to the rail.
+    private static let wideChrome: CGFloat = 62
+    private static let railGap: CGFloat = 12
 
     @ObservedObject var shelf: ShelfController
     @ObservedObject var preferences: Preferences
@@ -23,11 +27,150 @@ struct StashPage: View {
     let onClose: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            StashTabBar(shelf: shelf, isWide: isWide)
-            StashDetail(shelf: shelf, listRoom: maxHeight - Self.chrome, onClose: onClose)
+        Group {
+            if isWide {
+                // The items set the page's height, and the rail fills it beside them, scrolling, so many
+                // stashes never make the page taller than its items need.
+                StashDetail(shelf: shelf, listRoom: maxHeight - Self.wideChrome, onClose: onClose)
+                    .padding(.leading, RailMetrics.width + Self.railGap)
+                    .frame(minHeight: StashRail.minimumHeight(stashes: shelf.stashes.count), alignment: .top)
+                    .overlay(alignment: .topLeading) { StashRail(shelf: shelf) }
+            } else {
+                VStack(alignment: .leading, spacing: 8) {
+                    StashTabBar(shelf: shelf, isWide: isWide)
+                    StashDetail(shelf: shelf, listRoom: maxHeight - Self.chrome, onClose: onClose)
+                }
+            }
         }
         .onAppear { shelf.refreshFiles() }
+    }
+}
+
+/// The stashes down the side of the wide panel, one row each, and a row that makes a new one. It is
+/// as tall as the items beside it, and scrolls; the chosen stash is kept in view.
+struct StashRail: View {
+    private static let space = "stashRail"
+    /// The rows it shows at least, when the items beside it are fewer.
+    private static let minimumRows = 5
+
+    let shelf: ShelfController
+    @ObservedObject private var stashes: ShelfController
+    @ObservedObject private var tab: StashTabState
+
+    init(shelf: ShelfController) {
+        self.shelf = shelf
+        _stashes = ObservedObject(wrappedValue: shelf)
+        _tab = ObservedObject(wrappedValue: shelf.tab)
+    }
+
+    /// Its stashes and the new-stash row, up to `minimumRows`.
+    static func minimumHeight(stashes: Int) -> CGFloat {
+        let rows = min(stashes + 1, minimumRows)
+        return CGFloat(rows) * RailMetrics.rowHeight + CGFloat(max(rows - 1, 0)) * RailMetrics.spacing
+    }
+
+    /// How far it is scrolled and how tall its rows are, for its own scroll bar.
+    @State private var offset: CGFloat = 0
+    @State private var contentHeight: CGFloat = 0
+
+    var body: some View {
+        // Its height is the items' beside it, read here rather than reported up from the scroll view.
+        GeometryReader { outer in
+            let viewport = outer.size.height
+            let scrolls = contentHeight > viewport + 1
+            ScrollViewReader { reader in
+                ScrollView(.vertical, showsIndicators: false) {
+                    VStack(spacing: RailMetrics.spacing) {
+                        ForEach(stashes.stashes) { StashTab(shelf: shelf, stash: $0, isRow: true).id($0.id) }
+                        newStashRow
+                    }
+                    .padding(.trailing, scrolls ? RailScrollBar.room : 0)
+                    .background(GeometryReader { inner in
+                        let frame = inner.frame(in: .named(Self.space))
+                        Color.clear
+                            .onAppear { measure(frame) }
+                            .onChange(of: frame) { _, frame in measure(frame) }
+                    })
+                }
+                .coordinateSpace(name: Self.space)
+                .scrollBounceBehavior(.basedOnSize)
+                // More below, or above: the rows fade out at that edge.
+                .mask(RailFade(top: scrolls && offset > 1, bottom: scrolls && offset < contentHeight - viewport - 1))
+                // The system's bars hide until scrolled; this one stays, so the number of stashes shows.
+                .overlay(alignment: .topTrailing) {
+                    if scrolls { RailScrollBar(offset: offset, content: contentHeight, viewport: viewport) }
+                }
+                .onAppear { reader.scrollTo(tab.selectedID) }
+                .onChange(of: tab.selectedID) { _, id in
+                    withAnimation(.snappy(duration: 0.2)) { reader.scrollTo(id) }
+                }
+            }
+        }
+        .frame(width: RailMetrics.width)
+    }
+
+    private func measure(_ frame: CGRect) {
+        offset = -frame.minY
+        contentHeight = frame.height
+    }
+
+    private var newStashRow: some View {
+        Button {
+            shelf.createStash(startRenaming: true, reveal: false)
+        } label: {
+            HStack(spacing: 7) {
+                Image(systemName: "plus").frame(width: 10).accessibilityHidden(true)
+                Text(L("New Stash")).lineLimit(1)
+                Spacer(minLength: 4)
+                if let shortcut = shelf.shortcutForNewStash { Text(shortcut.display).font(.caption).foregroundStyle(.tertiary) }
+            }
+            .font(.callout)
+            .foregroundStyle(.secondary)
+            .railRow(selected: false, tint: .primary)
+        }
+        .buttonStyle(.plain)
+        .help(L("New Stash"))
+        .accessibilityLabel(L("New Stash"))
+    }
+}
+
+/// A scroll bar that is always shown: a thin track, and a thumb as long as the share in view.
+private struct RailScrollBar: View {
+    /// What it takes beside the rows.
+    static let room: CGFloat = 8
+    private static let width: CGFloat = 3
+
+    let offset: CGFloat
+    let content: CGFloat
+    let viewport: CGFloat
+
+    var body: some View {
+        let thumb = max(viewport * viewport / content, 16)
+        let travel = viewport - thumb
+        let progress = min(max(offset / (content - viewport), 0), 1)
+        ZStack(alignment: .top) {
+            Capsule().fill(Color.primary.opacity(0.08))
+            Capsule().fill(Color.primary.opacity(0.35)).frame(height: thumb).offset(y: travel * progress)
+        }
+        .frame(width: Self.width, height: viewport)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Opaque but for a fade at the edges that have more rows past them.
+private struct RailFade: View {
+    private static let length: CGFloat = 22
+    let top: Bool
+    let bottom: Bool
+
+    var body: some View {
+        VStack(spacing: 0) {
+            LinearGradient(colors: [.black.opacity(top ? 0 : 1), .black], startPoint: .top, endPoint: .bottom)
+                .frame(height: Self.length)
+            Color.black
+            LinearGradient(colors: [.black, .black.opacity(bottom ? 0 : 1)], startPoint: .top, endPoint: .bottom)
+                .frame(height: Self.length)
+        }
     }
 }
 

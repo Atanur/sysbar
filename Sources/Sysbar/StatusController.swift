@@ -21,6 +21,13 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private let shelf: ShelfController
     /// The clipboard history, a feature of its own: it needs neither the stash nor an open panel.
     private let clipboard: ClipboardController
+    /// The pomodoro, countdowns and stopwatch, and their own menu bar item.
+    private let timers: TimerController
+    private let timerItem: TimerStatusItem
+    /// Redraws the island's timers item when timers come or go.
+    private var timerCountSubscription: AnyCancellable?
+    /// The menu bar item the popover hangs from: Sysbar's, or the timers' when that was clicked.
+    private var popoverAnchor: NSStatusBarButton?
     /// The global shortcuts of both features, registered together.
     private lazy var hotKeys = ShelfHotKeys { [weak self] id in self?.shortcutPressed(id) }
     /// Sysbar at the top of the screen, when Settings puts it there instead of in the menu bar.
@@ -28,6 +35,11 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private lazy var settingsWindow = SettingsWindowController(
         preferences: preferences, updater: updater, helper: helper, keepAwake: keepAwake, shelf: shelf, clipboard: clipboard
     )
+    private lazy var welcomeWindow: WelcomeWindowController = {
+        let window = WelcomeWindowController(preferences: preferences, helper: helper, keepAwake: keepAwake)
+        window.onFinish = { [weak self] in self?.showSection(.system) }
+        return window
+    }()
     private var service: MonitorService?
     private var processMonitor: ProcessMonitor?
     private var history: BoundedHistory<Snapshot>
@@ -73,7 +85,16 @@ final class StatusController: NSObject, NSPopoverDelegate {
         keepAwake = KeepAwakeController(helper: helper)
         shelf = ShelfController(preferences: preferences)
         clipboard = ClipboardController(preferences: preferences)
+        timers = TimerController(preferences: preferences)
+        timerItem = TimerStatusItem(timers: timers)
         super.init()
+        timers.onAlert = { [weak self] _ in self?.showSection(.timer) }
+        timerItem.onClick = { [weak self] button in self?.timerItemClicked(button) }
+        notch.features.timers = timers
+        notch.makePreview = { [weak self] in self?.makeTimerPreview() }
+        timerCountSubscription = timers.$board.map(TimerController.ringCount).removeDuplicates().dropFirst().sink { [weak self] _ in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.timersChanged() } }
+        }
         clipboard.onAddToShelf = { [weak self] items, id in self?.shelf.add(items, to: id) }
         // The stash may be off, and then a copy has nowhere to go.
         clipboard.stashChoices = { [weak self] in
@@ -127,6 +148,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 self?.keepAwake.appWillTerminate()
                 self?.shelf.appWillTerminate()
                 self?.clipboard.stop()
+                self?.timers.appWillTerminate()
             }
         }
 
@@ -134,13 +156,15 @@ final class StatusController: NSObject, NSPopoverDelegate {
         syncFeatures()
         // A setting an earlier run left behind is turned off, or shown if someone else set it.
         keepAwake.refreshFromSystem()
-        Task { [weak self] in
-            try? await Task.sleep(for: .seconds(2))
-            self?.helper.askForApprovalIfNeeded()
-        }
-
-        if !preferences.setupCompleted {
-            settingsWindow.show()
+        if preferences.setupCompleted {
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(2))
+                self?.helper.askForApprovalIfNeeded()
+            }
+        } else {
+            // The welcome offers the helper itself, so the alert does not ask over it.
+            helper.skipAskingThisVersion()
+            welcomeWindow.show()
         }
     }
 
@@ -210,7 +234,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
             look: NotchLook(
                 background: preferences.notchBackground, iconStyle: preferences.notchIconStyle, iconSize: preferences.notchIconSize
             ),
-            opensOnHover: preferences.notchOpening == .hover,
+            opening: preferences.notchOpening,
             visibility: preferences.notchVisibility
         )
         guard !notch.isRunning else { return }
@@ -244,7 +268,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 shown, colored: preferences.coloredMenuBar, style: style, alert: nil,
                 monochrome: preferences.notchIconStyle == .monochrome
             ),
-            features: features, statuses: statuses, ears: preferences.notchEars,
+            features: features, statuses: statuses, controls: notchControls(snapshot), ears: preferences.notchEars,
             description: description(of: snapshot)
         )
     }
@@ -278,6 +302,13 @@ final class StatusController: NSObject, NSPopoverDelegate {
         if preferences.clipboardHistoryEnabled {
             features.append(NotchFeature(section: .clipboard, kind: .clipboard, value: ""))
         }
+        if preferences.timerEnabled {
+            let rings = timers.rings
+            features.append(NotchFeature(
+                section: .timer, kind: .timer(count: rings.count),
+                value: rings.map { "\($0.title) \($0.time)" }.joined(separator: ", ")
+            ))
+        }
         return features
     }
 
@@ -300,10 +331,31 @@ final class StatusController: NSObject, NSPopoverDelegate {
         return statuses
     }
 
+    /// The open island's buttons beside the notch: the fans' (for a Mac whose temperatures can be read)
+    /// and keep awake's, each while Settings offers it. They belong to this Mac, so they stay on every tab.
+    private func notchControls(_ snapshot: Snapshot) -> [NotchStatusInfo] {
+        var controls: [NotchStatusInfo] = []
+        if preferences.showsFanButton, snapshot.thermal != nil {
+            controls.append(NotchStatusInfo(
+                status: .manualFans, heat: heatAlert?.level, isActive: fans.mode.isManual,
+                title: L("Fans"), value: heatText ?? ""
+            ))
+        }
+        if preferences.showsKeepAwakeButton {
+            controls.append(NotchStatusInfo(
+                status: .keepAwake, isActive: keepAwake.isActive, title: KeepAwakeController.title,
+                value: keepAwake.isActive ? L("Mac kept awake") : L("Off")
+            ))
+        }
+        return controls
+    }
+
     /// Starts or stops the stash and the clipboard history to match Settings, and registers their shortcuts.
     private func syncFeatures() {
         shelf.sync()
         clipboard.sync()
+        timers.sync()
+        updateTimerItem()
         var shortcuts: [UInt32: KeyShortcut] = [:]
         if preferences.shelfEnabled {
             shortcuts[ShelfHotKeys.newShelf] = preferences.shelfShortcuts["new"]
@@ -634,7 +686,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
             popover.performClose(nil)
             return
         }
-        guard let button = statusItem.button else { return }
+        guard let button = popoverAnchor ?? statusItem.button else { return }
         let popover = NSPopover()
         popover.behavior = .transient
         popover.delegate = self
@@ -675,7 +727,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
 
     /// Follows the page's height as another tab is shown or a panel unfolds.
     private func fitPopover(toContentHeight height: CGFloat) {
-        guard let popover, popover.isShown, let button = statusItem.button, height > 0 else { return }
+        guard let popover, popover.isShown, let button = popoverAnchor ?? statusItem.button, height > 0 else { return }
         let size = popoverSize(forContentHeight: height, below: button)
         guard abs(size.height - popoverHeight) > 0.5 else { return }
         popoverHeight = size.height
@@ -744,6 +796,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 helper: helper,
                 shelf: shelf,
                 clipboard: clipboard,
+                timers: timers,
                 topRow: row ?? NotchRowModel(),
                 onSelect: { [weak self] in self?.select($0) },
                 onRetry: { [weak self] in self?.retryRemote() },
@@ -795,7 +848,13 @@ final class StatusController: NSObject, NSPopoverDelegate {
     }
 
     /// A click on a status glyph of the closed island: the System page with the glyph's panel unfolded.
+    /// On the open island, the controls' click: their panel on this Mac's page, or folded again.
     private func statusClicked(_ status: NotchStatus) {
+        if notch.isOpen, let model = viewModel, model.section == .system, model.selection == .thisMac, model.panel == status.panel {
+            model.panel = nil
+            return
+        }
+        viewModel?.selection = .thisMac
         showSection(.system, panel: status.panel)
     }
 
@@ -819,7 +878,43 @@ final class StatusController: NSObject, NSPopoverDelegate {
         popoverResize = nil
         popover?.contentViewController = nil
         popover = nil
+        popoverAnchor = nil
+        updateTimerItem()
         panelDidClose()
+    }
+
+    // MARK: Timers
+
+    /// Timers came or went: the island's item changes width, and the menu bar item may come or go.
+    private func timersChanged() {
+        refreshNotchFeatures()
+        updateTimerItem()
+        if TimerController.ringCount(timers.board) == 0 { notch.closePreview() }
+    }
+
+    /// The timers' menu bar item shows while Sysbar is in the menu bar and Settings asks for it.
+    /// While the popover hangs from it, the item stays until the popover closes.
+    private func updateTimerItem() {
+        let hasTimers = TimerController.ringCount(timers.board) > 0
+        let wanted = preferences.timerEnabled && preferences.sysbarPlacement == .menuBar
+            && preferences.timerMenuBar.isShown(hasTimers: hasTimers)
+        timerItem.setShown(wanted || (popoverAnchor != nil && popover?.isShown == true))
+    }
+
+    /// The panel on the Timers tab, hanging from the timers' item; a second click closes it.
+    private func timerItemClicked(_ button: NSStatusBarButton) {
+        if let popover, popover.isShown { return popover.performClose(nil) }
+        popoverAnchor = button
+        showSection(.timer)
+    }
+
+    /// What resting the pointer on the island shows when it previews: the timers, while there are any.
+    private func makeTimerPreview() -> NSViewController? {
+        guard preferences.timerEnabled, TimerController.ringCount(timers.board) > 0 else { return nil }
+        let controller = PanelHostingController(rootView: TimerPreview(timers: timers) { [weak self] in self?.showSection(.timer) })
+        controller.sizingOptions = [.preferredContentSize]
+        controller.onHeightChange = { [weak self] in self?.notch.previewSizeChanged() }
+        return controller
     }
 
     /// Stops what only an open panel needs.

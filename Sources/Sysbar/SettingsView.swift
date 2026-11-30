@@ -18,6 +18,7 @@ extension SettingsPage {
         case .keepAwake: L("Keep awake")
         case .shelf: Stash.title
         case .clipboard: L("Clipboard")
+        case .timer: L("Timers")
         case .general: L("General")
         case .about: L("About")
         }
@@ -35,6 +36,7 @@ extension SettingsPage {
         case .keepAwake: L("Keeps the Mac from sleeping, from the System page")
         case .shelf: L("Keeps files and copies close at hand")
         case .clipboard: L("Keeps what you copy, on this Mac only")
+        case .timer: L("Focus rounds, countdowns and a stopwatch, in their own tab")
         case .general: L("Where Sysbar lives, language, startup, updates and reset")
         case .about: L("What's new, help, privacy and data sources")
         }
@@ -53,6 +55,7 @@ extension SettingsPage {
         case .keepAwake: KeepAwakeController.hasLid ? "laptopcomputer" : "cup.and.saucer"
         case .shelf: Stash.symbol
         case .clipboard: "doc.on.clipboard"
+        case .timer: "timer"
         case .general: "gearshape"
         case .about: "info.circle"
         }
@@ -317,6 +320,7 @@ struct SettingsView: View {
         case .keepAwake: KeepAwakePage(preferences: preferences, keepAwake: keepAwake, helper: helper)
         case .shelf: ShelfPage(preferences: preferences, shelf: shelf)
         case .clipboard: ClipboardSettingsPage(preferences: preferences, clipboard: clipboard)
+        case .timer: TimerSettingsPage(preferences: preferences)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .about: AboutPage(updater: updater, preferences: preferences)
         }

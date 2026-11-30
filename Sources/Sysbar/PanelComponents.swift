@@ -135,3 +135,35 @@ struct PressScaleButtonStyle: ButtonStyle {
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
+
+/// A round button with a symbol, the panel's own: filled in `tint` for the main action, quiet
+/// otherwise. Its name shows as a tooltip and is read out.
+struct RoundIconButton: View {
+    let symbol: String
+    let title: String
+    /// Set for the main action, which is filled in it.
+    var tint: Color?
+    var side: CGFloat = 36
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: side * 0.36, weight: .semibold))
+                .foregroundStyle(tint == nil ? Color.primary : Color.white)
+                .frame(width: side, height: side)
+                .background(Circle().fill(fill))
+                .contentShape(Circle())
+        }
+        .buttonStyle(PressScaleButtonStyle(scale: 0.92))
+        .onHover { hovering = $0 }
+        .help(title)
+        .accessibilityLabel(title)
+    }
+
+    private var fill: Color {
+        guard let tint else { return Color.primary.opacity(hovering ? 0.16 : 0.10) }
+        return tint.opacity(hovering ? 1 : 0.9)
+    }
+}

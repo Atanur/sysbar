@@ -6,18 +6,18 @@ import Testing
 @Suite struct NotchEarLayoutTests {
     private let everything = Set(NotchItem.allCases)
 
-    @Test func theStandardLayoutHasTheReadoutsLeftAndTheTwoIconsRight() {
+    @Test func theStandardLayoutHasTheReadoutsLeftAndTheFeatureIconsRight() {
         let layout = NotchEarLayout.standard
         #expect(layout.left == [.system])
-        #expect(layout.right == [.stash, .clipboard])
+        #expect(layout.right == [.stash, .clipboard, .timer])
         #expect(layout.whenOpen.isEmpty)
-        #expect(layout.ears(available: everything, open: false) == (left: [.system], right: [.stash, .clipboard]))
+        #expect(layout.ears(available: everything, open: false) == (left: [.system], right: [.stash, .clipboard, .timer]))
     }
 
     @Test func duplicatesAreDroppedAndTheFirstPlaceWins() {
         let layout = NotchEarLayout(left: [.stash, .stash, .clipboard], right: [.clipboard, .stash])
         #expect(layout.left == [.stash, .clipboard, .system])
-        #expect(layout.right.isEmpty)
+        #expect(layout.right == [.timer])
         #expect(Set(layout.left + layout.right) == everything)
         #expect((layout.left + layout.right).count == everything.count)
     }
@@ -29,15 +29,15 @@ import Testing
     @Test func aMissingItemIsAppendedToItsDefaultEar() {
         let layout = NotchEarLayout(left: [.stash], right: [])
         #expect(layout.left == [.stash, .system])
-        #expect(layout.right == [.clipboard])
+        #expect(layout.right == [.clipboard, .timer])
     }
 
     @Test func movingAnItemAcrossKeepsEveryItemOnce() {
         let moved = NotchEarLayout.standard.moving(.stash, to: .left, at: 0)
         #expect(moved.left == [.stash, .system])
-        #expect(moved.right == [.clipboard])
+        #expect(moved.right == [.clipboard, .timer])
         let end = moved.moving(.stash, to: .right)
-        #expect(end.right == [.clipboard, .stash])
+        #expect(end.right == [.clipboard, .timer, .stash])
     }
 
     @Test func anEarMayBeLeftEmpty() {
@@ -48,24 +48,24 @@ import Testing
 
     @Test func shiftingStaysInsideTheEar() {
         let layout = NotchEarLayout.standard
-        #expect(layout.shifting(.clipboard, by: -1).right == [.clipboard, .stash])
+        #expect(layout.shifting(.clipboard, by: -1).right == [.clipboard, .stash, .timer])
         #expect(layout.shifting(.stash, by: -1) == layout)
-        #expect(layout.shifting(.clipboard, by: 1) == layout)
-        #expect(layout.shifting(.stash, by: 1).right == [.clipboard, .stash])
+        #expect(layout.shifting(.timer, by: 1) == layout)
+        #expect(layout.shifting(.stash, by: 1).right == [.clipboard, .stash, .timer])
     }
 
     @Test func droppingOneRowOnAnotherPutsItBeforeIt() {
         let layout = NotchEarLayout.standard
-        #expect(layout.moving(.clipboard, before: .stash).right == [.clipboard, .stash])
-        #expect(layout.moving(.system, before: .clipboard).right == [.stash, .system, .clipboard])
+        #expect(layout.moving(.clipboard, before: .stash).right == [.clipboard, .stash, .timer])
+        #expect(layout.moving(.system, before: .clipboard).right == [.stash, .system, .clipboard, .timer])
         #expect(layout.moving(.stash, before: .stash) == layout)
     }
 
     @Test func anItemShownOnlyWhenOpenLeavesTheClosedIsland() {
         let layout = NotchEarLayout.standard.setting(.clipboard, to: .whenOpen)
         #expect(layout.visibility(of: .clipboard) == .whenOpen)
-        #expect(layout.ears(available: everything, open: false).right == [.stash])
-        #expect(layout.ears(available: everything, open: true).right == [.stash, .clipboard])
+        #expect(layout.ears(available: everything, open: false).right == [.stash, .timer])
+        #expect(layout.ears(available: everything, open: true).right == [.stash, .clipboard, .timer])
         #expect(layout.setting(.clipboard, to: .always) == .standard)
     }
 
@@ -90,7 +90,7 @@ import Testing
         let newer = Data(#"{"left":["hologram","stash"],"right":["clipboard"],"whenOpen":["hologram","clipboard"]}"#.utf8)
         let read = try JSONDecoder().decode(NotchEarLayout.self, from: newer)
         #expect(read.left == [.stash, .system])
-        #expect(read.right == [.clipboard])
+        #expect(read.right == [.clipboard, .timer])
         #expect(read.whenOpen == [.clipboard])
     }
 
@@ -98,7 +98,7 @@ import Testing
         let stored = Data(#"{"left":["system","fan"],"right":["keepAwake","clipboard","stash"],"whenOpen":["fan","keepAwake","stash"]}"#.utf8)
         let read = try JSONDecoder().decode(NotchEarLayout.self, from: stored)
         #expect(read.left == [.system])
-        #expect(read.right == [.clipboard, .stash])
+        #expect(read.right == [.clipboard, .stash, .timer])
         #expect(read.whenOpen == [.stash])
     }
 

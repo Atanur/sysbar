@@ -29,7 +29,7 @@ import Testing
         #expect(Set(pages).count == pages.count)
         let expected: [SettingsPage] = [
             .thisMac, .device(first), .findDevices, .general, .menuBarReadouts, .menuBarAppearance, .notch,
-            .panel, .fans, .keepAwake, .shelf, .clipboard, .about,
+            .panel, .fans, .keepAwake, .shelf, .clipboard, .timer, .about,
         ]
         #expect(Set(pages) == Set(expected))
     }
@@ -49,9 +49,9 @@ import Testing
         #expect(!sidebar.contains(.findDevices))
     }
 
-    @Test func theClipboardHasItsOwnPageNextToTheStash() {
+    @Test func theClipboardAndTheTimersHaveTheirOwnPagesAfterTheStash() {
         let features = SettingsSection.features.pages(deviceIDs: [])
-        #expect(features == [.fans, .keepAwake, .shelf, .clipboard])
+        #expect(features == [.fans, .keepAwake, .shelf, .clipboard, .timer])
     }
 
     @Test func onlyTheMenuBarAndNotchPagesBelongToAPlacement() {

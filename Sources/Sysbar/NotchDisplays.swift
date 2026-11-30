@@ -22,6 +22,8 @@ final class NotchDisplays {
 
     /// Builds the panel's content each time an island opens, given that island's top row and the tab asked for.
     var makeContent: (NotchRowModel, PanelTarget?) -> NSViewController = { _, _ in NSViewController() }
+    /// Builds the preview resting the pointer shows, when the islands preview; nil with nothing to show.
+    var makePreview: () -> NSViewController? = { nil }
     var onClose: () -> Void = {}
     var onMenu: (NSView, NSPoint) -> Void = { _, _ in }
     var stashes: () -> [ShelfStash] = { [] }
@@ -33,7 +35,7 @@ final class NotchDisplays {
     private var running = false
     private var choice = NotchDisplayChoice.builtIn
     private var look = NotchLook()
-    private var opensOnHover = true
+    private var opening = NotchOpening.hover
     private var visibility = NotchIslandVisibility.always
     /// The displays showing something full screen, where the island hides until the pointer reaches it.
     private var fullScreen: Set<CGDirectDisplayID> = []
@@ -77,11 +79,11 @@ final class NotchDisplays {
     }
 
     /// Which displays show an island, and how every island looks and opens.
-    func configure(choice: NotchDisplayChoice, look: NotchLook, opensOnHover: Bool, visibility: NotchIslandVisibility) {
+    func configure(choice: NotchDisplayChoice, look: NotchLook, opening: NotchOpening, visibility: NotchIslandVisibility) {
         let displaysChanged = choice != self.choice
         self.choice = choice
         self.look = look
-        self.opensOnHover = opensOnHover
+        self.opening = opening
         self.visibility = visibility
         islands.values.forEach(apply)
         if displaysChanged, running { reconcile() }
@@ -90,12 +92,16 @@ final class NotchDisplays {
     }
 
     /// The readouts' bars, the features that are on, what the ears hold, and the text VoiceOver reads.
-    func update(left: NSImage?, features: [NotchFeature], statuses: [NotchStatusInfo], ears: NotchEarLayout, description: String) {
+    func update(
+        left: NSImage?, features: [NotchFeature], statuses: [NotchStatusInfo], controls: [NotchStatusInfo],
+        ears: NotchEarLayout, description: String
+    ) {
         self.left = left
         self.ears = ears
         self.description = description
         if self.features.features != features { self.features.features = features }
         if self.features.statuses != statuses { self.features.statuses = statuses }
+        if self.features.controls != controls { self.features.controls = controls }
         islands.values.forEach { $0.update(left: left, ears: ears, description: description) }
     }
 
@@ -135,6 +141,16 @@ final class NotchDisplays {
     /// The open panel's content wants another height: the island that is open follows it.
     func contentSizeChanged() {
         islands.values.forEach { $0.contentSizeChanged() }
+    }
+
+    /// Closes any island's preview, as when nothing is left to preview.
+    func closePreview() {
+        islands.values.forEach { $0.closePreview() }
+    }
+
+    /// The preview's content wants another height: the island showing it follows.
+    func previewSizeChanged() {
+        islands.values.forEach { $0.previewSizeChanged() }
     }
 
 
@@ -180,6 +196,7 @@ final class NotchDisplays {
     private func makeIsland(_ id: CGDirectDisplayID) -> NotchController {
         let island = NotchController(displayID: id, features: features)
         island.makeContent = { [weak self] row, section in self?.makeContent(row, section) ?? NSViewController() }
+        island.makePreview = { [weak self] in self?.makePreview() }
         island.onWillOpen = { [weak self, weak island] in
             self?.islands.values.filter { $0 !== island }.forEach { $0.close() }
         }
@@ -200,7 +217,7 @@ final class NotchDisplays {
 
     private func apply(_ island: NotchController) {
         island.look = look
-        island.opensOnHover = opensOnHover
+        island.opening = opening
         island.concealed = visibility.isConcealed(fullScreen: fullScreen.contains(island.displayID))
     }
 

@@ -9,6 +9,7 @@ extension Preferences {
         case .system: true
         case .stash: shelfEnabled
         case .clipboard: clipboardHistoryEnabled
+        case .timer: timerEnabled
         }
     }
 
@@ -23,6 +24,7 @@ extension NotchItem {
         case .system: ""
         case .stash: L("Stash is off")
         case .clipboard: L("Clipboard history is off")
+        case .timer: L("Timers are off")
         }
     }
 }

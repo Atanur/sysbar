@@ -101,6 +101,12 @@ final class HelperConnection: ObservableObject {
         if state == .needsApproval { openApprovalSettings() } else { install() }
     }
 
+    /// Keeps `askForApprovalIfNeeded` from asking until the next version, for when the user is offered
+    /// the helper another way.
+    func skipAskingThisVersion(defaults: UserDefaults = .standard) {
+        defaults.set(AppIdentity.versionText, forKey: Self.askedVersionKey)
+    }
+
     /// Removes and registers the helper again, for when macOS lists it but will not start it.
     func reinstall() async {
         connection?.invalidate()

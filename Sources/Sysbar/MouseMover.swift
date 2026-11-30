@@ -17,6 +17,9 @@ final class MouseMover {
     /// `kCGAnyInputEventType`: not `.null`, which means "the last null event" and never happens.
     private static let anyInputEvent = CGEventType(rawValue: 0xFFFF_FFFF)!
 
+    /// When the cursor was last moved for the user, so others can tell that input from theirs.
+    static private(set) var lastMoved: Date?
+
     private var task: Task<Void, Never>?
     /// How long the Mac must be left alone before the cursor moves.
     var wait: () -> Double = { MouseWander.idleSecondsBeforeMoving }
@@ -78,6 +81,7 @@ final class MouseMover {
     }
 
     private static func post(at point: CGPoint) {
+        lastMoved = Date()
         CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: point, mouseButton: .left)?
             .post(tap: .cghidEventTap)
     }

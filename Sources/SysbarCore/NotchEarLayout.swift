@@ -4,7 +4,7 @@ import Foundation
 /// feature icons. The raw value is the name the settings keep it under. A layout stored by a version
 /// that had Fans and Keep awake items loses them on reading: those are buttons of the System page now.
 public enum NotchItem: String, CaseIterable, Codable, Sendable {
-    case system, stash, clipboard
+    case system, stash, clipboard, timer
 
     /// Where the item sits until the user moves it: the readouts left of the notch, the icons right of it.
     public var defaultEar: NotchEar { self == .system ? .left : .right }
@@ -34,7 +34,7 @@ public struct NotchEarLayout: Equatable, Codable, Sendable {
     public private(set) var whenOpen: Set<NotchItem>
 
     /// The island as it was before the ears were configurable.
-    public static let standard = NotchEarLayout(left: [.system], right: [.stash, .clipboard])
+    public static let standard = NotchEarLayout(left: [.system], right: [.stash, .clipboard, .timer])
 
     /// Duplicates are dropped (the first place wins, the left ear's before the right's), and an item
     /// that is in neither ear is appended to its default one, so a layout is always complete.

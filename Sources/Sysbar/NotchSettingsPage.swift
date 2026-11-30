@@ -34,9 +34,9 @@ struct NotchSettingsPage: View {
                 }
             }
 
-            SettingsGroup(title: L("Behavior"), footer: L("With click, resting the pointer on the island does nothing; a click, or a feature's icon, opens it.") + " " + L("In full screen, the island hides until the pointer reaches it.")) {
-                SettingsRow(symbol: "cursorarrow.rays", title: L("Open on")) {
-                    segmented(L("Open on"), $preferences.notchOpening) { $0.title }
+            SettingsGroup(title: L("Behavior"), footer: L("A click, or a feature's icon, always opens the island. A preview grows it a little to show the running timers; with none running, resting the pointer does nothing.") + " " + L("In full screen, the island hides until the pointer reaches it.")) {
+                SettingsRow(symbol: "cursorarrow.rays", title: L("When the pointer rests on it")) {
+                    menu(L("When the pointer rests on it"), $preferences.notchOpening) { $0.title }
                 }
                 RowDivider()
                 SettingsRow(symbol: "eye", title: L("Show the island")) {
@@ -144,8 +144,9 @@ extension NotchIslandVisibility {
 extension NotchOpening {
     var title: String {
         switch self {
-        case .hover: L("Hover")
-        case .click: L("Click")
+        case .hover: L("Open the panel")
+        case .preview: L("Show a preview")
+        case .click: L("Nothing")
         }
     }
 }

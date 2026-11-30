@@ -69,9 +69,8 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    /// Closing the window ends the first-run welcome and returns the app to menu bar only.
+    /// Closing the window returns the app to menu bar only.
     func windowWillClose(_ notification: Notification) {
-        preferences.setupCompleted = true
         window?.contentViewController = nil
         window = nil
         NSApp.setActivationPolicy(.accessory)

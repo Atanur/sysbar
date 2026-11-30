@@ -86,10 +86,12 @@ public enum NotchIconSize: String, CaseIterable, Sendable {
     }
 }
 
-/// How the closed island opens.
+/// What resting the pointer on the closed island does. A click always opens it.
 public enum NotchOpening: String, CaseIterable, Sendable {
-    /// Resting the pointer on it.
+    /// Opens the panel.
     case hover
-    /// Only a click.
+    /// Grows the island a little to show what is running, such as the timers; the panel opens on a click.
+    case preview
+    /// Nothing: only a click opens it.
     case click
 }

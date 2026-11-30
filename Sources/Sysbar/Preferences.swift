@@ -59,6 +59,16 @@ final class Preferences: ObservableObject {
         static let keepAwakeMouseIdle = "keepAwakeMouseIdle"
         static let keepAwakeLowBattery = "keepAwakeLowBattery"
         static let heatWarning = "heatWarning"
+        static let timerEnabled = "timerEnabled"
+        static let timerPlan = "timerPlan"
+        static let timerAutoAdvance = "timerAutoAdvance"
+        static let timerPausesWhenAway = "timerPausesWhenAway"
+        static let timerAwayMinutes = "timerAwayMinutes"
+        static let timerAsksOnReturn = "timerAsksOnReturn"
+        static let timerFocusMode = "timerFocusMode"
+        static let timerSound = "timerSound"
+        static let timerMenuBar = "timerMenuBar"
+        static let timerKeepsAwake = "timerKeepsAwake"
         static let thisMacName = "thisMacName"
         static let searchesLocalNetwork = "searchesLocalNetwork"
         static let hiddenSuggestions = "hiddenSuggestions"
@@ -278,6 +288,46 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(heatWarning.rawValue, forKey: Key.heatWarning) }
     }
 
+    /// Timers: a pomodoro, countdowns and a stopwatch, with a tab of their own. Off until the user turns them on.
+    @Published var timerEnabled: Bool {
+        didSet { defaults.set(timerEnabled, forKey: Key.timerEnabled) }
+    }
+    /// How long focus and the breaks last, and how many rounds come before a long break.
+    @Published var timerPlan: FocusPlan {
+        didSet { if let data = try? JSONEncoder().encode(timerPlan) { defaults.set(data, forKey: Key.timerPlan) } }
+    }
+    /// The next part of the pomodoro starts by itself when one ends, instead of waiting for a click.
+    @Published var timerAutoAdvance: Bool {
+        didSet { defaults.set(timerAutoAdvance, forKey: Key.timerAutoAdvance) }
+    }
+    /// Focus and the stopwatch pause while nobody uses the Mac, after this many minutes, and whether
+    /// coming back asks what to do with the time away.
+    @Published var timerPausesWhenAway: Bool {
+        didSet { defaults.set(timerPausesWhenAway, forKey: Key.timerPausesWhenAway) }
+    }
+    @Published var timerAwayMinutes: Int {
+        didSet { defaults.set(timerAwayMinutes, forKey: Key.timerAwayMinutes) }
+    }
+    @Published var timerAsksOnReturn: Bool {
+        didSet { defaults.set(timerAsksOnReturn, forKey: Key.timerAsksOnReturn) }
+    }
+    /// A macOS Focus is turned on for focus rounds, through the user's shortcuts.
+    @Published var timerFocusMode: Bool {
+        didSet { defaults.set(timerFocusMode, forKey: Key.timerFocusMode) }
+    }
+    /// The system sound played when a timer ends; empty plays none.
+    @Published var timerSound: String {
+        didSet { defaults.set(timerSound, forKey: Key.timerSound) }
+    }
+    /// When the timers have an item of their own in the menu bar, with Sysbar there.
+    @Published var timerMenuBar: TimerMenuBarItem {
+        didSet { defaults.set(timerMenuBar.rawValue, forKey: Key.timerMenuBar) }
+    }
+    /// The Mac does not go to sleep on its own while a timer runs.
+    @Published var timerKeepsAwake: Bool {
+        didSet { defaults.set(timerKeepsAwake, forKey: Key.timerKeepsAwake) }
+    }
+
     /// The name the user gave this Mac; empty shows "This Mac". See `thisMacTitle`.
     @Published var thisMacName: String {
         didSet {
@@ -362,6 +412,16 @@ final class Preferences: ObservableObject {
         keepAwakeMouseIdle = MouseWander.normalizedIdle(defaults.object(forKey: Key.keepAwakeMouseIdle) as? Double)
         keepAwakeLowBattery = KeepAwakePolicy.normalizedLowBattery(defaults.object(forKey: Key.keepAwakeLowBattery) as? Int)
         heatWarning = HeatWarning.normalized(defaults.string(forKey: Key.heatWarning))
+        timerEnabled = defaults.bool(forKey: Key.timerEnabled)
+        timerPlan = defaults.data(forKey: Key.timerPlan).flatMap { try? JSONDecoder().decode(FocusPlan.self, from: $0) } ?? .standard
+        timerAutoAdvance = defaults.bool(forKey: Key.timerAutoAdvance)
+        timerPausesWhenAway = defaults.object(forKey: Key.timerPausesWhenAway) as? Bool ?? true
+        timerAwayMinutes = TimerAwayPolicy.normalizedMinutes(defaults.object(forKey: Key.timerAwayMinutes) as? Int)
+        timerAsksOnReturn = defaults.object(forKey: Key.timerAsksOnReturn) as? Bool ?? true
+        timerFocusMode = defaults.bool(forKey: Key.timerFocusMode)
+        timerSound = defaults.string(forKey: Key.timerSound) ?? TimerSound.standard
+        timerMenuBar = defaults.string(forKey: Key.timerMenuBar).flatMap(TimerMenuBarItem.init(rawValue:)) ?? .whileRunning
+        timerKeepsAwake = defaults.bool(forKey: Key.timerKeepsAwake)
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
@@ -474,6 +534,16 @@ final class Preferences: ObservableObject {
         keepAwakeMouseIdle = MouseWander.idleSecondsBeforeMoving
         keepAwakeLowBattery = KeepAwakePolicy.lowBatteryPercent
         heatWarning = .standard
+        timerEnabled = false
+        timerPlan = .standard
+        timerAutoAdvance = false
+        timerPausesWhenAway = true
+        timerAwayMinutes = TimerAwayPolicy.defaultMinutes
+        timerAsksOnReturn = true
+        timerFocusMode = false
+        timerSound = TimerSound.standard
+        timerMenuBar = .whileRunning
+        timerKeepsAwake = false
         if !keepingDevices {
             thisMacName = ""
             searchesLocalNetwork = false

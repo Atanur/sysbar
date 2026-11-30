@@ -10,13 +10,16 @@ struct StashTab: View {
     let shelf: ShelfController
     @ObservedObject private var tab: StashTabState
     let stash: ShelfStash
+    /// A full-width row of the wide panel's rail, rather than a capsule of the tab bar.
+    let isRow: Bool
     @State private var draft = ""
     @State private var dropTargeted = false
     @FocusState private var editing: Bool
 
-    init(shelf: ShelfController, stash: ShelfStash) {
+    init(shelf: ShelfController, stash: ShelfStash, isRow: Bool = false) {
         self.shelf = shelf
         self.stash = stash
+        self.isRow = isRow
         _tab = ObservedObject(wrappedValue: shelf.tab)
     }
 
@@ -32,19 +35,16 @@ struct StashTab: View {
                     .focused($editing)
                     .onSubmit { finishRenaming(keepingEdit: true) }
                     .onExitCommand { shelf.renamingID = nil }
-                    .frame(minWidth: 60, maxWidth: 140)
+                    .frame(minWidth: 60, maxWidth: isRow ? .infinity : 140)
                     .accessibilityLabel(L("Name"))
             } else {
                 Text(stash.displayName).lineLimit(1).truncationMode(.tail)
+                if isRow { Spacer(minLength: 4) }
                 Text("\(stash.items.count)").font(.caption).foregroundStyle(.secondary).monospacedDigit()
             }
         }
         .font(.callout.weight(isSelected ? .semibold : .regular))
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
-        .background(shape.fill(Color.primary.opacity(dropTargeted ? 0.16 : isSelected ? 0.10 : 0.0001)))
-        .overlay(shape.strokeBorder(Color.primary.opacity(dropTargeted ? 0.45 : 0), lineWidth: 1))
-        .contentShape(shape)
+        .modifier(StashTabShape(isRow: isRow, isSelected: isSelected, dropTargeted: dropTargeted, tint: stash.tint))
         .onTapGesture(count: 2) { beginRenaming() }
         // Simultaneous, so a click selects at once instead of waiting out the double-click interval.
         .simultaneousGesture(TapGesture().onEnded { shelf.select(stash.id) })
@@ -89,8 +89,6 @@ struct StashTab: View {
         }
     }
 
-    private var shape: Capsule { Capsule() }
-
     @ViewBuilder
     private var menu: some View {
         if !stash.isMain { Button(L("Rename")) { beginRenaming() } }
@@ -131,6 +129,27 @@ struct StashTab: View {
             NSSound.beep()
         } else {
             shelf.renamingID = nil
+        }
+    }
+}
+
+/// A stash tab's look: a capsule on the tab bar, or a row tinted in the stash's colour on the rail.
+private struct StashTabShape: ViewModifier {
+    let isRow: Bool
+    let isSelected: Bool
+    let dropTargeted: Bool
+    let tint: Color
+
+    func body(content: Content) -> some View {
+        if isRow {
+            content.railRow(selected: isSelected && !dropTargeted, tint: tint, highlighted: dropTargeted)
+        } else {
+            content
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(Capsule().fill(Color.primary.opacity(dropTargeted ? 0.16 : isSelected ? 0.10 : 0.0001)))
+                .overlay(Capsule().strokeBorder(Color.primary.opacity(dropTargeted ? 0.45 : 0), lineWidth: 1))
+                .contentShape(Capsule())
         }
     }
 }

@@ -3,7 +3,7 @@ import SysbarCore
 import SwiftUI
 
 /// Settings for the app itself: where it lives, its language, starting at login, updates, and going
-/// back to the defaults. On the first run it opens with a welcome, as the first page of the window.
+/// back to the defaults.
 struct GeneralSettingsPage: View {
     @ObservedObject var preferences: Preferences
     let updater: UpdateChecker
@@ -15,9 +15,7 @@ struct GeneralSettingsPage: View {
     private let launchLanguage = AppLanguage.current
 
     var body: some View {
-        SettingsPageScaffold(page: .general, animating: AnyHashable(preferences.setupCompleted)) {
-            if !preferences.setupCompleted { welcome }
-
+        SettingsPageScaffold(page: .general) {
             SettingsGroup(title: L("Location"), footer: Self.placementFooter) {
                 SettingsRow(symbol: Self.hasNotch ? "macbook" : "menubar.rectangle", title: L("Show Sysbar in")) {
                     Picker(L("Show Sysbar in"), selection: $preferences.sysbarPlacement) {
@@ -71,23 +69,6 @@ struct GeneralSettingsPage: View {
                 Text(L("Menu bar, notch, panel, sampling and update settings go back to their defaults."))
             }
         }
-    }
-
-    private var welcome: some View {
-        HStack(alignment: .top, spacing: 14) {
-            IconTile(symbol: "hand.wave.fill", size: 36)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(L("Welcome to Sysbar")).font(.headline)
-                Text(L("Sysbar uses very few resources. Choose below whether it lives in the menu bar or around the notch, and what appears where on the pages at the left."))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Button(L("Get started")) { preferences.setupCompleted = true }
-                    .buttonStyle(.borderedProminent)
-                    .padding(.top, 4)
-            }
-        }
-        .padding(16)
-        .settingsCard()
     }
 
     private static var hasNotch: Bool { NSScreen.screens.contains { $0.safeAreaInsets.top > 0 } }

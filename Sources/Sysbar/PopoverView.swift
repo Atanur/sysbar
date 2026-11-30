@@ -31,13 +31,14 @@ final class PopoverViewModel: ObservableObject {
 /// System page, which unfold a panel under its top row.
 @MainActor
 enum PopoverSection: CaseIterable {
-    case system, stash, clipboard
+    case system, stash, clipboard, timer
 
     var title: String {
         switch self {
         case .system: L("System")
         case .stash: Stash.title
         case .clipboard: L("Clipboard")
+        case .timer: L("Timers")
         }
     }
 
@@ -46,6 +47,7 @@ enum PopoverSection: CaseIterable {
         case .system: "gauge.with.dots.needle.33percent"
         case .stash: Stash.symbol
         case .clipboard: "doc.on.clipboard"
+        case .timer: "timer"
         }
     }
 }
@@ -102,6 +104,7 @@ struct PopoverView: View {
     @ObservedObject var helper: HelperConnection
     @ObservedObject var shelf: ShelfController
     let clipboard: ClipboardController
+    let timers: TimerController
     /// The island's strip, whose icon size the settings button shares; used while `isWide`.
     @ObservedObject var topRow: NotchRowModel
     let onSelect: (DeviceSelection) -> Void
@@ -154,6 +157,7 @@ struct PopoverView: View {
         case .system: systemContent
         case .stash: StashPage(shelf: shelf, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
         case .clipboard: ClipboardPage(clipboard: clipboard, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
+        case .timer: TimerPage(timers: timers, preferences: preferences, isWide: isWide)
         }
     }
 
@@ -173,12 +177,13 @@ struct PopoverView: View {
         }
     }
 
-    /// The tabs on offer: the System page, the stash while it is on, and the clipboard while its
-    /// history is on.
+    /// The tabs on offer: the System page, the stash while it is on, the clipboard while its history
+    /// is on, and the timers while they are on.
     private var sections: [PopoverSection] {
         var sections: [PopoverSection] = [.system]
         if preferences.shelfEnabled { sections.append(.stash) }
         if preferences.clipboardHistoryEnabled { sections.append(.clipboard) }
+        if preferences.timerEnabled { sections.append(.timer) }
         return sections
     }
 
@@ -216,9 +221,9 @@ struct PopoverView: View {
     /// on another page the name of the tab and Settings.
     private var wideHeader: some View {
         HStack(spacing: 8) {
+            // This Mac's fan and keep-awake buttons are beside the notch, in the strip above.
             if shownSection == .system {
                 machineTabs
-                controlButtons
             } else {
                 Text(shownSection.title).font(.callout.weight(.semibold)).foregroundStyle(.secondary)
                     .padding(.horizontal, 10)
@@ -271,7 +276,7 @@ struct PopoverView: View {
     private var settingsButton: some View {
         // Under the notch it is as big as an ear's icon; in the menu bar's popover it is a plain button.
         let side: CGFloat? = isWide ? topRow.iconSide : nil
-        return Button { onSettings(nil) } label: {
+        return Button { onSettings(settingsPage) } label: {
             Image(systemName: "gearshape")
                 .font(side.map { Font.system(size: $0 * 0.55) } ?? .body)
                 .frame(width: side, height: side)
@@ -281,6 +286,18 @@ struct PopoverView: View {
         .foregroundStyle(isWide ? Color.primary : Color.secondary)
         .help(L("Settings"))
         .accessibilityLabel(L("Settings"))
+    }
+
+    /// The settings of what the panel shows: the device's or this Mac's, or the tab's feature.
+    private var settingsPage: SettingsPage {
+        switch shownSection {
+        case .system:
+            if case .remote(let id) = model.selection { return .device(id) }
+            return .thisMac
+        case .stash: return .shelf
+        case .clipboard: return .clipboard
+        case .timer: return .timer
+        }
     }
 
     @ViewBuilder

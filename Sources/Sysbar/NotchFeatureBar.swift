@@ -7,6 +7,8 @@ struct NotchFeature: Equatable {
     enum Kind: Equatable {
         case stash(items: Int)
         case clipboard
+        /// How many timers there are; each is a ring while closed.
+        case timer(count: Int)
     }
 
     let section: PopoverSection
@@ -23,11 +25,12 @@ extension PopoverSection {
         case .system: .system
         case .stash: .stash
         case .clipboard: .clipboard
+        case .timer: .timer
         }
     }
 
     /// The tabs that have an icon of their own in an ear; the System tab has the readouts.
-    static let notchFeatures: [PopoverSection] = [.stash, .clipboard]
+    static let notchFeatures: [PopoverSection] = [.stash, .clipboard, .timer]
 }
 
 extension NotchItem {
@@ -37,6 +40,7 @@ extension NotchItem {
         case .system: .system
         case .stash: .stash
         case .clipboard: .clipboard
+        case .timer: .timer
         }
     }
 }
@@ -51,6 +55,8 @@ struct NotchStatusInfo: Equatable {
     let status: NotchStatus
     /// The warning level, for the heat glyph.
     var heat: LoadLevel?
+    /// On, for a control of the open island: fans set by hand, or the Mac kept awake.
+    var isActive = true
     /// The panel the glyph opens, named for VoiceOver and the tooltip.
     let title: String
     let value: String
@@ -63,8 +69,12 @@ final class NotchFeatureModel: ObservableObject {
     @Published var features: [NotchFeature] = []
     /// The signals that apply now, which the closed island shows in its right ear.
     @Published var statuses: [NotchStatusInfo] = []
+    /// The fans' and keep awake's buttons, this Mac's own, which the open island shows beside the notch.
+    @Published var controls: [NotchStatusInfo] = []
     /// The tab the open island shows, marked on its item.
     @Published var active: PopoverSection?
+    /// The timers, whose rings the timers' item shows while there are any.
+    var timers: TimerController?
     var onSelect: (PopoverSection) -> Void = { _ in }
     var onStatus: (NotchStatus) -> Void = { _ in }
 }
@@ -98,7 +108,7 @@ struct NotchItemView: View {
     private var feature: NotchFeature? { model.features.first { $0.section == section } }
     private var statusInfo: NotchStatusInfo? {
         guard case .status(let status) = style.slot else { return nil }
-        return model.statuses.first { $0.status == status }
+        return (style.open ? model.controls : model.statuses).first { $0.status == status }
     }
 
     var body: some View {
@@ -123,7 +133,7 @@ struct NotchItemView: View {
     private func statusButton(_ status: NotchStatus) -> some View {
         let info = statusInfo
         return Button { model.onStatus(status) } label: {
-            statusGlyph(status, heat: info?.heat)
+            statusGlyph(status, heat: info?.heat, isActive: info?.isActive ?? true)
                 .scaleEffect(style.scale)
                 .frame(width: side, height: side)
                 .contentShape(Circle())
@@ -132,24 +142,29 @@ struct NotchItemView: View {
         .help([info?.title, info?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
         .accessibilityLabel(info?.title ?? "")
         .accessibilityValue(info?.value ?? "")
-        .accessibilityHint(L("Opens the System page"))
+        .accessibilityHint(style.open ? "" : L("Opens the System page"))
     }
 
     @ViewBuilder
-    private func statusGlyph(_ status: NotchStatus, heat: LoadLevel?) -> some View {
+    private func statusGlyph(_ status: NotchStatus, heat: LoadLevel?, isActive: Bool) -> some View {
         switch status {
         case .heat:
             Image(systemName: "thermometer.high")
                 .font(.callout)
                 .foregroundStyle(heat?.color ?? LoadLevel.high.color)
         case .manualFans:
-            Image(systemName: "fan.fill")
+            // The open island's fan button takes the heat's colour while it warns.
+            Image(systemName: isActive ? "fan.fill" : "fan")
                 .font(.callout)
-                .foregroundStyle(style.monochrome ? AnyShapeStyle(.primary) : AnyShapeStyle(.tint))
+                .foregroundStyle(heat.map { AnyShapeStyle($0.color) } ?? glyphInk(isActive))
         case .keepAwake:
-            KeepAwakeIcon(isKeptAwake: true)
-                .foregroundStyle(style.monochrome ? AnyShapeStyle(.primary) : AnyShapeStyle(.tint))
+            KeepAwakeIcon(isKeptAwake: isActive)
+                .foregroundStyle(glyphInk(isActive))
         }
+    }
+
+    private func glyphInk(_ isActive: Bool) -> AnyShapeStyle {
+        isActive && !style.monochrome ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary)
     }
 
     /// Closed, the readouts are the one button for the island; open, the button for the System tab.
@@ -171,6 +186,11 @@ struct NotchItemView: View {
                 .foregroundStyle(.primary)
                 .padding(.horizontal, NotchGeometry.highlightPadding)
                 .frame(height: max(side, image.size.height * style.scale))
+                .background(Capsule().fill(fill))
+                .contentShape(Capsule())
+        } else if style.item == .timer, case .timer(let count)? = feature?.kind, count > 0, let timers = model.timers {
+            TimerRingsView(timers: timers, side: side, monochrome: style.monochrome)
+                .frame(width: TimerRings.width(count: count, side: side), height: side)
                 .background(Capsule().fill(fill))
                 .contentShape(Capsule())
         } else {
