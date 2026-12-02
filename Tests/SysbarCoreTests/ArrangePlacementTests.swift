@@ -63,6 +63,33 @@ import Testing
     }
 }
 
+@Suite struct ArrangeTransitionTests {
+    private let start = CGRect(x: -400, y: 80, width: 400, height: 200)
+    private let target = CGRect(x: 400, y: -80, width: 800, height: 600)
+
+    @Test func startsAndLandsAtTheExactFrames() {
+        let slide = ArrangeTransition(from: start, to: target)
+        #expect(slide.frame(at: -0.1) == start)
+        #expect(slide.frame(at: 0) == start)
+        #expect(slide.frame(at: 1) == target)
+        #expect(slide.frame(at: 1.1) == target)
+    }
+
+    @Test func movesAndResizesTogetherThenSlowsDown() {
+        let slide = ArrangeTransition(from: start, to: target)
+        let halfway = slide.frame(at: 0.5)
+        #expect(halfway == CGRect(x: 300, y: -60, width: 750, height: 550))
+        #expect(slide.frame(at: 0.75).minX > halfway.minX)
+        #expect(slide.frame(at: 0.75).maxY < target.maxY)
+    }
+
+    @Test func movingWithoutResizingKeepsTheWindowSize() {
+        let destination = start.offsetBy(dx: 200, dy: -100)
+        let slide = ArrangeTransition(from: start, to: destination)
+        #expect(slide.frame(at: 0.5).size == start.size)
+    }
+}
+
 @Suite struct ArrangeModifiersTests {
     private let control: UInt = 1 << 18, option: UInt = 1 << 19, command: UInt = 1 << 20, shift: UInt = 1 << 17
 

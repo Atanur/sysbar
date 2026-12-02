@@ -155,6 +155,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 self?.clipboard.stop()
                 self?.timers.appWillTerminate()
                 self?.switcher.appWillTerminate()
+                self?.arranger.appWillTerminate()
             }
         }
 
