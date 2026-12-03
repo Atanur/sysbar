@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Verberg Sysbar";
 "Show All" = "Toon alles";
 "Zoom" = "Zoom";
+
+"All windows" = "Alle vensters";
+"Cascade Windows" = "Vensters trapsgewijs";
+"Gap" = "Tussenruimte";
+"Hidden apps" = "Verborgen apps";
+"Layouts" = "Indelingen";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "Afbeeldingen van vensters vereisen de toestemming Schermopname; ze worden gemaakt als de Wisselaar opent en verlaten deze Mac nooit.";
+"Puts the windows back where they were saved when the same displays are connected." = "Zet de vensters terug waar ze bewaard zijn als dezelfde schermen weer worden aangesloten.";
+"Restore Layout" = "Indeling herstellen";
+"Restore when displays change" = "Herstellen als schermen veranderen";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "Ruimte rond en tussen geschikte vensters. 0 vult het scherm van rand tot rand.";
+"Save Layout" = "Indeling bewaren";
+"Save where every window is, and put them back" = "Bewaren waar elk venster staat en ze terugzetten";
+"Screen Recording" = "Schermopname";
+"Show a picture of each window instead of only its app's icon." = "Toon een afbeelding van elk venster in plaats van alleen het symbool van de app.";
+"Spacing" = "Tussenruimte";
+"These apps and their windows are left out of the Switcher." = "Deze apps en hun vensters worden niet in de Wisselaar getoond.";
+"Tile All Windows" = "Alle vensters naast elkaar";
+"Tile, columns, rows and cascade" = "Naast elkaar, kolommen, rijen en trapsgewijs";
+"Window previews" = "Venstervoorvertoningen";
+"Windows" = "Vensters";
+"Windows in Columns" = "Vensters in kolommen";
+"Windows in Rows" = "Vensters in rijen";

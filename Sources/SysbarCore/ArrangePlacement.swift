@@ -8,10 +8,13 @@ public enum ArrangePlacement: String, CaseIterable, Sendable {
     case firstThird, centerThird, lastThird, firstTwoThirds, lastTwoThirds
     case maximize, center, restore
     case previousDisplay, nextDisplay
+    /// These arrange every window on the front window's screen, not just the front one.
+    case tileGrid, tileColumns, tileRows, cascade
+    case saveLayout, restoreLayout
 
     /// The groups the settings show them in, in order; each can be turned off as a whole.
     public enum Group: String, CaseIterable, Sendable {
-        case halves, quarters, thirds, whole, displays
+        case halves, quarters, thirds, whole, displays, tiling, layouts
     }
 
     public var group: Group {
@@ -21,6 +24,8 @@ public enum ArrangePlacement: String, CaseIterable, Sendable {
         case .firstThird, .centerThird, .lastThird, .firstTwoThirds, .lastTwoThirds: .thirds
         case .maximize, .center, .restore: .whole
         case .previousDisplay, .nextDisplay: .displays
+        case .tileGrid, .tileColumns, .tileRows, .cascade: .tiling
+        case .saveLayout, .restoreLayout: .layouts
         }
     }
 
@@ -46,6 +51,12 @@ public enum ArrangePlacement: String, CaseIterable, Sendable {
         case .restore: (51, "⌫")
         case .previousDisplay: (123, "←")
         case .nextDisplay: (124, "→")
+        case .tileGrid: (0, "A")
+        case .tileColumns: (9, "V")
+        case .tileRows: (4, "H")
+        case .cascade: (16, "Y")
+        case .saveLayout: (1, "S")
+        case .restoreLayout: (37, "L")
         }
         let modifiers = group == .displays ? base.flags | base.displayExtra : base.flags
         return KeyShortcut(keyCode: code, modifiers: modifiers, key: key)
@@ -56,15 +67,22 @@ public enum ArrangePlacement: String, CaseIterable, Sendable {
     /// How close a window has to be to a place to count as already there.
     static let tolerance: CGFloat = 2
 
-    /// Where the window at `window` goes in `visible`; nil for restoring and the displays, which
+    /// Where the window at `window` goes in `visible`, `gap` points from the screen's edges and from
+    /// the windows beside it; nil for restoring, the displays and the placements of every window, which
     /// depend on more than the screen. A half pressed again while the window is already there takes the
     /// next share in `cycle`.
-    public func frame(for window: CGRect, in visible: CGRect) -> CGRect? {
+    public func frame(for window: CGRect, in visible: CGRect, gap: CGFloat = 0) -> CGRect? {
+        guard let frame = bareFrame(for: window, in: visible, gap: gap) else { return nil }
+        return self == .center ? frame : ArrangeGap.apply(gap, to: frame, in: visible)
+    }
+
+    private func bareFrame(for window: CGRect, in visible: CGRect, gap: CGFloat) -> CGRect? {
         switch self {
         case .leftHalf, .rightHalf, .topHalf, .bottomHalf:
-            let shares = Self.cycle.map { side(share: $0, in: visible) }
+            let shares = Self.cycle.map { ArrangeGap.apply(gap, to: side(share: $0, in: visible), in: visible) }
+            // The match is made with the gaps, as the window was put there with them; the share goes back without.
             let current = shares.firstIndex { Self.matches(window, $0) }
-            return shares[current.map { ($0 + 1) % shares.count } ?? 0]
+            return side(share: Self.cycle[current.map { ($0 + 1) % shares.count } ?? 0], in: visible)
         case .topLeft: return quarter(left: true, top: true, in: visible)
         case .topRight: return quarter(left: false, top: true, in: visible)
         case .bottomLeft: return quarter(left: true, top: false, in: visible)
@@ -80,7 +98,8 @@ public enum ArrangePlacement: String, CaseIterable, Sendable {
             return Self.rounded(CGRect(
                 x: visible.midX - size.width / 2, y: visible.midY - size.height / 2, width: size.width, height: size.height
             ))
-        case .restore, .previousDisplay, .nextDisplay: return nil
+        case .restore, .previousDisplay, .nextDisplay, .tileGrid, .tileColumns, .tileRows, .cascade,
+             .saveLayout, .restoreLayout: return nil
         }
     }
 
@@ -140,13 +159,13 @@ public enum ArrangePlacement: String, CaseIterable, Sendable {
         return rounded(CGRect(x: visible.minX, y: visible.maxY - CGFloat(start) * third - height, width: visible.width, height: height))
     }
 
-    private static func matches(_ lhs: CGRect, _ rhs: CGRect) -> Bool {
+    static func matches(_ lhs: CGRect, _ rhs: CGRect) -> Bool {
         abs(lhs.minX - rhs.minX) <= tolerance && abs(lhs.minY - rhs.minY) <= tolerance
             && abs(lhs.width - rhs.width) <= tolerance && abs(lhs.height - rhs.height) <= tolerance
     }
 
     /// Whole points, so two windows side by side neither overlap nor leave a hairline between them.
-    private static func rounded(_ rect: CGRect) -> CGRect {
+    static func rounded(_ rect: CGRect) -> CGRect {
         CGRect(x: rect.minX.rounded(), y: rect.minY.rounded(), width: rect.width.rounded(), height: rect.height.rounded())
     }
 }

@@ -3,6 +3,15 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.8.3 — 2026-12-03
+
+- Arrange can leave a gap around windows: set it in Settings › Arrange, and maximize, halves, quarters and thirds keep that much room from the screen's edges and between windows side by side.
+- Arrange lays out every window on the screen at once: tiled in a grid, in columns, in rows, or cascaded, with ⌃⌥A, ⌃⌥V, ⌃⌥H and ⌃⌥Y.
+- Arrange saves where every window is with ⌃⌥S and puts them back with ⌃⌥L, one layout for each set of displays. It can also put them back by itself when the same displays are connected again.
+- The Switcher can show a picture of each window instead of only its app's icon. Turn on Window previews in Settings › Switcher; it needs the Screen Recording permission, and the pictures never leave this Mac.
+- Apps can be left out of the Switcher, Finder for example, in Settings › Switcher › Hidden apps. Adding an app to this list, or to the Stash's and the clipboard's, now offers the apps that are open.
+- Escape closes the Switcher while ⌘ is still held; before, it only worked once ⌘ was let go, which also switched.
+
 ## 0.8.2 — 2026-12-03
 
 - Arrange slides the window into place instead of jumping: moving and resizing together in a quarter of a second, and picking up from where it is going when a shortcut is pressed again. With Reduce Motion on, the window still lands at once. Thanks to Barış İnan.

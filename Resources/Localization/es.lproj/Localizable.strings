@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Ocultar Sysbar";
 "Show All" = "Mostrar todo";
 "Zoom" = "Zoom";
+
+"All windows" = "Todas las ventanas";
+"Cascade Windows" = "Ventanas en cascada";
+"Gap" = "Separación";
+"Hidden apps" = "Apps ocultas";
+"Layouts" = "Disposiciones";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "Las imágenes de las ventanas necesitan el permiso de Grabación de pantalla; se toman al abrir el Selector y nunca salen de este Mac.";
+"Puts the windows back where they were saved when the same displays are connected." = "Devuelve las ventanas a donde se guardaron cuando se conectan las mismas pantallas.";
+"Restore Layout" = "Restaurar disposición";
+"Restore when displays change" = "Restaurar al cambiar las pantallas";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "Espacio alrededor de las ventanas organizadas y entre ellas. 0 llena la pantalla de borde a borde.";
+"Save Layout" = "Guardar disposición";
+"Save where every window is, and put them back" = "Guardar dónde está cada ventana y devolverlas";
+"Screen Recording" = "Grabación de pantalla";
+"Show a picture of each window instead of only its app's icon." = "Mostrar una imagen de cada ventana en lugar de solo el icono de su app.";
+"Spacing" = "Espaciado";
+"These apps and their windows are left out of the Switcher." = "Estas apps y sus ventanas no aparecen en el Selector.";
+"Tile All Windows" = "Mosaico de todas las ventanas";
+"Tile, columns, rows and cascade" = "Mosaico, columnas, filas y cascada";
+"Window previews" = "Vista previa de ventanas";
+"Windows" = "Ventanas";
+"Windows in Columns" = "Ventanas en columnas";
+"Windows in Rows" = "Ventanas en filas";

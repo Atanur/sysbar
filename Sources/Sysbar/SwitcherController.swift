@@ -18,6 +18,7 @@ final class SwitcherController {
     private static let releaseCheck: TimeInterval = 0.016
     /// The longest a quick switch waits for the first look at the windows before using the last one.
     private static let commitWait: Duration = .milliseconds(400)
+    private static let escapeKey: CGKeyCode = 53
     /// Remembers across launches that Sysbar turned the system's ⌘Tab off, so it can be turned back on.
     static let ownsCommandTabKey = "switcherOwnsCommandTab"
 
@@ -25,6 +26,7 @@ final class SwitcherController {
     private let inventory = WindowInventory()
     private let recency = WindowRecency()
     private let model = SwitcherModel()
+    private let previews = WindowPreviews()
     private lazy var panel = SwitcherPanel(
         model: model,
         onHover: { [weak self] in self?.hovered($0) },
@@ -145,6 +147,8 @@ final class SwitcherController {
         recency.watchApps()
         recency.noteFront()
         model.needsPermission = !AXIsProcessTrusted()
+        model.showsPreviews = preferences.switcherPreviews && WindowPreviews.isAllowed
+        model.previews = previews.images
         model.start(arranged(lastList.items + ownItems()), backward: backward)
         elements = lastList.elements
         inventory.scan(apps()) { [weak self] list in self?.received(list) }
@@ -166,7 +170,18 @@ final class SwitcherController {
     }
 
     private func arranged(_ items: [SwitcherItem]) -> [SwitcherItem] {
-        SwitcherOrder.arranged(SwitcherOrder.withoutIdle(items, alwaysRunning: Self.alwaysRunning()), recent: recency.windows)
+        let hidden = hiddenApps()
+        let shown = SwitcherOrder.withoutIdle(items, alwaysRunning: Self.alwaysRunning()).filter { !hidden.contains($0.pid) }
+        return SwitcherOrder.arranged(shown, recent: recency.windows)
+    }
+
+    /// The running apps Settings leaves out of the switcher.
+    private func hiddenApps() -> Set<pid_t> {
+        let identifiers = Set(preferences.switcherHiddenApps)
+        guard !identifiers.isEmpty else { return [] }
+        return Set(NSWorkspace.shared.runningApplications
+            .filter { $0.bundleIdentifier.map(identifiers.contains) ?? false }
+            .map(\.processIdentifier))
     }
 
     /// Finder draws the desktop and is never meant to be quit, so it is offered only for its windows.
@@ -183,6 +198,14 @@ final class SwitcherController {
         elements = list.elements
         model.replace(arranged(list.items + ownItems()), keepingChoice: stepped)
         if commitsWhenFresh { return commit() }
+        if model.showsPreviews {
+            let windows = model.all.compactMap(\.window)
+            previews.keep(only: Set(windows))
+            previews.capture(windows) { [weak self] in
+                guard let self, self.isOpen else { return }
+                self.model.previews = self.previews.images
+            }
+        }
         if panel.isVisible { resize() }
     }
 
@@ -206,7 +229,7 @@ final class SwitcherController {
         guard let screen = screen ?? NSScreen.main else { return }
         let size = SwitcherLayout.size(
             count: model.rows.count, searching: !model.query.isEmpty, needsPermission: model.needsPermission,
-            limit: screen.frame.width - 2 * SwitcherLayout.inset
+            previews: model.showsPreviews, limit: screen.frame.width - 2 * SwitcherLayout.inset
         )
         panel.present(on: screen, size: size, background: preferences.notchBackground)
     }
@@ -224,6 +247,8 @@ final class SwitcherController {
     }
 
     private func checkKeys() {
+        // ⌘Esc never reaches the panel as a key, so Escape held with the shortcut's keys is read here.
+        if CGEventSource.keyState(.combinedSessionState, key: Self.escapeKey) { return close() }
         if !held.isEmpty, !NSEvent.modifierFlags.contains(held) { return commit() }
         guard let key = repeatKey else { return }
         guard CGEventSource.keyState(.combinedSessionState, key: key) else {
@@ -276,6 +301,7 @@ final class SwitcherController {
         keyMonitor = nil
         if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
         clickMonitor = nil
+        previews.cancel()
         panel.dismiss()
     }
 

@@ -12,6 +12,9 @@ final class SwitcherModel: ObservableObject {
     @Published var needsPermission = false
     /// Counts openings, so the row jumps to the chosen icon instead of sliding there from last time.
     @Published private(set) var session = 0
+    /// Tiles show pictures of the windows, from `previews`, instead of just the apps' icons.
+    @Published var showsPreviews = false
+    @Published var previews: [CGWindowID: NSImage] = [:]
     private var icons: [pid_t: NSImage] = [:]
 
     var rows: [SwitcherItem] { SwitcherOrder.matching(query, in: all) }
@@ -88,6 +91,10 @@ enum SwitcherAction: CaseIterable {
 enum SwitcherLayout {
     static let tile: CGFloat = 64
     static let icon: CGFloat = 50
+    /// A tile with a picture of the window, the app's icon on its corner.
+    static let previewTile = CGSize(width: 176, height: 124)
+    static let previewIcon: CGFloat = 30
+    static let previewMaxWidth: CGFloat = 1100
     static let gap: CGFloat = 6
     static let inset: CGFloat = 14
     static let minWidth: CGFloat = 440
@@ -102,11 +109,16 @@ enum SwitcherLayout {
     static let menuBarGap: CGFloat = 6
     static let corner: CGFloat = 16
 
-    /// The content's size for `count` icons, at most `limit` wide (the screen's width).
-    static func size(count: Int, searching: Bool, needsPermission: Bool, limit: CGFloat) -> CGSize {
-        let row = CGFloat(SwitcherStrip.width(count: max(count, 1), tile: Double(tile), gap: Double(gap)))
-        let width = min(max(row + 2 * inset, minWidth), maxWidth, limit)
-        let height = 2 * inset + tile + captionGap + captionHeight
+    static func tileSize(previews: Bool) -> CGSize {
+        previews ? previewTile : CGSize(width: tile, height: tile)
+    }
+
+    /// The content's size for `count` tiles, at most `limit` wide (the screen's width).
+    static func size(count: Int, searching: Bool, needsPermission: Bool, previews: Bool, limit: CGFloat) -> CGSize {
+        let tile = tileSize(previews: previews)
+        let row = CGFloat(SwitcherStrip.width(count: max(count, 1), tile: Double(tile.width), gap: Double(gap)))
+        let width = min(max(row + 2 * inset, minWidth), previews ? previewMaxWidth : maxWidth, limit)
+        let height = 2 * inset + tile.height + captionGap + captionHeight
             + (searching ? searchHeight : 0) + (needsPermission ? permissionHeight : 0)
         return CGSize(width: width, height: height)
     }
@@ -356,7 +368,7 @@ struct SwitcherView: View {
             if model.needsPermission { permission }
             if !model.query.isEmpty { search }
             GeometryReader { proxy in strip(viewport: proxy.size.width) }
-                .frame(height: SwitcherLayout.tile)
+                .frame(height: SwitcherLayout.tileSize(previews: model.showsPreviews).height)
             caption
                 .padding(.top, SwitcherLayout.captionGap)
         }
@@ -407,7 +419,7 @@ struct SwitcherView: View {
     /// The icons, slid with a spring as the choice moves; faded at an edge that has more beyond it.
     private func strip(viewport: CGFloat) -> some View {
         let rows = model.rows
-        let tile = Double(SwitcherLayout.tile)
+        let tile = Double(SwitcherLayout.tileSize(previews: model.showsPreviews).width)
         let gap = Double(SwitcherLayout.gap)
         let content = CGFloat(SwitcherStrip.width(count: rows.count, tile: tile, gap: gap))
         let offset = CGFloat(SwitcherStrip.offset(
@@ -416,7 +428,9 @@ struct SwitcherView: View {
         return HStack(spacing: SwitcherLayout.gap) {
             ForEach(Array(rows.enumerated()), id: \.offset) { index, item in
                 SwitcherTile(
-                    item: item, icon: model.icon(for: item.pid), isSelected: index == model.selection.index,
+                    item: item, icon: model.icon(for: item.pid),
+                    preview: model.showsPreviews ? item.window.flatMap { model.previews[$0] } : nil,
+                    showsPreviews: model.showsPreviews, isSelected: index == model.selection.index,
                     number: index < 10 ? (index + 1) % 10 : nil
                 )
                     .onHover { if $0 { onHover(index) } }
@@ -480,25 +494,29 @@ struct SwitcherView: View {
 }
 
 /// One window's icon, faded when it is minimized or its app is hidden, with a mark in the corner
-/// for a window out of sight and a dot under every app that has a window.
+/// for a window out of sight and a dot under every app that has a window. With previews on, a picture
+/// of the window fills the tile and the icon sits on its corner; until the picture comes, the icon is shown large.
 private struct SwitcherTile: View {
     let item: SwitcherItem
     let icon: NSImage?
+    let preview: NSImage?
+    let showsPreviews: Bool
     let isSelected: Bool
     /// The number key that switches to it, for the first ten.
     let number: Int?
 
     var body: some View {
+        let size = SwitcherLayout.tileSize(previews: showsPreviews)
         ZStack(alignment: .bottomTrailing) {
-            Group {
-                if let icon { Image(nsImage: icon).resizable() } else { Image(systemName: "app").resizable() }
+            if let preview {
+                picture(preview)
+            } else {
+                appIcon(size: SwitcherLayout.icon)
+                    .overlay(alignment: .topLeading) {
+                        if let number { numberBadge(number).offset(x: -3, y: -3) }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .frame(width: SwitcherLayout.icon, height: SwitcherLayout.icon)
-            .opacity(item.isMinimized || item.isHidden ? 0.5 : 1)
-            .overlay(alignment: .topLeading) {
-                if let number { numberBadge(number).offset(x: -3, y: -3) }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             if let mark { badge(mark).padding(5) }
         }
         .overlay(alignment: .bottom) {
@@ -506,7 +524,7 @@ private struct SwitcherTile: View {
                 Circle().fill(.white.opacity(0.55)).frame(width: 4, height: 4).padding(.bottom, 2)
             }
         }
-        .frame(width: SwitcherLayout.tile, height: SwitcherLayout.tile)
+        .frame(width: size.width, height: size.height)
         .background(
             RoundedRectangle(cornerRadius: 15, style: .continuous)
                 .fill(isSelected ? Color.white.opacity(0.17) : .clear)
@@ -515,6 +533,33 @@ private struct SwitcherTile: View {
         .accessibilityElement()
         .accessibilityLabel([item.label, item.title.isEmpty ? nil : item.appName, Self.state(of: item)].compactMap { $0 }.joined(separator: ", "))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private func appIcon(size: CGFloat) -> some View {
+        Group {
+            if let icon { Image(nsImage: icon).resizable() } else { Image(systemName: "app").resizable() }
+        }
+        .frame(width: size, height: size)
+        .opacity(item.isMinimized || item.isHidden ? 0.5 : 1)
+    }
+
+    /// The window's picture, fitted in the tile with room for the selection around it, the app's icon
+    /// overlapping its bottom left corner and the number on its top left.
+    private func picture(_ image: NSImage) -> some View {
+        Image(nsImage: image)
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+            .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 0.5))
+            .opacity(item.isMinimized || item.isHidden ? 0.5 : 1)
+            .padding(EdgeInsets(top: 10, leading: 12, bottom: 16, trailing: 12))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .bottomLeading) {
+                appIcon(size: SwitcherLayout.previewIcon).padding(.leading, 6).padding(.bottom, 4)
+            }
+            .overlay(alignment: .topLeading) {
+                if let number { numberBadge(number).padding(.leading, 6).padding(.top, 4) }
+            }
     }
 
     private var mark: String? {

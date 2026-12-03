@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Ocultar Sysbar";
 "Show All" = "Mostrar Tudo";
 "Zoom" = "Zoom";
+
+"All windows" = "Todas as janelas";
+"Cascade Windows" = "Janelas em cascata";
+"Gap" = "Espaçamento";
+"Hidden apps" = "Apps ocultos";
+"Layouts" = "Disposições";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "As imagens das janelas precisam da permissão de Gravação de Tela; elas são feitas quando o Alternador abre e nunca saem deste Mac.";
+"Puts the windows back where they were saved when the same displays are connected." = "Devolve as janelas para onde foram salvas quando as mesmas telas são conectadas.";
+"Restore Layout" = "Restaurar disposição";
+"Restore when displays change" = "Restaurar quando as telas mudarem";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "Espaço deixado em volta das janelas organizadas e entre elas. 0 preenche a tela de borda a borda.";
+"Save Layout" = "Salvar disposição";
+"Save where every window is, and put them back" = "Salvar onde cada janela está e devolvê-las";
+"Screen Recording" = "Gravação de Tela";
+"Show a picture of each window instead of only its app's icon." = "Mostrar uma imagem de cada janela em vez de apenas o ícone do app.";
+"Spacing" = "Espaçamento";
+"These apps and their windows are left out of the Switcher." = "Esses apps e suas janelas não aparecem no Alternador.";
+"Tile All Windows" = "Lado a lado todas as janelas";
+"Tile, columns, rows and cascade" = "Lado a lado, colunas, linhas e cascata";
+"Window previews" = "Pré-visualização das janelas";
+"Windows" = "Janelas";
+"Windows in Columns" = "Janelas em colunas";
+"Windows in Rows" = "Janelas em linhas";

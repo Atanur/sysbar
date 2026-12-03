@@ -75,6 +75,10 @@ final class Preferences: ObservableObject {
         static let arrangeShortcuts = "arrangeShortcuts"
         static let arrangeModifiers = "arrangeModifiers"
         static let arrangeOffGroups = "arrangeOffGroups"
+        static let arrangeGap = "arrangeGap"
+        static let arrangeRestoresLayouts = "arrangeRestoresLayouts"
+        static let switcherHiddenApps = "switcherHiddenApps"
+        static let switcherPreviews = "switcherPreviews"
         static let thisMacName = "thisMacName"
         static let searchesLocalNetwork = "searchesLocalNetwork"
         static let hiddenSuggestions = "hiddenSuggestions"
@@ -303,6 +307,15 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(try? JSONEncoder().encode(switcherShortcut), forKey: Key.switcherShortcut) }
     }
 
+    /// Apps the switcher leaves out, by bundle identifier.
+    @Published var switcherHiddenApps: [String] {
+        didSet { defaults.set(switcherHiddenApps, forKey: Key.switcherHiddenApps) }
+    }
+    /// Pictures of the windows in the switcher instead of the apps' icons; needs Screen Recording.
+    @Published var switcherPreviews: Bool {
+        didSet { defaults.set(switcherPreviews, forKey: Key.switcherPreviews) }
+    }
+
     /// Arrange: shortcuts that move and size the front window. Off until the user turns it on.
     @Published var arrangeEnabled: Bool {
         didSet { defaults.set(arrangeEnabled, forKey: Key.arrangeEnabled) }
@@ -319,6 +332,15 @@ final class Preferences: ObservableObject {
     /// The groups of placements turned off, whose shortcuts are not registered.
     @Published var arrangeOffGroups: Set<ArrangePlacement.Group> {
         didSet { defaults.set(arrangeOffGroups.map(\.rawValue).sorted(), forKey: Key.arrangeOffGroups) }
+    }
+
+    /// The room, in points, Arrange leaves between windows and around the screen's edges.
+    @Published var arrangeGap: Int {
+        didSet { defaults.set(arrangeGap, forKey: Key.arrangeGap) }
+    }
+    /// Puts the windows back where a saved layout has them when the same displays are connected again.
+    @Published var arrangeRestoresLayouts: Bool {
+        didSet { defaults.set(arrangeRestoresLayouts, forKey: Key.arrangeRestoresLayouts) }
     }
 
     /// The placement's shortcut: the one recorded, none once cleared, otherwise the default held with
@@ -479,6 +501,10 @@ final class Preferences: ObservableObject {
         arrangeModifiers = (defaults.object(forKey: Key.arrangeModifiers) as? Int)
             .flatMap { ArrangeModifiers(flags: UInt($0)) } ?? .standard
         arrangeOffGroups = Set((defaults.stringArray(forKey: Key.arrangeOffGroups) ?? []).compactMap(ArrangePlacement.Group.init(rawValue:)))
+        arrangeGap = ArrangeGap.clamped(defaults.integer(forKey: Key.arrangeGap))
+        arrangeRestoresLayouts = defaults.bool(forKey: Key.arrangeRestoresLayouts)
+        switcherHiddenApps = defaults.stringArray(forKey: Key.switcherHiddenApps) ?? []
+        switcherPreviews = defaults.bool(forKey: Key.switcherPreviews)
         switcherShortcut = defaults.data(forKey: Key.switcherShortcut)
             .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandTab } ?? .commandTab
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
@@ -609,6 +635,10 @@ final class Preferences: ObservableObject {
         arrangeShortcuts = [:]
         arrangeModifiers = .standard
         arrangeOffGroups = []
+        arrangeGap = 0
+        arrangeRestoresLayouts = false
+        switcherHiddenApps = []
+        switcherPreviews = false
         if !keepingDevices {
             thisMacName = ""
             searchesLocalNetwork = false

@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Sysbar ausblenden";
 "Show All" = "Alle einblenden";
 "Zoom" = "Zoomen";
+
+"All windows" = "Alle Fenster";
+"Cascade Windows" = "Fenster überlappend anordnen";
+"Gap" = "Abstand";
+"Hidden apps" = "Ausgeblendete Apps";
+"Layouts" = "Layouts";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "Fensterbilder benötigen die Berechtigung „Bildschirmaufnahme“; sie werden beim Öffnen des Umschalters aufgenommen und verlassen diesen Mac nie.";
+"Puts the windows back where they were saved when the same displays are connected." = "Legt die Fenster wieder dorthin, wo sie gesichert wurden, wenn dieselben Displays verbunden werden.";
+"Restore Layout" = "Layout wiederherstellen";
+"Restore when displays change" = "Bei Displaywechsel wiederherstellen";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "Platz um angeordnete Fenster und zwischen ihnen. 0 füllt den Bildschirm von Rand zu Rand.";
+"Save Layout" = "Layout sichern";
+"Save where every window is, and put them back" = "Sichern, wo jedes Fenster ist, und es dorthin zurücklegen";
+"Screen Recording" = "Bildschirmaufnahme";
+"Show a picture of each window instead of only its app's icon." = "Ein Bild jedes Fensters statt nur des App-Symbols zeigen.";
+"Spacing" = "Abstände";
+"These apps and their windows are left out of the Switcher." = "Diese Apps und ihre Fenster erscheinen nicht im Umschalter.";
+"Tile All Windows" = "Alle Fenster kacheln";
+"Tile, columns, rows and cascade" = "Kacheln, Spalten, Zeilen und überlappend";
+"Window previews" = "Fenstervorschau";
+"Windows" = "Fenster";
+"Windows in Columns" = "Fenster in Spalten";
+"Windows in Rows" = "Fenster in Zeilen";

@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Masquer Sysbar";
 "Show All" = "Tout afficher";
 "Zoom" = "Réduire/agrandir";
+
+"All windows" = "Toutes les fenêtres";
+"Cascade Windows" = "Fenêtres en cascade";
+"Gap" = "Espacement";
+"Hidden apps" = "Apps masquées";
+"Layouts" = "Agencements";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "Les images des fenêtres nécessitent l’autorisation d’enregistrement de l’écran ; elles sont prises à l’ouverture du Sélecteur et ne quittent jamais ce Mac.";
+"Puts the windows back where they were saved when the same displays are connected." = "Remet les fenêtres là où elles ont été enregistrées quand les mêmes écrans sont reconnectés.";
+"Restore Layout" = "Restaurer l’agencement";
+"Restore when displays change" = "Restaurer au changement d’écrans";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "Espace laissé autour des fenêtres disposées et entre elles. 0 remplit l’écran d’un bord à l’autre.";
+"Save Layout" = "Enregistrer l’agencement";
+"Save where every window is, and put them back" = "Enregistrer la place de chaque fenêtre et l’y remettre";
+"Screen Recording" = "Enregistrement de l’écran";
+"Show a picture of each window instead of only its app's icon." = "Afficher une image de chaque fenêtre au lieu de la seule icône de son app.";
+"Spacing" = "Marges";
+"These apps and their windows are left out of the Switcher." = "Ces apps et leurs fenêtres n’apparaissent pas dans le Sélecteur.";
+"Tile All Windows" = "Mosaïque de toutes les fenêtres";
+"Tile, columns, rows and cascade" = "Mosaïque, colonnes, rangées et cascade";
+"Window previews" = "Aperçus des fenêtres";
+"Windows" = "Fenêtres";
+"Windows in Columns" = "Fenêtres en colonnes";
+"Windows in Rows" = "Fenêtres en rangées";

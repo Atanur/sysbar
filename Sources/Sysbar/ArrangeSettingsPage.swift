@@ -48,12 +48,38 @@ struct ArrangeSettingsPage: View {
                     }
                 }
 
+                SettingsGroup(
+                    title: L("Spacing"),
+                    footer: L("Room left around arranged windows and between them. 0 fills the screen edge to edge.")
+                ) {
+                    SettingsRow(symbol: "square.dashed", title: L("Gap")) {
+                        HStack(spacing: 10) {
+                            Slider(value: gapBinding, in: Double(ArrangeGap.range.lowerBound)...Double(ArrangeGap.range.upperBound))
+                                .frame(width: 160)
+                                .accessibilityLabel(L("Gap"))
+                            Text(verbatim: "\(preferences.arrangeGap) pt")
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                                .frame(width: 44, alignment: .trailing)
+                        }
+                    }
+                }
+
                 ForEach(ArrangePlacement.Group.allCases.filter(preferences.isArrangeGroupOn), id: \.self) { group in
                     SettingsGroup(title: group.title, footer: footer(for: group)) {
                         let placements = ArrangePlacement.allCases.filter { $0.group == group }
                         ForEach(Array(placements.enumerated()), id: \.element) { index, placement in
                             if index > 0 { RowDivider() }
                             row(placement)
+                        }
+                        if group == .layouts {
+                            RowDivider()
+                            SettingsRow(
+                                symbol: "display.2", title: L("Restore when displays change"),
+                                subtitle: L("Puts the windows back where they were saved when the same displays are connected.")
+                            ) {
+                                RowToggle(isOn: $preferences.arrangeRestoresLayouts)
+                            }
                         }
                     }
                 }
@@ -62,6 +88,10 @@ struct ArrangeSettingsPage: View {
             }
             .disabled(!preferences.arrangeEnabled)
         }
+    }
+
+    private var gapBinding: Binding<Double> {
+        Binding(get: { Double(preferences.arrangeGap) }, set: { preferences.arrangeGap = ArrangeGap.clamped(Int($0.rounded())) })
     }
 
     /// Under the last group shown, a word on shortcuts that do nothing.
@@ -97,6 +127,8 @@ extension ArrangePlacement.Group {
         case .thirds: L("Thirds")
         case .whole: L("Size and position")
         case .displays: L("Displays")
+        case .tiling: L("All windows")
+        case .layouts: L("Layouts")
         }
     }
 
@@ -107,6 +139,8 @@ extension ArrangePlacement.Group {
         case .thirds: L("Thirds and two thirds")
         case .whole: L("Maximize, center and restore")
         case .displays: L("Move to the previous or next display")
+        case .tiling: L("Tile, columns, rows and cascade")
+        case .layouts: L("Save where every window is, and put them back")
         }
     }
 
@@ -118,6 +152,8 @@ extension ArrangePlacement.Group {
         case .thirds: .centerThird
         case .whole: .maximize
         case .displays: .nextDisplay
+        case .tiling: .tileGrid
+        case .layouts: .saveLayout
         }
     }
 }
@@ -143,6 +179,12 @@ extension ArrangePlacement {
         case .restore: L("Restore")
         case .previousDisplay: L("Previous Display")
         case .nextDisplay: L("Next Display")
+        case .tileGrid: L("Tile All Windows")
+        case .tileColumns: L("Windows in Columns")
+        case .tileRows: L("Windows in Rows")
+        case .cascade: L("Cascade Windows")
+        case .saveLayout: L("Save Layout")
+        case .restoreLayout: L("Restore Layout")
         }
     }
 
@@ -165,7 +207,7 @@ extension ArrangePlacement {
         case .lastTwoThirds: CGRect(x: third, y: 0, width: 2 * third, height: 1)
         case .maximize: CGRect(x: 0, y: 0, width: 1, height: 1)
         case .center: CGRect(x: 0.25, y: 0.2, width: 0.5, height: 0.6)
-        case .restore, .previousDisplay, .nextDisplay: nil
+        default: nil
         }
     }
 
@@ -173,6 +215,12 @@ extension ArrangePlacement {
         switch self {
         case .previousDisplay: "arrow.left.square"
         case .nextDisplay: "arrow.right.square"
+        case .tileGrid: "square.grid.2x2"
+        case .tileColumns: "rectangle.split.3x1"
+        case .tileRows: "rectangle.split.1x2"
+        case .cascade: "square.stack"
+        case .saveLayout: "square.and.arrow.down"
+        case .restoreLayout: "arrow.counterclockwise.square"
         default: "arrow.uturn.backward.square"
         }
     }

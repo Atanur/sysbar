@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Sysbar 가리기";
 "Show All" = "모두 보기";
 "Zoom" = "확대/축소";
+
+"All windows" = "모든 윈도우";
+"Cascade Windows" = "윈도우 계단식 배열";
+"Gap" = "간격";
+"Hidden apps" = "가려진 앱";
+"Layouts" = "레이아웃";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "윈도우 이미지에는 화면 기록 권한이 필요합니다. 전환기를 열 때 촬영되며 이 Mac 밖으로 나가지 않습니다.";
+"Puts the windows back where they were saved when the same displays are connected." = "같은 디스플레이가 다시 연결되면 윈도우를 저장된 위치로 되돌립니다.";
+"Restore Layout" = "레이아웃 복원";
+"Restore when displays change" = "디스플레이가 바뀌면 복원";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "정렬한 윈도우 주변과 사이에 남기는 공간입니다. 0은 화면을 가장자리까지 채웁니다.";
+"Save Layout" = "레이아웃 저장";
+"Save where every window is, and put them back" = "모든 윈도우의 위치를 저장하고 되돌리기";
+"Screen Recording" = "화면 기록";
+"Show a picture of each window instead of only its app's icon." = "앱 아이콘만이 아니라 각 윈도우의 이미지를 보여줍니다.";
+"Spacing" = "간격";
+"These apps and their windows are left out of the Switcher." = "이 앱들과 그 윈도우는 전환기에 표시되지 않습니다.";
+"Tile All Windows" = "모든 윈도우 바둑판식 배열";
+"Tile, columns, rows and cascade" = "바둑판식, 열, 행, 계단식";
+"Window previews" = "윈도우 미리보기";
+"Windows" = "윈도우";
+"Windows in Columns" = "윈도우를 열로 배열";
+"Windows in Rows" = "윈도우를 행으로 배열";

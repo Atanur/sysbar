@@ -213,13 +213,33 @@ struct IgnoredAppsSheet: View {
             }
             .frame(height: 160)
             HStack {
-                Button(L("Add application…"), action: add)
+                Menu(L("Add application…")) {
+                    ForEach(runningApps, id: \.identifier) { app in
+                        Button(app.name) { apps.append(app.identifier) }
+                    }
+                    if !runningApps.isEmpty { Divider() }
+                    Button(L("Choose…"), action: add)
+                }
+                .fixedSize()
                 Spacer()
                 Button(L("Done"), action: onDone).keyboardShortcut(.defaultAction)
             }
         }
         .padding(20)
         .frame(width: 380)
+    }
+
+    /// The open apps not in the list yet, by name, for adding one without looking for it on disk.
+    private var runningApps: [(identifier: String, name: String)] {
+        let own = Bundle.main.bundleIdentifier
+        var seen = Set(apps)
+        return NSWorkspace.shared.runningApplications
+            .filter { $0.activationPolicy == .regular }
+            .compactMap { app -> (identifier: String, name: String)? in
+                guard let identifier = app.bundleIdentifier, identifier != own, seen.insert(identifier).inserted else { return nil }
+                return (identifier, app.localizedName ?? identifier)
+            }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
     private static func location(of identifier: String) -> URL? {

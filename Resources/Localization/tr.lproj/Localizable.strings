@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Sysbar'ı Gizle";
 "Show All" = "Tümünü Göster";
 "Zoom" = "Büyüt/Küçült";
+
+"All windows" = "Tüm pencereler";
+"Cascade Windows" = "Pencereleri Basamakla";
+"Gap" = "Boşluk";
+"Hidden apps" = "Gizli uygulamalar";
+"Layouts" = "Düzenler";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "Pencere görüntüleri Ekran Kaydı izni ister; Değiştirici açılınca alınır ve bu Mac'ten hiç çıkmaz.";
+"Puts the windows back where they were saved when the same displays are connected." = "Aynı ekranlar yeniden bağlanınca pencereleri kaydedildikleri yere geri koyar.";
+"Restore Layout" = "Düzeni Geri Yükle";
+"Restore when displays change" = "Ekranlar değişince geri yükle";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "Yerleştirilen pencerelerin çevresinde ve aralarında bırakılan boşluk. 0, ekranı kenardan kenara doldurur.";
+"Save Layout" = "Düzeni Kaydet";
+"Save where every window is, and put them back" = "Her pencerenin yerini kaydet ve geri koy";
+"Screen Recording" = "Ekran Kaydı";
+"Show a picture of each window instead of only its app's icon." = "Yalnızca uygulama simgesi yerine her pencerenin görüntüsünü göster.";
+"Spacing" = "Aralık";
+"These apps and their windows are left out of the Switcher." = "Bu uygulamalar ve pencereleri Değiştirici'de gösterilmez.";
+"Tile All Windows" = "Tüm Pencereleri Döşe";
+"Tile, columns, rows and cascade" = "Döşe, sütunlar, satırlar ve basamak";
+"Window previews" = "Pencere önizlemeleri";
+"Windows" = "Pencereler";
+"Windows in Columns" = "Pencereleri Sütunlara Diz";
+"Windows in Rows" = "Pencereleri Satırlara Diz";

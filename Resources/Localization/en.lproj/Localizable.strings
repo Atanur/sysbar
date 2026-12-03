@@ -70,6 +70,7 @@
 "All" = "All";
 "All displays" = "All displays";
 "All optional. Sysbar works without them." = "All optional. Sysbar works without them.";
+"All windows" = "All windows";
 "Allow Accessibility to see each window, on every desktop." = "Allow Accessibility to see each window, on every desktop.";
 "Allow Sysbar in System Settings → General → Login Items to control the fans." = "Allow Sysbar in System Settings → General → Login Items to control the fans.";
 "Allow Sysbar's helper in System Settings → General → Login Items to keep the Mac awake." = "Allow Sysbar's helper in System Settings → General → Login Items to keep the Mac awake.";
@@ -129,6 +130,7 @@
 "Card layout" = "Card layout";
 "Cards" = "Cards";
 "Cards stack in a single list" = "Cards stack in a single list";
+"Cascade Windows" = "Cascade Windows";
 "Celsius" = "Celsius";
 "Center" = "Center";
 "Center Third" = "Center Third";
@@ -267,6 +269,7 @@
 "Found on your network" = "Found on your network";
 "GPU" = "GPU";
 "GPU usage" = "GPU usage";
+"Gap" = "Gap";
 "General" = "General";
 "GitHub sent an unexpected reply." = "GitHub sent an unexpected reply.";
 "Glass" = "Glass";
@@ -282,6 +285,7 @@
 "Help and feedback" = "Help and feedback";
 "Helper" = "Helper";
 "Hidden" = "Hidden";
+"Hidden apps" = "Hidden apps";
 "Hide" = "Hide";
 "Hide %@" = "Hide %@";
 "Hide Others" = "Hide Others";
@@ -342,6 +346,7 @@
 "Last used stash" = "Last used stash";
 "Late" = "Late";
 "Launch at login" = "Launch at login";
+"Layouts" = "Layouts";
 "Left Half" = "Left Half";
 "Left of the notch" = "Left of the notch";
 "Left, right, top and bottom" = "Left, right, top and bottom";
@@ -486,6 +491,7 @@
 "Per-app values" = "Per-app values";
 "Permission" = "Permission";
 "Pick what you want to see" = "Pick what you want to see";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac.";
 "Pink" = "Pink";
 "Port" = "Port";
 "Port must be a number between 1 and 65535." = "Port must be a number between 1 and 65535.";
@@ -500,6 +506,7 @@
 "Processor work" = "Processor work";
 "Purple" = "Purple";
 "Put what step 2 printed in place of USER@ADDRESS. Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it." = "Put what step 2 printed in place of USER@ADDRESS. Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it.";
+"Puts the windows back where they were saved when the same displays are connected." = "Puts the windows back where they were saved when the same displays are connected.";
 "Quarters" = "Quarters";
 "Quick Look" = "Quick Look";
 "Quit" = "Quit";
@@ -536,18 +543,24 @@
 "Restart" = "Restart";
 "Restart Sysbar to use the new language" = "Restart Sysbar to use the new language";
 "Restore" = "Restore";
+"Restore Layout" = "Restore Layout";
+"Restore when displays change" = "Restore when displays change";
 "Resume" = "Resume";
 "Return copies the item, then paste it with ⌘V." = "Return copies the item, then paste it with ⌘V.";
 "Rich text" = "Rich text";
 "Rich text turned off is kept as plain text. Kinds that are off are not recorded at all." = "Rich text turned off is kept as plain text. Kinds that are off are not recorded at all.";
 "Right Half" = "Right Half";
 "Right of the notch" = "Right of the notch";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "Room left around arranged windows and between them. 0 fills the screen edge to edge.";
 "Round %1$@ of %2$@" = "Round %1$@ of %2$@";
 "Row count" = "Row count";
 "Run once in Terminal" = "Run once in Terminal";
 "Same as on this Mac" = "Same as on this Mac";
 "Sampling" = "Sampling";
 "Save" = "Save";
+"Save Layout" = "Save Layout";
+"Save where every window is, and put them back" = "Save where every window is, and put them back";
+"Screen Recording" = "Screen Recording";
 "Search" = "Search";
 "Search clipboard history" = "Search clipboard history";
 "Select All" = "Select All";
@@ -569,6 +582,7 @@
 "Show Clipboard History" = "Show Clipboard History";
 "Show Clipboard History…" = "Show Clipboard History…";
 "Show Sysbar in" = "Show Sysbar in";
+"Show a picture of each window instead of only its app's icon." = "Show a picture of each window instead of only its app's icon.";
 "Show a preview" = "Show a preview";
 "Show details" = "Show details";
 "Show in Finder" = "Show in Finder";
@@ -588,6 +602,7 @@
 "Sort by %@ column" = "Sort by %@ column";
 "Sound" = "Sound";
 "Source code" = "Source code";
+"Spacing" = "Spacing";
 "Start" = "Start";
 "Start Fresh" = "Start Fresh";
 "Start Sysbar with your Mac" = "Start Sysbar with your Mac";
@@ -666,6 +681,7 @@
 "The server's key has changed. Sysbar did not connect, for your safety; check the server." = "The server's key has changed. Sysbar did not connect, for your safety; check the server.";
 "The shortcut adds to this stash; files dropped on a stash always go to that one. Deleting never touches the files themselves." = "The shortcut adds to this stash; files dropped on a stash always go to that one. Deleting never touches the files themselves.";
 "The update could not be installed: %@" = "The update could not be installed: %@";
+"These apps and their windows are left out of the Switcher." = "These apps and their windows are left out of the Switcher.";
 "Thirds" = "Thirds";
 "Thirds and two thirds" = "Thirds and two thirds";
 "This Mac" = "This Mac";
@@ -673,6 +689,8 @@
 "This prints both. Over a VPN such as Tailscale, use the address the VPN shows instead." = "This prints both. Over a VPN such as Tailscale, use the address the VPN shows instead.";
 "This prints both. The .local name works on the same network; over a VPN such as Tailscale, use the address the VPN shows instead." = "This prints both. The .local name works on the same network; over a VPN such as Tailscale, use the address the VPN shows instead.";
 "This system is not supported. Only Linux and macOS can be monitored." = "This system is not supported. Only Linux and macOS can be monitored.";
+"Tile All Windows" = "Tile All Windows";
+"Tile, columns, rows and cascade" = "Tile, columns, rows and cascade";
 "Time for a break." = "Time for a break.";
 "Timer" = "Timer";
 "Timers" = "Timers";
@@ -743,6 +761,10 @@
 "While you are away, the cursor moves a little, so apps see you as active. Settings says how soon." = "While you are away, the cursor moves a little, so apps see you as active. Settings says how soon.";
 "Wi-Fi" = "Wi-Fi";
 "Window" = "Window";
+"Window previews" = "Window previews";
+"Windows" = "Windows";
+"Windows in Columns" = "Windows in Columns";
+"Windows in Rows" = "Windows in Rows";
 "With ⌘⇥, the Switcher takes the place of the app switcher macOS has, and gives it back when it is turned off or Sysbar quits." = "With ⌘⇥, the Switcher takes the place of the app switcher macOS has, and gives it back when it is turned off or Sysbar quits.";
 "Without it, Arrange cannot move windows." = "Without it, Arrange cannot move windows.";
 "Without it, the Switcher lists apps only, as ⌘⇥ does." = "Without it, the Switcher lists apps only, as ⌘⇥ does.";

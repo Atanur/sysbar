@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Скрыть Sysbar";
 "Show All" = "Показать все";
 "Zoom" = "Изменить масштаб";
+
+"All windows" = "Все окна";
+"Cascade Windows" = "Окна каскадом";
+"Gap" = "Отступ";
+"Hidden apps" = "Скрытые приложения";
+"Layouts" = "Раскладки";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "Для снимков окон нужно разрешение «Запись экрана»; они делаются при открытии Переключателя и никогда не покидают этот Mac.";
+"Puts the windows back where they were saved when the same displays are connected." = "Возвращает окна туда, где они были сохранены, когда снова подключены те же дисплеи.";
+"Restore Layout" = "Восстановить раскладку";
+"Restore when displays change" = "Восстанавливать при смене дисплеев";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "Место вокруг расставленных окон и между ними. 0 заполняет экран от края до края.";
+"Save Layout" = "Сохранить раскладку";
+"Save where every window is, and put them back" = "Сохранить, где находится каждое окно, и вернуть их";
+"Screen Recording" = "Запись экрана";
+"Show a picture of each window instead of only its app's icon." = "Показывать снимок каждого окна, а не только значок приложения.";
+"Spacing" = "Отступы";
+"These apps and their windows are left out of the Switcher." = "Эти приложения и их окна не показываются в Переключателе.";
+"Tile All Windows" = "Все окна плиткой";
+"Tile, columns, rows and cascade" = "Плитка, столбцы, строки и каскад";
+"Window previews" = "Предпросмотр окон";
+"Windows" = "Окна";
+"Windows in Columns" = "Окна столбцами";
+"Windows in Rows" = "Окна строками";

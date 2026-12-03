@@ -781,3 +781,26 @@
 "Hide Sysbar" = "隐藏 Sysbar";
 "Show All" = "全部显示";
 "Zoom" = "缩放";
+
+"All windows" = "所有窗口";
+"Cascade Windows" = "层叠窗口";
+"Gap" = "间距";
+"Hidden apps" = "隐藏的 App";
+"Layouts" = "布局";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "窗口图像需要“屏幕录制”权限；它们在打开切换器时拍摄，绝不会离开这台 Mac。";
+"Puts the windows back where they were saved when the same displays are connected." = "重新连接相同的显示器时，将窗口放回保存时的位置。";
+"Restore Layout" = "恢复布局";
+"Restore when displays change" = "显示器变化时恢复";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "排列后的窗口四周及之间留出的空间。0 表示占满整个屏幕。";
+"Save Layout" = "保存布局";
+"Save where every window is, and put them back" = "保存每个窗口的位置并放回原处";
+"Screen Recording" = "屏幕录制";
+"Show a picture of each window instead of only its app's icon." = "显示每个窗口的图像，而不只是其 App 图标。";
+"Spacing" = "间距";
+"These apps and their windows are left out of the Switcher." = "这些 App 及其窗口不会出现在切换器中。";
+"Tile All Windows" = "平铺所有窗口";
+"Tile, columns, rows and cascade" = "平铺、分栏、分行和层叠";
+"Window previews" = "窗口预览";
+"Windows" = "窗口";
+"Windows in Columns" = "窗口分栏排列";
+"Windows in Rows" = "窗口分行排列";

@@ -28,6 +28,8 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private let switcher: SwitcherController
     /// Arrange's shortcuts move and size the front window.
     private let arranger = WindowArranger()
+    /// How long after the displays change a saved layout waits, for the windows macOS moves to settle.
+    private static let layoutRestoreDelay: TimeInterval = 1.5
     /// Redraws the island's timers item when timers come or go.
     private var timerCountSubscription: AnyCancellable?
     /// The menu bar item the popover hangs from: Sysbar's, or the timers' when that was clicked.
@@ -69,6 +71,9 @@ final class StatusController: NSObject, NSPopoverDelegate {
     /// Marks the open panel's tab on the island's icons.
     private var sectionSubscription: AnyCancellable?
     private var terminationObserver: NSObjectProtocol?
+    private var screensObserver: NSObjectProtocol?
+    /// Waits for displays to settle after one is connected before a saved layout is put back.
+    private var layoutRestore: DispatchWorkItem?
     /// Animates the popover's values and graphs between samples. The menu bar is not animated:
     /// it is drawn once per sample, which keeps it cheap.
     private lazy var animator = SampleAnimator { [weak self] frame in self?.viewModel?.live.snapshot = frame }
@@ -157,6 +162,12 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 self?.switcher.appWillTerminate()
                 self?.arranger.appWillTerminate()
             }
+        }
+
+        screensObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.screensChanged() }
         }
 
         updater.start()
@@ -386,7 +397,9 @@ final class StatusController: NSObject, NSPopoverDelegate {
     }
 
     private func shortcutPressed(_ id: UInt32) {
-        if let placement = ShelfHotKeys.placement(for: id) { return arranger.perform(placement) }
+        if let placement = ShelfHotKeys.placement(for: id) {
+            return arranger.perform(placement, gap: CGFloat(preferences.arrangeGap))
+        }
         switch id {
         case ShelfHotKeys.newShelf: shelf.createStash(startRenaming: true, reveal: true)
         case ShelfHotKeys.clipboardHistory: clipboard.showPanel()
@@ -394,6 +407,18 @@ final class StatusController: NSObject, NSPopoverDelegate {
         case ShelfHotKeys.switcherBackward: switcher.pressed(backward: true)
         default: shelf.addClipboard()
         }
+    }
+
+    /// Displays came or went: the layout saved for the ones there now is put back, once windows have
+    /// moved to them, when Settings asks for it.
+    private func screensChanged() {
+        layoutRestore?.cancel()
+        guard preferences.arrangeEnabled, preferences.arrangeRestoresLayouts else { return }
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated { self?.arranger.restoreLayout(automatic: true) }
+        }
+        layoutRestore = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.layoutRestoreDelay, execute: work)
     }
 
     private func preferencesDidChange() {
@@ -574,6 +599,12 @@ final class StatusController: NSObject, NSPopoverDelegate {
             }
             NSApp.terminate(nil)
         }
+    }
+
+    /// For screenshots: `Sysbar --settings-page NAME` opens Settings on that page (switcher, arrange, …).
+    func openSettingsForTesting(named name: String) {
+        let page = SettingsPage.all(deviceIDs: []).first { "\($0)" == name }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.openSettings(page: page) }
     }
 
     /// For measuring memory: `Sysbar --settings-cycles N` opens the settings window N times, shows

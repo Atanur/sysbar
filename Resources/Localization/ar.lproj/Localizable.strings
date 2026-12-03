@@ -781,3 +781,26 @@
 "Hide Sysbar" = "إخفاء Sysbar";
 "Show All" = "إظهار الكل";
 "Zoom" = "تكبير/تصغير";
+
+"All windows" = "كل النوافذ";
+"Cascade Windows" = "النوافذ المتتالية";
+"Gap" = "الفراغ";
+"Hidden apps" = "التطبيقات المخفية";
+"Layouts" = "التخطيطات";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "تحتاج صور النوافذ إلى إذن تسجيل الشاشة؛ تُلتقط عند فتح المبدّل ولا تغادر هذا الـ Mac أبدًا.";
+"Puts the windows back where they were saved when the same displays are connected." = "يعيد النوافذ إلى حيث حُفظت عند توصيل الشاشات نفسها مرة أخرى.";
+"Restore Layout" = "استعادة التخطيط";
+"Restore when displays change" = "الاستعادة عند تغيّر الشاشات";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "المسافة المتروكة حول النوافذ المرتبة وبينها. 0 يملأ الشاشة من حافة إلى حافة.";
+"Save Layout" = "حفظ التخطيط";
+"Save where every window is, and put them back" = "حفظ موضع كل نافذة وإعادتها إليه";
+"Screen Recording" = "تسجيل الشاشة";
+"Show a picture of each window instead of only its app's icon." = "عرض صورة لكل نافذة بدلًا من أيقونة تطبيقها فقط.";
+"Spacing" = "التباعد";
+"These apps and their windows are left out of the Switcher." = "لا تظهر هذه التطبيقات ونوافذها في المبدّل.";
+"Tile All Windows" = "تجانب كل النوافذ";
+"Tile, columns, rows and cascade" = "تجانب وأعمدة وصفوف وتتالٍ";
+"Window previews" = "معاينات النوافذ";
+"Windows" = "النوافذ";
+"Windows in Columns" = "النوافذ في أعمدة";
+"Windows in Rows" = "النوافذ في صفوف";

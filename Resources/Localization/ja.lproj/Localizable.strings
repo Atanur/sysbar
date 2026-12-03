@@ -781,3 +781,26 @@
 "Hide Sysbar" = "Sysbarを非表示";
 "Show All" = "すべてを表示";
 "Zoom" = "拡大／縮小";
+
+"All windows" = "すべてのウインドウ";
+"Cascade Windows" = "ウインドウを重ねて表示";
+"Gap" = "間隔";
+"Hidden apps" = "非表示のApp";
+"Layouts" = "レイアウト";
+"Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "ウインドウの画像には画面収録の許可が必要です。スイッチャーを開いたときに撮影され、このMacの外に出ることはありません。";
+"Puts the windows back where they were saved when the same displays are connected." = "同じディスプレイが接続されたときに、保存した位置へウインドウを戻します。";
+"Restore Layout" = "レイアウトを復元";
+"Restore when displays change" = "ディスプレイが変わったら復元";
+"Room left around arranged windows and between them. 0 fills the screen edge to edge." = "整列したウインドウの周りと間に空けるスペース。0にすると画面の端から端までを使います。";
+"Save Layout" = "レイアウトを保存";
+"Save where every window is, and put them back" = "各ウインドウの位置を保存して元に戻す";
+"Screen Recording" = "画面収録";
+"Show a picture of each window instead of only its app's icon." = "Appのアイコンだけでなく、各ウインドウの画像を表示します。";
+"Spacing" = "間隔";
+"These apps and their windows are left out of the Switcher." = "これらのAppとそのウインドウはスイッチャーに表示されません。";
+"Tile All Windows" = "すべてのウインドウをタイル表示";
+"Tile, columns, rows and cascade" = "タイル、列、行、重ねて表示";
+"Window previews" = "ウインドウのプレビュー";
+"Windows" = "ウインドウ";
+"Windows in Columns" = "ウインドウを列に並べる";
+"Windows in Rows" = "ウインドウを行に並べる";
