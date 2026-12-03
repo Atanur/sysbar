@@ -444,6 +444,27 @@ button { font: inherit; color: inherit; }
   background: #000; color: #fff; font: 500 13px/1 -apple-system, system-ui, sans-serif; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 12px 30px rgba(0,0,0,.5); pointer-events: none; transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1); z-index: 6; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast .d { width: 9px; height: 9px; border-radius: 50%; }
+/* Dictation: the battery steps aside for a red microphone, then the words appear under the island */
+.ear-sys .batt { transition: opacity .2s ease; }
+.dmic { position: absolute; right: 6.5px; top: 2px; width: 18px; height: 18px; display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.dmic::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255,69,58,.4); transform: scale(calc(1 + var(--lv, 0) * .75)); transition: transform .09s ease-out; }
+.dmic::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #ff453a; }
+.dmic svg { position: relative; z-index: 1; width: 10px; height: 10px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.dmic .wv { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 2px; opacity: 0; }
+.dmic .wv i { width: 2px; height: 11px; border-radius: 1px; background: #fff; animation: dwv .9s ease-in-out infinite; animation-delay: calc(var(--i) * -.15s); }
+@keyframes dwv { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
+.ear-sys.dict-rec .batt, .ear-sys.dict-work .batt { opacity: 0; }
+.ear-sys.dict-rec .dmic, .ear-sys.dict-work .dmic { opacity: 1; transform: none; }
+.ear-sys.dict-work .dmic::before, .ear-sys.dict-work .dmic::after, .ear-sys.dict-work .dmic svg { opacity: 0; }
+.ear-sys.dict-work .dmic .wv { opacity: 1; }
+.dbub { position: absolute; left: 50%; top: 56px; width: 300px; transform: translate(-50%, -6px); opacity: 0; padding: 10px 14px 12px; border-radius: 14px; background: #000; color: #fff;
+  font: 400 13px/1.4 -apple-system, system-ui, sans-serif; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 12px 30px rgba(0,0,0,.5); pointer-events: none; transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1); z-index: 6; }
+.dbub.show { opacity: 1; transform: translate(-50%, 0); }
+.dbub small { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); }
+.dbub small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff453a; }
+.dbub p { margin: 0; min-height: 1.4em; }
+.dbub p::after { content: ""; display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -2px; background: #0a84ff; animation: dblink 1s steps(1) infinite; }
+@keyframes dblink { 50% { opacity: 0; } }
 
 /* popover: the menu bar placement (narrow layout) */
 .pop { position: absolute; width: 340px; left: 1005px; top: 46px; z-index: 6; opacity: 0; transform-origin: 50% 0; padding: 12px; border-radius: 12px; background: rgba(28,28,32,.97);
@@ -811,6 +832,7 @@ section[id] { scroll-margin-top: 0; }
               <button class="ear ear-sys" id="earSys" type="button" data-tab="system" aria-label="System" aria-pressed="false">
                 <span class="bars" aria-hidden="true"><span class="bar"><i data-bar="cpu"></i></span><span class="bar"><i data-bar="mem"></i></span><span class="bar"><i data-bar="pwr"></i></span></span>
                 <svg class="batt" viewBox="0 0 21 11" aria-hidden="true"><rect class="shell" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="lvl" id="battLvl" x="2" y="2" width="14" height="7" rx="1.6"/><path class="nub" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/><path class="bolt" id="battBolt" d="M9.7 1.9 6.6 6.1h2.2l-.5 3 3.3-4.3H9.4z"/></svg>
+                <span class="dmic" id="dmic" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="5.6" y="1.8" width="4.8" height="8" rx="2.4"/><path d="M3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2v2.2"/></svg><span class="wv"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></span>
               </button>
               <button class="ear ear-ico ear-ctl sf" id="btnFan" type="button" aria-label="Temperature and fans" aria-expanded="false" aria-controls="dw-fan"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg></button>
               <button class="ear ear-ico ear-ctl sk" id="btnKeep" type="button" aria-label="Keep awake" aria-expanded="false" aria-controls="dw-keep"><svg class="i" viewBox="0 0 18 16" aria-hidden="true"><use href="#i-laptop"/></svg></button>
@@ -858,6 +880,7 @@ section[id] { scroll-margin-top: 0; }
               <section class="pg" id="pg-picker" data-page="picker" aria-label="Add to a stash"></section>
             </div>
             <div class="toast" id="toast" role="status"><span class="d" id="toastDot"></span><span id="toastText"></span></div>
+            <div class="dbub" id="dbub" aria-hidden="true"><small>Dictation · typed into Notes</small><p id="dbubText"></p></div>
           </div>
           <div class="glare" aria-hidden="true"></div>
         </div>
@@ -6187,6 +6210,49 @@ function toast(text, color) {
   t.classList.add("show"); hint.classList.add("quiet");          /* the hint steps aside while the toast is up */
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.classList.remove("show"); hint.classList.remove("quiet"); }, 1900);
 }
+
+/* --- Dictation plays by itself now and then: the microphone listens beside the notch, the waveform
+   works, and the words appear under the island. It waits while the visitor is doing something. --- */
+const dict = { lastTouch: 0, n: 0, timer: 0, level: 0, typing: 0 };
+const DICT_SAMPLES = [
+  "Remind me to send the slides to Maya before the call at four.",
+  "Yarın sabah dokuzda ekip toplantısı var, raporu hazırlamayı unutma.",
+  "La reunión empieza a las tres; llevo los gráficos nuevos.",
+  "Ich bin in zehn Minuten da, fangt ruhig schon ohne mich an.",
+];
+["pointerdown", "keydown", "wheel", "dragenter"].forEach(t => stage.addEventListener(t, () => { dict.lastTouch = performance.now(); }, { passive: true }));
+island.addEventListener("pointerover", () => { dict.lastTouch = performance.now(); });
+function dictLater(ms) { clearTimeout(dict.timer); dict.timer = setTimeout(dictPlay, ms); }
+function dictEnd() {
+  clearTimeout(dict.level); clearTimeout(dict.typing);
+  earSys.classList.remove("dict-rec", "dict-work"); $("#dbub").classList.remove("show"); hint.classList.remove("quiet");
+}
+function dictPlay() {
+  const ready = visible && !document.hidden && st.introDone && !st.picker && !st.locked && earScroll > .95;
+  if (!ready || performance.now() - dict.lastTouch < 6000) return dictLater(4000);
+  const mic = $("#dmic"), bub = $("#dbub"), text = $("#dbubText");
+  const line = DICT_SAMPLES[dict.n++ % DICT_SAMPLES.length];
+  earSys.classList.add("dict-rec");
+  const tick = () => { mic.style.setProperty("--lv", REDUCE ? .4 : (.2 + Math.random() * .8).toFixed(2)); dict.level = setTimeout(tick, 110); };
+  tick();
+  dict.timer = setTimeout(() => {
+    clearTimeout(dict.level);
+    earSys.classList.replace("dict-rec", "dict-work");
+    dict.timer = setTimeout(() => {
+      earSys.classList.remove("dict-work");
+      bub.style.top = (BAR + (st.open ? vis.H : 0) + 18) + "px";
+      text.textContent = REDUCE ? line : "";
+      bub.classList.add("show"); hint.classList.add("quiet");         /* the hint steps aside, as for a toast */
+      const words = line.split(/(\s+)/); let i = 0;
+      const type = () => { if (i < words.length) { text.textContent += words[i++]; dict.typing = setTimeout(type, 55); } };
+      if (!REDUCE) type();
+      dict.timer = setTimeout(() => { dictEnd(); dictLater(14000); }, 4200);
+    }, 650);
+  }, 2200);
+}
+/* A visitor who touches the hero mid-play gets it out of the way at once. */
+stage.addEventListener("pointerdown", () => { if (earSys.classList.contains("dict-rec") || $("#dbub").classList.contains("show")) { clearTimeout(dict.timer); dictEnd(); dictLater(14000); } }, { passive: true });
+dictLater(5000);
 
 /* --- dragging files over the page opens the stash picker (never reads the files) --- */
 let dragDepth = 0, pickedTile = null;
