@@ -70,6 +70,25 @@ struct DictationGlyph: View {
     }
 }
 
+/// A call being recorded: a red dot that breathes slowly, like a camera's recording light.
+struct MeetingGlyph: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var dim = false
+
+    var body: some View {
+        Circle()
+            .fill(Color.red)
+            .frame(width: 9, height: 9)
+            .opacity(dim ? 0.45 : 1)
+            .padding(3)
+            .overlay(Circle().strokeBorder(Color.red.opacity(0.5), lineWidth: 1.5))
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) { dim = true }
+            }
+    }
+}
+
 extension NotchStatus {
     /// The panel of the System page the glyph unfolds.
     var panel: PopoverPanel { self == .keepAwake ? .keepAwake : .thermal }
@@ -189,6 +208,8 @@ struct NotchItemView: View {
                 .foregroundStyle(glyphInk(isActive))
         case .dictation:
             DictationGlyph(indicator: model.dictation)
+        case .meeting:
+            MeetingGlyph()
         }
     }
 

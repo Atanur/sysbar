@@ -9,6 +9,7 @@
 "%1$@d %2$@h" = "%1$@d %2$@h";
 "%1$@h %2$@m" = "%1$@h %2$@m";
 "%@ break" = "%@ break";
+"%@ call" = "%@ call";
 "%@ cycles" = "%@ cycles";
 "%@ free" = "%@ free";
 "%@ hidden" = "%@ hidden";
@@ -131,6 +132,9 @@
 "CPU and RAM power" = "CPU and RAM power";
 "CPU, memory, disk and network" = "CPU, memory, disk and network";
 "CPU, memory, disk, network, heat and fans" = "CPU, memory, disk, network, heat and fans";
+"Calls" = "Calls";
+"Calls are written down with the model chosen in Dictation, in its language. Your side and the others' are recorded apart, so the transcript says who spoke." = "Calls are written down with the model chosen in Dictation, in its language. Your side and the others' are recorded apart, so the transcript says who spoke.";
+"Calls you record show here." = "Calls you record show here.";
 "Cancel" = "Cancel";
 "Card layout" = "Card layout";
 "Cards" = "Cards";
@@ -220,6 +224,7 @@
 "Displays" = "Displays";
 "Done" = "Done";
 "Download" = "Download";
+"Download a speech model in Settings › Dictation, then try again." = "Download a speech model in Settings › Dictation, then try again.";
 "Drag a row to change the order. Clicking a card opens Activity Monitor, or Battery settings for power." = "Drag a row to change the order. Clicking a card opens Activity Monitor, or Battery settings for power.";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown.";
 "Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens.";
@@ -347,6 +352,7 @@
 "Keep monitoring after closing" = "Keep monitoring after closing";
 "Keep repeated copies" = "Keep repeated copies";
 "Keep the Mac awake while a timer runs" = "Keep the Mac awake while a timer runs";
+"Keep the audio" = "Keep the audio";
 "Keeping the Mac awake needs a signed copy of Sysbar." = "Keeping the Mac awake needs a signed copy of Sysbar.";
 "Keeping the Mac awake needs a small helper, set up once with your administrator approval." = "Keeping the Mac awake needs a small helper, set up once with your administrator approval.";
 "Keeps files and copies close at hand" = "Keeps files and copies close at hand";
@@ -401,8 +407,10 @@
 "Max" = "Max";
 "Maximize" = "Maximize";
 "Maximize, center and restore" = "Maximize, center and restore";
+"Me" = "Me";
 "Measuring…" = "Measuring…";
 "Medium" = "Medium";
+"Meetings" = "Meetings";
 "Memory" = "Memory";
 "Memory (RAM)" = "Memory (RAM)";
 "Menu Bar" = "Menu Bar";
@@ -453,6 +461,7 @@
 "Next" = "Next";
 "Next Display" = "Next Display";
 "No analytics, no account" = "No analytics, no account";
+"No calls yet" = "No calls yet";
 "No matches" = "No matches";
 "No open apps" = "No open apps";
 "No other apps are open." = "No other apps are open.";
@@ -494,6 +503,7 @@
 "Only when the pointer is on it" = "Only when the pointer is on it";
 "Open" = "Open";
 "Open %@" = "Open %@";
+"Open Settings…" = "Open Settings…";
 "Open Shortcuts" = "Open Shortcuts";
 "Open Sysbar" = "Open Sysbar";
 "Open System Settings" = "Open System Settings";
@@ -510,6 +520,8 @@
 "Orange" = "Orange";
 "Other desktop" = "Other desktop";
 "Other sounds while recording" = "Other sounds while recording";
+"Others" = "Others";
+"Otherwise the recording is deleted once the call is written down." = "Otherwise the recording is deleted once the call is written down.";
 "Page %1$@ of %2$@" = "Page %1$@ of %2$@";
 "Panel" = "Panel";
 "Paste" = "Paste";
@@ -550,8 +562,16 @@
 "Readouts shown" = "Readouts shown";
 "Ready for the next round?" = "Ready for the next round?";
 "Recommended" = "Recommended";
+"Record" = "Record";
+"Record calls and write them down on this Mac" = "Record calls and write them down on this Mac";
 "Record keys" = "Record keys";
 "Record shortcut" = "Record shortcut";
+"Record this %@ call?" = "Record this %@ call?";
+"Recording" = "Recording";
+"Recording a call may need everyone's consent where you live. Tell the others before you start." = "Recording a call may need everyone's consent where you live. Tell the others before you start.";
+"Recording the others needs macOS 14.2 or later." = "Recording the others needs macOS 14.2 or later.";
+"Recording this call. Click to stop." = "Recording this call. Click to stop.";
+"Recordings" = "Recordings";
 "Red" = "Red";
 "Redo" = "Redo";
 "Refresh rate" = "Refresh rate";
@@ -670,8 +690,10 @@
 "Sysbar can use them instead. The stashes in the current folder are left where they are." = "Sysbar can use them instead. The stashes in the current folder are left where they are.";
 "Sysbar is up to date" = "Sysbar is up to date";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent.";
+"Sysbar quit before the call was written down." = "Sysbar quit before the call was written down.";
 "Sysbar's helper" = "Sysbar's helper";
 "System" = "System";
+"System Audio Recording" = "System Audio Recording";
 "System Settings › General › Sharing › Remote Login. Or run this in its Terminal:" = "System Settings › General › Sharing › Remote Login. Or run this in its Terminal:";
 "System language" = "System language";
 "System readouts" = "System readouts";
@@ -713,11 +735,14 @@
 "The load has dropped and the temperature is falling." = "The load has dropped and the temperature is falling.";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.";
 "The microphone records what you say; Accessibility lets Sysbar type it into other apps." = "The microphone records what you say; Accessibility lets Sysbar type it into other apps.";
+"The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others." = "The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others.";
 "The most accurate, and the slowest" = "The most accurate, and the slowest";
 "The next round has started." = "The next round has started.";
 "The only connections are the daily update check on GitHub and the SSH sessions you add" = "The only connections are the daily update check on GitHub and the SSH sessions you add";
+"The others could not be recorded: allow System Audio Recording for Sysbar." = "The others could not be recorded: allow System Audio Recording for Sysbar.";
 "The processor and the graphics processor are both busy." = "The processor and the graphics processor are both busy.";
 "The processor is busy, so its cores are the warmest part." = "The processor is busy, so its cores are the warmest part.";
+"The recording could not be written down." = "The recording could not be written down.";
 "The server is unreachable." = "The server is unreachable.";
 "The server sent an unexpected response." = "The server sent an unexpected response.";
 "The server's key could not be verified. Connect once in Terminal with `ssh %@` and accept it." = "The server's key could not be verified. Connect once in Terminal with `ssh %@` and accept it.";
@@ -795,6 +820,7 @@
 "What's new" = "What's new";
 "What's new in %@" = "What's new in %@";
 "What's new, help, privacy and data sources" = "What's new, help, privacy and data sources";
+"When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends." = "When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends.";
 "When a stash is deleted" = "When a stash is deleted";
 "When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar." = "When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar.";
 "When it should sound upbeat: an exclamation mark at the end." = "When it should sound upbeat: an exclamation mark at the end.";
@@ -825,7 +851,9 @@
 "Words" = "Words";
 "Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it.";
 "Writing" = "Writing";
+"Writing down" = "Writing down";
 "Writing down what you said" = "Writing down what you said";
+"Written down on this Mac when it ends. Let the others know you are recording." = "Written down on this Mac when it ends. Let the others know you are recording.";
 "Yellow" = "Yellow";
 "You already have one, %@, so you can skip this step." = "You already have one, %@, so you can skip this step.";
 "You can change this any time in Settings." = "You can change this any time in Settings.";

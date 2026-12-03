@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sysbar — a system monitor for the Mac notch and menu bar</title>
-<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history, timers, a window switcher, window arranging, dictation and SSH servers.">
+<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history, timers, a window switcher, window arranging, dictation, meeting transcripts and SSH servers.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Atanur">
 <meta name="application-name" content="Sysbar">
@@ -102,6 +102,7 @@
     "Window switcher under the notch, opened with ⌘ Tab",
     "Window arranging from the keyboard: halves, quarters, thirds, displays, gaps, tiling and saved layouts",
     "Dictation: hold fn⇧ and speak, typed by Whisper models on the Mac",
+    "Meetings: records calls in Zoom, Teams, Meet and others, and writes them down on the Mac with who said what",
     "13 languages, VoiceOver and Reduce Motion support"
    ]
   },
@@ -2743,6 +2744,28 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-dmeta { display: flex; justify-content: space-between; gap: 10px; padding: 7px 16px; border-top: 1px solid #e3e3e8; font-size: 11px; color: #6e6e73; }
 #features .ft-dmeta b { font-weight: 600; color: #3a3a3c; }
 #features .ft-kc.ft-dkey { min-width: 104px; justify-content: center; }
+
+/* ---- Meetings: the question that drops from the notch, the recording light, the transcript ---- */
+#features .ft-mrec { display: inline-block; width: 10px; height: 10px; margin-left: -2px; border-radius: 50%; background: #ff453a; box-shadow: 0 0 0 3px rgba(255,69,58,.3); opacity: 0; transition: opacity .2s ease; }
+#features [data-ft-mstate="rec"] .ft-mrec { opacity: 1; animation: ft-mbreath 2.2s ease-in-out infinite; }
+@keyframes ft-mbreath { 50% { opacity: .45; } }
+#features .ft-mask { position: relative; z-index: 3; width: min(100%, 380px); margin: -2px auto 0; padding: 12px 14px; border-radius: 0 0 18px 18px; background: #000; color: #fff;
+  box-shadow: 0 18px 36px -14px rgba(0,0,0,.7); transform-origin: 50% 0; transition: transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+#features .ft-mask[hidden] { display: block; opacity: 0; transform: scaleY(.2); pointer-events: none; }
+#features .ft-mask h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 3px; font-size: 13px; font-weight: 600; }
+#features .ft-mask h4::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #ff453a; box-shadow: inset 0 0 0 2px #000, inset 0 0 0 6px #ff453a; flex: none; }
+#features .ft-mask p { margin: 0 0 10px 20px; font-size: 11.5px; line-height: 1.35; color: rgba(255,255,255,.62); }
+#features .ft-mbtns { display: flex; justify-content: flex-end; gap: 8px; }
+#features .ft-mbtn { height: 28px; padding: 0 14px; border-radius: 14px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(255,255,255,.14); }
+#features .ft-mbtn.ft-go { background: #ff453a; }
+#features .ft-mbtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#features .ft-mlines { min-height: 132px; padding: 12px 16px 14px; font-size: 13px; line-height: 1.45; }
+#features .ft-mlines p { margin: 0 0 6px; animation: ft-min .3s ease both; }
+#features .ft-mlines b { font-weight: 600; }
+#features .ft-mlines .ft-t { margin-right: 6px; color: #8e8e93; font-variant-numeric: tabular-nums; }
+#features .ft-mlines .ft-empty { color: #8e8e93; animation: none; }
+@keyframes ft-min { from { opacity: 0; transform: translateY(4px); } }
+
 #features .ft-kc.ft-dkey.ft-down { background: rgba(255,69,58,.45); box-shadow: inset 0 0 0 1px rgba(255,140,130,.8); }
 #features .ft-stage[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -2814,6 +2837,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
     <symbol id="ft-i-skip" viewBox="0 0 16 16"><path d="M3.8 3.6v8.8l6-4.4zM12.2 3.6v8.8"/></symbol>
     <symbol id="ft-i-stop" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.6"/></symbol>
     <symbol id="ft-i-switch" viewBox="0 0 16 16"><rect x="1.8" y="4.4" width="6.4" height="6.4" rx="1.6"/><rect x="7.8" y="5.2" width="6.4" height="6.4" rx="1.6"/></symbol>
+    <symbol id="ft-i-meet" viewBox="0 0 16 16"><circle cx="5.6" cy="5.4" r="2.1"/><path d="M1.8 13a3.8 3.8 0 0 1 7.6 0"/><circle cx="11" cy="6" r="1.7"/><path d="M10.2 9.6a3.2 3.2 0 0 1 4 3.4"/></symbol>
     <symbol id="ft-i-mic" viewBox="0 0 16 16"><rect x="5.6" y="1.8" width="4.8" height="8" rx="2.4"/><path d="M3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2v2.2"/></symbol>
     <symbol id="ft-i-arrange" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M8 2.8v10.4M8 8h6.2"/></symbol>
     <symbol id="ft-i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
@@ -3198,9 +3222,52 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
       </article>
     </div>
 
+    <!-- ============ Meetings ============ -->
+    <div class="ft-slot ft-slot-wide ft-rv" style="--ft-d:0ms">
+      <article class="ft-card" data-ft="meetings" aria-labelledby="ft-n-meetings">
+        <header class="ft-chead">
+          <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-meet"/></svg></span>
+          <h3 class="ft-name" id="ft-n-meetings">Meetings</h3>
+          <span class="ft-tag">Off until you turn it on</span>
+        </header>
+        <p class="ft-promise">Record a call and get it written down, on your Mac.</p>
+        <div class="ft-stage" role="group" tabindex="0" aria-label="Meetings demo, with a sample call" aria-describedby="ft-mt-hint" style="--ft-bp: 70% 30%" data-ft-mtstage data-ft-mstate="idle">
+          <div class="ft-sheet ft-dsheet">
+            <div class="ft-strip" aria-hidden="true">
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.4"></i><i style="--l:.26"></i></span><span class="ft-mrec"></span></span>
+              <span class="ft-notch"></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+            </div>
+          </div>
+          <div class="ft-mask" role="dialog" aria-label="Record this Zoom call?" data-ft-mask hidden>
+            <h4>Record this Zoom call?</h4>
+            <p>Written down on this Mac when it ends. Let the others know you are recording.</p>
+            <div class="ft-mbtns"><button class="ft-mbtn" type="button" data-ft-mno>Not now</button><button class="ft-mbtn ft-go" type="button" data-ft-myes>Record</button></div>
+          </div>
+          <div class="ft-dnote" aria-hidden="true">
+            <div class="ft-wbar"><i></i><i></i><i></i><span data-ft-mtitle>transcript.md</span></div>
+            <div class="ft-mlines" data-ft-mlines><p class="ft-empty">Start a call to see it written down.</p></div>
+            <div class="ft-dmeta"><span data-ft-mstatus>No call</span><span><b>Me</b> and <b>Others</b>, recorded apart</span></div>
+          </div>
+          <div class="ft-dock">
+            <button class="ft-kc ft-dkey" type="button" data-ft-mcall><span>Start a call</span></button>
+            <p class="ft-hint" id="ft-mt-hint">Try it — start a call, choose Record, then end the call. The transcript is a sample; the real one is written by Whisper on your Mac.</p>
+          </div>
+          <p class="ft-sr" role="status" data-ft-mtsay></p>
+        </div>
+        <ul class="ft-points">
+          <li>When a call starts in Zoom, Teams, Meet, FaceTime, Slack, Webex and others, a question drops from the notch: record this call?</li>
+          <li>Your microphone and the Mac's sound are recorded apart, so the transcript knows what you said and what the others said. A red light beside the notch shows while it records; click it to stop.</li>
+          <li>When the call ends it is written down on this Mac with your Dictation model, with times and speakers, as a Markdown file. The audio is deleted unless you keep it.</li>
+          <li>Recording a call may need everyone's consent: tell the others first. It needs the Microphone and System Audio Recording permissions, and macOS 14.2 or later for the others' side.</li>
+        </ul>
+        <a class="ft-more" href="/meetings/">More about meetings<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+
   </div>
 
-  <p class="ft-foot ft-rv">Fans and Keep awake use a small helper that macOS asks you to approve once. It can only set fan speeds and keep the Mac awake. On a Mac without a lid, Keep awake needs no helper. Switcher and Arrange need the Accessibility permission, and Dictation the Microphone too.</p>
+  <p class="ft-foot ft-rv">Fans and Keep awake use a small helper that macOS asks you to approve once. It can only set fan speeds and keep the Mac awake. On a Mac without a lid, Keep awake needs no helper. Switcher and Arrange need the Accessibility permission, Dictation the Microphone too, and Meetings also System Audio Recording.</p>
 </div>
 
 <script>
@@ -4032,10 +4099,65 @@ function dictationDemo(card) {
 }
 
 /* ==========================================================================
+   9. Meetings: a call starts, the question drops, the call is written down
+   ========================================================================== */
+function meetingsDemo(card) {
+  const stage = $("[data-ft-mtstage]", card), ask = $("[data-ft-mask]", card), call = $("[data-ft-mcall]", card);
+  const lines = $("[data-ft-mlines]", card), status = $("[data-ft-mstatus]", card), say = $("[data-ft-mtsay]", card);
+  const SCRIPT = [
+    ["Others", "Morning! Did everyone see the new numbers?"],
+    ["Me", "Yes, sales are up twelve percent this month."],
+    ["Others", "Great. Can you send the report by Friday?"],
+    ["Me", "Sure, I'll have it ready Thursday."],
+  ];
+  let state = "idle", timer = 0, n = 0, seconds = 0;
+  const set = s => { state = s; stage.setAttribute("data-ft-mstate", s); };
+  const label = t => { call.firstElementChild.textContent = t; };
+  const clock = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+  function reset() {
+    clearTimeout(timer); n = 0; seconds = 0; set("idle"); ask.hidden = true; label("Start a call");
+    lines.innerHTML = '<p class="ft-empty">Start a call to see it written down.</p>'; status.textContent = "No call";
+  }
+  function start() {
+    reset(); set("ask"); ask.hidden = false; label("End call"); status.textContent = "Zoom is using the microphone";
+    say.textContent = "A call started. Record this Zoom call?";
+  }
+  function record() {
+    ask.hidden = true; set("rec"); lines.innerHTML = ""; status.textContent = "Recording";
+    say.textContent = "Recording. End the call to write it down.";
+    const next = () => {
+      if (state !== "rec" || n >= SCRIPT.length) return;
+      const [who, text] = SCRIPT[n++]; seconds += 3 + text.length % 4;
+      const p = document.createElement("p");
+      p.innerHTML = `<span class="ft-t">${clock(seconds)}</span><b>${who}:</b> `;
+      p.append(text); lines.append(p);
+      timer = setTimeout(next, motion.reduce ? 0 : 1500);
+    };
+    timer = setTimeout(next, motion.reduce ? 0 : 700);
+  }
+  function end() {
+    clearTimeout(timer); ask.hidden = true;
+    if (state === "rec") {
+      while (n < SCRIPT.length) { const [who, text] = SCRIPT[n++]; seconds += 4; const p = document.createElement("p"); p.innerHTML = `<span class="ft-t">${clock(seconds)}</span><b>${who}:</b> `; p.append(text); lines.append(p); }
+      status.textContent = "Written down on this Mac"; say.textContent = "The call ended and was written down.";
+    } else { status.textContent = "Not recorded"; say.textContent = "The call ended without a recording."; }
+    set("done"); label("Start a call");
+  }
+  call.addEventListener("click", () => { if (state === "ask" || state === "rec") end(); else start(); });
+  $("[data-ft-myes]", card).addEventListener("click", record);
+  $("[data-ft-mno]", card).addEventListener("click", () => { ask.hidden = true; set("skip"); status.textContent = "Not recording this call"; say.textContent = "Not recording this call."; });
+  return {
+    el: stage, card,
+    start() { card.setAttribute("data-ft-live", ""); },
+    stop() { card.removeAttribute("data-ft-live"); if (state === "rec") clearTimeout(timer); },
+  };
+}
+
+/* ==========================================================================
    Visibility: demos run only while on screen and the tab is visible
    ========================================================================== */
 /* One demo failing to build must not take the others (or the section's visibility) down with it. */
-const demos = [["stash", stashDemo], ["clip", clipDemo], ["fans", fansDemo], ["keep", keepDemo], ["timers", timersDemo], ["switcher", switcherDemo], ["arrange", arrangeDemo], ["dictation", dictationDemo]].map(([k, make]) => {
+const demos = [["stash", stashDemo], ["clip", clipDemo], ["fans", fansDemo], ["keep", keepDemo], ["timers", timersDemo], ["switcher", switcherDemo], ["arrange", arrangeDemo], ["dictation", dictationDemo], ["meetings", meetingsDemo]].map(([k, make]) => {
   try { const card = $(`[data-ft="${k}"]`); return card ? make(card) : null; } catch (err) { console.error("features:", k, err); return null; }
 }).filter(Boolean);
 const watched = new Map();               /* element -> { on(bool) } */
@@ -5697,6 +5819,7 @@ btn.addEventListener("click", async () => {
           <li><a href="/window-switcher/">Switcher</a></li>
           <li><a href="/arrange-windows/">Arrange</a></li>
           <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
 <!-- guides:end -->
         </ul>

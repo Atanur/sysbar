@@ -24,6 +24,7 @@ Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts
 - Switcher: hold ⌘ and press Tab for a panel under the notch with one icon per window, of every app on every desktop. Release ⌘ to switch; number keys, Q, W, M, H and search work in the panel. Needs Accessibility; optional window previews also need Screen Recording. Apps such as Finder can be left out.
 - Arrange: moves and sizes the front window from the keyboard (halves, thirds, quarters, maximize, center, restore, move to another display) with ⌃⌥ shortcuts you can change, with an optional gap around windows. Also tiles every window on the screen (grid, columns, rows, cascade) and saves and restores window layouts per set of displays. Needs Accessibility.
 - Dictation: hold fn⇧ and speak; when you let go the words are typed into the focused text field (or left on the clipboard). Six Whisper models (Base, Small, Medium, Large v3 Turbo in two sizes, Large v3) run on the Mac with Metal, rated for accuracy and speed in 29 languages and downloaded once; nothing said leaves the Mac. Silence types nothing. A style (Writing, Messages, Chat, Cheerful) sets capitals and punctuation; a word list and fixes correct names; the Mac's sound is turned down while recording. The shortcut can be recorded, held or toggled. Needs Microphone, and Accessibility to type.
+- Meetings: when a call app (Zoom, Teams, Meet in a browser, FaceTime, Slack, Webex and others) starts using the microphone, Sysbar asks from the notch whether to record. The microphone (Me) and the Mac's sound (Others) are recorded apart; when the call ends it is written down on the Mac with the Dictation model as a Markdown transcript with times and speakers. No bot joins and nothing leaves the Mac. Needs Microphone and System Audio Recording (macOS 14.2+ for the others' side).
 - Remote devices: Linux servers and other Macs over SSH with your own keys or ssh-agent (CPU, memory, load, network, disk, NVIDIA GPU). Nothing is installed on the server.
 - 13 languages: English, Türkçe, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Русский, 日本語, 한국어, 简体中文, العربية.
 - Accessibility: every control is named for VoiceOver, nothing relies on colour alone, Reduce Motion is respected. The aim is WCAG 2.2 level AA.
@@ -40,6 +41,7 @@ Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts
 - [Window switcher that shows every window](https://sysbar.atanur.dev/window-switcher/)
 - [Arrange windows from the keyboard](https://sysbar.atanur.dev/arrange-windows/)
 - [Dictation with Whisper, on the Mac](https://sysbar.atanur.dev/dictation/)
+- [Record and transcribe calls on the Mac](https://sysbar.atanur.dev/meetings/)
 - [Monitor Linux servers and Macs over SSH](https://sysbar.atanur.dev/server-monitoring/)
 - [Every release](https://sysbar.atanur.dev/changelog/)
 

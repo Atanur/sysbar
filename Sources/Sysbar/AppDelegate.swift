@@ -23,6 +23,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let flag = CommandLine.arguments.firstIndex(of: "--dictation-test"), flag + 2 < CommandLine.arguments.count {
             statusController?.dictationTest(model: CommandLine.arguments[flag + 1], wav: CommandLine.arguments[flag + 2])
         }
+        if let flag = CommandLine.arguments.firstIndex(of: "--meeting-prompt"), flag + 1 < CommandLine.arguments.count {
+            let app = CommandLine.arguments[flag + 1]
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.statusController?.meetingPromptTest(app: app) }
+        }
+        if let flag = CommandLine.arguments.firstIndex(of: "--meeting-test"), flag + 1 < CommandLine.arguments.count,
+           let seconds = Double(CommandLine.arguments[flag + 1]) {
+            statusController?.meetingTest(seconds: seconds)
+        }
         if let flag = CommandLine.arguments.firstIndex(of: "--settings-page"), flag + 1 < CommandLine.arguments.count {
             statusController?.openSettingsForTesting(named: CommandLine.arguments[flag + 1])
         }

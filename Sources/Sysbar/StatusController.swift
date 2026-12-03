@@ -45,6 +45,10 @@ final class StatusController: NSObject, NSPopoverDelegate {
         onIndicator: { [weak self] in self?.showDictation($0) },
         onNeedsSetup: { [weak self] in self?.openSettings(page: .dictation) }
     )
+    /// Asks to record calls and writes them down.
+    private(set) lazy var meetings = MeetingController(preferences: preferences) { [weak self] _ in
+        self?.refreshNotchFeatures()
+    }
     /// Dictation's indicator in the menu bar, for when Sysbar is there and not in the island.
     private var dictationItem: NSStatusItem?
     /// Sysbar at the top of the screen, when Settings puts it there instead of in the menu bar.
@@ -172,6 +176,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 self?.timers.appWillTerminate()
                 self?.switcher.appWillTerminate()
                 self?.dictation.appWillTerminate()
+                self?.meetings.appWillTerminate()
                 self?.arranger.appWillTerminate()
             }
         }
@@ -381,6 +386,9 @@ final class StatusController: NSObject, NSPopoverDelegate {
             let value = KeepAwakeController.hasLid ? L("Lid closed, Mac awake") : L("Mac kept awake")
             statuses.append(NotchStatusInfo(status: .keepAwake, title: KeepAwakeController.title, value: value))
         }
+        if meetings.isRecording {
+            statuses.append(NotchStatusInfo(status: .meeting, title: L("Meetings"), value: L("Recording this call. Click to stop.")))
+        }
         if let indicator = notch.features.dictation {
             let value = indicator == .transcribing ? L("Writing down what you said") : L("Listening")
             statuses.append(NotchStatusInfo(status: .dictation, title: L("Dictation"), value: value))
@@ -432,6 +440,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
         }
         shortcuts[ShelfHotKeys.dictation] = dictation.hotKey
         dictation.sync()
+        meetings.sync()
         hotKeys.apply(shortcuts.compactMapValues { $0 })
         // After registering: a shortcut another app holds leaves the system's ⌘Tab where it was.
         switcher.sync(registered: !hotKeys.failed.contains(ShelfHotKeys.switcher))
@@ -644,6 +653,15 @@ final class StatusController: NSObject, NSPopoverDelegate {
     }
 
     func dictationTest(model: String, wav: String) { dictation.test(model: model, wav: wav) }
+
+    /// For screenshots: `Sysbar --meeting-prompt APP` asks about a call in APP.
+    func meetingPromptTest(app: String) { meetings.askForTesting(app: app) }
+
+    /// For testing: `Sysbar --meeting-test SECONDS` records a call for that long, then writes it down.
+    func meetingTest(seconds: Double) {
+        meetings.start(app: "Test")
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in self?.meetings.stop() }
+    }
 
     /// For screenshots: `Sysbar --settings-page NAME` opens Settings on that page (switcher, arrange, …).
     func openSettingsForTesting(named name: String) {
@@ -948,6 +966,8 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private func statusClicked(_ status: NotchStatus) {
         // Dictation's glyph is no panel's: clicking it gives up on the recording.
         if status == .dictation { return dictation.cancel() }
+        // The recording light stops the recording, which is then written down.
+        if status == .meeting { return meetings.stop() }
         if notch.isOpen, let model = viewModel, model.section == .system, model.selection == .thisMac, model.panel == status.panel {
             model.panel = nil
             return

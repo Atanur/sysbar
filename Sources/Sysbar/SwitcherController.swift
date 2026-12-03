@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import SwiftUI
 import SysbarCore
 
 /// The window switcher: hold the shortcut's modifiers and press its key to open it under the notch,
@@ -27,11 +28,14 @@ final class SwitcherController {
     private let recency = WindowRecency()
     private let model = SwitcherModel()
     private let previews = WindowPreviews()
-    private lazy var panel = SwitcherPanel(
-        model: model,
-        onHover: { [weak self] in self?.hovered($0) },
-        onPick: { [weak self] in self?.picked($0) },
-        onAllow: { [weak self] in self?.askForAccess() }
+    private lazy var panel = NotchPopup(
+        content: NSHostingView(rootView: SwitcherView(
+            model: model,
+            onHover: { [weak self] in self?.hovered($0) },
+            onPick: { [weak self] in self?.picked($0) },
+            onAllow: { [weak self] in self?.askForAccess() }
+        )),
+        label: L("Switcher")
     )
     /// The last windows found, shown at once on the next opening while fresher ones are looked for.
     private var lastList = WindowList()

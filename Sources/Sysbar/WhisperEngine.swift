@@ -35,9 +35,21 @@ final class WhisperEngine: @unchecked Sendable {
         }
     }
 
+    /// One stretch of what was heard, with its time from the start in seconds.
+    struct Segment {
+        let start: TimeInterval
+        let end: TimeInterval
+        let text: String
+    }
+
     /// The text in `samples`, in `language` (a two-letter code), or in the language it hears for nil.
     /// `prompt` names words to expect, which the model then spells as given.
     func transcribe(_ samples: [Float], language: String?, prompt: String? = nil) async throws -> String {
+        try await segments(samples, language: language, prompt: prompt, timed: false).map(\.text).joined()
+    }
+
+    /// What was heard in `samples`, in pieces with their times, for a long recording.
+    func segments(_ samples: [Float], language: String?, prompt: String? = nil, timed: Bool = true) async throws -> [Segment] {
         try await run {
             guard let context = self.context else { throw Failure.cannotLoad }
             var parameters = whisper_full_default_params(WHISPER_SAMPLING_GREEDY)
@@ -45,7 +57,7 @@ final class WhisperEngine: @unchecked Sendable {
             parameters.print_realtime = false
             parameters.print_timestamps = false
             parameters.print_special = false
-            parameters.no_timestamps = true
+            parameters.no_timestamps = !timed
             parameters.suppress_blank = true
             parameters.n_threads = Int32(max(1, min(8, ProcessInfo.processInfo.activeProcessorCount - 2)))
             parameters.suppress_nst = true
@@ -66,9 +78,14 @@ final class WhisperEngine: @unchecked Sendable {
             }
             let status = samples.withUnsafeBufferPointer { whisper_full(context, parameters, $0.baseAddress, Int32($0.count)) }
             guard status == 0 else { throw Failure.cannotTranscribe }
-            return (0..<whisper_full_n_segments(context))
-                .map { String(cString: whisper_full_get_segment_text(context, $0)) }
-                .joined()
+            // Segment times are in hundredths of a second.
+            return (0..<whisper_full_n_segments(context)).map {
+                Segment(
+                    start: TimeInterval(whisper_full_get_segment_t0(context, $0)) / 100,
+                    end: TimeInterval(whisper_full_get_segment_t1(context, $0)) / 100,
+                    text: String(cString: whisper_full_get_segment_text(context, $0))
+                )
+            }
         }
     }
 

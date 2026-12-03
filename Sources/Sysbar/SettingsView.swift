@@ -22,6 +22,7 @@ extension SettingsPage {
         case .switcher: L("Switcher")
         case .arrange: L("Arrange")
         case .dictation: L("Dictation")
+        case .meetings: L("Meetings")
         case .general: L("General")
         case .about: L("About")
         }
@@ -43,6 +44,7 @@ extension SettingsPage {
         case .switcher: L("Every open window under the notch, with a shortcut")
         case .arrange: L("Moves and sizes the front window with shortcuts")
         case .dictation: L("Speak, and the words are typed where you are")
+        case .meetings: L("Record calls and write them down on this Mac")
         case .general: L("Where Sysbar lives, language, startup, updates and reset")
         case .about: L("What's new, help, privacy and data sources")
         }
@@ -65,6 +67,7 @@ extension SettingsPage {
         case .switcher: "rectangle.stack"
         case .arrange: "rectangle.split.2x1"
         case .dictation: "mic"
+        case .meetings: "person.2.wave.2"
         case .general: "gearshape"
         case .about: "info.circle"
         }
@@ -333,6 +336,7 @@ struct SettingsView: View {
         case .switcher: SwitcherSettingsPage(preferences: preferences)
         case .arrange: ArrangeSettingsPage(preferences: preferences)
         case .dictation: DictationSettingsPage(preferences: preferences, models: .shared)
+        case .meetings: MeetingsSettingsPage(preferences: preferences, store: .shared)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .about: AboutPage(updater: updater, preferences: preferences)
         }

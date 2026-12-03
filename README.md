@@ -49,6 +49,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | **[Switcher](https://sysbar.atanur.dev/window-switcher/)** | Hold ⌘ and press Tab for every window of every app, on every desktop, under the notch, with optional window previews. |
 | **[Arrange](https://sysbar.atanur.dev/arrange-windows/)** | Halves, thirds, quarters and displays from the keyboard, with gaps, tiling of every window and saved layouts. |
 | **[Dictation](https://sysbar.atanur.dev/dictation/)** | Hold fn⇧ and speak: Whisper models turn it into text on your Mac and type it where you are. Nothing you say leaves it. |
+| **[Meetings](https://sysbar.atanur.dev/meetings/)** | Record a call in Zoom, Teams or Meet and get it written down on your Mac, with what you said and what the others said. |
 | **[Servers over SSH](https://sysbar.atanur.dev/server-monitoring/)** | Watch a Linux server or another Mac with your own ssh keys. Nothing to install on it. |
 
 Sysbar is in 13 languages and follows your system language. Every feature is explained on the [website](https://sysbar.atanur.dev).

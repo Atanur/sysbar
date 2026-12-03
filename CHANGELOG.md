@@ -3,6 +3,13 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.10.0 — 2026-12-03
+
+- **Meetings**: when a call starts in Zoom, Microsoft Teams, Google Meet, FaceTime, Slack, Webex and others, a question drops from the notch asking whether to record it. When the call ends, it is written down on this Mac with your Dictation model, as a Markdown transcript with times and speakers. No bot joins the call, and nothing leaves the Mac.
+- Your microphone and the Mac's sound are recorded apart, so the transcript tells what you said from what the others said, and leaves out what the microphone heard from the speakers. A red light beside the notch shows while it records; click it to stop.
+- Calls are listed in Settings › Meetings, where they can be opened, shown in Finder or deleted. The audio is deleted once a call is written down, unless you choose to keep it. Recording the others needs the System Audio Recording permission and macOS 14.2 or later.
+- The Switcher and the question about a call are drawn by the same popup, so they look alike, joined to the notch.
+
 ## 0.9.1 — 2026-12-03
 
 - Dictation has a style for everything you say: Writing for email and documents, Messages for work chats without the full stop, Chat with no capitals, and Cheerful with an exclamation mark. The words stay as you said them; only the capitals and punctuation change.

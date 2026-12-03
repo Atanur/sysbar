@@ -89,6 +89,8 @@ final class Preferences: ObservableObject {
         static let dictationReplacements = "dictationReplacements"
         static let dictationQuiet = "dictationQuiet"
         static let dictationStyle = "dictationStyle"
+        static let meetingsEnabled = "meetingsEnabled"
+        static let meetingsKeepAudio = "meetingsKeepAudio"
         static let thisMacName = "thisMacName"
         static let searchesLocalNetwork = "searchesLocalNetwork"
         static let hiddenSuggestions = "hiddenSuggestions"
@@ -365,6 +367,15 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(dictationQuiet.rawValue, forKey: Key.dictationQuiet) }
     }
 
+    /// Meetings: ask to record calls, and write them down on this Mac. Off until the user turns it on.
+    @Published var meetingsEnabled: Bool {
+        didSet { defaults.set(meetingsEnabled, forKey: Key.meetingsEnabled) }
+    }
+    /// Keep the recordings once they are written down, instead of deleting them.
+    @Published var meetingsKeepAudio: Bool {
+        didSet { defaults.set(meetingsKeepAudio, forKey: Key.meetingsKeepAudio) }
+    }
+
     /// Arrange: shortcuts that move and size the front window. Off until the user turns it on.
     @Published var arrangeEnabled: Bool {
         didSet { defaults.set(arrangeEnabled, forKey: Key.arrangeEnabled) }
@@ -571,6 +582,8 @@ final class Preferences: ObservableObject {
             .flatMap { try? JSONDecoder().decode([DictationReplacement].self, from: $0) } ?? []
         dictationQuiet = defaults.string(forKey: Key.dictationQuiet).flatMap(DictationQuiet.init(rawValue:)) ?? .lower
         dictationStyle = defaults.string(forKey: Key.dictationStyle).flatMap(DictationStyle.init(rawValue:)) ?? .formal
+        meetingsEnabled = defaults.bool(forKey: Key.meetingsEnabled)
+        meetingsKeepAudio = defaults.bool(forKey: Key.meetingsKeepAudio)
         switcherPreviews = defaults.bool(forKey: Key.switcherPreviews)
         switcherShortcut = defaults.data(forKey: Key.switcherShortcut)
             .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandTab } ?? .commandTab
@@ -715,6 +728,8 @@ final class Preferences: ObservableObject {
         dictationReplacements = []
         dictationQuiet = .lower
         dictationStyle = .formal
+        meetingsEnabled = false
+        meetingsKeepAudio = false
         switcherPreviews = false
         if !keepingDevices {
             thisMacName = ""

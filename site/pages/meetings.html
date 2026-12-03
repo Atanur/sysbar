@@ -1,0 +1,58 @@
+<!--
+title: Record and transcribe Zoom, Teams and Meet calls on your Mac — Sysbar
+description: Free, open-source meeting transcripts for Mac. Sysbar asks to record a call, then writes it down on the Mac with Whisper, saying who spoke. No bot joins the call, and nothing leaves the Mac.
+path: /meetings/
+crumb: Meetings
+card: Record a call in Zoom, Teams or Meet, and get it written down on your Mac, with who said what.
+order: 30
+-->
+  <header class="hero">
+    <p class="eyebrow">Meetings</p>
+    <h1>Record a call, and get it written down on your Mac.</h1>
+    <p class="lead">When a call starts, Sysbar asks from the notch whether to record it. When it ends, the call is written down on this Mac with Whisper, saying who spoke when. No bot joins the call and nothing leaves the Mac. It is free and open source, and it is off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>How it works</h2>
+      <ul>
+        <li>A call app starts using the microphone: Zoom, Microsoft Teams, Google Meet in a browser, FaceTime, Slack, Webex, Discord, WhatsApp or Telegram. A question drops from the notch: <strong>Record this call?</strong> With no answer, it goes away after half a minute;</li>
+        <li>choose <strong>Record</strong>. A red light beside the notch shows while it records; click it to stop;</li>
+        <li>the call ends when the app lets go of the microphone. Sysbar then writes it down with the speech model chosen in Dictation, in its language, with its words and fixes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Who said what</h2>
+      <p>Your microphone and what the Mac plays are recorded apart: your side is <strong>Me</strong>, everyone else's is <strong>Others</strong>. The two are put together by time into one conversation, each line marked with its time and speaker. When the microphone also picks up the speakers, those lines are recognised and left out, so the others' words are not written twice.</p>
+    </section>
+
+    <section>
+      <h2>Where the transcripts are</h2>
+      <p>Each call gets a folder with its transcript as a Markdown file, in Settings › Features › Meetings, where calls can be opened, shown in Finder or deleted. The recording is deleted once the call is written down, unless you turn on <strong>Keep the audio</strong>.</p>
+    </section>
+
+    <section>
+      <h2>Consent</h2>
+      <p>Recording a call may need everyone's consent where you live. Tell the others before you record; the question under the notch reminds you each time.</p>
+    </section>
+
+    <section>
+      <h2>Permissions and privacy</h2>
+      <p>Meetings needs the Microphone permission for your side, and System Audio Recording, which macOS asks for the first time you record, for the others'. Recording the others needs macOS 14.2 or later. Audio and transcripts stay on the Mac; nothing is uploaded, and no bot joins the call.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>How do I transcribe a Zoom or Teams call on a Mac for free?</summary>
+        <div><p>Turn on Meetings in Sysbar and download a speech model in Dictation. When the call starts, choose Record; when it ends, the transcript is written on your Mac.</p></div></details>
+      <details class="q"><summary>Does a bot join the meeting?</summary>
+        <div><p>No. Sysbar records what your Mac hears and plays, so nobody else sees anything join the call. That is also why you should tell the others you are recording.</p></div></details>
+      <details class="q"><summary>Does it work with Google Meet?</summary>
+        <div><p>Yes. Meet runs in your browser, and Sysbar asks when the browser starts using the microphone for the call.</p></div></details>
+      <details class="q"><summary>Can it tell the other people apart?</summary>
+        <div><p>Not yet. It tells your side from everyone else's, because the two are recorded apart. Telling several other people apart is planned.</p></div></details>
+      <details class="q"><summary>Does it summarise the call?</summary>
+        <div><p>No. It writes down what was said, word for word, on your Mac. There is no summary, which would need a language model.</p></div></details>
+    </section>
+  </div>
