@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.8.2 — 2026-12-03
+
+- Arrange slides the window into place instead of jumping: moving and resizing together in a quarter of a second, and picking up from where it is going when a shortcut is pressed again. With Reduce Motion on, the window still lands at once. Thanks to Barış İnan.
+
 ## 0.8.1 — 2026-12-01
 
 - The Switcher offers Finder only for its open windows: with none open, it no longer shows as an app to switch to, since it is always running to draw the desktop. Q no longer quits Finder.
