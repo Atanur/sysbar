@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sysbar — a system monitor for the Mac notch and menu bar</title>
-<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history, timers, a window switcher, window arranging and SSH servers.">
+<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history, timers, a window switcher, window arranging, dictation and SSH servers.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Atanur">
 <meta name="application-name" content="Sysbar">
@@ -50,7 +50,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://sysbar.atanur.dev/#app",
    "name": "Sysbar",
-   "description": "A free, open-source system monitor for macOS that lives around the MacBook notch or in the menu bar. It shows CPU, GPU, memory, power, disk, network and temperatures, watches Linux servers and other Macs over SSH, and adds clipboard history, Stash, fan control, keep awake, timers, a window switcher and window arranging.",
+   "description": "A free, open-source system monitor for macOS that lives around the MacBook notch or in the menu bar. It shows CPU, GPU, memory, power, disk, network and temperatures, watches Linux servers and other Macs over SSH, and adds clipboard history, Stash, fan control, keep awake, timers, a window switcher, window arranging and on-device dictation.",
    "url": "https://sysbar.atanur.dev/",
    "image": "https://sysbar.atanur.dev/assets/og.png",
    "applicationCategory": "UtilitiesApplication",
@@ -100,7 +100,8 @@
     "Keep awake, also with the lid closed",
     "Timers: focus rounds with breaks, and countdowns",
     "Window switcher under the notch, opened with ⌘ Tab",
-    "Window arranging from the keyboard: halves, quarters, thirds, displays",
+    "Window arranging from the keyboard: halves, quarters, thirds, displays, gaps, tiling and saved layouts",
+    "Dictation: hold fn⇧ and speak, typed by Whisper models on the Mac",
     "13 languages, VoiceOver and Reduce Motion support"
    ]
   },
@@ -129,7 +130,7 @@
      "name": "Does Sysbar send any data?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No analytics and no accounts. Its only request is a daily check for a new release on GitHub, which you can turn off, besides the SSH sessions you set up yourself."
+      "text": "No analytics and no accounts. Its only requests are a daily check for a new release on GitHub, which you can turn off, and the Dictation models you choose to download, besides the SSH sessions you set up yourself."
      }
     },
     {
@@ -157,7 +158,7 @@
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/">
 <meta property="og:title" content="Sysbar — see what your Mac is doing">
-<meta property="og:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control, keep awake, timers, a window switcher and window arranging.">
+<meta property="og:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control, keep awake, timers, a window switcher, window arranging and dictation.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
 <meta property="og:image:type" content="image/png">
@@ -166,7 +167,7 @@
 <meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sysbar — see what your Mac is doing">
-<meta name="twitter:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control, keep awake, timers, a window switcher and window arranging.">
+<meta name="twitter:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control, keep awake, timers, a window switcher, window arranging and dictation.">
 <meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
 <meta name="twitter:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
 <script>document.documentElement.classList.add("js")</script>
@@ -2693,6 +2694,33 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-ag { position: relative; width: 16px; height: 11px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); }
 #features .ft-ag b { position: absolute; border-radius: 1px; background: #fff; }
 #features .ft-dock-a { padding-top: 12px; min-height: 0; }
+
+/* ---- Dictation: the closed island with its microphone, and a note being typed into ---- */
+#features .ft-dsheet { padding-bottom: 0; }
+#features .ft-dsheet .ft-strip { margin-bottom: 0; }
+#features .ft-dmic { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: -2px; color: #fff; opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .25s var(--ft-ease); }
+#features .ft-dmic::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255,69,58,.38); transform: scale(calc(1 + var(--lv, 0) * .7)); transition: transform .08s ease-out; }
+#features .ft-dmic::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #ff453a; }
+#features .ft-dmic .ft-i { position: relative; z-index: 1; width: 12px; height: 12px; stroke-width: 1.7; }
+#features .ft-dwave { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2px; opacity: 0; }
+#features .ft-dwave i { width: 2px; height: 12px; border-radius: 1px; background: #fff; animation: ft-dwave .9s ease-in-out infinite; animation-delay: calc(var(--i) * -.15s); }
+@keyframes ft-dwave { 0%, 100% { transform: scaleY(.3); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
+#features [data-ft-dstate="rec"] .ft-dmic, #features [data-ft-dstate="work"] .ft-dmic { opacity: 1; transform: none; }
+#features [data-ft-dstate="work"] .ft-dmic::before, #features [data-ft-dstate="work"] .ft-dmic::after, #features [data-ft-dstate="work"] .ft-dmic .ft-i { opacity: 0; }
+#features [data-ft-dstate="work"] .ft-dwave { opacity: 1; }
+#features .ft-dnote { position: relative; z-index: 1; margin: 26px auto 0; width: min(100%, 440px); border-radius: 10px; overflow: hidden; background: #f6f6f8; color: #1d1d1f; box-shadow: 0 18px 40px -12px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.25); }
+#features .ft-dnote .ft-wbar { height: 22px; gap: 6px; padding: 0 10px; }
+#features .ft-dnote .ft-wbar i { width: 9px; height: 9px; }
+#features .ft-dnote .ft-wbar span { margin-left: 8px; font-size: 11px; font-weight: 600; color: #6e6e73; }
+#features .ft-dtext { min-height: 96px; padding: 14px 16px 16px; font-size: 14px; line-height: 1.45; }
+#features .ft-dtext p { margin: 0 0 6px; }
+#features .ft-dtext p:last-child { margin-bottom: 0; }
+#features .ft-dcaret { display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: #0a84ff; animation: ft-dblink 1s steps(1) infinite; }
+@keyframes ft-dblink { 50% { opacity: 0; } }
+#features .ft-dmeta { display: flex; justify-content: space-between; gap: 10px; padding: 7px 16px; border-top: 1px solid #e3e3e8; font-size: 11px; color: #6e6e73; }
+#features .ft-dmeta b { font-weight: 600; color: #3a3a3c; }
+#features .ft-kc.ft-dkey { min-width: 104px; justify-content: center; }
+#features .ft-kc.ft-dkey.ft-down { background: rgba(255,69,58,.45); box-shadow: inset 0 0 0 1px rgba(255,140,130,.8); }
 #features .ft-stage[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* the last of an odd number of cards takes the whole row, text on the left, demo on the right */
@@ -2763,6 +2791,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
     <symbol id="ft-i-skip" viewBox="0 0 16 16"><path d="M3.8 3.6v8.8l6-4.4zM12.2 3.6v8.8"/></symbol>
     <symbol id="ft-i-stop" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.6"/></symbol>
     <symbol id="ft-i-switch" viewBox="0 0 16 16"><rect x="1.8" y="4.4" width="6.4" height="6.4" rx="1.6"/><rect x="7.8" y="5.2" width="6.4" height="6.4" rx="1.6"/></symbol>
+    <symbol id="ft-i-mic" viewBox="0 0 16 16"><rect x="5.6" y="1.8" width="4.8" height="8" rx="2.4"/><path d="M3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2v2.2"/></symbol>
     <symbol id="ft-i-arrange" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M8 2.8v10.4M8 8h6.2"/></symbol>
     <symbol id="ft-i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
     <symbol id="ft-i-desks" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8" rx="1.4"/><path d="M5.5 13.5h5"/></symbol>
@@ -3071,7 +3100,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
           <li>Hold ⌘ and press Tab. A panel drops from the notch with one icon per window, on every desktop. An app with two windows appears twice.</li>
           <li>Tab moves along, ⇧ goes back, and letting go of ⌘ switches. Press 1 to 9, or 0, to jump straight to a window.</li>
           <li>Marks show minimized windows and windows on another desktop. While it is open: Q quits, W closes, M minimizes, H hides, other letters search, Esc cancels.</li>
-          <li>Change the shortcut in Settings. With ⌘Tab, macOS's own switcher comes back when Switcher is off or Sysbar quits. It shows icons and titles, not thumbnails, so it needs Accessibility but not Screen Recording.</li>
+          <li>Change the shortcut in Settings. With ⌘Tab, macOS's own switcher comes back when Switcher is off or Sysbar quits. Turn on Window previews to see a picture of each window, which needs Screen Recording; leave out apps such as Finder.</li>
         </ul>
         <a class="ft-more" href="/window-switcher/">More about the window switcher<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </article>
@@ -3100,15 +3129,54 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
         <ul class="ft-points">
           <li>Hold ⌃⌥ and press ← → ↑ ↓ for halves. Press a half again for two thirds, then one third. U I J K are quarters, D F G thirds, E T two thirds.</li>
           <li>↩ maximizes, C centers, ⌫ puts the window back where it was before you first arranged it. Add ⌘ to ← → to send it to the previous or next display.</li>
+          <li>Leave a gap around windows, tile every window on the screen in a grid, columns, rows or a cascade, and save a layout with ⌃⌥S to put back with ⌃⌥L.</li>
           <li>Record your own two or three modifiers for the held keys, re-record any single shortcut, or turn off a whole group. It needs the Accessibility permission.</li>
         </ul>
         <a class="ft-more" href="/arrange-windows/">More about arranging windows<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </article>
     </div>
 
+    <!-- ============ Dictation ============ -->
+    <div class="ft-slot ft-slot-wide ft-rv" style="--ft-d:0ms">
+      <article class="ft-card" data-ft="dictation" aria-labelledby="ft-n-dictation">
+        <header class="ft-chead">
+          <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-mic"/></svg></span>
+          <h3 class="ft-name" id="ft-n-dictation">Dictation</h3>
+          <span class="ft-tag">Off until you turn it on</span>
+        </header>
+        <p class="ft-promise">Hold two keys, speak, and the words are typed where you are.</p>
+        <div class="ft-stage" role="group" tabindex="0" aria-label="Dictation demo, with a sample note" aria-describedby="ft-dc-hint" style="--ft-bp: 40% 30%" data-ft-dcstage data-ft-dstate="idle">
+          <div class="ft-sheet ft-dsheet">
+            <div class="ft-strip" aria-hidden="true">
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.4"></i><i style="--l:.26"></i></span><span class="ft-dmic" data-ft-dmic><svg class="ft-i"><use href="#ft-i-mic"/></svg><span class="ft-dwave"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></span></span>
+              <span class="ft-notch"></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+            </div>
+          </div>
+          <div class="ft-dnote" aria-hidden="true">
+            <div class="ft-wbar"><i></i><i></i><i></i><span>Notes</span></div>
+            <div class="ft-dtext" data-ft-dtext><p><span data-ft-dline></span><span class="ft-dcaret"></span></p></div>
+            <div class="ft-dmeta"><span data-ft-dlang>English</span><span><b>Whisper Large v3 Turbo</b> · on this Mac</span></div>
+          </div>
+          <div class="ft-dock">
+            <button class="ft-kc ft-dkey" type="button" data-ft-dkey aria-label="fn Shift. Hold to dictate a sample sentence; let go to type it."><span aria-hidden="true">fn ⇧</span></button>
+            <p class="ft-hint" id="ft-dc-hint">Try it — hold the keys while it listens, then let go. With the demo focused, hold Space. Each try speaks another language.</p>
+          </div>
+          <p class="ft-sr" role="status" data-ft-dcsay></p>
+        </div>
+        <ul class="ft-points">
+          <li>Hold fn⇧ and speak. A red microphone shows beside the notch while it listens; let go and the words are typed into the text field you are in, or left on the clipboard when there is none.</li>
+          <li>It runs Whisper on this Mac, with Metal. Nothing you say leaves it, and a recording with no speech in it types nothing.</li>
+          <li>Pick Whisper Small, Large v3 Turbo or Large v3 in Settings. Each is rated for accuracy and speed in the language you speak, with error rates for 29 languages, and downloaded once.</li>
+          <li>Record another shortcut, or switch to pressing it once to start and again to stop. Escape throws a recording away. It needs the Microphone permission, and Accessibility to type into other apps.</li>
+        </ul>
+        <a class="ft-more" href="/dictation/">More about dictation<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+
   </div>
 
-  <p class="ft-foot ft-rv">Fans and Keep awake use a small helper that macOS asks you to approve once. It can only set fan speeds and keep the Mac awake. On a Mac without a lid, Keep awake needs no helper. Switcher and Arrange need the Accessibility permission.</p>
+  <p class="ft-foot ft-rv">Fans and Keep awake use a small helper that macOS asks you to approve once. It can only set fan speeds and keep the Mac awake. On a Mac without a lid, Keep awake needs no helper. Switcher and Arrange need the Accessibility permission, and Dictation the Microphone too.</p>
 </div>
 
 <script>
@@ -3880,10 +3948,70 @@ function arrangeDemo(card) {
 }
 
 /* ==========================================================================
+   8. Dictation: hold the key, the island listens, the words are typed
+   ========================================================================== */
+function dictationDemo(card) {
+  const stage = $("[data-ft-dcstage]", card), key = $("[data-ft-dkey]", card), mic = $("[data-ft-dmic]", card);
+  const line = $("[data-ft-dline]", card), langEl = $("[data-ft-dlang]", card), say = $("[data-ft-dcsay]", card);
+  const SAMPLES = [
+    ["English", "Remind me to send the slides to Maya before the call at four."],
+    ["Türkçe", "Yarın sabah dokuzda ekip toplantısı var, raporu hazırlamayı unutma."],
+    ["Español", "La reunión empieza a las tres; llevo los gráficos nuevos."],
+    ["Deutsch", "Ich bin in zehn Minuten da, fangt ruhig schon ohne mich an."],
+    ["日本語", "明日の打ち合わせは午後二時からでお願いします。"],
+  ];
+  let n = 0, state = "idle", levelId = 0, typeId = 0, workId = 0, auto = !motion.reduce, autoId = 0, began = false;
+  const set = s => { state = s; stage.setAttribute("data-ft-dstate", s); };
+  function listen() {
+    if (state === "rec") return;
+    clearTimeout(typeId); clearTimeout(workId);
+    set("rec"); key.classList.add("ft-down");
+    say.textContent = "Listening.";
+    const tick = () => { mic.style.setProperty("--lv", motion.reduce ? .4 : (.25 + Math.random() * .75).toFixed(2)); levelId = setTimeout(tick, 110); };
+    tick();
+  }
+  function release() {
+    if (state !== "rec") return;
+    clearTimeout(levelId); key.classList.remove("ft-down");
+    const [lang, text] = SAMPLES[n % SAMPLES.length]; n++;
+    set("work");
+    workId = setTimeout(() => {
+      set("idle"); langEl.textContent = lang;
+      if (motion.reduce) { line.textContent = text; say.textContent = text; return; }
+      const words = text.split(/(\s+)/); let i = 0; line.textContent = "";
+      const step = () => { if (i >= words.length) { say.textContent = text; return; } line.textContent += words[i++]; typeId = setTimeout(step, 45); };
+      step();
+    }, motion.reduce ? 0 : 650);
+  }
+  const stopAuto = () => { auto = false; clearTimeout(autoId); };
+  key.addEventListener("pointerdown", e => { e.preventDefault(); stopAuto(); try { key.setPointerCapture(e.pointerId); } catch {} listen(); });
+  key.addEventListener("pointerup", release);
+  key.addEventListener("pointercancel", release);
+  key.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); stopAuto(); listen(); } });
+  key.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); release(); } });
+  stage.addEventListener("keydown", e => { if (e.target === stage && e.code === "Space") { e.preventDefault(); if (!e.repeat) { stopAuto(); listen(); } } });
+  stage.addEventListener("keyup", e => { if (e.target === stage && e.code === "Space") { e.preventDefault(); release(); } });
+  motionSubs.push(() => { if (motion.reduce) stopAuto(); });
+  line.textContent = SAMPLES[SAMPLES.length - 1][1];
+  langEl.textContent = SAMPLES[SAMPLES.length - 1][0];
+  return {
+    el: stage, card,
+    start() {
+      card.setAttribute("data-ft-live", "");
+      if (auto && !began) {
+        began = true;
+        autoId = setTimeout(() => { if (!auto) return; listen(); autoId = setTimeout(() => { if (auto) release(); }, 1800); }, 900);
+      }
+    },
+    stop() { card.removeAttribute("data-ft-live"); clearTimeout(autoId); clearTimeout(levelId); if (state === "rec") release(); },
+  };
+}
+
+/* ==========================================================================
    Visibility: demos run only while on screen and the tab is visible
    ========================================================================== */
 /* One demo failing to build must not take the others (or the section's visibility) down with it. */
-const demos = [["stash", stashDemo], ["clip", clipDemo], ["fans", fansDemo], ["keep", keepDemo], ["timers", timersDemo], ["switcher", switcherDemo], ["arrange", arrangeDemo]].map(([k, make]) => {
+const demos = [["stash", stashDemo], ["clip", clipDemo], ["fans", fansDemo], ["keep", keepDemo], ["timers", timersDemo], ["switcher", switcherDemo], ["arrange", arrangeDemo], ["dictation", dictationDemo]].map(([k, make]) => {
   try { const card = $(`[data-ft="${k}"]`); return card ? make(card) : null; } catch (err) { console.error("features:", k, err); return null; }
 }).filter(Boolean);
 const watched = new Map();               /* element -> { on(bool) } */
@@ -5006,7 +5134,7 @@ new ResizeObserver(() => { const w = stage.clientWidth; if (w !== lastW) { lastW
     <article class="pv-card pv-c-quiet pv-r" style="--pv-d:80ms">
       <span class="pv-ico" aria-hidden="true"><svg class="pv-i" viewBox="0 0 24 24"><path d="M2.8 9.2a13.6 13.6 0 0 1 18.4 0M5.9 12.6a9.2 9.2 0 0 1 12.2 0M9 16a4.8 4.8 0 0 1 6 0"/><circle cx="12" cy="19.4" r=".9"/><path d="M4 4l16 16"/></svg></span>
       <h3>Quiet on the network</h3>
-      <p>No accounts, no analytics. Besides the SSH sessions you set up, Sysbar's only request is a daily check for a new release on GitHub, which you can turn off. Nothing about your Mac is sent.</p>
+      <p>No accounts, no analytics. Besides the SSH sessions you set up and the Dictation models you choose to download, Sysbar's only request is a daily check for a new release on GitHub, which you can turn off. Nothing about your Mac, and nothing you say, is sent.</p>
       <div class="pv-stats" style="padding-top:12px"><div class="pv-stat"><b>0</b><span>analytics</span></div></div>
     </article>
 
@@ -5399,7 +5527,7 @@ if (moves && "IntersectionObserver" in window) {
       </details>
       <details>
         <summary>Does Sysbar send any data?<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
-        <div class="in-body"><p>No analytics and no accounts. Its only request is a daily check for a new release on GitHub, which you can turn off, besides the SSH sessions you set up yourself.</p></div>
+        <div class="in-body"><p>No analytics and no accounts. Its only requests are a daily check for a new release on GitHub, which you can turn off, and the Dictation models you choose to download, besides the SSH sessions you set up yourself.</p></div>
       </details>
       <details>
         <summary>Build from source<svg class="in-i" viewBox="0 0 16 16" aria-hidden="true"><use href="#in-i-chev"/></svg></summary>
@@ -5544,6 +5672,7 @@ btn.addEventListener("click", async () => {
           <li><a href="/timers/">Timers</a></li>
           <li><a href="/window-switcher/">Switcher</a></li>
           <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
 <!-- guides:end -->
         </ul>

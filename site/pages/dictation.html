@@ -1,0 +1,71 @@
+<!--
+title: Dictation for Mac with Whisper, on device — Sysbar
+description: Free, open-source dictation for Mac. Hold fn⇧, speak, and the words are typed where you are. Whisper models run on the Mac; nothing you say leaves it.
+path: /dictation/
+crumb: Dictation
+card: Hold fn⇧ and speak: Whisper turns it into text on the Mac and types it where you are.
+order: 29
+-->
+  <header class="hero">
+    <p class="eyebrow">Dictation</p>
+    <h1>Hold two keys, speak, and the words are typed where you are.</h1>
+    <p class="lead">Dictation turns what you say into text with Whisper speech models that run on the Mac, and types it into the text field you are in. Nothing you say leaves the Mac. It is free and open source, and it is off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>How it works</h2>
+      <ul>
+        <li>Hold <kbd>fn</kbd><kbd>⇧</kbd> and speak. A red microphone appears beside the notch while it listens, its halo following your voice;</li>
+        <li>let go. A waveform shows while the model writes down what you said, usually in a second or two;</li>
+        <li>the text is typed into the text field you are in. With no text field in front, it is left on the clipboard to paste. What was on the clipboard before is put back, and the dictation is kept out of clipboard histories.</li>
+      </ul>
+      <p>When Sysbar is in the menu bar instead of around the notch, the microphone shows there.</p>
+    </section>
+
+    <section>
+      <h2>Choosing a model</h2>
+      <p>Settings › Features › Dictation lists three Whisper models. Each is rated for accuracy and speed in the language you speak, with the share of words it gets wrong in a standard test (FLEURS). <strong>Errors by language</strong> compares them in 29 languages.</p>
+      <ul>
+        <li><strong>Whisper Small</strong>, 264 MB: the fastest and the smallest, with more mistakes;</li>
+        <li><strong>Whisper Large v3 Turbo</strong>, 874 MB: the best balance of accuracy and speed, and the one recommended;</li>
+        <li><strong>Whisper Large v3</strong>, 1.08 GB: the most accurate, and the slowest.</li>
+      </ul>
+      <p>A model is downloaded once, checked against its checksum, and kept on the Mac. It is loaded when you start speaking and let go of after a few minutes unused, so it takes no memory while you are not dictating.</p>
+    </section>
+
+    <section>
+      <h2>Language</h2>
+      <p>Choose the language you speak, or let the model tell. Choosing it is faster and more accurate. The models know about a hundred languages; the ratings cover 29 of them.</p>
+    </section>
+
+    <section>
+      <h2>Your own shortcut</h2>
+      <p>Record another shortcut: two or more of <kbd>fn</kbd> <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>⌘</kbd> held on their own, or a key with modifiers, such as <kbd>⌥</kbd><kbd>Space</kbd>. Choose <strong>Hold</strong> to record while the keys are down, or <strong>Press</strong> to start with one press and stop with the next.</p>
+      <p><kbd>Esc</kbd> throws a recording away. Using <kbd>fn</kbd><kbd>⇧</kbd> with an arrow key to select text never starts one.</p>
+    </section>
+
+    <section>
+      <h2>Silence stays silent</h2>
+      <p>Speech models are known to make up a sentence when they hear nothing. Dictation types nothing for a recording without speech: it checks how loud the recording is, and a small voice detector leaves out the parts where nobody spoke.</p>
+    </section>
+
+    <section>
+      <h2>Permissions and privacy</h2>
+      <p>Dictation needs the Microphone permission, to hear you, and Accessibility, to type into other apps. Without Accessibility the text is left on the clipboard. Recordings stay in memory only while they are written down and are never saved or sent anywhere.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there free, offline dictation for Mac?</summary>
+        <div><p>Yes. Dictation is part of Sysbar, which is free and open source under the MIT license. The speech models run on the Mac, so it works without an internet connection once a model is downloaded. It needs macOS 14 or later on a Mac with Apple silicon.</p></div></details>
+      <details class="q"><summary>Can I use Whisper on my Mac without the command line?</summary>
+        <div><p>Yes. Turn on Dictation in Settings, download a model with one click, and hold <kbd>fn</kbd><kbd>⇧</kbd> to speak in any app.</p></div></details>
+      <details class="q"><summary>Which model should I pick for my language?</summary>
+        <div><p>Large v3 Turbo for most people. Open <strong>Errors by language</strong> in Settings to compare the three in your language: Small is much quicker but makes more mistakes, and Large v3 is a little more accurate but slower.</p></div></details>
+      <details class="q"><summary>Does it work in every app?</summary>
+        <div><p>It types into any app that has a text field in front. If none is focused, the text is left on the clipboard for you to paste.</p></div></details>
+      <details class="q"><summary>Is what I say sent anywhere?</summary>
+        <div><p>No. The audio and the text stay on the Mac. The only things Sysbar downloads are the models you choose and its daily update check.</p></div></details>
+    </section>
+  </div>

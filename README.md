@@ -33,7 +33,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 - **Glanceable.** Thin level bars and fixed-width numbers, so the menu bar never jumps.
 - **Light.** Under 1% of one core and about 20 MB of memory at rest. It stops sampling while the Mac sleeps.
 - **Honest.** It shows what can be measured, and labels estimates as estimates.
-- **Private.** No accounts, no analytics. The only request it makes is a daily update check, which you can turn off.
+- **Private.** No accounts, no analytics. The only requests it makes are a daily update check, which you can turn off, and the speech models you choose to download. Dictation runs on your Mac.
 
 ## What it does
 
@@ -45,6 +45,10 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | **[Keep awake](https://sysbar.atanur.dev/keep-awake/)** | Keep a laptop running with the lid closed, for a set time, while charging, or while an app is open. |
 | **[Stash](https://sysbar.atanur.dev/stash/)** | Drop files and text on the notch to keep them in named stashes until you need them. |
 | **[Clipboard history](https://sysbar.atanur.dev/clipboard-history/)** | Search what you copied: text, links, images and files. Stays on your Mac. |
+| **[Timers](https://sysbar.atanur.dev/timers/)** | Focus rounds with short and long breaks, and countdowns, as rings beside the notch. |
+| **[Switcher](https://sysbar.atanur.dev/window-switcher/)** | Hold ⌘ and press Tab for every window of every app, on every desktop, under the notch, with optional window previews. |
+| **[Arrange](https://sysbar.atanur.dev/arrange-windows/)** | Halves, thirds, quarters and displays from the keyboard, with gaps, tiling of every window and saved layouts. |
+| **[Dictation](https://sysbar.atanur.dev/dictation/)** | Hold fn⇧ and speak: Whisper models turn it into text on your Mac and type it where you are. Nothing you say leaves it. |
 | **[Servers over SSH](https://sysbar.atanur.dev/server-monitoring/)** | Watch a Linux server or another Mac with your own ssh keys. Nothing to install on it. |
 
 Sysbar is in 13 languages and follows your system language. Every feature is explained on the [website](https://sysbar.atanur.dev).

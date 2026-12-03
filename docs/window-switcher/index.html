@@ -87,7 +87,7 @@
      "name": "Does it need Screen Recording permission?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It needs Accessibility only. It shows icons and titles, not thumbnails, so it never records the screen."
+      "text": "Only for window previews, which are off until you turn them on. With icons and titles it needs Accessibility only."
      }
     },
     {
@@ -165,7 +165,8 @@
 
     <section>
       <h2>Permission</h2>
-      <p>Switcher needs the Accessibility permission, to read window titles and raise windows. It does not need Screen Recording, because it shows icons and titles, not thumbnails. Nothing leaves the Mac.</p>
+      <p>Switcher needs the Accessibility permission, to read window titles and raise windows. By default it shows icons and titles. Turn on <strong>Window previews</strong> in Settings › Features › Switcher to see a picture of each window instead; that needs the Screen Recording permission, and the pictures are taken when it opens and never leave the Mac.</p>
+      <p>Apps you never switch to, Finder for example, can be left out under <strong>Hidden apps</strong> on the same page.</p>
       <p>Turn it on in Settings › Features › Switcher. The first-run welcome offers it too.</p>
     </section>
 
@@ -176,7 +177,7 @@
       <details class="q"><summary>How do I switch between windows of the same app on a Mac?</summary>
         <div><p>With Switcher on, every window has its own icon in the row, so an app with several windows appears several times. Press <kbd>Tab</kbd> to the one you want, or press its number, and release <kbd>⌘</kbd>.</p></div></details>
       <details class="q"><summary>Does it need Screen Recording permission?</summary>
-        <div><p>No. It needs Accessibility only. It shows icons and titles, not thumbnails, so it never records the screen.</p></div></details>
+        <div><p>Only for window previews, which are off until you turn them on. With icons and titles it needs Accessibility only.</p></div></details>
       <details class="q"><summary>What happens to the built-in ⌘Tab?</summary>
         <div><p>While Switcher is on and uses <kbd>⌘</kbd><kbd>Tab</kbd>, macOS's app switcher is turned off. It comes back when Switcher is turned off or Sysbar quits, and after a crash it comes back at the next launch. You can also choose a different shortcut for Switcher.</p></div></details>
       <details class="q"><summary>Does it work on a display without a notch?</summary>
@@ -203,6 +204,7 @@
       <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
       <li><a href="/timers/"><b>Timers</b><span>Focus rounds with breaks, and countdowns, shown as rings beside the notch.</span></a></li>
       <li><a href="/arrange-windows/"><b>Arrange</b><span>Halves, thirds, quarters and displays: move and size the front window from the keyboard.</span></a></li>
+      <li><a href="/dictation/"><b>Dictation</b><span>Hold fn⇧ and speak: Whisper turns it into text on the Mac and types it where you are.</span></a></li>
       <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
     </ul>
   </section>
@@ -227,6 +229,7 @@
           <li><a href="/timers/">Timers</a></li>
           <li><a href="/window-switcher/">Switcher</a></li>
           <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
         </ul>
       </div>
