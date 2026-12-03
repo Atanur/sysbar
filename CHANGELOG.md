@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.10.1 — 2026-12-03
+
+- Dictation's words no longer bring stray commas: the names and terms you add are given to the model in a sentence instead of a list, which it had started to copy into what it heard, as in "set, the meeting".
+
 ## 0.10.0 — 2026-12-03
 
 - **Meetings**: when a call starts in Zoom, Microsoft Teams, Google Meet, FaceTime, Slack, Webex and others, a question drops from the notch asking whether to record it. When the call ends, it is written down on this Mac with your Dictation model, as a Markdown transcript with times and speakers. No bot joins the call, and nothing leaves the Mac.

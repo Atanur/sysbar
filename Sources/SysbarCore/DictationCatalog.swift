@@ -229,17 +229,22 @@ public enum DictationText {
     static let promptLimit = 400
 
     /// Names and words the model should expect, as the prompt it is given: it then spells them so.
-    /// Nil with none.
+    /// They go in one sentence: as a bare list, split by commas, the model starts putting commas into
+    /// what it hears. Duplicates are left out, and words past the limit are dropped. Nil with none.
     public static func prompt(for words: [String]) -> String? {
-        let cleaned = words.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        var seen = Set<String>()
+        let cleaned = words
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty && seen.insert($0.lowercased()).inserted }
         guard !cleaned.isEmpty else { return nil }
-        var prompt = ""
+        let lead = "Words that may come up: "
+        var list = ""
         for word in cleaned {
-            let next = prompt.isEmpty ? word : prompt + ", " + word
-            guard next.count <= promptLimit else { break }
-            prompt = next
+            let next = list.isEmpty ? word : list + ", " + word
+            guard lead.count + next.count < promptLimit else { break }
+            list = next
         }
-        return prompt + "."
+        return lead + list + "."
     }
 
     /// Below this, at its loudest, a recording holds no speech: the microphone heard a quiet room.

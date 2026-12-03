@@ -77,10 +77,10 @@ import Testing
         #expect(DictationText.applying([DictationReplacement(heard: "price", written: "$5")], to: "the price") == "the $5")
     }
 
-    @Test func wordsBecomeAShortPrompt() {
+    @Test func wordsBecomeOneSentenceNotAList() {
         #expect(DictationText.prompt(for: []) == nil)
-        #expect(DictationText.prompt(for: [" Sysbar ", "", "Atanur"]) == "Sysbar, Atanur.")
-        let many = Array(repeating: "Kubernetes", count: 100)
+        #expect(DictationText.prompt(for: [" Sysbar ", "", "Atanur", "sysbar"]) == "Words that may come up: Sysbar, Atanur.")
+        let many = Array(0..<200).map { "Kubernetes\($0)" }
         #expect((DictationText.prompt(for: many)?.count ?? 0) <= 401)
     }
 
