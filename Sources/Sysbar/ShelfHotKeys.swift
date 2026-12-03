@@ -11,6 +11,7 @@ final class ShelfHotKeys {
     static let clipboardHistory: UInt32 = 3
     static let switcher: UInt32 = 4
     static let switcherBackward: UInt32 = 5
+    static let dictation: UInt32 = 6
     /// Arrange's shortcuts start here, one per placement in its declared order.
     static let arrangeBase: UInt32 = 100
 
@@ -27,14 +28,17 @@ final class ShelfHotKeys {
     private static weak var current: ShelfHotKeys?
 
     private let onTrigger: (UInt32) -> Void
+    /// A shortcut's key was let go, for the ones that act while held.
+    private let onRelease: (UInt32) -> Void
     private var handler: EventHandlerRef?
     private var registered: [EventHotKeyRef] = []
     private var applied: [UInt32: KeyShortcut] = [:]
     /// The shortcuts that could not be registered, as another app already owns them.
     private(set) var failed: Set<UInt32> = []
 
-    init(onTrigger: @escaping (UInt32) -> Void) {
+    init(onTrigger: @escaping (UInt32) -> Void, onRelease: @escaping (UInt32) -> Void = { _ in }) {
         self.onTrigger = onTrigger
+        self.onRelease = onRelease
         Self.current = self
     }
 
@@ -47,7 +51,10 @@ final class ShelfHotKeys {
         failed = []
         guard !shortcuts.isEmpty else { return }
         if handler == nil {
-            var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+            var specs = [
+                EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed)),
+                EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyReleased)),
+            ]
             InstallEventHandler(GetApplicationEventTarget(), { _, event, _ in
                 var id = EventHotKeyID()
                 GetEventParameter(
@@ -55,9 +62,15 @@ final class ShelfHotKeys {
                     nil, MemoryLayout<EventHotKeyID>.size, nil, &id
                 )
                 let number = id.id
-                DispatchQueue.main.async { MainActor.assumeIsolated { ShelfHotKeys.current?.onTrigger(number) } }
+                let released = GetEventKind(event) == UInt32(kEventHotKeyReleased)
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        guard let keys = ShelfHotKeys.current else { return }
+                        released ? keys.onRelease(number) : keys.onTrigger(number)
+                    }
+                }
                 return noErr
-            }, 1, &spec, nil, &handler)
+            }, specs.count, &specs, nil, &handler)
         }
         for (number, shortcut) in shortcuts {
             var ref: EventHotKeyRef?

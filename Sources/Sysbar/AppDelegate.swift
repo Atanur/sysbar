@@ -20,6 +20,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
            flag + 1 < CommandLine.arguments.count, let cycles = Int(CommandLine.arguments[flag + 1]) {
             statusController?.cycleSettingsForTesting(times: cycles)
         }
+        if let flag = CommandLine.arguments.firstIndex(of: "--dictation-test"), flag + 2 < CommandLine.arguments.count {
+            statusController?.dictationTest(model: CommandLine.arguments[flag + 1], wav: CommandLine.arguments[flag + 2])
+        }
         if let flag = CommandLine.arguments.firstIndex(of: "--settings-page"), flag + 1 < CommandLine.arguments.count {
             statusController?.openSettingsForTesting(named: CommandLine.arguments[flag + 1])
         }

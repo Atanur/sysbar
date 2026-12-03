@@ -463,12 +463,15 @@ final class NotchController {
             }
             return open ? IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: true) : nil
         }
-        // Closed, the signals that apply; open, this Mac's fan and keep-awake buttons.
-        let glyphs: [IslandEntry] = ear != .right ? [] : (open ? features.controls : features.statuses).map {
+        // Closed, the signals that apply; open, this Mac's fan and keep-awake buttons. Dictation's, which
+        // shows open or closed, is on the left, by the notch.
+        let signals = (ear == .right && open ? features.controls : []) + features.statuses.filter { !open || $0.status == .dictation }
+        let glyphs: [IslandEntry] = signals.filter { $0.status.ear == ear }.map {
             IslandEntry(core: NotchEarEntry(slot: .status($0.status), width: side))
         }
-        let fitted = NotchGeometry.fit((glyphs + all).map(\.core), ear: ear)
-        return (glyphs + all).filter { fitted.contains($0.core) }
+        let ordered = ear == .left ? all + glyphs : glyphs + all
+        let fitted = NotchGeometry.fit(ordered.map(\.core), ear: ear)
+        return ordered.filter { fitted.contains($0.core) }
     }
 
     private func width(of entries: [IslandEntry]) -> CGFloat { NotchGeometry.earWidth(entries.map(\.core)) }

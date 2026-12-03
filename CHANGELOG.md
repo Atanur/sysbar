@@ -3,6 +3,13 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.9.0 — 2026-12-03
+
+- Dictation: hold fn⇧ and speak, and when you let go the words are typed into the text field you are in. A red microphone shows beside the notch while it listens. Everything is heard and written on this Mac with Whisper speech models; nothing you say leaves it.
+- Choose the model in Settings › Dictation: Whisper Small, Large v3 Turbo or Large v3, each rated for accuracy and speed in the language you speak, with the error rates of 29 languages to compare. Models are downloaded once and checked before they are kept.
+- The shortcut can be recorded, held or pressed once to start and again to stop. Escape throws a recording away, and fn⇧ used to select text never starts one.
+- Silence is not turned into words: a recording with no speech in it types nothing.
+
 ## 0.8.3 — 2026-12-03
 
 - Arrange can leave a gap around windows: set it in Settings › Arrange, and maximize, halves, quarters and thirds keep that much room from the screen's edges and between windows side by side.

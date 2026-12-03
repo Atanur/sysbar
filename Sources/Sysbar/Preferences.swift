@@ -79,6 +79,12 @@ final class Preferences: ObservableObject {
         static let arrangeRestoresLayouts = "arrangeRestoresLayouts"
         static let switcherHiddenApps = "switcherHiddenApps"
         static let switcherPreviews = "switcherPreviews"
+        static let dictationEnabled = "dictationEnabled"
+        static let dictationTrigger = "dictationTrigger"
+        static let dictationMode = "dictationMode"
+        static let dictationLanguage = "dictationLanguage"
+        static let dictationModel = "dictationModel"
+        static let dictationSounds = "dictationSounds"
         static let thisMacName = "thisMacName"
         static let searchesLocalNetwork = "searchesLocalNetwork"
         static let hiddenSuggestions = "hiddenSuggestions"
@@ -316,6 +322,29 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(switcherPreviews, forKey: Key.switcherPreviews) }
     }
 
+    /// Dictation: speak while the shortcut is held, and the words are typed. Off until the user turns it on.
+    @Published var dictationEnabled: Bool {
+        didSet { defaults.set(dictationEnabled, forKey: Key.dictationEnabled) }
+    }
+    @Published var dictationTrigger: DictationTrigger {
+        didSet { defaults.set(try? JSONEncoder().encode(dictationTrigger), forKey: Key.dictationTrigger) }
+    }
+    @Published var dictationMode: DictationMode {
+        didSet { defaults.set(dictationMode.rawValue, forKey: Key.dictationMode) }
+    }
+    /// The language spoken, a two-letter code, or empty for the model to tell.
+    @Published var dictationLanguage: String {
+        didSet { defaults.set(dictationLanguage, forKey: Key.dictationLanguage) }
+    }
+    /// The catalog id of the model to use.
+    @Published var dictationModel: String {
+        didSet { defaults.set(dictationModel, forKey: Key.dictationModel) }
+    }
+    /// A short sound when recording starts and stops.
+    @Published var dictationSounds: Bool {
+        didSet { defaults.set(dictationSounds, forKey: Key.dictationSounds) }
+    }
+
     /// Arrange: shortcuts that move and size the front window. Off until the user turns it on.
     @Published var arrangeEnabled: Bool {
         didSet { defaults.set(arrangeEnabled, forKey: Key.arrangeEnabled) }
@@ -341,6 +370,12 @@ final class Preferences: ObservableObject {
     /// Puts the windows back where a saved layout has them when the same displays are connected again.
     @Published var arrangeRestoresLayouts: Bool {
         didSet { defaults.set(arrangeRestoresLayouts, forKey: Key.arrangeRestoresLayouts) }
+    }
+
+    /// The Mac's own language when the models are rated in it, otherwise empty, for the model to tell.
+    static var defaultDictationLanguage: String {
+        let code = Locale.preferredLanguages.first.map { String($0.prefix(2)) } ?? ""
+        return DictationCatalog.ratedLanguages.contains(code) ? code : ""
     }
 
     /// The placement's shortcut: the one recorded, none once cleared, otherwise the default held with
@@ -504,6 +539,13 @@ final class Preferences: ObservableObject {
         arrangeGap = ArrangeGap.clamped(defaults.integer(forKey: Key.arrangeGap))
         arrangeRestoresLayouts = defaults.bool(forKey: Key.arrangeRestoresLayouts)
         switcherHiddenApps = defaults.stringArray(forKey: Key.switcherHiddenApps) ?? []
+        dictationEnabled = defaults.bool(forKey: Key.dictationEnabled)
+        dictationTrigger = defaults.data(forKey: Key.dictationTrigger)
+            .flatMap { try? JSONDecoder().decode(DictationTrigger.self, from: $0) } ?? .standard
+        dictationMode = defaults.string(forKey: Key.dictationMode).flatMap(DictationMode.init(rawValue:)) ?? .hold
+        dictationLanguage = defaults.string(forKey: Key.dictationLanguage) ?? Preferences.defaultDictationLanguage
+        dictationModel = defaults.string(forKey: Key.dictationModel) ?? DictationCatalog.recommended
+        dictationSounds = defaults.object(forKey: Key.dictationSounds) as? Bool ?? true
         switcherPreviews = defaults.bool(forKey: Key.switcherPreviews)
         switcherShortcut = defaults.data(forKey: Key.switcherShortcut)
             .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandTab } ?? .commandTab
@@ -638,6 +680,12 @@ final class Preferences: ObservableObject {
         arrangeGap = 0
         arrangeRestoresLayouts = false
         switcherHiddenApps = []
+        dictationEnabled = false
+        dictationTrigger = .standard
+        dictationMode = .hold
+        dictationLanguage = Preferences.defaultDictationLanguage
+        dictationModel = DictationCatalog.recommended
+        dictationSounds = true
         switcherPreviews = false
         if !keepingDevices {
             thisMacName = ""

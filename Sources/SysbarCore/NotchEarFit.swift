@@ -9,6 +9,11 @@ public enum NotchStatus: String, CaseIterable, Sendable {
     case manualFans
     /// Keep awake is on.
     case keepAwake
+    /// Dictation is recording or working out the words; it sits in the left ear, by the notch.
+    case dictation
+
+    /// The ear the glyph shows in.
+    public var ear: NotchEar { self == .dictation ? .left : .right }
 }
 
 /// What one place in an ear holds: an item of the layout, or a status glyph.

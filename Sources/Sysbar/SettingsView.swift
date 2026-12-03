@@ -21,6 +21,7 @@ extension SettingsPage {
         case .timer: L("Timers")
         case .switcher: L("Switcher")
         case .arrange: L("Arrange")
+        case .dictation: L("Dictation")
         case .general: L("General")
         case .about: L("About")
         }
@@ -41,6 +42,7 @@ extension SettingsPage {
         case .timer: L("Focus rounds, countdowns and a stopwatch, in their own tab")
         case .switcher: L("Every open window under the notch, with a shortcut")
         case .arrange: L("Moves and sizes the front window with shortcuts")
+        case .dictation: L("Speak, and the words are typed where you are")
         case .general: L("Where Sysbar lives, language, startup, updates and reset")
         case .about: L("What's new, help, privacy and data sources")
         }
@@ -62,6 +64,7 @@ extension SettingsPage {
         case .timer: "timer"
         case .switcher: "rectangle.stack"
         case .arrange: "rectangle.split.2x1"
+        case .dictation: "mic"
         case .general: "gearshape"
         case .about: "info.circle"
         }
@@ -329,6 +332,7 @@ struct SettingsView: View {
         case .timer: TimerSettingsPage(preferences: preferences)
         case .switcher: SwitcherSettingsPage(preferences: preferences)
         case .arrange: ArrangeSettingsPage(preferences: preferences)
+        case .dictation: DictationSettingsPage(preferences: preferences, models: .shared)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .about: AboutPage(updater: updater, preferences: preferences)
         }

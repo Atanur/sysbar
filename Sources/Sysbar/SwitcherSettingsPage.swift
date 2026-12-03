@@ -99,11 +99,12 @@ struct SwitcherSettingsPage: View {
 /// Whether Sysbar may read and move other apps' windows, with a button to allow it; the Switcher and
 /// Arrange both need it. Checked again every second while the page is open.
 struct AccessibilityPermissionGroup: View {
+    var title: String? = L("Permission")
     let footer: String
     @State private var isTrusted = AXIsProcessTrusted()
 
     var body: some View {
-        SettingsGroup(title: L("Permission"), footer: footer) {
+        SettingsGroup(title: title, footer: footer) {
             SettingsRow(
                 symbol: "lock", title: L("Accessibility"),
                 subtitle: L("Lets Sysbar see other apps' windows and move them.")

@@ -45,6 +45,31 @@ extension NotchItem {
     }
 }
 
+/// Dictation's glyph: a red microphone whose halo follows the voice while recording, and a waveform
+/// that pulses while the words are worked out.
+struct DictationGlyph: View {
+    let indicator: DictationIndicator?
+
+    var body: some View {
+        switch indicator {
+        case .recording(let level):
+            Image(systemName: "mic.fill")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 18, height: 18)
+                .background(Circle().fill(Color.red))
+                .background(Circle().fill(Color.red.opacity(0.35)).scaleEffect(1 + CGFloat(level) * 0.6))
+                .animation(.easeOut(duration: 0.08), value: level)
+        case .transcribing:
+            Image(systemName: "waveform")
+                .font(.callout)
+                .symbolEffect(.variableColor.iterative, isActive: true)
+        case nil:
+            EmptyView()
+        }
+    }
+}
+
 extension NotchStatus {
     /// The panel of the System page the glyph unfolds.
     var panel: PopoverPanel { self == .keepAwake ? .keepAwake : .thermal }
@@ -75,6 +100,8 @@ final class NotchFeatureModel: ObservableObject {
     @Published var active: PopoverSection?
     /// The timers, whose rings the timers' item shows while there are any.
     var timers: TimerController?
+    /// Dictation's state, which its glyph by the notch shows while it records or works.
+    @Published var dictation: DictationIndicator?
     var onSelect: (PopoverSection) -> Void = { _ in }
     var onStatus: (NotchStatus) -> Void = { _ in }
 }
@@ -160,6 +187,8 @@ struct NotchItemView: View {
         case .keepAwake:
             KeepAwakeIcon(isKeptAwake: isActive)
                 .foregroundStyle(glyphInk(isActive))
+        case .dictation:
+            DictationGlyph(indicator: model.dictation)
         }
     }
 

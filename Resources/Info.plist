@@ -46,5 +46,7 @@
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Sysbar uses the local network to find Macs with Remote Login on and to monitor devices you add over SSH.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Sysbar listens while you hold the Dictation shortcut and turns what you say into text, on this Mac.</string>
 </dict>
 </plist>

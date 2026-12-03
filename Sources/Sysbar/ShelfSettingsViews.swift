@@ -86,7 +86,7 @@ struct ShortcutRecorder: View {
         stop()
     }
 
-    private static func name(of event: NSEvent) -> String {
+    static func name(of event: NSEvent) -> String {
         let names: [UInt16: String] = [
             49: "Space", 36: "↩", 48: "⇥", 51: "⌫", 117: "⌦", 123: "←", 124: "→", 125: "↓", 126: "↑",
             122: "F1", 120: "F2", 99: "F3", 118: "F4", 96: "F5", 97: "F6",

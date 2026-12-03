@@ -1,0 +1,93 @@
+import Foundation
+import whisper
+
+/// One speech model loaded through whisper.cpp, which turns 16 kHz mono audio into text. Loading and
+/// transcribing run on a queue of their own; the model stays in memory until it is unloaded.
+final class WhisperEngine: @unchecked Sendable {
+    private let queue = DispatchQueue(label: "com.atanur.sysbar.whisper", qos: .userInitiated)
+    // Touched only on `queue`.
+    private var context: OpaquePointer?
+    private var loadedPath: String?
+
+    enum Failure: Error {
+        case cannotLoad
+        case cannotTranscribe
+    }
+
+    /// The voice detector's model, which leaves out the silence a speech model would make words of.
+    private let detector = Bundle.main.url(forResource: "ggml-silero-v5.1.2", withExtension: "bin")?.path
+
+    init() {
+        // whisper.cpp prints every step of loading and decoding; none of it is for users.
+        whisper_log_set({ _, _, _ in }, nil)
+    }
+
+    /// Loads the model at `path`, unless it is the one already loaded.
+    func load(_ path: String) async throws {
+        try await run {
+            guard self.loadedPath != path else { return }
+            self.free()
+            var parameters = whisper_context_default_params()
+            parameters.use_gpu = true
+            guard let context = whisper_init_from_file_with_params(path, parameters) else { throw Failure.cannotLoad }
+            self.context = context
+            self.loadedPath = path
+        }
+    }
+
+    /// The text in `samples`, in `language` (a two-letter code), or in the language it hears for nil.
+    func transcribe(_ samples: [Float], language: String?) async throws -> String {
+        try await run {
+            guard let context = self.context else { throw Failure.cannotLoad }
+            var parameters = whisper_full_default_params(WHISPER_SAMPLING_GREEDY)
+            parameters.print_progress = false
+            parameters.print_realtime = false
+            parameters.print_timestamps = false
+            parameters.print_special = false
+            parameters.no_timestamps = true
+            parameters.suppress_blank = true
+            parameters.n_threads = Int32(max(1, min(8, ProcessInfo.processInfo.activeProcessorCount - 2)))
+            parameters.suppress_nst = true
+            let code = strdup(language ?? "auto")
+            let detector = self.detector.flatMap { strdup($0) }
+            defer {
+                Foundation.free(code)
+                Foundation.free(detector)
+            }
+            parameters.language = UnsafePointer(code)
+            if let detector {
+                parameters.vad = true
+                parameters.vad_model_path = UnsafePointer(detector)
+                parameters.vad_params = whisper_vad_default_params()
+            }
+            let status = samples.withUnsafeBufferPointer { whisper_full(context, parameters, $0.baseAddress, Int32($0.count)) }
+            guard status == 0 else { throw Failure.cannotTranscribe }
+            return (0..<whisper_full_n_segments(context))
+                .map { String(cString: whisper_full_get_segment_text(context, $0)) }
+                .joined()
+        }
+    }
+
+    /// Frees the model's memory.
+    func unload() {
+        queue.async { self.free() }
+    }
+
+    /// Frees the model before the app quits, waiting for any work under way: Metal stops the process
+    /// if a model is still loaded when it tears itself down.
+    func shutDown() {
+        queue.sync { self.free() }
+    }
+
+    private func free() {
+        if let context { whisper_free(context) }
+        context = nil
+        loadedPath = nil
+    }
+
+    private func run<T>(_ work: @escaping () throws -> T) async throws -> T {
+        try await withCheckedThrowingContinuation { continuation in
+            queue.async { continuation.resume(with: Result(catching: work)) }
+        }
+    }
+}

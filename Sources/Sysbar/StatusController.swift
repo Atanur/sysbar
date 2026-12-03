@@ -35,7 +35,18 @@ final class StatusController: NSObject, NSPopoverDelegate {
     /// The menu bar item the popover hangs from: Sysbar's, or the timers' when that was clicked.
     private var popoverAnchor: NSStatusBarButton?
     /// The global shortcuts of both features, registered together.
-    private lazy var hotKeys = ShelfHotKeys { [weak self] id in self?.shortcutPressed(id) }
+    private lazy var hotKeys = ShelfHotKeys(
+        onTrigger: { [weak self] id in self?.shortcutPressed(id) },
+        onRelease: { [weak self] id in if id == ShelfHotKeys.dictation { self?.dictation.released() } }
+    )
+    /// Speech to text while the shortcut is held.
+    private lazy var dictation = DictationController(
+        preferences: preferences, models: .shared,
+        onIndicator: { [weak self] in self?.showDictation($0) },
+        onNeedsSetup: { [weak self] in self?.openSettings(page: .dictation) }
+    )
+    /// Dictation's indicator in the menu bar, for when Sysbar is there and not in the island.
+    private var dictationItem: NSStatusItem?
     /// Sysbar at the top of the screen, when Settings puts it there instead of in the menu bar.
     private let notch = NotchDisplays()
     private lazy var settingsWindow = SettingsWindowController(
@@ -160,6 +171,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 self?.clipboard.stop()
                 self?.timers.appWillTerminate()
                 self?.switcher.appWillTerminate()
+                self?.dictation.appWillTerminate()
                 self?.arranger.appWillTerminate()
             }
         }
@@ -302,7 +314,30 @@ final class StatusController: NSObject, NSPopoverDelegate {
         let sharing = (onLeft ? shown.left : shown.right).map {
             NotchEarEntry(item: $0, width: $0 == .system ? 0 : side, isBars: $0 == .system)
         }
-        return NotchGeometry.readoutRoom(onLeft ? sharing : NotchGeometry.withStatuses(statuses.map(\.status), side: side, before: sharing))
+        let glyphs = statuses.map(\.status).filter { $0.ear == (onLeft ? .left : .right) }
+        return NotchGeometry.readoutRoom(NotchGeometry.withStatuses(glyphs, side: side, before: sharing))
+    }
+
+    /// Dictation's state, in the island by the notch, or in the menu bar when Sysbar is there.
+    private func showDictation(_ indicator: DictationIndicator?) {
+        let appeared = (notch.features.dictation == nil) != (indicator == nil)
+        notch.features.dictation = indicator
+        if appeared { refreshNotchFeatures() }
+        guard preferences.sysbarPlacement != .notch || !notch.isRunning else { return }
+        guard let indicator else {
+            dictationItem.map(NSStatusBar.system.removeStatusItem)
+            dictationItem = nil
+            return
+        }
+        let item = dictationItem ?? NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        dictationItem = item
+        let symbol = indicator == .transcribing ? "waveform" : "mic.fill"
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: L("Dictation"))
+        if item.button?.image?.name() != symbol {
+            image?.setName(symbol)
+            item.button?.image = image
+            item.button?.contentTintColor = indicator == .transcribing ? nil : .systemRed
+        }
     }
 
     private func refreshNotchFeatures() {
@@ -345,6 +380,10 @@ final class StatusController: NSObject, NSPopoverDelegate {
         if preferences.showsKeepAwakeButton, keepAwake.isActive {
             let value = KeepAwakeController.hasLid ? L("Lid closed, Mac awake") : L("Mac kept awake")
             statuses.append(NotchStatusInfo(status: .keepAwake, title: KeepAwakeController.title, value: value))
+        }
+        if let indicator = notch.features.dictation {
+            let value = indicator == .transcribing ? L("Writing down what you said") : L("Listening")
+            statuses.append(NotchStatusInfo(status: .dictation, title: L("Dictation"), value: value))
         }
         return statuses
     }
@@ -391,6 +430,8 @@ final class StatusController: NSObject, NSPopoverDelegate {
             shortcuts[ShelfHotKeys.switcher] = switching.forward
             shortcuts[ShelfHotKeys.switcherBackward] = switching.backward
         }
+        shortcuts[ShelfHotKeys.dictation] = dictation.hotKey
+        dictation.sync()
         hotKeys.apply(shortcuts.compactMapValues { $0 })
         // After registering: a shortcut another app holds leaves the system's ⌘Tab where it was.
         switcher.sync(registered: !hotKeys.failed.contains(ShelfHotKeys.switcher))
@@ -405,6 +446,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
         case ShelfHotKeys.clipboardHistory: clipboard.showPanel()
         case ShelfHotKeys.switcher: switcher.pressed(backward: false)
         case ShelfHotKeys.switcherBackward: switcher.pressed(backward: true)
+        case ShelfHotKeys.dictation: dictation.pressed()
         default: shelf.addClipboard()
         }
     }
@@ -600,6 +642,8 @@ final class StatusController: NSObject, NSPopoverDelegate {
             NSApp.terminate(nil)
         }
     }
+
+    func dictationTest(model: String, wav: String) { dictation.test(model: model, wav: wav) }
 
     /// For screenshots: `Sysbar --settings-page NAME` opens Settings on that page (switcher, arrange, …).
     func openSettingsForTesting(named name: String) {
@@ -902,6 +946,8 @@ final class StatusController: NSObject, NSPopoverDelegate {
     /// A click on a status glyph of the closed island: the System page with the glyph's panel unfolded.
     /// On the open island, the controls' click: their panel on this Mac's page, or folded again.
     private func statusClicked(_ status: NotchStatus) {
+        // Dictation's glyph is no panel's: clicking it gives up on the recording.
+        if status == .dictation { return dictation.cancel() }
         if notch.isOpen, let model = viewModel, model.section == .system, model.selection == .thisMac, model.panel == status.panel {
             model.panel = nil
             return
