@@ -835,3 +835,34 @@
 "The fastest and the smallest, with more mistakes" = "最快、最小，但错误较多";
 "The best balance of accuracy and speed" = "准确度与速度的最佳平衡";
 "The most accurate, and the slowest" = "最准确，但最慢";
+
+"Add" = "添加";
+"Add a name or term" = "添加名称或术语";
+"Fixes" = "修正";
+"Leave" = "保持";
+"More accurate than Small, and a little quicker than Turbo" = "比 Small 更准确，比 Turbo 稍快";
+"Mute" = "静音";
+"Other sounds while recording" = "录音时的其他声音";
+"So music does not talk over you, and the microphone does not hear the speakers." = "避免音乐盖过你的声音，也避免麦克风听到扬声器。";
+"Tiny and very fast, best for English" = "很小且很快，最适合英语";
+"Turbo in a smaller download, nearly as accurate" = "Turbo 的较小下载版，准确度几乎相同";
+"Turn down" = "调低";
+"Type instead" = "改为输入";
+"Vocabulary" = "词汇";
+"When it writes" = "当它写成";
+"Words" = "词语";
+
+"Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "词语是预先告诉模型的名称和术语，让它更可能按你的写法书写。对于仍然写错的词语，请添加修正：修正会把写出的内容在任何位置替换掉。";
+
+"Example" = "示例";
+"Hey, are you free for lunch tomorrow? Let me know." = "嘿，明天中午有空一起吃饭吗？告诉我。";
+"The words stay as you said them; the style only changes the capitals and the punctuation." = "词语保持你说的样子；风格只改变大小写和标点。";
+
+"Writing" = "书面";
+"Messages" = "消息";
+"Chat" = "聊天";
+"Cheerful" = "欢快";
+"For email and documents: capitals and full punctuation." = "适合邮件和文档：大写和完整标点。";
+"For work messages: capitals, without the full stop at the end." = "适合工作消息：保留大写，去掉句末句号。";
+"For quick chats with friends: no capitals and no full stop." = "适合与朋友快速聊天：不用大写，也没有句号。";
+"When it should sound upbeat: an exclamation mark at the end." = "想听起来欢快时：句末加感叹号。";

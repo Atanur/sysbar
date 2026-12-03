@@ -50,6 +50,20 @@ struct DictationSettingsPage: View {
                     SettingsRow(title: L("Sounds")) {
                         RowToggle(isOn: $preferences.dictationSounds)
                     }
+                    RowDivider(inset: 12)
+                    SettingsRow(
+                        title: L("Other sounds while recording"),
+                        subtitle: L("So music does not talk over you, and the microphone does not hear the speakers.")
+                    ) {
+                        Picker(L("Other sounds while recording"), selection: $preferences.dictationQuiet) {
+                            Text(L("Leave")).tag(DictationQuiet.off)
+                            Text(L("Turn down")).tag(DictationQuiet.lower)
+                            Text(L("Mute")).tag(DictationQuiet.mute)
+                        }
+                        .labelsHidden()
+                        .pickerStyle(.segmented)
+                        .fixedSize()
+                    }
                 }
 
                 SettingsGroup(
@@ -67,6 +81,35 @@ struct DictationSettingsPage: View {
                         .fixedSize()
                     }
                 }
+
+                SettingsGroup(
+                    title: L("Style"),
+                    footer: L("The words stay as you said them; the style only changes the capitals and the punctuation.")
+                ) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Picker(L("Style"), selection: $preferences.dictationStyle) {
+                            ForEach(DictationStyle.allCases, id: \.self) { Text($0.title).tag($0) }
+                        }
+                        .labelsHidden()
+                        .pickerStyle(.segmented)
+                        Text(preferences.dictationStyle.usage)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Text(preferences.dictationStyle.apply(to: L("Hey, are you free for lunch tomorrow? Let me know."), language: Self.appLanguage))
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 7)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.quaternary.opacity(0.5)))
+                            .accessibilityLabel(L("Example"))
+                            .accessibilityValue(preferences.dictationStyle.apply(to: L("Hey, are you free for lunch tomorrow? Let me know."), language: Self.appLanguage))
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
+                }
+
+                DictationVocabularyGroup(preferences: preferences)
 
                 SettingsGroup(title: L("Model"), footer: modelFooter) {
                     ForEach(Array(DictationCatalog.models.enumerated()), id: \.element.id) { index, model in
@@ -131,6 +174,9 @@ struct DictationSettingsPage: View {
         }
     }
 
+    /// The language Sysbar shows itself in, for the example's lowercase.
+    static var appLanguage: String? { Bundle.main.preferredLocalizations.first.map { String($0.prefix(2)) } }
+
     static func name(of code: String) -> String {
         Locale.current.localizedString(forLanguageCode: code)?.localizedCapitalized ?? code
     }
@@ -139,6 +185,27 @@ struct DictationSettingsPage: View {
     static var languages: [(code: String, name: String)] {
         DictationCatalog.ratedLanguages.map { ($0, name(of: $0)) }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+}
+
+extension DictationStyle {
+    /// Named for where it fits.
+    var title: String {
+        switch self {
+        case .formal: L("Writing")
+        case .casual: L("Messages")
+        case .veryCasual: L("Chat")
+        case .excited: L("Cheerful")
+        }
+    }
+
+    var usage: String {
+        switch self {
+        case .formal: L("For email and documents: capitals and full punctuation.")
+        case .casual: L("For work messages: capitals, without the full stop at the end.")
+        case .veryCasual: L("For quick chats with friends: no capitals and no full stop.")
+        case .excited: L("When it should sound upbeat: an exclamation mark at the end.")
+        }
     }
 }
 
@@ -219,9 +286,12 @@ private struct DictationModelRow: View {
 
     /// What the model is for, against the other two.
     private var tagline: String {
-        switch model.speedLevel {
-        case 4...: L("The fastest and the smallest, with more mistakes")
-        case 3: L("The best balance of accuracy and speed")
+        switch model.id {
+        case "whisper-base": L("Tiny and very fast, best for English")
+        case "whisper-small": L("The fastest and the smallest, with more mistakes")
+        case "whisper-medium": L("More accurate than Small, and a little quicker than Turbo")
+        case "whisper-large-v3-turbo-compact": L("Turbo in a smaller download, nearly as accurate")
+        case "whisper-large-v3-turbo": L("The best balance of accuracy and speed")
         default: L("The most accurate, and the slowest")
         }
     }

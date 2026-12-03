@@ -21,6 +21,8 @@ final class DictationController {
     /// How long a pasted dictation stays on the clipboard before what was there is put back.
     private static let restoreDelay: Duration = .milliseconds(400)
     private static let escapeKey: UInt16 = 53
+    /// Long enough for the start sound to be heard before the volume drops.
+    private static let soundGap: Duration = .milliseconds(180)
     private static let vKey: CGKeyCode = 9
 
     private let preferences: Preferences
@@ -39,6 +41,8 @@ final class DictationController {
     private var isTranscribing = false
     private var startedAt = Date.distantPast
     private var loading: Task<Void, Error>?
+    /// The volume before recording turned it down, to give back after.
+    private var savedVolume: Float?
     private var unloadTask: Task<Void, Never>?
 
     init(preferences: Preferences, models: DictationModelStore, onIndicator: @escaping (DictationIndicator?) -> Void,
@@ -129,6 +133,7 @@ final class DictationController {
         startedAt = Date()
         onIndicator(.recording(level: 0))
         if preferences.dictationSounds { NSSound(named: "Tink")?.play() }
+        quietOtherSounds()
         watchEscape()
         // The model loads while the user speaks: from memory it is ready at once, from disk in moments.
         unloadTask?.cancel()
@@ -141,6 +146,7 @@ final class DictationController {
         isRecording = false
         stopWatchingEscape()
         let samples = recorder.stop()
+        restoreVolume()
         if preferences.dictationSounds { NSSound(named: "Pop")?.play() }
         guard Date().timeIntervalSince(startedAt) >= Self.shortest, !DictationText.isSilent(samples) else {
             onIndicator(nil)
@@ -149,6 +155,7 @@ final class DictationController {
         isTranscribing = true
         onIndicator(.transcribing)
         let language = preferences.dictationLanguage.isEmpty ? nil : preferences.dictationLanguage
+        let prompt = DictationText.prompt(for: preferences.dictationWords)
         Task {
             defer {
                 isTranscribing = false
@@ -157,8 +164,8 @@ final class DictationController {
             }
             do {
                 try await loading?.value
-                let heard = try await engine.transcribe(samples, language: language)
-                let text = DictationText.cleaned(heard)
+                let heard = try await engine.transcribe(samples, language: language, prompt: prompt)
+                let text = written(from: heard)
                 if !text.isEmpty { insert(text) }
             } catch {
                 NSSound.beep()
@@ -186,7 +193,8 @@ final class DictationController {
                 try await engine.load(models.url(for: model).path)
                 let loaded = clock.now
                 let language = preferences.dictationLanguage.isEmpty ? nil : preferences.dictationLanguage
-                let text = DictationText.cleaned(try await engine.transcribe(samples, language: language))
+                let prompt = DictationText.prompt(for: preferences.dictationWords)
+                let text = written(from: try await engine.transcribe(samples, language: language, prompt: prompt))
                 print("load", loaded - start, "transcribe", clock.now - loaded)
                 print("text:", text)
                 print("editable:", Self.focusedFieldIsEditable())
@@ -211,6 +219,30 @@ final class DictationController {
         return nil
     }
 
+    /// What the model heard, tidied, with the user's fixes applied, in the chosen style.
+    private func written(from heard: String) -> String {
+        let fixed = DictationText.applying(preferences.dictationReplacements, to: DictationText.cleaned(heard))
+        let language = preferences.dictationLanguage.isEmpty ? nil : preferences.dictationLanguage
+        return preferences.dictationStyle.apply(to: fixed, language: language)
+    }
+
+    /// Turns the Mac's sound down or off for the recording, once the start sound has played.
+    private func quietOtherSounds() {
+        guard let current = SystemVolume.volume, let quieter = preferences.dictationQuiet.volume(from: current) else { return }
+        savedVolume = current
+        Task {
+            try? await Task.sleep(for: Self.soundGap)
+            guard isRecording, savedVolume != nil else { return }
+            SystemVolume.set(quieter)
+        }
+    }
+
+    private func restoreVolume() {
+        guard let savedVolume else { return }
+        self.savedVolume = nil
+        SystemVolume.set(savedVolume)
+    }
+
     func appWillTerminate() {
         cancel()
         unloadTask?.cancel()
@@ -223,6 +255,7 @@ final class DictationController {
         isRecording = false
         stopWatchingEscape()
         _ = recorder.stop()
+        restoreVolume()
         onIndicator(nil)
         scheduleUnload()
     }

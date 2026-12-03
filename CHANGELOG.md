@@ -3,6 +3,13 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.9.1 — 2026-12-03
+
+- Dictation has a style for everything you say: Writing for email and documents, Messages for work chats without the full stop, Chat with no capitals, and Cheerful with an exclamation mark. The words stay as you said them; only the capitals and punctuation change.
+- Add the names and terms you use, and Dictation tells the model to expect them. For a word it still gets wrong, add a fix, such as "sis bar" to "Sysbar"; fixes match whole words, whatever their case.
+- While you speak, the Mac's sound is turned down so music does not talk over you and the microphone does not hear the speakers. It comes back when you let go or press Escape; it can also be muted or left alone.
+- Three more models to choose from: Whisper Base, Medium, and a smaller download of Large v3 Turbo.
+
 ## 0.9.0 — 2026-12-03
 
 - Dictation: hold fn⇧ and speak, and when you let go the words are typed into the text field you are in. A red microphone shows beside the notch while it listens. Everything is heard and written on this Mac with Whisper speech models; nothing you say leaves it.

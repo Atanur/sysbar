@@ -835,3 +835,34 @@
 "The fastest and the smallest, with more mistakes" = "O mais rápido e menor, com mais erros";
 "The best balance of accuracy and speed" = "O melhor equilíbrio entre precisão e velocidade";
 "The most accurate, and the slowest" = "O mais preciso, e o mais lento";
+
+"Add" = "Adicionar";
+"Add a name or term" = "Adicionar um nome ou termo";
+"Fixes" = "Correções";
+"Leave" = "Deixar";
+"More accurate than Small, and a little quicker than Turbo" = "Mais preciso que o Small e um pouco mais rápido que o Turbo";
+"Mute" = "Silenciar";
+"Other sounds while recording" = "Outros sons ao gravar";
+"So music does not talk over you, and the microphone does not hear the speakers." = "Para a música não abafar sua voz e o microfone não ouvir os alto-falantes.";
+"Tiny and very fast, best for English" = "Minúsculo e muito rápido, melhor para inglês";
+"Turbo in a smaller download, nearly as accurate" = "Turbo em um download menor, quase tão preciso";
+"Turn down" = "Abaixar";
+"Type instead" = "Escrever no lugar";
+"Vocabulary" = "Vocabulário";
+"When it writes" = "Quando escrever";
+"Words" = "Palavras";
+
+"Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "Palavras são nomes e termos que o modelo deve esperar, o que torna mais provável que ele os escreva como você. Para uma palavra que ele ainda erre, adicione uma correção: correções mudam o que ele escreve, onde quer que apareça.";
+
+"Example" = "Exemplo";
+"Hey, are you free for lunch tomorrow? Let me know." = "Oi, você está livre para almoçar amanhã? Me avisa.";
+"The words stay as you said them; the style only changes the capitals and the punctuation." = "As palavras ficam como você disse; o estilo só muda as maiúsculas e a pontuação.";
+
+"Writing" = "Escrita";
+"Messages" = "Mensagens";
+"Chat" = "Chat";
+"Cheerful" = "Animado";
+"For email and documents: capitals and full punctuation." = "Para e-mails e documentos: maiúsculas e pontuação completa.";
+"For work messages: capitals, without the full stop at the end." = "Para mensagens de trabalho: maiúsculas, sem o ponto final.";
+"For quick chats with friends: no capitals and no full stop." = "Para conversas rápidas com amigos: sem maiúsculas e sem ponto final.";
+"When it should sound upbeat: an exclamation mark at the end." = "Quando deve soar animado: um ponto de exclamação no fim.";

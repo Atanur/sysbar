@@ -835,3 +835,34 @@
 "The fastest and the smallest, with more mistakes" = "En hızlı ve en küçüğü, ama daha çok hata yapar";
 "The best balance of accuracy and speed" = "Doğruluk ve hız arasında en iyi denge";
 "The most accurate, and the slowest" = "En doğru olanı, ama en yavaşı";
+
+"Add" = "Ekle";
+"Add a name or term" = "Bir ad ya da terim ekle";
+"Fixes" = "Düzeltmeler";
+"Leave" = "Dokunma";
+"More accurate than Small, and a little quicker than Turbo" = "Small'dan daha doğru, Turbo'dan biraz daha hızlı";
+"Mute" = "Sessize al";
+"Other sounds while recording" = "Kayıt sırasında diğer sesler";
+"So music does not talk over you, and the microphone does not hear the speakers." = "Müzik sözünü kesmesin, mikrofon da hoparlörü duymasın diye.";
+"Tiny and very fast, best for English" = "Küçük ve çok hızlı, en iyisi İngilizce için";
+"Turbo in a smaller download, nearly as accurate" = "Turbo'nun daha küçük indirmesi, neredeyse aynı doğrulukta";
+"Turn down" = "Kıs";
+"Type instead" = "Yerine yaz";
+"Vocabulary" = "Kelime dağarcığı";
+"When it writes" = "Şunu yazınca";
+"Words" = "Kelimeler";
+
+"Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "Kelimeler, modele önceden söylenen ad ve terimlerdir; onları senin yazdığın gibi yazma olasılığını artırır. Yine de yanlış yazdığı bir kelime için düzeltme ekle: düzeltmeler, yazdığını nerede geçerse geçsin değiştirir.";
+
+"Example" = "Örnek";
+"Hey, are you free for lunch tomorrow? Let me know." = "Selam, yarın öğle yemeğine müsait misin? Haber ver.";
+"The words stay as you said them; the style only changes the capitals and the punctuation." = "Kelimeler söylediğin gibi kalır; stil yalnızca büyük harfleri ve noktalamayı değiştirir.";
+
+"Writing" = "Yazı";
+"Messages" = "Mesaj";
+"Chat" = "Sohbet";
+"Cheerful" = "Neşeli";
+"For email and documents: capitals and full punctuation." = "E-posta ve belgeler için: büyük harfler ve tam noktalama.";
+"For work messages: capitals, without the full stop at the end." = "İş mesajları için: büyük harfler var, sondaki nokta yok.";
+"For quick chats with friends: no capitals and no full stop." = "Arkadaşlarla hızlı yazışmalar için: büyük harf ve sonda nokta yok.";
+"When it should sound upbeat: an exclamation mark at the end." = "Coşkulu duyulsun istediğinde: sonda ünlem işareti.";

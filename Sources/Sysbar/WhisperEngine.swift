@@ -36,7 +36,8 @@ final class WhisperEngine: @unchecked Sendable {
     }
 
     /// The text in `samples`, in `language` (a two-letter code), or in the language it hears for nil.
-    func transcribe(_ samples: [Float], language: String?) async throws -> String {
+    /// `prompt` names words to expect, which the model then spells as given.
+    func transcribe(_ samples: [Float], language: String?, prompt: String? = nil) async throws -> String {
         try await run {
             guard let context = self.context else { throw Failure.cannotLoad }
             var parameters = whisper_full_default_params(WHISPER_SAMPLING_GREEDY)
@@ -50,10 +51,13 @@ final class WhisperEngine: @unchecked Sendable {
             parameters.suppress_nst = true
             let code = strdup(language ?? "auto")
             let detector = self.detector.flatMap { strdup($0) }
+            let hint = prompt.flatMap { strdup($0) }
             defer {
                 Foundation.free(code)
                 Foundation.free(detector)
+                Foundation.free(hint)
             }
+            if let hint { parameters.initial_prompt = UnsafePointer(hint) }
             parameters.language = UnsafePointer(code)
             if let detector {
                 parameters.vad = true

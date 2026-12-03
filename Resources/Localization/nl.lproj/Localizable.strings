@@ -835,3 +835,34 @@
 "The fastest and the smallest, with more mistakes" = "Het snelst en kleinst, met meer fouten";
 "The best balance of accuracy and speed" = "De beste balans tussen nauwkeurigheid en snelheid";
 "The most accurate, and the slowest" = "Het nauwkeurigst, en het traagst";
+
+"Add" = "Voeg toe";
+"Add a name or term" = "Voeg een naam of term toe";
+"Fixes" = "Correcties";
+"Leave" = "Laat";
+"More accurate than Small, and a little quicker than Turbo" = "Nauwkeuriger dan Small en iets sneller dan Turbo";
+"Mute" = "Dempen";
+"Other sounds while recording" = "Andere geluiden tijdens opname";
+"So music does not talk over you, and the microphone does not hear the speakers." = "Zodat muziek je niet overstemt en de microfoon de luidsprekers niet hoort.";
+"Tiny and very fast, best for English" = "Klein en zeer snel, het best voor Engels";
+"Turbo in a smaller download, nearly as accurate" = "Turbo als kleinere download, bijna even nauwkeurig";
+"Turn down" = "Zachter";
+"Type instead" = "Typ in plaats daarvan";
+"Vocabulary" = "Woordenschat";
+"When it writes" = "Als het schrijft";
+"Words" = "Woorden";
+
+"Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "Woorden zijn namen en termen die het model moet verwachten, waardoor het ze eerder schrijft zoals jij. Voor een woord dat het nog verkeerd schrijft, voeg je een correctie toe: correcties veranderen wat het schrijft, waar het ook staat.";
+
+"Example" = "Voorbeeld";
+"Hey, are you free for lunch tomorrow? Let me know." = "Hé, heb je morgen tijd om te lunchen? Laat het weten.";
+"The words stay as you said them; the style only changes the capitals and the punctuation." = "De woorden blijven zoals je ze zei; de stijl verandert alleen hoofdletters en leestekens.";
+
+"Writing" = "Schrijven";
+"Messages" = "Berichten";
+"Chat" = "Chat";
+"Cheerful" = "Vrolijk";
+"For email and documents: capitals and full punctuation." = "Voor e-mail en documenten: hoofdletters en volledige leestekens.";
+"For work messages: capitals, without the full stop at the end." = "Voor werkberichten: hoofdletters, zonder punt aan het eind.";
+"For quick chats with friends: no capitals and no full stop." = "Voor snelle chats met vrienden: geen hoofdletters en geen punt.";
+"When it should sound upbeat: an exclamation mark at the end." = "Als het vrolijk moet klinken: een uitroepteken aan het eind.";

@@ -835,3 +835,34 @@
 "The fastest and the smallest, with more mistakes" = "가장 빠르고 작지만 실수가 많음";
 "The best balance of accuracy and speed" = "정확도와 속도의 균형이 가장 좋음";
 "The most accurate, and the slowest" = "가장 정확하지만 가장 느림";
+
+"Add" = "추가";
+"Add a name or term" = "이름 또는 용어 추가";
+"Fixes" = "수정";
+"Leave" = "그대로";
+"More accurate than Small, and a little quicker than Turbo" = "Small보다 정확하고 Turbo보다 조금 빠름";
+"Mute" = "음소거";
+"Other sounds while recording" = "녹음 중 다른 소리";
+"So music does not talk over you, and the microphone does not hear the speakers." = "음악이 목소리를 덮지 않고 마이크가 스피커 소리를 듣지 않도록 합니다.";
+"Tiny and very fast, best for English" = "아주 작고 매우 빠름, 영어에 적합";
+"Turbo in a smaller download, nearly as accurate" = "더 작은 다운로드의 Turbo, 정확도는 거의 같음";
+"Turn down" = "줄이기";
+"Type instead" = "대신 입력";
+"Vocabulary" = "어휘";
+"When it writes" = "이렇게 쓸 때";
+"Words" = "단어";
+
+"Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "단어는 모델이 미리 알아 두는 이름과 용어로, 사용자가 쓰는 대로 표기될 가능성이 높아집니다. 그래도 틀리게 쓰는 단어는 수정을 추가하세요. 수정은 해당 표현이 나올 때마다 바꿉니다.";
+
+"Example" = "예시";
+"Hey, are you free for lunch tomorrow? Let me know." = "내일 점심 시간 돼? 알려줘.";
+"The words stay as you said them; the style only changes the capitals and the punctuation." = "단어는 말한 그대로 두고, 스타일은 대문자와 문장 부호만 바꿉니다.";
+
+"Writing" = "글쓰기";
+"Messages" = "메시지";
+"Chat" = "채팅";
+"Cheerful" = "밝게";
+"For email and documents: capitals and full punctuation." = "이메일과 문서용: 대문자와 문장 부호를 모두 씁니다.";
+"For work messages: capitals, without the full stop at the end." = "업무 메시지용: 대문자는 쓰고 끝 마침표는 뺍니다.";
+"For quick chats with friends: no capitals and no full stop." = "친구와의 가벼운 채팅용: 대문자와 마침표 없음.";
+"When it should sound upbeat: an exclamation mark at the end." = "밝게 들리게 하고 싶을 때: 끝에 느낌표.";

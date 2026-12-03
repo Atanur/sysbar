@@ -58,9 +58,11 @@
 "Activate with modifier key" = "Activate with modifier key";
 "Activate with shake gesture" = "Activate with shake gesture";
 "Adapter %@ W" = "Adapter %@ W";
+"Add" = "Add";
 "Add Clipboard to Stash" = "Add Clipboard to Stash";
 "Add Clipboard to Stash goes to" = "Add Clipboard to Stash goes to";
 "Add a minute" = "Add a minute";
+"Add a name or term" = "Add a name or term";
 "Add application…" = "Add application…";
 "Add device" = "Add device";
 "Add manually…" = "Add manually…";
@@ -139,11 +141,13 @@
 "Center Third" = "Center Third";
 "Change its name and how it is reached" = "Change its name and how it is reached";
 "Charge" = "Charge";
+"Chat" = "Chat";
 "Check again" = "Check again";
 "Check automatically" = "Check automatically";
 "Check for updates" = "Check for updates";
 "Check now" = "Check now";
 "Checking…" = "Checking…";
+"Cheerful" = "Cheerful";
 "Chip" = "Chip";
 "Choose" = "Choose";
 "Choose a folder for %@" = "Choose a folder for %@";
@@ -244,6 +248,7 @@
 "Every window under the notch, with ⌘⇥" = "Every window under the notch, with ⌘⇥";
 "Everything is heard and written on this Mac: nothing you say leaves it." = "Everything is heard and written on this Mac: nothing you say leaves it.";
 "Everything is running cool." = "Everything is running cool.";
+"Example" = "Example";
 "Expanded" = "Expanded";
 "Fahrenheit" = "Fahrenheit";
 "Fan %1$@: %2$@ rpm" = "Fan %1$@: %2$@ rpm";
@@ -266,6 +271,7 @@
 "First Third" = "First Third";
 "First Two Thirds" = "First Two Thirds";
 "Fix this with Edit; until then changes on this page are not saved." = "Fix this with Edit; until then changes on this page are not saved.";
+"Fixes" = "Fixes";
 "Focus" = "Focus";
 "Focus and the stopwatch stop where they were when you left; breaks and countdowns go on. The cursor that keep awake moves does not count as you." = "Focus and the stopwatch stop where they were when you left; breaks and countdowns go on. The cursor that keep awake moves does not count as you.";
 "Focus is over" = "Focus is over";
@@ -274,6 +280,9 @@
 "Focus rounds and countdowns" = "Focus rounds and countdowns";
 "Focus rounds, countdowns and a stopwatch, in their own tab" = "Focus rounds, countdowns and a stopwatch, in their own tab";
 "Folder" = "Folder";
+"For email and documents: capitals and full punctuation." = "For email and documents: capitals and full punctuation.";
+"For quick chats with friends: no capitals and no full stop." = "For quick chats with friends: no capitals and no full stop.";
+"For work messages: capitals, without the full stop at the end." = "For work messages: capitals, without the full stop at the end.";
 "Forever" = "Forever";
 "Found on your network" = "Found on your network";
 "GPU" = "GPU";
@@ -293,6 +302,7 @@
 "Heavy work" = "Heavy work";
 "Help and feedback" = "Help and feedback";
 "Helper" = "Helper";
+"Hey, are you free for lunch tomorrow? Let me know." = "Hey, are you free for lunch tomorrow? Let me know.";
 "Hidden" = "Hidden";
 "Hidden apps" = "Hidden apps";
 "Hide" = "Hide";
@@ -358,6 +368,7 @@
 "Late" = "Late";
 "Launch at login" = "Launch at login";
 "Layouts" = "Layouts";
+"Leave" = "Leave";
 "Left Half" = "Left Half";
 "Left of the notch" = "Left of the notch";
 "Left, right, top and bottom" = "Left, right, top and bottom";
@@ -399,6 +410,7 @@
 "Menu bar item" = "Menu bar item";
 "Menu bar preview" = "Menu bar preview";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Menu bar, notch, panel, sampling and update settings go back to their defaults.";
+"Messages" = "Messages";
 "Microphone" = "Microphone";
 "Min" = "Min";
 "Minimize" = "Minimize";
@@ -409,6 +421,7 @@
 "Modifier key" = "Modifier key";
 "Monochrome" = "Monochrome";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height.";
+"More accurate than Small, and a little quicker than Turbo" = "More accurate than Small, and a little quicker than Turbo";
 "More folder actions for %@" = "More folder actions for %@";
 "Most servers already run it, and running this again does no harm." = "Most servers already run it, and running this again does no harm.";
 "Mouse" = "Mouse";
@@ -428,6 +441,7 @@
 "Moving the folder moves the history with it. It is kept in a folder only your account can read." = "Moving the folder moves the history with it. It is kept in a folder only your account can read.";
 "Moving the folder moves the stashes with it. It is kept in a folder only your account can read." = "Moving the folder moves the stashes with it. It is kept in a folder only your account can read.";
 "Moving the mouse needs Sysbar to be allowed in System Settings → Privacy & Security → Accessibility." = "Moving the mouse needs Sysbar to be allowed in System Settings → Privacy & Security → Accessibility.";
+"Mute" = "Mute";
 "Name" = "Name";
 "Needs Accessibility access" = "Needs Accessibility access";
 "Needs Sysbar at the top of the screen." = "Needs Sysbar at the top of the screen.";
@@ -495,6 +509,7 @@
 "Optional, e.g. ~/.ssh/id_ed25519" = "Optional, e.g. ~/.ssh/id_ed25519";
 "Orange" = "Orange";
 "Other desktop" = "Other desktop";
+"Other sounds while recording" = "Other sounds while recording";
 "Page %1$@ of %2$@" = "Page %1$@ of %2$@";
 "Panel" = "Panel";
 "Paste" = "Paste";
@@ -615,6 +630,7 @@
 "Skip to break" = "Skip to break";
 "Slowing down to cool" = "Slowing down to cool";
 "Small" = "Small";
+"So music does not talk over you, and the microphone does not hear the speakers." = "So music does not talk over you, and the microphone does not hear the speakers.";
 "Sort by %@ column" = "Sort by %@ column";
 "Sound" = "Sound";
 "Sounds" = "Sounds";
@@ -708,6 +724,7 @@
 "The server's key has changed. Sysbar did not connect, for your safety; check the server." = "The server's key has changed. Sysbar did not connect, for your safety; check the server.";
 "The shortcut adds to this stash; files dropped on a stash always go to that one. Deleting never touches the files themselves." = "The shortcut adds to this stash; files dropped on a stash always go to that one. Deleting never touches the files themselves.";
 "The update could not be installed: %@" = "The update could not be installed: %@";
+"The words stay as you said them; the style only changes the capitals and the punctuation." = "The words stay as you said them; the style only changes the capitals and the punctuation.";
 "These apps and their windows are left out of the Switcher." = "These apps and their windows are left out of the Switcher.";
 "Thirds" = "Thirds";
 "Thirds and two thirds" = "Thirds and two thirds";
@@ -722,6 +739,7 @@
 "Timer" = "Timer";
 "Timers" = "Timers";
 "Timers are off" = "Timers are off";
+"Tiny and very fast, best for English" = "Tiny and very fast, best for English";
 "Top Half" = "Top Half";
 "Top Left" = "Top Left";
 "Top Right" = "Top Right";
@@ -730,6 +748,8 @@
 "Top processes" = "Top processes";
 "Total SMC power, energy counters and battery log" = "Total SMC power, energy counters and battery log";
 "Try again" = "Try again";
+"Turbo in a smaller download, nearly as accurate" = "Turbo in a smaller download, nearly as accurate";
+"Turn down" = "Turn down";
 "Turn on a Focus during focus rounds" = "Turn on a Focus during focus rounds";
 "Turned off: the app was closed." = "Turned off: the app was closed.";
 "Turned off: the battery was low." = "Turned off: the battery was low.";
@@ -741,6 +761,7 @@
 "Turns off in" = "Turns off in";
 "Two columns" = "Two columns";
 "Two columns for an even number of cards, one for an odd number" = "Two columns for an even number of cards, one for an odd number";
+"Type instead" = "Type instead";
 "Type shortcut…" = "Type shortcut…";
 "Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it." = "Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it.";
 "Undo" = "Undo";
@@ -763,6 +784,7 @@
 "Version %@" = "Version %@";
 "Version, Mac and settings for a problem report; no device addresses" = "Version, Mac and settings for a problem report; no device addresses";
 "Visibility of %@" = "Visibility of %@";
+"Vocabulary" = "Vocabulary";
 "Waiting for approval in System Settings" = "Waiting for approval in System Settings";
 "Warm at rest" = "Warm at rest";
 "Warn about heat" = "Warn about heat";
@@ -775,6 +797,8 @@
 "What's new, help, privacy and data sources" = "What's new, help, privacy and data sources";
 "When a stash is deleted" = "When a stash is deleted";
 "When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar." = "When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar.";
+"When it should sound upbeat: an exclamation mark at the end." = "When it should sound upbeat: an exclamation mark at the end.";
+"When it writes" = "When it writes";
 "When the pointer rests on it" = "When the pointer rests on it";
 "When you step away" = "When you step away";
 "Where Sysbar lives, language, startup, updates and reset" = "Where Sysbar lives, language, startup, updates and reset";
@@ -798,6 +822,9 @@
 "Without it, Arrange cannot move windows." = "Without it, Arrange cannot move windows.";
 "Without it, the Switcher lists apps only, as ⌘⇥ does." = "Without it, the Switcher lists apps only, as ⌘⇥ does.";
 "Without it, what you say is left on the clipboard to paste." = "Without it, what you say is left on the clipboard to paste.";
+"Words" = "Words";
+"Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it.";
+"Writing" = "Writing";
 "Writing down what you said" = "Writing down what you said";
 "Yellow" = "Yellow";
 "You already have one, %@, so you can skip this step." = "You already have one, %@, so you can skip this step.";

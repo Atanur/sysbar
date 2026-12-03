@@ -835,3 +835,34 @@
 "The fastest and the smallest, with more mistakes" = "Самая быстрая и компактная, но ошибается чаще";
 "The best balance of accuracy and speed" = "Лучший баланс точности и скорости";
 "The most accurate, and the slowest" = "Самая точная, но самая медленная";
+
+"Add" = "Добавить";
+"Add a name or term" = "Добавить имя или термин";
+"Fixes" = "Исправления";
+"Leave" = "Не менять";
+"More accurate than Small, and a little quicker than Turbo" = "Точнее Small и чуть быстрее Turbo";
+"Mute" = "Выключить";
+"Other sounds while recording" = "Другие звуки во время записи";
+"So music does not talk over you, and the microphone does not hear the speakers." = "Чтобы музыка не заглушала вас, а микрофон не слышал динамики.";
+"Tiny and very fast, best for English" = "Крошечная и очень быстрая, лучше всего для английского";
+"Turbo in a smaller download, nearly as accurate" = "Turbo меньшего размера, почти такая же точная";
+"Turn down" = "Тише";
+"Type instead" = "Писать вместо этого";
+"Vocabulary" = "Словарь";
+"When it writes" = "Когда пишет";
+"Words" = "Слова";
+
+"Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "Слова — это имена и термины, которых модель должна ожидать; так она чаще пишет их как вы. Если слово всё равно пишется неверно, добавьте исправление: исправления меняют написанное, где бы оно ни встретилось.";
+
+"Example" = "Пример";
+"Hey, are you free for lunch tomorrow? Let me know." = "Привет, ты свободен завтра на обед? Дай знать.";
+"The words stay as you said them; the style only changes the capitals and the punctuation." = "Слова остаются такими, как вы их сказали; стиль меняет только заглавные буквы и знаки препинания.";
+
+"Writing" = "Текст";
+"Messages" = "Сообщения";
+"Chat" = "Чат";
+"Cheerful" = "Бодро";
+"For email and documents: capitals and full punctuation." = "Для писем и документов: заглавные буквы и полная пунктуация.";
+"For work messages: capitals, without the full stop at the end." = "Для рабочих сообщений: заглавные буквы, без точки в конце.";
+"For quick chats with friends: no capitals and no full stop." = "Для быстрых чатов с друзьями: без заглавных букв и точки.";
+"When it should sound upbeat: an exclamation mark at the end." = "Когда нужно звучать бодро: восклицательный знак в конце.";

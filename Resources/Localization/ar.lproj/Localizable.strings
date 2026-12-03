@@ -835,3 +835,34 @@
 "The fastest and the smallest, with more mistakes" = "الأسرع والأصغر، مع أخطاء أكثر";
 "The best balance of accuracy and speed" = "أفضل توازن بين الدقة والسرعة";
 "The most accurate, and the slowest" = "الأدق، والأبطأ";
+
+"Add" = "إضافة";
+"Add a name or term" = "إضافة اسم أو مصطلح";
+"Fixes" = "التصحيحات";
+"Leave" = "اترك";
+"More accurate than Small, and a little quicker than Turbo" = "أدق من Small وأسرع قليلًا من Turbo";
+"Mute" = "كتم";
+"Other sounds while recording" = "الأصوات الأخرى أثناء التسجيل";
+"So music does not talk over you, and the microphone does not hear the speakers." = "حتى لا تطغى الموسيقى على صوتك ولا يسمع الميكروفون السماعات.";
+"Tiny and very fast, best for English" = "صغير وسريع جدًا، والأفضل للإنجليزية";
+"Turbo in a smaller download, nearly as accurate" = "Turbo بتنزيل أصغر، بدقة تكاد تكون نفسها";
+"Turn down" = "خفض";
+"Type instead" = "اكتب بدلًا منه";
+"Vocabulary" = "المفردات";
+"When it writes" = "عندما يكتب";
+"Words" = "الكلمات";
+
+"Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "الكلمات أسماء ومصطلحات يُخبَر بها النموذج مسبقًا، فيزيد احتمال أن يكتبها كما تكتبها. لكلمة ما زال يكتبها خطأ، أضف تصحيحًا: التصحيحات تغيّر ما يكتبه أينما ورد.";
+
+"Example" = "مثال";
+"Hey, are you free for lunch tomorrow? Let me know." = "مرحبًا، هل أنت متفرغ للغداء غدًا؟ أخبرني.";
+"The words stay as you said them; the style only changes the capitals and the punctuation." = "تبقى الكلمات كما قلتها؛ الأسلوب يغيّر الأحرف الكبيرة وعلامات الترقيم فقط.";
+
+"Writing" = "كتابة";
+"Messages" = "رسائل";
+"Chat" = "دردشة";
+"Cheerful" = "مرح";
+"For email and documents: capitals and full punctuation." = "للبريد والمستندات: أحرف كبيرة وعلامات ترقيم كاملة.";
+"For work messages: capitals, without the full stop at the end." = "لرسائل العمل: أحرف كبيرة، دون النقطة في النهاية.";
+"For quick chats with friends: no capitals and no full stop." = "للدردشة السريعة مع الأصدقاء: بلا أحرف كبيرة ولا نقطة.";
+"When it should sound upbeat: an exclamation mark at the end." = "حين تريده أن يبدو مرحًا: علامة تعجب في النهاية.";

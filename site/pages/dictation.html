@@ -25,9 +25,12 @@ order: 29
 
     <section>
       <h2>Choosing a model</h2>
-      <p>Settings › Features › Dictation lists three Whisper models. Each is rated for accuracy and speed in the language you speak, with the share of words it gets wrong in a standard test (FLEURS). <strong>Errors by language</strong> compares them in 29 languages.</p>
+      <p>Settings › Features › Dictation lists six Whisper models. Each is rated for accuracy and speed in the language you speak, with the share of words it gets wrong in a standard test (FLEURS). <strong>Errors by language</strong> compares them in 29 languages.</p>
       <ul>
-        <li><strong>Whisper Small</strong>, 264 MB: the fastest and the smallest, with more mistakes;</li>
+        <li><strong>Whisper Base</strong>, 82 MB: tiny and very fast, best for English;</li>
+        <li><strong>Whisper Small</strong>, 264 MB: fast and small, with more mistakes;</li>
+        <li><strong>Whisper Medium</strong>, 823 MB: more accurate than Small, a little quicker than Turbo;</li>
+        <li><strong>Whisper Large v3 Turbo (compact)</strong>, 574 MB: Turbo in a smaller download, nearly as accurate;</li>
         <li><strong>Whisper Large v3 Turbo</strong>, 874 MB: the best balance of accuracy and speed, and the one recommended;</li>
         <li><strong>Whisper Large v3</strong>, 1.08 GB: the most accurate, and the slowest.</li>
       </ul>
@@ -37,6 +40,27 @@ order: 29
     <section>
       <h2>Language</h2>
       <p>Choose the language you speak, or let the model tell. Choosing it is faster and more accurate. The models know about a hundred languages; the ratings cover 29 of them.</p>
+    </section>
+
+    <section>
+      <h2>Style</h2>
+      <p>One style for everything you dictate. The words stay as you said them; only the capitals and the punctuation change:</p>
+      <ul>
+        <li><strong>Writing</strong>, for email and documents: capitals and full punctuation;</li>
+        <li><strong>Messages</strong>, for work messages: capitals, without the full stop at the end;</li>
+        <li><strong>Chat</strong>, for quick chats with friends: no capitals and no full stop;</li>
+        <li><strong>Cheerful</strong>, when it should sound upbeat: an exclamation mark at the end.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Your words, and fixes</h2>
+      <p>Add the names and terms you use, such as people, products or places, and the model is told to expect them, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: whenever it writes "sis bar", type "Sysbar". Fixes match whole words, whatever their case.</p>
+    </section>
+
+    <section>
+      <h2>Other sounds while recording</h2>
+      <p>While you speak, the Mac's sound is turned down, so music does not talk over you and the microphone does not hear the speakers. It comes back when you let go, or when you press <kbd>Esc</kbd>. Choose to mute it instead, or to leave it.</p>
     </section>
 
     <section>
@@ -62,7 +86,7 @@ order: 29
       <details class="q"><summary>Can I use Whisper on my Mac without the command line?</summary>
         <div><p>Yes. Turn on Dictation in Settings, download a model with one click, and hold <kbd>fn</kbd><kbd>⇧</kbd> to speak in any app.</p></div></details>
       <details class="q"><summary>Which model should I pick for my language?</summary>
-        <div><p>Large v3 Turbo for most people. Open <strong>Errors by language</strong> in Settings to compare the three in your language: Small is much quicker but makes more mistakes, and Large v3 is a little more accurate but slower.</p></div></details>
+        <div><p>Large v3 Turbo for most people. Open <strong>Errors by language</strong> in Settings to compare the six in your language: Base and Small are much quicker but make more mistakes, and Large v3 is a little more accurate but slower.</p></div></details>
       <details class="q"><summary>Does it work in every app?</summary>
         <div><p>It types into any app that has a text field in front. If none is focused, the text is left on the clipboard for you to paste.</p></div></details>
       <details class="q"><summary>Is what I say sent anywhere?</summary>

@@ -85,6 +85,10 @@ final class Preferences: ObservableObject {
         static let dictationLanguage = "dictationLanguage"
         static let dictationModel = "dictationModel"
         static let dictationSounds = "dictationSounds"
+        static let dictationWords = "dictationWords"
+        static let dictationReplacements = "dictationReplacements"
+        static let dictationQuiet = "dictationQuiet"
+        static let dictationStyle = "dictationStyle"
         static let thisMacName = "thisMacName"
         static let searchesLocalNetwork = "searchesLocalNetwork"
         static let hiddenSuggestions = "hiddenSuggestions"
@@ -344,6 +348,22 @@ final class Preferences: ObservableObject {
     @Published var dictationSounds: Bool {
         didSet { defaults.set(dictationSounds, forKey: Key.dictationSounds) }
     }
+    /// Names and words the model should expect and spell as written here.
+    @Published var dictationWords: [String] {
+        didSet { defaults.set(dictationWords, forKey: Key.dictationWords) }
+    }
+    /// Fixes for what the model keeps getting wrong, applied in order.
+    @Published var dictationReplacements: [DictationReplacement] {
+        didSet { defaults.set(try? JSONEncoder().encode(dictationReplacements), forKey: Key.dictationReplacements) }
+    }
+    /// How the text reads: its capitals and punctuation.
+    @Published var dictationStyle: DictationStyle {
+        didSet { defaults.set(dictationStyle.rawValue, forKey: Key.dictationStyle) }
+    }
+    /// What happens to the Mac's sound while recording.
+    @Published var dictationQuiet: DictationQuiet {
+        didSet { defaults.set(dictationQuiet.rawValue, forKey: Key.dictationQuiet) }
+    }
 
     /// Arrange: shortcuts that move and size the front window. Off until the user turns it on.
     @Published var arrangeEnabled: Bool {
@@ -546,6 +566,11 @@ final class Preferences: ObservableObject {
         dictationLanguage = defaults.string(forKey: Key.dictationLanguage) ?? Preferences.defaultDictationLanguage
         dictationModel = defaults.string(forKey: Key.dictationModel) ?? DictationCatalog.recommended
         dictationSounds = defaults.object(forKey: Key.dictationSounds) as? Bool ?? true
+        dictationWords = defaults.stringArray(forKey: Key.dictationWords) ?? []
+        dictationReplacements = defaults.data(forKey: Key.dictationReplacements)
+            .flatMap { try? JSONDecoder().decode([DictationReplacement].self, from: $0) } ?? []
+        dictationQuiet = defaults.string(forKey: Key.dictationQuiet).flatMap(DictationQuiet.init(rawValue:)) ?? .lower
+        dictationStyle = defaults.string(forKey: Key.dictationStyle).flatMap(DictationStyle.init(rawValue:)) ?? .formal
         switcherPreviews = defaults.bool(forKey: Key.switcherPreviews)
         switcherShortcut = defaults.data(forKey: Key.switcherShortcut)
             .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandTab } ?? .commandTab
@@ -686,6 +711,10 @@ final class Preferences: ObservableObject {
         dictationLanguage = Preferences.defaultDictationLanguage
         dictationModel = DictationCatalog.recommended
         dictationSounds = true
+        dictationWords = []
+        dictationReplacements = []
+        dictationQuiet = .lower
+        dictationStyle = .formal
         switcherPreviews = false
         if !keepingDevices {
             thisMacName = ""
