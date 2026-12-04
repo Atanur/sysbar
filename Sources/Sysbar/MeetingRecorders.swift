@@ -1,5 +1,7 @@
+import Accelerate
 import AVFoundation
 import CoreAudio
+import SysbarCore
 
 /// A 16 kHz mono WAV file that audio of any format is written into as it arrives, the form the
 /// speech model reads. Each piece lands at its own time since `start`, a host time both sides of a
@@ -16,6 +18,10 @@ final class MeetingAudioFile: @unchecked Sendable {
     private var written: AVAudioFramePosition = 0
     private var converter: AVAudioConverter?
     private var source: AVAudioFormat?
+    private var heard: Date?
+
+    /// When this side last made a sound louder than a quiet room; nil while it has not.
+    var lastSound: Date? { lock.withLock { heard } }
 
     init(url: URL, start: UInt64) throws {
         self.start = start
@@ -51,8 +57,12 @@ final class MeetingAudioFile: @unchecked Sendable {
                 status.pointee = .haveData
                 return buffer
             }
-            if error == nil, output.frameLength > 0, (try? file.write(from: output)) != nil {
-                written += AVAudioFramePosition(output.frameLength)
+            guard error == nil, output.frameLength > 0, (try? file.write(from: output)) != nil else { return }
+            written += AVAudioFramePosition(output.frameLength)
+            if let samples = output.floatChannelData?[0] {
+                var peak: Float = 0
+                vDSP_maxmgv(samples, 1, &peak, vDSP_Length(output.frameLength))
+                if peak >= DictationText.silence { heard = Date() }
             }
         }
     }

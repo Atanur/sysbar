@@ -248,7 +248,7 @@ public enum DictationText {
     }
 
     /// Below this, at its loudest, a recording holds no speech: the microphone heard a quiet room.
-    static let silence: Float = 0.015
+    public static let silence: Float = 0.015
 
     /// Whether `samples` are too quiet to hold speech, which is not worth sending to a model that
     /// would make something up.

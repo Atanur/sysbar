@@ -70,8 +70,35 @@ struct DictationGlyph: View {
     }
 }
 
-/// A call being recorded: a red dot that breathes slowly, like a camera's recording light.
+/// Meetings' glyph: a red dot that breathes slowly while a call is recorded, like a camera's recording
+/// light; a ring that fills while it is written down; a tick once it is.
 struct MeetingGlyph: View {
+    let activity: MeetingActivity?
+
+    var body: some View {
+        switch activity {
+        case .recording, nil:
+            RecordingLight()
+        case let .writing(_, progress):
+            ZStack {
+                Circle().stroke(Color.primary.opacity(0.25), lineWidth: 2)
+                Circle()
+                    .trim(from: 0, to: max(0.03, progress))
+                    .stroke(Color.primary, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(.easeOut(duration: 0.3), value: progress)
+                Image(systemName: "waveform").font(.system(size: 7, weight: .bold))
+            }
+            .frame(width: 15, height: 15)
+        case .ready:
+            Image(systemName: "checkmark.circle.fill")
+                .font(.callout)
+                .foregroundStyle(.green)
+        }
+    }
+}
+
+private struct RecordingLight: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var dim = false
 
@@ -121,6 +148,8 @@ final class NotchFeatureModel: ObservableObject {
     var timers: TimerController?
     /// Dictation's state, which its glyph by the notch shows while it records or works.
     @Published var dictation: DictationIndicator?
+    /// Meetings' state, which its glyph by the notch shows while it records, writes down, or is done.
+    @Published var meeting: MeetingActivity?
     var onSelect: (PopoverSection) -> Void = { _ in }
     var onStatus: (NotchStatus) -> Void = { _ in }
 }
@@ -209,7 +238,7 @@ struct NotchItemView: View {
         case .dictation:
             DictationGlyph(indicator: model.dictation)
         case .meeting:
-            MeetingGlyph()
+            MeetingGlyph(activity: model.meeting)
         }
     }
 

@@ -48,7 +48,7 @@ struct MeetingsSettingsPage: View {
                     }
                     ForEach(Array(store.meetings.enumerated()), id: \.element.id) { index, meeting in
                         if index > 0 { RowDivider(inset: 12) }
-                        MeetingRow(meeting: meeting, store: store)
+                        MeetingRow(meeting: meeting, store: store, progress: store.progress[meeting.id])
                     }
                 }
 
@@ -83,6 +83,8 @@ struct MeetingsSettingsPage: View {
 private struct MeetingRow: View {
     let meeting: MeetingRecord
     let store: MeetingStore
+    /// How far writing the call down has come, while it is.
+    let progress: Double?
 
     var body: some View {
         HStack(spacing: 12) {
@@ -136,7 +138,7 @@ private struct MeetingRow: View {
         let length = meeting.duration.map { " · " + MeetingTranscript.clock($0) } ?? ""
         let state = switch meeting.status {
         case .recording: " · " + L("Recording")
-        case .transcribing: " · " + L("Writing down")
+        case .transcribing: " · " + L("Writing down") + (progress.map { " " + $0.formatted(.percent.precision(.fractionLength(0))) } ?? "")
         case .done, .failed: ""
         }
         return when + length + state

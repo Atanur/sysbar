@@ -27,6 +27,8 @@ final class MeetingStore: ObservableObject {
     static let shared = MeetingStore()
 
     @Published private(set) var meetings: [MeetingRecord] = []
+    /// How far each call being written down has come, from 0 to 1, by its folder's name.
+    @Published var progress: [String: Double] = [:]
 
     static var directory: URL { StorageLocation.defaultParent.appendingPathComponent("Meetings", isDirectory: true) }
 
@@ -46,6 +48,24 @@ final class MeetingStore: ObservableObject {
         try FileManager.default.createDirectory(at: folder(record.id), withIntermediateDirectories: true)
         try save(record)
         return record
+    }
+
+    /// Adds a line to the call's events.log: what Sysbar saw and did while recording and writing it
+    /// down, such as which apps held the microphone, so a recording that ended too late or too soon
+    /// can be explained.
+    func log(_ id: String, _ event: String) {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "HH:mm:ss"
+        let line = Data("\(formatter.string(from: Date())) \(event)\n".utf8)
+        let url = folder(id).appendingPathComponent("events.log")
+        guard let handle = try? FileHandle(forWritingTo: url) else {
+            try? line.write(to: url)
+            return
+        }
+        defer { try? handle.close() }
+        _ = try? handle.seekToEnd()
+        try? handle.write(contentsOf: line)
     }
 
     func save(_ record: MeetingRecord) throws {
@@ -70,6 +90,11 @@ final class MeetingStore: ObservableObject {
             (try? Data(contentsOf: folder.appendingPathComponent("meeting.json"))).flatMap { try? decoder.decode(MeetingRecord.self, from: $0) }
         }
         .sorted { $0.started > $1.started }
+    }
+
+    /// How many samples a recorded side holds, without reading them; 0 when there is none.
+    nonisolated static func length(at url: URL) -> Int {
+        (try? AVAudioFile(forReading: url)).map { Int($0.length) } ?? 0
     }
 
     /// The samples of a recorded side, as the speech model takes them; empty when there is none.

@@ -884,9 +884,7 @@
 "Recording" = "Enregistrement";
 "Recording a call may need everyone's consent where you live. Tell the others before you start." = "Enregistrer un appel peut nécessiter le consentement de tous là où vous vivez. Prévenez les autres avant de commencer.";
 "Recording the others needs macOS 14.2 or later." = "Enregistrer les autres nécessite macOS 14.2 ou version ultérieure.";
-"Recording this call. Click to stop." = "Enregistrement de cet appel. Cliquez pour arrêter.";
 "Recordings" = "Enregistrements";
-"Sysbar quit before the call was written down." = "Sysbar s'est fermé avant la transcription de l'appel.";
 "System Audio Recording" = "Enregistrement audio du système";
 "The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others." = "Le micro enregistre votre côté. L'enregistrement audio du système, que macOS demande la première fois, permet à Sysbar d'entendre les autres.";
 "The others could not be recorded: allow System Audio Recording for Sysbar." = "Impossible d'enregistrer les autres : autorisez l'enregistrement audio du système pour Sysbar.";
@@ -894,3 +892,10 @@
 "When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends." = "Quand un appel démarre dans Zoom, Teams, Meet ou une autre app, Sysbar demande s'il faut l'enregistrer, puis le transcrit sur ce Mac à la fin.";
 "Writing down" = "Transcription en cours";
 "Written down on this Mac when it ends. Let the others know you are recording." = "Transcrit sur ce Mac à la fin. Prévenez les autres que vous enregistrez.";
+"Is the %@ call over?" = "L'appel %@ est-il terminé ?";
+"Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "Rien n'a été entendu depuis quelques minutes. Sans réponse, l'enregistrement s'arrête dans 30 secondes.";
+"Keep recording" = "Continuer";
+"Recording the %@ call. Click to stop." = "Enregistrement de l'appel %@. Cliquez pour arrêter.";
+"Writing down the %@ call" = "Transcription de l'appel %@";
+"The %@ call is written down. Click to open it." = "L'appel %@ est transcrit. Cliquez pour l'ouvrir.";
+"Sysbar stopped while recording." = "Sysbar s'est arrêté pendant l'enregistrement.";

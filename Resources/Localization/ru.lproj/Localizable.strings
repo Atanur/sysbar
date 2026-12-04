@@ -884,9 +884,7 @@
 "Recording" = "Идёт запись";
 "Recording a call may need everyone's consent where you live. Tell the others before you start." = "Для записи звонка там, где вы живёте, может понадобиться согласие всех участников. Предупредите остальных, прежде чем начать.";
 "Recording the others needs macOS 14.2 or later." = "Для записи остальных нужна macOS 14.2 или новее.";
-"Recording this call. Click to stop." = "Идёт запись звонка. Нажмите, чтобы остановить.";
 "Recordings" = "Записи";
-"Sysbar quit before the call was written down." = "Sysbar закрылся до расшифровки звонка.";
 "System Audio Recording" = "Запись системного звука";
 "The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others." = "Микрофон записывает вашу сторону. Запись системного звука, о которой macOS спрашивает при первой записи, позволяет Sysbar слышать остальных.";
 "The others could not be recorded: allow System Audio Recording for Sysbar." = "Не удалось записать остальных: разрешите Sysbar запись системного звука.";
@@ -894,3 +892,10 @@
 "When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends." = "Когда в Zoom, Teams, Meet или другом приложении начинается звонок, Sysbar спрашивает, записывать ли его, и по окончании расшифровывает его на этом Mac.";
 "Writing down" = "Расшифровка";
 "Written down on this Mac when it ends. Let the others know you are recording." = "По окончании расшифровывается на этом Mac. Предупредите остальных, что идёт запись.";
+"Is the %@ call over?" = "Звонок в %@ закончился?";
+"Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "Уже несколько минут ничего не слышно. Без ответа запись остановится через 30 секунд.";
+"Keep recording" = "Продолжить запись";
+"Recording the %@ call. Click to stop." = "Идёт запись звонка в %@. Нажмите, чтобы остановить.";
+"Writing down the %@ call" = "Расшифровка звонка в %@";
+"The %@ call is written down. Click to open it." = "Звонок в %@ расшифрован. Нажмите, чтобы открыть.";
+"Sysbar stopped while recording." = "Sysbar остановился во время записи.";

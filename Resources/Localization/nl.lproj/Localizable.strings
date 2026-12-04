@@ -884,9 +884,7 @@
 "Recording" = "Opnemen";
 "Recording a call may need everyone's consent where you live. Tell the others before you start." = "Een gesprek opnemen kan toestemming van iedereen vereisen waar je woont. Zeg het de anderen voordat je begint.";
 "Recording the others needs macOS 14.2 or later." = "Voor het opnemen van de anderen is macOS 14.2 of nieuwer nodig.";
-"Recording this call. Click to stop." = "Dit gesprek wordt opgenomen. Klik om te stoppen.";
 "Recordings" = "Opnamen";
-"Sysbar quit before the call was written down." = "Sysbar is gestopt voordat het gesprek was uitgeschreven.";
 "System Audio Recording" = "Systeemaudio opnemen";
 "The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others." = "De microfoon neemt jouw kant op. Systeemaudio opnemen, waar macOS de eerste keer om vraagt, laat Sysbar de anderen horen.";
 "The others could not be recorded: allow System Audio Recording for Sysbar." = "De anderen konden niet worden opgenomen: sta Systeemaudio opnemen toe voor Sysbar.";
@@ -894,3 +892,10 @@
 "When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends." = "Als er een gesprek begint in Zoom, Teams, Meet of een andere app, vraagt Sysbar of het moet worden opgenomen en schrijft het aan het eind uit op deze Mac.";
 "Writing down" = "Uitschrijven";
 "Written down on this Mac when it ends. Let the others know you are recording." = "Wordt aan het eind uitgeschreven op deze Mac. Laat de anderen weten dat je opneemt.";
+"Is the %@ call over?" = "Is het %@-gesprek voorbij?";
+"Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "Er is al een paar minuten niets te horen. Zonder antwoord stopt de opname over 30 seconden.";
+"Keep recording" = "Blijf opnemen";
+"Recording the %@ call. Click to stop." = "Het %@-gesprek wordt opgenomen. Klik om te stoppen.";
+"Writing down the %@ call" = "Het %@-gesprek wordt uitgeschreven";
+"The %@ call is written down. Click to open it." = "Het %@-gesprek is uitgeschreven. Klik om het te openen.";
+"Sysbar stopped while recording." = "Sysbar is tijdens de opname gestopt.";

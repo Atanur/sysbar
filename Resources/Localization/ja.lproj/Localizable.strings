@@ -884,9 +884,7 @@
 "Recording" = "録音中";
 "Recording a call may need everyone's consent where you live. Tell the others before you start." = "通話の録音には、お住まいの地域で全員の同意が必要な場合があります。始める前に相手に伝えてください。";
 "Recording the others needs macOS 14.2 or later." = "相手側の録音にはmacOS 14.2以降が必要です。";
-"Recording this call. Click to stop." = "この通話を録音中です。クリックして停止します。";
 "Recordings" = "録音";
-"Sysbar quit before the call was written down." = "通話の文字起こしが終わる前にSysbarが終了しました。";
 "System Audio Recording" = "システムオーディオ録音";
 "The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others." = "マイクは自分側を録音します。初めて録音するときにmacOSが確認するシステムオーディオ録音を許可すると、Sysbarが相手側の音を聞き取れます。";
 "The others could not be recorded: allow System Audio Recording for Sysbar." = "相手側を録音できませんでした。Sysbarにシステムオーディオ録音を許可してください。";
@@ -894,3 +892,10 @@
 "When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends." = "Zoom、Teams、Meetなどのアプリで通話が始まると、Sysbarが録音するかどうかを尋ね、終了後にこのMacで文字に起こします。";
 "Writing down" = "文字起こし中";
 "Written down on this Mac when it ends. Let the others know you are recording." = "終了後にこのMacで文字に起こされます。録音していることを相手に伝えてください。";
+"Is the %@ call over?" = "%@ の通話は終わりましたか？";
+"Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "数分間、何も聞こえていません。応答がなければ30秒後に録音を停止します。";
+"Keep recording" = "録音を続ける";
+"Recording the %@ call. Click to stop." = "%@ の通話を録音中。クリックで停止。";
+"Writing down the %@ call" = "%@ の通話を文字起こし中";
+"The %@ call is written down. Click to open it." = "%@ の通話の文字起こしが完了しました。クリックで開きます。";
+"Sysbar stopped while recording." = "録音中に Sysbar が停止しました。";

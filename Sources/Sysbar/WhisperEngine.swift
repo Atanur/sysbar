@@ -1,4 +1,5 @@
 import Foundation
+import os
 import whisper
 
 /// One speech model loaded through whisper.cpp, which turns 16 kHz mono audio into text. Loading and
@@ -8,6 +9,22 @@ final class WhisperEngine: @unchecked Sendable {
     // Touched only on `queue`.
     private var context: OpaquePointer?
     private var loadedPath: String?
+    /// Set when the app quits, which makes work under way give up instead of holding the quit.
+    private let stopping = OSAllocatedUnfairLock(initialState: false)
+
+    /// What whisper.cpp's callbacks reach: where to report progress, and whether to give up.
+    private final class Callbacks {
+        let progress: (Double) -> Void
+        let stopping: OSAllocatedUnfairLock<Bool>
+
+        init(progress: @escaping (Double) -> Void, stopping: OSAllocatedUnfairLock<Bool>) {
+            self.progress = progress
+            self.stopping = stopping
+        }
+    }
+
+    /// True once the app has started quitting.
+    var isStopping: Bool { stopping.withLock { $0 } }
 
     enum Failure: Error {
         case cannotLoad
@@ -48,9 +65,15 @@ final class WhisperEngine: @unchecked Sendable {
         try await segments(samples, language: language, prompt: prompt, timed: false).map(\.text).joined()
     }
 
-    /// What was heard in `samples`, in pieces with their times, for a long recording.
-    func segments(_ samples: [Float], language: String?, prompt: String? = nil, timed: Bool = true) async throws -> [Segment] {
-        try await run {
+    /// What was heard in `samples`, in pieces with their times, for a long recording. `progress` hears
+    /// how far it has come, from 0 to 1, on the engine's queue.
+    func segments(
+        _ samples: [Float], language: String?, prompt: String? = nil, timed: Bool = true, progress: ((Double) -> Void)? = nil
+    ) async throws -> [Segment] {
+        let callbacks = Unmanaged.passRetained(Callbacks(progress: progress ?? { _ in }, stopping: stopping))
+        defer { callbacks.release() }
+        let pointer = callbacks.toOpaque()
+        return try await run {
             guard let context = self.context else { throw Failure.cannotLoad }
             var parameters = whisper_full_default_params(WHISPER_SAMPLING_GREEDY)
             parameters.print_progress = false
@@ -70,6 +93,16 @@ final class WhisperEngine: @unchecked Sendable {
                 Foundation.free(hint)
             }
             if let hint { parameters.initial_prompt = UnsafePointer(hint) }
+            parameters.progress_callback = { _, _, percent, data in
+                guard let data else { return }
+                Unmanaged<Callbacks>.fromOpaque(data).takeUnretainedValue().progress(Double(percent) / 100)
+            }
+            parameters.progress_callback_user_data = pointer
+            parameters.abort_callback = { data in
+                guard let data else { return false }
+                return Unmanaged<Callbacks>.fromOpaque(data).takeUnretainedValue().stopping.withLock { $0 }
+            }
+            parameters.abort_callback_user_data = pointer
             parameters.language = UnsafePointer(code)
             if let detector {
                 parameters.vad = true
@@ -97,6 +130,7 @@ final class WhisperEngine: @unchecked Sendable {
     /// Frees the model before the app quits, waiting for any work under way: Metal stops the process
     /// if a model is still loaded when it tears itself down.
     func shutDown() {
+        stopping.withLock { $0 = true }
         queue.sync { self.free() }
     }
 

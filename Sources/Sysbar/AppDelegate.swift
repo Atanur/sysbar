@@ -25,7 +25,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         if let flag = CommandLine.arguments.firstIndex(of: "--meeting-prompt"), flag + 1 < CommandLine.arguments.count {
             let app = CommandLine.arguments[flag + 1]
-            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.statusController?.meetingPromptTest(app: app) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.statusController?.meetingPromptTest(app: app, over: false) }
+        }
+        if let flag = CommandLine.arguments.firstIndex(of: "--meeting-over-prompt"), flag + 1 < CommandLine.arguments.count {
+            let app = CommandLine.arguments[flag + 1]
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.statusController?.meetingPromptTest(app: app, over: true) }
         }
         if let flag = CommandLine.arguments.firstIndex(of: "--meeting-test"), flag + 1 < CommandLine.arguments.count,
            let seconds = Double(CommandLine.arguments[flag + 1]) {

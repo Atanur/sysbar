@@ -3,6 +3,13 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.10.2 — 2026-12-04
+
+- Meetings notices more ways a call ends: when its app quits, and when nothing has been heard for a few minutes, it asks from the notch whether the call is over, and stops by itself if no answer comes. Apps that keep the microphone after a call, such as a browser tab, no longer leave the recording running.
+- You can follow a call being written down: a ring beside the notch fills as it goes, a tick shows when it is done (click it to open the transcript), and Settings › Meetings lists how far it has come. With Sysbar in the menu bar, its own item shows the same.
+- Calls are written down one at a time, in the order they ended. If Sysbar quits on the way, the call is written down when it opens again instead of being lost.
+- Each call's folder keeps a short log of what Sysbar saw, such as which app held the microphone and why the recording stopped.
+
 ## 0.10.1 — 2026-12-03
 
 - Dictation's words no longer bring stray commas: the names and terms you add are given to the model in a sentence instead of a list, which it had started to copy into what it heard, as in "set, the meeting".

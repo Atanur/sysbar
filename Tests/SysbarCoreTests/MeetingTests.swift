@@ -25,6 +25,31 @@ import Testing
     }
 }
 
+@Suite struct MeetingQuietTests {
+    @Test func askingWaitsForMinutesOfSilenceAndASoundStartsAgain() {
+        let start = Date(timeIntervalSince1970: 0)
+        var quiet = MeetingQuiet(since: start)
+        #expect(!quiet.isLong(at: start.addingTimeInterval(MeetingQuiet.askAfter - 1)))
+        #expect(quiet.isLong(at: start.addingTimeInterval(MeetingQuiet.askAfter)))
+        quiet.reset(at: start.addingTimeInterval(100))
+        #expect(!quiet.isLong(at: start.addingTimeInterval(MeetingQuiet.askAfter)))
+        // An older sound does not move the wait back.
+        quiet.reset(at: start)
+        #expect(quiet.isLong(at: start.addingTimeInterval(100 + MeetingQuiet.askAfter)))
+    }
+}
+
+@Suite struct MeetingProgressTests {
+    @Test func eachSideCountsByItsLength() {
+        #expect(MeetingProgress.overall(lengths: [100, 300], side: 0, fraction: 0.5) == 0.125)
+        #expect(MeetingProgress.overall(lengths: [100, 300], side: 1, fraction: 0) == 0.25)
+        #expect(MeetingProgress.overall(lengths: [100, 300], side: 1, fraction: 1) == 1)
+        #expect(MeetingProgress.overall(lengths: [100, 300], side: 1, fraction: 7) == 1)
+        #expect(MeetingProgress.overall(lengths: [0, 0], side: 0, fraction: 0.5) == 0)
+        #expect(MeetingProgress.overall(lengths: [100], side: 3, fraction: 0.5) == 0)
+    }
+}
+
 @Suite struct MeetingTranscriptTests {
     @Test func bothSidesInterleaveByTimeAndRunsJoin() {
         let me = [

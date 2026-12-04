@@ -342,6 +342,7 @@
 "Installs a small helper. macOS asks once." = "Installs a small helper. macOS asks once.";
 "Invalid server name. Letters, digits, dots, hyphens and colons are allowed, and it cannot start with a hyphen." = "Invalid server name. Letters, digits, dots, hyphens and colons are allowed, and it cannot start with a hyphen.";
 "Invalid user name." = "Invalid user name.";
+"Is the %@ call over?" = "Is the %@ call over?";
 "It is already on, so you can skip this step." = "It is already on, so you can skip this step.";
 "Items to keep" = "Items to keep";
 "Its name is shown on its tab in the popover." = "Its name is shown on its tab in the popover.";
@@ -350,6 +351,7 @@
 "Keep awake with the mouse" = "Keep awake with the mouse";
 "Keep for" = "Keep for";
 "Keep monitoring after closing" = "Keep monitoring after closing";
+"Keep recording" = "Keep recording";
 "Keep repeated copies" = "Keep repeated copies";
 "Keep the Mac awake while a timer runs" = "Keep the Mac awake while a timer runs";
 "Keep the audio" = "Keep the audio";
@@ -478,6 +480,7 @@
 "Notch preview" = "Notch preview";
 "Nothing" = "Nothing";
 "Nothing copied yet" = "Nothing copied yet";
+"Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds.";
 "Nothing here" = "Nothing here";
 "Nothing is selected to show. Open the Window page in Settings." = "Nothing is selected to show. Open the Window page in Settings.";
 "OK" = "OK";
@@ -569,8 +572,8 @@
 "Record this %@ call?" = "Record this %@ call?";
 "Recording" = "Recording";
 "Recording a call may need everyone's consent where you live. Tell the others before you start." = "Recording a call may need everyone's consent where you live. Tell the others before you start.";
+"Recording the %@ call. Click to stop." = "Recording the %@ call. Click to stop.";
 "Recording the others needs macOS 14.2 or later." = "Recording the others needs macOS 14.2 or later.";
-"Recording this call. Click to stop." = "Recording this call. Click to stop.";
 "Recordings" = "Recordings";
 "Red" = "Red";
 "Redo" = "Redo";
@@ -690,7 +693,7 @@
 "Sysbar can use them instead. The stashes in the current folder are left where they are." = "Sysbar can use them instead. The stashes in the current folder are left where they are.";
 "Sysbar is up to date" = "Sysbar is up to date";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent.";
-"Sysbar quit before the call was written down." = "Sysbar quit before the call was written down.";
+"Sysbar stopped while recording." = "Sysbar stopped while recording.";
 "Sysbar's helper" = "Sysbar's helper";
 "System" = "System";
 "System Audio Recording" = "System Audio Recording";
@@ -709,6 +712,7 @@
 "Text" = "Text";
 "That folder already holds a clipboard history" = "That folder already holds a clipboard history";
 "That folder already holds stashes" = "That folder already holds stashes";
+"The %@ call is written down. Click to open it." = "The %@ call is written down. Click to open it.";
 "The Mac does not go to sleep while this is on. It sleeps again when Sysbar quits." = "The Mac does not go to sleep while this is on. It sleeps again when Sysbar quits.";
 "The Mac stays awake even when the lid is closed, so it can get warm in a bag. It sleeps again when Sysbar quits." = "The Mac stays awake even when the lid is closed, so it can get warm in a bag. It sleeps again when Sysbar quits.";
 "The Tailscale address also works away from this network." = "The Tailscale address also works away from this network.";
@@ -852,6 +856,7 @@
 "Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it.";
 "Writing" = "Writing";
 "Writing down" = "Writing down";
+"Writing down the %@ call" = "Writing down the %@ call";
 "Writing down what you said" = "Writing down what you said";
 "Written down on this Mac when it ends. Let the others know you are recording." = "Written down on this Mac when it ends. Let the others know you are recording.";
 "Yellow" = "Yellow";

@@ -53,6 +53,36 @@ public struct MeetingEnd: Sendable {
     }
 }
 
+/// When a recording has gone quiet for long enough to ask whether the call is over: neither side has
+/// made a sound for a few minutes. A call left running in the background ends this way when its app
+/// keeps the microphone after the call, as a browser tab or a call app's window can.
+public struct MeetingQuiet: Sendable {
+    public static let askAfter: TimeInterval = 180
+
+    private var since: Date
+
+    public init(since: Date) { self.since = since }
+
+    /// A sound at `date`, or the answer that the call goes on, starts the wait again.
+    public mutating func reset(at date: Date) { since = max(since, date) }
+
+    /// True once nothing has been heard for `askAfter` up to `now`.
+    public func isLong(at now: Date) -> Bool { now.timeIntervalSince(since) >= Self.askAfter }
+}
+
+/// How far writing a call down has come, over both sides, each weighed by its length: the speech
+/// model reports each side on its own, from 0 to 1.
+public enum MeetingProgress {
+    /// The whole, when `fraction` of side `side` is done and the sides before it are.
+    public static func overall(lengths: [Int], side: Int, fraction: Double) -> Double {
+        let total = lengths.reduce(0, +)
+        guard total > 0, lengths.indices.contains(side) else { return 0 }
+        let before = lengths[..<side].reduce(0, +)
+        let done = Double(before) + Double(lengths[side]) * min(1, max(0, fraction))
+        return min(1, done / Double(total))
+    }
+}
+
 /// Who said a line: the Mac's own microphone, or what came out of its speakers from the call.
 public enum MeetingSpeaker: String, Codable, Sendable {
     case me, others

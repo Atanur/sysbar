@@ -46,9 +46,11 @@ final class StatusController: NSObject, NSPopoverDelegate {
         onNeedsSetup: { [weak self] in self?.openSettings(page: .dictation) }
     )
     /// Asks to record calls and writes them down.
-    private(set) lazy var meetings = MeetingController(preferences: preferences) { [weak self] _ in
-        self?.refreshNotchFeatures()
+    private(set) lazy var meetings = MeetingController(preferences: preferences) { [weak self] activity in
+        self?.showMeeting(activity)
     }
+    /// Meetings' state in the menu bar, for when Sysbar is there and not in the island.
+    private var meetingItem: NSStatusItem?
     /// Dictation's indicator in the menu bar, for when Sysbar is there and not in the island.
     private var dictationItem: NSStatusItem?
     /// Sysbar at the top of the screen, when Settings puts it there instead of in the menu bar.
@@ -345,6 +347,62 @@ final class StatusController: NSObject, NSPopoverDelegate {
         }
     }
 
+    /// Meetings' state, by the notch, or in the menu bar when Sysbar is there.
+    private func showMeeting(_ activity: MeetingActivity?) {
+        notch.features.meeting = activity
+        refreshNotchFeatures()
+        guard preferences.sysbarPlacement != .notch || !notch.isRunning, let activity else {
+            meetingItem.map(NSStatusBar.system.removeStatusItem)
+            meetingItem = nil
+            return
+        }
+        let item = meetingItem ?? NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        meetingItem = item
+        item.button?.target = self
+        item.button?.action = #selector(meetingItemClicked)
+        let symbol = switch activity {
+        case .recording: "record.circle"
+        case .writing: "waveform"
+        case .ready: "checkmark.circle"
+        }
+        var image = NSImage(systemSymbolName: symbol, accessibilityDescription: L("Meetings"))
+        // The menu bar draws template images in its own ink; the recording light stays red.
+        if case .recording = activity {
+            image = NSImage(systemSymbolName: "record.circle.fill", accessibilityDescription: L("Meetings"))?
+                .withSymbolConfiguration(.init(paletteColors: [.white, .systemRed]))
+            image?.isTemplate = false
+        }
+        item.button?.image = image
+        item.button?.imagePosition = .imageLeading
+        item.button?.title = if case let .writing(_, progress) = activity {
+            progress.formatted(.percent.precision(.fractionLength(0)))
+        } else { "" }
+        item.button?.toolTip = Self.meetingText(activity)
+    }
+
+    @objc private func meetingItemClicked() { meetingClicked() }
+
+    /// A click on Meetings' glyph: stops the recording, shows the calls while one is written down,
+    /// or opens the one just written down.
+    private func meetingClicked() {
+        switch meetings.activity {
+        case .recording: meetings.stop()
+        case .writing: openSettings(page: .meetings)
+        case .ready: meetings.openReady()
+        case nil: break
+        }
+    }
+
+    /// What Meetings is doing, in words for the tooltip and VoiceOver.
+    private static func meetingText(_ activity: MeetingActivity) -> String {
+        switch activity {
+        case let .recording(app): L("Recording the %@ call. Click to stop.", app)
+        case let .writing(app, progress):
+            L("Writing down the %@ call", app) + " · " + progress.formatted(.percent.precision(.fractionLength(0)))
+        case let .ready(_, app): L("The %@ call is written down. Click to open it.", app)
+        }
+    }
+
     private func refreshNotchFeatures() {
         if let lastSnapshot { refreshNotch(lastSnapshot) }
     }
@@ -386,8 +444,8 @@ final class StatusController: NSObject, NSPopoverDelegate {
             let value = KeepAwakeController.hasLid ? L("Lid closed, Mac awake") : L("Mac kept awake")
             statuses.append(NotchStatusInfo(status: .keepAwake, title: KeepAwakeController.title, value: value))
         }
-        if meetings.isRecording {
-            statuses.append(NotchStatusInfo(status: .meeting, title: L("Meetings"), value: L("Recording this call. Click to stop.")))
+        if let activity = meetings.activity {
+            statuses.append(NotchStatusInfo(status: .meeting, title: L("Meetings"), value: Self.meetingText(activity)))
         }
         if let indicator = notch.features.dictation {
             let value = indicator == .transcribing ? L("Writing down what you said") : L("Listening")
@@ -441,6 +499,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
         shortcuts[ShelfHotKeys.dictation] = dictation.hotKey
         dictation.sync()
         meetings.sync()
+        if meetings.activity != nil || meetingItem != nil { showMeeting(meetings.activity) }
         hotKeys.apply(shortcuts.compactMapValues { $0 })
         // After registering: a shortcut another app holds leaves the system's ⌘Tab where it was.
         switcher.sync(registered: !hotKeys.failed.contains(ShelfHotKeys.switcher))
@@ -655,7 +714,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
     func dictationTest(model: String, wav: String) { dictation.test(model: model, wav: wav) }
 
     /// For screenshots: `Sysbar --meeting-prompt APP` asks about a call in APP.
-    func meetingPromptTest(app: String) { meetings.askForTesting(app: app) }
+    func meetingPromptTest(app: String, over: Bool) { meetings.askForTesting(app: app, over: over) }
 
     /// For testing: `Sysbar --meeting-test SECONDS` records a call for that long, then writes it down.
     func meetingTest(seconds: Double) {
@@ -967,7 +1026,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
         // Dictation's glyph is no panel's: clicking it gives up on the recording.
         if status == .dictation { return dictation.cancel() }
         // The recording light stops the recording, which is then written down.
-        if status == .meeting { return meetings.stop() }
+        if status == .meeting { return meetingClicked() }
         if notch.isOpen, let model = viewModel, model.section == .system, model.selection == .thisMac, model.panel == status.panel {
             model.panel = nil
             return

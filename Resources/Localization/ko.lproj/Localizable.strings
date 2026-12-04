@@ -884,9 +884,7 @@
 "Recording" = "녹음 중";
 "Recording a call may need everyone's consent where you live. Tell the others before you start." = "통화를 녹음하려면 사는 지역에 따라 모든 참가자의 동의가 필요할 수 있습니다. 시작하기 전에 상대방에게 알리세요.";
 "Recording the others needs macOS 14.2 or later." = "상대방을 녹음하려면 macOS 14.2 이상이 필요합니다.";
-"Recording this call. Click to stop." = "이 통화를 녹음하는 중입니다. 클릭하면 중단합니다.";
 "Recordings" = "녹음 목록";
-"Sysbar quit before the call was written down." = "통화를 글로 옮기기 전에 Sysbar가 종료되었습니다.";
 "System Audio Recording" = "시스템 오디오 녹음";
 "The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others." = "마이크는 내 쪽을 녹음합니다. 처음 녹음할 때 macOS가 묻는 시스템 오디오 녹음을 허용하면 Sysbar가 상대방 소리를 들을 수 있습니다.";
 "The others could not be recorded: allow System Audio Recording for Sysbar." = "상대방을 녹음하지 못했습니다. Sysbar에 시스템 오디오 녹음을 허용하세요.";
@@ -894,3 +892,10 @@
 "When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends." = "Zoom, Teams, Meet 또는 다른 앱에서 통화가 시작되면 Sysbar가 녹음할지 묻고, 끝나면 이 Mac에서 글로 옮깁니다.";
 "Writing down" = "글로 옮기는 중";
 "Written down on this Mac when it ends. Let the others know you are recording." = "끝나면 이 Mac에서 글로 옮겨집니다. 녹음 중임을 상대방에게 알리세요.";
+"Is the %@ call over?" = "%@ 통화가 끝났나요?";
+"Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "몇 분 동안 아무 소리도 들리지 않았습니다. 응답이 없으면 30초 후에 녹음이 멈춥니다.";
+"Keep recording" = "계속 녹음";
+"Recording the %@ call. Click to stop." = "%@ 통화를 녹음하는 중입니다. 클릭하면 멈춥니다.";
+"Writing down the %@ call" = "%@ 통화를 글로 옮기는 중";
+"The %@ call is written down. Click to open it." = "%@ 통화를 글로 옮겼습니다. 클릭하면 열립니다.";
+"Sysbar stopped while recording." = "녹음 중에 Sysbar가 멈췄습니다.";

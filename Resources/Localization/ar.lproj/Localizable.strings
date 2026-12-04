@@ -884,9 +884,7 @@
 "Recording" = "جارٍ التسجيل";
 "Recording a call may need everyone's consent where you live. Tell the others before you start." = "قد يتطلب تسجيل المكالمة موافقة الجميع في المكان الذي تعيش فيه. أخبر الآخرين قبل أن تبدأ.";
 "Recording the others needs macOS 14.2 or later." = "يتطلب تسجيل الآخرين macOS 14.2 أو أحدث.";
-"Recording this call. Click to stop." = "جارٍ تسجيل هذه المكالمة. انقر للإيقاف.";
 "Recordings" = "التسجيلات";
-"Sysbar quit before the call was written down." = "أُغلق Sysbar قبل تدوين المكالمة.";
 "System Audio Recording" = "تسجيل صوت النظام";
 "The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others." = "يسجّل الميكروفون جانبك. أما تسجيل صوت النظام، الذي يطلبه macOS عند أول تسجيل، فيتيح لـ Sysbar سماع الآخرين.";
 "The others could not be recorded: allow System Audio Recording for Sysbar." = "تعذّر تسجيل الآخرين: اسمح لـ Sysbar بتسجيل صوت النظام.";
@@ -894,3 +892,10 @@
 "When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends." = "عندما تبدأ مكالمة في Zoom أو Teams أو Meet أو تطبيق آخر، يسأل Sysbar إن كنت تريد تسجيلها، ويدوّنها نصًا على هذا الـ Mac عند انتهائها.";
 "Writing down" = "جارٍ التدوين";
 "Written down on this Mac when it ends. Let the others know you are recording." = "تُدوَّن نصًا على هذا الـ Mac عند الانتهاء. أخبر الآخرين بأنك تسجّل.";
+"Is the %@ call over?" = "هل انتهت مكالمة %@؟";
+"Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "لم يُسمع أي صوت منذ بضع دقائق. إن لم تُجب، يتوقف التسجيل خلال 30 ثانية.";
+"Keep recording" = "متابعة التسجيل";
+"Recording the %@ call. Click to stop." = "جارٍ تسجيل مكالمة %@. انقر للإيقاف.";
+"Writing down the %@ call" = "جارٍ تدوين مكالمة %@";
+"The %@ call is written down. Click to open it." = "تم تدوين مكالمة %@. انقر لفتحها.";
+"Sysbar stopped while recording." = "توقف Sysbar أثناء التسجيل.";
