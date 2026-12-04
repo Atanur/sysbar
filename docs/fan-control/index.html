@@ -71,7 +71,7 @@
      "name": "Why is my Mac so hot?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Open the fan button on Sysbar's System page. It names the cause: processor work, graphics work such as a language model, rendering or a game, both at once, heat left from earlier work or warm surroundings, or macOS slowing down to cool. If it says the Mac is cooling at its limit, check that the vents are free and the Mac is on a hard surface."
+      "text": "Open the Fans tab in Sysbar's panel. It names the cause: processor work, graphics work such as a language model, rendering or a game, both at once, heat left from earlier work or warm surroundings, or macOS slowing down to cool. If it says the Mac is cooling at its limit, check that the vents are free and the Mac is on a hard surface."
      }
     },
     {
@@ -79,7 +79,7 @@
      "name": "How do I check my Mac's temperature?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Click the fan button beside the settings gear on the System page. It shows the CPU, GPU, memory and battery temperatures, in Celsius or Fahrenheit. A thermometer joins the menu bar only when the heat is out of the ordinary."
+      "text": "Open the Fans tab in Sysbar's panel. It shows the CPU, GPU, memory and battery temperatures, in Celsius or Fahrenheit, and a graph of the last minutes. A thermometer joins the menu bar only when the heat is out of the ordinary."
      }
     },
     {
@@ -87,7 +87,7 @@
      "name": "Can I control the fans on an Apple silicon Mac?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, on a Mac with fans. Switch the fan panel from Automatic to Manual and drag one slider between the fans' minimum and maximum speed. Sysbar needs macOS 14 or later and a small helper that you approve once."
+      "text": "Yes, on a Mac with fans. Switch the Fans tab from Automatic to Manual and drag the slider between the fans' minimum and maximum speed, or pick Quiet, Balanced or Full. Sysbar needs macOS 14 or later and a small helper that you approve once."
      }
     },
     {
@@ -131,14 +131,14 @@
 <header class="hero">
     <p class="eyebrow">Temperatures and fans</p>
     <h1>Know why your Mac is warm, and set the fans yourself.</h1>
-    <p class="lead">Sysbar shows the CPU, GPU, memory and battery temperatures, and says in plain words what is warming the Mac. It warns only when the heat is out of the ordinary. On a Mac with fans, one slider sets them by hand.</p>
+    <p class="lead">Sysbar shows the CPU, GPU, memory and battery temperatures, and says in plain words what is warming the Mac. It warns only when the heat is out of the ordinary. On a Mac with fans, you can set them by hand, from a tab of their own.</p>
   </header>
 
   <div class="body">
     <section>
       <h2>Temperatures, and the reason for them</h2>
-      <p>The fan button, to the left of the settings gear on Sysbar's System page, unfolds a panel with the <strong>CPU</strong>, <strong>GPU</strong>, <strong>memory</strong> and <strong>battery</strong> temperatures. Each is the mean of the hotter half of that part's sensors. Celsius or Fahrenheit is chosen in Settings › Features › Temperature and fans.</p>
-      <p>Above the numbers, the panel names what is warming the Mac:</p>
+      <p>Turn on Temperature and fans in Settings › Features and Sysbar's panel gets a <strong>Fans</strong> tab, next to System, in the menu bar and under the notch. A ring gauge shows the warmest part's temperature, coloured by heat. Below it is a tile for each part, <strong>CPU</strong>, <strong>GPU</strong>, <strong>memory</strong> and <strong>battery</strong>, with a heat bar and the warmest one marked. Each temperature is the mean of the hotter half of that part's sensors. Celsius or Fahrenheit is chosen in Settings › Features › Temperature and fans.</p>
+      <p>Beside the gauge, the tab names what is warming the Mac, with a short explanation and the trend in degrees per minute:</p>
       <ul>
         <li><strong>processor work</strong>: the cores are the warmest part;</li>
         <li><strong>graphics work</strong>: language models, rendering, games;</li>
@@ -148,12 +148,12 @@
         <li><strong>cooling at its limit</strong>: the fans are working hard and the heat isn't going away;</li>
         <li><strong>slowing down to cool</strong>: macOS is lowering performance to bring the temperature down.</li>
       </ul>
-      <p>When all is well, it says Normal or Cool. If a Mac's sensors can't be read, the panel says so, and the fan button only appears on a Mac that reads its temperatures.</p>
+      <p>When all is well, it says Normal or Cool. A graph under the tiles follows the warmest part over the last minutes, with its low and high. If a Mac's sensors can't be read, the tab says so, and it only appears on a Mac that reads its temperatures.</p>
     </section>
 
     <section>
       <h2>A warning that waits for a reason</h2>
-      <p>A thermometer appears in the menu bar only when the heat is out of the ordinary. A busy chip in the 80s is not. Around the notch, a heat-warning glyph shows first in the right ear. Click it and the island opens on System with the fan panel already unfolded.</p>
+      <p>A thermometer appears in the menu bar only when the heat is out of the ordinary. A busy chip in the 80s is not. Around the notch, the fans' icon takes the warning's colour. With the warning on, opening the panel goes straight to the Fans tab.</p>
       <p>Settings › Features › Temperature and fans has a <strong>Heat warning</strong> choice:</p>
       <ul>
         <li><strong>Off</strong>, <strong>Early</strong> (about 10° sooner), <strong>Default</strong> or <strong>Late</strong> (about 5° later);</li>
@@ -163,8 +163,8 @@
 
     <section>
       <h2>Fan control with one slider</h2>
-      <p>On a Mac with fans, the panel shows their speed in rpm, or Stopped when they aren't turning. A switch sets them to <strong>Automatic</strong>, where macOS runs them, or <strong>Manual</strong>. Manual has one slider, from each fan's minimum speed to its maximum. Switching to Manual starts from the fans' current speed, so nothing jumps.</p>
-      <p>The fan button's icon is drawn still. It is an outline while macOS runs the fans, amber, orange and red as they work harder, dimmed when they stand still, and filled while you set them by hand.</p>
+      <p>On a Mac with fans, the fan card shows each fan turning at a pace that follows its speed, with its rpm and a speed bar, or Stopped when it isn't turning. A switch sets the fans to <strong>Automatic</strong>, where macOS runs them, or <strong>Manual</strong>. Manual has a slider, from each fan's minimum speed to its maximum, and three steps: <strong>Quiet</strong>, <strong>Balanced</strong> and <strong>Full</strong>. Switching to Manual starts from the fans' current speed, so nothing jumps.</p>
+      <p>Around the notch, the fans' icon on the island takes the heat warning's colour, and is filled while you set the fans by hand.</p>
     </section>
 
     <section>
@@ -185,11 +185,11 @@
     <section class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions</h2>
       <details class="q"><summary>Why is my Mac so hot?</summary>
-        <div><p>Open the fan button on Sysbar's System page. It names the cause: processor work, graphics work such as a language model, rendering or a game, both at once, heat left from earlier work or warm surroundings, or macOS slowing down to cool. If it says the Mac is cooling at its limit, check that the vents are free and the Mac is on a hard surface.</p></div></details>
+        <div><p>Open the Fans tab in Sysbar's panel. It names the cause: processor work, graphics work such as a language model, rendering or a game, both at once, heat left from earlier work or warm surroundings, or macOS slowing down to cool. If it says the Mac is cooling at its limit, check that the vents are free and the Mac is on a hard surface.</p></div></details>
       <details class="q"><summary>How do I check my Mac's temperature?</summary>
-        <div><p>Click the fan button beside the settings gear on the System page. It shows the CPU, GPU, memory and battery temperatures, in Celsius or Fahrenheit. A thermometer joins the menu bar only when the heat is out of the ordinary.</p></div></details>
+        <div><p>Open the Fans tab in Sysbar's panel. It shows the CPU, GPU, memory and battery temperatures, in Celsius or Fahrenheit, and a graph of the last minutes. A thermometer joins the menu bar only when the heat is out of the ordinary.</p></div></details>
       <details class="q"><summary>Can I control the fans on an Apple silicon Mac?</summary>
-        <div><p>Yes, on a Mac with fans. Switch the fan panel from Automatic to Manual and drag one slider between the fans' minimum and maximum speed. Sysbar needs macOS 14 or later and a small helper that you approve once.</p></div></details>
+        <div><p>Yes, on a Mac with fans. Switch the Fans tab from Automatic to Manual and drag the slider between the fans' minimum and maximum speed, or pick Quiet, Balanced or Full. Sysbar needs macOS 14 or later and a small helper that you approve once.</p></div></details>
       <details class="q"><summary>Do the fans go back to automatic if the app quits?</summary>
         <div><p>Yes. They return to automatic when Sysbar quits, crashes or stops responding, and when the Mac sleeps.</p></div></details>
       <details class="q"><summary>Does fan control need administrator rights?</summary>

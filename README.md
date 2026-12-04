@@ -40,9 +40,9 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | | |
 |---|---|
 | **[System monitor](https://sysbar.atanur.dev/system-monitor/)** | CPU, GPU, memory, power, disk and network in the menu bar, with a graph per metric and the busiest apps. |
-| **[Around the notch](https://sysbar.atanur.dev/notch/)** | Move Sysbar out of the menu bar into an island around the notch, or a small capsule on displays without one. |
-| **[Temperature and fans](https://sysbar.atanur.dev/fan-control/)** | See what is warming the Mac, get a warning only when the heat is unusual, and set fan speeds by hand. |
-| **[Keep awake](https://sysbar.atanur.dev/keep-awake/)** | Keep a laptop running with the lid closed, for a set time, while charging, or while an app is open. |
+| **[Around the notch](https://sysbar.atanur.dev/notch/)** | Move Sysbar out of the menu bar into an island around the notch, or a small capsule on displays without one. Every feature gets a place in its ears: choose the side, the order and when it shows. |
+| **[Temperature and fans](https://sysbar.atanur.dev/fan-control/)** | A Fans tab shows what is warming the Mac, each part's temperature, a graph and every fan's pace. Get a warning only when the heat is unusual, and set fan speeds by hand. |
+| **[Keep awake](https://sysbar.atanur.dev/keep-awake/)** | A Keep awake tab keeps a laptop running with the lid closed, for a set time, while charging, or while an app is open. |
 | **[Stash](https://sysbar.atanur.dev/stash/)** | Drop files and text on the notch to keep them in named stashes until you need them. |
 | **[Clipboard history](https://sysbar.atanur.dev/clipboard-history/)** | Search what you copied: text, links, images and files. Stays on your Mac. |
 | **[Timers](https://sysbar.atanur.dev/timers/)** | Focus rounds with short and long breaks, and countdowns, as rings beside the notch. |
