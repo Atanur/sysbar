@@ -60,6 +60,11 @@ final class NotchDisplays {
         observe(NotificationCenter.default, NSApplication.didChangeScreenParametersNotification)
         observe(workspace, NSWorkspace.didActivateApplicationNotification)
         observe(workspace, NSWorkspace.activeSpaceDidChangeNotification)
+        // A popup from the notch takes the island's place, so an open island closes first.
+        let token = NotificationCenter.default.addObserver(forName: NotchPopup.willPresent, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.close() }
+        }
+        observers.append((NotificationCenter.default, token))
         reconcile()
     }
 

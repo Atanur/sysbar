@@ -3,6 +3,11 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.11.1 — 2026-12-05
+
+- With the island shown only while the pointer is on it, or hidden in full screen, the Command Bar, the Switcher and the question about a call no longer leave a gap beside the notch: they fill the strip themselves, and join the island again when it shows.
+- While the Command Bar or the Switcher is open, the island no longer opens under it when the pointer reaches the notch, and an open island closes when either one opens. The question about a call leaves an open island alone.
+
 ## 0.11.0 — 2026-12-04
 
 - **Command Bar**: a shortcut (⌥Space until you choose another) opens a search under the notch that opens apps and files, runs Sysbar's actions and the Mac's own commands (lock, sleep, dark mode, mute, empty the trash, restart), and opens Settings pages. Results are grouped under headings, and a line beside the search shows while files are being looked for. Turn it on in Settings › Command Bar.

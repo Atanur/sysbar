@@ -30,6 +30,23 @@ final class NotchPopup: NSPanel {
     /// Counts motions, so a closing that a new opening interrupts does not hide it at its end.
     private var motion = 0
     private(set) var isClosing = false
+
+    /// Said when a popup the user asked for comes on screen, so an open island closes instead of
+    /// sitting under it.
+    static let willPresent = Notification.Name("NotchPopupWillPresent")
+    /// Whether it closes an open island: yes for what the user opens (the Command Bar, the Switcher), no
+    /// for a question that arrives by itself, which must not take away a panel in use.
+    var closesIsland = true
+    /// Said by an island that faded in or out, so a popup on screen joins it or fills the strip itself.
+    static let islandVisibilityChanged = Notification.Name("NotchIslandVisibilityChanged")
+    /// What it was last shown with, to shape it again when the island beside it comes or goes.
+    private var shown: (screen: NSScreen, size: CGSize, look: NotchBackground)?
+    private var islandObserver: NSObjectProtocol?
+
+    /// Whether any popup is on screen and not on its way out; the island does not open meanwhile.
+    static var isAnyShown: Bool {
+        NSApp.windows.contains { ($0 as? NotchPopup).map { $0.isVisible && !$0.isClosing } ?? false }
+    }
     /// A motion is playing; a new size then has to join it, or the motion would end at the old one.
     private var isMoving = false
 
@@ -83,8 +100,10 @@ final class NotchPopup: NSPanel {
     /// How far the island reaches either side of the notch on `screen`, so the panel joins it under its
     /// ears and not only under the notch; nil when there is no island there.
     private static func islandSpan(on screen: NSScreen, around anchor: CGRect) -> ClosedRange<CGFloat>? {
+        // An island hidden until the pointer reaches it (or in full screen) is still on screen, faded out:
+        // it does not count, and the panel then fills the strip itself.
         let island = NSApp.windows.first { window in
-            !(window is NotchPopup) && window.isVisible && window.level == .statusBar
+            !(window is NotchPopup) && window.isVisible && window.alphaValue > 0.5 && window.level == .statusBar
                 && abs(window.frame.maxY - screen.frame.maxY) < 1
                 && window.frame.minX <= anchor.minX && window.frame.maxX >= anchor.maxX
         }
@@ -94,6 +113,13 @@ final class NotchPopup: NSPanel {
     /// Shows it on `screen` around content of `size`, filled as the island is (`look`, the island's
     /// setting): drawn down from the strip when it is not on screen, otherwise resized where it is.
     func present(on screen: NSScreen, size: CGSize, background look: NotchBackground) {
+        if closesIsland, !isVisible || isClosing { NotificationCenter.default.post(name: Self.willPresent, object: self) }
+        shown = (screen, size, look)
+        if islandObserver == nil {
+            islandObserver = NotificationCenter.default.addObserver(forName: Self.islandVisibilityChanged, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.reshapeForIsland() }
+            }
+        }
         let frame = configure(on: screen, size: size, look: look)
         guard !isVisible || isClosing else {
             return isMoving ? move(to: frame, curve: Self.openCurve, alpha: 1) : setFrame(frame, display: true)
@@ -106,6 +132,13 @@ final class NotchPopup: NSPanel {
             orderFrontRegardless()
         }
         move(to: frame, curve: Self.openCurve, alpha: 1)
+    }
+
+    /// The island beside it came or went: it is drawn again joined to it, or filling the strip.
+    private func reshapeForIsland() {
+        guard isVisible, !isClosing, let shown else { return }
+        let frame = configure(on: shown.screen, size: shown.size, look: shown.look)
+        setFrame(frame, display: true)
     }
 
     /// Pulls it back up into the strip, then takes it off the screen.

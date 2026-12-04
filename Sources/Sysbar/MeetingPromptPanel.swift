@@ -53,6 +53,7 @@ final class MeetingPromptPanel {
         let fitted = NSHostingController(rootView: root).sizeThatFits(in: CGSize(width: Self.width, height: .greatestFiniteMagnitude))
         let size = CGSize(width: Self.width, height: max(Self.minimumHeight, ceil(fitted.height)))
         let popup = NotchPopup(content: view, label: question.title)
+        popup.closesIsland = false
         self.popup?.orderOut(nil)
         self.popup = popup
         // The screen with the notch, where the island is, or the main one.

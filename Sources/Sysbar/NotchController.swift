@@ -254,11 +254,16 @@ final class NotchController {
         showing = shown
         panel.ignoresMouseEvents = !shown
         let still = !animated || NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-        guard !still else { return panel.alphaValue = shown ? 1 : 0 }
-        NSAnimationContext.runAnimationGroup { context in
+        // A popup from the notch reshapes itself once the island has faded in or out.
+        let said = { NotificationCenter.default.post(name: NotchPopup.islandVisibilityChanged, object: nil) }
+        guard !still else {
+            panel.alphaValue = shown ? 1 : 0
+            return said()
+        }
+        NSAnimationContext.runAnimationGroup({ context in
             context.duration = Self.fadeSeconds
             panel.animator().alphaValue = shown ? 1 : 0
-        }
+        }, completionHandler: { MainActor.assumeIsolated { said() } })
     }
 
     // MARK: Opening and closing
@@ -361,7 +366,8 @@ final class NotchController {
 
     private func pointerEntered() {
         pendingClose?.cancel()
-        guard content == nil, !offersStashes else { return }
+        // A popup from the notch (the Command Bar, the Switcher) is in front: the island waits.
+        guard content == nil, !offersStashes, !NotchPopup.isAnyShown else { return }
         switch opening {
         case .hover: schedule(&pendingOpen, after: Self.openDelay) { [weak self] in self?.open(pinned: false) }
         case .preview: schedule(&pendingOpen, after: Self.openDelay) { [weak self] in self?.showPreview() }
