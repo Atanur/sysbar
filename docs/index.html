@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sysbar — a system monitor for the Mac notch and menu bar</title>
-<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history, timers, a window switcher, window arranging, dictation, meeting transcripts and SSH servers.">
+<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history, timers, a window switcher, window arranging, dictation, meeting transcripts, a command bar and SSH servers.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Atanur">
 <meta name="application-name" content="Sysbar">
@@ -103,6 +103,7 @@
     "Window arranging from the keyboard: halves, quarters, thirds, displays, gaps, tiling and saved layouts",
     "Dictation: hold fn⇧ and speak, typed by Whisper models on the Mac",
     "Meetings: records calls in Zoom, Teams, Meet and others, and writes them down on the Mac with who said what",
+    "Command Bar: press ⌥Space to open apps and files, run commands, do sums, convert units and currencies, translate and search the web",
     "13 languages, VoiceOver and Reduce Motion support"
    ]
   },
@@ -2766,6 +2767,26 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-mlines .ft-empty { color: #8e8e93; animation: none; }
 @keyframes ft-min { from { opacity: 0; transform: translateY(4px); } }
 
+/* ---- Command Bar: the search under the notch, its grouped results ---- */
+#features .ft-cbar { position: relative; z-index: 3; width: min(100%, 420px); margin: -2px auto 0; border-radius: 0 0 18px 18px; background: #000; color: #fff;
+  box-shadow: 0 18px 36px -14px rgba(0,0,0,.7); overflow: hidden; }
+#features .ft-cbq { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14px; }
+#features .ft-cbq svg { width: 14px; height: 14px; stroke: rgba(255,255,255,.55); fill: none; stroke-width: 1.6; flex: none; }
+#features .ft-cbq .ft-cbtext:empty::before { content: attr(data-ph); color: rgba(255,255,255,.4); }
+#features .ft-cbq .ft-caret { width: 1.5px; height: 16px; margin-left: -6px; background: #0a84ff; animation: ft-cblink 1s steps(1) infinite; }
+@keyframes ft-cblink { 50% { opacity: 0; } }
+#features .ft-cbq .ft-cbkeys { margin-left: auto; display: flex; gap: 6px; }
+#features .ft-cbq .ft-cbkeys span { position: relative; width: 18px; height: 18px; border-radius: 5px; background: rgba(255,255,255,.18); }
+#features .ft-cbq .ft-cbkeys span::after { content: attr(data-n); position: absolute; right: -4px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: #0a84ff; font-size: 7px; line-height: 10px; text-align: center; font-weight: 700; }
+#features .ft-cbres { min-height: 150px; padding: 4px 6px 8px; font-size: 12.5px; }
+#features .ft-cbres h5 { margin: 6px 8px 2px; font-size: 10px; font-weight: 600; color: rgba(255,255,255,.5); }
+#features .ft-cbres p { display: flex; align-items: center; gap: 8px; margin: 0; height: 28px; padding: 0 8px; border-radius: 7px; animation: ft-min .25s ease both; }
+#features .ft-cbres p.ft-on { background: rgba(255,255,255,.16); }
+#features .ft-cbres p i { width: 16px; height: 16px; border-radius: 4px; flex: none; font-style: normal; font-size: 13px; line-height: 16px; text-align: center; }
+#features .ft-cbres p em { margin-left: auto; font-style: normal; font-size: 11px; color: rgba(255,255,255,.5); }
+#features .ft-cbchips { display: flex; flex-wrap: wrap; gap: 6px; }
+#features .ft-cbchips .ft-kc { height: 30px; padding: 0 11px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; }
+#features .ft-cbchips .ft-kc[aria-pressed="true"] { background: rgba(10,132,255,.55); }
 #features .ft-kc.ft-dkey.ft-down { background: rgba(255,69,58,.45); box-shadow: inset 0 0 0 1px rgba(255,140,130,.8); }
 #features .ft-stage[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -2838,6 +2859,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
     <symbol id="ft-i-stop" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.6"/></symbol>
     <symbol id="ft-i-switch" viewBox="0 0 16 16"><rect x="1.8" y="4.4" width="6.4" height="6.4" rx="1.6"/><rect x="7.8" y="5.2" width="6.4" height="6.4" rx="1.6"/></symbol>
     <symbol id="ft-i-meet" viewBox="0 0 16 16"><circle cx="5.6" cy="5.4" r="2.1"/><path d="M1.8 13a3.8 3.8 0 0 1 7.6 0"/><circle cx="11" cy="6" r="1.7"/><path d="M10.2 9.6a3.2 3.2 0 0 1 4 3.4"/></symbol>
+    <symbol id="ft-i-cmd" viewBox="0 0 16 16"><path d="M5.5 3.5a2 2 0 1 0 0 4h5a2 2 0 1 0 0-4 2 2 0 0 0-2 2v5a2 2 0 1 0 2-2h-5a2 2 0 1 0 2 2v-5a2 2 0 0 0-2-2z"/></symbol>
     <symbol id="ft-i-mic" viewBox="0 0 16 16"><rect x="5.6" y="1.8" width="4.8" height="8" rx="2.4"/><path d="M3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2v2.2"/></symbol>
     <symbol id="ft-i-arrange" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M8 2.8v10.4M8 8h6.2"/></symbol>
     <symbol id="ft-i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
@@ -3265,9 +3287,52 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
       </article>
     </div>
 
+    <!-- ============ Command Bar ============ -->
+    <div class="ft-slot ft-rv" style="--ft-d:90ms">
+      <article class="ft-card" data-ft="cbar" aria-labelledby="ft-n-cbar">
+        <header class="ft-chead">
+          <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-cmd"/></svg></span>
+          <h3 class="ft-name" id="ft-n-cbar">Command Bar</h3>
+          <span class="ft-tag">Off until you turn it on</span>
+        </header>
+        <p class="ft-promise">Press ⌥Space, type a few letters, and it is done.</p>
+        <div class="ft-stage" role="group" tabindex="0" aria-label="Command Bar demo, with sample searches" aria-describedby="ft-cb-hint" style="--ft-bp: 50% 30%" data-ft-cbstage>
+          <div class="ft-sheet ft-dsheet">
+            <div class="ft-strip" aria-hidden="true">
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.4"></i><i style="--l:.26"></i></span></span>
+              <span class="ft-notch"></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+            </div>
+          </div>
+          <div class="ft-cbar" aria-hidden="true">
+            <div class="ft-cbq"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg><span class="ft-cbtext" data-ft-cbtext data-ph="Search apps, actions and commands"></span><span class="ft-caret"></span><span class="ft-cbkeys"><span data-n="1" style="background:#4285f4"></span><span data-n="2" style="background:#f5c542"></span></span></div>
+            <div class="ft-cbres" data-ft-cbres></div>
+          </div>
+          <div class="ft-dock ft-dock-col">
+            <div class="ft-cbchips" role="group" aria-label="Sample searches">
+              <button class="ft-kc" type="button" data-ft-cbq="c" aria-pressed="false">c</button>
+              <button class="ft-kc" type="button" data-ft-cbq="100 usd to try" aria-pressed="false">100 usd to try</button>
+              <button class="ft-kc" type="button" data-ft-cbq="10 km to mi" aria-pressed="false">10 km to mi</button>
+              <button class="ft-kc" type="button" data-ft-cbq="time in tokyo" aria-pressed="false">time in tokyo</button>
+              <button class="ft-kc" type="button" data-ft-cbq=":heart" aria-pressed="false">:heart</button>
+            </div>
+            <p class="ft-hint" id="ft-cb-hint">Try it — pick a search to see what comes up. The results are samples; yours come from your Mac.</p>
+          </div>
+          <p class="ft-sr" role="status" data-ft-cbsay></p>
+        </div>
+        <ul class="ft-points">
+          <li>Opens apps and files, runs Sysbar's actions and the Mac's commands (lock, sleep, dark mode, mute, empty the trash, restart) and opens Settings pages, grouped under headings.</li>
+          <li>Does sums, converts units and currencies, tells the time in a city, starts a countdown and searches the web; Translate, Currency and the process and port lists open inside the bar.</li>
+          <li>What you open most and lately comes first, and what you chose after typing the same letters, so “c” finds the app you open with “c”. Apps also rise with how often macOS has seen them opened.</li>
+          <li>Up to five apps on ⌥1 to ⌥5, aliases and snippets, and ⌘K for actions on a row. Only Translate and Currency use the network, when you use them.</li>
+        </ul>
+        <a class="ft-more" href="/command-bar/">More about the Command Bar<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+
   </div>
 
-  <p class="ft-foot ft-rv">Fans and Keep awake use a small helper that macOS asks you to approve once. It can only set fan speeds and keep the Mac awake. On a Mac without a lid, Keep awake needs no helper. Switcher and Arrange need the Accessibility permission, Dictation the Microphone too, and Meetings also System Audio Recording.</p>
+  <p class="ft-foot ft-rv">Fans and Keep awake use a small helper that macOS asks you to approve once. It can only set fan speeds and keep the Mac awake. On a Mac without a lid, Keep awake needs no helper. Switcher and Arrange need the Accessibility permission, Dictation the Microphone too, and Meetings also System Audio Recording. The Command Bar uses Accessibility to type snippets and emoji where you are.</p>
 </div>
 
 <script>
@@ -4154,10 +4219,59 @@ function meetingsDemo(card) {
 }
 
 /* ==========================================================================
+   10. Command Bar: a search is typed, its results come in under headings
+   ========================================================================== */
+function cbarDemo(card) {
+  const stage = $("[data-ft-cbstage]", card), text = $("[data-ft-cbtext]", card), res = $("[data-ft-cbres]", card), say = $("[data-ft-cbsay]", card);
+  const chips = [...card.querySelectorAll("[data-ft-cbq]")];
+  const ICON = { chrome: ["#4285f4", ""], claude: ["#d97757", ""], cal: ["#ff3b30", ""], calc: ["#8e8e93", ""], web: ["transparent", "🔍"], cur: ["transparent", "💱"], ruler: ["transparent", "📏"], globe: ["transparent", "🌐"], timer: ["transparent", "⏱"] };
+  const RESULTS = {
+    "c": [["Applications", [["chrome", "Google Chrome", "⌥1"], ["claude", "Claude", ""], ["cal", "Calendar", ""], ["calc", "Calculator", ""]]], ["Commands", [["timer", "Cascade Windows", "Arrange"]]]],
+    "100 usd to try": [["Results", [["cur", "TRY 5,099.71", "$100.00 · Return opens Currency"]]], ["Web", [["web", "Search Google for “100 usd to try”", "Web"]]]],
+    "10 km to mi": [["Results", [["ruler", "6.2137 mi", "10 km · Return copies"]]], ["Web", [["web", "Search Google for “10 km to mi”", "Web"]]]],
+    "time in tokyo": [["Results", [["globe", "4:53 AM · Tokyo", "Saturday, December 5"]]], ["Web", [["web", "Search Google for “time in tokyo”", "Web"]]]],
+    ":heart": [["Emoji", [["e❤️", "Red Heart", "Emoji"], ["e💙", "Blue Heart", "Emoji"], ["e💚", "Green Heart", "Emoji"], ["e💜", "Purple Heart", "Emoji"]]]],
+  };
+  let timer = 0, auto = 0, live = false, which = -1;
+  function show(q) {
+    res.textContent = "";
+    let first = true;
+    for (const [head, rows] of RESULTS[q]) {
+      const h = document.createElement("h5"); h.textContent = head; res.append(h);
+      for (const [icon, title, note] of rows) {
+        const p = document.createElement("p"); if (first) p.className = "ft-on"; first = false;
+        const i = document.createElement("i");
+        if (icon[0] === "e") i.textContent = icon.slice(1); else { const [bg, ch] = ICON[icon]; i.style.background = bg; i.textContent = ch; }
+        const t = document.createElement("span"); t.textContent = title;
+        const e = document.createElement("em"); e.textContent = note;
+        p.append(i, t, e); res.append(p);
+      }
+    }
+    say.textContent = `Results for ${q}: ${RESULTS[q].flatMap(([, rows]) => rows.map(r => r[1])).join(", ")}`;
+  }
+  function type(n) {
+    clearTimeout(timer); which = n;
+    const q = chips[n].dataset.ftCbq;
+    chips.forEach((c, k) => c.setAttribute("aria-pressed", String(k === n)));
+    if (motion.reduce) { text.textContent = q; return show(q); }
+    let k = 0; text.textContent = ""; res.textContent = "";
+    const step = () => { text.textContent = q.slice(0, ++k); if (k < q.length) timer = setTimeout(step, 55); else show(q); };
+    timer = setTimeout(step, 120);
+  }
+  function cycle() { clearTimeout(auto); if (!live) return; auto = setTimeout(() => { type((which + 1) % chips.length); cycle(); }, 3600); }
+  chips.forEach((c, n) => c.addEventListener("click", () => { live = false; clearTimeout(auto); type(n); }));
+  return {
+    el: stage, card,
+    start() { card.setAttribute("data-ft-live", ""); if (which < 0) { live = true; type(0); cycle(); } },
+    stop() { card.removeAttribute("data-ft-live"); clearTimeout(auto); clearTimeout(timer); },
+  };
+}
+
+/* ==========================================================================
    Visibility: demos run only while on screen and the tab is visible
    ========================================================================== */
 /* One demo failing to build must not take the others (or the section's visibility) down with it. */
-const demos = [["stash", stashDemo], ["clip", clipDemo], ["fans", fansDemo], ["keep", keepDemo], ["timers", timersDemo], ["switcher", switcherDemo], ["arrange", arrangeDemo], ["dictation", dictationDemo], ["meetings", meetingsDemo]].map(([k, make]) => {
+const demos = [["stash", stashDemo], ["clip", clipDemo], ["fans", fansDemo], ["keep", keepDemo], ["timers", timersDemo], ["switcher", switcherDemo], ["arrange", arrangeDemo], ["dictation", dictationDemo], ["meetings", meetingsDemo], ["cbar", cbarDemo]].map(([k, make]) => {
   try { const card = $(`[data-ft="${k}"]`); return card ? make(card) : null; } catch (err) { console.error("features:", k, err); return null; }
 }).filter(Boolean);
 const watched = new Map();               /* element -> { on(bool) } */
@@ -5820,6 +5934,7 @@ btn.addEventListener("click", async () => {
           <li><a href="/arrange-windows/">Arrange</a></li>
           <li><a href="/dictation/">Dictation</a></li>
           <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
 <!-- guides:end -->
         </ul>

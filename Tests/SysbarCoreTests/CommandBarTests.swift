@@ -1,0 +1,272 @@
+import Foundation
+import Testing
+@testable import SysbarCore
+
+@Suite struct CommandMatchTests {
+    @Test func betterMatchesScoreHigher() {
+        let exact = CommandMatch.score("safari", title: "Safari")
+        let prefix = CommandMatch.score("saf", title: "Safari")
+        let word = CommandMatch.score("studio", title: "Visual Studio Code")
+        let initials = CommandMatch.score("vsc", title: "Visual Studio Code")
+        let inside = CommandMatch.score("fari", title: "Safari")
+        let keyword = CommandMatch.score("browser", title: "Safari", keywords: ["web browser"])
+        let scattered = CommandMatch.score("sfr", title: "Safari")
+        let scores = [exact, prefix, word, initials, inside, keyword, scattered].map { $0 ?? -1 }
+        #expect(scores == scores.sorted(by: >))
+        #expect(Set(scores).count == scores.count)
+        #expect(scores.allSatisfy { $0 > 0 })
+    }
+
+    @Test func lettersThatAreNotThereDoNotMatch() {
+        #expect(CommandMatch.score("xyz", title: "Safari") == nil)
+        #expect(CommandMatch.score("   ", title: "Safari") == nil)
+        // Letters in order count only from the start of a word.
+        #expect(CommandMatch.score("etl", title: "Rectangle") == nil)
+        #expect(CommandMatch.score("rtl", title: "Rectangle") != nil)
+        #expect(CommandMatch.score("cuh", title: "Claude Code URL Handler") != nil)
+    }
+
+    @Test func caseAccentsAndTheTurkishIAreIgnored() {
+        #expect(CommandMatch.score("muzik", title: "Müzik") == CommandMatch.exact)
+        #expect(CommandMatch.score("isik", title: "IŞIK") == CommandMatch.exact)
+        #expect(CommandMatch.score("KILITLE", title: "kilitle") == CommandMatch.exact)
+    }
+}
+
+@Suite struct CommandRankingTests {
+    private let candidates = [
+        CommandCandidate(id: "a", title: "Calendar"),
+        CommandCandidate(id: "b", title: "Calculator"),
+        CommandCandidate(id: "c", title: "Notes"),
+    ]
+
+    @Test func usedCommandsRiseAmongEqualMatches() {
+        #expect(CommandRanking.ranked(candidates, query: "cal", usage: CommandUsage()) == ["b", "a"])
+        let usage = CommandUsage().recording("a")
+        #expect(CommandRanking.ranked(candidates, query: "cal", usage: usage) == ["a", "b"])
+    }
+
+    @Test func aMuchBetterMatchBeatsHeavyUse() {
+        var usage = CommandUsage()
+        for _ in 0..<100 { usage = usage.recording("a") }
+        // Uses count only up to the cap, so the exact name still wins.
+        #expect(CommandRanking.ranked(candidates, query: "calculator", usage: usage).first == "b")
+    }
+
+    @Test func nothingTypedShowsTheMostUsed() {
+        #expect(CommandRanking.ranked(candidates, query: "", usage: CommandUsage()).isEmpty)
+        let usage = CommandUsage().recording("c").recording("c").recording("a")
+        #expect(CommandRanking.ranked(candidates, query: " ", usage: usage) == ["c", "a"])
+    }
+}
+
+@Suite struct CommandCalculatorTests {
+    @Test func arithmeticFollowsTheUsualOrder() {
+        #expect(CommandCalculator.evaluate("12*7+3") == 87)
+        #expect(CommandCalculator.evaluate("2 + 3 × 4") == 14)
+        #expect(CommandCalculator.evaluate("(2+3)*4") == 20)
+        #expect(CommandCalculator.evaluate("2^3^2") == 512)
+        #expect(CommandCalculator.evaluate("-3 + 5") == 2)
+        #expect(CommandCalculator.evaluate("10 ÷ 4") == 2.5)
+        #expect(CommandCalculator.evaluate("1,5 * 2") == 3)
+    }
+
+    @Test func plainNumbersAndWordsAreNotCalculations() {
+        #expect(CommandCalculator.evaluate("25") == nil)
+        #expect(CommandCalculator.evaluate("safari") == nil)
+        #expect(CommandCalculator.evaluate("2 +") == nil)
+        #expect(CommandCalculator.evaluate("(2+3") == nil)
+        #expect(CommandCalculator.evaluate("1/0") == nil)
+        #expect(CommandCalculator.evaluate("1.2.3+1") == nil)
+    }
+}
+
+@Suite struct CommandDurationTests {
+    @Test func unitsInEnglishAndTurkish() {
+        #expect(CommandDuration.parse("10m") == 600)
+        #expect(CommandDuration.parse("1h30m") == 5_400)
+        #expect(CommandDuration.parse("90s") == 90)
+        #expect(CommandDuration.parse("10 dk") == 600)
+        #expect(CommandDuration.parse("2 saat") == 7_200)
+        #expect(CommandDuration.parse("45 sn") == 45)
+    }
+
+    @Test func aPlainNumberIsMinutes() {
+        #expect(CommandDuration.parse("25") == 1_500)
+        #expect(CommandDuration.parse("0") == nil)
+        #expect(CommandDuration.parse("5000") == nil)
+    }
+
+    @Test func otherTextIsNotATime() {
+        #expect(CommandDuration.parse("safari") == nil)
+        #expect(CommandDuration.parse("10x") == nil)
+        #expect(CommandDuration.parse("25h") == nil)
+        #expect(CommandDuration.parse("") == nil)
+    }
+}
+
+@Suite struct CommandLearningTests {
+    private let apps = [
+        CommandCandidate(id: "calc", title: "Calculator"),
+        CommandCandidate(id: "cal", title: "Calendar"),
+        CommandCandidate(id: "chrome", title: "Google Chrome"),
+    ]
+
+    @Test func theSystemsLaunchCountLiftsAPopularAppOnOneLetter() {
+        let popular = [
+            CommandCandidate(id: "claude", title: "Claude", popularity: 18), apps[0], apps[1],
+            CommandCandidate(id: "chrome", title: "Google Chrome", popularity: 9_146),
+        ]
+        #expect(CommandRanking.ranked(popular, query: "c", usage: CommandUsage()).first == "chrome")
+        // The whole name typed still wins over popularity.
+        #expect(CommandRanking.ranked(popular, query: "claude", usage: CommandUsage()).first == "claude")
+    }
+
+    @Test func whatWasChosenAfterTypingComesFirstNextTime() {
+        #expect(CommandRanking.ranked(apps, query: "c", usage: CommandUsage()).first == "calc")
+        // Chosen after typing "chr": "c" and "ch" remember it too.
+        let usage = CommandUsage().recording("chrome", query: "chr")
+        #expect(CommandRanking.ranked(apps, query: "c", usage: usage).first == "chrome")
+        #expect(CommandRanking.ranked(apps, query: "ch", usage: usage).first == "chrome")
+    }
+
+    @Test func recentUseCountsForMoreThanOldUse() {
+        let now = Date(timeIntervalSince1970: 1_000_000_000)
+        let usage = CommandUsage()
+            .recording("cal", at: now.addingTimeInterval(-60 * 86_400))
+            .recording("calc", at: now.addingTimeInterval(-3_600))
+        #expect(usage.boost("calc", now: now) > usage.boost("cal", now: now))
+        #expect(CommandRanking.ranked(apps, query: "", usage: usage, now: now) == ["calc", "cal"])
+    }
+
+    @Test func anAliasTypedInFullWins() {
+        let ranked = CommandRanking.ranked(apps, query: "gc", usage: CommandUsage(), aliases: ["GC": "chrome"])
+        #expect(ranked.first == "chrome")
+    }
+
+    @Test func remembersOnlyALimitedNumberOfTypedTexts() {
+        var usage = CommandUsage()
+        for index in 0..<(CommandUsage.pickKeyLimit + 50) { usage = usage.recording("x", query: "q\(index)") }
+        #expect(usage.picks.count <= CommandUsage.pickKeyLimit)
+        #expect(usage.picks["q"] != nil)
+    }
+
+    @Test func usageSurvivesSavingAndLoading() throws {
+        let usage = CommandUsage().recording("chrome", query: "c", at: Date(timeIntervalSince1970: 100))
+        let loaded = try JSONDecoder().decode(CommandUsage.self, from: JSONEncoder().encode(usage))
+        #expect(loaded == usage)
+    }
+}
+
+@Suite struct CommandUnitsTests {
+    @Test func convertsBetweenUnitsOfOneKind() throws {
+        let miles = try #require(CommandUnits.parse("10 km to mi"))
+        #expect(abs(miles.result - 6.2137) < 0.001)
+        #expect(abs(try #require(CommandUnits.parse("100 c in f")).result - 212) < 0.0001)
+        #expect(abs(try #require(CommandUnits.parse("5kg lb")).result - 11.023) < 0.001)
+        #expect(try #require(CommandUnits.parse("2 litre kaç ml")).result == 2_000)
+        #expect(abs(try #require(CommandUnits.parse("8 fl oz to ml")).result - 236.588) < 0.01)
+    }
+
+    @Test func refusesMixedKindsAndPlainText() {
+        #expect(CommandUnits.parse("10 km to kg") == nil)
+        #expect(CommandUnits.parse("10 km") == nil)
+        #expect(CommandUnits.parse("safari") == nil)
+        #expect(CommandUnits.parse("10 km to km") == nil)
+    }
+}
+
+@Suite struct CommandCurrencyTests {
+    @Test func readsCodesSymbolsAndNames() {
+        #expect(CommandCurrency.parse("100 usd to try", home: "EUR") == .init(amount: 100, from: "USD", to: "TRY"))
+        #expect(CommandCurrency.parse("100$ in tl", home: "EUR") == .init(amount: 100, from: "USD", to: "TRY"))
+        #expect(CommandCurrency.parse("€50 to $", home: "TRY") == .init(amount: 50, from: "EUR", to: "USD"))
+        #expect(CommandCurrency.parse("$20", home: "TRY") == .init(amount: 20, from: "USD", to: "TRY"))
+        #expect(CommandCurrency.parse("2,5 euro", home: "TRY") == .init(amount: 2.5, from: "EUR", to: "TRY"))
+    }
+
+    @Test func refusesWhatIsNotMoney() {
+        #expect(CommandCurrency.parse("100 km to mi", home: "TRY") == nil)
+        #expect(CommandCurrency.parse("100 try", home: "TRY") == nil)
+        #expect(CommandCurrency.parse("usd", home: "TRY") == nil)
+    }
+
+    @Test func convertsAcrossTheBase() throws {
+        let rates = CurrencyRates(base: "EUR", date: "2026-12-04", rates: ["USD": 1.1, "TRY": 44])
+        #expect(try #require(rates.convert(11, from: "USD", to: "TRY")) == 440)
+        #expect(try #require(rates.convert(1, from: "EUR", to: "USD")) == 1.1)
+        #expect(rates.convert(1, from: "XXX", to: "USD") == nil)
+    }
+}
+
+@Suite struct CommandTimeZoneTests {
+    @Test func findsCitiesByNameOrCommonName() {
+        #expect(CommandTimeZones.match("time in tokyo")?.identifier == "Asia/Tokyo")
+        #expect(CommandTimeZones.match("new york time")?.identifier == "America/New_York")
+        #expect(CommandTimeZones.match("saat san francisco")?.identifier == "America/Los_Angeles")
+        #expect(CommandTimeZones.match("istanbul saat")?.identifier == "Europe/Istanbul")
+    }
+
+    @Test func needsATimeWordAndACity() {
+        #expect(CommandTimeZones.match("tokyo") == nil)
+        #expect(CommandTimeZones.match("time in narnia") == nil)
+    }
+}
+
+@Suite struct QuickLinkTests {
+    @Test func aKeywordAndWordsMakeASearchAddress() throws {
+        let (link, query) = try #require(QuickLink.match("g swift & c++", in: QuickLink.builtIn))
+        #expect(link.name == "Google")
+        #expect(query == "swift & c++")
+        #expect(link.url(for: query)?.absoluteString == "https://www.google.com/search?q=swift%20%26%20c%2B%2B")
+    }
+
+    @Test func aKeywordAloneOrUnknownIsNotASearch() {
+        #expect(QuickLink.match("g", in: QuickLink.builtIn) == nil)
+        #expect(QuickLink.match("zz swift", in: QuickLink.builtIn) == nil)
+    }
+}
+
+@Suite struct CommandSnippetTests {
+    @Test func fillsInTheDateAndClipboard() {
+        let snippet = CommandSnippet(name: "Sign", keyword: "sig", text: "Hi {clipboard}, {date}")
+        let text = snippet.expanded(date: Date(timeIntervalSince1970: 0), clipboard: "Ada", locale: Locale(identifier: "en_US"))
+        #expect(text.hasPrefix("Hi Ada, "))
+        #expect(!text.contains("{date}"))
+    }
+}
+
+@Suite struct GoogleTranslateTests {
+    @Test func readsTheSentencesAndTheDetectedLanguage() throws {
+        let answer = #"[[["Merhaba ","Hello ",null,null,10],["dünya","world",null,null,10]],null,"en",null]"#
+        let result = try #require(GoogleTranslate.parse(Data(answer.utf8)))
+        #expect(result.text == "Merhaba dünya")
+        #expect(result.detected == "en")
+        #expect(GoogleTranslate.parse(Data("{}".utf8)) == nil)
+    }
+
+    @Test func asksWithTheTextEscaped() throws {
+        let url = try #require(GoogleTranslate.url(text: "a&b", to: "tr"))
+        #expect(url.absoluteString.contains("tl=tr"))
+        #expect(url.absoluteString.contains("q=a%26b"))
+    }
+}
+
+@Suite struct ProcessListTests {
+    @Test func readsPsLines() {
+        let output = "  123  12.5  2048 /Applications/Safari.app/Contents/MacOS/Safari\n 7 0.0 16 /usr/sbin/syslogd\nbad line\n"
+        let processes = RunningProcess.parse(ps: output)
+        #expect(processes == [
+            RunningProcess(pid: 123, cpu: 12.5, memory: 2_097_152, name: "Safari"),
+            RunningProcess(pid: 7, cpu: 0, memory: 16_384, name: "syslogd"),
+        ])
+    }
+
+    @Test func readsListeningPortsOncePerProcess() {
+        let output = "p501\ncnode\nn*:3000\nn[::1]:3000\np88\ncpostgres\nn127.0.0.1:5432\n"
+        #expect(ListeningPort.parse(lsof: output) == [
+            ListeningPort(pid: 501, command: "node", port: 3000),
+            ListeningPort(pid: 88, command: "postgres", port: 5432),
+        ])
+    }
+}

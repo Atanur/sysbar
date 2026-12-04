@@ -30,6 +30,8 @@ final class NotchPopup: NSPanel {
     /// Counts motions, so a closing that a new opening interrupts does not hide it at its end.
     private var motion = 0
     private(set) var isClosing = false
+    /// A motion is playing; a new size then has to join it, or the motion would end at the old one.
+    private var isMoving = false
 
     /// A popup showing `content`, named `label` for VoiceOver.
     init(content: NSView, label: String) {
@@ -94,7 +96,7 @@ final class NotchPopup: NSPanel {
     func present(on screen: NSScreen, size: CGSize, background look: NotchBackground) {
         let frame = configure(on: screen, size: size, look: look)
         guard !isVisible || isClosing else {
-            return setFrame(frame, display: true)
+            return isMoving ? move(to: frame, curve: Self.openCurve, alpha: 1) : setFrame(frame, display: true)
         }
         // From the strip alone (or a sliver, under the menu bar), as wide as it will be.
         let start = CGRect(x: frame.minX, y: frame.maxY - max(background.header, 1), width: frame.width, height: max(background.header, 1))
@@ -121,6 +123,7 @@ final class NotchPopup: NSPanel {
         motion += 1
         let token = motion
         isClosing = then != nil
+        isMoving = true
         let reduced = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         NSAnimationContext.runAnimationGroup({ context in
             context.duration = reduced ? 0 : Self.sheetSeconds
@@ -130,6 +133,7 @@ final class NotchPopup: NSPanel {
         }, completionHandler: { [weak self] in
             MainActor.assumeIsolated {
                 guard let self, token == self.motion else { return }
+                self.isMoving = false
                 then?()
             }
         })

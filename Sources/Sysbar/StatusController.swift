@@ -28,12 +28,20 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private let switcher: SwitcherController
     /// Arrange's shortcuts move and size the front window.
     private let arranger = WindowArranger()
+    /// Apps, Sysbar's actions, system commands and sums from one shortcut.
+    private lazy var commandBar: CommandBarController = {
+        let bar = CommandBarController(preferences: preferences) { [weak self] in self?.commandBarActions() ?? [] }
+        bar.openSettings = { [weak self] in self?.openSettings(page: $0) }
+        return bar
+    }()
     /// How long after the displays change a saved layout waits, for the windows macOS moves to settle.
     private static let layoutRestoreDelay: TimeInterval = 1.5
     /// Redraws the island's timers item when timers come or go.
     private var timerCountSubscription: AnyCancellable?
     /// The menu bar item the popover hangs from: Sysbar's, or the timers' when that was clicked.
     private var popoverAnchor: NSStatusBarButton?
+    /// Whether the command bar has been made, so turning it off closes it without making it first.
+    private var commandBarMade = false
     /// The global shortcuts of both features, registered together.
     private lazy var hotKeys = ShelfHotKeys(
         onTrigger: { [weak self] id in self?.shortcutPressed(id) },
@@ -497,6 +505,19 @@ final class StatusController: NSObject, NSPopoverDelegate {
             shortcuts[ShelfHotKeys.switcherBackward] = switching.backward
         }
         shortcuts[ShelfHotKeys.dictation] = dictation.hotKey
+        if preferences.commandBarEnabled {
+            shortcuts[ShelfHotKeys.commandBar] = preferences.commandBarShortcut
+            // The quick keys hold the bar's own modifiers, so they are none while it has no shortcut.
+            if let modifiers = preferences.commandBarShortcut?.modifiers {
+                for (slot, path) in preferences.commandBarAppSlots.enumerated() where !path.isEmpty {
+                    shortcuts[ShelfHotKeys.commandBarSlotBase + UInt32(slot)] = KeyShortcut(
+                        keyCode: ShelfHotKeys.digitKeyCodes[slot], modifiers: modifiers, key: "\(slot + 1)"
+                    )
+                }
+            }
+        } else if commandBarMade {
+            commandBar.close()
+        }
         dictation.sync()
         meetings.sync()
         if meetings.activity != nil || meetingItem != nil { showMeeting(meetings.activity) }
@@ -509,12 +530,18 @@ final class StatusController: NSObject, NSPopoverDelegate {
         if let placement = ShelfHotKeys.placement(for: id) {
             return arranger.perform(placement, gap: CGFloat(preferences.arrangeGap))
         }
+        let slots = ShelfHotKeys.commandBarSlotBase..<ShelfHotKeys.commandBarSlotBase + UInt32(Preferences.appSlotCount)
+        if slots.contains(id) {
+            commandBarMade = true
+            return commandBar.openSlot(Int(id - ShelfHotKeys.commandBarSlotBase))
+        }
         switch id {
         case ShelfHotKeys.newShelf: shelf.createStash(startRenaming: true, reveal: true)
         case ShelfHotKeys.clipboardHistory: clipboard.showPanel()
         case ShelfHotKeys.switcher: switcher.pressed(backward: false)
         case ShelfHotKeys.switcherBackward: switcher.pressed(backward: true)
         case ShelfHotKeys.dictation: dictation.pressed()
+        case ShelfHotKeys.commandBar: commandBarMade = true; commandBar.toggle()
         default: shelf.addClipboard()
         }
     }
@@ -720,6 +747,48 @@ final class StatusController: NSObject, NSPopoverDelegate {
     func meetingTest(seconds: Double) {
         meetings.start(app: "Test")
         DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { [weak self] in self?.meetings.stop() }
+    }
+
+    /// Sysbar's own actions for the command bar, for the features turned on now.
+    private func commandBarActions() -> [CommandItem] {
+        commandBar.startCountdown = preferences.timerEnabled ? { [weak self] seconds in
+            self?.timers.addCountdown(seconds: seconds, name: "")
+            self?.showSection(.timer)
+        } : nil
+        return CommandBarActions(
+            preferences: preferences, timers: timers, keepAwake: keepAwake, meetings: meetings,
+            perform: { [weak self] action in self?.performCommandBarAction(action) }
+        ).items()
+    }
+
+    private func performCommandBarAction(_ action: CommandBarActions.Action) {
+        switch action {
+        case .section(let section): showSection(section)
+        case .arrange(let placement): arranger.perform(placement, gap: CGFloat(preferences.arrangeGap))
+        case .clipboardHistory: clipboard.showPanel()
+        case .newStash: shelf.createStash(startRenaming: true, reveal: true)
+        case .clipboardToStash: shelf.addClipboard()
+        case .startFocus: timers.startFocus(label: ""); showSection(.timer)
+        case .stopFocus: timers.stopFocus()
+        case .stopwatch: timers.toggleStopwatch(); showSection(.timer)
+        case .keepAwake(let duration): keepAwake.start(.duration(duration))
+        case .stopKeepingAwake: keepAwake.stop()
+        case .stopRecording: meetings.stop()
+        case .settings: openSettings(page: nil)
+        case .quit: NSApp.terminate(nil)
+        }
+    }
+
+    /// For screenshots: `Sysbar --command-bar-test QUERY` opens the command bar with QUERY typed; with
+    /// `--command-bar-run` too, the first result is run a second later, as Return would.
+    func commandBarTest(query: String, run: Bool, actions: Bool) {
+        commandBarMade = true
+        commandBar.open()
+        commandBar.type(query)
+        guard run || actions else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+            if run { self?.commandBar.runSelectedForTesting() } else { self?.commandBar.showActionsForTesting() }
+        }
     }
 
     /// For screenshots: `Sysbar --settings-page NAME` opens Settings on that page (switcher, arrange, …).

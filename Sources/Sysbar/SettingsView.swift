@@ -20,6 +20,7 @@ extension SettingsPage {
         case .clipboard: L("Clipboard")
         case .timer: L("Timers")
         case .switcher: L("Switcher")
+        case .commandBar: L("Command Bar")
         case .arrange: L("Arrange")
         case .dictation: L("Dictation")
         case .meetings: L("Meetings")
@@ -42,6 +43,7 @@ extension SettingsPage {
         case .clipboard: L("Keeps what you copy, on this Mac only")
         case .timer: L("Focus rounds, countdowns and a stopwatch, in their own tab")
         case .switcher: L("Every open window under the notch, with a shortcut")
+        case .commandBar: L("Apps, files, tools and Sysbar's actions, from one shortcut")
         case .arrange: L("Moves and sizes the front window with shortcuts")
         case .dictation: L("Speak, and the words are typed where you are")
         case .meetings: L("Record calls and write them down on this Mac")
@@ -65,6 +67,7 @@ extension SettingsPage {
         case .clipboard: "doc.on.clipboard"
         case .timer: "timer"
         case .switcher: "rectangle.stack"
+        case .commandBar: "command"
         case .arrange: "rectangle.split.2x1"
         case .dictation: "mic"
         case .meetings: "person.2.wave.2"
@@ -334,6 +337,7 @@ struct SettingsView: View {
         case .clipboard: ClipboardSettingsPage(preferences: preferences, clipboard: clipboard)
         case .timer: TimerSettingsPage(preferences: preferences)
         case .switcher: SwitcherSettingsPage(preferences: preferences)
+        case .commandBar: CommandBarSettingsPage(preferences: preferences)
         case .arrange: ArrangeSettingsPage(preferences: preferences)
         case .dictation: DictationSettingsPage(preferences: preferences, models: .shared)
         case .meetings: MeetingsSettingsPage(preferences: preferences, store: .shared)

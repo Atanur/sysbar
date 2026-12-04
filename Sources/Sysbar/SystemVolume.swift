@@ -4,7 +4,7 @@ import CoreAudio
 /// The volume of the Mac's default output, read and set through Core Audio. Some outputs, such as
 /// HDMI displays, have no volume Sysbar can set; then nothing changes.
 enum SystemVolume {
-    private static var outputDevice: AudioDeviceID? {
+    fileprivate static var outputDevice: AudioDeviceID? {
         var device = AudioDeviceID(0)
         var size = UInt32(MemoryLayout<AudioDeviceID>.size)
         var address = AudioObjectPropertyAddress(
@@ -43,5 +43,36 @@ enum SystemVolume {
         else { return false }
         var value = Float32(min(max(volume, 0), 1))
         return AudioObjectSetPropertyData(device, &address, 0, nil, UInt32(MemoryLayout<Float32>.size), &value) == noErr
+    }
+}
+
+extension SystemVolume {
+    private static var muteAddress: AudioObjectPropertyAddress {
+        AudioObjectPropertyAddress(
+            mSelector: kAudioDevicePropertyMute, mScope: kAudioDevicePropertyScopeOutput, mElement: kAudioObjectPropertyElementMain
+        )
+    }
+
+    /// Whether the default output is muted; nil when it cannot be muted.
+    static var isMuted: Bool? {
+        guard let device = outputDevice else { return nil }
+        var address = muteAddress
+        guard AudioObjectHasProperty(device, &address) else { return nil }
+        var value = UInt32(0)
+        var size = UInt32(MemoryLayout<UInt32>.size)
+        return AudioObjectGetPropertyData(device, &address, 0, nil, &size, &value) == noErr ? value != 0 : nil
+    }
+
+    /// Mutes or unmutes the default output; false when it cannot be muted.
+    @discardableResult
+    static func setMuted(_ muted: Bool) -> Bool {
+        guard let device = outputDevice else { return false }
+        var address = muteAddress
+        var settable = DarwinBoolean(false)
+        guard AudioObjectHasProperty(device, &address),
+              AudioObjectIsPropertySettable(device, &address, &settable) == noErr, settable.boolValue
+        else { return false }
+        var value = UInt32(muted ? 1 : 0)
+        return AudioObjectSetPropertyData(device, &address, 0, nil, UInt32(MemoryLayout<UInt32>.size), &value) == noErr
     }
 }

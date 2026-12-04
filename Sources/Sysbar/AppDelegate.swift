@@ -38,6 +38,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let flag = CommandLine.arguments.firstIndex(of: "--settings-page"), flag + 1 < CommandLine.arguments.count {
             statusController?.openSettingsForTesting(named: CommandLine.arguments[flag + 1])
         }
+        if let flag = CommandLine.arguments.firstIndex(of: "--command-bar-test"), flag + 1 < CommandLine.arguments.count {
+            let query = CommandLine.arguments[flag + 1]
+            let runs = CommandLine.arguments.contains("--command-bar-run")
+            let actions = CommandLine.arguments.contains("--command-bar-actions")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+                self?.statusController?.commandBarTest(query: query, run: runs, actions: actions)
+            }
+        }
         if CommandLine.arguments.contains("--thermal-panel-test") {
             statusController?.toggleThermalPanelForTesting()
         }

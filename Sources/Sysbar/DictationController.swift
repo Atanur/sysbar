@@ -19,11 +19,9 @@ final class DictationController {
     /// How long the model stays in memory after the last use.
     private static let keepLoaded: Duration = .seconds(300)
     /// How long a pasted dictation stays on the clipboard before what was there is put back.
-    private static let restoreDelay: Duration = .milliseconds(400)
     private static let escapeKey: UInt16 = 53
     /// Long enough for the start sound to be heard before the volume drops.
     private static let soundGap: Duration = .milliseconds(180)
-    private static let vKey: CGKeyCode = 9
 
     private let preferences: Preferences
     let models: DictationModelStore
@@ -197,7 +195,7 @@ final class DictationController {
                 let text = written(from: try await engine.transcribe(samples, language: language, prompt: prompt))
                 print("load", loaded - start, "transcribe", clock.now - loaded)
                 print("text:", text)
-                print("editable:", Self.focusedFieldIsEditable())
+                print("editable:", TextInserter.focusedFieldIsEditable())
                 insert(text)
             } catch {
                 print("failed", error)
@@ -291,68 +289,7 @@ final class DictationController {
 
     // MARK: Typing
 
-    /// Types `text` where the cursor is, through the clipboard, which gets back what it held; with no
-    /// text field in front, the text is left on the clipboard to paste.
     private func insert(_ text: String) {
-        let pasteboard = NSPasteboard.general
-        guard Self.focusedFieldIsEditable() else {
-            pasteboard.clearContents()
-            pasteboard.setString(text, forType: .string)
-            return
-        }
-        let saved = Self.contents(of: pasteboard)
-        pasteboard.clearContents()
-        let item = NSPasteboardItem()
-        item.setString(text, forType: .string)
-        // Marked as short-lived, so clipboard histories, Sysbar's included, leave it out.
-        item.setData(Data(), forType: NSPasteboard.PasteboardType("org.nspasteboard.TransientType"))
-        pasteboard.writeObjects([item])
-        let written = pasteboard.changeCount
-        Self.pressPaste()
-        Task {
-            try? await Task.sleep(for: Self.restoreDelay)
-            // Only if nothing else was copied meanwhile.
-            guard pasteboard.changeCount == written else { return }
-            pasteboard.clearContents()
-            if !saved.isEmpty { pasteboard.writeObjects(saved) }
-        }
-    }
-
-    /// Copies of everything on the clipboard, every type of every item.
-    private static func contents(of pasteboard: NSPasteboard) -> [NSPasteboardItem] {
-        (pasteboard.pasteboardItems ?? []).map { item in
-            let copy = NSPasteboardItem()
-            for type in item.types {
-                if let data = item.data(forType: type) { copy.setData(data, forType: type) }
-            }
-            return copy
-        }
-    }
-
-    private static func pressPaste() {
-        let source = CGEventSource(stateID: .combinedSessionState)
-        for down in [true, false] {
-            let event = CGEvent(keyboardEventSource: source, virtualKey: vKey, keyDown: down)
-            event?.flags = .maskCommand
-            event?.post(tap: .cghidEventTap)
-        }
-    }
-
-    /// Whether the focused element takes typing: a text field or area, or anything whose text can be set.
-    private static func focusedFieldIsEditable() -> Bool {
-        var focused: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedUIElementAttribute as CFString, &focused) == .success,
-              let focused, CFGetTypeID(focused) == AXUIElementGetTypeID()
-        else { return false }
-        let element = focused as! AXUIElement
-        var role: CFTypeRef?
-        AXUIElementCopyAttributeValue(element, kAXRoleAttribute as CFString, &role)
-        let textRoles = [kAXTextFieldRole, kAXTextAreaRole, kAXComboBoxRole, "AXSearchField"] as [String]
-        if let role = role as? String, textRoles.contains(role) { return true }
-        var settable: DarwinBoolean = false
-        if AXUIElementIsAttributeSettable(element, kAXSelectedTextRangeAttribute as CFString, &settable) == .success, settable.boolValue {
-            return true
-        }
-        return AXUIElementIsAttributeSettable(element, kAXValueAttribute as CFString, &settable) == .success && settable.boolValue
+        TextInserter.insert(text)
     }
 }

@@ -3,6 +3,15 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.11.0 — 2026-12-04
+
+- **Command Bar**: a shortcut (⌥Space until you choose another) opens a search under the notch that opens apps and files, runs Sysbar's actions and the Mac's own commands (lock, sleep, dark mode, mute, empty the trash, restart), and opens Settings pages. Results are grouped under headings, and a line beside the search shows while files are being looked for. Turn it on in Settings › Command Bar.
+- It does sums ("12*7+3"), converts units ("10 km to mi") and currencies ("100 usd to try", at the European Central Bank's rates), tells the time in a city ("time in tokyo"), starts a countdown ("10m"), and searches the web ("g swift", "yt jazz", or Google for anything else).
+- Translate, Currency, and the lists of processes and listening ports open in the bar itself: pick one, or type "translate hello", "kill node" or "port 3000". Translate shows the text and its translation side by side and uses Google Translate; Return copies the translation and ⌘Return types it where you were. Currency shows both currencies with their flags and the rate.
+- What you open most, and lately, comes first, and so does what you chose after typing the same letters, so "c" finds Chrome if that is what you open with it. Apps also rise with how often macOS has seen them opened.
+- Keep snippets that are typed where the cursor is, ":heart" for emoji, aliases for any command, and up to five apps on the bar's modifier with 1 to 5 (⌥1 to ⌥5), whose icons sit beside the search field. ⌘K opens a panel of actions for a row: show in Finder, copy the path, set an alias or assign a quick key.
+- Each part of the Command Bar can be turned off on its own in Settings.
+
 ## 0.10.2 — 2026-12-04
 
 - Meetings notices more ways a call ends: when its app quits, and when nothing has been heard for a few minutes, it asks from the notch whether the call is over, and stops by itself if no answer comes. Apps that keep the microphone after a call, such as a browser tab, no longer leave the recording running.

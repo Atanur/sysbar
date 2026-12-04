@@ -70,6 +70,15 @@ final class Preferences: ObservableObject {
         static let timerMenuBar = "timerMenuBar"
         static let timerKeepsAwake = "timerKeepsAwake"
         static let switcherEnabled = "switcherEnabled"
+        static let commandBarEnabled = "commandBarEnabled"
+        static let commandBarShortcut = "commandBarShortcut"
+        static let commandBarUsage = "commandBarUsage"
+        static let commandBarOffModules = "commandBarOffModules"
+        static let commandBarAliases = "commandBarAliases"
+        static let commandBarAppSlots = "commandBarAppSlots"
+        static let commandBarQuickLinks = "commandBarQuickLinks"
+        static let commandBarSnippets = "commandBarSnippets"
+        static let commandBarTranslateTarget = "commandBarTranslateTarget"
         static let switcherShortcut = "switcherShortcut"
         static let arrangeEnabled = "arrangeEnabled"
         static let arrangeShortcuts = "arrangeShortcuts"
@@ -317,6 +326,61 @@ final class Preferences: ObservableObject {
     /// What opens the switcher; ⌘Tab until another is recorded, nil once it is cleared.
     @Published var switcherShortcut: KeyShortcut? {
         didSet { defaults.set(try? JSONEncoder().encode(switcherShortcut), forKey: Key.switcherShortcut) }
+    }
+
+    /// The command bar: apps, Sysbar's actions, system commands and sums, from one shortcut. Off until
+    /// the user turns it on.
+    @Published var commandBarEnabled: Bool {
+        didSet { defaults.set(commandBarEnabled, forKey: Key.commandBarEnabled) }
+    }
+    /// What opens the command bar; ⌥Space until another is recorded, nil once it is cleared.
+    @Published var commandBarShortcut: KeyShortcut? {
+        didSet { defaults.set(try? JSONEncoder().encode(commandBarShortcut), forKey: Key.commandBarShortcut) }
+    }
+    /// How often each command was run, so the ones used most come first. Not published: counting a
+    /// use changes nothing on screen.
+    var commandBarUsage: CommandUsage {
+        get { defaults.data(forKey: Key.commandBarUsage).flatMap { try? JSONDecoder().decode(CommandUsage.self, from: $0) } ?? CommandUsage() }
+        set { defaults.set(try? JSONEncoder().encode(newValue), forKey: Key.commandBarUsage) }
+    }
+    /// The parts of the command bar turned off; every part is on until it is turned off.
+    @Published var commandBarOffModules: Set<CommandModule> {
+        didSet { defaults.set(commandBarOffModules.map(\.rawValue).sorted(), forKey: Key.commandBarOffModules) }
+    }
+    /// Words typed to reach a command at once, word → command id.
+    @Published var commandBarAliases: [String: String] {
+        didSet { defaults.set(commandBarAliases, forKey: Key.commandBarAliases) }
+    }
+    /// The apps the command bar's modifier and 1 to 5 open, by path; empty for a free slot.
+    @Published var commandBarAppSlots: [String] {
+        didSet { defaults.set(commandBarAppSlots, forKey: Key.commandBarAppSlots) }
+    }
+    /// Keywords added to the built-in web searches.
+    @Published var commandBarQuickLinks: [QuickLink] {
+        didSet { defaults.set(try? JSONEncoder().encode(commandBarQuickLinks), forKey: Key.commandBarQuickLinks) }
+    }
+    @Published var commandBarSnippets: [CommandSnippet] {
+        didSet { defaults.set(try? JSONEncoder().encode(commandBarSnippets), forKey: Key.commandBarSnippets) }
+    }
+    /// The language Translate turns text into, a Google code such as "tr".
+    @Published var commandBarTranslateTarget: String {
+        didSet { defaults.set(commandBarTranslateTarget, forKey: Key.commandBarTranslateTarget) }
+    }
+
+    /// Exactly `appSlotCount` slots, padded with free ones.
+    private static func slots(_ stored: [String]) -> [String] {
+        Array((stored + Array(repeating: "", count: appSlotCount)).prefix(appSlotCount))
+    }
+
+    func isCommandModuleOn(_ module: CommandModule) -> Bool {
+        commandBarEnabled && !commandBarOffModules.contains(module)
+    }
+
+    static let appSlotCount = 5
+
+    /// The language Translate starts with: the Mac's first preferred language Google has.
+    static var defaultTranslateTarget: String {
+        Locale.preferredLanguages.map(TranslateMode.googleCode).first { GoogleTranslate.languages.contains($0) } ?? "en"
     }
 
     /// Apps the switcher leaves out, by bundle identifier.
@@ -587,6 +651,17 @@ final class Preferences: ObservableObject {
         switcherPreviews = defaults.bool(forKey: Key.switcherPreviews)
         switcherShortcut = defaults.data(forKey: Key.switcherShortcut)
             .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandTab } ?? .commandTab
+        commandBarEnabled = defaults.bool(forKey: Key.commandBarEnabled)
+        commandBarShortcut = defaults.data(forKey: Key.commandBarShortcut)
+            .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .optionSpace } ?? .optionSpace
+        commandBarOffModules = Set((defaults.stringArray(forKey: Key.commandBarOffModules) ?? []).compactMap(CommandModule.init(rawValue:)))
+        commandBarAliases = defaults.dictionary(forKey: Key.commandBarAliases) as? [String: String] ?? [:]
+        commandBarAppSlots = Self.slots(defaults.stringArray(forKey: Key.commandBarAppSlots) ?? [])
+        commandBarQuickLinks = defaults.data(forKey: Key.commandBarQuickLinks)
+            .flatMap { try? JSONDecoder().decode([QuickLink].self, from: $0) } ?? []
+        commandBarSnippets = defaults.data(forKey: Key.commandBarSnippets)
+            .flatMap { try? JSONDecoder().decode([CommandSnippet].self, from: $0) } ?? []
+        commandBarTranslateTarget = defaults.string(forKey: Key.commandBarTranslateTarget) ?? Self.defaultTranslateTarget
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
@@ -711,6 +786,15 @@ final class Preferences: ObservableObject {
         timerKeepsAwake = false
         switcherEnabled = false
         switcherShortcut = .commandTab
+        commandBarEnabled = false
+        commandBarShortcut = .optionSpace
+        defaults.removeObject(forKey: Key.commandBarUsage)
+        commandBarOffModules = []
+        commandBarAliases = [:]
+        commandBarAppSlots = Self.slots([])
+        commandBarQuickLinks = []
+        commandBarSnippets = []
+        commandBarTranslateTarget = Self.defaultTranslateTarget
         arrangeEnabled = false
         arrangeShortcuts = [:]
         arrangeModifiers = .standard
