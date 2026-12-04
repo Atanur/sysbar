@@ -18,8 +18,6 @@ final class PopoverViewModel: ObservableObject {
     @Published var selection: DeviceSelection = .thisMac
     /// The tab shown; one that is not offered (see `PopoverView.sections`) shows the system.
     @Published var section: PopoverSection = .system
-    /// The panel unfolded under the System page's top row; at most one is open.
-    @Published var panel: PopoverPanel?
 
     init(history: BoundedHistory<Snapshot>) {
         self.history = history
@@ -27,15 +25,17 @@ final class PopoverViewModel: ObservableObject {
 
 }
 
-/// The tabs across the top, in order. The fans and keep awake are not tabs: they are buttons of the
-/// System page, which unfold a panel under its top row.
+/// The tabs across the top, in order. The fans' and keep awake's are this Mac's, whichever machine
+/// the System page shows.
 @MainActor
 enum PopoverSection: CaseIterable {
-    case system, stash, clipboard, timer
+    case system, fans, keepAwake, stash, clipboard, timer
 
     var title: String {
         switch self {
         case .system: L("System")
+        case .fans: L("Fans")
+        case .keepAwake: L("Keep awake")
         case .stash: Stash.title
         case .clipboard: L("Clipboard")
         case .timer: L("Timers")
@@ -45,6 +45,8 @@ enum PopoverSection: CaseIterable {
     var symbol: String {
         switch self {
         case .system: "gauge.with.dots.needle.33percent"
+        case .fans: "fan"
+        case .keepAwake: KeepAwakeController.hasLid ? "laptopcomputer" : "cup.and.saucer"
         case .stash: Stash.symbol
         case .clipboard: "doc.on.clipboard"
         case .timer: "timer"
@@ -52,16 +54,9 @@ enum PopoverSection: CaseIterable {
     }
 }
 
-/// What the System page's top-row buttons unfold under it.
-enum PopoverPanel: Equatable {
-    case thermal
-    case keepAwake
-}
-
-/// What a panel is asked to open on: a tab, and on the System page one of its panels already unfolded.
+/// What a panel is asked to open on: a tab.
 struct PanelTarget: Equatable {
     var section: PopoverSection
-    var panel: PopoverPanel?
 }
 
 /// The reading being animated towards the newest sample.
@@ -123,8 +118,8 @@ struct PopoverView: View {
     var body: some View {
         if isWide {
             // The strip above holds the ears, which are the tabs; this is the panel under it. Its first
-            // row has the machine tabs (or the tab's name), the fan and keep-awake buttons and Settings,
-            // and the page starts below. The panel is as tall as the page shown.
+            // row has the machine tabs (or the tab's name) and Settings, and the page starts below. The
+            // panel is as tall as the page shown.
             VStack(alignment: .leading, spacing: 8) {
                 wideHeader
                 pages
@@ -155,6 +150,12 @@ struct PopoverView: View {
     private var pages: some View {
         switch shownSection {
         case .system: systemContent
+        case .fans:
+            FansTabPage(
+                history: model.history, unit: preferences.temperatureUnit, warning: preferences.heatWarning,
+                fans: fans, helper: helper, isWide: isWide
+            )
+        case .keepAwake: KeepAwakeTabPage(keepAwake: keepAwake, helper: helper, isWide: isWide)
         case .stash: StashPage(shelf: shelf, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
         case .clipboard: ClipboardPage(clipboard: clipboard, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
         case .timer: TimerPage(timers: timers, preferences: preferences, isWide: isWide)
@@ -169,7 +170,6 @@ struct PopoverView: View {
     private var systemContent: some View {
         VStack(alignment: .leading, spacing: 12) {
             if !isWide { topBar }
-            controlPanel
             if let release = updater.offered {
                 UpdateBanner(updater: updater, release: release)
             }
@@ -177,10 +177,12 @@ struct PopoverView: View {
         }
     }
 
-    /// The tabs on offer: the System page, the stash while it is on, the clipboard while its history
-    /// is on, and the timers while they are on.
+    /// The tabs on offer: the System page, the fans' for a Mac whose temperatures can be read, keep
+    /// awake's, the stash, the clipboard's history and the timers, each while it is on.
     private var sections: [PopoverSection] {
         var sections: [PopoverSection] = [.system]
+        if preferences.showsFanButton, fanReading != nil { sections.append(.fans) }
+        if preferences.showsKeepAwakeButton { sections.append(.keepAwake) }
         if preferences.shelfEnabled { sections.append(.stash) }
         if preferences.clipboardHistoryEnabled { sections.append(.clipboard) }
         if preferences.timerEnabled { sections.append(.timer) }
@@ -193,15 +195,6 @@ struct PopoverView: View {
     }
 
     private var showsSectionBar: Bool { sections.count > 1 }
-
-    /// The fan button is for Macs that can read their temperatures, and for this Mac only.
-    private var showsFanButton: Bool {
-        model.selection == .thisMac && preferences.showsFanButton && fanReading != nil
-    }
-
-    private var showsKeepAwakeButton: Bool {
-        model.selection == .thisMac && preferences.showsKeepAwakeButton
-    }
 
     // MARK: Tabs
 
@@ -216,12 +209,10 @@ struct PopoverView: View {
         .motion(.snappy(duration: 0.22), value: model.section)
     }
 
-    /// The panel's first row under the notch: on the System page the machine tabs, the buttons that
-    /// unfold the fans and keep awake, and Settings at the right end, as tall as an icon of the strip;
-    /// on another page the name of the tab and Settings.
+    /// The panel's first row under the notch: on the System page the machine tabs and Settings at the
+    /// right end, as tall as an icon of the strip; on another page the name of the tab and Settings.
     private var wideHeader: some View {
         HStack(spacing: 8) {
-            // This Mac's fan and keep-awake buttons are beside the notch, in the strip above.
             if shownSection == .system {
                 machineTabs
             } else {
@@ -294,6 +285,8 @@ struct PopoverView: View {
         case .system:
             if case .remote(let id) = model.selection { return .device(id) }
             return .thisMac
+        case .fans: return .fans
+        case .keepAwake: return .keepAwake
         case .stash: return .shelf
         case .clipboard: return .clipboard
         case .timer: return .timer
@@ -314,73 +307,17 @@ struct PopoverView: View {
 
     // MARK: Top bar
 
-    /// One row: a tab per machine on the left, then the fan and keep-awake buttons, and the settings
-    /// button on the right. The active tab has a solid background; the others are transparent until
-    /// hovered.
+    /// One row: a tab per machine on the left and the settings button on the right. The active tab
+    /// has a solid background; the others are transparent until hovered. With the tabs shown, Settings
+    /// sits at their end instead.
     private var topBar: some View {
         HStack(spacing: 8) {
             machineTabs
-            controlButtons
-            // With the tabs shown, Settings sits at their end instead.
             if !showsSectionBar { settingsButton }
         }
     }
 
-    // MARK: Fans and keep awake
-
-    /// The buttons that unfold the fans and keep awake, left of Settings: for this Mac only, and each
-    /// unless hidden in Settings.
-    @ViewBuilder
-    private var controlButtons: some View {
-        // As big as an icon of the strip under the notch; a plain button in the menu bar's popover.
-        let side = isWide ? topRow.iconSide : Self.buttonSide
-        if showsFanButton {
-            ThermalButton(
-                assessment: assessment, unit: preferences.temperatureUnit, fanState: fanState,
-                fanLoad: fanReading?.fanFraction ?? 0,
-                isHeatWarning: assessment?.needsAttention(preferences.heatWarning) == true,
-                isOpen: openPanel == .thermal, side: side
-            ) { togglePanel(.thermal) }
-        }
-        if showsKeepAwakeButton {
-            KeepAwakeButton(isActive: keepAwake.isActive, isOpen: openPanel == .keepAwake, side: side) {
-                togglePanel(.keepAwake)
-            }
-        }
-    }
-
-    private static let buttonSide: CGFloat = 22
-
-    /// The panel unfolded now, unless its button is not on offer (hidden in Settings, or another Mac shown).
-    private var openPanel: PopoverPanel? {
-        switch model.panel {
-        case .thermal where showsFanButton: .thermal
-        case .keepAwake where showsKeepAwakeButton: .keepAwake
-        default: nil
-        }
-    }
-
-    /// Unfolds a panel under the top row, or folds it again; opening one closes the other. The window
-    /// follows the page's new height, and the panel is revealed as it grows.
-    private func togglePanel(_ panel: PopoverPanel) {
-        model.panel = model.panel == panel ? nil : panel
-    }
-
-    @ViewBuilder
-    private var controlPanel: some View {
-        switch openPanel {
-        case .thermal:
-            ThermalPanel(
-                assessment: assessment, reading: fanReading,
-                unit: preferences.temperatureUnit, fans: fans, helper: helper
-            )
-        case .keepAwake:
-            KeepAwakePanel(keepAwake: keepAwake, helper: helper)
-        case nil:
-            EmptyView()
-        }
-    }
-
+    /// A tab per machine: this Mac first, then the devices added in Settings.
     private var machineTabs: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 4) {
@@ -391,19 +328,8 @@ struct PopoverView: View {
         }
     }
 
+    /// This Mac's newest temperatures and fans; nil for a Mac whose sensors cannot be read.
     private var fanReading: ThermalReading? { model.history.items.last?.thermal }
-
-    /// Stopped, automatic or manual, from the control mode and the newest speed reading.
-    private var fanState: FanState {
-        let speeds = fanReading?.fans.map(\.rpm) ?? []
-        let average = speeds.isEmpty ? nil : speeds.reduce(0, +) / Double(speeds.count)
-        return FanState(isManual: fans.mode.isManual, rpm: average)
-    }
-
-    /// What is warming this Mac, read from the samples in the graphs.
-    private var assessment: ThermalAssessment? {
-        ThermalAssessment.assess(model.history.items)
-    }
 
     /// The session state of a remote device, shown as a dot on its tab; nil when it has none.
     private func status(of device: RemoteDevice) -> SessionStatus? {

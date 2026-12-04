@@ -28,6 +28,11 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private let switcher: SwitcherController
     /// Arrange's shortcuts move and size the front window.
     private let arranger = WindowArranger()
+    /// Arrange's menu, from the island's button.
+    private lazy var arrangeMenu = ArrangeMenu { [weak self] placement in
+        guard let self else { return }
+        arranger.perform(placement, gap: CGFloat(preferences.arrangeGap))
+    }
     /// Apps, Sysbar's actions, system commands and sums from one shortcut.
     private lazy var commandBar: CommandBarController = {
         let bar = CommandBarController(preferences: preferences) { [weak self] in self?.commandBarActions() ?? [] }
@@ -225,7 +230,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
     }
 
     /// The heat assessment when it needs attention; the menu bar then shows a warning that leads
-    /// to the fan panel.
+    /// to the Fans tab.
     private var heatAlert: ThermalAssessment? {
         ThermalAssessment.assess(history.items).flatMap { $0.needsAttention(preferences.heatWarning) ? $0 : nil }
     }
@@ -300,7 +305,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
         let scale = preferences.notchIconSize.scale
         let style = preferences.menuBarStyle
         let widths = MenuBarImage.slotWidths(readouts, style: style).map { $0 * scale }
-        let features = notchFeatures()
+        let features = notchFeatures(snapshot)
         let statuses = notchStatuses()
         let shown = NotchGeometry.earReadouts(
             readouts.map(\.slot), limit: preferences.notchLeftCount,
@@ -313,24 +318,28 @@ final class StatusController: NSObject, NSPopoverDelegate {
                 shown, colored: preferences.coloredMenuBar, style: style, alert: nil,
                 monochrome: preferences.notchIconStyle == .monochrome
             ),
-            features: features, statuses: statuses, controls: notchControls(snapshot), ears: preferences.notchEars,
+            features: features, statuses: statuses, ears: preferences.notchEars,
             description: description(of: snapshot)
         )
     }
 
-    /// What the System item's ear leaves the readouts, with the icons that share it as they are when
-    /// the island is open: every item shows then, so the readouts stay as they are when it opens. The
-    /// status glyphs, which show while closed, take their room from the right ear.
+    /// What the System item's ear leaves the readouts: the room the other items in it take, in
+    /// whichever state they take more, so the readouts stay as they are when the island opens.
     private func readoutRoom(features: [NotchFeature], statuses: [NotchStatusInfo], scale: CGFloat) -> CGFloat {
         let ears = preferences.notchEars
-        let shown = ears.ears(available: Set(features.map(\.item)).union([.system]), open: true)
         let side = NotchGeometry.featureIconSide(scale: scale)
+        let active = Set(statuses.filter(\.isActive).map(\.status.item)).union(features.filter(\.isActive).map(\.item))
+        let available = Set(features.map(\.item)).union([.system]).union(statuses.map(\.status.item))
         let onLeft = ears.ear(of: .system) == .left
-        let sharing = (onLeft ? shown.left : shown.right).map {
-            NotchEarEntry(item: $0, width: $0 == .system ? 0 : side, isBars: $0 == .system)
+        func sharing(open: Bool) -> [NotchEarEntry] {
+            let shown = ears.ears(available: available, active: active, open: open)
+            return (onLeft ? shown.left : shown.right).flatMap { item -> [NotchEarEntry] in
+                if item == .system { return [NotchEarEntry(item: item, width: 0, isBars: true)] }
+                if item.kind == .tab { return [NotchEarEntry(item: item, width: side)] }
+                return statuses.filter { $0.status.item == item }.map { NotchEarEntry(slot: .status($0.status), width: side) }
+            }
         }
-        let glyphs = statuses.map(\.status).filter { $0.ear == (onLeft ? .left : .right) }
-        return NotchGeometry.readoutRoom(NotchGeometry.withStatuses(glyphs, side: side, before: sharing))
+        return min(NotchGeometry.readoutRoom(sharing(open: true)), NotchGeometry.readoutRoom(sharing(open: false)))
     }
 
     /// Dictation's state, in the island by the notch, or in the menu bar when Sysbar is there.
@@ -415,10 +424,24 @@ final class StatusController: NSObject, NSPopoverDelegate {
         if let lastSnapshot { refreshNotch(lastSnapshot) }
     }
 
-    /// One icon per tab on offer besides System: the stash once it is on, and the clipboard once its
-    /// history is on.
-    private func notchFeatures() -> [NotchFeature] {
+    /// One icon per tab on offer besides System: the fans' for a Mac whose temperatures can be read,
+    /// keep awake's, the stash, the clipboard's history and the timers, each while it is on.
+    private func notchFeatures(_ snapshot: Snapshot) -> [NotchFeature] {
         var features: [NotchFeature] = []
+        if preferences.showsFanButton, let thermal = snapshot.thermal {
+            let speeds = thermal.fans.map(\.rpm)
+            let state = FanState(isManual: fans.mode.isManual, rpm: speeds.isEmpty ? nil : speeds.reduce(0, +) / Double(speeds.count))
+            features.append(NotchFeature(
+                section: .fans, kind: .fans(state: state, load: thermal.fanFraction ?? 0, heat: heatAlert?.level),
+                value: [heatText, state.accessibilityText].compactMap { $0 }.joined(separator: ", ")
+            ))
+        }
+        if preferences.showsKeepAwakeButton {
+            let value = keepAwake.isActive
+                ? (KeepAwakeController.hasLid ? L("Lid closed, Mac awake") : L("Mac kept awake"))
+                : L("Off")
+            features.append(NotchFeature(section: .keepAwake, kind: .keepAwake(isActive: keepAwake.isActive), value: value))
+        }
         if preferences.shelfEnabled {
             let items = shelf.totalItemCount
             features.append(NotchFeature(section: .stash, kind: .stash(items: items), value: items > 0 ? L("%@ items", "\(items)") : ""))
@@ -436,49 +459,37 @@ final class StatusController: NSObject, NSPopoverDelegate {
         return features
     }
 
-    /// The signals the closed island shows: the heat warning, which the fan button of the System page
-    /// explains, fans set by hand, and keep awake while it is on. Each only while its button is on offer.
+    /// The glyphs of the features without a tab: a recording's while it lasts, and the launchers'.
     private func notchStatuses() -> [NotchStatusInfo] {
-        var statuses: [NotchStatusInfo] = []
-        if preferences.showsFanButton, let alert = heatAlert {
-            statuses.append(NotchStatusInfo(
-                status: .heat, heat: alert.level, title: L("Heat warning"), value: heatText ?? ""
-            ))
-        }
-        if preferences.showsFanButton, fans.mode.isManual {
-            statuses.append(NotchStatusInfo(status: .manualFans, title: L("Fans"), value: FanState.manual.accessibilityText))
-        }
-        if preferences.showsKeepAwakeButton, keepAwake.isActive {
-            let value = KeepAwakeController.hasLid ? L("Lid closed, Mac awake") : L("Mac kept awake")
-            statuses.append(NotchStatusInfo(status: .keepAwake, title: KeepAwakeController.title, value: value))
-        }
+        notchRecordings() + notchLaunchers()
+    }
+
+    /// Meetings' and Dictation's glyphs, while they record or work; the same open and closed.
+    private func notchRecordings() -> [NotchStatusInfo] {
+        var glyphs: [NotchStatusInfo] = []
         if let activity = meetings.activity {
-            statuses.append(NotchStatusInfo(status: .meeting, title: L("Meetings"), value: Self.meetingText(activity)))
+            glyphs.append(NotchStatusInfo(status: .meeting, title: L("Meetings"), value: Self.meetingText(activity)))
         }
         if let indicator = notch.features.dictation {
             let value = indicator == .transcribing ? L("Writing down what you said") : L("Listening")
-            statuses.append(NotchStatusInfo(status: .dictation, title: L("Dictation"), value: value))
+            glyphs.append(NotchStatusInfo(status: .dictation, title: L("Dictation"), value: value))
         }
-        return statuses
+        return glyphs
     }
 
-    /// The open island's buttons beside the notch: the fans' (for a Mac whose temperatures can be read)
-    /// and keep awake's, each while Settings offers it. They belong to this Mac, so they stay on every tab.
-    private func notchControls(_ snapshot: Snapshot) -> [NotchStatusInfo] {
-        var controls: [NotchStatusInfo] = []
-        if preferences.showsFanButton, snapshot.thermal != nil {
-            controls.append(NotchStatusInfo(
-                status: .manualFans, heat: heatAlert?.level, isActive: fans.mode.isManual,
-                title: L("Fans"), value: heatText ?? ""
-            ))
+    /// The buttons of the features without a tab or a state, each while it is turned on.
+    private func notchLaunchers() -> [NotchStatusInfo] {
+        var launchers: [NotchStatusInfo] = []
+        if preferences.switcherEnabled {
+            launchers.append(NotchStatusInfo(status: .switcher, title: L("Switcher"), value: L("Opens the switcher")))
         }
-        if preferences.showsKeepAwakeButton {
-            controls.append(NotchStatusInfo(
-                status: .keepAwake, isActive: keepAwake.isActive, title: KeepAwakeController.title,
-                value: keepAwake.isActive ? L("Mac kept awake") : L("Off")
-            ))
+        if preferences.commandBarEnabled {
+            launchers.append(NotchStatusInfo(status: .commandBar, title: L("Command Bar"), value: L("Opens the Command Bar")))
         }
-        return controls
+        if preferences.arrangeEnabled {
+            launchers.append(NotchStatusInfo(status: .arrange, title: L("Arrange"), value: L("Arranges the front window")))
+        }
+        return launchers
     }
 
     /// Starts or stops the features to match Settings, and registers their shortcuts.
@@ -816,20 +827,14 @@ final class StatusController: NSObject, NSPopoverDelegate {
         }
     }
 
-    /// For checking the layout: `Sysbar --thermal-panel-test` opens the popover, unfolds and folds
-    /// the fan panel twice, and prints the popover window's top edge and height each time.
-    func toggleThermalPanelForTesting() {
+    /// For screenshots: `Sysbar --open-tab fans` opens the panel on that tab (system, fans, keepAwake,
+    /// stash, clipboard, timer), in the island or the popover, whichever Sysbar is in.
+    func openTabForTesting(_ name: String) {
+        guard let section = PopoverSection.allCases.first(where: { "\($0)" == name }) else { return }
         Task {
-            try? await Task.sleep(for: .seconds(3))
-            openPopoverForTesting()
-            for step in 0..<5 {
-                try? await Task.sleep(for: .seconds(1))
-                if let frame = popover?.contentViewController?.view.window?.frame {
-                    print("step \(step) panel \(viewModel?.panel == .thermal ? "fans" : "none"): top \(Int(frame.maxY)) height \(Int(frame.height))")
-                }
-                viewModel?.panel = viewModel?.panel == .thermal ? nil : .thermal
-            }
-            NSApp.terminate(nil)
+            // Once a few samples are in, so the Fans tab is on offer and its graph has a line.
+            try? await Task.sleep(for: .seconds(6))
+            showSection(section)
         }
     }
 
@@ -1012,16 +1017,14 @@ final class StatusController: NSObject, NSPopoverDelegate {
         // Reopen on the tab shown last; a device that has since been deleted falls back to this Mac.
         if case .remote(let id) = lastSelection, preferences.device(id: id) == nil { lastSelection = .thisMac }
         model.selection = lastSelection
-        // A tab asked for comes first. Opened because of the heat warning: the System page with the fan
-        // panel unfolded straight away, whatever tab was shown last.
+        // A tab asked for comes first. Opened because of the heat warning: the Fans tab straight away,
+        // whatever tab was shown last.
         let asked = pendingTarget ?? target
         pendingTarget = nil
         if let asked {
             model.section = asked.section
-            model.panel = asked.panel
         } else if heatAlert != nil && preferences.showsFanButton {
-            model.section = .system
-            model.panel = .thermal
+            model.section = .fans
         } else {
             model.section = lastSection
         }
@@ -1067,19 +1070,17 @@ final class StatusController: NSObject, NSPopoverDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    /// Shows a tab, and on the System page a panel unfolded, opening the island or the popover first
-    /// when it is closed, and keeping the island open.
-    private func showSection(_ section: PopoverSection, panel: PopoverPanel? = nil) {
+    /// Shows a tab, opening the island or the popover first when it is closed, and keeping the island open.
+    private func showSection(_ section: PopoverSection) {
         lastSection = section
         if viewModel == nil {
-            pendingTarget = PanelTarget(section: section, panel: panel)
+            pendingTarget = PanelTarget(section: section)
             if preferences.sysbarPlacement == .notch { notch.open(pinned: true) } else { togglePopover() }
             pendingTarget = nil
         } else if notch.isOpen {
             notch.open(pinned: true)
         }
         viewModel?.section = section
-        if let panel { viewModel?.panel = panel }
     }
 
     /// A click on a feature's icon in the island: its tab, or closed again when it is already the one
@@ -1089,19 +1090,23 @@ final class StatusController: NSObject, NSPopoverDelegate {
         showSection(section)
     }
 
-    /// A click on a status glyph of the closed island: the System page with the glyph's panel unfolded.
-    /// On the open island, the controls' click: their panel on this Mac's page, or folded again.
+    /// A click on a glyph of the island. Dictation's gives up on the recording; the recording light
+    /// stops the call's recording, which is then written down; a launcher starts its feature.
     private func statusClicked(_ status: NotchStatus) {
-        // Dictation's glyph is no panel's: clicking it gives up on the recording.
-        if status == .dictation { return dictation.cancel() }
-        // The recording light stops the recording, which is then written down.
-        if status == .meeting { return meetingClicked() }
-        if notch.isOpen, let model = viewModel, model.section == .system, model.selection == .thisMac, model.panel == status.panel {
-            model.panel = nil
-            return
+        switch status {
+        case .dictation: dictation.cancel()
+        case .meeting: meetingClicked()
+        case .switcher: switcher.openFromClick()
+        case .commandBar:
+            commandBarMade = true
+            commandBar.open()
+        case .arrange: showArrangeMenu()
         }
-        viewModel?.selection = .thisMac
-        showSection(.system, panel: status.panel)
+    }
+
+    private func showArrangeMenu() {
+        notch.close()
+        arrangeMenu.show()
     }
 
     /// A shake or the modifier key during a file drag: the stashes to drop on, in the island, or on the

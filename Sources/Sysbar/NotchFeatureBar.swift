@@ -9,6 +9,9 @@ struct NotchFeature: Equatable {
         case clipboard
         /// How many timers there are; each is a ring while closed.
         case timer(count: Int)
+        /// What the fans do and how hard, and the heat warning's level while it warns.
+        case fans(state: FanState, load: Double, heat: LoadLevel?)
+        case keepAwake(isActive: Bool)
     }
 
     let section: PopoverSection
@@ -16,6 +19,16 @@ struct NotchFeature: Equatable {
     var item: NotchItem { section.notchItem }
     /// The state in words, for the tooltip and for VoiceOver; empty when there is none.
     let value: String
+
+    /// Whether what the icon shows applies, for an item shown only while it does: the heat warning or
+    /// fans set by hand, or the Mac kept awake.
+    var isActive: Bool {
+        switch kind {
+        case let .fans(state, _, heat): heat != nil || state == .manual
+        case .keepAwake(let isActive): isActive
+        case .stash, .clipboard, .timer: false
+        }
+    }
 }
 
 extension PopoverSection {
@@ -23,26 +36,45 @@ extension PopoverSection {
     nonisolated var notchItem: NotchItem {
         switch self {
         case .system: .system
+        case .fans: .temperature
+        case .keepAwake: .keepAwake
         case .stash: .stash
         case .clipboard: .clipboard
         case .timer: .timer
         }
     }
-
-    /// The tabs that have an icon of their own in an ear; the System tab has the readouts.
-    static let notchFeatures: [PopoverSection] = [.stash, .clipboard, .timer]
 }
 
 extension NotchItem {
-    /// The tab the item opens.
-    var section: PopoverSection {
+    /// The tab the item opens; nil for a glyph, which is not a tab.
+    var section: PopoverSection? {
         switch self {
         case .system: .system
+        case .temperature: .fans
+        case .keepAwake: .keepAwake
         case .stash: .stash
         case .clipboard: .clipboard
         case .timer: .timer
+        case .dictation, .meetings, .switcher, .commandBar, .arrange: nil
         }
     }
+
+    /// The feature's page in Settings, for the item's name and icon in the ears' settings.
+    var page: SettingsPage? {
+        switch self {
+        case .system, .stash, .clipboard, .timer: nil
+        case .temperature: .fans
+        case .keepAwake: .keepAwake
+        case .dictation: .dictation
+        case .meetings: .meetings
+        case .switcher: .switcher
+        case .commandBar: .commandBar
+        case .arrange: .arrange
+        }
+    }
+
+    @MainActor var title: String { page?.title ?? section?.title ?? "" }
+    @MainActor var symbol: String { page?.symbol ?? section?.symbol ?? "circle" }
 }
 
 /// Dictation's glyph: a red microphone whose halo follows the voice while recording, and a waveform
@@ -116,19 +148,12 @@ private struct RecordingLight: View {
     }
 }
 
-extension NotchStatus {
-    /// The panel of the System page the glyph unfolds.
-    var panel: PopoverPanel { self == .keepAwake ? .keepAwake : .thermal }
-}
-
-/// A status glyph of the closed island's right ear: what it shows, and the words for the tooltip and VoiceOver.
+/// A glyph of an ear that is not a tab, a recording's or a launcher's: what it shows, and the words
+/// for the tooltip and VoiceOver.
 struct NotchStatusInfo: Equatable {
     let status: NotchStatus
-    /// The warning level, for the heat glyph.
-    var heat: LoadLevel?
-    /// On, for a control of the open island: fans set by hand, or the Mac kept awake.
+    /// Whether what it shows applies: a recording's glyph is there only while it does.
     var isActive = true
-    /// The panel the glyph opens, named for VoiceOver and the tooltip.
     let title: String
     let value: String
 }
@@ -138,10 +163,8 @@ struct NotchStatusInfo: Equatable {
 final class NotchFeatureModel: ObservableObject {
     /// The features that are on, whichever ear they are in and whether or not they show while closed.
     @Published var features: [NotchFeature] = []
-    /// The signals that apply now, which the closed island shows in its right ear.
+    /// The glyphs on offer now: the recordings going on and the launchers of the features that are on.
     @Published var statuses: [NotchStatusInfo] = []
-    /// The fans' and keep awake's buttons, this Mac's own, which the open island shows beside the notch.
-    @Published var controls: [NotchStatusInfo] = []
     /// The tab the open island shows, marked on its item.
     @Published var active: PopoverSection?
     /// The timers, whose rings the timers' item shows while there are any.
@@ -183,7 +206,7 @@ struct NotchItemView: View {
     private var feature: NotchFeature? { model.features.first { $0.section == section } }
     private var statusInfo: NotchStatusInfo? {
         guard case .status(let status) = style.slot else { return nil }
-        return (style.open ? model.controls : model.statuses).first { $0.status == status }
+        return model.statuses.first { $0.status == status }
     }
 
     var body: some View {
@@ -204,11 +227,11 @@ struct NotchItemView: View {
             .accessibilityAddTraits(isActive ? .isSelected : [])
     }
 
-    /// A glyph in the heat's colour or the accent's, one ink with the icons otherwise.
+    /// A recording's glyph, in its own colours, or a launcher's, in the icons' ink.
     private func statusButton(_ status: NotchStatus) -> some View {
         let info = statusInfo
         return Button { model.onStatus(status) } label: {
-            statusGlyph(status, heat: info?.heat, isActive: info?.isActive ?? true)
+            statusGlyph(status)
                 .scaleEffect(style.scale)
                 .frame(width: side, height: side)
                 .contentShape(Circle())
@@ -217,33 +240,20 @@ struct NotchItemView: View {
         .help([info?.title, info?.value].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
         .accessibilityLabel(info?.title ?? "")
         .accessibilityValue(info?.value ?? "")
-        .accessibilityHint(style.open ? "" : L("Opens the System page"))
     }
 
     @ViewBuilder
-    private func statusGlyph(_ status: NotchStatus, heat: LoadLevel?, isActive: Bool) -> some View {
+    private func statusGlyph(_ status: NotchStatus) -> some View {
         switch status {
-        case .heat:
-            Image(systemName: "thermometer.high")
-                .font(.callout)
-                .foregroundStyle(heat?.color ?? LoadLevel.high.color)
-        case .manualFans:
-            // The open island's fan button takes the heat's colour while it warns.
-            Image(systemName: isActive ? "fan.fill" : "fan")
-                .font(.callout)
-                .foregroundStyle(heat.map { AnyShapeStyle($0.color) } ?? glyphInk(isActive))
-        case .keepAwake:
-            KeepAwakeIcon(isKeptAwake: isActive)
-                .foregroundStyle(glyphInk(isActive))
         case .dictation:
             DictationGlyph(indicator: model.dictation)
         case .meeting:
             MeetingGlyph(activity: model.meeting)
+        case .switcher, .commandBar, .arrange:
+            Image(systemName: status.item.symbol)
+                .font(.callout)
+                .foregroundStyle(.primary)
         }
-    }
-
-    private func glyphInk(_ isActive: Bool) -> AnyShapeStyle {
-        isActive && !style.monochrome ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary)
     }
 
     /// Closed, the readouts are the one button for the island; open, the button for the System tab.
@@ -280,11 +290,28 @@ struct NotchItemView: View {
         }
     }
 
-    /// The icon at the chosen size, in one ink.
+    /// The icon at the chosen size, in one ink, but for the fans', which takes the heat warning's
+    /// colour and fills while set by hand, and keep awake's, which takes the accent while it is on.
+    @ViewBuilder
     private var icon: some View {
-        Image(systemName: section.symbol).font(.callout).foregroundStyle(.primary)
+        switch feature?.kind {
+        case let .fans(state, load, heat)?:
+            FanIcon(
+                state: state, load: load,
+                automaticStyle: heat.map { AnyShapeStyle($0.color) } ?? AnyShapeStyle(.primary),
+                isHeatWarning: heat != nil, showsState: !style.monochrome
+            )
+            .font(.callout)
             .scaleEffect(style.scale)
-            .saturation(style.monochrome ? 0 : 1)
+        case .keepAwake(let isActive)?:
+            KeepAwakeIcon(isKeptAwake: isActive, size: 13)
+                .foregroundStyle(isActive && !style.monochrome ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                .scaleEffect(style.scale)
+        default:
+            Image(systemName: section.symbol).font(.callout).foregroundStyle(.primary)
+                .scaleEffect(style.scale)
+                .saturation(style.monochrome ? 0 : 1)
+        }
     }
 }
 

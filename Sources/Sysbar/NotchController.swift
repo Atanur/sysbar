@@ -452,30 +452,34 @@ final class NotchController {
     }
 
     /// What is in one ear while the island is closed or open, at this display's scale: the items the
-    /// layout shows in that state that are on, the System item as the readouts' bars (or, open and with
-    /// no bars, as an icon, so the System tab is still there), and as many as fit the ear. The closed
-    /// island's right ear starts with the status glyphs that apply, the open one's with the controls.
+    /// layout shows in that state that are on, in the user's order, as many as fit the ear. The System
+    /// item is the readouts' bars (or, open and with no bars, an icon, so the System tab is still there);
+    /// a feature without a tab is its glyph, a recording's or a launcher's. An item that was not on the
+    /// closed island fades in as it opens.
     private func entries(on ear: NotchEar, open: Bool, scale: CGFloat) -> [IslandEntry] {
-        let available = Set(features.features.map(\.item)).union([.system])
-        let shown = ears.ears(available: available, open: open)
+        let glyphs = features.statuses
+        let active = Set(glyphs.filter(\.isActive).map(\.status.item)).union(features.features.filter(\.isActive).map(\.item))
+        let available = Set(features.features.map(\.item)).union([.system]).union(glyphs.map(\.status.item))
+        let shown = ears.ears(available: available, active: active, open: open)
         let side = NotchGeometry.featureIconSide(scale: scale)
-        let all: [IslandEntry] = (ear == .left ? shown.left : shown.right).compactMap { item in
-            let reveal = ears.visibility(of: item) == .whenOpen
-            guard item == .system else { return IslandEntry(core: NotchEarEntry(item: item, width: width(of: item, side: side)), revealed: reveal) }
-            if let left {
-                return IslandEntry(
-                    core: NotchEarEntry(item: item, width: left.size.width * scale, isBars: true), readouts: left, revealed: reveal
-                )
+        let ordered: [IslandEntry] = (ear == .left ? shown.left : shown.right).flatMap { item -> [IslandEntry] in
+            let reveal = !ears.shows(item, available: true, active: active.contains(item), open: false)
+            switch item {
+            case .system:
+                if let left {
+                    return [IslandEntry(
+                        core: NotchEarEntry(item: item, width: left.size.width * scale, isBars: true), readouts: left, revealed: reveal
+                    )]
+                }
+                return open ? [IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: true)] : []
+            case _ where item.kind == .tab:
+                return [IslandEntry(core: NotchEarEntry(item: item, width: width(of: item, side: side)), revealed: reveal)]
+            default:
+                return glyphs.filter { $0.status.item == item }.map {
+                    IslandEntry(core: NotchEarEntry(slot: .status($0.status), width: side), revealed: reveal)
+                }
             }
-            return open ? IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: true) : nil
         }
-        // Closed, the signals that apply; open, this Mac's fan and keep-awake buttons. Dictation's, which
-        // shows open or closed, is on the left, by the notch.
-        let signals = (ear == .right && open ? features.controls : []) + features.statuses.filter { !open || $0.status == .dictation }
-        let glyphs: [IslandEntry] = signals.filter { $0.status.ear == ear }.map {
-            IslandEntry(core: NotchEarEntry(slot: .status($0.status), width: side))
-        }
-        let ordered = ear == .left ? all + glyphs : glyphs + all
         let fitted = NotchGeometry.fit(ordered.map(\.core), ear: ear)
         return ordered.filter { fitted.contains($0.core) }
     }

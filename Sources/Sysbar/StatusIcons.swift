@@ -75,11 +75,13 @@ struct FanIcon: View {
 struct KeepAwakeIcon: View {
     /// True while the Mac is kept awake.
     let isKeptAwake: Bool
+    /// The symbol's size; the body text's without one.
+    var size: CGFloat?
 
     var body: some View {
         // Light, so its filled screen and base weigh no more than the fan and the gear beside it.
         Image(systemName: symbol)
-            .font(.body.weight(.light))
+            .font(size.map { .system(size: $0, weight: .light) } ?? .body.weight(.light))
             .contentTransition(.symbolEffect(.replace))
             .motion(.easeOut(duration: 0.2), value: isKeptAwake)
     }

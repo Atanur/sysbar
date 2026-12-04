@@ -56,8 +56,6 @@ struct NotchPreviewPanel: View {
                 tab("Mac mini", selected: false, live: true)
             }
             Spacer(minLength: 0)
-            if preferences.showsFanButton { glyph("fan") }
-            if preferences.showsKeepAwakeButton { glyph("cup.and.saucer") }
             glyph("gearshape")
         }
         .frame(minHeight: iconSide)

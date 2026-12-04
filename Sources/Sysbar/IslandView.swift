@@ -306,16 +306,15 @@ final class IslandView: NSView {
     }
 
     /// What the pointer is on while the island is closed: the tab of the item under it, whichever ear
-    /// it is in, or the System page with the panel of a status glyph. Anywhere else, none. Open, the
-    /// island is already on a tab.
+    /// it is in. A glyph, or anywhere else, none. Open, the island is already on a tab.
     func targetUnderPointer() -> PanelTarget? {
         guard let window, !open else { return nil }
         let point = convert(window.convertPoint(fromScreen: NSEvent.mouseLocation), from: nil)
         let entries = leftEntries + rightEntries
         let hit = entries.first { itemViews[$0.core.slot].map { !$0.isHidden && $0.frame.contains(point) } ?? false }
         switch hit?.core.slot {
-        case .item(let item): return PanelTarget(section: item.section)
-        case .status(let status): return PanelTarget(section: .system, panel: status.panel)
+        case .item(let item): return item.section.map { PanelTarget(section: $0) }
+        case .status: return nil
         case nil: return nil
         }
     }

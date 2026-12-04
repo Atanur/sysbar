@@ -46,8 +46,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.statusController?.commandBarTest(query: query, run: runs, actions: actions)
             }
         }
-        if CommandLine.arguments.contains("--thermal-panel-test") {
-            statusController?.toggleThermalPanelForTesting()
+        if let flag = CommandLine.arguments.firstIndex(of: "--open-tab"), flag + 1 < CommandLine.arguments.count {
+            statusController?.openTabForTesting(CommandLine.arguments[flag + 1])
         }
         if CommandLine.arguments.contains("--fan-test") {
             statusController?.fanTest()

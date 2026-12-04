@@ -1,21 +1,28 @@
 import CoreGraphics
 
-/// A signal shown on the closed island's right ear only while it applies; it is not a tab. Clicking it
-/// opens the island on the System page with the matching panel unfolded.
+/// A glyph of an ear that is not a tab: a recording's while it lasts, or a launcher's button.
 public enum NotchStatus: String, CaseIterable, Sendable {
-    /// The heat warning.
-    case heat
-    /// The fans run at a speed set by hand.
-    case manualFans
-    /// Keep awake is on.
-    case keepAwake
-    /// Dictation is recording or working out the words; it sits in the left ear, by the notch.
+    /// Dictation is recording or working out the words.
     case dictation
-    /// A call is being recorded; also in the left ear.
+    /// A call is being recorded, written down, or is ready.
     case meeting
+    /// Opens the window switcher.
+    case switcher
+    /// Opens the Command Bar.
+    case commandBar
+    /// Opens Arrange's menu for the front window.
+    case arrange
 
-    /// The ear the glyph shows in.
-    public var ear: NotchEar { self == .dictation || self == .meeting ? .left : .right }
+    /// The layout item the glyph belongs to, which decides where and when it shows.
+    public var item: NotchItem {
+        switch self {
+        case .dictation: .dictation
+        case .meeting: .meetings
+        case .switcher: .switcher
+        case .commandBar: .commandBar
+        case .arrange: .arrange
+        }
+    }
 }
 
 /// What one place in an ear holds: an item of the layout, or a status glyph.
@@ -76,12 +83,6 @@ extension NotchGeometry {
 
     /// The most an ear's content may take.
     public static let earRoom = maxEarWidth - earPadding
-
-    /// The status glyphs the closed island shows, before the ear's items: they are the first to be
-    /// noticed and the last to be dropped by `fit`. Only the right ear takes them.
-    public static func withStatuses(_ statuses: [NotchStatus], side: CGFloat, before entries: [NotchEarEntry]) -> [NotchEarEntry] {
-        statuses.map { NotchEarEntry(slot: .status($0), width: side) } + entries
-    }
 
     /// The entries that fit one ear: while the content is wider than `earRoom`, the one at the far
     /// end from the notch goes, which is the first on the left and the last on the right.

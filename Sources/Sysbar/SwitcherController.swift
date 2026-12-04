@@ -134,6 +134,16 @@ final class SwitcherController {
         nextRepeat = Date().addingTimeInterval(NSEvent.keyRepeatDelay)
     }
 
+    /// The island's button: opens the switcher with no keys held, so it stays open until a row is
+    /// clicked or Return or Escape is pressed; closes it when it is already open.
+    func openFromClick() {
+        guard running else { return }
+        guard !isOpen else { return close() }
+        open(backward: false)
+        held = []
+        repeatKey = nil
+    }
+
     private func step(_ offset: Int) {
         stepped = true
         restingPointer = NSEvent.mouseLocation

@@ -98,7 +98,7 @@ final class NotchDisplays {
 
     /// The readouts' bars, the features that are on, what the ears hold, and the text VoiceOver reads.
     func update(
-        left: NSImage?, features: [NotchFeature], statuses: [NotchStatusInfo], controls: [NotchStatusInfo],
+        left: NSImage?, features: [NotchFeature], statuses: [NotchStatusInfo],
         ears: NotchEarLayout, description: String
     ) {
         self.left = left
@@ -106,7 +106,6 @@ final class NotchDisplays {
         self.description = description
         if self.features.features != features { self.features.features = features }
         if self.features.statuses != statuses { self.features.statuses = statuses }
-        if self.features.controls != controls { self.features.controls = controls }
         islands.values.forEach { $0.update(left: left, ears: ears, description: description) }
     }
 

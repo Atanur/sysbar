@@ -58,7 +58,7 @@ struct NotchPreview: View {
         let size = NotchGeometry.contentScale(preferences.notchIconSize, rowHeight: rowHeight)
         let monochrome = preferences.notchIconStyle == .monochrome
         let ears = entries(size: size, monochrome: monochrome)
-        let titles = { (entries: [Entry]) in entries.compactMap { $0.core.item?.section.title }.joined(separator: ", ") }
+        let titles = { (entries: [Entry]) in entries.compactMap { $0.core.item?.title }.joined(separator: ", ") }
         return VStack(spacing: 6) {
             GeometryReader { proxy in
                 picture(geometry: geometry, fill: fill, size: size, monochrome: monochrome, ears: ears, available: proxy.size.width)
@@ -297,7 +297,7 @@ struct NotchPreview: View {
                     .resizable()
                     .frame(width: drawn.size.width * size, height: drawn.size.height * size)
             } else {
-                Image(systemName: entry.core.item?.section.symbol ?? "circle")
+                Image(systemName: entry.core.item?.symbol ?? "circle")
                     .font(.system(size: 12 * size))
                     .saturation(monochrome ? 0 : 1)
                     .frame(width: side, height: side)
@@ -312,9 +312,11 @@ struct NotchPreview: View {
     private func entries(size: CGFloat, monochrome: Bool) -> (left: [Entry], right: [Entry]) {
         let layout = preferences.notchEars
         let side = NotchGeometry.featureIconSide(scale: size)
-        let shown = layout.ears(available: preferences.availableNotchItems, open: open)
+        // The signals are drawn as if they applied, so where they would show can be seen.
+        let active = Set(NotchItem.allCases.filter { $0.kind == .signal })
+        let shown = layout.ears(available: preferences.availableNotchItems, active: active, open: open)
         // The readouts' room is what the icons in their ear leave, in the open state, as on the screen.
-        let wide = layout.ears(available: preferences.availableNotchItems, open: true)
+        let wide = layout.ears(available: preferences.availableNotchItems, active: active, open: true)
         let sharing = layout.ear(of: .system) == .left ? wide.left : wide.right
         let room = NotchGeometry.readoutRoom(sharing.map { NotchEarEntry(item: $0, width: $0 == .system ? 0 : side, isBars: $0 == .system) })
         let image = readouts(size: size, monochrome: monochrome, room: room)

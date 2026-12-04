@@ -3,6 +3,12 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.12.0 — 2026-12-05
+
+- **Fans** and **Keep awake** are tabs of their own now, in the menu bar's panel and under the notch. Fans shows the warmest part on a gauge with what is warming the Mac and why, each part's temperature, a graph of the last minutes, and every fan turning at its own pace, with Quiet, Balanced and Full steps when you set them by hand. Keep awake shows how long is left on a ring, with a tile for each way to keep the Mac awake.
+- Every feature now has a place on the island you can choose in Settings › Notch: which side of the notch, in what order, and when it shows. The fans and keep awake can show always, while they are on, or only when the island is open; Dictation and Meetings while they record, or never.
+- The Switcher, the Command Bar and Arrange can have a button on the island too: it opens the switcher, the Command Bar, or a menu that places the front window.
+
 ## 0.11.1 — 2026-12-04
 
 - With the island shown only while the pointer is on it, or hidden in full screen, the Command Bar, the Switcher and the question about a call no longer leave a gap beside the notch: they fill the strip themselves, and join the island again when it shows.

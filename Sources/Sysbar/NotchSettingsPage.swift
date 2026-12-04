@@ -18,7 +18,7 @@ struct NotchSettingsPage: View {
 
             SettingsGroup(
                 title: NotchEar.right.title,
-                footer: L("Every item is also a tab of the open island, so none can be hidden for good. To remove a feature, turn it off on its own page. While the heat warning is on, or the Mac is kept awake, a glyph for it shows here too.")
+                footer: L("A tab (System, the fans, Keep awake, Stash, Clipboard, Timers) is always on the open island, as it is the way to its page. Every other feature can also be left off the island; it goes on working from its shortcut or its page. A feature that is turned off shows nowhere.")
             ) { NotchEarRows(preferences: preferences, ear: .right) }
 
             SettingsGroup(title: L("System readouts"), footer: L("Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel.")) {

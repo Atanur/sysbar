@@ -6,18 +6,74 @@ import Testing
 @Suite struct NotchEarLayoutTests {
     private let everything = Set(NotchItem.allCases)
 
+    private let tabs: Set<NotchItem> = [.system, .stash, .clipboard, .timer]
+    private let everyTab: Set<NotchItem> = [.system, .temperature, .keepAwake, .stash, .clipboard, .timer]
+    private let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .switcher, .commandBar, .arrange]
+
     @Test func theStandardLayoutHasTheReadoutsLeftAndTheFeatureIconsRight() {
         let layout = NotchEarLayout.standard
-        #expect(layout.left == [.system])
-        #expect(layout.right == [.stash, .clipboard, .timer])
+        #expect(layout.left == [.system, .meetings, .dictation])
+        #expect(layout.right == defaultRight)
         #expect(layout.whenOpen.isEmpty)
         #expect(layout.ears(available: everything, open: false) == (left: [.system], right: [.stash, .clipboard, .timer]))
     }
 
+    @Test func eachItemShowsByDefaultAsBefore() {
+        let layout = NotchEarLayout.standard
+        #expect(layout.visibility(of: .stash) == .always)
+        #expect(layout.visibility(of: .keepAwake) == .activeOrOpen)
+        #expect(layout.visibility(of: .dictation) == .whileActive)
+        #expect(layout.visibility(of: .commandBar) == .hidden)
+        let active: Set<NotchItem> = [.keepAwake, .dictation]
+        #expect(layout.ears(available: everything, active: active, open: false).right == [.keepAwake, .stash, .clipboard, .timer])
+        #expect(layout.ears(available: everything, active: active, open: false).left == [.system, .dictation])
+        // Open, the fans' and keep awake's tabs are there whether or not they apply.
+        #expect(layout.ears(available: everything, open: true).right == [.temperature, .keepAwake, .stash, .clipboard, .timer])
+        #expect(Set(NotchItem.allCases.filter { $0.kind == .tab }) == everyTab)
+    }
+
+    @Test func everyVisibilityDecidesBothStates() {
+        let item = NotchItem.keepAwake
+        func shown(_ visibility: NotchVisibility, active: Bool, open: Bool) -> Bool {
+            NotchEarLayout.standard.setting(item, to: visibility).shows(item, available: true, active: active, open: open)
+        }
+        #expect(shown(.always, active: false, open: false))
+        #expect(shown(.activeOrOpen, active: true, open: false) && shown(.activeOrOpen, active: false, open: true))
+        #expect(!shown(.activeOrOpen, active: false, open: false))
+        #expect(!shown(.whenOpen, active: true, open: false) && shown(.whenOpen, active: false, open: true))
+        let launcher = NotchEarLayout.standard.setting(.arrange, to: .hidden)
+        #expect(!launcher.shows(.arrange, available: true, active: true, open: true))
+        let recording = NotchEarLayout.standard
+        #expect(recording.shows(.dictation, available: true, active: true, open: false))
+        #expect(!recording.shows(.dictation, available: true, active: false, open: true))
+        #expect(!NotchEarLayout.standard.shows(.stash, available: false, active: true, open: true))
+    }
+
+    @Test func aVisibilityAnItemDoesNotOfferIsRefused() {
+        let layout = NotchEarLayout.standard
+        #expect(layout.setting(.stash, to: .hidden) == layout)
+        #expect(layout.setting(.dictation, to: .always) == layout)
+        #expect(layout.setting(.switcher, to: .whileActive) == layout)
+        // The fans and keep awake are tabs now, so they are always on the open island.
+        #expect(layout.setting(.keepAwake, to: .hidden) == layout)
+        #expect(layout.setting(.temperature, to: .whileActive) == layout)
+        for item in NotchItem.allCases {
+            #expect(item.visibilities.contains(item.defaultVisibility))
+            if item.kind == .tab { #expect(!item.visibilities.contains(.hidden)) }
+        }
+    }
+
+    @Test func aLauncherCanBeShownAndMoved() {
+        let layout = NotchEarLayout.standard.setting(.commandBar, to: .always).moving(.commandBar, to: .left, at: 0)
+        #expect(layout.left.first == .commandBar)
+        #expect(layout.ears(available: everything, open: false).left == [.commandBar, .system])
+        #expect(layout.setting(.commandBar, to: .hidden).ears(available: everything, open: true).left == [.system])
+    }
+
     @Test func duplicatesAreDroppedAndTheFirstPlaceWins() {
         let layout = NotchEarLayout(left: [.stash, .stash, .clipboard], right: [.clipboard, .stash])
-        #expect(layout.left == [.stash, .clipboard, .system])
-        #expect(layout.right == [.timer])
+        #expect(layout.left == [.system, .stash, .clipboard, .meetings, .dictation])
+        #expect(layout.right == [.temperature, .keepAwake, .timer, .switcher, .commandBar, .arrange])
         #expect(Set(layout.left + layout.right) == everything)
         #expect((layout.left + layout.right).count == everything.count)
     }
@@ -26,46 +82,49 @@ import Testing
         #expect(NotchEarLayout(left: [], right: []) == .standard)
     }
 
-    @Test func aMissingItemIsAppendedToItsDefaultEar() {
+    @Test func aMissingItemGoesToItsDefaultPlace() {
         let layout = NotchEarLayout(left: [.stash], right: [])
-        #expect(layout.left == [.stash, .system])
-        #expect(layout.right == [.clipboard, .timer])
+        #expect(layout.left == [.system, .stash, .meetings, .dictation])
+        #expect(layout.right == [.temperature, .keepAwake, .clipboard, .timer, .switcher, .commandBar, .arrange])
+        // A layout from before the glyphs were items: they go by the notch, the launchers last.
+        let old = NotchEarLayout(left: [.system], right: [.timer, .stash, .clipboard])
+        #expect(old.right == [.temperature, .keepAwake, .timer, .stash, .clipboard, .switcher, .commandBar, .arrange])
     }
 
     @Test func movingAnItemAcrossKeepsEveryItemOnce() {
         let moved = NotchEarLayout.standard.moving(.stash, to: .left, at: 0)
-        #expect(moved.left == [.stash, .system])
-        #expect(moved.right == [.clipboard, .timer])
+        #expect(moved.left == [.stash, .system, .meetings, .dictation])
+        #expect(!moved.right.contains(.stash))
         let end = moved.moving(.stash, to: .right)
-        #expect(end.right == [.clipboard, .timer, .stash])
+        #expect(end.right.last == .stash)
     }
 
     @Test func anEarMayBeLeftEmpty() {
-        let moved = NotchEarLayout.standard.moving(.system, to: .right, at: 0)
-        #expect(moved.left.isEmpty)
-        #expect(moved.right.first == .system)
+        var layout = NotchEarLayout.standard
+        for item in layout.left { layout = layout.moving(item, to: .right, at: 0) }
+        #expect(layout.left.isEmpty)
+        #expect(layout.right.count == NotchItem.allCases.count)
     }
 
     @Test func shiftingStaysInsideTheEar() {
         let layout = NotchEarLayout.standard
-        #expect(layout.shifting(.clipboard, by: -1).right == [.clipboard, .stash, .timer])
-        #expect(layout.shifting(.stash, by: -1) == layout)
-        #expect(layout.shifting(.timer, by: 1) == layout)
-        #expect(layout.shifting(.stash, by: 1).right == [.clipboard, .stash, .timer])
+        #expect(layout.shifting(.clipboard, by: -1).right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .switcher, .commandBar, .arrange])
+        #expect(layout.shifting(.temperature, by: -1) == layout)
+        #expect(layout.shifting(.arrange, by: 1) == layout)
     }
 
     @Test func droppingOneRowOnAnotherPutsItBeforeIt() {
         let layout = NotchEarLayout.standard
-        #expect(layout.moving(.clipboard, before: .stash).right == [.clipboard, .stash, .timer])
-        #expect(layout.moving(.system, before: .clipboard).right == [.stash, .system, .clipboard, .timer])
+        #expect(layout.moving(.clipboard, before: .stash).right.prefix(4) == [.temperature, .keepAwake, .clipboard, .stash])
+        #expect(layout.moving(.system, before: .clipboard).right.prefix(5) == [.temperature, .keepAwake, .stash, .system, .clipboard])
         #expect(layout.moving(.stash, before: .stash) == layout)
     }
 
     @Test func anItemShownOnlyWhenOpenLeavesTheClosedIsland() {
         let layout = NotchEarLayout.standard.setting(.clipboard, to: .whenOpen)
         #expect(layout.visibility(of: .clipboard) == .whenOpen)
-        #expect(layout.ears(available: everything, open: false).right == [.stash, .timer])
-        #expect(layout.ears(available: everything, open: true).right == [.stash, .clipboard, .timer])
+        #expect(layout.ears(available: tabs, open: false).right == [.stash, .timer])
+        #expect(layout.ears(available: tabs, open: true).right == [.stash, .clipboard, .timer])
         #expect(layout.setting(.clipboard, to: .always) == .standard)
     }
 
@@ -78,27 +137,37 @@ import Testing
 
     @Test func iconsHiddenBeforeBecomeShownOnlyWhenOpen() {
         let layout = NotchEarLayout.migrated(hiddenFeatures: ["fan", "clipboard", "nonsense", "system"])
-        #expect(layout.whenOpen == [.clipboard, .system])
-        #expect(layout.left == [.system] && layout.right == NotchEarLayout.standard.right)
+        #expect(layout.whenOpen == [.system, .clipboard])
+        #expect(layout.left == NotchEarLayout.standard.left && layout.right == NotchEarLayout.standard.right)
         #expect(NotchEarLayout.migrated(hiddenFeatures: []) == .standard)
     }
 
-    @Test func itSurvivesBeingStoredAndSkipsItemsItDoesNotKnow() throws {
+    @Test func itSurvivesBeingStoredAndSkipsWhatItDoesNotKnow() throws {
         let layout = NotchEarLayout.standard.moving(.stash, to: .left).setting(.clipboard, to: .whenOpen)
+            .setting(.keepAwake, to: .whenOpen).setting(.switcher, to: .always)
         let data = try JSONEncoder().encode(layout)
         #expect(try JSONDecoder().decode(NotchEarLayout.self, from: data) == layout)
-        let newer = Data(#"{"left":["hologram","stash"],"right":["clipboard"],"whenOpen":["hologram","clipboard"]}"#.utf8)
+        let newer = Data(#"{"left":["hologram","stash"],"right":["clipboard"],"whenOpen":["hologram","clipboard"],"visibility":{"hologram":"always","dictation":"sometimes","keepAwake":"always","temperature":"hidden"}}"#.utf8)
         let read = try JSONDecoder().decode(NotchEarLayout.self, from: newer)
-        #expect(read.left == [.stash, .system])
-        #expect(read.right == [.clipboard, .timer])
+        #expect(read.left == [.system, .stash, .meetings, .dictation])
+        #expect(read.right == [.temperature, .keepAwake, .clipboard, .timer, .switcher, .commandBar, .arrange])
         #expect(read.whenOpen == [.clipboard])
+        #expect(read.visibility(of: .keepAwake) == .always)
+        #expect(read.visibility(of: .temperature) == .activeOrOpen)
+        #expect(read.visibility(of: .dictation) == .whileActive)
     }
 
-    @Test func aLayoutStoredWithTheOldFansAndKeepAwakeItemsLosesThem() throws {
-        let stored = Data(#"{"left":["system","fan"],"right":["keepAwake","clipboard","stash"],"whenOpen":["fan","keepAwake","stash"]}"#.utf8)
+    @Test func anOlderVersionStillReadsWhichItemsShowOnlyWhenOpen() throws {
+        let layout = NotchEarLayout.standard.setting(.stash, to: .whenOpen)
+        let stored = try JSONSerialization.jsonObject(with: JSONEncoder().encode(layout)) as? [String: Any]
+        #expect(stored?["whenOpen"] as? [String] == ["stash"])
+    }
+
+    @Test func aLayoutStoredWithTheOldFanItemLosesIt() throws {
+        let stored = Data(#"{"left":["system","fan"],"right":["clipboard","stash"],"whenOpen":["fan","stash"]}"#.utf8)
         let read = try JSONDecoder().decode(NotchEarLayout.self, from: stored)
-        #expect(read.left == [.system])
-        #expect(read.right == [.clipboard, .stash, .timer])
+        #expect(read.left == [.system, .meetings, .dictation])
+        #expect(read.right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .switcher, .commandBar, .arrange])
         #expect(read.whenOpen == [.stash])
     }
 
@@ -128,25 +197,11 @@ import Testing
         #expect(NotchGeometry.earWidth(entries) == NotchGeometry.featureIconsWidth(2))
     }
 
-    @Test func statusGlyphsComeBeforeTheItemsAndTheirWidthCounts() {
-        let items = [.stash, .clipboard].map(icon)
-        let entries = NotchGeometry.withStatuses([.heat, .keepAwake], side: side, before: items)
-        #expect(entries.map(\.slot) == [.status(.heat), .status(.keepAwake), .item(.stash), .item(.clipboard)])
-        #expect(entries.map(\.item) == [nil, nil, .stash, .clipboard])
-        #expect(NotchGeometry.earWidth(entries) == NotchGeometry.featureIconsWidth(4))
-        #expect(NotchGeometry.fit(entries, ear: .right) == entries)
-    }
-
-    @Test func fansSetByHandShowBesideTheOtherGlyphs() {
-        let entries = NotchGeometry.withStatuses([.heat, .manualFans, .keepAwake], side: side, before: [icon(.stash)])
-        #expect(entries.map(\.slot) == [.status(.heat), .status(.manualFans), .status(.keepAwake), .item(.stash)])
-        #expect(NotchGeometry.fit(entries, ear: .right) == entries)
-    }
-
-    @Test func aFullRightEarDropsItemsBeforeStatusGlyphs() {
-        let big = NotchEarEntry(item: .stash, width: NotchGeometry.earRoom - 2 * side)
-        let entries = NotchGeometry.withStatuses([.heat], side: side, before: [big, icon(.clipboard)])
-        #expect(NotchGeometry.fit(entries, ear: .right).map(\.slot) == [.status(.heat), .item(.stash)])
+    @Test func everyGlyphBelongsToAnItemThatIsNotATab() {
+        #expect(NotchStatus.meeting.item == .meetings)
+        for status in NotchStatus.allCases { #expect(status.item.kind != .tab) }
+        let glyphItems = Set(NotchStatus.allCases.map(\.item))
+        #expect(glyphItems == Set(NotchItem.allCases.filter { $0.kind != .tab }))
     }
 
     @Test func anEarTooFullDropsItsFarEnd() {
