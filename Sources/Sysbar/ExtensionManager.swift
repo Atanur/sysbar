@@ -44,6 +44,11 @@ final class ExtensionManager: ObservableObject {
     private var stamps: [URL: Date] = [:]
     private var watcher: Timer?
 
+    /// When each extension shows on the island, by id; one not here shows while it has something to show.
+    @Published private(set) var islandVisibilities: [String: NotchVisibility]
+    static let islandChoices: [NotchVisibility] = [.always, .activeOrOpen, .whenOpen, .hidden]
+    private static let islandVisibilityKey = "extensionIslandVisibility"
+
     private static let foldersKey = "extensionDeveloperFolders"
     private static let grantsKey = "extensionGrants"
     private static let maxLogLines = 300
@@ -58,6 +63,8 @@ final class ExtensionManager: ObservableObject {
     private init() {
         let stored = UserDefaults.standard.dictionary(forKey: Self.grantsKey) as? [String: [String]] ?? [:]
         grants = stored.mapValues { Set($0.compactMap(ExtensionPermission.init(rawValue:))) }
+        let visibilities = UserDefaults.standard.dictionary(forKey: Self.islandVisibilityKey) as? [String: String] ?? [:]
+        islandVisibilities = visibilities.compactMapValues(NotchVisibility.init(rawValue:))
     }
 
     private var developerFolders: [URL] {
@@ -76,6 +83,13 @@ final class ExtensionManager: ObservableObject {
     }
 
     // MARK: State
+
+    func islandVisibility(for id: String) -> NotchVisibility { islandVisibilities[id] ?? .activeOrOpen }
+
+    func setIslandVisibility(_ visibility: NotchVisibility, for id: String) {
+        islandVisibilities[id] = visibility == .activeOrOpen ? nil : visibility
+        UserDefaults.standard.set(islandVisibilities.mapValues(\.rawValue), forKey: Self.islandVisibilityKey)
+    }
 
     func isOn(_ entry: Entry) -> Bool {
         guard let manifest = entry.manifest, let granted = grants[manifest.id] else { return false }

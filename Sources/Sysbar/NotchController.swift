@@ -473,12 +473,13 @@ final class NotchController {
                 }
                 return open ? [IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: true)] : []
             case .extensions:
-                // Each extension on its own, in the Extensions item's place; closed, only those the
-                // item's visibility lets show.
+                // Each extension on its own, in the Extensions item's place, when its own setting
+                // lets it show.
                 return features.features.compactMap { feature -> IslandEntry? in
                     guard case .extensionTab(let id) = feature.section, case .extensionValue(let value) = feature.kind else { return nil }
-                    let showsClosed = ears.shows(item, available: true, active: feature.isActive, open: false)
-                    guard open || showsClosed else { return nil }
+                    let visibility = ExtensionManager.shared.islandVisibility(for: id)
+                    let showsClosed = visibility == .always || (visibility == .activeOrOpen && feature.isActive)
+                    guard open ? visibility != .hidden : showsClosed else { return nil }
                     let width = value.map { ExtensionIslandStrip.width([$0], side: side) } ?? side
                     return IslandEntry(core: NotchEarEntry(slot: .extensionItem(id), width: width), revealed: !showsClosed)
                 }

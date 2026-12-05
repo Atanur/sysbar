@@ -1119,7 +1119,6 @@
 "All Extensions" = "Todas as extensões";
 "No extension shows anything here yet" = "Nenhuma extensão mostra nada aqui ainda";
 "Nothing to show" = "Nada para mostrar";
-"Shows what your extensions show beside the notch" = "Mostra ao lado do notch o que suas extensões mostram";
 "It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like." = "Ela é desativada e sua página de ajustes some. Ative-a de novo em Extensões quando quiser.";
 "It is turned off, and what it kept on this Mac goes to the Trash:" = "Ela é desativada, e o que guardava neste Mac vai para o Lixo:";
 "A tab of its own" = "Uma aba própria";
@@ -1134,3 +1133,5 @@
 "Version" = "Versão";
 "What it adds" = "O que ela adiciona";
 "What it asks for" = "O que ela pede";
+"Where your extensions sit; each one's page in Settings says when it shows" = "Onde ficam suas extensões; a página de cada uma nos Ajustes diz quando ela aparece";
+"While it shows something, and when open" = "Enquanto mostra algo, e quando aberta";

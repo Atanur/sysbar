@@ -1119,7 +1119,6 @@
 "All Extensions" = "Alle extensies";
 "No extension shows anything here yet" = "Nog geen extensie toont hier iets";
 "Nothing to show" = "Niets te tonen";
-"Shows what your extensions show beside the notch" = "Toont naast de notch wat je extensies tonen";
 "It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like." = "Hij wordt uitgezet en zijn instellingenpagina verdwijnt. Zet hem wanneer je wilt weer aan bij Extensies.";
 "It is turned off, and what it kept on this Mac goes to the Trash:" = "Hij wordt uitgezet, en wat hij op deze Mac bewaarde gaat naar de prullenmand:";
 "A tab of its own" = "Een eigen tabblad";
@@ -1134,3 +1133,5 @@
 "Version" = "Versie";
 "What it adds" = "Wat hij toevoegt";
 "What it asks for" = "Wat hij vraagt";
+"Where your extensions sit; each one's page in Settings says when it shows" = "Waar je extensies staan; wanneer elk zich toont, staat op zijn pagina in Instellingen";
+"While it shows something, and when open" = "Zolang hij iets toont, en als het open is";

@@ -1119,7 +1119,6 @@
 "All Extensions" = "Все расширения";
 "No extension shows anything here yet" = "Ни одно расширение пока ничего здесь не показывает";
 "Nothing to show" = "Нечего показать";
-"Shows what your extensions show beside the notch" = "Показывает рядом с вырезом то, что показывают ваши расширения";
 "It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like." = "Оно будет выключено, а его страница настроек исчезнет. Включите его снова в разделе «Расширения» в любой момент.";
 "It is turned off, and what it kept on this Mac goes to the Trash:" = "Оно будет выключено, а то, что оно хранило на этом Mac, отправится в Корзину:";
 "A tab of its own" = "Собственная вкладка";
@@ -1134,3 +1133,5 @@
 "Version" = "Версия";
 "What it adds" = "Что добавляет";
 "What it asks for" = "Что запрашивает";
+"Where your extensions sit; each one's page in Settings says when it shows" = "Место для ваших расширений; когда каждое показывается, задаётся на его странице в настройках";
+"While it shows something, and when open" = "Пока что-то показывает, и когда открыто";

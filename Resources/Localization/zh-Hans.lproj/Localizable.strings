@@ -1119,7 +1119,6 @@
 "All Extensions" = "所有扩展";
 "No extension shows anything here yet" = "还没有扩展在这里显示内容";
 "Nothing to show" = "没有可显示的内容";
-"Shows what your extensions show beside the notch" = "在刘海旁显示你的扩展所显示的内容";
 "It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like." = "它会被关闭，其设置页面也会消失。你可以随时在“扩展”中再次打开它。";
 "It is turned off, and what it kept on this Mac goes to the Trash:" = "它会被关闭，它在这台 Mac 上保存的内容会移到废纸篓：";
 "A tab of its own" = "独立的标签页";
@@ -1134,3 +1133,5 @@
 "Version" = "版本";
 "What it adds" = "它添加的内容";
 "What it asks for" = "它请求的权限";
+"Where your extensions sit; each one's page in Settings says when it shows" = "你的扩展所在的位置；每个扩展何时显示，在设置中它自己的页面上选择";
+"While it shows something, and when open" = "显示内容时，以及打开时";

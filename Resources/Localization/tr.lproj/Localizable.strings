@@ -1119,7 +1119,6 @@
 "All Extensions" = "Tüm uzantılar";
 "No extension shows anything here yet" = "Henüz burada bir şey gösteren uzantı yok";
 "Nothing to show" = "Gösterilecek bir şey yok";
-"Shows what your extensions show beside the notch" = "Uzantılarının gösterdiklerini çentiğin yanında gösterir";
 "It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like." = "Kapatılır ve ayar sayfası kaldırılır. İstediğin zaman Uzantılar'dan yeniden açabilirsin.";
 "It is turned off, and what it kept on this Mac goes to the Trash:" = "Kapatılır ve bu Mac'te tuttukları Çöp Sepeti'ne taşınır:";
 "A tab of its own" = "Kendine ait bir sekme";
@@ -1134,3 +1133,5 @@
 "Version" = "Sürüm";
 "What it adds" = "Neler ekliyor";
 "What it asks for" = "Neler istiyor";
+"Where your extensions sit; each one's page in Settings says when it shows" = "Uzantılarının yeri; her birinin ne zaman görüneceği Ayarlar'daki kendi sayfasında seçilir";
+"While it shows something, and when open" = "Bir şey gösterirken ve ada açıkken";

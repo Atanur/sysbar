@@ -1119,7 +1119,6 @@
 "All Extensions" = "كل الإضافات";
 "No extension shows anything here yet" = "لا تعرض أي إضافة شيئًا هنا بعد";
 "Nothing to show" = "لا شيء لعرضه";
-"Shows what your extensions show beside the notch" = "يعرض ما تعرضه إضافاتك بجانب النتوء";
 "It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like." = "يتم إيقافه وتختفي صفحة إعداداته. شغّله مجددًا من الإضافات متى شئت.";
 "It is turned off, and what it kept on this Mac goes to the Trash:" = "يتم إيقافه، وينتقل ما احتفظ به على هذا الـ Mac إلى سلة المهملات:";
 "A tab of its own" = "علامة تبويب خاصة به";
@@ -1134,3 +1133,5 @@
 "Version" = "الإصدار";
 "What it adds" = "ما تضيفه";
 "What it asks for" = "ما تطلبه";
+"Where your extensions sit; each one's page in Settings says when it shows" = "مكان إضافاتك؛ وتحدد صفحة كل منها في الإعدادات متى تظهر";
+"While it shows something, and when open" = "طالما تعرض شيئًا، وعند الفتح";

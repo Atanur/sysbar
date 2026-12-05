@@ -15,7 +15,7 @@ import Testing
         #expect(layout.left == [.system, .meetings, .dictation])
         #expect(layout.right == defaultRight)
         #expect(layout.whenOpen.isEmpty)
-        #expect(layout.ears(available: everything, open: false) == (left: [.system], right: [.stash, .clipboard, .timer]))
+        #expect(layout.ears(available: everything, open: false) == (left: [.system], right: [.stash, .clipboard, .timer, .extensions]))
     }
 
     @Test func eachItemShowsByDefaultAsBefore() {
@@ -25,7 +25,7 @@ import Testing
         #expect(layout.visibility(of: .dictation) == .whileActive)
         #expect(layout.visibility(of: .commandBar) == .hidden)
         let active: Set<NotchItem> = [.keepAwake, .dictation]
-        #expect(layout.ears(available: everything, active: active, open: false).right == [.keepAwake, .stash, .clipboard, .timer])
+        #expect(layout.ears(available: everything, active: active, open: false).right == [.keepAwake, .stash, .clipboard, .timer, .extensions])
         #expect(layout.ears(available: everything, active: active, open: false).left == [.system, .dictation])
         // Open, the fans' and keep awake's tabs are there whether or not they apply.
         #expect(layout.ears(available: everything, open: true).right == [.temperature, .keepAwake, .stash, .clipboard, .timer, .extensions])

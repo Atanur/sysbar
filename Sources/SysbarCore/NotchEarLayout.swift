@@ -31,7 +31,9 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
     public var visibilities: [NotchVisibility] {
         switch self {
         case .system, .stash, .clipboard, .timer: [.always, .whenOpen]
-        case .temperature, .keepAwake, .extensions: [.always, .activeOrOpen, .whenOpen]
+        case .temperature, .keepAwake: [.always, .activeOrOpen, .whenOpen]
+        // A place for the extensions only: when each shows is chosen on its own page.
+        case .extensions: [.always]
         case .dictation, .meetings: [.whileActive, .hidden]
         case .switcher, .commandBar, .arrange: [.always, .whenOpen, .hidden]
         }
@@ -43,7 +45,8 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
     public var defaultVisibility: NotchVisibility {
         switch self {
         case .system, .stash, .clipboard, .timer: .always
-        case .temperature, .keepAwake, .extensions: .activeOrOpen
+        case .temperature, .keepAwake: .activeOrOpen
+        case .extensions: .always
         case .dictation, .meetings: .whileActive
         case .switcher, .commandBar, .arrange: .hidden
         }

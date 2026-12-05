@@ -55,7 +55,7 @@ extension NotchItem {
         case .switcher: L("Opens the switcher")
         case .commandBar: L("Opens the Command Bar")
         case .arrange: L("Arranges the front window")
-        case .extensions: L("Shows what your extensions show beside the notch")
+        case .extensions: L("Where your extensions sit; each one's page in Settings says when it shows")
         }
     }
 }

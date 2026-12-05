@@ -801,7 +801,6 @@
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low.";
 "Shown readouts" = "Shown readouts";
 "Shows a picture of each window" = "Shows a picture of each window";
-"Shows what your extensions show beside the notch" = "Shows what your extensions show beside the notch";
 "Shows while a call is recorded or written down" = "Shows while a call is recorded or written down";
 "Shows while the Mac is hot or the fans are set by hand" = "Shows while the Mac is hot or the fans are set by hand";
 "Shows while the Mac is kept awake" = "Shows while the Mac is kept awake";
@@ -1056,6 +1055,7 @@
 "When you step away" = "When you step away";
 "Where Sysbar lives, language, startup, updates and reset" = "Where Sysbar lives, language, startup, updates and reset";
 "Where should Sysbar live?" = "Where should Sysbar live?";
+"Where your extensions sit; each one's page in Settings says when it shows" = "Where your extensions sit; each one's page in Settings says when it shows";
 "Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order";
 "Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel.";
 "While %@ is open" = "While %@ is open";
@@ -1063,6 +1063,7 @@
 "While an app is open" = "While an app is open";
 "While charging" = "While charging";
 "While dragging files" = "While dragging files";
+"While it shows something, and when open" = "While it shows something, and when open";
 "While on" = "While on";
 "While on, and when open" = "While on, and when open";
 "While you are away, the cursor moves a little, so apps see you as active." = "While you are away, the cursor moves a little, so apps see you as active.";

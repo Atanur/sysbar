@@ -1119,7 +1119,6 @@
 "All Extensions" = "すべての機能拡張";
 "No extension shows anything here yet" = "ここに表示している機能拡張はまだありません";
 "Nothing to show" = "表示するものはありません";
-"Shows what your extensions show beside the notch" = "機能拡張が表示する内容をノッチの横に表示します";
 "It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like." = "オフになり、設定ページが表示されなくなります。いつでも「機能拡張」でもう一度オンにできます。";
 "It is turned off, and what it kept on this Mac goes to the Trash:" = "オフになり、このMacに保存していたものはゴミ箱に移動します:";
 "A tab of its own" = "専用のタブ";
@@ -1134,3 +1133,5 @@
 "Version" = "バージョン";
 "What it adds" = "追加するもの";
 "What it asks for" = "要求するもの";
+"Where your extensions sit; each one's page in Settings says when it shows" = "機能拡張を置く場所です。いつ表示するかは、設定のそれぞれのページで決めます";
+"While it shows something, and when open" = "何か表示しているときと、開いたとき";

@@ -3,6 +3,11 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.13.1 — 2026-12-05
+
+- Each added extension chooses on its own page in Settings when it shows beside the notch: always, while it shows something and when the island is open, only when open, or never. The Extensions item in Settings › Notch now only says where they sit.
+- The tabs of the menu bar's panel are icons only, with their names as tooltips, so every tab fits.
+
 ## 0.13.0 — 2026-12-05
 
 - **Extensions**: Settings › Extensions lists every feature with icons for what it may access (Accessibility, the microphone, the screen, the clipboard, the internet and more), whether macOS allows it yet, and a switch. A feature that is off leaves the Settings sidebar and every menu, and **Remove** turns it off, undoes what it left (fans back to automatic, ⌘⇥ back to macOS) and moves what it kept to the Trash.

@@ -208,14 +208,11 @@ struct PopoverView: View {
 
     // MARK: Tabs
 
-    /// The tabs, with Settings at the end. Only the selected one keeps its word, and only while it
-    /// fits: with many tabs every one is an icon, the word their tooltip and spoken label.
+    /// The tabs, with Settings at the end: icons only, the word their tooltip and spoken label, so
+    /// any number of tabs fits.
     private var sectionBar: some View {
-        ViewThatFits(in: .horizontal) {
-            sectionRow(showsTitle: true)
-            sectionRow(showsTitle: false)
-        }
-        .motion(.snappy(duration: 0.22), value: model.section)
+        sectionRow(showsTitle: false)
+            .motion(.snappy(duration: 0.22), value: model.section)
     }
 
     private func sectionRow(showsTitle: Bool) -> some View {

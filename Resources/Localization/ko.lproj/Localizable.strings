@@ -1119,7 +1119,6 @@
 "All Extensions" = "모든 확장 프로그램";
 "No extension shows anything here yet" = "아직 여기에 표시하는 확장 프로그램이 없습니다";
 "Nothing to show" = "표시할 내용이 없습니다";
-"Shows what your extensions show beside the notch" = "확장 프로그램이 표시하는 내용을 노치 옆에 보여 줍니다";
 "It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like." = "꺼지고 설정 페이지가 사라집니다. 언제든지 확장 프로그램에서 다시 켤 수 있습니다.";
 "It is turned off, and what it kept on this Mac goes to the Trash:" = "꺼지고, 이 Mac에 보관하던 항목은 휴지통으로 이동합니다:";
 "A tab of its own" = "자체 탭";
@@ -1134,3 +1133,5 @@
 "Version" = "버전";
 "What it adds" = "추가하는 항목";
 "What it asks for" = "요청하는 항목";
+"Where your extensions sit; each one's page in Settings says when it shows" = "확장 프로그램이 놓이는 자리입니다. 언제 보일지는 설정의 각 페이지에서 정합니다";
+"While it shows something, and when open" = "무언가를 표시하는 동안, 그리고 열었을 때";

@@ -50,7 +50,16 @@ struct AddedExtensionPage: View {
                 SettingsRow(
                     symbol: "macbook", title: L("Beside the notch"),
                     subtitle: extensions.islands[id].map { [$0.text].filter { !$0.isEmpty }.joined() } ?? L("Nothing now")
-                ) { EmptyView() }
+                ) {
+                    Picker(L("Beside the notch"), selection: Binding(
+                        get: { extensions.islandVisibility(for: id) },
+                        set: { extensions.setIslandVisibility($0, for: id) }
+                    )) {
+                        ForEach(ExtensionManager.islandChoices, id: \.self) { Text($0.extensionTitle).tag($0) }
+                    }
+                    .labelsHidden()
+                    .fixedSize()
+                }
                 RowDivider()
                 SettingsRow(
                     symbol: "rectangle.on.rectangle", title: L("A tab of its own"),
@@ -95,5 +104,15 @@ struct AddedExtensionPage: View {
     private func reason(_ permission: ExtensionPermission, _ manifest: ExtensionManifest) -> String {
         let hosts = permission == .network ? manifest.hosts.joined(separator: ", ") : ""
         return [manifest.permissions[permission] ?? "", hosts].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+}
+
+extension NotchVisibility {
+    /// For an extension's item, whose "on" is having something to show.
+    var extensionTitle: String {
+        switch self {
+        case .activeOrOpen: L("While it shows something, and when open")
+        default: title
+        }
     }
 }
