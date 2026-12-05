@@ -1,0 +1,260 @@
+<!--
+title: Sysbar extensions: turn features on or off, or write your own in JavaScript
+description: Every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.
+path: /extensions/
+crumb: Extensions
+card: Turn each feature on or off, or write your own extension: a folder with a manifest and a JavaScript file.
+order: 32
+-->
+  <header class="hero">
+    <p class="eyebrow">Extensions</p>
+    <h1>Every feature is an extension. Write your own, too.</h1>
+    <p class="lead">Settings › Extensions lists everything Sysbar can do, what each part uses, and a switch for each. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>The Extensions page</h2>
+      <p>Open <strong>Settings › Extensions</strong> and every built-in feature is there: System, Fans, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings and Devices. Each row has a switch and a line saying what it does, and small icons for what it uses:</p>
+      <ul>
+        <li><strong>Accessibility</strong>, <strong>Screen Recording</strong>, <strong>Microphone</strong> and <strong>System audio</strong>, the macOS permissions;</li>
+        <li><strong>Automation</strong>, <strong>Local network</strong> and <strong>Helper</strong>, the small helper that sets fan speeds and keeps the Mac awake;</li>
+        <li><strong>Clipboard</strong>, <strong>Files</strong> and <strong>Internet</strong>.</li>
+      </ul>
+      <p>Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.</p>
+    </section>
+
+    <section>
+      <h2>Turn a feature on, off or remove it</h2>
+      <p>A feature that is <strong>off</strong> disappears from the Settings sidebar and from the menus, and it does no work. Turn it on again here whenever you like; its settings are kept.</p>
+      <p><strong>Remove</strong> goes further. Sysbar lists what it will do before it does it: the feature is turned off, what it kept on this Mac goes to the Trash, and what it took is given back. Fans go back to automatic, and <kbd>⌘</kbd><kbd>⇥</kbd> is given back to macOS when you remove the Switcher.</p>
+    </section>
+
+    <section>
+      <h2>Extensions anyone can write</h2>
+      <p>An extension is a folder with two files: <code>manifest.json</code>, which says who it is and what it asks for, and <code>main.js</code>, the JavaScript. It can add three things to Sysbar:</p>
+      <ul>
+        <li><strong>Command Bar commands.</strong> Lists of rows that open links, copy text or run functions.</li>
+        <li><strong>A small item beside the notch.</strong> An icon and up to 16 characters.</li>
+        <li><strong>A tab of its own</strong> in the panel and the island, with sections of rows that can show values and progress bars.</li>
+      </ul>
+      <p>Load a folder with <strong>Settings › Extensions › Load Folder…</strong>. Sysbar reloads it each time you save a file in it, and a log in the row's menu shows what it wrote and where it failed. Extensions you load are listed under <strong>Added</strong> and get a page in the Settings sidebar while they are on.</p>
+    </section>
+
+    <section>
+      <h2>What an extension can and cannot do</h2>
+      <p>An extension runs in JavaScriptCore, the engine Safari uses, inside Sysbar. It has no <code>window</code>, no <code>document</code> and no way to read files or start programs. It can only use what its manifest asks for and you allow:</p>
+      <ul>
+        <li><strong>network</strong>, only to the hosts it lists, redirects included;</li>
+        <li><strong>notifications</strong>;</li>
+        <li><strong>clipboard write</strong>, and <strong>clipboard read</strong>, which Settings shows in colour because it sees what you copy.</li>
+      </ul>
+      <p>It can never use the microphone, the screen, Accessibility, your files or run programs. Sysbar lists what an extension asks for, with its reasons, and asks before turning it on. An update that asks for more stays off until you allow it again.</p>
+      <p>All extensions share one JavaScript engine, so each extra one costs about 0.1 to 0.2 MB. One that shows nothing beside the notch goes to sleep after a minute idle.</p>
+    </section>
+
+    <section>
+      <h2>Try one in a minute</h2>
+      <ol>
+        <li>Download the <a href="https://github.com/Atanur/sysbar/tree/main/Extensions">Extensions folder</a> from GitHub, or only <code>Examples/hello</code>. For a clean start, copy the <a href="https://github.com/Atanur/sysbar/tree/main/Extensions/Template">Template</a> folder instead.</li>
+        <li>Turn on the Command Bar in <strong>Settings › Command Bar</strong>.</li>
+        <li>Open <strong>Settings › Extensions</strong> and click <strong>Load Folder…</strong>, then choose the folder.</li>
+        <li>Turn it on. Sysbar lists what it asks for and asks first.</li>
+        <li>Open the Command Bar with <kbd>⌥</kbd><kbd>Space</kbd> and type <code>count</code> or <code>hello</code>.</li>
+      </ol>
+      <p>Edit <code>main.js</code>, save, and the change is there at once. <strong>Show Log</strong> in the row's menu shows your <code>console.log</code> lines and errors with their line numbers.</p>
+    </section>
+
+    <section>
+      <h2>manifest.json</h2>
+<pre><code>{
+  "id": "dev.you.weather",
+  "name": "Weather",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Today's weather where you are.",
+  "author": "You",
+  "symbol": "cloud.sun",
+  "permissions": {
+    "network": "Fetches the forecast",
+    "notifications": "Tells you when rain is coming"
+  },
+  "network": ["api.open-meteo.com"]
+}</code></pre>
+      <table>
+        <thead><tr><th>Field</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>Lowercase letters, digits, dots and dashes, starting with a letter. It must stay the same between versions.</td></tr>
+          <tr><td><code>name</code></td><td>Up to 40 characters.</td></tr>
+          <tr><td><code>version</code></td><td>Any text, such as <code>1.2.0</code>.</td></tr>
+          <tr><td><code>apiVersion</code></td><td><code>1</code>. An extension written for a newer API is not loaded.</td></tr>
+          <tr><td><code>description</code></td><td>Up to 200 characters, shown in Settings.</td></tr>
+          <tr><td><code>symbol</code></td><td>An <a href="https://developer.apple.com/sf-symbols/">SF Symbol</a> name for its icon.</td></tr>
+          <tr><td><code>main</code></td><td>The script, if it is not <code>main.js</code>. It must sit beside the manifest.</td></tr>
+          <tr><td><code>permissions</code></td><td>What it asks for, each with the reason shown before it is turned on.</td></tr>
+          <tr><td><code>network</code></td><td>The hosts <code>sysbar.fetch</code> may reach: <code>api.example.com</code>, or <code>*.example.com</code> for its subdomains.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Permissions</h2>
+      <table>
+        <thead><tr><th>Permission</th><th>Lets it</th></tr></thead>
+        <tbody>
+          <tr><td><code>network</code></td><td>Make requests with <code>sysbar.fetch</code> to the hosts in <code>network</code>, and nowhere else, redirects included.</td></tr>
+          <tr><td><code>notifications</code></td><td>Show a notification with <code>sysbar.notify</code>.</td></tr>
+          <tr><td><code>clipboardWrite</code></td><td>Put text on the clipboard with <code>sysbar.clipboard.writeText</code>.</td></tr>
+          <tr><td><code>clipboardRead</code></td><td>Read the clipboard with <code>sysbar.clipboard.readText</code>. Settings shows this one in colour, as it sees what you copy.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>main.js: commands</h2>
+      <p>Call <code>sysbar.register</code> once with the commands you add. Calling it again replaces them.</p>
+<pre><code>sysbar.register({
+  commands: [
+    {
+      id: "today",
+      title: "Weather Today",
+      symbol: "cloud.sun",
+      keywords: ["forecast"],
+      async run() {
+        const response = await sysbar.fetch("https://api.open-meteo.com/v1/forecast?latitude=41&amp;longitude=29&amp;current=temperature_2m");
+        const data = await response.json();
+        return { rows: [{ title: `${data.current.temperature_2m} °C`, subtitle: "Istanbul", copy: String(data.current.temperature_2m) }] };
+      },
+    },
+  ],
+});</code></pre>
+      <p>A command has a <code>title</code> and a <code>run</code> function, and may have an <code>id</code> (keep it the same between versions, so the Command Bar remembers how often you use it), a <code>subtitle</code>, a <code>symbol</code> and <code>keywords</code> that find it. <code>run</code> may be <code>async</code>. Up to 50 commands.</p>
+      <h3>What run returns</h3>
+      <ul>
+        <li><strong>nothing</strong>: the bar closes;</li>
+        <li><code>{ rows: [...] }</code>: the bar shows a list;</li>
+        <li><code>{ open: url }</code>: opens an http, https or mailto address;</li>
+        <li><code>{ copy: text }</code>: puts text on the clipboard.</li>
+      </ul>
+      <h3>Rows</h3>
+      <p>A row has a <code>title</code> and may have a <code>subtitle</code> and a <code>symbol</code>. Choosing it does the first of these it has: <code>open</code> an address, <code>copy</code> text, or <code>run</code> a function that returns more rows. On a tab, a row can also show a <code>value</code> at its end and a <code>progress</code> bar from 0 to 1. Up to 500 rows in a list.</p>
+    </section>
+
+    <section>
+      <h2>Beside the notch</h2>
+<pre><code>sysbar.island.set({ symbol: "cloud.sun", text: "18°" });   // up to 16 characters
+sysbar.island.clear();</code></pre>
+      <p>Everything the extensions show sits together in one item of the island, which you can place and hide in Settings › Notch like the others. Updates faster than once a second are merged.</p>
+    </section>
+
+    <section>
+      <h2>A tab of its own</h2>
+<pre><code>sysbar.register({
+  commands: [/* … */],
+  async panel() {
+    return {
+      sections: [
+        { title: "Today", rows: [
+          { title: "Rain", symbol: "cloud.rain", value: "40%", progress: 0.4 },
+          { title: "Open the forecast", symbol: "safari", open: "https://example.com" },
+        ] },
+      ],
+    };
+  },
+});</code></pre>
+      <p><code>panel</code> is asked again each time the tab opens, every 30 seconds while it stays open, and after a row with <code>run</code> is chosen. It returns <code>{ sections: [...] }</code> or just <code>{ rows: [...] }</code>.</p>
+    </section>
+
+    <section>
+      <h2>The rest of the API</h2>
+      <table>
+        <thead><tr><th>Call</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>sysbar.fetch(url, options)</code></td><td>Makes a request, with <code>method</code>, <code>headers</code> and <code>body</code> as options. The response has <code>status</code>, <code>ok</code>, <code>headers</code> (names in lowercase), <code>text()</code> and <code>json()</code>. Needs <code>network</code>.</td></tr>
+          <tr><td><code>sysbar.storage</code></td><td><code>get(key)</code>, <code>set(key, value)</code> and <code>remove(key)</code>: the extension's own values, kept as JSON on this Mac.</td></tr>
+          <tr><td><code>sysbar.notify(title, body)</code></td><td>Shows a notification. Needs <code>notifications</code>.</td></tr>
+          <tr><td><code>sysbar.open(url)</code></td><td>Opens an http, https or mailto address.</td></tr>
+          <tr><td><code>sysbar.clipboard</code></td><td><code>writeText(text)</code> needs <code>clipboardWrite</code>; <code>readText()</code> needs <code>clipboardRead</code>.</td></tr>
+          <tr><td><code>console</code></td><td><code>log</code>, <code>info</code>, <code>warn</code> and <code>error</code>, shown in the log.</td></tr>
+          <tr><td>Timers</td><td><code>setTimeout</code>, <code>clearTimeout</code>, <code>setInterval</code> (at most once a second) and <code>clearInterval</code>.</td></tr>
+        </tbody>
+      </table>
+      <p>Modern JavaScript works: <code>async</code> and <code>await</code>, classes, <code>Promise</code>, <code>JSON</code>, <code>Math</code>, <code>Date</code> and <code>Intl</code>. Browser APIs such as <code>fetch</code>, <code>URL</code> and <code>TextEncoder</code> are not there; use <code>sysbar.fetch</code>. Put everything in the one script, or bundle it into one with a tool such as esbuild.</p>
+    </section>
+
+    <section>
+      <h2>A complete small example</h2>
+      <p>A rain check: the temperature beside the notch, a row on the extension's tab, a Command Bar command, and a notification when it starts to rain. Save the manifest above as <code>manifest.json</code> and this as <code>main.js</code>.</p>
+<pre><code>const FORECAST = "https://api.open-meteo.com/v1/forecast?latitude=41&amp;longitude=29&amp;current=temperature_2m,precipitation";
+
+async function check() {
+  const response = await sysbar.fetch(FORECAST);
+  if (!response.ok) return console.warn("forecast failed", response.status);
+  const { current } = await response.json();
+  const raining = current.precipitation &gt; 0;
+  if (raining &amp;&amp; !sysbar.storage.get("raining")) sysbar.notify("Rain", "It has started to rain.");
+  sysbar.storage.set("raining", raining);
+  sysbar.storage.set("now", { temperature: current.temperature_2m, rain: current.precipitation });
+  sysbar.island.set({ symbol: raining ? "cloud.rain" : "cloud.sun", text: `${Math.round(current.temperature_2m)}°` });
+}
+
+sysbar.register({
+  commands: [
+    { id: "check", title: "Check the Weather", symbol: "cloud.sun", async run() { await check(); } },
+  ],
+  panel() {
+    const now = sysbar.storage.get("now");
+    if (!now) return { rows: [{ title: "Checking…", symbol: "clock" }] };
+    return { sections: [{ title: "Istanbul", rows: [
+      { title: "Temperature", symbol: "thermometer", value: `${now.temperature} °C` },
+      { title: "Rain", symbol: "cloud.rain", value: `${now.rain} mm`, progress: Math.min(now.rain / 5, 1) },
+    ] }] };
+  },
+});
+
+check();
+setInterval(check, 15 * 60 * 1000);</code></pre>
+    </section>
+
+    <section>
+      <h2>Limits</h2>
+      <ul>
+        <li><code>main.js</code> up to 2 MB; storage up to 1 MB; responses up to 5 MB; requests time out after 20 seconds.</li>
+        <li>Up to 50 commands, 500 rows per list and 100 timers at once.</li>
+        <li>The island text is up to 16 characters; updates faster than once a second are merged, and <code>setInterval</code> runs at most once a second.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Debugging</h2>
+      <p><strong>Show Log</strong> in the extension's row menu shows what it wrote with <code>console.log</code>, and its errors with their line numbers. <strong>Reload</strong> in the same menu runs it again. The same lines go to the macOS Console app, in the category <code>extensions</code>. If a row says the extension is not running, it has failed to load; the log may say why.</p>
+    </section>
+
+    <section>
+      <h2>Installing an extension</h2>
+      <p>Copy its folder into <code>~/Library/Application Support/Sysbar/Extensions/</code>. <strong>Open Extensions Folder</strong> in Settings › Extensions opens it. Extensions there are installed for good; folders loaded with Load Folder… are for development, and removing one only makes Sysbar stop loading it, without touching the folder. A place to publish extensions, so that others can install them from inside Sysbar, is planned and not available yet.</p>
+      <p>The author guide, the types and the examples are on GitHub:</p>
+      <ul>
+        <li><a href="https://github.com/Atanur/sysbar/blob/main/Extensions/README.md">Extensions/README.md</a>, the author guide;</li>
+        <li><a href="https://github.com/Atanur/sysbar/blob/main/Extensions/sysbar.d.ts">sysbar.d.ts</a>, the API types, for completion in your editor;</li>
+        <li><a href="https://github.com/Atanur/sysbar/tree/main/Extensions/Examples">Examples</a>: <code>hello</code> and <code>hacker-news</code>;</li>
+        <li><a href="https://github.com/Atanur/sysbar/tree/main/Extensions/Template">Template</a>, a starter folder.</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Do I need an Apple developer account to write a Sysbar extension?</summary>
+        <div><p>No. An extension is a folder with a manifest and a JavaScript file. There is nothing to sign, no Xcode and no build step. Load the folder from Settings › Extensions and it runs.</p></div></details>
+      <details class="q"><summary>Can an extension read my microphone or screen?</summary>
+        <div><p>No. An extension can ask only for network access to hosts it lists, notifications, and the clipboard. It cannot use the microphone, the screen, Accessibility or your files, and it cannot run programs. Sysbar shows what it asks for and asks before turning it on.</p></div></details>
+      <details class="q"><summary>Does an extension slow down Sysbar?</summary>
+        <div><p>Very little. All extensions share one JavaScript engine, and each extra one costs about 0.1 to 0.2 MB. One that shows nothing beside the notch sleeps after a minute idle.</p></div></details>
+      <details class="q"><summary>Can I write an extension in TypeScript?</summary>
+        <div><p>Yes. Sysbar runs one JavaScript file, so compile or bundle your TypeScript into a single <code>main.js</code>. The types are in <code>sysbar.d.ts</code>.</p></div></details>
+      <details class="q"><summary>What happens when I remove a built-in feature?</summary>
+        <div><p>Sysbar lists what it will do first. The feature is turned off, what it kept on this Mac goes to the Trash, and what it took is given back: fans return to automatic, and <kbd>⌘</kbd><kbd>⇥</kbd> goes back to macOS.</p></div></details>
+      <details class="q"><summary>Can I install extensions other people wrote?</summary>
+        <div><p>You can copy an extension's folder into <code>~/Library/Application Support/Sysbar/Extensions/</code>. A place to publish and install extensions from inside Sysbar is planned, but not available yet.</p></div></details>
+    </section>
+  </div>

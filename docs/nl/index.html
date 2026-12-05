@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/nl/">
@@ -156,7 +156,7 @@
       <p>Kleur verschijnt alleen als het iets betekent. De kaarten zijn zwart, wit en grijs; naarmate de belasting stijgt, wordt de grafiek amber, oranje en rood; lading die de batterij in gaat is groen.</p>
 
       <h3>Kleine hulpmiddelen</h3>
-      <p>Alle hulpmiddelen zijn optioneel; je zet ze een voor een aan of uit via Instellingen › Functies. Bergplaats, Klembordgeschiedenis, Timers, Wisselaar, Schikken, Dicteren en Vergaderingen staan standaard uit.</p>
+      <p>Alle hulpmiddelen zijn optioneel; je zet ze een voor een aan of uit via Instellingen › Extensies. Bergplaats, Klembordgeschiedenis, Timers, Wisselaar, Schikken, Dicteren en Vergaderingen staan standaard uit.</p>
       <ul>
         <li><strong>Bergplaats.</strong> Verzamel bestanden, tekst en links in bergplaatsen waarvan je zelf de naam kiest (bijvoorbeeld Werk of School). Je sleept bestanden naar de notch en laat ze op een bergplaats vallen, en sleept ze later weer naar buiten. Bestanden worden niet gekopieerd: met een bladwijzer wordt onthouden waar ze staan, dus je vindt ze ook terug als je ze in de Finder verplaatst of hernoemt. De bergplaats Hoofd is er altijd.</li>
         <li><strong>Klembordgeschiedenis.</strong> Wat je kopieert (tekst, links, opgemaakte tekst, afbeeldingen en bestanden) wordt bewaard, de nieuwste bovenaan. Je kunt erin zoeken en op soort filteren. Een toetscombinatie naar keuze opent een paneel naast de aanwijzer: typ om te zoeken, kies de soort met ⌘1 tot en met ⌘5 en druk op Return om terug te kopiëren. Wat wachtwoordbeheerders als verborgen markeren, wordt nooit bewaard.</li>
@@ -168,6 +168,10 @@
         <li><strong>Dicteren.</strong> Houd fn⇧ ingedrukt en spreek; als je loslaat, worden de woorden getypt in het tekstveld waarin je zit (of blijven ze op het klembord staan als er geen tekstveld actief is). Terwijl het luistert, verschijnt er een rode microfoon naast de notch. Spraak wordt op deze Mac omgezet in tekst met Whisper-modellen (Whisper Small, Large v3 Turbo of Large v3), die je één keer in Instellingen downloadt en die elk zijn beoordeeld op nauwkeurigheid en snelheid in de taal die je spreekt; niets van wat je zegt verlaat de Mac. De sneltoets kun je wijzigen, ingedrukt houden of één keer drukken om te beginnen en nog eens om te stoppen; met Escape gooi je een opname weg. Toestemming voor Microfoon is nodig, en om in andere apps te typen ook die voor Toegankelijkheid.</li>
         <li><strong>Vergaderingen.</strong> Als er een gesprek begint in Zoom, Microsoft Teams, Google Meet (in een browser), FaceTime, Slack, Webex en andere, vraagt Sysbar vanaf de notch of het moet opnemen. Zeg je ja, dan neemt het je microfoon en het geluid van de Mac apart op, zodat het transcript weet wat jij zei en wat de anderen zeiden. Terwijl het opneemt, brandt er een rood lampje naast de notch; een klik erop stopt de opname. Als het gesprek afgelopen is, wordt het op deze Mac uitgeschreven met het Dicteren-model, als transcript met tijden en sprekers (Ik / Anderen), opgeslagen als Markdown-bestand; de audio wordt daarna verwijderd, tenzij je kiest die te bewaren. Niets verlaat de Mac. Toestemming voor Microfoon en Systeemaudio-opname is nodig (macOS 14.2 of nieuwer voor de kant van de anderen). Opnemen kan de toestemming van iedereen vereisen.</li>
       </ul>
+
+      <h3>Extensies</h3>
+      <p>Instellingen › Extensies toont al deze hulpmiddelen, met pictogrammen voor wat elk gebruikt (Toegankelijkheid, Microfoon, netwerk…) en een schakelaar. Een hulpmiddel dat uit staat verdwijnt uit Instellingen en de menu’s. Verwijder je het, dan gaan de gegevens naar de prullenmand en krijg je terug wat het had overgenomen: de ventilatoren gaan weer op automatisch en ⌘⇥ is weer van macOS.</p>
+      <p>Je kunt ook je eigen extensie schrijven: een map met een manifest.json en een main.js in JavaScript. Je hebt geen Apple-account, Xcode of buildstap nodig; je laadt de map via Instellingen › Extensies › Map laden… en hij wordt opnieuw geladen zodra je opslaat. Een extensie kan opdrachten aan de Opdrachtbalk toevoegen, een klein onderdeel naast de notch en een eigen tabblad in het paneel. Ze kan alleen doen wat haar manifest vraagt en jij toestaat: netwerk alleen naar de hosts die ze noemt, meldingen, klembord; nooit microfoon, scherm, Toegankelijkheid, bestanden of programma’s. Sysbar vraagt het voordat het er een aanzet. Een plek om extensies vanuit Sysbar te delen en te installeren staat gepland, maar bestaat nog niet. Zie de <a href="/extensions/">gids over extensies</a>, in het Engels.</p>
 
       <h3>Externe apparaten: je servers, via SSH</h3>
       <p>Voeg via Instellingen › Apparaten een Linux-server of een andere Mac toe; die krijgt een eigen tabblad naast Deze Mac. Je ziet CPU, geheugen, gemiddelde belasting, netwerk, schijf en, als die er is, de NVIDIA-GPU, plus de drukste processen. Voor elke meting wordt via <code>ssh</code> een klein, alleen-lezen script verstuurd; op de server wordt niets geïnstalleerd. Sysbar gebruikt je eigen ssh-sleutels of ssh-agent, vraagt nooit om een wachtwoord en slaat er geen op, en accepteert niet uit zichzelf een onbekende hostsleutel.</p>
@@ -245,6 +249,7 @@
           <li><a href="/dictation/">Dictation</a></li>
           <li><a href="/meetings/">Meetings</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
         </ul>
       </div>
       <div>

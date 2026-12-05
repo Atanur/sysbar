@@ -3,6 +3,13 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.13.0 — 2026-12-05
+
+- **Extensions**: Settings › Extensions lists every feature with icons for what it may access (Accessibility, the microphone, the screen, the clipboard, the internet and more), whether macOS allows it yet, and a switch. A feature that is off leaves the Settings sidebar and every menu, and **Remove** turns it off, undoes what it left (fans back to automatic, ⌘⇥ back to macOS) and moves what it kept to the Trash.
+- Write your own extensions in JavaScript, with no Apple account and nothing to build: a folder with a `manifest.json` and a `main.js`, loaded with **Load Folder…** and reloaded each time you save. An extension can add commands to the Command Bar, an item beside the notch and a tab of its own, and can only do what its manifest asks for and you allow. The guide is at sysbar.atanur.dev/extensions.
+- Each added extension gets its own page in Settings, with what it asks for, what it adds and its log. One that shows nothing beside the notch sleeps after a minute without use.
+- With many tabs, the panel's tab bar shows only their icons, so none is cut off.
+
 ## 0.12.2 — 2026-12-05
 
 - The Command Bar's quick keys (its modifiers with 1 to 5) now open their apps only while the bar is open. Before, they were global and opened those apps from anywhere, taking ⌘1 and friends from every other app.

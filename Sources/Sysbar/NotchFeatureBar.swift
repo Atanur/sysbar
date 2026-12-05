@@ -12,6 +12,8 @@ struct NotchFeature: Equatable {
         /// What the fans do and how hard, and the heat warning's level while it warns.
         case fans(state: FanState, load: Double, heat: LoadLevel?)
         case keepAwake(isActive: Bool)
+        /// What one extension shows beside the notch; nil while it shows nothing there.
+        case extensionValue(ExtensionIslandValue?)
     }
 
     let section: PopoverSection
@@ -26,6 +28,7 @@ struct NotchFeature: Equatable {
         switch kind {
         case let .fans(state, _, heat): heat != nil || state == .manual
         case .keepAwake(let isActive): isActive
+        case .extensionValue(let value): value != nil
         case .stash, .clipboard, .timer: false
         }
     }
@@ -41,6 +44,7 @@ extension PopoverSection {
         case .stash: .stash
         case .clipboard: .clipboard
         case .timer: .timer
+        case .extensionTab: .extensions
         }
     }
 }
@@ -55,14 +59,14 @@ extension NotchItem {
         case .stash: .stash
         case .clipboard: .clipboard
         case .timer: .timer
-        case .dictation, .meetings, .switcher, .commandBar, .arrange: nil
+        case .extensions, .dictation, .meetings, .switcher, .commandBar, .arrange: nil
         }
     }
 
     /// The feature's page in Settings, for the item's name and icon in the ears' settings.
     var page: SettingsPage? {
         switch self {
-        case .system, .stash, .clipboard, .timer: nil
+        case .system, .stash, .clipboard, .timer, .extensions: nil
         case .temperature: .fans
         case .keepAwake: .keepAwake
         case .dictation: .dictation
@@ -73,8 +77,8 @@ extension NotchItem {
         }
     }
 
-    @MainActor var title: String { page?.title ?? section?.title ?? "" }
-    @MainActor var symbol: String { page?.symbol ?? section?.symbol ?? "circle" }
+    @MainActor var title: String { self == .extensions ? L("Extensions") : page?.title ?? section?.title ?? "" }
+    @MainActor var symbol: String { self == .extensions ? "puzzlepiece.extension" : page?.symbol ?? section?.symbol ?? "circle" }
 }
 
 /// Dictation's glyph: a red microphone whose halo follows the voice while recording, and a waveform
@@ -202,7 +206,10 @@ struct NotchItemView: View {
     let style: NotchItemStyle
 
     private var side: CGFloat { NotchGeometry.featureIconSide(scale: style.scale) }
-    private var section: PopoverSection { style.item?.section ?? .system }
+    private var section: PopoverSection {
+        if case .extensionItem(let id) = style.slot { return .extensionTab(id) }
+        return style.item?.section ?? .system
+    }
     private var feature: NotchFeature? { model.features.first { $0.section == section } }
     private var statusInfo: NotchStatusInfo? {
         guard case .status(let status) = style.slot else { return nil }
@@ -286,6 +293,10 @@ struct NotchItemView: View {
             TimerRingsView(timers: timers, side: side, monochrome: style.monochrome)
                 .frame(width: TimerRings.width(count: count, side: side), height: side)
                 .contentShape(Capsule())
+        } else if case .extensionValue(let value)? = feature?.kind, let value {
+            ExtensionIslandStrip(values: [value], side: side)
+                .frame(width: ExtensionIslandStrip.width([value], side: side), height: side)
+                .contentShape(Capsule())
         } else {
             icon
                 .frame(width: side, height: side)
@@ -321,4 +332,60 @@ struct NotchItemView: View {
 /// Takes the click that brings the island forward, as the panel does not become active.
 final class FirstMouseHostingView<Content: View>: NSHostingView<Content> {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+}
+
+/// What the extensions show beside the notch: each one's icon and its few characters, side by side.
+/// Its width is measured the same way it is drawn, so the island makes room for exactly it.
+struct ExtensionIslandStrip: View {
+    let values: [ExtensionIslandValue]
+    let side: CGFloat
+
+    private static let gap: CGFloat = 6
+    private static let iconText: CGFloat = 3
+
+    private static func font(_ side: CGFloat) -> NSFont {
+        NSFont.monospacedDigitSystemFont(ofSize: (side * 0.5).rounded(), weight: .medium)
+    }
+
+    private static func textWidth(_ text: String, side: CGFloat) -> CGFloat {
+        guard !text.isEmpty else { return 0 }
+        return ceil((text as NSString).size(withAttributes: [.font: font(side)]).width)
+    }
+
+    private static func iconWidth(_ value: ExtensionIslandValue, side: CGFloat) -> CGFloat {
+        value.symbol == nil ? 0 : (side * 0.8).rounded()
+    }
+
+    private static func itemWidth(_ value: ExtensionIslandValue, side: CGFloat) -> CGFloat {
+        let icon = iconWidth(value, side: side)
+        let text = textWidth(value.text, side: side)
+        return icon + text + (icon > 0 && text > 0 ? iconText : 0)
+    }
+
+    static func width(_ values: [ExtensionIslandValue], side: CGFloat) -> CGFloat {
+        let items = values.map { itemWidth($0, side: side) }
+        return max(items.reduce(0, +) + gap * CGFloat(max(items.count - 1, 0)) + side * 0.3, side)
+    }
+
+    var body: some View {
+        HStack(spacing: Self.gap) {
+            ForEach(Array(values.enumerated()), id: \.offset) { _, value in
+                HStack(spacing: Self.iconText) {
+                    if let symbol = value.symbol {
+                        Image(systemName: symbol)
+                            .font(.system(size: (side * 0.55).rounded()))
+                            .frame(width: Self.iconWidth(value, side: side))
+                    }
+                    if !value.text.isEmpty {
+                        Text(value.text)
+                            .font(Font(Self.font(side)))
+                            .lineLimit(1)
+                            .fixedSize()
+                            .frame(width: Self.textWidth(value.text, side: side))
+                    }
+                }
+            }
+        }
+        .foregroundStyle(.primary)
+    }
 }

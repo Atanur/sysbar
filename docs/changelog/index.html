@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://sysbar.atanur.dev/changelog/">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/changelog/">
@@ -89,6 +89,7 @@
     <p class="lead">Every release of Sysbar, newest first, in plain words. The app offers each one as it comes out, and installs it only when it is signed by the same developer.</p>
   </header>
   <div class="rel">
+    <article id="v0.13.0"><h2>0.13.0 <time datetime="2026-12-05">Dec 5, 2026</time></h2><ul><li><b>Extensions</b>: Settings › Extensions lists every feature with icons for what it may access (Accessibility, the microphone, the screen, the clipboard, the internet and more), whether macOS allows it yet, and a switch. A feature that is off leaves the Settings sidebar and every menu, and <b>Remove</b> turns it off, undoes what it left (fans back to automatic, ⌘⇥ back to macOS) and moves what it kept to the Trash.</li><li>Write your own extensions in JavaScript, with no Apple account and nothing to build: a folder with a <code>manifest.json</code> and a <code>main.js</code>, loaded with <b>Load Folder…</b> and reloaded each time you save. An extension can add commands to the Command Bar, an item beside the notch and a tab of its own, and can only do what its manifest asks for and you allow. The guide is at sysbar.atanur.dev/extensions.</li><li>Each added extension gets its own page in Settings, with what it asks for, what it adds and its log. One that shows nothing beside the notch sleeps after a minute without use.</li><li>With many tabs, the panel&#x27;s tab bar shows only their icons, so none is cut off.</li></ul></article>
     <article id="v0.12.2"><h2>0.12.2 <time datetime="2026-12-05">Dec 5, 2026</time></h2><ul><li>The Command Bar&#x27;s quick keys (its modifiers with 1 to 5) now open their apps only while the bar is open. Before, they were global and opened those apps from anywhere, taking ⌘1 and friends from every other app.</li></ul></article>
     <article id="v0.12.1"><h2>0.12.1 <time datetime="2026-12-05">Dec 5, 2026</time></h2><ul><li>The open island marks its tab by fading the other items beside the notch, instead of a grey backdrop behind the selected one. The Switcher, Command Bar and Arrange buttons fade with them; a recording&#x27;s glyph keeps its colours.</li></ul></article>
     <article id="v0.12.0"><h2>0.12.0 <time datetime="2026-12-05">Dec 5, 2026</time></h2><ul><li><b>Fans</b> and <b>Keep awake</b> are tabs of their own now, in the menu bar&#x27;s panel and under the notch. Fans shows the warmest part on a gauge with what is warming the Mac and why, each part&#x27;s temperature, a graph of the last minutes, and every fan turning at its own pace, with Quiet, Balanced and Full steps when you set them by hand. Keep awake shows how long is left on a ring, with a tile for each way to keep the Mac awake.</li><li>Every feature now has a place on the island you can choose in Settings › Notch: which side of the notch, in what order, and when it shows. The fans and keep awake can show always, while they are on, or only when the island is open; Dictation and Meetings while they record, or never.</li><li>The Switcher, the Command Bar and Arrange can have a button on the island too: it opens the switcher, the Command Bar, or a menu that places the front window.</li></ul></article>
@@ -167,6 +168,7 @@
           <li><a href="/dictation/">Dictation</a></li>
           <li><a href="/meetings/">Meetings</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
         </ul>
       </div>
       <div>

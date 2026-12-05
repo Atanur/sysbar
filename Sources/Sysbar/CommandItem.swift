@@ -6,7 +6,7 @@ enum CommandSection: Equatable {
     /// What the typed text itself makes: a sum, a conversion, a time.
     case results
     case recent
-    case apps, commands, snippets, files, web, emoji
+    case apps, commands, extensions, snippets, files, web, emoji
 
     var title: String {
         switch self {
@@ -14,6 +14,7 @@ enum CommandSection: Equatable {
         case .recent: L("Recent")
         case .apps: L("Applications")
         case .commands: L("Commands")
+        case .extensions: L("Extensions")
         case .snippets: L("Snippets")
         case .files: L("Files")
         case .web: L("Web")

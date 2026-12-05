@@ -1,0 +1,13 @@
+{
+  "id": "dev.sysbar.hacker-news",
+  "name": "Hacker News",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "The top stories on Hacker News; Return opens one.",
+  "author": "Sysbar",
+  "symbol": "newspaper",
+  "permissions": {
+    "network": "Reads the top stories"
+  },
+  "network": ["hacker-news.firebaseio.com"]
+}

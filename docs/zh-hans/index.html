@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/zh-hans/">
@@ -156,7 +156,7 @@
       <p>只有在颜色有意义时才会用到颜色。卡片是黑、白、灰三色；负载升高时，图表依次变为琥珀色、橙色和红色；充入电池的电量显示为绿色。</p>
 
       <h3>小工具</h3>
-      <p>这些工具都是可选的，可以在“设置 › 功能”中逐个开启或关闭。暂存箱、剪贴板历史记录、计时器、切换器、排列、听写和会议默认是关闭的。</p>
+      <p>这些工具都是可选的，可以在“设置 › 扩展”中逐个开启或关闭。暂存箱、剪贴板历史记录、计时器、切换器、排列、听写和会议默认是关闭的。</p>
       <ul>
         <li><strong>暂存箱。</strong>用你起的名字（比如“工作”“学校”）分组存放文件、文本和链接。把文件拖到刘海处，放到某个暂存箱上；要取出时再拖出来即可。文件不会被拷贝，而是以书签的方式记住，所以在访达中移动或改名后仍能找到。“主暂存箱”始终存在。</li>
         <li><strong>剪贴板历史记录。</strong>你拷贝的内容（文本、链接、富文本、图片和文件）按从新到旧的顺序保存。可以搜索，也可以按类型筛选。你设定的快捷键会在指针旁打开一个面板：输入即可搜索，用 ⌘1 到 ⌘5 选择类型，按 Return 键就能拷贝回去。密码管理器标记为隐藏的拷贝内容从不保存。</li>
@@ -168,6 +168,10 @@
         <li><strong>听写.</strong> 按住 fn⇧ 说话；松开后，文字会输入到你所在的文本框（如果没有聚焦的文本框，则留在剪贴板里）。聆听时，刘海旁会显示一个红色麦克风。语音由 Whisper 模型（Whisper Small、Large v3 Turbo 或 Large v3）在这台 Mac 上转成文字；模型只需在“设置”里下载一次，并按你所说的语言分别标出准确度和速度。你说的任何内容都不会离开这台 Mac。快捷键可以修改，可以按住，也可以按一下开始、再按一下结束；按 Escape 会丢弃这段录音。需要“麦克风”权限；要输入到其他 App，还需要“辅助功能”权限。</li>
         <li><strong>会议.</strong> 当 Zoom、Microsoft Teams、Google Meet（在浏览器中）、FaceTime、Slack、Webex 等发起通话时，Sysbar 会从刘海处询问是否录音。选择录音后，它会分别录下你的麦克风和 Mac 的声音，因此文字记录能分清哪些是你说的、哪些是别人说的。录音时，刘海旁会亮起一盏红灯，点按即可停止。通话结束后，会用听写模型在这台 Mac 上转成文字，生成带时间和说话人（我 / 其他人）的记录，保存为 Markdown 文件；除非你选择保留，音频随后会被删除。任何内容都不会离开这台 Mac。需要“麦克风”和“系统音频录制”权限（对方一侧的声音需要 macOS 14.2 或更高版本）。录音可能需要征得所有人的同意。</li>
       </ul>
+
+      <h3>扩展</h3>
+      <p>“设置 › 扩展”列出了所有这些工具，每个工具都有标明其用途的图标（辅助功能、麦克风、网络等）和一个开关。关闭的工具会从设置和菜单中消失。移除时，它的数据会进入废纸篓，它拿走的东西会还回去：风扇恢复自动，⌘⇥ 交还给 macOS。</p>
+      <p>你也可以自己写扩展：一个文件夹，里面有 manifest.json 和用 JavaScript 写的 main.js。不需要 Apple 账户、Xcode 或构建步骤；用“设置 › 扩展 › 载入文件夹…”载入，保存文件后会自动重新载入。扩展可以向命令栏添加命令，在刘海旁添加一个小项目，并在面板里添加自己的标签页。它只能做它在清单中提出且你允许的事：只能访问它列出的主机的网络、通知、剪贴板；绝不能使用麦克风、屏幕、辅助功能、文件或程序。Sysbar 在开启扩展之前会先询问。在 Sysbar 中分享和安装扩展的地方正在计划中，目前还没有。详见英文的<a href="/extensions/">扩展指南</a>。</p>
 
       <h3>远程设备：通过 SSH 查看服务器</h3>
       <p>在“设置 › 设备”中添加一台 Linux 服务器或另一台 Mac，它会在“此 Mac”旁边获得自己的标签页。它显示 CPU、内存、平均负载、网络、磁盘，以及（如果有）NVIDIA GPU，还有最忙的进程。每次采样都通过 <code>ssh</code> 发送一个小型的只读脚本，服务器上不会安装任何东西。Sysbar 使用你自己的 ssh 密钥或 ssh-agent，不会索要也不会保存密码，也不会自动接受未知的主机密钥。</p>
@@ -245,6 +249,7 @@
           <li><a href="/dictation/">Dictation</a></li>
           <li><a href="/meetings/">Meetings</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
         </ul>
       </div>
       <div>

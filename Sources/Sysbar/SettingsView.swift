@@ -25,6 +25,8 @@ extension SettingsPage {
         case .dictation: L("Dictation")
         case .meetings: L("Meetings")
         case .general: L("General")
+        case .extensions: L("All Extensions")
+        case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.name ?? id
         case .about: L("About")
         }
     }
@@ -37,8 +39,8 @@ extension SettingsPage {
         case .menuBarAppearance: L("How the menu bar readout looks")
         case .notch: L("The island at the top of the screen: displays, background, ears and icons")
         case .panel: L("How the cards and the busiest apps are laid out in the panel")
-        case .fans: L("Temperature readings and fan control, from the System page")
-        case .keepAwake: L("Keeps the Mac from sleeping, from the System page")
+        case .fans: L("Temperature readings and fan control, in their own tab")
+        case .keepAwake: L("Keeps the Mac from sleeping, in its own tab")
         case .shelf: L("Keeps files and copies close at hand")
         case .clipboard: L("Keeps what you copy, on this Mac only")
         case .timer: L("Focus rounds, countdowns and a stopwatch, in their own tab")
@@ -48,6 +50,8 @@ extension SettingsPage {
         case .dictation: L("Speak, and the words are typed where you are")
         case .meetings: L("Record calls and write them down on this Mac")
         case .general: L("Where Sysbar lives, language, startup, updates and reset")
+        case .extensions: L("Every feature, what it uses, and whether it is on")
+        case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.description ?? ""
         case .about: L("What's new, help, privacy and data sources")
         }
     }
@@ -72,6 +76,8 @@ extension SettingsPage {
         case .dictation: "mic"
         case .meetings: "person.2.wave.2"
         case .general: "gearshape"
+        case .extensions: "puzzlepiece.extension"
+        case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.symbol ?? "puzzlepiece.extension"
         case .about: "info.circle"
         }
     }
@@ -81,7 +87,7 @@ extension SettingsSection {
     /// The header's title; empty for a section without a header.
     var title: String {
         switch self {
-        case .features: L("Features")
+        case .features: L("Extensions")
         case .devices: L("Devices")
         case .app, .display: ""
         }
@@ -118,6 +124,7 @@ struct SettingsView: View {
     let shelf: ShelfController
     let clipboard: ClipboardController
     @ObservedObject var navigation: SettingsNavigation
+    @ObservedObject private var extensions = ExtensionManager.shared
     @StateObject private var statuses = DeviceStatusStore()
     /// A new device in the editor, before it is saved.
     @State private var adding: RemoteDevice?
@@ -129,7 +136,19 @@ struct SettingsView: View {
     private var deviceIDs: [UUID] { preferences.devices.map(\.id) }
 
     /// The selection, with a removed device's page replaced by this Mac's.
-    private var shown: SettingsPage { navigation.selection.resolved(deviceIDs: deviceIDs) }
+    private var shown: SettingsPage {
+        let page = navigation.selection.resolved(deviceIDs: deviceIDs)
+        if case .addedExtension(let id) = page, extensions.manifest(for: id) == nil { return .extensions }
+        return page
+    }
+
+    /// A section's pages as the sidebar lists them: a feature's only while it is on, and after the
+    /// built-in ones, a page for each added extension that is on.
+    private func sidebarPages(_ section: SettingsSection) -> [SettingsPage] {
+        let pages = section.pages(deviceIDs: deviceIDs).filter(preferences.lists)
+        guard section == .features else { return pages }
+        return pages + extensions.entries.filter(extensions.isOn).map { .addedExtension($0.id) }
+    }
 
     var body: some View {
         NavigationSplitView {
@@ -150,7 +169,7 @@ struct SettingsView: View {
                                 .accessibilityHidden(true)
                         }
                         if !collapsed.contains(section) {
-                            ForEach(section.pages(deviceIDs: deviceIDs), id: \.self) { page in
+                            ForEach(sidebarPages(section), id: \.self) { page in
                                 sidebarRow(page).tag(page)
                             }
                         }
@@ -342,6 +361,8 @@ struct SettingsView: View {
         case .dictation: DictationSettingsPage(preferences: preferences, models: .shared)
         case .meetings: MeetingsSettingsPage(preferences: preferences, store: .shared)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
+        case .extensions: ExtensionsPage(preferences: preferences, helper: helper) { navigation.selection = $0 }
+        case .addedExtension(let id): AddedExtensionPage(extensions: .shared, id: id) { navigation.selection = .extensions }
         case .about: AboutPage(updater: updater, preferences: preferences)
         }
     }

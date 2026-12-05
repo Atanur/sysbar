@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/page.css?v=57bb783e56">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/de/">
@@ -156,7 +156,7 @@
       <p>Farbe kommt nur dort vor, wo sie etwas bedeutet. Die Karten sind schwarz, weiß und grau; mit steigender Last wechselt das Diagramm zu Bernstein, Orange und Rot, und Strom, der in die Batterie fließt, erscheint grün.</p>
 
       <h3>Kleine Werkzeuge</h3>
-      <p>Alle Werkzeuge sind optional; unter Einstellungen › Funktionen schalten Sie jedes einzeln ein oder aus. Versteck, Verlauf der Zwischenablage, Timer, Umschalter, Anordnen, Diktat und Meetings sind anfangs ausgeschaltet.</p>
+      <p>Alle Werkzeuge sind optional; unter Einstellungen › Erweiterungen schalten Sie jedes einzeln ein oder aus. Versteck, Verlauf der Zwischenablage, Timer, Umschalter, Anordnen, Diktat und Meetings sind anfangs ausgeschaltet.</p>
       <ul>
         <li><strong>Versteck.</strong> Sammeln Sie Dateien, Text und Links in Verstecken, die Sie selbst benennen (etwa „Arbeit“ oder „Schule“). Dateien ziehen Sie auf die Notch und lassen sie auf einem Versteck fallen; später ziehen Sie sie wieder heraus. Dateien werden nicht kopiert, sondern über ein Lesezeichen gemerkt, deshalb findet Sysbar sie auch dann, wenn Sie sie im Finder verschieben oder umbenennen. Ein Versteck namens „Haupt“ gibt es immer.</li>
         <li><strong>Verlauf der Zwischenablage.</strong> Was Sie kopieren (Text, Links, formatierten Text, Bilder und Dateien), wird gespeichert, das Neueste zuerst. Sie können suchen und nach Art filtern. Ein Kurzbefehl, den Sie selbst festlegen, öffnet neben dem Zeiger ein Panel: Tippen Sie, um zu suchen, wählen Sie die Art mit ⌘1 bis ⌘5 und kopieren Sie mit der Return-Taste zurück. Kopien, die Passwortmanager als vertraulich markieren, werden nie gespeichert.</li>
@@ -168,6 +168,10 @@
         <li><strong>Diktat.</strong> Halten Sie fn⇧ gedrückt und sprechen Sie; lassen Sie los, werden die Worte in das Textfeld getippt, in dem Sie gerade sind (oder bleiben in der Zwischenablage, wenn kein Textfeld aktiv ist). Solange es zuhört, erscheint neben der Notch ein rotes Mikrofon. Sprache wird auf diesem Mac mit Whisper-Modellen (Whisper Small, Large v3 Turbo oder Large v3) in Text umgewandelt; sie werden einmal in den Einstellungen geladen und sind jeweils für die Sprache, die Sie sprechen, nach Genauigkeit und Tempo bewertet. Nichts von dem, was Sie sagen, verlässt den Mac. Das Kürzel lässt sich ändern, gedrückt halten oder einmal drücken zum Starten und noch einmal zum Beenden; mit Escape verwerfen Sie eine Aufnahme. Nötig ist die Berechtigung für das Mikrofon, zum Tippen in andere Apps zusätzlich die für die Bedienungshilfen.</li>
         <li><strong>Meetings.</strong> Beginnt ein Anruf in Zoom, Microsoft Teams, Google Meet (im Browser), FaceTime, Slack, Webex und anderen, fragt Sysbar an der Notch, ob es ihn aufnehmen soll. Sagen Sie ja, nimmt es Ihr Mikrofon und den Ton des Mac getrennt auf, sodass das Transkript weiß, was Sie gesagt haben und was die anderen. Während der Aufnahme leuchtet neben der Notch ein rotes Licht; ein Klick darauf beendet sie. Endet der Anruf, wird er auf diesem Mac mit dem Diktat-Modell verschriftlicht: als Transkript mit Zeiten und Sprechern (Ich / Andere), gespeichert als Markdown-Datei; das Audio wird danach gelöscht, außer Sie entscheiden sich, es zu behalten. Nichts verlässt den Mac. Nötig sind die Berechtigungen für das Mikrofon und die Systemaudioaufnahme (für die Seite der anderen macOS 14.2 oder neuer). Für Aufnahmen kann die Zustimmung aller Beteiligten nötig sein.</li>
       </ul>
+
+      <h3>Erweiterungen</h3>
+      <p>Unter Einstellungen › Erweiterungen sind alle diese Werkzeuge aufgelistet, mit Symbolen dafür, was jedes nutzt (Bedienungshilfen, Mikrofon, Netzwerk und so weiter), und einem Schalter. Ein ausgeschaltetes Werkzeug verschwindet aus den Einstellungen und den Menüs. Wenn Sie es entfernen, kommen seine Daten in den Papierkorb, und was es übernommen hatte, wird zurückgegeben: Die Lüfter gehen wieder auf automatisch, ⌘⇥ gehört wieder macOS.</p>
+      <p>Sie können auch eigene Erweiterungen schreiben: ein Ordner mit einer manifest.json und einer main.js in JavaScript. Dafür brauchen Sie keinen Apple-Account, kein Xcode und keinen Build-Schritt; Sie laden den Ordner mit Einstellungen › Erweiterungen › Ordner laden …, und er wird beim Speichern neu geladen. Eine Erweiterung kann der Befehlsleiste Befehle, neben der Notch ein kleines Element und dem Bereich ihren eigenen Tab hinzufügen. Sie kann nur tun, was ihr Manifest anfordert und Sie erlauben: Netzwerk nur zu den aufgeführten Hosts, Mitteilungen, Zwischenablage; nie Mikrofon, Bildschirm, Bedienungshilfen, Dateien oder Programme. Sysbar fragt, bevor es eine Erweiterung einschaltet. Ein Ort, an dem Erweiterungen direkt in Sysbar geteilt und installiert werden können, ist geplant, aber noch nicht da. Mehr dazu in der englischen <a href="/extensions/">Anleitung zu Erweiterungen</a>.</p>
 
       <h3>Remote-Geräte: Ihre Server per SSH</h3>
       <p>Fügen Sie unter Einstellungen › Geräte einen Linux-Server oder einen anderen Mac hinzu; er bekommt neben „Dieser Mac“ einen eigenen Tab. Sysbar zeigt CPU, Speicher, durchschnittliche Last, Netzwerk, Laufwerk und, falls vorhanden, die NVIDIA-GPU sowie die aktivsten Prozesse. Bei jeder Messung wird ein kleines, schreibgeschütztes Skript per <code>ssh</code> gesendet; auf dem Server wird nichts installiert. Sysbar nutzt Ihre eigenen ssh-Schlüssel oder den ssh-agent, fragt nie nach einem Passwort, speichert keines und akzeptiert einen unbekannten Host-Schlüssel nie von selbst.</p>
@@ -245,6 +249,7 @@
           <li><a href="/dictation/">Dictation</a></li>
           <li><a href="/meetings/">Meetings</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
         </ul>
       </div>
       <div>

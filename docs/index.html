@@ -104,6 +104,7 @@
     "Dictation: hold fn⇧ and speak, typed by Whisper models on the Mac",
     "Meetings: records calls in Zoom, Teams, Meet and others, and writes them down on the Mac with who said what",
     "Command Bar: press ⌥Space to open apps and files, run commands, do sums, convert units and currencies, translate and search the web",
+    "Extensions: turn each feature on, off or remove it, or write your own in JavaScript with no Apple account",
     "13 languages, VoiceOver and Reduce Motion support"
    ]
   },
@@ -2917,6 +2918,25 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-kc.ft-dkey.ft-down { background: rgba(255,69,58,.45); box-shadow: inset 0 0 0 1px rgba(255,140,130,.8); }
 #features .ft-stage[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* extensions: a still copy of the Settings page */
+#features .ft-xstage { min-height: 0; padding-bottom: 20px; }
+#features .ft-xstage .ft-sheet { margin-bottom: 0; }
+#features .ft-xtxt { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#features .ft-xload { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.12); color: var(--ft-ink); white-space: nowrap; }
+#features .ft-xlist { padding: 4px 6px; }
+#features .ft-xrow { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.07); }
+#features .ft-xrow:last-child { border-bottom: 0; }
+#features .ft-xrow > .ft-i { width: 18px; height: 18px; color: var(--ft-sec); }
+#features .ft-xrow .ft-fn { flex: 1; }
+#features .ft-xic { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 46%; }
+#features .ft-xic i { font-style: normal; font-size: 10.5px; line-height: 1; padding: 4px 7px; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--ft-sec); white-space: nowrap; }
+#features .ft-xic i.ft-o { background: rgba(255,159,10,.22); color: #ffb340; }
+#features .ft-xsw { flex: none; position: relative; width: 32px; height: 19px; border-radius: 999px; background: rgba(255,255,255,.2); }
+#features .ft-xsw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 15px; height: 15px; border-radius: 50%; background: #fff; }
+#features .ft-xsw.ft-xon { background: #30d158; }
+#features .ft-xsw.ft-xon::after { left: 15px; }
+@media (max-width: 560px) { #features .ft-xic { display: none; } #features .ft-stage.ft-xstage { padding-bottom: 14px; min-height: 0; } }
+
 /* the last of an odd number of cards takes the whole row, text on the left, demo on the right */
 @media (min-width: 901px) {
   #features .ft-slot:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -2993,6 +3013,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
     <symbol id="ft-i-window" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M1.8 5.8h12.4"/></symbol>
     <symbol id="ft-i-infinity" viewBox="0 0 16 16"><path d="M8 8c-1-1.6-2-2.6-3.3-2.6a2.6 2.6 0 0 0 0 5.2C6 10.6 7 9.6 8 8Zm0 0c1 1.6 2 2.6 3.3 2.6a2.6 2.6 0 0 0 0-5.2C10 5.4 9 6.4 8 8Z"/></symbol>
     <symbol id="ft-i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+    <symbol id="ft-i-puzzle" viewBox="0 0 16 16"><path d="M6.5 3.2a1.5 1.5 0 0 1 3 0V4.5h2.8a.7.7 0 0 1 .7.7V8h-1.3a1.5 1.5 0 0 0 0 3H13v2.3a.7.7 0 0 1-.7.7H9.5v-1.3a1.5 1.5 0 0 0-3 0V14H3.7a.7.7 0 0 1-.7-.7V11h1.3a1.5 1.5 0 0 0 0-3H3V5.2a.7.7 0 0 1 .7-.7h2.8z"/></symbol>
     <symbol id="ft-i-desks" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8" rx="1.4"/><path d="M5.5 13.5h5"/></symbol>
   </defs>
 </svg>
@@ -3001,7 +3022,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
   <header class="ft-head ft-rv">
     <p class="ft-eyebrow">Tools</p>
     <h2 class="ft-title" id="ft-title">Small tools that live in the island.</h2>
-    <p class="ft-sub">Sysbar began as a monitor. The island now holds a few small tools too, and the shelf is meant to grow. Each one is optional: Settings › Features turns it on or off.</p>
+    <p class="ft-sub">Sysbar began as a monitor. The island now holds a few small tools too, and the shelf is meant to grow. Each one is optional: Settings › Extensions turns it on or off, and anyone can write one more.</p>
   </header>
 
   <div class="ft-shelf">
@@ -3481,6 +3502,35 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
           <li>Up to five apps on ⌥1 to ⌥5, aliases and snippets, and ⌘K for actions on a row. Only Translate and Currency use the network, when you use them.</li>
         </ul>
         <a class="ft-more" href="/command-bar/">More about the Command Bar<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+
+    <!-- ============ Extensions ============ -->
+    <div class="ft-slot ft-rv" style="--ft-d:0ms">
+      <article class="ft-card" data-ft="ext" aria-labelledby="ft-n-ext">
+        <header class="ft-chead">
+          <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-puzzle"/></svg></span>
+          <h3 class="ft-name" id="ft-n-ext">Extensions</h3>
+          <span class="ft-tag">Anyone can write one</span>
+        </header>
+        <p class="ft-promise">Every feature has a switch. Add your own with a folder and a JavaScript file.</p>
+        <div class="ft-stage ft-xstage" role="group" aria-label="Settings, Extensions page, with sample rows" style="--ft-bp: 80% 60%">
+          <div class="ft-sheet">
+            <div class="ft-strip" aria-hidden="true">
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.62"></i><i style="--l:.4"></i><i style="--l:.22"></i></span></span>
+              <span class="ft-notch"></span>
+              <span class="ft-ears-r"><span class="ft-ear"><svg class="ft-i"><use href="#ft-i-puzzle"/></svg><span class="ft-xtxt">18°</span></span></span>
+            </div>
+            <div class="ft-whead" aria-hidden="true"><span class="ft-wtitle">Settings › Extensions</span><span class="ft-xload">Load Folder…</span></div>
+            <div class="ft-box ft-xlist"><div class="ft-xrow"><svg class="ft-i" aria-hidden="true"><use href="#ft-i-stash"/></svg><span class="ft-fn"><span>Stash</span><small>Holds the files you drop on it</small></span><span class="ft-xic" aria-hidden="true"><i>Files</i></span><span class="ft-xsw ft-xon" aria-hidden="true"></span></div><div class="ft-xrow"><svg class="ft-i" aria-hidden="true"><use href="#ft-i-fan"/></svg><span class="ft-fn"><span>Fans</span><small>Sets the fans’ speeds</small></span><span class="ft-xic" aria-hidden="true"><i>Helper</i></span><span class="ft-xsw ft-xon" aria-hidden="true"></span></div><div class="ft-xrow"><svg class="ft-i" aria-hidden="true"><use href="#ft-i-mic"/></svg><span class="ft-fn"><span>Dictation</span><small>Types the words where you are</small></span><span class="ft-xic" aria-hidden="true"><i class="ft-o">Microphone</i><i>Accessibility</i></span><span class="ft-xsw" aria-hidden="true"></span></div><div class="ft-xrow"><svg class="ft-i" aria-hidden="true"><use href="#ft-i-puzzle"/></svg><span class="ft-fn"><span>Hacker News</span><small>Added · Reads the top stories</small></span><span class="ft-xic" aria-hidden="true"><i>Internet</i></span><span class="ft-xsw ft-xon" aria-hidden="true"></span></div></div>
+          </div>
+        </div>
+        <ul class="ft-points">
+          <li>Settings › Extensions lists every feature with icons for what it uses (Accessibility, Microphone, the network) and a switch. One that is off leaves the sidebar and the menus; removing one gives back what it took, such as ⌘⇥.</li>
+          <li>An extension is a manifest.json and a main.js. It adds Command Bar commands, a small item beside the notch and a tab of its own. No Apple account, no Xcode, no build step; it reloads when you save.</li>
+          <li>It can only do what its manifest asks for and you allow: the network to the hosts it lists, notifications, the clipboard. Never the microphone, the screen, Accessibility, your files or other programs. Sysbar asks before turning one on.</li>
+        </ul>
+        <a class="ft-more" href="/extensions/">More about extensions<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       </article>
     </div>
 
@@ -6419,6 +6469,7 @@ btn.addEventListener("click", async () => {
           <li><a href="/dictation/">Dictation</a></li>
           <li><a href="/meetings/">Meetings</a></li>
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
 <!-- guides:end -->
         </ul>
       </div>

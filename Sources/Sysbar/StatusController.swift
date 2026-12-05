@@ -6,8 +6,8 @@ import SwiftUI
 /// Owns the menu bar item. The popover's SwiftUI content and this Mac's per-app sampling exist only
 /// while the popover is open; a remote session may outlive it for the device's keep-monitoring time.
 @MainActor
-final class StatusController: NSObject, NSPopoverDelegate {
-    private let preferences = Preferences()
+final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
+    let preferences = Preferences()
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     /// Created each time it opens and released once it has closed, so its window and SwiftUI graph
     /// do not stay in memory between uses.
@@ -16,56 +16,41 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private let updater = UpdateChecker()
     /// The one link to the privileged helper, shared by fan control and keep-awake.
     private let helper: HelperConnection
-    private let fans: FanController
-    private let keepAwake: KeepAwakeController
-    private let shelf: ShelfController
+    private lazy var fansModule = FansModule(host: self, helper: helper)
+    private lazy var keepAwakeModule = KeepAwakeModule(host: self, helper: helper)
+    private var fans: FanController { fansModule.controller }
+    private var keepAwake: KeepAwakeController { keepAwakeModule.controller }
+    private lazy var stashModule = StashModule(host: self)
+    private lazy var clipboardModule = ClipboardModule(host: self, stash: stashModule)
+    private lazy var timersModule = TimersModule(host: self)
+    private var shelf: ShelfController { stashModule.controller }
     /// The clipboard history, a feature of its own: it needs neither the stash nor an open panel.
-    private let clipboard: ClipboardController
+    private var clipboard: ClipboardController { clipboardModule.controller }
     /// The pomodoro, countdowns and stopwatch, and their own menu bar item.
-    private let timers: TimerController
-    private let timerItem: TimerStatusItem
+    private var timers: TimerController { timersModule.controller }
+    private lazy var timerItem = TimerStatusItem(timers: timers)
     /// The window switcher under the notch.
-    private let switcher: SwitcherController
-    /// Arrange's shortcuts move and size the front window.
-    private let arranger = WindowArranger()
-    /// Arrange's menu, from the island's button.
-    private lazy var arrangeMenu = ArrangeMenu { [weak self] placement in
-        guard let self else { return }
-        arranger.perform(placement, gap: CGFloat(preferences.arrangeGap))
-    }
-    /// Apps, Sysbar's actions, system commands and sums from one shortcut.
-    private lazy var commandBar: CommandBarController = {
-        let bar = CommandBarController(preferences: preferences) { [weak self] in self?.commandBarActions() ?? [] }
-        bar.openSettings = { [weak self] in self?.openSettings(page: $0) }
-        return bar
-    }()
-    /// How long after the displays change a saved layout waits, for the windows macOS moves to settle.
-    private static let layoutRestoreDelay: TimeInterval = 1.5
+    private lazy var switcherModule = SwitcherModule(host: self)
+    private lazy var commandBarModule = CommandBarModule(host: self)
+    private var commandBar: CommandBarController { commandBarModule.bar }
+    /// Sysbar's features that are built as modules: each brings its own shortcuts, island items and
+    /// commands, and the app only goes through the list.
+    private lazy var modules: [SysbarModule] = [
+        fansModule, keepAwakeModule, stashModule, clipboardModule, timersModule,
+        switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule,
+    ]
+    private lazy var dictationModule = DictationModule(host: self)
+    private lazy var meetingsModule = MeetingsModule(host: self)
+    var meetings: MeetingController { meetingsModule.controller }
     /// Redraws the island's timers item when timers come or go.
     private var timerCountSubscription: AnyCancellable?
     /// The menu bar item the popover hangs from: Sysbar's, or the timers' when that was clicked.
     private var popoverAnchor: NSStatusBarButton?
-    /// Whether the command bar has been made, so turning it off closes it without making it first.
-    private var commandBarMade = false
     /// The global shortcuts of both features, registered together.
     private lazy var hotKeys = ShelfHotKeys(
         onTrigger: { [weak self] id in self?.shortcutPressed(id) },
-        onRelease: { [weak self] id in if id == ShelfHotKeys.dictation { self?.dictation.released() } }
+        onRelease: { [weak self] id in self?.modules.forEach { $0.shortcutReleased(id) } }
     )
-    /// Speech to text while the shortcut is held.
-    private lazy var dictation = DictationController(
-        preferences: preferences, models: .shared,
-        onIndicator: { [weak self] in self?.showDictation($0) },
-        onNeedsSetup: { [weak self] in self?.openSettings(page: .dictation) }
-    )
-    /// Asks to record calls and writes them down.
-    private(set) lazy var meetings = MeetingController(preferences: preferences) { [weak self] activity in
-        self?.showMeeting(activity)
-    }
-    /// Meetings' state in the menu bar, for when Sysbar is there and not in the island.
-    private var meetingItem: NSStatusItem?
-    /// Dictation's indicator in the menu bar, for when Sysbar is there and not in the island.
-    private var dictationItem: NSStatusItem?
     /// Sysbar at the top of the screen, when Settings puts it there instead of in the menu bar.
     private let notch = NotchDisplays()
     private lazy var settingsWindow = SettingsWindowController(
@@ -101,9 +86,6 @@ final class StatusController: NSObject, NSPopoverDelegate {
     /// Marks the open panel's tab on the island's icons.
     private var sectionSubscription: AnyCancellable?
     private var terminationObserver: NSObjectProtocol?
-    private var screensObserver: NSObjectProtocol?
-    /// Waits for displays to settle after one is connected before a saved layout is put back.
-    private var layoutRestore: DispatchWorkItem?
     /// Animates the popover's values and graphs between samples. The menu bar is not animated:
     /// it is drawn once per sample, which keeps it cheap.
     private lazy var animator = SampleAnimator { [weak self] frame in self?.viewModel?.live.snapshot = frame }
@@ -120,28 +102,14 @@ final class StatusController: NSObject, NSPopoverDelegate {
         history = BoundedHistory(capacity: SamplingInterval.historyPoints)
         let helper = HelperConnection()
         self.helper = helper
-        fans = FanController(helper: helper)
-        keepAwake = KeepAwakeController(helper: helper)
-        shelf = ShelfController(preferences: preferences)
-        clipboard = ClipboardController(preferences: preferences)
-        timers = TimerController(preferences: preferences)
-        timerItem = TimerStatusItem(timers: timers)
-        switcher = SwitcherController(preferences: preferences)
         super.init()
-        timers.onAlert = { [weak self] _ in self?.showSection(.timer) }
         timerItem.onClick = { [weak self] button in self?.timerItemClicked(button) }
         notch.features.timers = timers
         notch.makePreview = { [weak self] in self?.makeTimerPreview() }
         timerCountSubscription = timers.$board.map(TimerController.ringCount).removeDuplicates().dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.timersChanged() } }
         }
-        clipboard.onAddToShelf = { [weak self] items, id in self?.shelf.add(items, to: id) }
-        // The stash may be off, and then a copy has nowhere to go.
-        clipboard.stashChoices = { [weak self] in
-            guard let self, preferences.shelfEnabled else { return [] }
-            return shelf.stashes
-        }
-        keepAwake.mouseWait = { [weak self] in self?.preferences.keepAwakeMouseIdle ?? MouseWander.idleSecondsBeforeMoving }
+        ModuleRemoval.remove = { [weak self] in self?.remove($0) }
         configureButton()
         notch.makeContent = { [weak self] row, target in
             self?.makePanelContent(sizesToFit: true, row: row, target: target) ?? NSViewController()
@@ -175,7 +143,8 @@ final class StatusController: NSObject, NSPopoverDelegate {
         featureSubscription = Publishers.MergeMany(
             fans.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             keepAwake.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
-            shelf.objectWillChange.map { _ in () }.eraseToAnyPublisher()
+            shelf.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
+            ExtensionManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher()
         ).sink { [weak self] in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.refreshNotchFeatures() } }
         }
@@ -185,27 +154,14 @@ final class StatusController: NSObject, NSPopoverDelegate {
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.remoteMonitor.closeConnections()
-                self?.keepAwake.appWillTerminate()
-                self?.shelf.appWillTerminate()
-                self?.clipboard.stop()
-                self?.timers.appWillTerminate()
-                self?.switcher.appWillTerminate()
-                self?.dictation.appWillTerminate()
-                self?.meetings.appWillTerminate()
-                self?.arranger.appWillTerminate()
+                self?.modules.forEach { $0.appWillTerminate() }
             }
         }
 
-        screensObserver = NotificationCenter.default.addObserver(
-            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.screensChanged() }
-        }
 
         updater.start()
+        ExtensionManager.shared.start()
         syncFeatures()
-        // A setting an earlier run left behind is turned off, or shown if someone else set it.
-        keepAwake.refreshFromSystem()
         if preferences.setupCompleted {
             Task { [weak self] in
                 try? await Task.sleep(for: .seconds(2))
@@ -238,7 +194,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private func receive(_ snapshot: Snapshot) {
         history = history.appending(snapshot)
         lastSnapshot = snapshot
-        keepAwake.evaluate(battery: snapshot.battery, lowBatteryPercent: preferences.keepAwakeLowBattery)
+        modules.forEach { $0.receive(snapshot) }
         viewModel?.history = history
         refreshMenuBar(snapshot)
         updateDescription(snapshot)
@@ -266,6 +222,11 @@ final class StatusController: NSObject, NSPopoverDelegate {
             snapshot, metrics: preferences.menuBarMetrics, batteryThreshold: preferences.batteryMenuBarThreshold
         )
         return [readouts, heatText].compactMap { $0 }.joined(separator: " · ")
+    }
+
+    var heatWarning: (level: LoadLevel, text: String)? {
+        guard let heatAlert, let heatText else { return nil }
+        return (heatAlert.level, heatText)
     }
 
     /// What is warming this Mac, when it needs attention.
@@ -342,83 +303,33 @@ final class StatusController: NSObject, NSPopoverDelegate {
         return min(NotchGeometry.readoutRoom(sharing(open: true)), NotchGeometry.readoutRoom(sharing(open: false)))
     }
 
-    /// Dictation's state, in the island by the notch, or in the menu bar when Sysbar is there.
-    private func showDictation(_ indicator: DictationIndicator?) {
-        let appeared = (notch.features.dictation == nil) != (indicator == nil)
-        notch.features.dictation = indicator
-        if appeared { refreshNotchFeatures() }
-        guard preferences.sysbarPlacement != .notch || !notch.isRunning else { return }
-        guard let indicator else {
-            dictationItem.map(NSStatusBar.system.removeStatusItem)
-            dictationItem = nil
-            return
-        }
-        let item = dictationItem ?? NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        dictationItem = item
-        let symbol = indicator == .transcribing ? "waveform" : "mic.fill"
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: L("Dictation"))
-        if item.button?.image?.name() != symbol {
-            image?.setName(symbol)
-            item.button?.image = image
-            item.button?.contentTintColor = indicator == .transcribing ? nil : .systemRed
-        }
+    func closeIsland() { notch.close() }
+
+    /// Removes a module after asking: turns it off, undoes what it left on the Mac, and moves what it
+    /// kept to the Trash, where it can still be taken back.
+    private func remove(_ feature: FeatureID) {
+        guard let module = modules.first(where: { $0.feature == feature }) else { return }
+        let folders = module.dataFolders.filter { FileManager.default.fileExists(atPath: $0.path) }
+        let alert = NSAlert()
+        alert.messageText = L("Remove %@?", feature.title)
+        alert.informativeText = folders.isEmpty
+            ? L("It is turned off and its settings page goes away. Turn it on again in Extensions whenever you like.")
+            : L("It is turned off, and what it kept on this Mac goes to the Trash:") + "\n" + folders.map(\.path).joined(separator: "\n")
+        alert.addButton(withTitle: L("Remove"))
+        alert.addButton(withTitle: L("Cancel"))
+        NSApp.activate(ignoringOtherApps: true)
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        preferences.setOn(feature, false)
+        syncFeatures()
+        module.uninstall()
+        if !folders.isEmpty { NSWorkspace.shared.recycle(folders) }
     }
 
-    /// Meetings' state, by the notch, or in the menu bar when Sysbar is there.
-    private func showMeeting(_ activity: MeetingActivity?) {
-        notch.features.meeting = activity
-        refreshNotchFeatures()
-        guard preferences.sysbarPlacement != .notch || !notch.isRunning, let activity else {
-            meetingItem.map(NSStatusBar.system.removeStatusItem)
-            meetingItem = nil
-            return
-        }
-        let item = meetingItem ?? NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        meetingItem = item
-        item.button?.target = self
-        item.button?.action = #selector(meetingItemClicked)
-        let symbol = switch activity {
-        case .recording: "record.circle"
-        case .writing: "waveform"
-        case .ready: "checkmark.circle"
-        }
-        var image = NSImage(systemSymbolName: symbol, accessibilityDescription: L("Meetings"))
-        // The menu bar draws template images in its own ink; the recording light stays red.
-        if case .recording = activity {
-            image = NSImage(systemSymbolName: "record.circle.fill", accessibilityDescription: L("Meetings"))?
-                .withSymbolConfiguration(.init(paletteColors: [.white, .systemRed]))
-            image?.isTemplate = false
-        }
-        item.button?.image = image
-        item.button?.imagePosition = .imageLeading
-        item.button?.title = if case let .writing(_, progress) = activity {
-            progress.formatted(.percent.precision(.fractionLength(0)))
-        } else { "" }
-        item.button?.toolTip = Self.meetingText(activity)
-    }
+    var island: NotchFeatureModel { notch.features }
 
-    @objc private func meetingItemClicked() { meetingClicked() }
+    var isInIsland: Bool { preferences.sysbarPlacement == .notch && notch.isRunning }
 
-    /// A click on Meetings' glyph: stops the recording, shows the calls while one is written down,
-    /// or opens the one just written down.
-    private func meetingClicked() {
-        switch meetings.activity {
-        case .recording: meetings.stop()
-        case .writing: openSettings(page: .meetings)
-        case .ready: meetings.openReady()
-        case nil: break
-        }
-    }
-
-    /// What Meetings is doing, in words for the tooltip and VoiceOver.
-    private static func meetingText(_ activity: MeetingActivity) -> String {
-        switch activity {
-        case let .recording(app): L("Recording the %@ call. Click to stop.", app)
-        case let .writing(app, progress):
-            L("Writing down the %@ call", app) + " · " + progress.formatted(.percent.precision(.fractionLength(0)))
-        case let .ready(_, app): L("The %@ call is written down. Click to open it.", app)
-        }
-    }
+    func moduleChanged() { refreshNotchFeatures() }
 
     private func refreshNotchFeatures() {
         if let lastSnapshot { refreshNotch(lastSnapshot) }
@@ -428,132 +339,33 @@ final class StatusController: NSObject, NSPopoverDelegate {
     /// keep awake's, the stash, the clipboard's history and the timers, each while it is on.
     private func notchFeatures(_ snapshot: Snapshot) -> [NotchFeature] {
         var features: [NotchFeature] = []
-        if preferences.showsFanButton, let thermal = snapshot.thermal {
-            let speeds = thermal.fans.map(\.rpm)
-            let state = FanState(isManual: fans.mode.isManual, rpm: speeds.isEmpty ? nil : speeds.reduce(0, +) / Double(speeds.count))
-            features.append(NotchFeature(
-                section: .fans, kind: .fans(state: state, load: thermal.fanFraction ?? 0, heat: heatAlert?.level),
-                value: [heatText, state.accessibilityText].compactMap { $0 }.joined(separator: ", ")
-            ))
+        let extensions = ExtensionManager.shared
+        for id in extensions.tabIDs {
+            let value = extensions.islands[id]
+            features.append(NotchFeature(section: .extensionTab(id), kind: .extensionValue(value), value: value?.text ?? ""))
         }
-        if preferences.showsKeepAwakeButton {
-            let value = keepAwake.isActive
-                ? (KeepAwakeController.hasLid ? L("Lid closed, Mac awake") : L("Mac kept awake"))
-                : L("Off")
-            features.append(NotchFeature(section: .keepAwake, kind: .keepAwake(isActive: keepAwake.isActive), value: value))
-        }
-        if preferences.shelfEnabled {
-            let items = shelf.totalItemCount
-            features.append(NotchFeature(section: .stash, kind: .stash(items: items), value: items > 0 ? L("%@ items", "\(items)") : ""))
-        }
-        if preferences.clipboardHistoryEnabled {
-            features.append(NotchFeature(section: .clipboard, kind: .clipboard, value: ""))
-        }
-        if preferences.timerEnabled {
-            let rings = timers.rings
-            features.append(NotchFeature(
-                section: .timer, kind: .timer(count: rings.count),
-                value: rings.map { "\($0.title) \($0.time)" }.joined(separator: ", ")
-            ))
-        }
-        return features
+        return features + modules.compactMap { $0.notchFeature(snapshot) }
     }
 
     /// The glyphs of the features without a tab: a recording's while it lasts, and the launchers'.
     private func notchStatuses() -> [NotchStatusInfo] {
-        notchRecordings() + notchLaunchers()
-    }
-
-    /// Meetings' and Dictation's glyphs, while they record or work; the same open and closed.
-    private func notchRecordings() -> [NotchStatusInfo] {
-        var glyphs: [NotchStatusInfo] = []
-        if let activity = meetings.activity {
-            glyphs.append(NotchStatusInfo(status: .meeting, title: L("Meetings"), value: Self.meetingText(activity)))
-        }
-        if let indicator = notch.features.dictation {
-            let value = indicator == .transcribing ? L("Writing down what you said") : L("Listening")
-            glyphs.append(NotchStatusInfo(status: .dictation, title: L("Dictation"), value: value))
-        }
-        return glyphs
-    }
-
-    /// The buttons of the features without a tab or a state, each while it is turned on.
-    private func notchLaunchers() -> [NotchStatusInfo] {
-        var launchers: [NotchStatusInfo] = []
-        if preferences.switcherEnabled {
-            launchers.append(NotchStatusInfo(status: .switcher, title: L("Switcher"), value: L("Opens the switcher")))
-        }
-        if preferences.commandBarEnabled {
-            launchers.append(NotchStatusInfo(status: .commandBar, title: L("Command Bar"), value: L("Opens the Command Bar")))
-        }
-        if preferences.arrangeEnabled {
-            launchers.append(NotchStatusInfo(status: .arrange, title: L("Arrange"), value: L("Arranges the front window")))
-        }
-        return launchers
+        modules.flatMap(\.notchStatuses)
     }
 
     /// Starts or stops the features to match Settings, and registers their shortcuts.
     private func syncFeatures() {
-        shelf.sync()
-        clipboard.sync()
-        timers.sync()
         updateTimerItem()
         var shortcuts: [UInt32: KeyShortcut] = [:]
-        if preferences.shelfEnabled {
-            shortcuts[ShelfHotKeys.newShelf] = preferences.shelfShortcuts["new"]
-            shortcuts[ShelfHotKeys.newShelfFromClipboard] = preferences.shelfShortcuts["clipboard"]
+        for module in modules {
+            module.sync()
+            shortcuts.merge(module.shortcuts) { $1 }
         }
-        if preferences.clipboardHistoryEnabled {
-            shortcuts[ShelfHotKeys.clipboardHistory] = preferences.clipboardShortcut
-        }
-        if preferences.arrangeEnabled {
-            for placement in ArrangePlacement.allCases where preferences.isArrangeGroupOn(placement.group) {
-                shortcuts[ShelfHotKeys.arrange(placement)] = preferences.arrangeShortcut(placement)
-            }
-        }
-        if let switching = switcher.shortcuts {
-            shortcuts[ShelfHotKeys.switcher] = switching.forward
-            shortcuts[ShelfHotKeys.switcherBackward] = switching.backward
-        }
-        shortcuts[ShelfHotKeys.dictation] = dictation.hotKey
-        if preferences.commandBarEnabled {
-            shortcuts[ShelfHotKeys.commandBar] = preferences.commandBarShortcut
-        } else if commandBarMade {
-            commandBar.close()
-        }
-        dictation.sync()
-        meetings.sync()
-        if meetings.activity != nil || meetingItem != nil { showMeeting(meetings.activity) }
         hotKeys.apply(shortcuts.compactMapValues { $0 })
-        // After registering: a shortcut another app holds leaves the system's ⌘Tab where it was.
-        switcher.sync(registered: !hotKeys.failed.contains(ShelfHotKeys.switcher))
+        modules.forEach { $0.shortcutsRegistered(failed: hotKeys.failed) }
     }
 
     private func shortcutPressed(_ id: UInt32) {
-        if let placement = ShelfHotKeys.placement(for: id) {
-            return arranger.perform(placement, gap: CGFloat(preferences.arrangeGap))
-        }
-        switch id {
-        case ShelfHotKeys.newShelf: shelf.createStash(startRenaming: true, reveal: true)
-        case ShelfHotKeys.clipboardHistory: clipboard.showPanel()
-        case ShelfHotKeys.switcher: switcher.pressed(backward: false)
-        case ShelfHotKeys.switcherBackward: switcher.pressed(backward: true)
-        case ShelfHotKeys.dictation: dictation.pressed()
-        case ShelfHotKeys.commandBar: commandBarMade = true; commandBar.toggle()
-        default: shelf.addClipboard()
-        }
-    }
-
-    /// Displays came or went: the layout saved for the ones there now is put back, once windows have
-    /// moved to them, when Settings asks for it.
-    private func screensChanged() {
-        layoutRestore?.cancel()
-        guard preferences.arrangeEnabled, preferences.arrangeRestoresLayouts else { return }
-        let work = DispatchWorkItem { [weak self] in
-            MainActor.assumeIsolated { self?.arranger.restoreLayout(automatic: true) }
-        }
-        layoutRestore = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + Self.layoutRestoreDelay, execute: work)
+        _ = modules.first { $0.shortcutPressed(id) }
     }
 
     private func preferencesDidChange() {
@@ -562,8 +374,6 @@ final class StatusController: NSObject, NSPopoverDelegate {
             history = BoundedHistory(capacity: SamplingInterval.historyPoints)
         }
         // A hidden button leaves no way to see or end what it started, so that ends with it.
-        if !preferences.showsFanButton, fans.mode.isManual { fans.setAutomatic() }
-        if !preferences.showsKeepAwakeButton, case .on = keepAwake.state { keepAwake.stop() }
         syncFeatures()
         applyPlacement()
         lastSignature = nil
@@ -640,7 +450,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private static let pulseSeconds = 1.8
     private static let pulseCount = 3.0
 
-    private func openSettings(page: SettingsPage?) {
+    func openSettings(page: SettingsPage?) {
         closePanel()
         settingsWindow.show(page: page)
     }
@@ -736,7 +546,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
         }
     }
 
-    func dictationTest(model: String, wav: String) { dictation.test(model: model, wav: wav) }
+    func dictationTest(model: String, wav: String) { dictationModule.controller.test(model: model, wav: wav) }
 
     /// For screenshots: `Sysbar --meeting-prompt APP` asks about a call in APP.
     func meetingPromptTest(app: String, over: Bool) { meetings.askForTesting(app: app, over: over) }
@@ -748,39 +558,18 @@ final class StatusController: NSObject, NSPopoverDelegate {
     }
 
     /// Sysbar's own actions for the command bar, for the features turned on now.
-    private func commandBarActions() -> [CommandItem] {
-        commandBar.startCountdown = preferences.timerEnabled ? { [weak self] seconds in
-            self?.timers.addCountdown(seconds: seconds, name: "")
-            self?.showSection(.timer)
-        } : nil
-        return CommandBarActions(
-            preferences: preferences, timers: timers, keepAwake: keepAwake, meetings: meetings,
-            perform: { [weak self] action in self?.performCommandBarAction(action) }
+    func allCommandItems() -> [CommandItem] {
+        commandBar.startCountdown = timersModule.startCountdown
+        let own = CommandBarActions(
+            open: { [weak self] in self?.showSection(.system) },
+            settings: { [weak self] in self?.openSettings(page: nil) }
         ).items()
-    }
-
-    private func performCommandBarAction(_ action: CommandBarActions.Action) {
-        switch action {
-        case .section(let section): showSection(section)
-        case .arrange(let placement): arranger.perform(placement, gap: CGFloat(preferences.arrangeGap))
-        case .clipboardHistory: clipboard.showPanel()
-        case .newStash: shelf.createStash(startRenaming: true, reveal: true)
-        case .clipboardToStash: shelf.addClipboard()
-        case .startFocus: timers.startFocus(label: ""); showSection(.timer)
-        case .stopFocus: timers.stopFocus()
-        case .stopwatch: timers.toggleStopwatch(); showSection(.timer)
-        case .keepAwake(let duration): keepAwake.start(.duration(duration))
-        case .stopKeepingAwake: keepAwake.stop()
-        case .stopRecording: meetings.stop()
-        case .settings: openSettings(page: nil)
-        case .quit: NSApp.terminate(nil)
-        }
+        return own + modules.flatMap { $0.commandItems() }
     }
 
     /// For screenshots: `Sysbar --command-bar-test QUERY` opens the command bar with QUERY typed; with
     /// `--command-bar-run` too, the first result is run a second later, as Return would.
     func commandBarTest(query: String, run: Bool, actions: Bool) {
-        commandBarMade = true
         commandBar.open()
         commandBar.type(query)
         guard run || actions else { return }
@@ -817,7 +606,10 @@ final class StatusController: NSObject, NSPopoverDelegate {
     /// For screenshots: `Sysbar --open-tab fans` opens the panel on that tab (system, fans, keepAwake,
     /// stash, clipboard, timer), in the island or the popover, whichever Sysbar is in.
     func openTabForTesting(_ name: String) {
-        guard let section = PopoverSection.allCases.first(where: { "\($0)" == name }) else { return }
+        let section = name.hasPrefix("extension:")
+            ? PopoverSection.extensionTab(String(name.dropFirst("extension:".count)))
+            : PopoverSection.builtIn.first { "\($0)" == name }
+        guard let section else { return }
         Task {
             // Once a few samples are in, so the Fans tab is on offer and its graph has a line.
             try? await Task.sleep(for: .seconds(6))
@@ -998,7 +790,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private func makePanelContent(sizesToFit: Bool, row: NotchRowModel? = nil, target: PanelTarget? = nil) -> PanelHostingController<PopoverView> {
         // The user may have just approved the helper in System Settings.
         helper.refreshState()
-        keepAwake.refreshFromSystem()
+        modules.forEach { $0.panelWillOpen() }
         let model = PopoverViewModel(history: history)
         model.live.snapshot = lastSnapshot
         // Reopen on the tab shown last; a device that has since been deleted falls back to this Mac.
@@ -1058,7 +850,7 @@ final class StatusController: NSObject, NSPopoverDelegate {
     }
 
     /// Shows a tab, opening the island or the popover first when it is closed, and keeping the island open.
-    private func showSection(_ section: PopoverSection) {
+    func showSection(_ section: PopoverSection) {
         lastSection = section
         if viewModel == nil {
             pendingTarget = PanelTarget(section: section)
@@ -1080,20 +872,10 @@ final class StatusController: NSObject, NSPopoverDelegate {
     /// A click on a glyph of the island. Dictation's gives up on the recording; the recording light
     /// stops the call's recording, which is then written down; a launcher starts its feature.
     private func statusClicked(_ status: NotchStatus) {
+        if modules.contains(where: { $0.statusClicked(status) }) { return }
         switch status {
-        case .dictation: dictation.cancel()
-        case .meeting: meetingClicked()
-        case .switcher: switcher.openFromClick()
-        case .commandBar:
-            commandBarMade = true
-            commandBar.open()
-        case .arrange: showArrangeMenu()
+        case .dictation, .meeting, .switcher, .commandBar, .arrange: break
         }
-    }
-
-    private func showArrangeMenu() {
-        notch.close()
-        arrangeMenu.show()
     }
 
     /// A shake or the modifier key during a file drag: the stashes to drop on, in the island, or on the

@@ -67,6 +67,14 @@ Per-app network covers TCP and UDP sockets without loopback traffic.
 - `Sources/Sysbar` is the AppKit and SwiftUI app.
 - `Sources/SysbarFanHelper` is the root helper for fan speeds and keeping the lid closed awake.
   Changes to it need extra care; keep what it can do as narrow as it is today.
+- `Sources/Sysbar/Modules` holds Sysbar's own features, one module each (`SysbarModule`): its
+  shortcuts, its item on the island, its Command Bar commands, and what removing it undoes. A new
+  feature is a new module added to the list in `StatusController`, plus its entry in `FeatureID`
+  (`Sources/SysbarCore/FeatureManifest.swift`), which says what it may access and why.
+- `Sources/Sysbar/Extension*.swift` runs extensions written in JavaScript; `Extensions/` has their
+  guide, types, template and examples. An extension needs no change here: see
+  [Extensions/README.md](Extensions/README.md). Anything that widens what an extension can reach
+  needs the same care as the helper.
 - `Tests/SysbarCoreTests` covers the core library with Swift Testing.
 
 ## Making a change

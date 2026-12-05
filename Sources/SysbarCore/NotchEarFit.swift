@@ -29,6 +29,8 @@ public enum NotchStatus: String, CaseIterable, Sendable {
 public enum NotchSlot: Hashable, Sendable {
     case item(NotchItem)
     case status(NotchStatus)
+    /// One extension's item, by its id: each sits on its own in the place of the Extensions item.
+    case extensionItem(String)
 }
 
 /// One entry as laid out in an ear: how wide it is, and whether it is the readouts' bars (which keep

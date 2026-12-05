@@ -28,8 +28,13 @@ final class PopoverViewModel: ObservableObject {
 /// The tabs across the top, in order. The fans' and keep awake's are this Mac's, whichever machine
 /// the System page shows.
 @MainActor
-enum PopoverSection: CaseIterable {
+enum PopoverSection: Hashable {
     case system, fans, keepAwake, stash, clipboard, timer
+    /// An extension's own tab, by its id.
+    case extensionTab(String)
+
+    /// Sysbar's own tabs, in order; the extensions' come after them.
+    static let builtIn: [PopoverSection] = [.system, .fans, .keepAwake, .stash, .clipboard, .timer]
 
     var title: String {
         switch self {
@@ -39,6 +44,7 @@ enum PopoverSection: CaseIterable {
         case .stash: Stash.title
         case .clipboard: L("Clipboard")
         case .timer: L("Timers")
+        case .extensionTab(let id): ExtensionManager.shared.manifest(for: id)?.name ?? id
         }
     }
 
@@ -50,6 +56,7 @@ enum PopoverSection: CaseIterable {
         case .stash: Stash.symbol
         case .clipboard: "doc.on.clipboard"
         case .timer: "timer"
+        case .extensionTab(let id): ExtensionManager.shared.manifest(for: id)?.symbol ?? "puzzlepiece.extension"
         }
     }
 }
@@ -98,6 +105,7 @@ struct PopoverView: View {
     @ObservedObject var keepAwake: KeepAwakeController
     @ObservedObject var helper: HelperConnection
     @ObservedObject var shelf: ShelfController
+    @ObservedObject private var extensions = ExtensionManager.shared
     let clipboard: ClipboardController
     let timers: TimerController
     /// The island's strip, whose icon size the settings button shares; used while `isWide`.
@@ -159,6 +167,7 @@ struct PopoverView: View {
         case .stash: StashPage(shelf: shelf, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
         case .clipboard: ClipboardPage(clipboard: clipboard, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
         case .timer: TimerPage(timers: timers, preferences: preferences, isWide: isWide)
+        case .extensionTab(let id): ExtensionTabPage(extensions: .shared, id: id, isWide: isWide, maxHeight: pageLimit)
         }
     }
 
@@ -186,6 +195,7 @@ struct PopoverView: View {
         if preferences.shelfEnabled { sections.append(.stash) }
         if preferences.clipboardHistoryEnabled { sections.append(.clipboard) }
         if preferences.timerEnabled { sections.append(.timer) }
+        sections += extensions.tabIDs.map(PopoverSection.extensionTab)
         return sections
     }
 
@@ -198,15 +208,22 @@ struct PopoverView: View {
 
     // MARK: Tabs
 
-    /// The tabs, with Settings at the end. Only the selected one keeps its word, so the tabs fit, and
-    /// the others are icons with the word as their tooltip and spoken label.
+    /// The tabs, with Settings at the end. Only the selected one keeps its word, and only while it
+    /// fits: with many tabs every one is an icon, the word their tooltip and spoken label.
     private var sectionBar: some View {
-        HStack(spacing: 4) {
-            ForEach(sections, id: \.self) { sectionTab($0) }
+        ViewThatFits(in: .horizontal) {
+            sectionRow(showsTitle: true)
+            sectionRow(showsTitle: false)
+        }
+        .motion(.snappy(duration: 0.22), value: model.section)
+    }
+
+    private func sectionRow(showsTitle: Bool) -> some View {
+        HStack(spacing: showsTitle ? 4 : 2) {
+            ForEach(sections, id: \.self) { sectionTab($0, showsTitle: showsTitle) }
             Spacer(minLength: 8)
             settingsButton
         }
-        .motion(.snappy(duration: 0.22), value: model.section)
     }
 
     /// The panel's first row under the notch: on the System page the machine tabs and Settings at the
@@ -225,10 +242,10 @@ struct PopoverView: View {
         .frame(minHeight: topRow.iconSide)
     }
 
-    private func sectionTab(_ section: PopoverSection) -> some View {
+    private func sectionTab(_ section: PopoverSection, showsTitle canShowTitle: Bool) -> some View {
         let isSelected = shownSection == section
         let badge = section == .stash && shelf.totalItemCount > 0 ? "\(shelf.totalItemCount)" : nil
-        let showsTitle = isSelected
+        let showsTitle = isSelected && canShowTitle
         return Button {
             model.section = section
         } label: {
@@ -243,7 +260,8 @@ struct PopoverView: View {
             }
             .font(Font.callout.weight(isSelected ? .semibold : .regular))
             .lineLimit(1)
-            .padding(.horizontal, 10)
+            .fixedSize()
+            .padding(.horizontal, canShowTitle ? 10 : 8)
             .padding(.vertical, 5)
             .background {
                 if isSelected {
@@ -290,6 +308,7 @@ struct PopoverView: View {
         case .stash: return .shelf
         case .clipboard: return .clipboard
         case .timer: return .timer
+        case .extensionTab: return .extensions
         }
     }
 

@@ -314,6 +314,7 @@ final class IslandView: NSView {
         let hit = entries.first { itemViews[$0.core.slot].map { !$0.isHidden && $0.frame.contains(point) } ?? false }
         switch hit?.core.slot {
         case .item(let item): return item.section.map { PanelTarget(section: $0) }
+        case .extensionItem(let id): return PanelTarget(section: .extensionTab(id))
         case .status: return nil
         case nil: return nil
         }

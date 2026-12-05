@@ -3,7 +3,7 @@ import Foundation
 /// One thing the island's ears can hold: one per feature, and the System item, which is the readouts'
 /// bars as one. The raw value is the name the settings keep it under.
 public enum NotchItem: String, CaseIterable, Codable, Sendable {
-    case system, stash, clipboard, timer
+    case system, stash, clipboard, timer, extensions
     case temperature, keepAwake, dictation, meetings
     case switcher, commandBar, arrange
 
@@ -20,7 +20,7 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
 
     public var kind: Kind {
         switch self {
-        case .system, .stash, .clipboard, .timer, .temperature, .keepAwake: .tab
+        case .system, .stash, .clipboard, .timer, .temperature, .keepAwake, .extensions: .tab
         case .dictation, .meetings: .signal
         case .switcher, .commandBar, .arrange: .launcher
         }
@@ -31,7 +31,7 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
     public var visibilities: [NotchVisibility] {
         switch self {
         case .system, .stash, .clipboard, .timer: [.always, .whenOpen]
-        case .temperature, .keepAwake: [.always, .activeOrOpen, .whenOpen]
+        case .temperature, .keepAwake, .extensions: [.always, .activeOrOpen, .whenOpen]
         case .dictation, .meetings: [.whileActive, .hidden]
         case .switcher, .commandBar, .arrange: [.always, .whenOpen, .hidden]
         }
@@ -43,7 +43,7 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
     public var defaultVisibility: NotchVisibility {
         switch self {
         case .system, .stash, .clipboard, .timer: .always
-        case .temperature, .keepAwake: .activeOrOpen
+        case .temperature, .keepAwake, .extensions: .activeOrOpen
         case .dictation, .meetings: .whileActive
         case .switcher, .commandBar, .arrange: .hidden
         }
@@ -85,7 +85,7 @@ public struct NotchEarLayout: Equatable, Codable, Sendable {
     /// The default ears: the readouts left with a recording's glyph by the notch; on the right the
     /// fans and keep awake by the notch, then the other tabs, then the launchers.
     static let defaultLeft: [NotchItem] = [.system, .meetings, .dictation]
-    static let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .switcher, .commandBar, .arrange]
+    static let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .extensions, .switcher, .commandBar, .arrange]
 
     public static let standard = NotchEarLayout(left: defaultLeft, right: defaultRight)
 

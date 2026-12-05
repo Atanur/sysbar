@@ -7,8 +7,8 @@ import Testing
     private let everything = Set(NotchItem.allCases)
 
     private let tabs: Set<NotchItem> = [.system, .stash, .clipboard, .timer]
-    private let everyTab: Set<NotchItem> = [.system, .temperature, .keepAwake, .stash, .clipboard, .timer]
-    private let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .switcher, .commandBar, .arrange]
+    private let everyTab: Set<NotchItem> = [.system, .temperature, .keepAwake, .stash, .clipboard, .timer, .extensions]
+    private let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .extensions, .switcher, .commandBar, .arrange]
 
     @Test func theStandardLayoutHasTheReadoutsLeftAndTheFeatureIconsRight() {
         let layout = NotchEarLayout.standard
@@ -28,7 +28,7 @@ import Testing
         #expect(layout.ears(available: everything, active: active, open: false).right == [.keepAwake, .stash, .clipboard, .timer])
         #expect(layout.ears(available: everything, active: active, open: false).left == [.system, .dictation])
         // Open, the fans' and keep awake's tabs are there whether or not they apply.
-        #expect(layout.ears(available: everything, open: true).right == [.temperature, .keepAwake, .stash, .clipboard, .timer])
+        #expect(layout.ears(available: everything, open: true).right == [.temperature, .keepAwake, .stash, .clipboard, .timer, .extensions])
         #expect(Set(NotchItem.allCases.filter { $0.kind == .tab }) == everyTab)
     }
 
@@ -73,7 +73,7 @@ import Testing
     @Test func duplicatesAreDroppedAndTheFirstPlaceWins() {
         let layout = NotchEarLayout(left: [.stash, .stash, .clipboard], right: [.clipboard, .stash])
         #expect(layout.left == [.system, .stash, .clipboard, .meetings, .dictation])
-        #expect(layout.right == [.temperature, .keepAwake, .timer, .switcher, .commandBar, .arrange])
+        #expect(layout.right == [.temperature, .keepAwake, .timer, .extensions, .switcher, .commandBar, .arrange])
         #expect(Set(layout.left + layout.right) == everything)
         #expect((layout.left + layout.right).count == everything.count)
     }
@@ -85,10 +85,10 @@ import Testing
     @Test func aMissingItemGoesToItsDefaultPlace() {
         let layout = NotchEarLayout(left: [.stash], right: [])
         #expect(layout.left == [.system, .stash, .meetings, .dictation])
-        #expect(layout.right == [.temperature, .keepAwake, .clipboard, .timer, .switcher, .commandBar, .arrange])
+        #expect(layout.right == [.temperature, .keepAwake, .clipboard, .timer, .extensions, .switcher, .commandBar, .arrange])
         // A layout from before the glyphs were items: they go by the notch, the launchers last.
         let old = NotchEarLayout(left: [.system], right: [.timer, .stash, .clipboard])
-        #expect(old.right == [.temperature, .keepAwake, .timer, .stash, .clipboard, .switcher, .commandBar, .arrange])
+        #expect(old.right == [.temperature, .keepAwake, .timer, .stash, .clipboard, .extensions, .switcher, .commandBar, .arrange])
     }
 
     @Test func movingAnItemAcrossKeepsEveryItemOnce() {
@@ -108,7 +108,7 @@ import Testing
 
     @Test func shiftingStaysInsideTheEar() {
         let layout = NotchEarLayout.standard
-        #expect(layout.shifting(.clipboard, by: -1).right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .switcher, .commandBar, .arrange])
+        #expect(layout.shifting(.clipboard, by: -1).right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .extensions, .switcher, .commandBar, .arrange])
         #expect(layout.shifting(.temperature, by: -1) == layout)
         #expect(layout.shifting(.arrange, by: 1) == layout)
     }
@@ -150,7 +150,7 @@ import Testing
         let newer = Data(#"{"left":["hologram","stash"],"right":["clipboard"],"whenOpen":["hologram","clipboard"],"visibility":{"hologram":"always","dictation":"sometimes","keepAwake":"always","temperature":"hidden"}}"#.utf8)
         let read = try JSONDecoder().decode(NotchEarLayout.self, from: newer)
         #expect(read.left == [.system, .stash, .meetings, .dictation])
-        #expect(read.right == [.temperature, .keepAwake, .clipboard, .timer, .switcher, .commandBar, .arrange])
+        #expect(read.right == [.temperature, .keepAwake, .clipboard, .timer, .extensions, .switcher, .commandBar, .arrange])
         #expect(read.whenOpen == [.clipboard])
         #expect(read.visibility(of: .keepAwake) == .always)
         #expect(read.visibility(of: .temperature) == .activeOrOpen)
@@ -167,7 +167,7 @@ import Testing
         let stored = Data(#"{"left":["system","fan"],"right":["clipboard","stash"],"whenOpen":["fan","stash"]}"#.utf8)
         let read = try JSONDecoder().decode(NotchEarLayout.self, from: stored)
         #expect(read.left == [.system, .meetings, .dictation])
-        #expect(read.right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .switcher, .commandBar, .arrange])
+        #expect(read.right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .extensions, .switcher, .commandBar, .arrange])
         #expect(read.whenOpen == [.stash])
     }
 

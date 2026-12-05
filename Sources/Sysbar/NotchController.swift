@@ -472,6 +472,16 @@ final class NotchController {
                     )]
                 }
                 return open ? [IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: true)] : []
+            case .extensions:
+                // Each extension on its own, in the Extensions item's place; closed, only those the
+                // item's visibility lets show.
+                return features.features.compactMap { feature -> IslandEntry? in
+                    guard case .extensionTab(let id) = feature.section, case .extensionValue(let value) = feature.kind else { return nil }
+                    let showsClosed = ears.shows(item, available: true, active: feature.isActive, open: false)
+                    guard open || showsClosed else { return nil }
+                    let width = value.map { ExtensionIslandStrip.width([$0], side: side) } ?? side
+                    return IslandEntry(core: NotchEarEntry(slot: .extensionItem(id), width: width), revealed: !showsClosed)
+                }
             case _ where item.kind == .tab:
                 return [IslandEntry(core: NotchEarEntry(item: item, width: width(of: item, side: side)), revealed: reveal)]
             default:
@@ -488,8 +498,10 @@ final class NotchController {
 
     /// A feature's icon is as wide as it is tall; the timers' item is a row of rings while there are timers.
     private func width(of item: NotchItem, side: CGFloat) -> CGFloat {
-        guard item == .timer, case .timer(let count) = features.features.first(where: { $0.item == .timer })?.kind else { return side }
-        return TimerRings.width(count: count, side: side)
+        switch features.features.first(where: { $0.item == item })?.kind {
+        case .timer(let count)?: TimerRings.width(count: count, side: side)
+        default: side
+        }
     }
 
     /// The closed island, or with `open` the row the open one keeps on top, which has the items

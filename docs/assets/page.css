@@ -135,3 +135,10 @@ h1 { margin: 0; font-size: clamp(36px, 5.6vw, 64px); line-height: 1.04; letter-s
 /* a comparison table keeps readable columns on a phone and scrolls sideways instead */
 .table-wrap table { min-width: 760px; }
 .table-wrap th[scope="row"] { position: sticky; inset-inline-start: 0; background: var(--surface); }
+
+/* code blocks on the extensions guide */
+.body pre { margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font: 14px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); tab-size: 2; }
+.body pre code { padding: 0; border: 0; border-radius: 0; background: none; font: inherit; }
+.body section { min-width: 0; }
+.body td code { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .body th, .body td { padding: 10px; } }

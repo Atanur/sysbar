@@ -52,8 +52,16 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | **[Meetings](https://sysbar.atanur.dev/meetings/)** | Record a call in Zoom, Teams or Meet and get it written down on your Mac, with what you said and what the others said. |
 | **[Command Bar](https://sysbar.atanur.dev/command-bar/)** | Press ⌥Space to open apps and files, run Sysbar's actions and the Mac's commands, do sums, convert units and currencies, translate text and search the web. What you use most comes first. |
 | **[Servers over SSH](https://sysbar.atanur.dev/server-monitoring/)** | Watch a Linux server or another Mac with your own ssh keys. Nothing to install on it. |
+| **[Extensions](https://sysbar.atanur.dev/extensions/)** | Turn on only the features you use: Settings › Extensions shows each one with what it may access, and turns it on, off or removes it. Write your own in JavaScript, with no Apple account: commands in the Command Bar, an item beside the notch and a tab of its own. |
 
 Sysbar is in 13 languages and follows your system language. Every feature is explained on the [website](https://sysbar.atanur.dev).
+
+## Write an extension
+
+An extension is a folder with a `manifest.json` and a `main.js`. Copy [Extensions/Template](Extensions/Template),
+load it in **Settings › Extensions › Load Folder…**, and it reloads every time you save. It can only do what its
+manifest asks for and you allow: requests to the hosts it lists, notifications, the clipboard. The
+[guide](Extensions/README.md) has the API, and [sysbar.d.ts](Extensions/sysbar.d.ts) its types.
 
 ## Build from source
 
@@ -68,7 +76,7 @@ Sysbar is not on the App Store: it reads power data through a system interface t
 
 ## Contributing
 
-Bug reports, translations and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers building, testing, translating and releasing. Please report security problems privately as described in the [security policy](.github/SECURITY.md), and accessibility barriers as described in [ACCESSIBILITY.md](ACCESSIBILITY.md).
+Bug reports, translations, extensions and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers building, testing, translating and releasing. Please report security problems privately as described in the [security policy](.github/SECURITY.md), and accessibility barriers as described in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## License
 

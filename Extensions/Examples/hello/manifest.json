@@ -1,0 +1,12 @@
+{
+  "id": "dev.sysbar.hello",
+  "name": "Hello",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "A first extension: a counter that remembers, a list you can copy from, and a notification.",
+  "author": "Sysbar",
+  "symbol": "hand.wave",
+  "permissions": {
+    "notifications": "Says how many times you have counted"
+  }
+}

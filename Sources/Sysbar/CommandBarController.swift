@@ -110,6 +110,7 @@ final class CommandBarController {
         var items: [CommandItem] = []
         if on(.sysbar) { items += actions() + settingsItems() }
         if on(.system) { items += SystemCommand.allCases.map(\.item) }
+        items += ExtensionManager.shared.commandItems()
         items += CommandBarSources.modeItems(preferences: preferences, isOn: on)
         if on(.snippets) { items += CommandBarSources.snippetItems(preferences.commandBarSnippets) }
         if on(.web) { items += CommandBarSources.linkItems(preferences.commandBarQuickLinks) }
@@ -129,7 +130,7 @@ final class CommandBarController {
     }
 
     private func settingsItems() -> [CommandItem] {
-        SettingsPage.all(deviceIDs: []).filter { $0 != .findDevices && $0 != .thisMac }.map { page in
+        SettingsPage.all(deviceIDs: []).filter { $0 != .findDevices && $0 != .thisMac && preferences.lists($0) }.map { page in
             CommandItem(
                 id: "settings:\(page)", title: page.title, subtitle: L("Sysbar Settings"), icon: .symbol(page.symbol),
                 keywords: ["settings", L("Settings")], action: .perform { [weak self] in self?.openSettings(page) }

@@ -17,6 +17,7 @@ extension Preferences {
         case .switcher: switcherEnabled
         case .commandBar: commandBarEnabled
         case .arrange: arrangeEnabled
+        case .extensions: ExtensionManager.shared.hasSurface
         }
     }
 
@@ -39,6 +40,7 @@ extension NotchItem {
         case .switcher: L("Switcher is off")
         case .commandBar: L("Command Bar is off")
         case .arrange: L("Arrange is off")
+        case .extensions: L("No extension shows anything here yet")
         }
     }
 
@@ -53,6 +55,7 @@ extension NotchItem {
         case .switcher: L("Opens the switcher")
         case .commandBar: L("Opens the Command Bar")
         case .arrange: L("Arranges the front window")
+        case .extensions: L("Shows what your extensions show beside the notch")
         }
     }
 }

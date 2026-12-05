@@ -7,9 +7,11 @@ public enum SettingsPage: Hashable, Sendable {
     case device(UUID)
     /// Devices found on this network and in Tailscale, opened from the devices section's add button.
     case findDevices
-    case general, menuBarReadouts, menuBarAppearance, notch, panel
+    case general, extensions, menuBarReadouts, menuBarAppearance, notch, panel
     case fans, keepAwake, shelf, clipboard, timer, switcher, commandBar, arrange, dictation, meetings
     case about
+    /// An added extension's own page, by its id, listed while it is on.
+    case addedExtension(String)
 
     /// Where the settings window opens when no page is asked for: the first page of the sidebar.
     public static let start = SettingsPage.general
@@ -44,7 +46,7 @@ public enum SettingsSection: CaseIterable, Sendable {
         switch self {
         case .app: [.general, .about]
         case .display: [.menuBarReadouts, .menuBarAppearance, .notch, .panel]
-        case .features: [.fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings]
+        case .features: [.extensions, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings]
         case .devices: [.thisMac] + deviceIDs.map(SettingsPage.device)
         }
     }
