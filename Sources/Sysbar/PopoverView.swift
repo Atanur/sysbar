@@ -303,7 +303,7 @@ struct PopoverView: View {
         switch shownSection {
         case .system:
             if case .remote(let id) = model.selection { return .device(id) }
-            return .thisMac
+            return .system
         case .fans: return .fans
         case .keepAwake: return .keepAwake
         case .stash: return .shelf

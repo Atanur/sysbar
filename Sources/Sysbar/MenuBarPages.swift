@@ -2,12 +2,13 @@ import AppKit
 import SysbarCore
 import SwiftUI
 
-/// Which metrics appear in the menu bar, in what order, and when the battery joins them.
-struct MenuBarReadoutsPage: View {
+/// Which metrics the readouts show, in what order, and when the battery joins them: the same in the
+/// menu bar, beside the notch and in the panel.
+struct ReadoutGroups: View {
     @ObservedObject var preferences: Preferences
 
     var body: some View {
-        SettingsPageScaffold(page: .menuBarReadouts) {
+        Group {
             SettingsGroup(title: L("Preview")) { MenuBarPreview(preferences: preferences) }
 
             SettingsGroup(
@@ -53,15 +54,13 @@ struct MenuBarReadoutsPage: View {
     }
 }
 
-/// How the menu bar readout is drawn.
-struct MenuBarAppearancePage: View {
+/// How the readouts are drawn: bars, values or both, and whether the bars take the load's colours.
+struct ReadoutStyleGroup: View {
     @ObservedObject var preferences: Preferences
 
     var body: some View {
-        SettingsPageScaffold(page: .menuBarAppearance) {
-            SettingsGroup(title: L("Preview"), footer: previewFooter) { MenuBarPreview(preferences: preferences) }
-
-            SettingsGroup {
+        Group {
+            SettingsGroup(title: L("Look")) {
                 SettingsRow(symbol: "rectangle.split.3x1", title: L("Style")) {
                     Picker(L("Style"), selection: $preferences.menuBarStyle) {
                         ForEach(MenuBarStyle.allCases, id: \.self) { Text($0.title).tag($0) }
@@ -79,10 +78,6 @@ struct MenuBarAppearancePage: View {
                 }
             }
         }
-    }
-
-    private var previewFooter: String? {
-        preferences.sysbarPlacement == .menuBar ? nil : L("Takes effect once Sysbar is shown in the menu bar, under General.")
     }
 }
 

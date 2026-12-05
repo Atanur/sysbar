@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "Authenticatie mislukt. Wachtwoorden worden niet ondersteund; gebruik een ssh-sleutel of ssh-agent.";
 "Behavior" = "Gedrag";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Sleep een rij om de volgorde te wijzigen. Schijf- en GPU-kaarten verschijnen alleen als de server die gegevens meldt. De proceslijst wordt altijd getoond.";
-"How the cards and the busiest apps are laid out in the panel" = "Hoe kaarten en de drukste apps in het paneel worden geschikt";
 "In use" = "In gebruik";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Instellingen voor menubalk, notch, paneel, metingen en updates gaan terug naar de standaard.";
-"Panel" = "Paneel";
 "Peak %@" = "Piek %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Balken beginnen neutraal en worden amber, oranje en rood naarmate de belasting stijgt";
 "Battery draw %@ W" = "Batterijverbruik %@ W";
@@ -74,7 +72,6 @@
 "Measuring…" = "Meten…";
 "Memory" = "Geheugen";
 "Memory (RAM)" = "Geheugen (RAM)";
-"Menu Bar" = "Menubalk";
 "Menu bar preview" = "Voorbeeld menubalk";
 "Model" = "Model";
 "Moderate" = "Gemiddeld";
@@ -120,7 +117,6 @@
 "System language" = "Systeemtaal";
 "Table columns" = "Tabelkolommen";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "Werkt zodra Sysbar bovenaan het scherm wordt getoond, onder Algemeen.";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "Werkt zodra Sysbar in de menubalk wordt getoond, onder Algemeen.";
 "Test connection" = "Verbinding testen";
 "The connection timed out." = "De verbinding is verlopen.";
 "The connection was refused. Is the SSH server running?" = "De verbinding is geweigerd. Draait de SSH-server?";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "Welkom bij Sysbar";
 "What's new, help, privacy and data sources" = "Nieuw, hulp, privacy en gegevensbronnen";
 "Where Sysbar lives, language, startup, updates and reset" = "Waar Sysbar staat, taal, opstarten, updates en herstellen";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "Welke metingen Sysbar toont, in de menubalk of naast de notch, en in welke volgorde";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Welke waarden verschijnen, en in welke volgorde, stel je in op de pagina Weergaven. Alleen zoveel als naast de notch passen, samen met de andere onderdelen aan dezelfde kant, worden getoond; de rest staat in het geopende paneel.";
 "While dragging files" = "Tijdens het slepen van bestanden";
 "While you are away, the cursor moves a little, so apps see you as active." = "Terwijl je weg bent, beweegt de aanwijzer een beetje, zodat apps je als actief zien.";
 "Window" = "Venster";
@@ -382,11 +376,9 @@
 "Find devices" = "Apparaten zoeken";
 "Find on this network…" = "Zoeken in dit netwerk…";
 "Graphs show %@" = "Grafieken tonen %@";
-"How the menu bar readout looks" = "Hoe de weergave in de menubalk eruitziet";
 "Macs on this network and machines in your Tailscale" = "Macs in dit netwerk en machines in je Tailscale";
 "Not reachable" = "Niet bereikbaar";
 "Only Sysbar forgets it; nothing changes on the device" = "Alleen Sysbar vergeet het; op het apparaat verandert niets";
-"Readouts" = "Weergaven";
 "Remove %@?" = "%@ verwijderen?";
 "Remove device" = "Apparaat verwijderen";
 "Remove…" = "Verwijder…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "Wat je extensies van macOS nodig hebben, en een paar opties.";
 "Scroll to see the rest" = "Scrol om de rest te zien";
 "Scroll to the end of the list to go on" = "Scrol naar het einde van de lijst om verder te gaan";
+"Look" = "Uiterlijk";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "Wat de metingen tonen en hoe ze eruitzien, in de menubalk, naast de notch en in het paneel";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Welke metingen en in welke volgorde stel je in op de pagina Systeem onder Extensies. Alleen zoveel als er naast de notch passen met de andere onderdelen aan dezelfde kant worden getoond; de rest staat in het open paneel.";

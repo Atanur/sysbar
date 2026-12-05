@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "Échec de l'authentification. Les mots de passe ne sont pas pris en charge ; utilisez une clé ssh ou ssh-agent.";
 "Behavior" = "Comportement";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Faites glisser une ligne pour changer l'ordre. Les cartes Disque et GPU n'apparaissent que si le serveur fournit ces données. Le tableau des processus est toujours affiché.";
-"How the cards and the busiest apps are laid out in the panel" = "Disposition des cartes et des apps les plus actives dans le panneau";
 "In use" = "Utilisé";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Les réglages de la barre des menus, de l'encoche, du panneau, de l'échantillonnage et des mises à jour reviennent à leurs valeurs par défaut.";
-"Panel" = "Panneau";
 "Peak %@" = "Pic %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Les barres restent neutres puis passent à l'ambre, à l'orange et au rouge à mesure que la charge augmente";
 "Battery draw %@ W" = "Consommation de la batterie %@ W";
@@ -74,7 +72,6 @@
 "Measuring…" = "Mesure en cours…";
 "Memory" = "Mémoire";
 "Memory (RAM)" = "Mémoire (RAM)";
-"Menu Bar" = "Barre des menus";
 "Menu bar preview" = "Aperçu de la barre des menus";
 "Model" = "Modèle";
 "Moderate" = "Modéré";
@@ -120,7 +117,6 @@
 "System language" = "Langue du système";
 "Table columns" = "Colonnes du tableau";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "Prend effet dès que Sysbar s'affiche en haut de l'écran, sous Général.";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "Prend effet dès que Sysbar s'affiche dans la barre des menus, sous Général.";
 "Test connection" = "Tester la connexion";
 "The connection timed out." = "La connexion a expiré.";
 "The connection was refused. Is the SSH server running?" = "La connexion a été refusée. Le serveur SSH est-il en cours d'exécution ?";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "Bienvenue dans Sysbar";
 "What's new, help, privacy and data sources" = "Nouveautés, aide, confidentialité et sources de données";
 "Where Sysbar lives, language, startup, updates and reset" = "Emplacement de Sysbar, langue, démarrage, mises à jour et réinitialisation";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "Les mesures affichées par Sysbar, dans la barre des menus ou à côté de l'encoche, et leur ordre";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Les mesures affichées, et leur ordre, se choisissent sur la page Indicateurs. Seules celles qui tiennent à côté de l’encoche, avec les autres éléments de la même oreille, sont affichées ; les autres sont dans le panneau ouvert.";
 "While dragging files" = "En faisant glisser des fichiers";
 "While you are away, the cursor moves a little, so apps see you as active." = "Pendant votre absence, le pointeur bouge un peu pour que les apps vous voient actif.";
 "Window" = "Fenêtre";
@@ -382,11 +376,9 @@
 "Find devices" = "Trouver des appareils";
 "Find on this network…" = "Trouver sur ce réseau…";
 "Graphs show %@" = "Les graphiques couvrent %@";
-"How the menu bar readout looks" = "Apparence de l'affichage dans la barre des menus";
 "Macs on this network and machines in your Tailscale" = "Les Mac de ce réseau et les machines de votre Tailscale";
 "Not reachable" = "Injoignable";
 "Only Sysbar forgets it; nothing changes on the device" = "Seul Sysbar l'oublie ; rien ne change sur l'appareil";
-"Readouts" = "Indicateurs";
 "Remove %@?" = "Supprimer %@ ?";
 "Remove device" = "Supprimer l'appareil";
 "Remove…" = "Supprimer…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "Ce dont vos extensions ont besoin de macOS, et quelques options.";
 "Scroll to see the rest" = "Faites défiler pour voir la suite";
 "Scroll to the end of the list to go on" = "Faites défiler jusqu’à la fin de la liste pour continuer";
+"Look" = "Apparence";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "Ce que montrent les indicateurs et leur apparence, dans la barre des menus, à côté de l’encoche et dans le panneau";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Les indicateurs et leur ordre se choisissent sur la page Système, dans Extensions. Seuls ceux qui tiennent à côté de l’encoche avec les autres éléments du même côté sont affichés ; les autres sont dans le panneau ouvert.";

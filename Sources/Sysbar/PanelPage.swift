@@ -3,13 +3,13 @@ import SwiftUI
 
 /// The panel's layout: how its cards are arranged, and the table of the busiest apps under them.
 /// Which cards appear is chosen per device, on its page.
-struct PanelPage: View {
+struct PanelGroups: View {
     @ObservedObject var preferences: Preferences
     /// Opens this Mac's page, where its cards are chosen.
     let showThisMac: () -> Void
 
     var body: some View {
-        SettingsPageScaffold(page: .panel, animating: AnyHashable(preferences.showsApps)) {
+        Group {
             SettingsGroup(
                 title: L("Cards"),
                 footer: L("Each device's page, under Devices, sets which cards its tab shows and in what order.")

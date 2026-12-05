@@ -389,8 +389,6 @@
 "Hold, to record while the keys are down. Press, to start with one press and stop with the next. Escape throws a recording away." = "Hold, to record while the keys are down. Press, to start with one press and stop with the next. Escape throws a recording away.";
 "Holds the files you drop on it, in a folder you choose" = "Holds the files you drop on it, in a folder you choose";
 "How long" = "How long";
-"How the cards and the busiest apps are laid out in the panel" = "How the cards and the busiest apps are laid out in the panel";
-"How the menu bar readout looks" = "How the menu bar readout looks";
 "How to connect a device" = "How to connect a device";
 "Icon" = "Icon";
 "Icon colors" = "Icon colors";
@@ -488,6 +486,7 @@
 "Log Out" = "Log Out";
 "Long break" = "Long break";
 "Long break after" = "Long break after";
+"Look" = "Look";
 "Look for Macs on this network" = "Look for Macs on this network";
 "Looking…" = "Looking…";
 "Low" = "Low";
@@ -508,7 +507,6 @@
 "Meetings is off" = "Meetings is off";
 "Memory" = "Memory";
 "Memory (RAM)" = "Memory (RAM)";
-"Menu Bar" = "Menu Bar";
 "Menu bar" = "Menu bar";
 "Menu bar item" = "Menu bar item";
 "Menu bar preview" = "Menu bar preview";
@@ -640,7 +638,6 @@
 "Others" = "Others";
 "Otherwise the recording is deleted once the call is written down." = "Otherwise the recording is deleted once the call is written down.";
 "Page %1$@ of %2$@" = "Page %1$@ of %2$@";
-"Panel" = "Panel";
 "Paste" = "Paste";
 "Pause" = "Pause";
 "Pause the Stopwatch" = "Pause the Stopwatch";
@@ -685,7 +682,6 @@
 "Read the clipboard" = "Read the clipboard";
 "Readings sit either side of the notch. Rest the pointer there to open the panel." = "Readings sit either side of the notch. Rest the pointer there to open the panel.";
 "Readings stay on this Mac." = "Readings stay on this Mac.";
-"Readouts" = "Readouts";
 "Readouts shown" = "Readouts shown";
 "Ready for the next round?" = "Ready for the next round?";
 "Recent" = "Recent";
@@ -876,7 +872,6 @@
 "System readouts" = "System readouts";
 "Table columns" = "Table columns";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "Takes effect once Sysbar is shown at the top of the screen, under General.";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "Takes effect once Sysbar is shown in the menu bar, under General.";
 "Teal" = "Teal";
 "Temperature" = "Temperature";
 "Temperature and fans" = "Temperature and fans";
@@ -1036,6 +1031,7 @@
 "What it adds" = "What it adds";
 "What it asks for" = "What it asks for";
 "What it finds" = "What it finds";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "What the readouts show and how they look, in the menu bar, beside the notch and in the panel";
 "What to keep" = "What to keep";
 "What you copy in these apps is not kept in the clipboard history." = "What you copy in these apps is not kept in the clipboard history.";
 "What your extensions need from macOS, and a few options." = "What your extensions need from macOS, and a few options.";
@@ -1052,8 +1048,7 @@
 "Where Sysbar lives, language, startup, updates and reset" = "Where Sysbar lives, language, startup, updates and reset";
 "Where should Sysbar live?" = "Where should Sysbar live?";
 "Where your extensions sit; each one's page in Settings says when it shows" = "Where your extensions sit; each one's page in Settings says when it shows";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel.";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel.";
 "While %@ is open" = "While %@ is open";
 "While a timer runs" = "While a timer runs";
 "While an app is open" = "While an app is open";

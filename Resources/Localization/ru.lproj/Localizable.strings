@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "Ошибка аутентификации. Пароли не поддерживаются; используйте ключ ssh или ssh-agent.";
 "Behavior" = "Поведение";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Перетащите строку, чтобы изменить порядок. Карточки диска и GPU появляются, только если сервер передаёт эти данные. Таблица процессов показывается всегда.";
-"How the cards and the busiest apps are laid out in the panel" = "Как карточки и самые загруженные приложения расположены на панели";
 "In use" = "Используется";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Настройки строки меню, выреза, панели, частоты опроса и обновлений вернутся к значениям по умолчанию.";
-"Panel" = "Панель";
 "Peak %@" = "Пик %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Полоски начинаются с нейтрального цвета и по мере роста нагрузки становятся янтарными, оранжевыми и красными";
 "Battery draw %@ W" = "Потребление от батареи %@ Вт";
@@ -74,7 +72,6 @@
 "Measuring…" = "Измерение…";
 "Memory" = "Память";
 "Memory (RAM)" = "Память (RAM)";
-"Menu Bar" = "Строка меню";
 "Menu bar preview" = "Предпросмотр строки меню";
 "Model" = "Модель";
 "Moderate" = "Средняя";
@@ -120,7 +117,6 @@
 "System language" = "Язык системы";
 "Table columns" = "Столбцы таблицы";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "Действует, когда Sysbar показан вверху экрана, в разделе «Основные».";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "Действует, когда Sysbar показан в строке меню, в разделе «Основные».";
 "Test connection" = "Проверить подключение";
 "The connection timed out." = "Время ожидания подключения истекло.";
 "The connection was refused. Is the SSH server running?" = "В подключении отказано. Запущен ли SSH-сервер?";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "Добро пожаловать в Sysbar";
 "What's new, help, privacy and data sources" = "Что нового, помощь, конфиденциальность и источники данных";
 "Where Sysbar lives, language, startup, updates and reset" = "Где находится Sysbar, язык, запуск, обновления и сброс";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "Какие показатели и в каком порядке Sysbar показывает в строке меню или рядом с вырезом";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Какие показатели видны и в каком порядке, задаётся на странице «Показатели». Показывается лишь столько, сколько помещается рядом с вырезом вместе с другими элементами той же стороны; остальные есть в открытой панели.";
 "While dragging files" = "При перетаскивании файлов";
 "While you are away, the cursor moves a little, so apps see you as active." = "Пока вас нет, указатель немного двигается, и приложения считают вас активным.";
 "Window" = "Окно";
@@ -382,11 +376,9 @@
 "Find devices" = "Найти устройства";
 "Find on this network…" = "Найти в этой сети…";
 "Graphs show %@" = "Графики показывают %@";
-"How the menu bar readout looks" = "Как выглядят показатели в строке меню";
 "Macs on this network and machines in your Tailscale" = "Mac в этой сети и машины в вашем Tailscale";
 "Not reachable" = "Недоступно";
 "Only Sysbar forgets it; nothing changes on the device" = "Sysbar просто забудет его; на устройстве ничего не изменится";
-"Readouts" = "Показатели";
 "Remove %@?" = "Удалить «%@»?";
 "Remove device" = "Удалить устройство";
 "Remove…" = "Удалить…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "Что вашим расширениям нужно от macOS, и несколько настроек.";
 "Scroll to see the rest" = "Прокрутите, чтобы увидеть остальное";
 "Scroll to the end of the list to go on" = "Прокрутите список до конца, чтобы продолжить";
+"Look" = "Вид";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "Что показывают индикаторы и как они выглядят — в строке меню, рядом с вырезом и на панели";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Какие индикаторы и в каком порядке, выбирается на странице «Система» в разделе «Расширения». Показывается столько, сколько помещается рядом с вырезом вместе с другими элементами той же стороны; остальные — в открытой панели.";

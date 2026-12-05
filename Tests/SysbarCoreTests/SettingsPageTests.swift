@@ -28,16 +28,15 @@ import Testing
         let pages = SettingsPage.all(deviceIDs: [first])
         #expect(Set(pages).count == pages.count)
         let expected: [SettingsPage] = [
-            .thisMac, .device(first), .findDevices, .general, .extensions, .menuBarReadouts, .menuBarAppearance, .notch,
-            .panel, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .about,
+            .thisMac, .device(first), .findDevices, .general, .extensions, .system, .notch,
+            .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .about,
         ]
         #expect(Set(pages) == Set(expected))
     }
 
     @Test func theSidebarStartsWithGeneralAndAboutThenHowSysbarShowsItself() {
-        #expect(SettingsSection.allCases == [.app, .display, .features, .devices])
-        #expect(SettingsSection.app.pages(deviceIDs: []) == [.general, .about])
-        #expect(SettingsSection.display.pages(deviceIDs: []) == [.menuBarReadouts, .menuBarAppearance, .notch, .panel])
+        #expect(SettingsSection.allCases == [.app, .features, .devices])
+        #expect(SettingsSection.app.pages(deviceIDs: []) == [.general, .about, .notch])
     }
 
     @Test func onlyTheFeaturesAndTheDevicesHaveAHeader() {
@@ -51,13 +50,12 @@ import Testing
 
     @Test func theClipboardTheTimersAndTheWindowFeaturesHaveTheirOwnPagesAfterTheStash() {
         let features = SettingsSection.features.pages(deviceIDs: [])
-        #expect(features == [.extensions, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings])
+        #expect(features == [.extensions, .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings])
     }
 
-    @Test func onlyTheMenuBarAndNotchPagesBelongToAPlacement() {
-        #expect(SettingsPage.menuBarAppearance.placement == .menuBar)
+    @Test func onlyTheNotchPageBelongsToAPlacement() {
         #expect(SettingsPage.notch.placement == .notch)
-        let others = SettingsPage.all(deviceIDs: [first]).filter { $0 != .menuBarAppearance && $0 != .notch }
+        let others = SettingsPage.all(deviceIDs: [first]).filter { $0 != .notch }
         #expect(others.allSatisfy { $0.placement == nil })
     }
 

@@ -6,6 +6,7 @@ import Testing
         let pages = FeatureID.allCases.map(\.settingsPage)
         #expect(Set(pages).count == pages.count)
         let featurePages = SettingsSection.features.pages(deviceIDs: []).filter { $0 != .extensions }
+        #expect(FeatureID.system.settingsPage == .system)
         for page in featurePages {
             #expect(pages.contains(page), "no feature opens \(page)")
         }

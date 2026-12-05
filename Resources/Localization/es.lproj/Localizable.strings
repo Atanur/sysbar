@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "La autenticación ha fallado. No se admiten contraseñas; usa una clave ssh o ssh-agent.";
 "Behavior" = "Comportamiento";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Arrastra una fila para cambiar el orden. Las tarjetas de disco y GPU solo aparecen si el servidor envía esos datos. La tabla de procesos siempre se muestra.";
-"How the cards and the busiest apps are laid out in the panel" = "Cómo se ordenan las tarjetas y las apps más activas en el panel";
 "In use" = "En uso";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Los ajustes de barra de menús, notch, panel, muestreo y actualizaciones vuelven a sus valores por omisión.";
-"Panel" = "Panel";
 "Peak %@" = "Máximo %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Las barras empiezan en neutro y pasan a ámbar, naranja y rojo a medida que aumenta la carga";
 "Battery draw %@ W" = "Consumo de batería %@ W";
@@ -74,7 +72,6 @@
 "Measuring…" = "Midiendo…";
 "Memory" = "Memoria";
 "Memory (RAM)" = "Memoria (RAM)";
-"Menu Bar" = "Barra de menús";
 "Menu bar preview" = "Vista previa de la barra de menús";
 "Model" = "Modelo";
 "Moderate" = "Moderada";
@@ -120,7 +117,6 @@
 "System language" = "Idioma del sistema";
 "Table columns" = "Columnas de la tabla";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "Se aplica cuando Sysbar se muestra en la parte superior de la pantalla, en General.";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "Se aplica cuando Sysbar se muestra en la barra de menús, en General.";
 "Test connection" = "Probar conexión";
 "The connection timed out." = "Se agotó el tiempo de conexión.";
 "The connection was refused. Is the SSH server running?" = "La conexión ha sido rechazada. ¿Está en marcha el servidor SSH?";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "Bienvenido a Sysbar";
 "What's new, help, privacy and data sources" = "Novedades, ayuda, privacidad y fuentes de datos";
 "Where Sysbar lives, language, startup, updates and reset" = "Dónde está Sysbar, idioma, inicio, actualizaciones y restablecer";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "Qué métricas muestra Sysbar, en la barra de menús o junto al notch, y en qué orden";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Qué indicadores aparecen, y en qué orden, se elige en la página Indicadores. Solo se muestran los que caben junto al notch, con los demás elementos de la misma oreja; el resto está en el panel abierto.";
 "While dragging files" = "Al arrastrar archivos";
 "While you are away, the cursor moves a little, so apps see you as active." = "Mientras no estás, el puntero se mueve un poco para que las apps te vean activo.";
 "Window" = "Ventana";
@@ -382,11 +376,9 @@
 "Find devices" = "Buscar dispositivos";
 "Find on this network…" = "Buscar en esta red…";
 "Graphs show %@" = "Los gráficos muestran %@";
-"How the menu bar readout looks" = "Cómo se ve el indicador de la barra de menús";
 "Macs on this network and machines in your Tailscale" = "Macs de esta red y equipos de tu Tailscale";
 "Not reachable" = "No accesible";
 "Only Sysbar forgets it; nothing changes on the device" = "Solo Sysbar lo olvida; nada cambia en el dispositivo";
-"Readouts" = "Indicadores";
 "Remove %@?" = "¿Quitar %@?";
 "Remove device" = "Quitar dispositivo";
 "Remove…" = "Quitar…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "Lo que tus extensiones necesitan de macOS, y algunas opciones.";
 "Scroll to see the rest" = "Desplázate para ver el resto";
 "Scroll to the end of the list to go on" = "Desplázate hasta el final de la lista para continuar";
+"Look" = "Aspecto";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "Qué muestran las lecturas y cómo se ven, en la barra de menús, junto al notch y en el panel";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Qué lecturas, y en qué orden, se elige en la página Sistema de Extensiones. Solo se muestran las que caben junto al notch con los demás elementos del mismo lado; el resto está en el panel abierto.";

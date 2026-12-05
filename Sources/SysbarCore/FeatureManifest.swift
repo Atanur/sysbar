@@ -58,7 +58,7 @@ public enum FeatureID: String, CaseIterable, Sendable {
     /// The settings page that holds the feature's settings.
     public var settingsPage: SettingsPage {
         switch self {
-        case .system: .menuBarReadouts
+        case .system: .system
         case .fans: .fans
         case .keepAwake: .keepAwake
         case .stash: .shelf

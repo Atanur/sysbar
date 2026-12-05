@@ -3,6 +3,11 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.14.1 — 2026-12-06
+
+- System has a page of its own at the top of Extensions, with everything about the readouts in one place: which ones and in what order, their look, the panel's cards and apps table, and how often they refresh. The Readouts, Menu Bar and Panel pages are gone; your choices are kept.
+- Notch moves under About in the Settings sidebar.
+
 ## 0.14.0 — 2026-12-06
 
 - Sysbar now comes with System only; every other feature is an extension you choose. After this update, settings are set back once and the welcome opens to pick them again: your stashes, clipboard history, recorded calls, speech models and devices stay.

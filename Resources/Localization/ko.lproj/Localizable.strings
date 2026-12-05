@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "인증에 실패했습니다. 비밀번호는 지원되지 않으므로 ssh 키 또는 ssh-agent를 사용하세요.";
 "Behavior" = "동작";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "행을 드래그하여 순서를 바꿉니다. 디스크 및 GPU 카드는 서버가 해당 데이터를 보고하는 경우에만 나타납니다. 프로세스 표는 항상 표시됩니다.";
-"How the cards and the busiest apps are laid out in the panel" = "패널에서 카드와 가장 바쁜 앱을 배치하는 방식";
 "In use" = "사용 중";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "메뉴 막대, 노치, 패널, 샘플링 및 업데이트 설정이 기본값으로 돌아갑니다.";
-"Panel" = "패널";
 "Peak %@" = "최고 %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "막대는 중립 색으로 시작하고 부하가 높아지면 호박색, 주황색, 빨간색으로 바뀝니다";
 "Battery draw %@ W" = "배터리 소비 %@ W";
@@ -74,7 +72,6 @@
 "Measuring…" = "측정 중…";
 "Memory" = "메모리";
 "Memory (RAM)" = "메모리 (RAM)";
-"Menu Bar" = "메뉴 막대";
 "Menu bar preview" = "메뉴 막대 미리보기";
 "Model" = "모델";
 "Moderate" = "보통";
@@ -120,7 +117,6 @@
 "System language" = "시스템 언어";
 "Table columns" = "표 열";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "Sysbar가 화면 상단에 표시될 때 적용되며, 일반에서 설정합니다.";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "Sysbar가 메뉴 막대에 표시될 때 적용되며, 일반에서 설정합니다.";
 "Test connection" = "연결 테스트";
 "The connection timed out." = "연결 시간이 초과되었습니다.";
 "The connection was refused. Is the SSH server running?" = "연결이 거부되었습니다. SSH 서버가 실행 중인가요?";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "Sysbar에 오신 것을 환영합니다";
 "What's new, help, privacy and data sources" = "새로운 기능, 도움말, 개인정보 보호 및 데이터 소스";
 "Where Sysbar lives, language, startup, updates and reset" = "Sysbar 위치, 언어, 시작, 업데이트 및 재설정";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "메뉴 막대나 노치 옆에 표시할 항목과 순서";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "표시할 항목과 순서는 ‘표시 항목’ 페이지에서 정합니다. 노치 옆에 같은 쪽의 다른 항목과 함께 들어가는 만큼만 표시되며, 나머지는 열린 패널에 있습니다.";
 "While dragging files" = "파일을 드래그할 때";
 "While you are away, the cursor moves a little, so apps see you as active." = "자리를 비운 동안 포인터가 조금씩 움직여 앱이 사용 중으로 인식합니다.";
 "Window" = "윈도우";
@@ -382,11 +376,9 @@
 "Find devices" = "디바이스 찾기";
 "Find on this network…" = "이 네트워크에서 찾기…";
 "Graphs show %@" = "그래프 표시 범위 %@";
-"How the menu bar readout looks" = "메뉴 막대 표시의 모양";
 "Macs on this network and machines in your Tailscale" = "이 네트워크의 Mac과 Tailscale의 기기";
 "Not reachable" = "연결할 수 없음";
 "Only Sysbar forgets it; nothing changes on the device" = "Sysbar에서만 지워지며 디바이스에는 아무 변화가 없습니다";
-"Readouts" = "표시 항목";
 "Remove %@?" = "%@을(를) 제거하겠습니까?";
 "Remove device" = "디바이스 제거";
 "Remove…" = "제거…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "확장 프로그램에 필요한 macOS 권한과 몇 가지 옵션.";
 "Scroll to see the rest" = "스크롤하여 나머지 보기";
 "Scroll to the end of the list to go on" = "계속하려면 목록 끝까지 스크롤하세요";
+"Look" = "모양";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "메뉴 막대, 노치 옆, 패널에서 표시할 항목과 그 모양";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "표시할 항목과 순서는 확장 프로그램의 시스템 페이지에서 정합니다. 같은 쪽의 다른 항목과 함께 노치 옆에 들어가는 만큼만 표시되고, 나머지는 열린 패널에 있습니다.";

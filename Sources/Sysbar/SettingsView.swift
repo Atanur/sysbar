@@ -10,10 +10,8 @@ extension SettingsPage {
         case .thisMac: L("This Mac")
         case .device: L("Device")
         case .findDevices: L("Find devices")
-        case .menuBarReadouts: L("Readouts")
-        case .menuBarAppearance: L("Menu Bar")
+        case .system: L("System")
         case .notch: L("Notch")
-        case .panel: L("Panel")
         case .fans: L("Temperature and fans")
         case .keepAwake: L("Keep awake")
         case .shelf: Stash.title
@@ -35,10 +33,8 @@ extension SettingsPage {
         switch self {
         case .thisMac, .device: ""
         case .findDevices: L("Macs on this network and machines in your Tailscale")
-        case .menuBarReadouts: L("Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order")
-        case .menuBarAppearance: L("How the menu bar readout looks")
+        case .system: L("What the readouts show and how they look, in the menu bar, beside the notch and in the panel")
         case .notch: L("The island at the top of the screen: displays, background, ears and icons")
-        case .panel: L("How the cards and the busiest apps are laid out in the panel")
         case .fans: L("Temperature readings and fan control, in their own tab")
         case .keepAwake: L("Keeps the Mac from sleeping, in its own tab")
         case .shelf: L("Keeps files and copies close at hand")
@@ -61,10 +57,8 @@ extension SettingsPage {
         case .thisMac: "laptopcomputer"
         case .device: "server.rack"
         case .findDevices: "antenna.radiowaves.left.and.right"
-        case .menuBarReadouts: "gauge.with.dots.needle.33percent"
-        case .menuBarAppearance: "menubar.rectangle"
+        case .system: "gauge.with.dots.needle.33percent"
         case .notch: "macbook"
-        case .panel: "square.grid.2x2"
         case .fans: "fan"
         case .keepAwake: KeepAwakeController.hasLid ? "laptopcomputer" : "cup.and.saucer"
         case .shelf: Stash.symbol
@@ -89,7 +83,7 @@ extension SettingsSection {
         switch self {
         case .features: L("Extensions")
         case .devices: L("Devices")
-        case .app, .display: ""
+        case .app: ""
         }
     }
 }
@@ -346,10 +340,8 @@ struct SettingsView: View {
                 RemoteDevicePage(device: device, preferences: preferences, statuses: statuses)
             }
         case .findDevices: FindDevicesPage(preferences: preferences) { adding = $0 }
-        case .menuBarReadouts: MenuBarReadoutsPage(preferences: preferences)
-        case .menuBarAppearance: MenuBarAppearancePage(preferences: preferences)
+        case .system: SystemSettingsPage(preferences: preferences) { navigation.selection = .thisMac }
         case .notch: NotchSettingsPage(preferences: preferences)
-        case .panel: PanelPage(preferences: preferences) { navigation.selection = .thisMac }
         case .fans: FansPage(preferences: preferences, helper: helper)
         case .keepAwake: KeepAwakePage(preferences: preferences, keepAwake: keepAwake, helper: helper)
         case .shelf: ShelfPage(preferences: preferences, shelf: shelf)

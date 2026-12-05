@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "身份验证失败。不支持密码，请使用 ssh 密钥或 ssh-agent。";
 "Behavior" = "行为";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "拖移某一行即可更改顺序。只有服务器报告了相应数据时，才会显示磁盘和 GPU 卡片。进程表始终显示。";
-"How the cards and the busiest apps are laid out in the panel" = "面板中卡片和最繁忙应用的排列方式";
 "In use" = "使用中";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "菜单栏、刘海、面板、采样和更新设置将恢复为默认值。";
-"Panel" = "面板";
 "Peak %@" = "峰值 %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "条形图从中性色开始，负载升高时依次变为琥珀色、橙色和红色";
 "Battery draw %@ W" = "电池耗电 %@ W";
@@ -74,7 +72,6 @@
 "Measuring…" = "正在测量…";
 "Memory" = "内存";
 "Memory (RAM)" = "内存 (RAM)";
-"Menu Bar" = "菜单栏";
 "Menu bar preview" = "菜单栏预览";
 "Model" = "型号";
 "Moderate" = "中等";
@@ -120,7 +117,6 @@
 "System language" = "系统语言";
 "Table columns" = "表格列";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "在 Sysbar 显示于屏幕顶部时生效，可在“通用”中设置。";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "在 Sysbar 显示于菜单栏时生效，可在“通用”中设置。";
 "Test connection" = "测试连接";
 "The connection timed out." = "连接超时。";
 "The connection was refused. Is the SSH server running?" = "连接被拒绝。SSH 服务器是否正在运行？";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "欢迎使用 Sysbar";
 "What's new, help, privacy and data sources" = "新功能、帮助、隐私和数据来源";
 "Where Sysbar lives, language, startup, updates and reset" = "Sysbar 的位置、语言、启动、更新和重置";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "在菜单栏或刘海旁显示哪些指标以及顺序";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "显示哪些读数及其顺序在“读数”页面中设置。只显示刘海旁与同侧其他项目一起放得下的数量，其余在展开的面板中。";
 "While dragging files" = "拖移文件时";
 "While you are away, the cursor moves a little, so apps see you as active." = "你不在时，指针会稍微移动，让应用认为你仍在使用。";
 "Window" = "窗口";
@@ -382,11 +376,9 @@
 "Find devices" = "查找设备";
 "Find on this network…" = "在此网络中查找…";
 "Graphs show %@" = "图表显示 %@";
-"How the menu bar readout looks" = "菜单栏读数的外观";
 "Macs on this network and machines in your Tailscale" = "此网络中的 Mac 以及你 Tailscale 中的机器";
 "Not reachable" = "无法连接";
 "Only Sysbar forgets it; nothing changes on the device" = "只是 Sysbar 不再记住它；设备上不会有任何更改";
-"Readouts" = "读数";
 "Remove %@?" = "要移除“%@”吗？";
 "Remove device" = "移除设备";
 "Remove…" = "移除…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "你的扩展需要 macOS 提供的权限，以及一些选项。";
 "Scroll to see the rest" = "滚动查看其余内容";
 "Scroll to the end of the list to go on" = "滚动到列表末尾以继续";
+"Look" = "外观";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "读数显示什么以及外观如何：在菜单栏、刘海旁和面板中";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "显示哪些读数及其顺序，在“扩展”下的“系统”页面中设置。只显示能与同侧其他项目一起放在刘海旁的读数；其余在打开的面板中。";

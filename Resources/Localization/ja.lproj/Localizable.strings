@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "認証に失敗しました。パスワードはサポートされていません。ssh 鍵または ssh-agent を使用してください。";
 "Behavior" = "動作";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "行をドラッグして順序を変更できます。ディスクと GPU のカードは、サーバーがそのデータを報告している場合にのみ表示されます。プロセス一覧は常に表示されます。";
-"How the cards and the busiest apps are laid out in the panel" = "パネルでのカードと負荷の高いアプリの並べ方";
 "In use" = "使用中";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "メニューバー、ノッチ、パネル、サンプリング、アップデートの設定が初期値に戻ります。";
-"Panel" = "パネル";
 "Peak %@" = "ピーク %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "バーは中立色から始まり、負荷が高まるにつれて琥珀色、オレンジ、赤に変わります";
 "Battery draw %@ W" = "バッテリー消費 %@ W";
@@ -74,7 +72,6 @@
 "Measuring…" = "計測中…";
 "Memory" = "メモリ";
 "Memory (RAM)" = "メモリ (RAM)";
-"Menu Bar" = "メニューバー";
 "Menu bar preview" = "メニューバーのプレビュー";
 "Model" = "モデル";
 "Moderate" = "中";
@@ -120,7 +117,6 @@
 "System language" = "システムの言語";
 "Table columns" = "テーブルの列";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "Sysbarを画面上部に表示しているときに有効です（「一般」で設定）。";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "Sysbarをメニューバーに表示しているときに有効です（「一般」で設定）。";
 "Test connection" = "接続をテスト";
 "The connection timed out." = "接続がタイムアウトしました。";
 "The connection was refused. Is the SSH server running?" = "接続が拒否されました。SSH サーバーは起動していますか？";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "Sysbar へようこそ";
 "What's new, help, privacy and data sources" = "新機能、ヘルプ、プライバシー、データソース";
 "Where Sysbar lives, language, startup, updates and reset" = "Sysbarの表示場所、言語、起動、アップデート、リセット";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "メニューバーやノッチの横に表示する項目とその順序";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "表示する項目と順序は「表示項目」ページで設定します。ノッチの横に、同じ側の他の項目と合わせて収まる分だけ表示され、残りは開いたパネルに表示されます。";
 "While dragging files" = "ファイルをドラッグしているとき";
 "While you are away, the cursor moves a little, so apps see you as active." = "離席中はポインタが少し動き、アプリからはアクティブに見えます。";
 "Window" = "ウインドウ";
@@ -382,11 +376,9 @@
 "Find devices" = "デバイスを探す";
 "Find on this network…" = "このネットワークで探す…";
 "Graphs show %@" = "グラフは %@ を表示";
-"How the menu bar readout looks" = "メニューバー表示の見た目";
 "Macs on this network and machines in your Tailscale" = "このネットワークの Mac と Tailscale 内のマシン";
 "Not reachable" = "接続できません";
 "Only Sysbar forgets it; nothing changes on the device" = "Sysbar から削除されるだけで、デバイス側は何も変わりません";
-"Readouts" = "表示項目";
 "Remove %@?" = "%@ を削除しますか？";
 "Remove device" = "デバイスを削除";
 "Remove…" = "削除…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "機能拡張がmacOSに必要とするものと、いくつかのオプション。";
 "Scroll to see the rest" = "スクロールして残りを表示";
 "Scroll to the end of the list to go on" = "続けるにはリストの最後までスクロールしてください";
+"Look" = "外観";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "メニューバー、ノッチの横、パネルで、表示する項目とその見た目";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "表示する項目とその順序は「機能拡張」の「システム」ページで設定します。ノッチの横には、同じ側のほかの項目と一緒に収まる分だけが表示され、残りは開いたパネルに表示されます。";

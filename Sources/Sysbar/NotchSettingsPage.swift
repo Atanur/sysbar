@@ -21,7 +21,7 @@ struct NotchSettingsPage: View {
                 footer: L("A tab (System, the fans, Keep awake, Stash, Clipboard, Timers) is always on the open island, as it is the way to its page. Every other feature can also be left off the island; it goes on working from its shortcut or its page. A feature that is turned off shows nowhere.")
             ) { NotchEarRows(preferences: preferences, ear: .right) }
 
-            SettingsGroup(title: L("System readouts"), footer: L("Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel.")) {
+            SettingsGroup(title: L("System readouts"), footer: L("Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel.")) {
                 SettingsRow(symbol: "number", title: L("Readouts shown")) {
                     Picker(L("Readouts shown"), selection: $preferences.notchLeftCount) {
                         ForEach(Preferences.earCountRange, id: \.self) {

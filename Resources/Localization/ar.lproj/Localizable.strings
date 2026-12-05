@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "فشلت المصادقة. كلمات المرور غير مدعومة؛ استخدم مفتاح ssh أو ssh-agent.";
 "Behavior" = "السلوك";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "اسحب صفًا لتغيير الترتيب. تظهر بطاقات القرص وGPU فقط إذا أبلغ الخادم عن هذه البيانات. يُعرض جدول العمليات دائماً.";
-"How the cards and the busiest apps are laid out in the panel" = "طريقة ترتيب البطاقات وأكثر التطبيقات نشاطًا في اللوحة";
 "In use" = "قيد الاستخدام";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "تعود إعدادات شريط القوائم والشق واللوحة وأخذ العينات والتحديثات إلى قيمها الافتراضية.";
-"Panel" = "اللوحة";
 "Peak %@" = "الذروة %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "تبدأ الأشرطة محايدة ثم تتحول إلى الكهرماني فالبرتقالي فالأحمر مع ارتفاع الحمل";
 "Battery draw %@ W" = "استهلاك البطارية %@ واط";
@@ -74,7 +72,6 @@
 "Measuring…" = "جارٍ القياس…";
 "Memory" = "الذاكرة";
 "Memory (RAM)" = "الذاكرة (RAM)";
-"Menu Bar" = "شريط القوائم";
 "Menu bar preview" = "معاينة شريط القوائم";
 "Model" = "الطراز";
 "Moderate" = "متوسط";
@@ -120,7 +117,6 @@
 "System language" = "لغة النظام";
 "Table columns" = "أعمدة الجدول";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "يسري عندما يظهر Sysbar أعلى الشاشة، ضمن عام.";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "يسري عندما يظهر Sysbar في شريط القوائم، ضمن عام.";
 "Test connection" = "اختبار الاتصال";
 "The connection timed out." = "انتهت مهلة الاتصال.";
 "The connection was refused. Is the SSH server running?" = "رُفض الاتصال. هل خادم SSH يعمل؟";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "مرحباً بك في Sysbar";
 "What's new, help, privacy and data sources" = "الجديد والمساعدة والخصوصية ومصادر البيانات";
 "Where Sysbar lives, language, startup, updates and reset" = "مكان Sysbar واللغة وبدء التشغيل والتحديثات وإعادة التعيين";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "المقاييس التي يعرضها Sysbar في شريط القوائم أو بجانب الشق وترتيبها";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "تحدد صفحة القراءات أي القراءات تظهر وبأي ترتيب. يُعرض فقط ما يتسع بجانب النتوء مع العناصر الأخرى في الجانب نفسه، والباقي في اللوحة المفتوحة.";
 "While dragging files" = "أثناء سحب الملفات";
 "While you are away, the cursor moves a little, so apps see you as active." = "أثناء غيابك يتحرك المؤشر قليلًا، فتراك التطبيقات نشطًا.";
 "Window" = "النافذة";
@@ -382,11 +376,9 @@
 "Find devices" = "البحث عن أجهزة";
 "Find on this network…" = "البحث في هذه الشبكة…";
 "Graphs show %@" = "تعرض الرسوم البيانية %@";
-"How the menu bar readout looks" = "مظهر القراءة في شريط القوائم";
 "Macs on this network and machines in your Tailscale" = "أجهزة Mac في هذه الشبكة والأجهزة في Tailscale الخاص بك";
 "Not reachable" = "يتعذر الوصول إليه";
 "Only Sysbar forgets it; nothing changes on the device" = "Sysbar فقط ينساه؛ لا يتغير شيء على الجهاز";
-"Readouts" = "القراءات";
 "Remove %@?" = "إزالة %@؟";
 "Remove device" = "إزالة الجهاز";
 "Remove…" = "إزالة…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "ما تحتاجه إضافاتك من macOS، وبعض الخيارات.";
 "Scroll to see the rest" = "مرّر لرؤية الباقي";
 "Scroll to the end of the list to go on" = "مرّر إلى نهاية القائمة للمتابعة";
+"Look" = "المظهر";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "ما تعرضه القراءات وكيف تبدو، في شريط القوائم وبجانب النتوء وفي اللوحة";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "تُحدَّد القراءات وترتيبها في صفحة النظام ضمن الإضافات. يُعرض منها ما يتسع بجانب النتوء مع العناصر الأخرى في الجهة نفسها؛ والباقي في اللوحة المفتوحة.";

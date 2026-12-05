@@ -24,7 +24,6 @@ struct ThisMacPage: View {
             .help(L("Its name is shown on its tab in the popover."))
         } content: {
             cardsGroup
-            samplingGroup
             aboutGroups
         }
         .sheet(isPresented: $renaming) {
@@ -97,26 +96,6 @@ struct ThisMacPage: View {
                     get: { preferences.isCardVisible(metric) },
                     set: { _ in preferences.toggleCard(metric) }
                 ))
-            }
-        }
-    }
-
-    private var samplingGroup: some View {
-        SettingsGroup(
-            title: L("Sampling"),
-            footer: L("Faster refreshes use more CPU. Each graph holds 150 samples, so its time span follows the refresh rate. The apps table refreshes at most once a second.")
-        ) {
-            SettingsRow(
-                symbol: "timer", title: L("Refresh rate"),
-                subtitle: L("Graphs show %@", SamplingInterval.windowText(for: preferences.samplingInterval))
-            ) {
-                IntervalSlider(
-                    value: $preferences.samplingInterval,
-                    range: SamplingInterval.localRange,
-                    step: SamplingInterval.localStep,
-                    normalize: SamplingInterval.normalized,
-                    debounce: .milliseconds(500)
-                )
             }
         }
     }

@@ -27,10 +27,8 @@
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "Kimlik doğrulama başarısız. Parolalar desteklenmez; bir ssh anahtarı veya ssh-agent kullanın.";
 "Behavior" = "Davranış";
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Sırayı değiştirmek için bir satırı sürükleyin. Disk ve GPU kartları yalnızca sunucu bu verileri bildirirse görünür. Süreç tablosu her zaman gösterilir.";
-"How the cards and the busiest apps are laid out in the panel" = "Kartların ve en yoğun uygulamaların panelde nasıl dizileceği";
 "In use" = "Kullanımda";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Menü çubuğu, çentik, panel, örnekleme ve güncelleme ayarları varsayılanlarına döner.";
-"Panel" = "Panel";
 "Peak %@" = "En yüksek %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Çubuklar nötr başlar; yük arttıkça kehribar, turuncu ve kırmızıya döner";
 "Battery draw %@ W" = "Pil çekişi %@ W";
@@ -74,7 +72,6 @@
 "Measuring…" = "Ölçülüyor…";
 "Memory" = "Bellek";
 "Memory (RAM)" = "Bellek (RAM)";
-"Menu Bar" = "Menü Çubuğu";
 "Menu bar preview" = "Menü çubuğu önizlemesi";
 "Model" = "Model";
 "Moderate" = "Orta";
@@ -120,7 +117,6 @@
 "System language" = "Sistem dili";
 "Table columns" = "Tablo sütunları";
 "Takes effect once Sysbar is shown at the top of the screen, under General." = "Sysbar ekranın üstünde gösterildiğinde geçerli olur; Genel altında ayarlanır.";
-"Takes effect once Sysbar is shown in the menu bar, under General." = "Sysbar menü çubuğunda gösterildiğinde geçerli olur; Genel altında ayarlanır.";
 "Test connection" = "Bağlantıyı test et";
 "The connection timed out." = "Bağlantı zaman aşımına uğradı.";
 "The connection was refused. Is the SSH server running?" = "Bağlantı reddedildi. SSH sunucusu çalışıyor mu?";
@@ -146,8 +142,6 @@
 "Welcome to Sysbar" = "Sysbar'a hoş geldiniz";
 "What's new, help, privacy and data sources" = "Yenilikler, yardım, gizlilik ve veri kaynakları";
 "Where Sysbar lives, language, startup, updates and reset" = "Sysbar'ın yeri, dil, başlangıç, güncellemeler ve sıfırlama";
-"Which metrics Sysbar shows, in the menu bar or beside the notch, and in what order" = "Sysbar'ın menü çubuğunda ya da çentiğin yanında hangi ölçümleri hangi sırayla göstereceği";
-"Which readouts, and in what order, is set on the Readouts page. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Hangi göstergelerin hangi sırayla görüneceği Göstergeler sayfasında belirlenir. Çentiğin yanına, aynı taraftaki diğer öğelerle birlikte sığacak kadarı gösterilir; kalanlar açık panelde yer alır.";
 "While dragging files" = "Dosya sürüklerken";
 "While you are away, the cursor moves a little, so apps see you as active." = "Siz yokken imleç biraz hareket eder, böylece uygulamalar sizi etkin görür.";
 "Window" = "Pencere";
@@ -382,11 +376,9 @@
 "Find devices" = "Cihaz bul";
 "Find on this network…" = "Bu ağda bul…";
 "Graphs show %@" = "Grafikler %@ gösterir";
-"How the menu bar readout looks" = "Menü çubuğu göstergesinin görünümü";
 "Macs on this network and machines in your Tailscale" = "Bu ağdaki Mac'ler ve Tailscale'deki makinelerin";
 "Not reachable" = "Ulaşılamıyor";
 "Only Sysbar forgets it; nothing changes on the device" = "Yalnızca Sysbar onu unutur; cihazda hiçbir şey değişmez";
-"Readouts" = "Göstergeler";
 "Remove %@?" = "%@ kaldırılsın mı?";
 "Remove device" = "Cihazı kaldır";
 "Remove…" = "Kaldır…";
@@ -1132,3 +1124,6 @@
 "What your extensions need from macOS, and a few options." = "Uzantılarının macOS'tan istedikleri ve birkaç seçenek.";
 "Scroll to see the rest" = "Kalanını görmek için kaydır";
 "Scroll to the end of the list to go on" = "Devam etmek için listenin sonuna kadar kaydır";
+"Look" = "Görünüm";
+"What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "Göstergelerin ne gösterdiği ve nasıl göründüğü: menü çubuğunda, çentiğin yanında ve panelde";
+"Which readouts, and in what order, is set on the System page under Extensions. Only as many as fit beside the notch, with the other items in the same ear, are shown; the rest are in the open panel." = "Hangi göstergelerin hangi sırayla gösterileceği Uzantılar altındaki Sistem sayfasında seçilir. Çentiğin yanına, aynı taraftaki diğer öğelerle birlikte sığdığı kadarı gösterilir; kalanı açık paneldedir.";
