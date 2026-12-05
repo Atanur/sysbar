@@ -14,6 +14,8 @@ Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts
 
 ## Features
 
+Sysbar comes with System (the readouts and panel) only. Every other feature below is an extension that is off until you turn it on, in the first-run welcome or in Settings › Extensions, which groups them as System, Official (made and signed by Sysbar) and Community (by others). System has a settings page of its own, which holds the readouts, their order and style, the panel's cards and top-apps table, and the refresh rate.
+
 - Menu bar or notch: readouts for CPU, GPU, memory, power, disk and network sit in the menu bar, or in two "ears" beside the notch (a small capsule at the top of displays without a notch). Settings › General chooses where it lives.
 - Panel: one card per metric with a graph, and a table of the busiest apps. Clicking a card opens Activity Monitor or Battery settings.
 - Temperatures and fans: CPU, GPU, memory and battery temperatures, a heat warning that names the cause, and manual fan control.

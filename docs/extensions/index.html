@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sysbar extensions: turn features on or off, or write your own in JavaScript</title>
-<meta name="description" content="Every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
+<meta name="description" content="Besides System, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/extensions/">
 <meta property="og:title" content="Sysbar extensions: turn features on or off, or write your own in JavaScript">
-<meta property="og:description" content="Every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
+<meta property="og:description" content="Besides System, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
 <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sysbar extensions: turn features on or off, or write your own in JavaScript">
-<meta name="twitter:description" content="Every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
+<meta name="twitter:description" content="Besides System, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
 <meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
    "@id": "https://sysbar.atanur.dev/extensions/",
    "url": "https://sysbar.atanur.dev/extensions/",
    "name": "Sysbar extensions: turn features on or off, or write your own in JavaScript",
-   "description": "Every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.",
+   "description": "Besides System, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://sysbar.atanur.dev/#website"
@@ -100,7 +100,7 @@
     },
     {
      "@type": "Question",
-     "name": "What happens when I remove a built-in feature?",
+     "name": "What happens when I remove an official extension?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Sysbar lists what it will do first. The feature is turned off, what it kept on this Mac goes to the Trash, and what it took is given back: fans return to automatic, and ⌘⇥ goes back to macOS."
@@ -139,25 +139,25 @@
 <header class="hero">
     <p class="eyebrow">Extensions</p>
     <h1>Every feature is an extension. Write your own, too.</h1>
-    <p class="lead">Settings › Extensions lists everything Sysbar can do, what each part uses, and a switch for each. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.</p>
+    <p class="lead">Sysbar comes with System only. Settings › Extensions lists everything else it can do, what each part uses, and a switch for each; all of them start off. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.</p>
   </header>
 
   <div class="body">
     <section>
       <h2>The Extensions page</h2>
-      <p>Open <strong>Settings › Extensions</strong> and every built-in feature is there: System, Fans, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings and Devices. Each row has a switch and a line saying what it does, and small icons for what it uses:</p>
+      <p>Open <strong>Settings › Extensions</strong> and <strong>All Extensions</strong> lists them in three groups: <strong>System</strong>, which is always there, <strong>Official</strong>, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation and Meetings), and <strong>Community</strong>, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:</p>
       <ul>
         <li><strong>Accessibility</strong>, <strong>Screen Recording</strong>, <strong>Microphone</strong> and <strong>System audio</strong>, the macOS permissions;</li>
         <li><strong>Automation</strong>, <strong>Local network</strong> and <strong>Helper</strong>, the small helper that sets fan speeds and keeps the Mac awake;</li>
         <li><strong>Clipboard</strong>, <strong>Files</strong> and <strong>Internet</strong>.</li>
       </ul>
-      <p>Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.</p>
+      <p>Below All Extensions the sidebar has a <strong>System</strong> page, then a page for each official extension that is on, then a page for each community extension that is on. Pages of extensions that are off are not listed. Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.</p>
     </section>
 
     <section>
       <h2>Turn a feature on, off or remove it</h2>
-      <p>A feature that is <strong>off</strong> disappears from the Settings sidebar and from the menus, and it does no work. Turn it on again here whenever you like; its settings are kept.</p>
-      <p><strong>Remove</strong> goes further. Sysbar lists what it will do before it does it: the feature is turned off, what it kept on this Mac goes to the Trash, and what it took is given back. Fans go back to automatic, and <kbd>⌘</kbd><kbd>⇥</kbd> is given back to macOS when you remove the Switcher.</p>
+      <p>A feature that is <strong>off</strong> disappears from the Settings sidebar and from the menus, and it does no work. Turn it on again here whenever you like; its settings are kept, and so is what it stored: turning Clipboard off, for example, does not delete its history.</p>
+      <p><strong>Remove</strong> goes further. Sysbar lists what it will do before it does it: the feature is turned off, what it kept on this Mac goes to the Trash (removing Clipboard moves its history there), and what it took is given back. Fans go back to automatic, and <kbd>⌘</kbd><kbd>⇥</kbd> is given back to macOS when you remove the Switcher.</p>
     </section>
 
     <section>
@@ -168,7 +168,7 @@
         <li><strong>A small item beside the notch.</strong> An icon and up to 16 characters.</li>
         <li><strong>A tab of its own</strong> in the panel and the island, with sections of rows that can show values and progress bars.</li>
       </ul>
-      <p>Load a folder with <strong>Settings › Extensions › Load Folder…</strong>. Sysbar reloads it each time you save a file in it, and a log in the row's menu shows what it wrote and where it failed. Extensions you load are listed under <strong>Added</strong> and get a page in the Settings sidebar while they are on.</p>
+      <p>Load a folder with <strong>Settings › Extensions › Load Folder…</strong>. Sysbar reloads it each time you save a file in it, and a log in the row's menu shows what it wrote and where it failed. Extensions you load are listed under <strong>Community</strong> and get a page in the Settings sidebar while they are on.</p>
     </section>
 
     <section>
@@ -187,10 +187,10 @@
       <h2>Try one in a minute</h2>
       <ol>
         <li>Download the <a href="https://github.com/Atanur/sysbar/tree/main/Extensions">Extensions folder</a> from GitHub, or only <code>Examples/hello</code>. For a clean start, copy the <a href="https://github.com/Atanur/sysbar/tree/main/Extensions/Template">Template</a> folder instead.</li>
-        <li>Turn on the Command Bar in <strong>Settings › Command Bar</strong>.</li>
+        <li>Turn on the Command Bar in <strong>Settings › Extensions</strong>.</li>
         <li>Open <strong>Settings › Extensions</strong> and click <strong>Load Folder…</strong>, then choose the folder.</li>
         <li>Turn it on. Sysbar lists what it asks for and asks first.</li>
-        <li>Open the Command Bar with <kbd>⌥</kbd><kbd>Space</kbd> and type <code>count</code> or <code>hello</code>.</li>
+        <li>Open the Command Bar with <kbd>⌘</kbd><kbd>Space</kbd> and type <code>count</code> or <code>hello</code>.</li>
       </ol>
       <p>Edit <code>main.js</code>, save, and the change is there at once. <strong>Show Log</strong> in the row's menu shows your <code>console.log</code> lines and errors with their line numbers.</p>
     </section>
@@ -382,7 +382,7 @@ setInterval(check, 15 * 60 * 1000);</code></pre>
         <div><p>Very little. All extensions share one JavaScript engine, and each extra one costs about 0.1 to 0.2 MB. One that shows nothing beside the notch sleeps after a minute idle.</p></div></details>
       <details class="q"><summary>Can I write an extension in TypeScript?</summary>
         <div><p>Yes. Sysbar runs one JavaScript file, so compile or bundle your TypeScript into a single <code>main.js</code>. The types are in <code>sysbar.d.ts</code>.</p></div></details>
-      <details class="q"><summary>What happens when I remove a built-in feature?</summary>
+      <details class="q"><summary>What happens when I remove an official extension?</summary>
         <div><p>Sysbar lists what it will do first. The feature is turned off, what it kept on this Mac goes to the Trash, and what it took is given back: fans return to automatic, and <kbd>⌘</kbd><kbd>⇥</kbd> goes back to macOS.</p></div></details>
       <details class="q"><summary>Can I install extensions other people wrote?</summary>
         <div><p>You can copy an extension's folder into <code>~/Library/Application Support/Sysbar/Extensions/</code>. A place to publish and install extensions from inside Sysbar is planned, but not available yet.</p></div></details>

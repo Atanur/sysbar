@@ -54,6 +54,8 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | **[Servers over SSH](https://sysbar.atanur.dev/server-monitoring/)** | Watch a Linux server or another Mac with your own ssh keys. Nothing to install on it. |
 | **[Extensions](https://sysbar.atanur.dev/extensions/)** | Turn on only the features you use: Settings › Extensions shows each one with what it may access, and turns it on, off or removes it. Write your own in JavaScript, with no Apple account: commands in the Command Bar, an item beside the notch and a tab of its own. |
 
+Sysbar comes with System only. Every other feature above is an extension that starts off: the first-run welcome lets you choose them, and Settings › Extensions turns each on or off later.
+
 Sysbar is in 13 languages and follows your system language. Every feature is explained on the [website](https://sysbar.atanur.dev).
 
 ## Write an extension
