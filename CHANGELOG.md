@@ -3,6 +3,16 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.14.0 — 2026-12-06
+
+- Sysbar now comes with System only; every other feature is an extension you choose. After this update, settings are set back once and the welcome opens to pick them again: your stashes, clipboard history, recorded calls, speech models and devices stay.
+- The welcome shows every extension, with what each may access, and a last step that sets the shortcuts of the ones you chose and asks for the permissions they need: Accessibility, Screen Recording, the microphone and system audio.
+- Settings › Extensions is in three groups: System, Official and Community. Turning Clipboard off no longer deletes its history; removing it does, to the Trash.
+- The Command Bar opens with ⌘Space. It takes the shortcut from Spotlight while it is on and gives it back when it is turned off, another shortcut is chosen, or Sysbar quits.
+- In the Command Bar's actions, a quick key that already opens another app says which.
+- The island's panel no longer stays too short for the page after switching from a shorter tab, which cut off the bottom of Stash.
+- Fixed a crash when settings were reset.
+
 ## 0.13.1 — 2026-12-05
 
 - Each added extension chooses on its own page in Settings when it shows beside the notch: always, while it shows something and when the island is open, only when open, or never. The Extensions item in Settings › Notch now only says where they sit.

@@ -23,8 +23,30 @@ final class CommandBarModule: SysbarModule {
 
     private var isOn: Bool { host.preferences.commandBarEnabled }
 
+    static let ownsSpotlightKey = "commandBarOwnsSpotlight"
+
     func sync() {
         if !isOn, isMade { bar.close() }
+        // ⌘Space is Spotlight's until the Command Bar takes it, and goes back as soon as it lets go.
+        let wants = isOn && host.preferences.commandBarShortcut?.usesCommandSpace == true
+        let owns = UserDefaults.standard.bool(forKey: Self.ownsSpotlightKey)
+        if wants != owns || wants { setOwnsSpotlight(wants) }
+    }
+
+    func appWillTerminate() {
+        if UserDefaults.standard.bool(forKey: Self.ownsSpotlightKey) { setOwnsSpotlight(false) }
+    }
+
+    func uninstall() {
+        appWillTerminate()
+        forgetData()
+    }
+
+    private func setOwnsSpotlight(_ owns: Bool) {
+        WindowServer.setSpotlightShortcutEnabled(!owns)
+        UserDefaults.standard.set(owns, forKey: Self.ownsSpotlightKey)
+        CommandTabRestorer.holdsSpotlight = owns
+        if owns { CommandTabRestorer.install() }
     }
 
     var shortcuts: [UInt32: KeyShortcut] {
@@ -48,7 +70,7 @@ final class CommandBarModule: SysbarModule {
         return true
     }
 
-    func uninstall() {
+    private func forgetData() {
         for key in ["commandBarUsage", "commandBarCurrencyRates", "commandBarCurrencyFetched"] {
             UserDefaults.standard.removeObject(forKey: key)
         }

@@ -11,7 +11,7 @@ struct AddedExtensionsGroup: View {
 
     var body: some View {
         SettingsGroup(
-            title: L("Added"),
+            title: L("Community"),
             footer: L("Extensions run JavaScript that can only do what they ask for here, and Sysbar asks you before turning one on. Their commands are in the Command Bar. A folder loaded for development reloads whenever you save a file in it.")
         ) {
             if extensions.entries.isEmpty {

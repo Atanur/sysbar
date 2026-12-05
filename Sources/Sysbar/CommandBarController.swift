@@ -52,7 +52,7 @@ final class CommandBarController {
     func open() {
         if on(.apps) { catalog.refreshIfStale() }
         model.reset()
-        model.quickModifiers = (preferences.commandBarShortcut ?? .optionSpace).display.replacingOccurrences(of: "Space", with: "")
+        model.quickModifiers = (preferences.commandBarShortcut ?? .commandSpace).display.replacingOccurrences(of: "Space", with: "")
         model.quickApps = quickApps()
         isOpen = true
         rebuild()
@@ -127,6 +127,11 @@ final class CommandBarController {
                 action: .open(app.url), popularity: app.uses, section: .apps
             )
         }
+    }
+
+    /// An app's name as Finder shows it, from its path.
+    private static func appName(_ path: String) -> String {
+        (FileManager.default.displayName(atPath: path) as NSString).deletingPathExtension
     }
 
     private func settingsItems() -> [CommandItem] {
@@ -318,9 +323,19 @@ final class CommandBarController {
         }
         if item.isApp, let url = item.fileURL {
             for slot in 0..<Preferences.appSlotCount {
-                let assigned = preferences.commandBarAppSlots[slot] == url.path
+                let current = preferences.commandBarAppSlots[slot]
+                let assigned = current == url.path
+                let key = "\(model.quickModifiers)\(slot + 1)"
+                // A key that opens another app says which, as choosing it takes the key from that app.
+                let title = if assigned {
+                    L("Remove from %@", key)
+                } else if !current.isEmpty {
+                    L("Open with %1$@ instead of %2$@", key, Self.appName(current))
+                } else {
+                    L("Open with %@", key)
+                }
                 actions.append(CommandAction(
-                    id: "slot\(slot)", title: assigned ? L("Remove from %@", "\(model.quickModifiers)\(slot + 1)") : L("Open with %@", "\(model.quickModifiers)\(slot + 1)"),
+                    id: "slot\(slot)", title: title,
                     symbol: "\(slot + 1).square", keys: "\(model.quickModifiers)\(slot + 1)", isOn: assigned
                 ) { [weak self] in self?.assign(assigned ? nil : url, slot: slot) })
             }
@@ -391,7 +406,7 @@ final class CommandBarController {
         }
         let chord = CommandMode.chord(event)
         // The quick keys work only while the bar is open: its own modifiers with 1 to 5.
-        let quickModifiers = NSEvent.ModifierFlags(rawValue: (preferences.commandBarShortcut ?? .optionSpace).modifiers)
+        let quickModifiers = NSEvent.ModifierFlags(rawValue: (preferences.commandBarShortcut ?? .commandSpace).modifiers)
         if chord == quickModifiers, let slot = ShelfHotKeys.digitKeyCodes.firstIndex(of: event.keyCode) {
             openSlot(slot)
             return true

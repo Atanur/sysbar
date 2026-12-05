@@ -1,5 +1,6 @@
 import AppKit
 import ApplicationServices
+import AVFoundation
 import SysbarCore
 import SwiftUI
 
@@ -18,6 +19,10 @@ struct WelcomeView: View {
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var launchError: String?
     @State private var isTrusted = AXIsProcessTrusted()
+    @State private var canCapture = WindowPreviews.isAllowed
+    @State private var microphone = AVCaptureDevice.authorizationStatus(for: .audio)
+    /// The steps whose list has been scrolled to its end, which they need before going on.
+    @State private var reachedEnd: Set<WelcomeStep> = []
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -37,6 +42,8 @@ struct WelcomeView: View {
             helper.refreshState()
             keepAwake.refreshMouseAccess()
             isTrusted = AXIsProcessTrusted()
+            canCapture = WindowPreviews.isAllowed
+            microphone = AVCaptureDevice.authorizationStatus(for: .audio)
         }
     }
 
@@ -46,7 +53,6 @@ struct WelcomeView: View {
         case .hello: hello
         case .placement: placement
         case .features: features
-        case .windows: windows
         case .finish: finishing
         }
     }
@@ -58,6 +64,12 @@ struct WelcomeView: View {
     private func go(to target: WelcomeStep) {
         forward = target.rawValue > step.rawValue
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth(duration: 0.4)) { step = target }
+    }
+
+    private func hasList(_ step: WelcomeStep) -> Bool { step == .features || step == .finish }
+
+    private func listEnd(_ step: WelcomeStep) -> Binding<Bool> {
+        Binding(get: { reachedEnd.contains(step) }, set: { if $0 { reachedEnd.insert(step) } })
     }
 
     private var footer: some View {
@@ -73,6 +85,8 @@ struct WelcomeView: View {
             }
             .buttonStyle(.borderedProminent)
             .keyboardShortcut(.defaultAction)
+            .disabled(hasList(step) && !reachedEnd.contains(step))
+            .help(hasList(step) && !reachedEnd.contains(step) ? L("Scroll to the end of the list to go on") : "")
         }
         .controlSize(.large)
         .buttonBorderShape(.capsule)
@@ -97,13 +111,19 @@ struct WelcomeView: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 400)
                 .padding(.top, 6)
-            HStack(spacing: 10) {
-                WelcomeHighlight(symbol: "cpu", title: L("System"), detail: L("Load, memory, heat and fans"))
-                WelcomeHighlight(symbol: "tray.and.arrow.down", title: L("Stash & Clipboard"), detail: L("Files kept close, recent copies"))
-                WelcomeHighlight(symbol: "timer", title: L("Timers"), detail: L("Focus rounds and countdowns"))
+            if Self.isAfterMove {
+                Label(
+                    L("Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here."),
+                    systemImage: "puzzlepiece.extension"
+                )
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: 440)
+                .padding(.top, 14)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, 26)
+            WelcomeCarousel(features: FeatureID.allCases)
+                .padding(.top, 22)
+                .padding(.horizontal, -44)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 44)
@@ -140,64 +160,44 @@ struct WelcomeView: View {
         }
     }
 
+    /// The lists of the extensions and of the permissions: a fixed height that scrolls, so they stay
+    /// clear of the buttons at the bottom however many rows there are.
+    private static let listHeight: CGFloat = 208
+
+    /// Whether this welcome follows the move to extensions, which set the settings back.
+    static var isAfterMove: Bool { UserDefaults.standard.bool(forKey: "welcomeAfterExtensionsMove") }
+
+    /// Every official extension, each with what it may access and a switch; only System comes on.
     private var features: some View {
-        stepPage(title: L("Pick what you want to see"), subtitle: L("Each one is a page in the panel. You can turn them on or off later.")) {
-            VStack(spacing: 0) {
-                WelcomeRow(symbol: "cpu", title: L("System"), detail: L("CPU, memory, disk, network, heat and fans")) {
-                    Text(L("Always on")).font(.callout).foregroundStyle(.secondary)
-                }
-                WelcomeDivider()
-                WelcomeRow(symbol: "tray.and.arrow.down", title: L("Stash"), detail: L("A place to keep files close at hand")) {
-                    WelcomeSwitch(title: L("Stash"), isOn: $preferences.shelfEnabled)
-                }
-                WelcomeDivider()
-                WelcomeRow(symbol: "doc.on.clipboard", title: L("Clipboard"), detail: L("The last things you copied, one click away")) {
-                    WelcomeSwitch(title: L("Clipboard"), isOn: $preferences.clipboardHistoryEnabled)
-                }
-                WelcomeDivider()
-                WelcomeRow(symbol: "timer", title: L("Timers"), detail: L("Focus rounds and countdowns")) {
-                    WelcomeSwitch(title: L("Timers"), isOn: $preferences.timerEnabled)
-                }
+        stepPage(
+            title: L("Choose your extensions"),
+            subtitle: L("Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions.")
+        ) {
+            WelcomeList(height: Self.listHeight, reachedEnd: listEnd(.features)) {
+                    WelcomeRow(symbol: "gauge.with.dots.needle.33percent", title: L("System"), detail: FeatureID.system.summary) {
+                        Text(L("Always on")).font(.callout).foregroundStyle(.secondary)
+                    }
+                    ForEach(FeatureID.allCases.filter { !$0.isAlwaysOn }, id: \.self) { feature in
+                        WelcomeDivider()
+                        featureRow(feature)
+                    }
             }
-            .modifier(WelcomeSurface())
         }
     }
 
-    /// The Switcher and Arrange, with the keys Arrange is held with, and the permission both need.
-    private var windows: some View {
-        stepPage(title: L("Switch and arrange windows"), subtitle: L("Both work from the keyboard. You can change them later in Settings.")) {
-            VStack(spacing: 0) {
-                WelcomeRow(symbol: "rectangle.stack", title: L("Switcher"), detail: L("Every window under the notch, with ⌘⇥")) {
-                    WelcomeSwitch(title: L("Switcher"), isOn: $preferences.switcherEnabled)
-                }
-                WelcomeDivider()
-                WelcomeRow(symbol: "rectangle.split.2x1", title: L("Arrange"), detail: L("Halves, thirds and corners of the screen")) {
-                    WelcomeSwitch(title: L("Arrange"), isOn: $preferences.arrangeEnabled)
-                }
-                if preferences.arrangeEnabled {
-                    WelcomeDivider()
-                    WelcomeRow(
-                        symbol: "command", title: L("Arrange keys"),
-                        detail: L("%@ with ← puts a window on the left half", preferences.arrangeModifiers.display)
-                    ) {
-                        ModifierRecorder(modifiers: $preferences.arrangeModifiers)
-                            .controlSize(.small)
-                            .environment(\.settingsRowTitle, L("Arrange keys"))
-                    }
-                }
-                if preferences.switcherEnabled || preferences.arrangeEnabled {
-                    WelcomeDivider()
-                    WelcomeRow(symbol: "lock", title: L("Accessibility"), detail: L("Lets Sysbar see other apps' windows and move them.")) {
-                        if isTrusted {
-                            Label(L("On"), systemImage: "checkmark").font(.callout.weight(.medium)).foregroundStyle(.green)
-                        } else {
-                            Button(L("Allow…"), action: askForAccessibility).controlSize(.small)
+    private func featureRow(_ feature: FeatureID) -> some View {
+                        WelcomeRow(symbol: feature.symbol, title: feature.title, detail: feature.summary) {
+                            HStack(spacing: 8) {
+                                HStack(spacing: 3) {
+                                    ForEach(feature.uses, id: \.self) { use in
+                                        AccessBadge(use: use, state: .disclosed, isOn: false)
+                                    }
+                                }
+                                WelcomeSwitch(title: feature.title, isOn: Binding(
+                                    get: { preferences.isOn(feature) }, set: { preferences.setOn(feature, $0) }
+                                ))
+                            }
                         }
-                    }
-                }
-            }
-            .modifier(WelcomeSurface())
-        }
     }
 
     private func askForAccessibility() {
@@ -206,27 +206,136 @@ struct WelcomeView: View {
     }
 
     private var finishing: some View {
-        stepPage(title: L("A few finishing touches"), subtitle: L("All optional. Sysbar works without them.")) {
+        stepPage(title: L("A few finishing touches"), subtitle: L("What your extensions need from macOS, and a few options.")) {
             VStack(spacing: 12) {
-                VStack(spacing: 0) {
+                WelcomeList(height: Self.listHeight, reachedEnd: listEnd(.finish)) {
                     WelcomeRow(symbol: "power", title: L("Open at login"), detail: launchError ?? L("Start Sysbar with your Mac")) {
                         WelcomeSwitch(title: L("Open at login"), isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin))
                     }
-                    if helper.isNeeded, helper.state != .unavailable {
+                    shortcutRows
+                    ForEach(neededAccess, id: \.access) { need in
+                        WelcomeDivider()
+                        WelcomeRow(
+                            symbol: need.access.symbol, title: need.access.title,
+                            detail: need.features.map(\.title).joined(separator: ", ")
+                        ) { accessControl(need.access) }
+                    }
+                    if helper.isNeeded, helper.state != .unavailable, preferences.showsFanButton || preferences.showsKeepAwakeButton {
                         WelcomeDivider()
                         WelcomeRow(symbol: "fan", title: L("Fans and keeping awake"), detail: helperDetail) { helperControl }
                     }
-                    WelcomeDivider()
-                    WelcomeRow(symbol: "cursorarrow.motionlines", title: L("Keep awake with the mouse"), detail: L("Needs Accessibility access")) {
-                        WelcomeSwitch(title: L("Keep awake with the mouse"), isOn: $keepAwake.movesMouse)
+                    if preferences.showsKeepAwakeButton {
+                        WelcomeDivider()
+                        WelcomeRow(symbol: "cursorarrow.motionlines", title: L("Keep awake with the mouse"), detail: L("Needs Accessibility access")) {
+                            WelcomeSwitch(title: L("Keep awake with the mouse"), isOn: $keepAwake.movesMouse)
+                        }
                     }
                 }
-                .modifier(WelcomeSurface())
                 Label(L("Readings stay on this Mac."), systemImage: "lock.fill")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
         }
+    }
+
+    /// The keys of the extensions chosen, to set now: the Command Bar's, the Switcher's, the
+    /// clipboard history's, and the keys Arrange is held with.
+    @ViewBuilder
+    private var shortcutRows: some View {
+        if preferences.commandBarEnabled {
+            WelcomeDivider()
+            WelcomeRow(
+                symbol: "command", title: L("Command Bar shortcut"),
+                detail: L("With ⌘Space it takes Spotlight's shortcut, and gives it back when turned off.")
+            ) {
+                ShortcutRecorder(shortcut: $preferences.commandBarShortcut, needsModifier: true)
+                    .controlSize(.small)
+                    .environment(\.settingsRowTitle, L("Command Bar shortcut"))
+            }
+        }
+        if preferences.switcherEnabled {
+            WelcomeDivider()
+            WelcomeRow(symbol: "rectangle.stack", title: L("Open the Switcher"), detail: L("Switcher")) {
+                ShortcutRecorder(shortcut: $preferences.switcherShortcut, needsModifier: true)
+                    .controlSize(.small)
+                    .environment(\.settingsRowTitle, L("Open the Switcher"))
+            }
+        }
+        if preferences.clipboardHistoryEnabled {
+            WelcomeDivider()
+            WelcomeRow(symbol: "doc.on.clipboard", title: L("Show Clipboard History"), detail: L("Clipboard")) {
+                ShortcutRecorder(
+                    shortcut: Binding(get: { preferences.clipboardShortcut }, set: { preferences.clipboardShortcut = $0 }),
+                    needsModifier: true
+                )
+                .controlSize(.small)
+                .environment(\.settingsRowTitle, L("Show Clipboard History"))
+            }
+        }
+        if preferences.arrangeEnabled {
+            WelcomeDivider()
+            WelcomeRow(
+                symbol: "rectangle.split.2x1", title: L("Arrange keys"),
+                detail: L("%@ with ← puts a window on the left half", preferences.arrangeModifiers.display)
+            ) {
+                ModifierRecorder(modifiers: $preferences.arrangeModifiers)
+                    .controlSize(.small)
+                    .environment(\.settingsRowTitle, L("Arrange keys"))
+            }
+        }
+    }
+
+    /// The permissions macOS asks for, for the extensions chosen: each with the extensions that use it.
+    private var neededAccess: [(access: FeatureAccess, features: [FeatureID])] {
+        [FeatureAccess.accessibility, .screenRecording, .microphone, .systemAudio].compactMap { access in
+            let users = FeatureID.allCases.filter { preferences.isOn($0) && $0.uses.contains { $0.access == access } }
+            return users.isEmpty ? nil : (access, users)
+        }
+    }
+
+    @ViewBuilder
+    private func accessControl(_ access: FeatureAccess) -> some View {
+        let allowed: Bool = switch access {
+        case .accessibility: isTrusted
+        case .screenRecording: canCapture
+        case .microphone: microphone == .authorized
+        default: false
+        }
+        if allowed {
+            Label(L("On"), systemImage: "checkmark").font(.callout.weight(.medium)).foregroundStyle(.green)
+        } else {
+            switch access {
+            case .accessibility:
+                Button(L("Allow…"), action: askForAccessibility).controlSize(.small)
+            case .screenRecording:
+                Button(L("Allow…")) {
+                    WindowPreviews.askForAccess()
+                    canCapture = WindowPreviews.isAllowed
+                }
+                .controlSize(.small)
+            case .microphone:
+                Button(L("Allow…")) {
+                    if microphone == .notDetermined {
+                        Task {
+                            _ = await DictationRecorder.requestAccess()
+                            microphone = AVCaptureDevice.authorizationStatus(for: .audio)
+                        }
+                    } else {
+                        Self.openPrivacy("Privacy_Microphone")
+                    }
+                }
+                .controlSize(.small)
+            default:
+                // System audio has no question to ask ahead: macOS asks at the first recording, and its
+                // switch is in System Settings.
+                Button(L("Open Settings…")) { Self.openPrivacy("Privacy_AudioCapture") }.controlSize(.small)
+            }
+        }
+    }
+
+    private static func openPrivacy(_ pane: String) {
+        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)") else { return }
+        NSWorkspace.shared.open(url)
     }
 
     private var helperDetail: String {
@@ -332,6 +441,53 @@ private struct WelcomePageDots: View {
 }
 
 /// A rounded, faintly filled surface for the welcome's cards and lists.
+/// A list of rows at a fixed height that scrolls, with a note at its foot until it has been scrolled
+/// to its end, which `reachedEnd` then says; a list that fits says so at once.
+private struct WelcomeList<Content: View>: View {
+    let height: CGFloat
+    @Binding var reachedEnd: Bool
+    @ViewBuilder let content: Content
+
+    private static var space: String { "welcomeList" }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                content
+                Color.clear.frame(height: 1).background(GeometryReader { geometry in
+                    Color.clear.preference(key: WelcomeListEndKey.self, value: geometry.frame(in: .named(Self.space)).maxY)
+                })
+            }
+        }
+        .coordinateSpace(name: Self.space)
+        .onPreferenceChange(WelcomeListEndKey.self) { end in
+            if end <= height + 2, !reachedEnd { reachedEnd = true }
+        }
+        .scrollIndicators(.visible)
+        .frame(height: height)
+        .overlay(alignment: .bottom) {
+            if !reachedEnd {
+                Label(L("Scroll to see the rest"), systemImage: "chevron.down")
+                    .font(.caption.weight(.medium))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(.regularMaterial, in: Capsule())
+                    .padding(.bottom, 8)
+                    .allowsHitTesting(false)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: reachedEnd)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .modifier(WelcomeSurface())
+    }
+}
+
+private struct WelcomeListEndKey: PreferenceKey {
+    static let defaultValue: CGFloat = .infinity
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
 private struct WelcomeSurface: ViewModifier {
     var isSelected = false
 
@@ -340,6 +496,72 @@ private struct WelcomeSurface: ViewModifier {
         content
             .background(shape.fill(isSelected ? Color.accentColor.opacity(0.12) : Color.primary.opacity(0.045)))
             .overlay(shape.strokeBorder(isSelected ? Color.accentColor : Color.primary.opacity(0.08), lineWidth: isSelected ? 2 : 1))
+    }
+}
+
+/// Every extension as a card, drifting slowly sideways and starting over, with the edges faded; with
+/// Reduce Motion on, the same cards in a row that is scrolled by hand.
+private struct WelcomeCarousel: View {
+    let features: [FeatureID]
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var paused = false
+    @State private var pausedAt: Date?
+    @State private var shift: TimeInterval = 0
+
+    private static let cardWidth: CGFloat = 170
+    private static let cardHeight: CGFloat = 108
+    private static let spacing: CGFloat = 10
+    /// Points per second.
+    private static let speed: CGFloat = 24
+
+    var body: some View {
+        Group {
+            if reduceMotion {
+                ScrollView(.horizontal) { row(features).padding(.horizontal, 44) }
+                    .scrollIndicators(.hidden)
+            } else {
+                TimelineView(.animation(paused: paused)) { context in
+                    let cycle = CGFloat(features.count) * (Self.cardWidth + Self.spacing)
+                    let elapsed = (pausedAt ?? context.date).timeIntervalSinceReferenceDate - shift
+                    let offset = (CGFloat(elapsed) * Self.speed).truncatingRemainder(dividingBy: cycle)
+                    row(features + features)
+                        .offset(x: -offset)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .onHover(perform: hover)
+            }
+        }
+        .frame(height: Self.cardHeight)
+        .clipped()
+        .mask(
+            LinearGradient(
+                stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.08),
+                        .init(color: .black, location: 0.92), .init(color: .clear, location: 1)],
+                startPoint: .leading, endPoint: .trailing
+            )
+        )
+        .accessibilityElement(children: .contain)
+    }
+
+    /// Resting the pointer on it stops it, so a card can be read; it goes on from where it stopped.
+    private func hover(_ inside: Bool) {
+        if inside {
+            pausedAt = Date()
+            paused = true
+        } else if let pausedAt {
+            shift += Date().timeIntervalSince(pausedAt)
+            self.pausedAt = nil
+            paused = false
+        }
+    }
+
+    private func row(_ items: [FeatureID]) -> some View {
+        HStack(spacing: Self.spacing) {
+            ForEach(Array(items.enumerated()), id: \.offset) { _, feature in
+                WelcomeHighlight(symbol: feature.symbol, title: feature.title, detail: feature.summary)
+                    .frame(width: Self.cardWidth, height: Self.cardHeight)
+            }
+        }
     }
 }
 
@@ -357,6 +579,7 @@ private struct WelcomeHighlight: View {
                 .padding(.bottom, 4)
             Text(title).font(.callout.weight(.semibold))
             Text(detail).font(.caption).foregroundStyle(.secondary)
+                .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .multilineTextAlignment(.leading)

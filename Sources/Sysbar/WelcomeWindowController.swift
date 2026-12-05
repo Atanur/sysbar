@@ -64,6 +64,7 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
 
     func windowWillClose(_ notification: Notification) {
         preferences.setupCompleted = true
+        UserDefaults.standard.removeObject(forKey: "welcomeAfterExtensionsMove")
         window?.contentViewController = nil
         window = nil
         NSApp.setActivationPolicy(.accessory)

@@ -18,11 +18,17 @@ struct ExtensionsPage: View {
 
     var body: some View {
         SettingsPageScaffold(page: .extensions) {
+            SettingsGroup(title: L("System"), footer: L("What Sysbar is: it comes with it and is always on.")) {
+                ForEach(Array(FeatureID.allCases.filter(\.isAlwaysOn).enumerated()), id: \.element) { index, feature in
+                    if index > 0 { RowDivider(inset: 50) }
+                    row(feature)
+                }
+            }
             SettingsGroup(
-                title: L("Built in"),
-                footer: L("Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS hasn't given yet. Point at an icon to see what it is for.")
+                title: L("Official"),
+                footer: L("Made and signed by Sysbar, with the access a feature like these needs. Coloured icons are access to what you do, say, see or type; an orange one is a permission macOS hasn't given yet. Point at an icon to see what it is for.")
             ) {
-                ForEach(Array(FeatureID.allCases.enumerated()), id: \.element) { index, feature in
+                ForEach(Array(FeatureID.allCases.filter { !$0.isAlwaysOn }.enumerated()), id: \.element) { index, feature in
                     if index > 0 { RowDivider(inset: 50) }
                     row(feature)
                 }

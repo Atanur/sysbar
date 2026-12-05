@@ -13,7 +13,7 @@ struct ClipboardSettingsPage: View {
     var body: some View {
         SettingsPageScaffold(page: .clipboard) {
             SettingsGroup(
-                footer: L("Copied text, links, images and files are kept on this Mac only. Copies that password managers mark as concealed are never kept. Turning this off deletes the history.")
+                footer: L("Copied text, links, images and files are kept on this Mac only. Copies that password managers mark as concealed are never kept. Turning this off stops keeping copies; removing Clipboard in Extensions deletes the history.")
             ) {
                 SettingsRow(
                     symbol: "doc.on.clipboard", title: L("Clipboard history"),

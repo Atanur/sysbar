@@ -270,3 +270,12 @@ import Testing
         ])
     }
 }
+
+@Suite struct CommandBarShortcutTests {
+    @Test func theDefaultIsCommandSpaceWhichTakesSpotlightsShortcut() {
+        #expect(KeyShortcut.commandSpace.usesCommandSpace)
+        #expect(!KeyShortcut.optionSpace.usesCommandSpace)
+        #expect(!KeyShortcut(keyCode: 49, modifiers: (1 << 20) | (1 << 17), key: "Space").usesCommandSpace)
+        #expect(!KeyShortcut(keyCode: 0, modifiers: 1 << 20, key: "A").usesCommandSpace)
+    }
+}

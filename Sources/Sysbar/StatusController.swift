@@ -103,6 +103,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         let helper = HelperConnection()
         self.helper = helper
         super.init()
+        preferences.moveToExtensionsLayout()
         timerItem.onClick = { [weak self] button in self?.timerItemClicked(button) }
         notch.features.timers = timers
         notch.makePreview = { [weak self] in self?.makeTimerPreview() }

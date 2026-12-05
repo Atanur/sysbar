@@ -55,7 +55,8 @@ final class ClipboardController: ObservableObject {
 
     var isRunning: Bool { timer != nil }
 
-    /// Starts or stops keeping copies to match Settings. History turned off is deleted.
+    /// Starts or stops keeping copies to match Settings. Turned off, the history is kept but let go of
+    /// in memory; removing the extension, or Clear History, deletes it.
     func sync() {
         if preferences.clipboardHistoryEnabled {
             start()
@@ -64,9 +65,7 @@ final class ClipboardController: ObservableObject {
         } else {
             stop()
         }
-        // Once per change to off, and at a launch with it off, in case anything was left on disk.
         if !preferences.clipboardHistoryEnabled, wasEnabled != false {
-            clear()
             loaded = false
         }
         wasEnabled = preferences.clipboardHistoryEnabled

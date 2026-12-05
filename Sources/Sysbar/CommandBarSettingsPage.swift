@@ -30,12 +30,12 @@ struct CommandBarSettingsPage: View {
             Group {
                 SettingsGroup(
                     title: L("Shortcut"),
-                    footer: L("Click a shortcut, then press the keys. A shortcut another app already uses does not reach Sysbar.")
+                    footer: L("Click a shortcut, then press the keys. With ⌘Space, the Command Bar takes Spotlight's shortcut, and gives it back when it is turned off or Sysbar quits. A shortcut another app already uses does not reach Sysbar.")
                 ) {
                     SettingsRow(title: L("Open the Command Bar")) {
                         HStack(spacing: 8) {
-                            if preferences.commandBarShortcut != .optionSpace {
-                                Button(L("Use ⌥Space")) { preferences.commandBarShortcut = .optionSpace }
+                            if preferences.commandBarShortcut != .commandSpace {
+                                Button(L("Use ⌘Space")) { preferences.commandBarShortcut = .commandSpace }
                             }
                             ShortcutRecorder(shortcut: $preferences.commandBarShortcut, needsModifier: true)
                         }
@@ -105,7 +105,7 @@ struct CommandBarSettingsPage: View {
     }
 
     private var quickKeysGroup: some View {
-        let modifiers = (preferences.commandBarShortcut ?? .optionSpace).display.replacingOccurrences(of: "Space", with: "")
+        let modifiers = (preferences.commandBarShortcut ?? .commandSpace).display.replacingOccurrences(of: "Space", with: "")
         return SettingsGroup(
             title: L("Quick keys"),
             footer: L("These hold the Command Bar shortcut's modifiers, and take the place of the characters those keys type. ⌘K on an app in the Command Bar assigns it too.")

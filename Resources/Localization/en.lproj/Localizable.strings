@@ -53,7 +53,6 @@
 "A few commands to run once, for a Mac or a Linux server" = "A few commands to run once, for a Mac or a Linux server";
 "A few finishing touches" = "A few finishing touches";
 "A lightweight system monitor for the menu bar." = "A lightweight system monitor for the menu bar.";
-"A place to keep files close at hand" = "A place to keep files close at hand";
 "A pomodoro, countdowns and a stopwatch, in a tab of their own. Running timers show as rings on the island; rest the pointer on them, or open the tab, for their times." = "A pomodoro, countdowns and a stopwatch, in a tab of their own. Running timers show as rings on the island; rest the pointer on them, or open the tab, for their times.";
 "A shortcut that does nothing may already be used by another app." = "A shortcut that does nothing may already be used by another app.";
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel.";
@@ -80,7 +79,6 @@
 "Add device" = "Add device";
 "Add manually…" = "Add manually…";
 "Add to Stash" = "Add to Stash";
-"Added" = "Added";
 "Address" = "Address";
 "Adds %@ to the Command Bar" = "Adds %@ to the Command Bar";
 "Adds the Timers tab and its item on the island." = "Adds the Timers tab and its item on the island.";
@@ -92,7 +90,6 @@
 "All" = "All";
 "All Extensions" = "All Extensions";
 "All displays" = "All displays";
-"All optional. Sysbar works without them." = "All optional. Sysbar works without them.";
 "All windows" = "All windows";
 "Allow Accessibility to see each window, on every desktop." = "Allow Accessibility to see each window, on every desktop.";
 "Allow Sysbar in System Settings → General → Login Items to control the fans." = "Allow Sysbar in System Settings → General → Login Items to control the fans.";
@@ -148,7 +145,6 @@
 "Black merges with the notch; automatic uses glass on a display without one. Glass follows the system's light or dark look." = "Black merges with the notch; automatic uses glass on a display without one. Glass follows the system's light or dark look.";
 "Blue" = "Blue";
 "Both shortcuts are there." = "Both shortcuts are there.";
-"Both work from the keyboard. You can change them later in Settings." = "Both work from the keyboard. You can change them later in Settings.";
 "Bottom Half" = "Bottom Half";
 "Bottom Left" = "Bottom Left";
 "Bottom Right" = "Bottom Right";
@@ -160,7 +156,6 @@
 "CPU" = "CPU";
 "CPU and RAM power" = "CPU and RAM power";
 "CPU, memory, disk and network" = "CPU, memory, disk and network";
-"CPU, memory, disk, network, heat and fans" = "CPU, memory, disk, network, heat and fans";
 "Calculator" = "Calculator";
 "Calls" = "Calls";
 "Calls are written down with the model chosen in Dictation, in its language. Your side and the others' are recorded apart, so the transcript says who spoke." = "Calls are written down with the model chosen in Dictation, in its language. Your side and the others' are recorded apart, so the transcript says who spoke.";
@@ -191,13 +186,14 @@
 "Choose how long below." = "Choose how long below.";
 "Choose where to keep the clipboard history. It gets a folder of its own there." = "Choose where to keep the clipboard history. It gets a folder of its own there.";
 "Choose where to keep the stashes. They get a folder of their own there." = "Choose where to keep the stashes. They get a folder of their own there.";
+"Choose your extensions" = "Choose your extensions";
 "Choose…" = "Choose…";
 "Choosing the language you speak is faster and more accurate than letting the model tell." = "Choosing the language you speak is faster and more accurate than letting the model tell.";
 "Chosen for each device" = "Chosen for each device";
 "Clear" = "Clear";
 "Clear Clipboard History" = "Clear Clipboard History";
-"Click a shortcut, then press the keys. A shortcut another app already uses does not reach Sysbar." = "Click a shortcut, then press the keys. A shortcut another app already uses does not reach Sysbar.";
 "Click a shortcut, then press the keys. Press Delete to clear it." = "Click a shortcut, then press the keys. Press Delete to clear it.";
+"Click a shortcut, then press the keys. With ⌘Space, the Command Bar takes Spotlight's shortcut, and gives it back when it is turned off or Sysbar quits. A shortcut another app already uses does not reach Sysbar." = "Click a shortcut, then press the keys. With ⌘Space, the Command Bar takes Spotlight's shortcut, and gives it back when it is turned off or Sysbar quits. A shortcut another app already uses does not reach Sysbar.";
 "Click to copy the version" = "Click to copy the version";
 "Click, then hold two or three of ⌃ ⌥ ⇧ ⌘ and let go." = "Click, then hold two or three of ⌃ ⌥ ⇧ ⌘ and let go.";
 "Clipboard" = "Clipboard";
@@ -211,11 +207,12 @@
 "Color" = "Color";
 "Colored" = "Colored";
 "Colored bars" = "Colored bars";
-"Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS hasn't given yet. Point at an icon to see what it is for." = "Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS hasn't given yet. Point at an icon to see what it is for.";
 "Command" = "Command";
 "Command Bar" = "Command Bar";
 "Command Bar is off" = "Command Bar is off";
+"Command Bar shortcut" = "Command Bar shortcut";
 "Commands" = "Commands";
+"Community" = "Community";
 "Connected" = "Connected";
 "Connected, but this system is not supported. Only Linux and macOS can be monitored." = "Connected, but this system is not supported. Only Linux and macOS can be monitored.";
 "Connected: %1$@ · %2$@ cores" = "Connected: %1$@ · %2$@ cores";
@@ -229,7 +226,7 @@
 "Cooling at its limit" = "Cooling at its limit";
 "Cooling down" = "Cooling down";
 "Copied" = "Copied";
-"Copied text, links, images and files are kept on this Mac only. Copies that password managers mark as concealed are never kept. Turning this off deletes the history." = "Copied text, links, images and files are kept on this Mac only. Copies that password managers mark as concealed are never kept. Turning this off deletes the history.";
+"Copied text, links, images and files are kept on this Mac only. Copies that password managers mark as concealed are never kept. Turning this off stops keeping copies; removing Clipboard in Extensions deletes the history." = "Copied text, links, images and files are kept on this Mac only. Copies that password managers mark as concealed are never kept. Turning this off stops keeping copies; removing Clipboard in Extensions deletes the history.";
 "Copies older than this are deleted. An item copied again counts from then." = "Copies older than this are deleted. An item copied again counts from then.";
 "Copy" = "Copy";
 "Copy Path" = "Copy Path";
@@ -287,7 +284,6 @@
 "Drop files here" = "Drop files here";
 "Drop to notch" = "Drop to notch";
 "Each device's page, under Devices, sets which cards its tab shows and in what order." = "Each device's page, under Devices, sets which cards its tab shows and in what order.";
-"Each one is a page in the panel. You can turn them on or off later." = "Each one is a page in the panel. You can turn them on or off later.";
 "Early" = "Early";
 "Edit" = "Edit";
 "Edit…" = "Edit…";
@@ -307,7 +303,6 @@
 "Every open window, on every desktop, in a list under the notch." = "Every open window, on every desktop, in a list under the notch.";
 "Every release, on the website" = "Every release, on the website";
 "Every shortcut is held with these keys; the displays' add one more. A shortcut recorded below keeps its own keys." = "Every shortcut is held with these keys; the displays' add one more. A shortcut recorded below keeps its own keys.";
-"Every window under the notch, with ⌘⇥" = "Every window under the notch, with ⌘⇥";
 "Everything is heard and written on this Mac: nothing you say leaves it." = "Everything is heard and written on this Mac: nothing you say leaves it.";
 "Everything is running cool." = "Everything is running cool.";
 "Example" = "Example";
@@ -331,7 +326,6 @@
 "File not found" = "File not found";
 "Files" = "Files";
 "Files by name, from Spotlight. ⌘Return shows one in Finder." = "Files by name, from Spotlight. ⌘Return shows one in Finder.";
-"Files kept close, recent copies" = "Files kept close, recent copies";
 "Filter" = "Filter";
 "Filter ports" = "Filter ports";
 "Filter processes" = "Filter processes";
@@ -350,7 +344,6 @@
 "Focus is over" = "Focus is over";
 "Focus mode" = "Focus mode";
 "Focus paused while you were away." = "Focus paused while you were away.";
-"Focus rounds and countdowns" = "Focus rounds and countdowns";
 "Focus rounds, countdowns and a stopwatch, in their own tab" = "Focus rounds, countdowns and a stopwatch, in their own tab";
 "Folder" = "Folder";
 "For email and documents: capitals and full punctuation." = "For email and documents: capitals and full punctuation.";
@@ -373,7 +366,6 @@
 "Graphs show %@" = "Graphs show %@";
 "Green" = "Green";
 "Halves" = "Halves";
-"Halves, thirds and corners of the screen" = "Halves, thirds and corners of the screen";
 "Health" = "Health";
 "Hears what you say, only while you dictate" = "Hears what you say, only while you dictate";
 "Heat warning" = "Heat warning";
@@ -485,7 +477,6 @@
 "Load Folder…" = "Load Folder…";
 "Load average" = "Load average";
 "Load average: 1 min (large number), 5 min and 15 min" = "Load average: 1 min (large number), 5 min and 15 min";
-"Load, memory, heat and fans" = "Load, memory, heat and fans";
 "Loaded from a folder for development" = "Loaded from a folder for development";
 "Loading rates…" = "Loading rates…";
 "Loading…" = "Loading…";
@@ -505,6 +496,7 @@
 "Mac may sleep" = "Mac may sleep";
 "Macs on this network and machines in your Tailscale" = "Macs on this network and machines in your Tailscale";
 "Macs with Remote Login on in this network, and your Macs and Linux machines in Tailscale. Sysbar only reads these lists; it connects to nothing until you add a device." = "Macs with Remote Login on in this network, and your Macs and Linux machines in Tailscale. Sysbar only reads these lists; it connects to nothing until you add a device.";
+"Made and signed by Sysbar, with the access a feature like these needs. Coloured icons are access to what you do, say, see or type; an orange one is a permission macOS hasn't given yet. Point at an icon to see what it is for." = "Made and signed by Sysbar, with the access a feature like these needs. Coloured icons are access to what you do, say, see or type; an orange one is a permission macOS hasn't given yet. Point at an icon to see what it is for.";
 "Main" = "Main";
 "Manual" = "Manual";
 "Maximize" = "Maximize";
@@ -602,6 +594,7 @@
 "Off: copying the same thing again moves it to the top." = "Off: copying the same thing again moves it to the top.";
 "Off: each break and each round starts with a click." = "Off: each break and each round starts with a click.";
 "Off: the timers carry on where they stopped." = "Off: the timers carry on where they stopped.";
+"Official" = "Official";
 "On" = "On";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it.";
 "On the Mac to watch: find its address and user name" = "On the Mac to watch: find its address and user name";
@@ -629,6 +622,7 @@
 "Open the Command Bar" = "Open the Command Bar";
 "Open the Switcher" = "Open the Switcher";
 "Open the panel" = "Open the panel";
+"Open with %1$@ instead of %2$@" = "Open with %1$@ instead of %2$@";
 "Open with %@" = "Open with %@";
 "Opens a form on GitHub" = "Opens a form on GitHub";
 "Opens a form on GitHub with your version and Mac filled in" = "Opens a form on GitHub with your version and Mac filled in";
@@ -655,7 +649,6 @@
 "Peak %@" = "Peak %@";
 "Per-app values" = "Per-app values";
 "Permission" = "Permission";
-"Pick what you want to see" = "Pick what you want to see";
 "Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac." = "Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac.";
 "Pink" = "Pink";
 "Port" = "Port";
@@ -758,6 +751,8 @@
 "Save Layout" = "Save Layout";
 "Save where every window is, and put them back" = "Save where every window is, and put them back";
 "Screen Recording" = "Screen Recording";
+"Scroll to see the rest" = "Scroll to see the rest";
+"Scroll to the end of the list to go on" = "Scroll to the end of the list to go on";
 "Search" = "Search";
 "Search %1$@ for “%2$@”" = "Search %1$@ for “%2$@”";
 "Search Emoji" = "Search Emoji";
@@ -839,7 +834,6 @@
 "Startup" = "Startup";
 "Stash" = "Stash";
 "Stash %@" = "Stash %@";
-"Stash & Clipboard" = "Stash & Clipboard";
 "Stash is off" = "Stash is off";
 "Stashes" = "Stashes";
 "Stashes are kept until you delete them, also while this is off. A file in a stash is only remembered by where it is; nothing is copied." = "Stashes are kept until you delete them, also while this is off. A file in a stash is only remembered by where it is; nothing is copied.";
@@ -857,7 +851,6 @@
 "Suggest a feature" = "Suggest a feature";
 "Swap currencies" = "Swap currencies";
 "Swap languages" = "Swap languages";
-"Switch and arrange windows" = "Switch and arrange windows";
 "Switcher" = "Switcher";
 "Switcher is off" = "Switcher is off";
 "Sysbar %@ is available" = "Sysbar %@ is available";
@@ -865,7 +858,9 @@
 "Sysbar can run the fans faster or slower, and keep your Mac awake with the lid closed, when you choose to. This needs a small helper that macOS asks you to approve once. You can also do this later in Settings." = "Sysbar can run the fans faster or slower, and keep your Mac awake with the lid closed, when you choose to. This needs a small helper that macOS asks you to approve once. You can also do this later in Settings.";
 "Sysbar can use it. The history in the current folder is then deleted." = "Sysbar can use it. The history in the current folder is then deleted.";
 "Sysbar can use them instead. The stashes in the current folder are left where they are." = "Sysbar can use them instead. The stashes in the current folder are left where they are.";
+"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions.";
 "Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened." = "Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened.";
+"Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here.";
 "Sysbar is up to date" = "Sysbar is up to date";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent.";
 "Sysbar stopped while recording." = "Sysbar stopped while recording.";
@@ -918,7 +913,6 @@
 "The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes." = "The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes.";
 "The host name could not be resolved. Check the name." = "The host name could not be resolved. Check the name.";
 "The island at the top of the screen: displays, background, ears and icons" = "The island at the top of the screen: displays, background, ears and icons";
-"The last things you copied, one click away" = "The last things you copied, one click away";
 "The load has dropped and the temperature is falling." = "The load has dropped and the temperature is falling.";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.";
 "The microphone records what you say; Accessibility lets Sysbar type it into other apps." = "The microphone records what you say; Accessibility lets Sysbar type it into other apps.";
@@ -1019,8 +1013,8 @@
 "Use That History" = "Use That History";
 "Use Those Stashes" = "Use Those Stashes";
 "Use fn⇧" = "Use fn⇧";
+"Use ⌘Space" = "Use ⌘Space";
 "Use ⌘⇥" = "Use ⌘⇥";
-"Use ⌥Space" = "Use ⌥Space";
 "User" = "User";
 "Using ssh, a key or ssh-agent on your system" = "Using ssh, a key or ssh-agent on your system";
 "Values only" = "Values only";
@@ -1038,11 +1032,13 @@
 "Web searches and links" = "Web searches and links";
 "Website" = "Website";
 "Welcome to Sysbar" = "Welcome to Sysbar";
+"What Sysbar is: it comes with it and is always on." = "What Sysbar is: it comes with it and is always on.";
 "What it adds" = "What it adds";
 "What it asks for" = "What it asks for";
 "What it finds" = "What it finds";
 "What to keep" = "What to keep";
 "What you copy in these apps is not kept in the clipboard history." = "What you copy in these apps is not kept in the clipboard history.";
+"What your extensions need from macOS, and a few options." = "What your extensions need from macOS, and a few options.";
 "What's new" = "What's new";
 "What's new in %@" = "What's new in %@";
 "What's new, help, privacy and data sources" = "What's new, help, privacy and data sources";
@@ -1074,6 +1070,7 @@
 "Windows" = "Windows";
 "Windows in Columns" = "Windows in Columns";
 "Windows in Rows" = "Windows in Rows";
+"With ⌘Space it takes Spotlight's shortcut, and gives it back when turned off." = "With ⌘Space it takes Spotlight's shortcut, and gives it back when turned off.";
 "With ⌘⇥, the Switcher takes the place of the app switcher macOS has, and gives it back when it is turned off or Sysbar quits." = "With ⌘⇥, the Switcher takes the place of the app switcher macOS has, and gives it back when it is turned off or Sysbar quits.";
 "Without it, Arrange cannot move windows." = "Without it, Arrange cannot move windows.";
 "Without it, the Switcher lists apps only, as ⌘⇥ does." = "Without it, the Switcher lists apps only, as ⌘⇥ does.";

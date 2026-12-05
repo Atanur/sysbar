@@ -17,7 +17,7 @@ below. It has a command, an item beside the notch, a tab, storage, a commented n
 2. Open **Settings › Extensions** and click **Load Folder…**.
 3. Choose `Extensions/Examples/hello` from this repository.
 4. Turn **Hello** on. Sysbar lists what it asks for and asks before turning it on.
-5. Open the Command Bar (⌥Space) and type `count` or `hello`.
+5. Open the Command Bar (⌘Space) and type `count` or `hello`.
 
 While a folder is loaded this way, Sysbar reloads it whenever you save a file in it. **Show Log** in the
 row's menu shows what it wrote with `console.log`, and its errors with their line numbers.

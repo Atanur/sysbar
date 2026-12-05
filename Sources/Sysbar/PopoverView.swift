@@ -136,6 +136,10 @@ struct PopoverView: View {
             .padding(.top, 8)
             .padding(.bottom, Self.wideInset)
             .frame(width: Self.wideWidth)
+            // Measured at its own height, not squeezed into the panel's: coming from a shorter tab, the
+            // panel is still that tab's height, and a page laid out in it would report that height back,
+            // so the panel never grew and cut the page off.
+            .fixedSize(horizontal: false, vertical: true)
             .background(GeometryReader { Color.clear.preference(key: PanelHeightKey.self, value: $0.size.height) })
             .onPreferenceChange(PanelHeightKey.self) { topRow.report(height: $0) }
             .frame(maxHeight: .infinity, alignment: .top)

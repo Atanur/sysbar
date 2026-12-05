@@ -15,6 +15,8 @@ enum WindowServer {
     /// The system's ⌘Tab and ⌘⇧Tab, in the window server's list of symbolic hot keys.
     private static let commandTabKey: Int32 = 1
     private static let commandShiftTabKey: Int32 = 2
+    /// Spotlight's ⌘Space.
+    private static let spotlightKey: Int32 = 64
     /// "coco", which marks a token for an element in another process.
     private static let tokenMagic: Int32 = 0x636F_636F
     /// Brings the window's app forward as if the user had clicked it.
@@ -39,6 +41,12 @@ enum WindowServer {
         guard let setSymbolicHotKeyEnabled else { return }
         let keys = !enabled && backwardOnly ? [commandShiftTabKey] : [commandTabKey, commandShiftTabKey]
         keys.forEach { _ = setSymbolicHotKeyEnabled($0, enabled) }
+    }
+
+    /// Turns Spotlight's ⌘Space on or off, for the Command Bar to have it. Off lasts past Sysbar
+    /// quitting, so it is turned back on when the Command Bar lets it go (see `CommandBarModule`).
+    static func setSpotlightShortcutEnabled(_ enabled: Bool) {
+        _ = setSymbolicHotKeyEnabled?(spotlightKey, enabled)
     }
 
     /// The window server's number for an accessibility window element.

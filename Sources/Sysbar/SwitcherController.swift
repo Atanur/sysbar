@@ -487,6 +487,8 @@ final class SwitcherController {
 /// setting outlives the process. Only a forced kill escapes this; the next launch catches that.
 enum CommandTabRestorer {
     private nonisolated(unsafe) static var sources: [DispatchSourceSignal] = []
+    /// The Command Bar has Spotlight's ⌘Space, which a quit or a crash gives back too.
+    nonisolated(unsafe) static var holdsSpotlight = false
 
     @MainActor
     static func install() {
@@ -497,6 +499,10 @@ enum CommandTabRestorer {
             let source = DispatchSource.makeSignalSource(signal: number, queue: .main)
             source.setEventHandler {
                 WindowServer.setCommandTabEnabled(true)
+                if CommandTabRestorer.holdsSpotlight {
+                    WindowServer.setSpotlightShortcutEnabled(true)
+                    UserDefaults.standard.set(false, forKey: CommandBarModule.ownsSpotlightKey)
+                }
                 UserDefaults.standard.set(false, forKey: SwitcherController.ownsCommandTabKey)
                 MainActor.assumeIsolated { NSApp.terminate(nil) }
             }
@@ -508,10 +514,14 @@ enum CommandTabRestorer {
         for number in [SIGTRAP, SIGABRT, SIGSEGV, SIGBUS, SIGILL] {
             signal(number) { number in
                 WindowServer.setCommandTabEnabled(true)
+                if CommandTabRestorer.holdsSpotlight { WindowServer.setSpotlightShortcutEnabled(true) }
                 signal(number, SIG_DFL)
                 raise(number)
             }
         }
-        NSSetUncaughtExceptionHandler { _ in WindowServer.setCommandTabEnabled(true) }
+        NSSetUncaughtExceptionHandler { _ in
+            WindowServer.setCommandTabEnabled(true)
+            if CommandTabRestorer.holdsSpotlight { WindowServer.setSpotlightShortcutEnabled(true) }
+        }
     }
 }

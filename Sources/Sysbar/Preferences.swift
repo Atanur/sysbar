@@ -23,6 +23,7 @@ final class Preferences: ObservableObject {
         static let samplingInterval = "samplingInterval"
         static let temperatureUnit = "temperatureUnit"
         static let setupCompleted = "setupCompleted"
+        static let layoutVersion = "settingsLayoutVersion"
         static let remoteDevices = "remoteDevices"
         static let showsFanButton = "showsFanButton"
         static let showsKeepAwakeButton = "showsKeepAwakeButton"
@@ -200,7 +201,10 @@ final class Preferences: ObservableObject {
     /// while the island is open.
     @Published var notchLeftCount: Int {
         didSet {
-            notchLeftCount = Self.clampedEarCount(notchLeftCount)
+            // Assigning a @Published property from its own didSet runs the setter again; only a value
+            // out of range is assigned, and the clamped one settles it.
+            let clamped = Self.clampedEarCount(notchLeftCount)
+            if clamped != notchLeftCount { notchLeftCount = clamped }
             defaults.set(notchLeftCount, forKey: Key.notchLeftCount)
         }
     }
@@ -579,8 +583,8 @@ final class Preferences: ObservableObject {
         temperatureUnit = defaults.string(forKey: Key.temperatureUnit).flatMap(TemperatureUnit.init(rawValue:))
             ?? .regionDefault
         setupCompleted = defaults.bool(forKey: Key.setupCompleted)
-        showsFanButton = defaults.object(forKey: Key.showsFanButton) as? Bool ?? true
-        showsKeepAwakeButton = defaults.object(forKey: Key.showsKeepAwakeButton) as? Bool ?? true
+        showsFanButton = defaults.object(forKey: Key.showsFanButton) as? Bool ?? false
+        showsKeepAwakeButton = defaults.object(forKey: Key.showsKeepAwakeButton) as? Bool ?? false
         sysbarPlacement = defaults.string(forKey: Key.sysbarPlacement).flatMap(SysbarPlacement.init(rawValue:)) ?? .menuBar
         notchDisplays = defaults.string(forKey: Key.notchDisplays).flatMap(NotchDisplayChoice.init(rawValue:)) ?? .builtIn
         notchBackground = NotchBackground.stored(defaults.string(forKey: Key.notchBackground))
@@ -653,7 +657,7 @@ final class Preferences: ObservableObject {
             .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandTab } ?? .commandTab
         commandBarEnabled = defaults.bool(forKey: Key.commandBarEnabled)
         commandBarShortcut = defaults.data(forKey: Key.commandBarShortcut)
-            .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .optionSpace } ?? .optionSpace
+            .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandSpace } ?? .commandSpace
         commandBarOffModules = Set((defaults.stringArray(forKey: Key.commandBarOffModules) ?? []).compactMap(CommandModule.init(rawValue:)))
         commandBarAliases = defaults.dictionary(forKey: Key.commandBarAliases) as? [String: String] ?? [:]
         commandBarAppSlots = Self.slots(defaults.stringArray(forKey: Key.commandBarAppSlots) ?? [])
@@ -730,6 +734,28 @@ final class Preferences: ObservableObject {
 
     /// Puts every setting on this object back to its default. Remote devices, this Mac's name and
     /// the device suggestions stay unless `keepingDevices` is false; the first-run welcome is not shown again.
+    /// The settings' layout: 1 is the one where only System comes with Sysbar and every other feature
+    /// is an extension turned on by choice.
+    static let layoutVersion = 1
+
+    /// Moves settings from before extensions to their layout, once: everything is set back, every
+    /// extension is off, and the welcome opens to choose them again. The device list, and what the
+    /// features kept (stashes, the clipboard's history, recorded calls, speech models), stay. True
+    /// when it did, so the welcome can say why it is back.
+    @discardableResult
+    func moveToExtensionsLayout() -> Bool {
+        guard defaults.integer(forKey: Key.layoutVersion) < Self.layoutVersion else { return false }
+        defaults.set(Self.layoutVersion, forKey: Key.layoutVersion)
+        guard setupCompleted else { return false }
+        resetToDefaults(keepingDevices: true)
+        for feature in FeatureID.allCases { setOn(feature, false) }
+        // Community extensions are chosen again too: each is off until turned on in Settings.
+        defaults.removeObject(forKey: "extensionGrants")
+        setupCompleted = false
+        defaults.set(true, forKey: "welcomeAfterExtensionsMove")
+        return true
+    }
+
     func resetToDefaults(keepingDevices: Bool) {
         setMenuBar(Arrangement(order: MenuBarMetric.allCases, selected: MenuBarMetric.defaults))
         setCards(Arrangement(order: MenuBarMetric.allCases, selected: MenuBarMetric.allCases))
@@ -743,8 +769,8 @@ final class Preferences: ObservableObject {
         batteryMenuBarThreshold = BatteryMenuBar.defaultThreshold
         samplingInterval = SamplingInterval.defaultSeconds
         temperatureUnit = .regionDefault
-        showsFanButton = true
-        showsKeepAwakeButton = true
+        showsFanButton = false
+        showsKeepAwakeButton = false
         sysbarPlacement = .menuBar
         notchDisplays = .builtIn
         notchBackground = .automatic
@@ -787,7 +813,7 @@ final class Preferences: ObservableObject {
         switcherEnabled = false
         switcherShortcut = .commandTab
         commandBarEnabled = false
-        commandBarShortcut = .optionSpace
+        commandBarShortcut = .commandSpace
         defaults.removeObject(forKey: Key.commandBarUsage)
         commandBarOffModules = []
         commandBarAliases = [:]

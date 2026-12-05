@@ -3,6 +3,11 @@ import Foundation
 /// The command bar's shortcut until another is recorded: ⌥Space.
 public extension KeyShortcut {
     static let optionSpace = KeyShortcut(keyCode: 49, modifiers: 1 << 19, key: "Space")
+    /// The Command Bar's own shortcut, which macOS gives Spotlight until the Command Bar takes it.
+    static let commandSpace = KeyShortcut(keyCode: 49, modifiers: 1 << 20, key: "Space")
+
+    /// Whether it is ⌘Space, Spotlight's, which has to be turned off for Sysbar to get it.
+    var usesCommandSpace: Bool { keyCode == 49 && modifiers & 0x1E_0000 == 1 << 20 }
 }
 
 /// Something the command bar can find: its stable id (for counting uses), the name it is shown by,
