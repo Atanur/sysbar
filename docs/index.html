@@ -280,16 +280,17 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 26px 60px -8px rgba(0,0,0,.6), 0 8px 20px -6px rgba(0,0,0,.4); will-change: transform, opacity; }
 .strip-hit { position: absolute; top: 0; height: 38px; }
 .ears { position: absolute; left: 0; top: 0; width: 590px; height: 38px; pointer-events: none; }
-.ear { pointer-events: auto; position: absolute; top: 8px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 11px; color: #fff; -webkit-tap-highlight-color: transparent; transition: background-color .18s ease; transform: translateX(var(--ex, 0px)); }
+.ear { pointer-events: auto; position: absolute; top: 8px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 11px; color: #fff; -webkit-tap-highlight-color: transparent; transition: opacity .2s ease; transform: translateX(var(--ex, 0px)); }
 .ear:active { transform: translateX(var(--ex, 0px)) scale(.92); }
 .ear::after { content: ""; position: absolute; inset: -8px -1px; }
-.ear.on { background: rgba(255,255,255,.22); }
+/* the open tab is shown by fading the other icons, as on the island */
+.ears:has(.ear.on) .ear:not(.ear-ctl):not(.on) { opacity: .4; }
+.ears:has(.ear.on) .ear:not(.ear-ctl):not(.on):hover { opacity: 1; }
 .ear:focus-visible { outline: 0 !important; box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--focus); }
 .ear-sys { left: 126px; width: 67px; gap: 9px; }
 .ear-ico { width: 22px; }
 .ear-ico.s1, .ear-ico.sf { left: 403px; } .ear-ico.s2, .ear-ico.sk { left: 427px; }
 .ear-ctl { visibility: hidden; }
-.ear-ctl[aria-expanded="true"] { background: rgba(255,255,255,.14); }
 .ear-ctl.accent { color: var(--focus); }
 .ear .i { width: 15px; height: 15px; }
 .bars { display: flex; align-items: center; gap: 9px; }
@@ -345,44 +346,82 @@ button { font: inherit; color: inherit; }
 .arow.h { color: var(--sec); font-size: 11px; height: 17px; }
 .arow.h .cur { color: #fff; }
 
-/* drawers: fans + keep awake unfold under the header and push the cards down */
-.drawer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .34s cubic-bezier(.2,.8,.2,1); }
-.drawer.open { grid-template-rows: 1fr; }
-.drawer > div { min-height: 0; overflow: hidden; }
-.drawer.open.settled > div { overflow: visible; }
-.dr { margin-bottom: 8px; padding: 10px; border-radius: 10px; background: rgba(255,255,255,.05); position: relative; visibility: hidden; transition: visibility 0s .34s; }
-.drawer.open .dr { visibility: visible; transition: none; }
-.dr .row { display: flex; align-items: center; gap: 8px; }
-.dr .sp { flex: 1; }
-.dr .med { font-weight: 600; }
+/* the Fans and Keep awake tabs */
 .cap { font-size: 11px; color: var(--sec); }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--low); flex: none; transition: background-color .4s ease; }
-.srcs { display: flex; gap: 6px; margin: 10px 0; }
-.src { flex: 1; text-align: center; padding: 4px 0; border-radius: 6px; background: rgba(255,255,255,.04); }
-.src.hot { background: rgba(255,255,255,.09); }
-.src small { display: block; font-size: 10px; color: var(--sec); }
-.src b { font-weight: 400; font-variant-numeric: tabular-nums; }
-.src.hot b { font-weight: 600; }
-.hr { height: 1px; background: rgba(255,255,255,.1); margin: 0 0 9px; }
-.seg { display: inline-flex; padding: 2px; border-radius: 12px; background: rgba(255,255,255,.07); position: relative; }
-.seg button { position: relative; z-index: 1; padding: 3px 9px; border-radius: 10px; font-size: 11px; color: var(--sec); transition: color .2s ease; }
-.seg button[aria-pressed="true"] { color: #fff; font-weight: 600; }
-.seg .pill { position: absolute; top: 2px; bottom: 2px; left: 2px; border-radius: 10px; background: rgba(255,255,255,.14); transition: transform .26s cubic-bezier(.2,.8,.2,1), width .26s cubic-bezier(.2,.8,.2,1); }
-.slider-row { display: none; align-items: center; gap: 8px; margin-top: 9px; font-size: 10px; color: var(--sec); }
-.slider-row.show { display: flex; }
-.slider-row input { flex: 1; accent-color: #8fb0db; height: 14px; }
-.slider-row output { min-width: 34px; text-align: right; font-size: 11px; color: #fff; font-variant-numeric: tabular-nums; }
-.dd { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 5px 10px; margin-top: 8px; border-radius: 14px; background: rgba(255,255,255,.07); font-size: 11px; font-weight: 500; }
-.dd .i { width: 10px; height: 10px; color: var(--sec); }
-.menu { position: absolute; left: 10px; right: 10px; top: 62px; z-index: 5; padding: 4px; border-radius: 10px; background: #1b1b1f; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.6); display: none; }
-.menu.show { display: block; }
-.menu button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 4px 8px 4px 6px; border-radius: 6px; font-size: 12px; }
-.menu button:hover, .menu button:focus-visible { background: #0a62d6; outline: 0; }
-.menu .ck { width: 11px; height: 11px; opacity: 0; } .menu button[aria-selected="true"] .ck { opacity: 1; }
-.tgl { display: flex; align-items: center; gap: 8px; margin-top: 9px; font-size: 11px; }
+.med { font-weight: 600; }
+.seg { display: inline-flex; padding: 2px; border-radius: 13px; background: rgba(255,255,255,.07); }
+.seg[hidden] { display: none; }
+.seg button { padding: 3px 10px; border-radius: 11px; font-size: 11px; color: var(--sec); transition: background-color .2s ease, color .2s ease; }
+.seg button[aria-pressed="true"] { background: rgba(255,255,255,.16); color: #fff; font-weight: 600; }
 .sw { width: 28px; height: 16px; border-radius: 8px; background: rgba(255,255,255,.2); position: relative; flex: none; transition: background-color .2s ease; }
 .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
 .sw.on { background: #0a84ff; } .sw.on::after { transform: translateX(12px); }
+.hf { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px; }
+.hf-col { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.hf-hero { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--fill); border: 1px solid transparent; transition: background-color .6s ease, border-color .6s ease; }
+.hf-hero[data-heat="1"] { background: linear-gradient(180deg, rgba(232,135,74,.26), rgba(232,135,74,.08)); border-color: rgba(232,135,74,.5); }
+.hf-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.hf-gauge { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--charge); transition: color .5s ease; }
+.hf-hero[data-heat="1"] .hf-gauge { color: var(--high); }
+.hf-gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.hf-gauge circle { fill: none; stroke-width: 3; }
+.hf-gauge .t { stroke: rgba(255,255,255,.14); }
+.hf-gauge .a { stroke: currentColor; stroke-linecap: round; transition: stroke-dasharray .6s cubic-bezier(.2,.8,.2,1); }
+.hf-gauge b { position: relative; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hf-txt { min-width: 0; display: flex; flex-direction: column; gap: 3px; line-height: 1.25; }
+.hf-txt b { font-size: 14px; font-weight: 600; }
+.hf-txt small { font-size: 11px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.hf-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.hf-pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: rgba(255,255,255,.1); font-size: 10.5px; color: rgba(255,255,255,.86); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hf-pill.warn { background: var(--high); color: #14110a; font-weight: 600; }
+.hf-pill[hidden] { display: none; }
+.hf-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hf-tile { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 7px 10px; border-radius: 9px; background: rgba(255,255,255,.05); transition: background-color .4s ease; }
+.hf-tile.hot { background: rgba(255,255,255,.12); }
+.hf-tile small { font-size: 11px; color: var(--sec); }
+.hf-tile b { font-weight: 400; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hf-tile.hot b { font-weight: 600; }
+.hf-graph { padding: 8px 10px 6px; border-radius: 10px; background: var(--fill); }
+.hf-graph > div { display: flex; justify-content: space-between; font-size: 11px; color: var(--sec); font-variant-numeric: tabular-nums; }
+.hf-graph > div b { font-weight: 600; color: #fff; }
+.hf-graph svg { display: block; width: 100%; height: 40px; margin-top: 4px; overflow: hidden; }
+.hf-graph polyline { fill: none; stroke: var(--gc, #e6e6eb); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hf-graph polygon { stroke: none; fill: var(--gc, #e6e6eb); fill-opacity: .14; }
+.hf-fan { padding: 10px 12px; border-radius: 10px; background: var(--fill); display: grid; gap: 8px; }
+.hf-fline { display: flex; align-items: center; gap: 8px; }
+.hf-fline .cap { margin-left: auto; font-size: 11.5px; }
+.hf-spin { width: 18px; height: 18px; animation: hf-spin var(--spin, 2s) linear infinite; }
+.hf-spin.still { animation: none; }
+.hf-fan[data-manual] .hf-spin { fill: currentColor; fill-opacity: .28; }
+@keyframes hf-spin { to { transform: rotate(360deg); } }
+.hf-bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+.hf-bar i { display: block; height: 100%; border-radius: 2px; background: #e6e6eb; transform-origin: 0 50%; transform: scaleX(var(--f, 0)); transition: transform .5s cubic-bezier(.2,.8,.2,1), background-color .3s ease; }
+.hf-fan[data-manual] .hf-bar i { background: #8fb0db; }
+.hf-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.hk { display: grid; gap: 8px; }
+.hk-hero { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--fill); }
+.hk-ring { position: relative; flex: none; width: 52px; height: 52px; display: grid; place-items: center; color: var(--sec); transition: color .3s ease; }
+.hk-ring[data-on] { color: #0a84ff; }
+.hk-ring svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.hk-ring circle { fill: none; stroke-width: 3; }
+.hk-ring .t { stroke: rgba(255,255,255,.14); }
+.hk-ring .a { stroke: currentColor; stroke-linecap: round; transition: stroke-dasharray .6s cubic-bezier(.2,.8,.2,1); }
+.hk-ring .i { position: relative; width: 22px; height: 22px; }
+.hk-r { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.hk-count { font: 600 20px/1.1 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.hk-count:empty, .hk-off[hidden] { display: none; }
+.hk-off { height: 24px; padding: 0 11px; border-radius: 8px; background: rgba(255,255,255,.12); font-size: 11.5px; color: #fff; transition: background-color .15s ease; }
+.hk-off:hover { background: rgba(255,255,255,.2); }
+.hk-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.hk-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 64px; padding: 6px 3px; border-radius: 10px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px transparent; color: #fff; font-size: 11px; line-height: 1.15; text-align: center; transition: background-color .15s ease, box-shadow .15s ease, color .15s ease, transform .12s ease; }
+.hk-tile:hover { background: rgba(255,255,255,.11); }
+.hk-tile:active { transform: scale(.96); }
+.hk-tile[aria-pressed="true"] { color: #6cb2ff; background: rgba(10,132,255,.2); box-shadow: inset 0 0 0 1px rgba(10,132,255,.6); font-weight: 600; }
+.hk-tile .i { width: 18px; height: 18px; }
+.hk-tile text { font: 600 8px -apple-system, system-ui, sans-serif; fill: currentColor; stroke: none; }
+.hk-mouse { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 9px; border-radius: 10px; background: var(--fill); }
+.hk-mouse > div { display: flex; align-items: center; gap: 8px; min-height: 22px; font-size: 12px; }
+.hk-mouse small { font-size: 11px; color: var(--sec); }
 
 /* stash */
 .sgrid { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; min-height: 166px; }
@@ -532,7 +571,8 @@ button { font: inherit; color: inherit; }
 .reduce .stage { position: relative; height: 100vh; height: 100svh; min-height: 640px; }
 .reduce .cue { display: none; }
 .reduce .caption { opacity: 1; }
-.reduce .drawer, .reduce .seg .pill, .reduce .toast, .reduce .sw::after { transition: none; }
+.reduce .seg button, .reduce .hf-hero, .reduce .hf-gauge .a, .reduce .hk-ring .a, .reduce .hf-bar i, .reduce .hk-tile, .reduce .toast, .reduce .sw::after { transition: none; }
+.reduce .hf-spin { animation: none; }
 @media (prefers-reduced-motion: reduce) { .cue i { animation: none; } }
 </style>
 <style>
@@ -757,6 +797,11 @@ section[id] { scroll-margin-top: 0; }
     <symbol id="i-photo" viewBox="0 0 16 16"><rect x="1.8" y="3" width="12.4" height="10" rx="1.6"/><circle cx="5.6" cy="6.4" r="1.1"/><path d="m2.2 12 3.7-3.6 2.4 2.4 2-2 3.5 3.2"/></symbol>
     <symbol id="i-tray" viewBox="0 0 16 16"><path d="m2 9 1.7-5.2h8.6L14 9v3.1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><path d="M2 9h3.6l.8 1.6h3.2l.8-1.6H14"/></symbol>
     <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 16 16"><circle cx="8" cy="9" r="5"/><path d="M8 9V6.4M6.4 1.9h3.2M12.2 3.6l1 1"/></symbol>
+    <symbol id="i-flash" viewBox="0 0 16 16"><path d="M9 1.8 3.8 9h3.6L6.8 14.2 12.2 7H8.6z"/></symbol>
+    <symbol id="i-alarm" viewBox="0 0 16 16"><circle cx="8" cy="8.6" r="4.9"/><path d="M8 6v2.8l1.8 1M2.6 3.6 4.6 2M13.4 3.6 11.4 2"/></symbol>
+    <symbol id="i-window" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M1.8 5.8h12.4"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 16 16"><path d="M8 8c-1-1.6-2-2.6-3.3-2.6a2.6 2.6 0 0 0 0 5.2C6 10.6 7 9.6 8 8Zm0 0c1 1.6 2 2.6 3.3 2.6a2.6 2.6 0 0 0 0-5.2C10 5.4 9 6.4 8 8Z"/></symbol>
     <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></symbol>
     <symbol id="i-updown" viewBox="0 0 16 16"><path d="m5 6.2 3-2.8 3 2.8M5 9.8l3 2.8 3-2.8"/></symbol>
     <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8.5M4.6 7.6 8 11l3.4-3.4M3 13.4h10"/></symbol>
@@ -836,8 +881,8 @@ section[id] { scroll-margin-top: 0; }
                 <svg class="batt" viewBox="0 0 21 11" aria-hidden="true"><rect class="shell" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="lvl" id="battLvl" x="2" y="2" width="14" height="7" rx="1.6"/><path class="nub" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/><path class="bolt" id="battBolt" d="M9.7 1.9 6.6 6.1h2.2l-.5 3 3.3-4.3H9.4z"/></svg>
                 <span class="dmic" id="dmic" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="5.6" y="1.8" width="4.8" height="8" rx="2.4"/><path d="M3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2v2.2"/></svg><span class="wv"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></span>
               </button>
-              <button class="ear ear-ico ear-ctl sf" id="btnFan" type="button" aria-label="Temperature and fans" aria-expanded="false" aria-controls="dw-fan"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg></button>
-              <button class="ear ear-ico ear-ctl sk" id="btnKeep" type="button" aria-label="Keep awake" aria-expanded="false" aria-controls="dw-keep"><svg class="i" viewBox="0 0 18 16" aria-hidden="true"><use href="#i-laptop"/></svg></button>
+              <button class="ear ear-ico ear-ctl sf" id="btnFan" type="button" data-tab="fans" aria-label="Fans" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-fan"/></svg></button>
+              <button class="ear ear-ico ear-ctl sk" id="btnKeep" type="button" data-tab="keep" aria-label="Keep awake" aria-pressed="false"><svg class="i" viewBox="0 0 18 16" aria-hidden="true"><use href="#i-laptop"/></svg></button>
               <button class="ear ear-ico s1" id="earStash" type="button" data-tab="stash" aria-label="Stash" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-stash"/></svg></button>
               <button class="ear ear-ico s2" id="earClip" type="button" data-tab="clipboard" aria-label="Clipboard" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg></button>
             </div>
@@ -849,33 +894,51 @@ section[id] { scroll-margin-top: 0; }
                     <button class="ibtn" type="button" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button>
                   </div>
                 </div>
-                <div class="drawer" id="dw-fan"><div>
-                  <div class="dr">
-                    <div class="row"><span class="dot" id="fanDot"></span><span class="med" id="fanCause">Normal</span><span class="sp"></span><span class="cap num" id="fanTrend">↘ 0.2°/min</span></div>
-                    <div class="srcs">
-                      <div class="src" id="srcCpu"><small>CPU</small><b data-v="tcpu"></b></div>
-                      <div class="src" id="srcGpu"><small>GPU</small><b data-v="tgpu"></b></div>
-                      <div class="src"><small>Memory</small><b data-v="tmem"></b></div>
-                      <div class="src"><small>Battery</small><b data-v="tbat"></b></div>
-                    </div>
-                    <div class="hr"></div>
-                    <div class="row"><span class="med">Fans</span><span class="cap num" id="fanRpm">Stopped</span><span class="sp"></span>
-                      <div class="seg" id="fanSeg"><span class="pill" id="fanPill"></span><button type="button" data-mode="auto" aria-pressed="true">Automatic</button><button type="button" data-mode="manual" aria-pressed="false">Manual</button></div>
-                    </div>
-                    <div class="slider-row" id="fanSlider"><span>Min</span><input type="range" id="fanRange" min="0" max="100" value="35" aria-label="Fan speed"><span>Max</span><output id="fanPct">35%</output></div>
-                  </div>
-                </div></div>
-                <div class="drawer" id="dw-keep"><div>
-                  <div class="dr">
-                    <div class="med">Keep awake</div>
-                    <button class="dd" type="button" id="keepDD" aria-haspopup="listbox" aria-expanded="false" aria-label="Keep awake duration"><span id="keepLabel">Off</span><svg class="i" aria-hidden="true"><use href="#i-updown"/></svg></button>
-                    <div class="menu" id="keepMenu" role="listbox" aria-label="Keep awake"></div>
-                    <div class="cap" id="keepStatus" style="margin-top:8px;min-height:14px"></div>
-                    <div class="tgl"><span class="sw on" aria-hidden="true"></span><span>Move the mouse when idle</span></div>
-                  </div>
-                </div></div>
                 <div class="cards" id="cards-island"></div>
                 <div class="apps" id="apps-island"></div>
+              </section>
+              <section class="pg" id="pg-fans" data-page="fans" aria-label="Fans">
+                <div class="hdr"><span class="ttl">Fans</span><div class="ctl"><button class="ibtn" type="button" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button></div></div>
+                <div class="hf">
+                  <div class="hf-col">
+                    <div class="hf-hero" id="hfHero" data-heat="0">
+                      <div class="hf-row">
+                        <span class="hf-gauge" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="t" cx="22" cy="22" r="19"/><circle class="a" id="hfArc" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="0 100"/></svg><b id="hfTemp">48°</b></span>
+                        <span class="hf-txt"><b id="fanCause">Running cool</b><small id="fanDetail">Nothing is working hard.</small></span>
+                      </div>
+                      <div class="hf-pills"><span class="hf-pill" id="fanTrend">↘ 0.2°/min</span><span class="hf-pill" id="fanWarm">CPU is the warmest</span><span class="hf-pill warn" id="fanWarn" hidden>Heat warning</span></div>
+                    </div>
+                    <div class="hf-tiles">
+                      <div class="hf-tile hot" id="srcCpu"><small>CPU</small><b data-v="tcpu"></b></div>
+                      <div class="hf-tile" id="srcGpu"><small>GPU</small><b data-v="tgpu"></b></div>
+                      <div class="hf-tile"><small>Memory</small><b data-v="tmem"></b></div>
+                      <div class="hf-tile"><small>Battery</small><b data-v="tbat"></b></div>
+                    </div>
+                  </div>
+                  <div class="hf-col">
+                    <div class="hf-graph" aria-hidden="true"><div><span>Warmest part</span><b id="hfRange"></b></div><svg viewBox="0 0 100 30" preserveAspectRatio="none"><polygon id="hfArea"/><polyline id="hfLine"/></svg></div>
+                    <div class="hf-fan" id="hfFan">
+                      <div class="hf-fline"><svg class="i hf-spin still" id="hfSpin" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-fan"/></svg><span class="med">Fan</span><span class="cap num" id="fanRpm">Stopped</span></div>
+                      <div class="hf-bar" aria-hidden="true"><i id="hfBar"></i></div>
+                      <div class="hf-modes">
+                        <div class="seg" id="fanSeg" role="group" aria-label="Fan control"><button type="button" data-mode="auto" aria-pressed="true">Automatic</button><button type="button" data-mode="manual" aria-pressed="false">Manual</button></div>
+                        <div class="seg" id="fanPresets" role="group" aria-label="Fan speed" hidden><button type="button" data-pct="30" aria-pressed="false">Quiet</button><button type="button" data-pct="60" aria-pressed="true">Balanced</button><button type="button" data-pct="100" aria-pressed="false">Full</button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="pg" id="pg-keep" data-page="keep" aria-label="Keep awake">
+                <div class="hdr"><span class="ttl">Keep awake</span><div class="ctl"><button class="ibtn" type="button" aria-label="Settings"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg></button></div></div>
+                <div class="hk">
+                  <div class="hk-hero">
+                    <span class="hk-ring" id="hkRing" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="t" cx="26" cy="26" r="23"/><circle class="a" id="hkArc" cx="26" cy="26" r="23" pathLength="100" stroke-dasharray="0 100"/></svg><svg class="i" viewBox="0 0 18 16"><use href="#i-laptop"/></svg></span>
+                    <span class="hf-txt"><b id="hkHead">Lid open, Mac may sleep</b><small id="keepStatus" role="status">Choose how long below.</small></span>
+                    <span class="hk-r"><span class="hk-count" id="hkCount"></span><button class="hk-off" id="hkOff" type="button" hidden>Turn off</button></span>
+                  </div>
+                  <div class="hk-tiles" id="hkTiles" role="group" aria-label="Keep awake"></div>
+                  <div class="hk-mouse"><div><span class="sw on" aria-hidden="true"></span><span>Move the mouse when idle</span></div><small>While you are away, the cursor moves a little, so apps see you as active.</small></div>
+                </div>
               </section>
               <section class="pg" id="pg-stash" data-page="stash" aria-label="Stash"></section>
               <section class="pg" id="pg-clipboard" data-page="clipboard" aria-label="Clipboard"></section>
@@ -1192,6 +1255,7 @@ section[id] { scroll-margin-top: 0; }
     <symbol id="th-i-mem" viewBox="0 0 16 16"><rect x="1.6" y="4.4" width="12.8" height="7" rx="1.2"/><path d="M4.6 6.6v2.6M7 6.6v2.6M9.4 6.6v2.6M11.8 6.6v2.6M4 11.4v1.6M6.4 11.4v1.6M9.6 11.4v1.6M12 11.4v1.6"/></symbol>
     <symbol id="th-i-plug" viewBox="0 0 16 16"><path d="M6 2v3M10 2v3M4.6 5h6.8v2.9a3.4 3.4 0 0 1-6.8 0z"/><path d="M8 11.4V14"/></symbol>
     <symbol id="th-i-drive" viewBox="0 0 16 16"><path d="M3.4 4.4h9.2l1.6 4.4v2.4a1.4 1.4 0 0 1-1.4 1.4H3.2a1.4 1.4 0 0 1-1.4-1.4V8.8z"/><path d="M1.9 8.8h12.2M10.8 10.9h.01M12.4 10.9h.01" stroke-width="1.6"/></symbol>
+    <symbol id="th-i-timer" viewBox="0 0 16 16"><circle cx="8" cy="9" r="5"/><path d="M8 9V6.4M6.4 1.9h3.2M12.2 3.6l1 1"/></symbol>
     <symbol id="th-i-check" viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></symbol>
     <symbol id="th-i-bolt" viewBox="0 0 7 10"><path d="M4.2 0 0 5.6h2.9L2.4 10 7 4.2H4z" fill="currentColor" stroke="none"/></symbol>
   </defs>
@@ -1478,11 +1542,11 @@ const CARD_LIST = [
 ];
 const appsHTML = n => `<div class="t">Top apps</div><div class="th-arow h"><span>App</span><span class="cur">CPU ⌄</span><span>RAM</span></div>${ROWS.slice(0, n).map((r, i) => `<div class="th-arow"><span>${r[0]}</span><span data-app="${i}"></span><span>${r[2]}</span></div>`).join("")}`;
 $("#th-pg").innerHTML = `<div class="th-hdr"><div class="th-mtabs"><span class="th-mtab sel">This Mac</span><span class="th-mtab">vps</span><span class="th-mtab">mini</span></div>
-  <div class="th-ctl"><span class="th-ibtn">${ico("fan")}</span><span class="th-ibtn"><svg class="th-i" viewBox="0 0 18 16" aria-hidden="true"><use href="#th-i-laptop"/></svg></span><span class="th-ibtn">${ico("gear")}</span></div></div>
+  <div class="th-ctl"><span class="th-ibtn">${ico("gear")}</span></div></div>
   <div class="th-cards">${CARD_LIST.map(c => c()).join("")}</div><div class="th-apps">${appsHTML(4)}</div>`;
-$("#th-pop").innerHTML = `<div class="sbar"><span class="sbtn sel">${ico("gauge")}System</span><span class="sbtn">${ico("stash")}</span><span class="sbtn">${ico("clip")}</span><span class="sbtn gear">${ico("gear")}</span></div>
+$("#th-pop").innerHTML = `<div class="sbar"><span class="sbtn sel">${ico("gauge")}System</span><span class="sbtn">${ico("fan")}</span><span class="sbtn"><svg class="th-i" viewBox="0 0 18 16" aria-hidden="true"><use href="#th-i-laptop"/></svg></span><span class="sbtn">${ico("stash")}</span><span class="sbtn">${ico("clip")}</span><span class="sbtn">${ico("timer")}</span><span class="sbtn gear">${ico("gear")}</span></div>
   <div class="th-hdr"><div class="th-mtabs"><span class="th-mtab sel">This Mac</span><span class="th-mtab">vps</span></div>
-  <div class="th-ctl"><span class="th-ibtn">${ico("fan")}</span><span class="th-ibtn"><svg class="th-i" viewBox="0 0 18 16" aria-hidden="true"><use href="#th-i-laptop"/></svg></span></div></div>
+</div>
   <div class="th-cards">${CARD_LIST.slice(0, 4).map(c => c()).join("")}</div><div class="th-apps">${appsHTML(3)}</div>`;
 
 /* ==========================================================================
@@ -2377,7 +2441,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 }
 #features .ft-stage input { user-select: text; -webkit-user-select: text; }
 #features .ft-stage button { -webkit-touch-callout: none; }
-#features .ft-sheet { position: relative; z-index: 2; background: #000; border-radius: 0 0 24px 24px; padding: 12px 12px 14px;
+#features .ft-sheet { container: ft-sheet / inline-size; position: relative; z-index: 2; background: #000; border-radius: 0 0 24px 24px; padding: 12px 12px 14px;
   box-shadow: 0 22px 44px -12px rgba(0,0,0,.65), 0 6px 16px -6px rgba(0,0,0,.4); }
 #features .ft-dock { position: relative; z-index: 1; margin-top: auto; padding: 12px 0 16px; display: flex; align-items: center; gap: 14px; min-height: 66px; }
 #features .ft-hint { flex: 1; min-width: 0; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.82); text-shadow: 0 1px 12px rgba(0,0,0,.6); transition: opacity .3s ease; }
@@ -2391,7 +2455,9 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 /* island strip: the ears around the notch (decorative) */
 #features .ft-strip { display: flex; align-items: center; justify-content: space-between; height: 30px; margin: -12px -12px 8px; padding: 0 14px; }
 #features .ft-ear { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 22px; padding: 0 10px; border-radius: 11px; color: #fff; }
-#features .ft-ear.ft-sel { background: rgba(255,255,255,.22); }
+#features .ft-ear { transition: opacity .2s ease, color .2s ease; }
+/* the open tab is shown by fading the other ears' icons, as on the island */
+#features .ft-strip:has(.ft-sel) .ft-ear:not(.ft-sel) { opacity: .4; }
 #features .ft-ears-r { display: inline-flex; gap: 2px; }
 #features .ft-ear-ico { width: 28px; padding: 0; }
 #features .ft-ear-ico .ft-i { width: 15px; height: 15px; }
@@ -2529,63 +2595,124 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-cfoot .ft-dots { font-size: 20px; line-height: 14px; letter-spacing: .02em; color: rgba(255,255,255,.6); }
 #features .ft-cfoot .ft-never { margin-left: auto; }
 
-/* ---- Fans ---- */
-#features .ft-fpanel { padding: 12px; border: 1px solid transparent; transition: background-color .6s ease, border-color .6s ease; }
-#features .ft-fpanel[data-heat="1"] { background: linear-gradient(180deg, rgba(232,135,74,.26), rgba(232,135,74,.08)); border-color: rgba(232,135,74,.5); }
-#features .ft-fpanel[data-heat="2"] { background: linear-gradient(180deg, rgba(235,107,97,.32), rgba(235,107,97,.1)); border-color: rgba(235,107,97,.6); }
-#features .ft-frow1 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 22px; }
-#features .ft-flag { margin-left: auto; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 10px; color: #14110a; background: var(--ft-high); }
-#features .ft-fpanel[data-heat="2"] .ft-flag { background: var(--ft-crit); }
-#features .ft-temps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
-#features .ft-temp { text-align: center; padding: 5px 0; border-radius: 8px; background: rgba(255,255,255,.05); transition: background-color .4s ease; }
-#features .ft-temp.ft-hot { background: rgba(255,255,255,.12); }
-#features .ft-temp small { display: block; font-size: 10px; color: var(--ft-sec); }
+/* ---- Fans: the Fans tab ---- */
+#features .ft-fcols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px; }
+#features .ft-fcol { display: grid; gap: 8px; align-content: start; min-width: 0; }
+#features .ft-fhero { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid transparent; transition: background-color .6s ease, border-color .6s ease; }
+#features .ft-fpage[data-heat="1"] .ft-fhero { background: linear-gradient(180deg, rgba(232,135,74,.26), rgba(232,135,74,.08)); border-color: rgba(232,135,74,.5); }
+#features .ft-fpage[data-heat="2"] .ft-fhero { background: linear-gradient(180deg, rgba(235,107,97,.32), rgba(235,107,97,.1)); border-color: rgba(235,107,97,.6); }
+#features .ft-fhrow { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#features .ft-gauge { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--ft-charge); transition: color .5s ease; }
+#features .ft-fpage[data-heat="1"] .ft-gauge { color: var(--ft-high); }
+#features .ft-fpage[data-heat="2"] .ft-gauge { color: var(--ft-crit); }
+#features .ft-gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+#features .ft-gauge circle { fill: none; stroke-width: 3; }
+#features .ft-gauge .ft-track { stroke: rgba(255,255,255,.14); stroke-width: 3; }
+#features .ft-gauge .ft-arc { stroke: currentColor; stroke-linecap: round; transition: stroke-dasharray .6s var(--ft-ease); }
+#features .ft-gauge b { position: relative; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
+#features .ft-ftxt { min-width: 0; display: flex; flex-direction: column; gap: 3px; line-height: 1.25; }
+#features .ft-ftxt b { font-size: 14px; font-weight: 600; }
+#features .ft-ftxt small { font-size: 11px; color: var(--ft-sec); text-wrap: pretty; }
+#features .ft-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+#features .ft-chipx { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: rgba(255,255,255,.1); font-size: 10.5px; color: rgba(255,255,255,.86); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#features .ft-flag { font-size: 10.5px; font-weight: 600; padding: 0 8px; height: 20px; display: inline-flex; align-items: center; border-radius: 10px; color: #14110a; background: var(--ft-high); }
+#features .ft-fpage[data-heat="2"] .ft-flag { background: var(--ft-crit); }
+#features .ft-flag[hidden] { display: none; }
+#features .ft-temps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#features .ft-temp { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 7px 10px; border-radius: 9px; background: rgba(255,255,255,.06); transition: background-color .4s ease; }
+#features .ft-temp.ft-hot { background: rgba(255,255,255,.13); }
+#features .ft-temp small { font-size: 11px; color: var(--ft-sec); }
 #features .ft-temp b { font-weight: 400; font-size: 14px; font-variant-numeric: tabular-nums; }
 #features .ft-temp.ft-hot b { font-weight: 600; }
-#features .ft-hr { height: 1px; background: rgba(255,255,255,.1); margin: 0 0 10px; }
-#features .ft-fanrow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
-#features .ft-dial { position: relative; width: 36px; height: 36px; flex: none; color: #e6e6eb; display: grid; place-items: center; }
-#features .ft-dial > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
-#features .ft-track { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 2.4; }
-#features .ft-dial[data-stopped] .ft-arc { opacity: 0; }
-#features .ft-arc { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; transition: stroke-dasharray .5s var(--ft-ease); }
-#features .ft-fanglyph { position: relative; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-#features .ft-dial[data-manual] .ft-fanglyph { fill: currentColor; fill-opacity: .28; }
-#features .ft-fpanel[data-heat="1"] .ft-dial { color: var(--ft-high); }
-#features .ft-fpanel[data-heat="2"] .ft-dial { color: var(--ft-crit); }
-#features .ft-fanname { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-#features .ft-seg { margin-left: auto; display: inline-flex; padding: 2px; border-radius: 15px; background: rgba(255,255,255,.07); }
+#features .ft-graph { padding: 8px 10px 6px; }
+#features .ft-graph > div { display: flex; justify-content: space-between; font-size: 11px; color: var(--ft-sec); font-variant-numeric: tabular-nums; }
+#features .ft-graph > div b { font-weight: 600; color: #fff; }
+#features .ft-graph svg { display: block; width: 100%; height: 40px; margin-top: 4px; overflow: hidden; }
+#features .ft-graph polyline { fill: none; stroke: #e6e6eb; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#features .ft-graph polygon { stroke: none; fill: #e6e6eb; fill-opacity: .14; }
+#features .ft-fpage[data-heat="1"] .ft-graph polyline, #features .ft-fpage[data-heat="1"] .ft-graph polygon { stroke: var(--ft-high); fill: var(--ft-high); }
+#features .ft-fpage[data-heat="2"] .ft-graph polyline, #features .ft-fpage[data-heat="2"] .ft-graph polygon { stroke: var(--ft-crit); fill: var(--ft-crit); }
+#features .ft-fpage .ft-graph polygon { stroke: none; fill-opacity: .14; }
+#features .ft-fancard { padding: 10px 12px; display: grid; gap: 8px; }
+#features .ft-fanline { display: flex; align-items: center; gap: 8px; }
+#features .ft-fanglyph { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+#features .ft-fanglyph.ft-manual { fill: currentColor; fill-opacity: .28; }
+#features .ft-fanline .ft-cap { margin-left: auto; font-size: 11.5px; }
+#features .ft-fbar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+#features .ft-fbar i { display: block; height: 100%; border-radius: 2px; background: #e6e6eb; transform-origin: 0 50%; transform: scaleX(var(--f, 0)); transition: transform .5s var(--ft-ease), background-color .3s ease; }
+#features .ft-fpage[data-manual] .ft-fbar i { background: #8fb0db; }
+#features .ft-fmodes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+#features .ft-seg { display: inline-flex; padding: 2px; border-radius: 15px; background: rgba(255,255,255,.07); }
+#features .ft-seg[hidden] { display: none; }
 #features .ft-seg button { height: 26px; padding: 0 11px; border-radius: 13px; font-size: 11.5px; color: var(--ft-sec); transition: background-color .2s ease, color .2s ease; }
 #features .ft-seg button[aria-pressed="true"] { background: rgba(255,255,255,.16); color: #fff; font-weight: 600; }
-#features .ft-slider { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 10.5px; color: var(--ft-sec); }
-#features .ft-slider input { flex: 1; min-width: 0; height: 24px; margin: 0; accent-color: #8fb0db; }
-#features .ft-slider output { min-width: 34px; text-align: right; font-size: 11px; color: #fff; font-variant-numeric: tabular-nums; }
 #features .ft-load { display: inline-flex; align-items: center; gap: 4px; padding: 3px 3px 3px 12px; border-radius: 16px; background: rgba(0,0,0,.4); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font-size: 11.5px; color: rgba(255,255,255,.82); }
 #features .ft-load span { margin-right: 4px; }
 #features .ft-load button { height: 26px; padding: 0 11px; border-radius: 13px; color: rgba(255,255,255,.82); transition: background-color .2s ease, color .2s ease; }
 #features .ft-load button[aria-pressed="true"] { background: rgba(255,255,255,.88); color: #0b0c0e; font-weight: 600; }
 #features .ft-dock-col { flex-direction: column; align-items: flex-start; gap: 8px; }
+@container ft-sheet (max-width: 440px) {
+  #features .ft-fcols { grid-template-columns: minmax(0, 1fr); }
+  #features .ft-graph, #features .ft-fhero .ft-pills { display: none; }
+}
 
-/* ---- Keep awake ---- */
-#features .ft-kpanel { padding: 10px; }
-#features .ft-ddwrap { position: relative; margin-top: 8px; }
-#features .ft-dd { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 28px; padding: 0 10px; border-radius: 14px; background: rgba(255,255,255,.06); font-size: 11.5px; font-weight: 500; transition: background-color .2s ease; }
-#features .ft-dd:hover, #features .ft-dd[aria-expanded="true"] { background: rgba(255,255,255,.14); }
-#features .ft-dd .ft-i { width: 11px; height: 11px; color: var(--ft-sec); }
-#features .ft-menu { position: absolute; z-index: 10; left: 0; right: 0; top: calc(100% + 4px); padding: 4px; border-radius: 10px; background: #1b1b1f; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 34px rgba(0,0,0,.6); }
-#features .ft-opt { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px; padding: 0 8px 0 6px; border-radius: 6px; font-size: 12px; }
-#features .ft-opt:hover, #features .ft-opt:focus-visible { background: #0a62d6; outline: 0; }
-#features .ft-opt .ft-i { width: 11px; height: 11px; opacity: 0; }
-#features .ft-opt[aria-selected="true"] .ft-i { opacity: 1; }
-#features .ft-tgl { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-top: 8px; width: 100%; text-align: left; font-size: 11px; transition: opacity .3s ease; }
+/* ---- Keep awake: the Keep awake tab ---- */
+#features .ft-kpage { display: grid; gap: 8px; }
+#features .ft-khero { display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-width: 0; }
+#features .ft-kring { position: relative; flex: none; width: 52px; height: 52px; display: grid; place-items: center; color: var(--ft-sec); transition: color .3s ease; }
+#features .ft-kring[data-on] { color: var(--ft-blue); }
+#features .ft-kring svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+#features .ft-kring circle { fill: none; stroke-width: 3; }
+#features .ft-kring .ft-track { stroke: rgba(255,255,255,.14); stroke-width: 3; }
+#features .ft-kring .ft-arc { stroke: currentColor; stroke-linecap: round; transition: stroke-dasharray .6s var(--ft-ease); }
+#features .ft-kring .ft-i { position: relative; width: 22px; height: 22px; }
+#features .ft-ktxt { min-width: 0; display: flex; flex-direction: column; gap: 3px; line-height: 1.25; }
+#features .ft-ktxt b { font-size: 14px; font-weight: 600; }
+#features .ft-ktxt small { font-size: 11px; color: var(--ft-sec); font-variant-numeric: tabular-nums; }
+#features .ft-kright { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+#features .ft-kcount { font: 600 20px/1.1 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#features .ft-kcount:empty, #features .ft-off[hidden] { display: none; }
+#features .ft-off { height: 24px; padding: 0 11px; border-radius: 8px; background: rgba(255,255,255,.12); font-size: 11.5px; color: #fff; transition: background-color .15s ease; }
+#features .ft-off:hover { background: rgba(255,255,255,.2); }
+#features .ft-ktiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#features .ft-kt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 64px; padding: 6px 3px; border-radius: 10px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px transparent; color: #fff; font-size: 11px; line-height: 1.15; text-align: center; transition: background-color .15s ease, box-shadow .15s ease, color .15s ease, transform .12s ease; }
+#features .ft-kt:hover { background: rgba(255,255,255,.11); }
+#features .ft-kt:active { transform: scale(.96); }
+#features .ft-kt[aria-pressed="true"] { color: #6cb2ff; background: rgba(10,132,255,.2); box-shadow: inset 0 0 0 1px rgba(10,132,255,.6); font-weight: 600; }
+#features .ft-kt .ft-i { width: 18px; height: 18px; }
+#features .ft-kt text { font: 600 8px -apple-system, system-ui, sans-serif; fill: currentColor; stroke: none; }
+#features .ft-kchoose { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 9px 12px; }
+#features .ft-kchoose[hidden], #features .ft-kapps[hidden] { display: none; }
+#features .ft-kchoose .ft-i { width: 15px; height: 15px; color: var(--ft-sec); }
+#features .ft-kstep { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(255,255,255,.08); }
+#features .ft-kstep button { width: 26px; height: 24px; border-radius: 7px; font-size: 15px; line-height: 1; color: #fff; }
+#features .ft-kstep button:hover { background: rgba(255,255,255,.14); }
+#features .ft-kstep output { min-width: 66px; text-align: center; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#features .ft-kgo { margin-left: auto; height: 26px; padding: 0 14px; border-radius: 8px; background: var(--ft-blue); color: #fff; font-size: 12px; font-weight: 600; transition: filter .15s ease; }
+#features .ft-kgo:hover { filter: brightness(1.12); }
+#features .ft-kapps { padding: 9px 10px 10px; display: grid; gap: 6px; }
+#features .ft-kapps > span { font-size: 12px; padding: 0 2px; }
+#features .ft-kappgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 4px; }
+#features .ft-kapp { display: flex; align-items: center; gap: 8px; min-width: 0; height: 30px; padding: 0 8px; border-radius: 8px; font-size: 12px; color: #fff; transition: background-color .15s ease; }
+#features .ft-kapp:hover { background: rgba(255,255,255,.1); }
+#features .ft-kapp i { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+#features .ft-kapp span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#features .ft-kmouse { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px 9px; }
+#features .ft-kmouse small { font-size: 11px; color: var(--ft-sec); text-wrap: pretty; }
+#features .ft-tgl { display: flex; align-items: center; gap: 8px; min-height: 22px; width: 100%; text-align: left; font-size: 12px; transition: opacity .3s ease; }
 #features .ft-sw { position: relative; width: 28px; height: 16px; flex: none; border-radius: 8px; background: rgba(255,255,255,.2); transition: background-color .2s ease; }
 #features .ft-sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .2s var(--ft-ease); }
 #features .ft-tgl[aria-checked="true"] .ft-sw { background: var(--ft-blue); }
 #features .ft-tgl[aria-checked="true"] .ft-sw::after { transform: translateX(12px); }
-#features .ft-kpanel[data-awake="0"] .ft-tgl { opacity: .55; }
-#features .ft-kstatus { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11px; line-height: 1.3; color: var(--ft-sec); font-variant-numeric: tabular-nums; }
-#features .ft-kstatus:empty { display: none; }
-#features .ft-kstatus .ft-app { width: 16px; height: 16px; border-radius: 4px; background: linear-gradient(160deg, #4ab0ff, #1a63d6); flex: none; }
+#features .ft-kpage:focus-within { outline: 0; }
+@container ft-sheet (max-width: 440px) {
+  #features .ft-ktiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #features .ft-kt { min-height: 48px; flex-direction: row; gap: 6px; padding: 4px 6px; }
+  #features .ft-kt .ft-i { width: 16px; height: 16px; flex: none; }
+  #features .ft-kappgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #features .ft-kring { width: 46px; height: 46px; }
+  #features .ft-kcount { font-size: 17px; }
+}
 
 /* ---- Timers, Switcher, Arrange (the third row) ---- */
 #features .ft-tpanel { padding: 8px 12px 12px; }
@@ -2822,8 +2949,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
   #features .ft-tdial { width: 92px; height: 92px; }
   #features .ft-ttime { font-size: 22px; }
   #features .ft-ttime.ft-long { font-size: 17px; }
-  #features .ft-fanrow .ft-seg { margin-left: 0; }
-}
+  }
 
 /* ---- reduced motion: nothing moves by itself; states are still shown ---- */
 @media (prefers-reduced-motion: reduce) {
@@ -2862,6 +2988,10 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
     <symbol id="ft-i-cmd" viewBox="0 0 16 16"><path d="M5.5 3.5a2 2 0 1 0 0 4h5a2 2 0 1 0 0-4 2 2 0 0 0-2 2v5a2 2 0 1 0 2-2h-5a2 2 0 1 0 2 2v-5a2 2 0 0 0-2-2z"/></symbol>
     <symbol id="ft-i-mic" viewBox="0 0 16 16"><rect x="5.6" y="1.8" width="4.8" height="8" rx="2.4"/><path d="M3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2v2.2"/></symbol>
     <symbol id="ft-i-arrange" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M8 2.8v10.4M8 8h6.2"/></symbol>
+    <symbol id="ft-i-bolt" viewBox="0 0 16 16"><path d="M9 1.8 3.8 9h3.6L6.8 14.2 12.2 7H8.6z"/></symbol>
+    <symbol id="ft-i-alarm" viewBox="0 0 16 16"><circle cx="8" cy="8.6" r="4.9"/><path d="M8 6v2.8l1.8 1M2.6 3.6 4.6 2M13.4 3.6 11.4 2"/></symbol>
+    <symbol id="ft-i-window" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M1.8 5.8h12.4"/></symbol>
+    <symbol id="ft-i-infinity" viewBox="0 0 16 16"><path d="M8 8c-1-1.6-2-2.6-3.3-2.6a2.6 2.6 0 0 0 0 5.2C6 10.6 7 9.6 8 8Zm0 0c1 1.6 2 2.6 3.3 2.6a2.6 2.6 0 0 0 0-5.2C10 5.4 9 6.4 8 8Z"/></symbol>
     <symbol id="ft-i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
     <symbol id="ft-i-desks" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8" rx="1.4"/><path d="M5.5 13.5h5"/></symbol>
   </defs>
@@ -2993,26 +3123,39 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
         <div class="ft-stage" role="group" aria-label="Fans demo, with sample numbers" style="--ft-bp: 40% 70%">
           <div class="ft-sheet">
             <div class="ft-strip" aria-hidden="true">
-              <span class="ft-ear ft-sel"><span class="ft-bars"><i style="--l:.7"></i><i style="--l:.4"></i><i style="--l:.2"></i></span><svg class="ft-batt" viewBox="0 0 21 11"><rect class="a" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="c" x="2" y="2" width="14" height="7" rx="1.6"/><path class="b" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/></svg></span>
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.7"></i><i style="--l:.4"></i><i style="--l:.2"></i></span><svg class="ft-batt" viewBox="0 0 21 11"><rect class="a" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="c" x="2" y="2" width="14" height="7" rx="1.6"/><path class="b" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/></svg></span>
               <span class="ft-notch"></span>
-              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico ft-ear-ctl" data-ft-earfan><svg class="ft-i"><use href="#ft-i-fan"/></svg></span><span class="ft-ear ft-ear-ico ft-ear-ctl"><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico ft-ear-ctl ft-sel" data-ft-earfan><svg class="ft-i"><use href="#ft-i-fan"/></svg></span><span class="ft-ear ft-ear-ico ft-ear-ctl"><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-timer"/></svg></span></span>
             </div>
-            <div class="ft-hdr" aria-hidden="true"><span class="ft-mtab">This Mac</span><span class="ft-ctl"><i><svg class="ft-i"><use href="#ft-i-gear"/></svg></i></span></div>
-            <div class="ft-box ft-fpanel" data-ft-fpanel data-heat="0">
-              <div class="ft-frow1"><span class="ft-dot" data-ft-fdot style="--c:var(--ft-charge)"></span><span class="ft-med" data-ft-cause>Cool</span><span class="ft-flag" data-ft-flag hidden>Heat warning</span></div>
-              <div class="ft-temps">
-                <div class="ft-temp ft-hot"><small>CPU</small><b data-ft-t="cpu">39°</b></div>
-                <div class="ft-temp"><small>GPU</small><b data-ft-t="gpu">36°</b></div>
-                <div class="ft-temp"><small>Memory</small><b data-ft-t="mem">34°</b></div>
-                <div class="ft-temp"><small>Battery</small><b data-ft-t="bat">31°</b></div>
+            <div class="ft-fpage" data-ft-fpanel data-heat="0">
+              <div class="ft-fcols">
+                <div class="ft-fcol">
+                  <div class="ft-box ft-fhero">
+                    <div class="ft-fhrow">
+                      <span class="ft-gauge" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="ft-track" cx="22" cy="22" r="19"/><circle class="ft-arc" data-ft-garc cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="0 100"/></svg><b data-ft-gtemp>39°</b></span>
+                      <span class="ft-ftxt"><b data-ft-cause>Running cool</b><small data-ft-detail>Nothing is working hard.</small></span>
+                    </div>
+                    <div class="ft-pills"><span class="ft-chipx" data-ft-trend>↘ 0.2°/min</span><span class="ft-chipx" data-ft-warm>CPU is the warmest</span><span class="ft-flag" data-ft-flag hidden>Heat warning</span></div>
+                  </div>
+                  <div class="ft-temps">
+                    <div class="ft-temp ft-hot"><small>CPU</small><b data-ft-t="cpu">39°</b></div>
+                    <div class="ft-temp"><small>GPU</small><b data-ft-t="gpu">36°</b></div>
+                    <div class="ft-temp"><small>Battery</small><b data-ft-t="bat">31°</b></div>
+                    <div class="ft-temp"><small>SSD</small><b data-ft-t="ssd">35°</b></div>
+                  </div>
+                </div>
+                <div class="ft-fcol">
+                  <div class="ft-box ft-graph" aria-hidden="true"><div><span>Warmest part</span><b data-ft-grange>38° – 40°</b></div><svg viewBox="0 0 100 30" preserveAspectRatio="none"><polygon data-ft-garea/><polyline data-ft-gline/></svg></div>
+                  <div class="ft-box ft-fancard">
+                    <div class="ft-fanline"><svg class="ft-fanglyph" data-ft-fanglyph viewBox="0 0 16 16" aria-hidden="true"><g data-ft-rotor><circle cx="8" cy="8" r="1.4"/><path d="M8 6.6C7.2 4.6 7.6 2.4 9.4 2.1c1.7-.3 2.2 1.6.9 3.1L9.2 6.6M9.4 8C11.4 7.2 13.6 7.6 13.9 9.4c.3 1.7-1.6 2.2-3.1.9L9.4 9.2M8 9.4c.8 2-.4 4.2-1.4 4.5-1.7.3-2.2-1.6-.9-3.1l1.1-1.4M6.6 8C4.6 8.8 2.4 8.4 2.1 6.6c-.3-1.7 1.6-2.2 3.1-.9l1.4 1.1"/></g></svg><span class="ft-med">Fan</span><span class="ft-cap ft-num" data-ft-rpm>Stopped</span></div>
+                    <div class="ft-fbar" aria-hidden="true"><i data-ft-fbar></i></div>
+                    <div class="ft-fmodes">
+                      <div class="ft-seg" role="group" aria-label="Fan control"><button type="button" aria-pressed="true" data-ft-mode="auto">Automatic</button><button type="button" aria-pressed="false" data-ft-mode="manual">Manual</button></div>
+                      <div class="ft-seg" role="group" aria-label="Fan speed" data-ft-presets hidden><button type="button" aria-pressed="false" data-ft-preset="30">Quiet</button><button type="button" aria-pressed="true" data-ft-preset="60">Balanced</button><button type="button" aria-pressed="false" data-ft-preset="100">Full</button></div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="ft-hr"></div>
-              <div class="ft-fanrow">
-                <span class="ft-dial" data-ft-dial data-stopped aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="ft-track" cx="18" cy="18" r="15"/><circle class="ft-arc" data-ft-arc cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 18 18)"/></svg><svg class="ft-fanglyph" viewBox="0 0 16 16"><g data-ft-rotor><circle cx="8" cy="8" r="1.4"/><path d="M8 6.6C7.2 4.6 7.6 2.4 9.4 2.1c1.7-.3 2.2 1.6.9 3.1L9.2 6.6M9.4 8C11.4 7.2 13.6 7.6 13.9 9.4c.3 1.7-1.6 2.2-3.1.9L9.4 9.2M8 9.4c.8 2-.4 4.2-1.4 4.5-1.7.3-2.2-1.6-.9-3.1l1.1-1.4M6.6 8C4.6 8.8 2.4 8.4 2.1 6.6c-.3-1.7 1.6-2.2 3.1-.9l1.4 1.1"/></g></svg></span>
-                <span class="ft-fanname"><span class="ft-med">Fans</span><span class="ft-cap ft-num" data-ft-rpm>Stopped</span></span>
-                <div class="ft-seg" role="group" aria-label="Fan control"><button type="button" aria-pressed="true" data-ft-mode="auto">Automatic</button><button type="button" aria-pressed="false" data-ft-mode="manual">Manual</button></div>
-              </div>
-              <div class="ft-slider" data-ft-sliderrow hidden><span aria-hidden="true">Min</span><input type="range" min="0" max="100" value="35" aria-label="Fan speed" data-ft-range><span aria-hidden="true">Max</span><output data-ft-pct>35%</output></div>
             </div>
           </div>
           <div class="ft-dock ft-dock-col">
@@ -3023,7 +3166,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
         </div>
         <ul class="ft-points">
           <li>A Fans tab names what is warming the Mac, such as graphics work or macOS slowing down to cool, with a gauge, a tile for the CPU, GPU, memory and battery temperatures, and a graph of the last minutes.</li>
-          <li>Manual control with a slider from each fan's minimum to its maximum, or Quiet, Balanced and Full. Fans return to automatic when Sysbar quits, crashes or the Mac sleeps.</li>
+          <li>Manual control with a speed for each fan, or Quiet, Balanced and Full. Fans return to automatic when Sysbar quits, crashes or the Mac sleeps.</li>
           <li>The heat warning shows only when the heat is out of the ordinary. Set it to Off, Early, Default or Late.</li>
         </ul>
         <a class="ft-more" href="/fan-control/">More about temperatures and fans<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -3042,19 +3185,30 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
         <div class="ft-stage" role="group" aria-label="Keep awake demo, with a live countdown" style="--ft-bp: 90% 60%">
           <div class="ft-sheet">
             <div class="ft-strip" aria-hidden="true">
-              <span class="ft-ear ft-sel"><span class="ft-bars"><i style="--l:.4"></i><i style="--l:.3"></i><i style="--l:.15"></i></span><svg class="ft-batt" viewBox="0 0 21 11"><rect class="a" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="c" x="2" y="2" width="14" height="7" rx="1.6"/><path class="b" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/></svg></span>
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.4"></i><i style="--l:.3"></i><i style="--l:.15"></i></span><svg class="ft-batt" viewBox="0 0 21 11"><rect class="a" x=".5" y=".5" width="17" height="10" rx="3"/><rect class="c" x="2" y="2" width="14" height="7" rx="1.6"/><path class="b" d="M19 3.6v3.8a1.6 1.6 0 0 0 0-3.8Z"/></svg></span>
               <span class="ft-notch"></span>
-              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico ft-ear-ctl"><svg class="ft-i"><use href="#ft-i-fan"/></svg></span><span class="ft-ear ft-ear-ico ft-ear-ctl ft-on" data-ft-earkeep><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico ft-ear-ctl"><svg class="ft-i"><use href="#ft-i-fan"/></svg></span><span class="ft-ear ft-ear-ico ft-ear-ctl ft-sel ft-on" data-ft-earkeep><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-timer"/></svg></span></span>
             </div>
-            <div class="ft-hdr" aria-hidden="true"><span class="ft-mtab">This Mac</span><span class="ft-ctl"><i><svg class="ft-i"><use href="#ft-i-gear"/></svg></i></span></div>
-            <div class="ft-box ft-kpanel" data-ft-kpanel data-awake="1">
-              <div class="ft-med" id="ft-keep-title">Keep awake</div>
-              <div class="ft-ddwrap">
-                <button class="ft-dd" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ft-keep-title ft-keep-label" data-ft-dd><span id="ft-keep-label" data-ft-klabel>1 hour</span><svg class="ft-i" aria-hidden="true"><use href="#ft-i-updown"/></svg></button>
-                <div class="ft-menu" role="listbox" aria-labelledby="ft-keep-title" data-ft-menu hidden></div>
+            <div class="ft-kpage" data-ft-kpanel data-awake="1">
+              <div class="ft-box ft-khero">
+                <span class="ft-kring" data-ft-ring aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="ft-track" cx="26" cy="26" r="23"/><circle class="ft-arc" data-ft-karc cx="26" cy="26" r="23" pathLength="100" stroke-dasharray="0 100"/></svg><svg class="ft-i" viewBox="0 0 18 16"><use href="#ft-i-laptop"/></svg></span>
+                <span class="ft-ktxt"><b data-ft-khead>Lid closed, Mac awake</b><small role="status" data-ft-ksub></small></span>
+                <span class="ft-kright"><span class="ft-kcount" data-ft-kcount></span><button class="ft-off" type="button" data-ft-off hidden>Turn off</button></span>
               </div>
-              <button class="ft-tgl" type="button" role="switch" aria-checked="true" data-ft-mouse><span class="ft-sw" aria-hidden="true"></span><span>Move the mouse when idle</span></button>
-              <p class="ft-kstatus" role="status" data-ft-ksub></p>
+              <div class="ft-ktiles" role="group" aria-label="Keep awake" data-ft-ktiles></div>
+              <div class="ft-box ft-kchoose" data-ft-ktime hidden>
+                <svg class="ft-i" aria-hidden="true"><use href="#ft-i-alarm"/></svg><span>Keep awake until</span>
+                <span class="ft-kstep" role="group" aria-label="Time"><button type="button" aria-label="30 minutes earlier" data-ft-tstep="-30">−</button><output data-ft-tval>6:00 PM</output><button type="button" aria-label="30 minutes later" data-ft-tstep="30">+</button></span>
+                <button class="ft-kgo" type="button" data-ft-tgo>Start</button>
+              </div>
+              <div class="ft-box ft-kapps" data-ft-kapps hidden>
+                <span>Keep awake while this app is open</span>
+                <div class="ft-kappgrid" data-ft-kappgrid></div>
+              </div>
+              <div class="ft-box ft-kmouse">
+                <button class="ft-tgl" type="button" role="switch" aria-checked="true" data-ft-mouse><span class="ft-sw" aria-hidden="true"></span><span>Move the mouse when idle</span></button>
+                <small>While you are away, the cursor moves a little, so apps see you as active.</small>
+              </div>
             </div>
           </div>
           <div class="ft-dock">
@@ -3590,17 +3744,21 @@ function clipDemo(card) {
 }
 
 /* ==========================================================================
-   3. Fans: a tiny thermal model. The fan glyph spins with speed, "Stopped" when idle.
+   3. Fans: the Fans tab, with a tiny thermal model. The fan spins with its speed, "Stopped" when idle.
    ========================================================================== */
 function fansDemo(card) {
-  const stage = $(".ft-stage", card), panel = $("[data-ft-fpanel]", card), dot = $("[data-ft-fdot]", card), cause = $("[data-ft-cause]", card), flag = $("[data-ft-flag]", card);
-  const earFan = $("[data-ft-earfan]", card), rpmEl = $("[data-ft-rpm]", card), rotor = $("[data-ft-rotor]", card), arc = $("[data-ft-arc]", card), dial = $("[data-ft-dial]", card), status = $("[data-ft-fstatus]", card);
-  const temps = { cpu: $('[data-ft-t="cpu"]', card), gpu: $('[data-ft-t="gpu"]', card), mem: $('[data-ft-t="mem"]', card), bat: $('[data-ft-t="bat"]', card) };
-  const modeBtns = $$("[data-ft-mode]", card), loadBtns = $$("[data-ft-load]", card), sliderRow = $("[data-ft-sliderrow]", card), range = $("[data-ft-range]", card), pctEl = $("[data-ft-pct]", card);
-  const LOAD = { idle: .06, busy: .55, heavy: 1.1 }, MIN_RPM = 1300, SPAN = 4900, WARN = 78, HOT = 90;
+  const stage = $(".ft-stage", card), page = $("[data-ft-fpanel]", card), cause = $("[data-ft-cause]", card), detail = $("[data-ft-detail]", card), flag = $("[data-ft-flag]", card);
+  const earFan = $("[data-ft-earfan]", card), rpmEl = $("[data-ft-rpm]", card), rotor = $("[data-ft-rotor]", card), glyph = $("[data-ft-fanglyph]", card), status = $("[data-ft-fstatus]", card);
+  const gArc = $("[data-ft-garc]", card), gTemp = $("[data-ft-gtemp]", card), gLine = $("[data-ft-gline]", card), gArea = $("[data-ft-garea]", card), gRange = $("[data-ft-grange]", card);
+  const fbar = $("[data-ft-fbar]", card), trendEl = $("[data-ft-trend]", card), warmEl = $("[data-ft-warm]", card);
+  const temps = { cpu: $('[data-ft-t="cpu"]', card), gpu: $('[data-ft-t="gpu"]', card), bat: $('[data-ft-t="bat"]', card), ssd: $('[data-ft-t="ssd"]', card) };
+  const NAMES = { cpu: "CPU", gpu: "GPU", bat: "Battery", ssd: "SSD" };
+  const modeBtns = $$("[data-ft-mode]", card), loadBtns = $$("[data-ft-load]", card), presets = $("[data-ft-presets]", card), presetBtns = $$("[data-ft-preset]", card);
+  const LOAD = { idle: .06, busy: .55, heavy: 1.1 }, MIN_RPM = 1300, SPAN = 4900, WARN = 78, HOT = 90, HIST = 30;
   const SCRIPT = [["idle", 2200], ["busy", 5600], ["heavy", 6600], ["idle", 4800]];
-  let loadKey = "idle", mode = "auto", pct = 35, auto = true, step = 0, running = false;
-  let T = { cpu: 39, gpu: 36, mem: 34, bat: 31 }, omega = 0, angle = 0, simId = 0, rafId = 0, autoId = 0, last = 0, fanNow = { on: false, f: 0, cool: 0 };
+  let loadKey = "idle", mode = "auto", pct = 60, auto = true, step = 0, running = false;
+  let T = { cpu: 39, gpu: 36, bat: 31, ssd: 35 }, omega = 0, angle = 0, simId = 0, rafId = 0, autoId = 0, last = 0, fanNow = { on: false, f: 0, cool: 0 };
+  const hist = Array.from({ length: HIST }, (_, i) => 39 + Math.sin(i * .5) * .4);
 
   /* what the fans do for the current temperatures and mode */
   function fanFor(cpu) {
@@ -3608,7 +3766,7 @@ function fansDemo(card) {
     const f = clamp((cpu - 55) / 40, 0, 1), on = f > .02;
     return { on, f: on ? f : 0, cool: on ? .15 + .85 * f : 0 };
   }
-  const equilibrium = (L, c) => ({ cpu: 36 + 54 * L - 18 * c, gpu: 34 + 30 * L - 14 * c, mem: 33 + 18 * L - 6 * c, bat: 30 + 8 * L - 3 * c });
+  const equilibrium = (L, c) => ({ cpu: 36 + 54 * L - 18 * c, gpu: 34 + 30 * L - 14 * c, bat: 30 + 8 * L - 3 * c, ssd: 34 + 14 * L - 4 * c });
   function advance(rate) {
     fanNow = fanFor(T.cpu);
     const eq = equilibrium(LOAD[loadKey], fanNow.cool);
@@ -3617,37 +3775,46 @@ function fansDemo(card) {
     fanNow = fanFor(T.cpu);
     return delta;
   }
-  function settle() { for (let i = 0; i < 80; i++) advance(.3); }
+  function settle() { for (let i = 0; i < 80; i++) advance(.3); hist.fill(Math.max(...Object.values(T))); }
 
   function paint() {
     const level = T.cpu >= HOT ? 2 : T.cpu >= WARN ? 1 : 0;
-    const why = level === 2 ? "macOS slowing down to cool" : loadKey === "heavy" ? "Heavy work" : loadKey === "busy" ? "Processor work" : T.cpu > 46 ? "Cooling down" : "Cool";
+    const [why, more] = level === 2 ? ["Slowing down to cool", "macOS is slowing the Mac down to cool it."]
+      : loadKey === "heavy" ? ["Working hard", "Heavy graphics and processor work is warming the Mac."]
+      : loadKey === "busy" ? ["Warming up", "Processor work is warming the Mac."]
+      : T.cpu > 46 ? ["Cooling down", "The Mac is cooling after heavy work."] : ["Running cool", "Nothing is working hard."];
+    const warmKey = Object.keys(T).reduce((a, k) => (T[k] > T[a] ? k : a), "cpu"), warm = T[warmKey];
     const rpm = fanNow.on ? Math.round(MIN_RPM + fanNow.f * SPAN) : 0;
     const rpmText = rpm ? rpm.toLocaleString("en-US") + " rpm" : "Stopped";
-    cause.textContent = why;
+    cause.textContent = why; detail.textContent = more;
     earFan.classList.toggle("ft-on", mode === "manual" && level === 0);
     earFan.style.color = level === 2 ? "var(--ft-crit)" : level === 1 ? "var(--ft-high)" : "";
-    panel.setAttribute("data-heat", String(level)); flag.hidden = level === 0;
-    dot.style.setProperty("--c", level === 2 ? "var(--ft-crit)" : level === 1 ? "var(--ft-high)" : loadKey === "busy" ? "var(--ft-mid)" : "var(--ft-charge)");
-    for (const k in temps) temps[k].textContent = Math.round(T[k]) + "°";
-    temps.cpu.parentNode.classList.toggle("ft-hot", T.cpu >= T.gpu); temps.gpu.parentNode.classList.toggle("ft-hot", T.gpu > T.cpu);
+    page.setAttribute("data-heat", String(level)); flag.hidden = level === 0;
+    if (mode === "manual") page.setAttribute("data-manual", ""); else page.removeAttribute("data-manual");
+    glyph.classList.toggle("ft-manual", mode === "manual");
+    for (const k in temps) { temps[k].textContent = Math.round(T[k]) + "°"; temps[k].parentNode.classList.toggle("ft-hot", k === warmKey); }
+    gTemp.textContent = Math.round(warm) + "°";
+    gArc.setAttribute("stroke-dasharray", `${(clamp((warm - 30) / 70, 0, 1) * 100).toFixed(1)} 100`);
+    warmEl.textContent = `${NAMES[warmKey]} is the warmest`;
+    const rate = (hist[HIST - 1] - hist[HIST - 7]) / 3 * 8;   /* the sample runs faster than a real Mac warms */
+    trendEl.textContent = `${rate > .3 ? "↗" : rate < -.3 ? "↘" : "→"} ${Math.min(Math.abs(rate), 99).toFixed(1)}°/min`;
     rpmEl.textContent = rpmText;
-    arc.setAttribute("stroke-dasharray", `${(fanNow.on ? Math.max(4, fanNow.f * 100) : 0).toFixed(1)} 100`);
-    if (mode === "manual") dial.setAttribute("data-manual", ""); else dial.removeAttribute("data-manual");
-    if (fanNow.on) dial.removeAttribute("data-stopped"); else dial.setAttribute("data-stopped", "");
-    range.setAttribute("aria-valuetext", `${pct}%, ${rpmText}`);
+    fbar.style.setProperty("--f", (fanNow.on ? fanNow.f : 0).toFixed(2));
+    const pts = hist.map((v, i) => `${(i * 100 / (HIST - 1)).toFixed(1)},${(27 - clamp((v - 30) / 70, 0, 1) * 24).toFixed(1)}`);
+    gLine.setAttribute("points", pts.join(" ")); gArea.setAttribute("points", `${pts.join(" ")} 100,30 0,30`);
+    gRange.textContent = `${Math.round(Math.min(...hist))}° – ${Math.round(Math.max(...hist))}°`;
   }
   /* Spoken only after the person changed something (never from the autoplay or the slow thermal drift), with no changing numbers in it. */
   let sayId = 0;
   function sayLater() {
     clearTimeout(sayId);
     sayId = setTimeout(() => {
-      const level = +panel.getAttribute("data-heat");
+      const level = +page.getAttribute("data-heat");
       status.textContent = `${cause.textContent}${level ? ". Heat warning" : ""}. Fans ${fanNow.on ? "running" : "stopped"}.`;
     }, 1600);
   }
 
-  /* the glyph turns at a speed that follows the fans, with some inertia; the loop ends once it has stopped */
+  /* the fan turns at a speed that follows the fans, with some inertia; the loop ends once it has stopped */
   function frame(now) {
     rafId = 0; if (!running) return;
     const dt = Math.min(64, now - last); last = now;
@@ -3660,7 +3827,9 @@ function fansDemo(card) {
   }
   function kick() { if (running && !motion.reduce && !rafId && (omega > 0 || fanNow.on)) { last = performance.now(); rafId = requestAnimationFrame(frame); } }
   function sim() {
-    const delta = advance(.2); paint(); kick();
+    const delta = advance(.2);
+    hist.push(Math.max(...Object.values(T)) + (Math.random() - .5) * .3); hist.shift();
+    paint(); kick();
     if (delta < .05 && !auto) { clearInterval(simId); simId = 0; }
   }
   function ensureSim() { if (running && !motion.reduce && !simId) simId = setInterval(sim, 500); }
@@ -3671,7 +3840,7 @@ function fansDemo(card) {
   function setLoad(k) { loadKey = k; loadBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ftLoad === k))); }
   function setMode(m) {
     mode = m; modeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ftMode === m)));
-    sliderRow.hidden = m !== "manual";
+    presets.hidden = m !== "manual";
   }
   function stopAuto() { auto = false; clearTimeout(autoId); }
   function nextPhase() {
@@ -3683,7 +3852,11 @@ function fansDemo(card) {
 
   loadBtns.forEach(b => b.addEventListener("click", () => { stopAuto(); setLoad(b.dataset.ftLoad); changed(); sayLater(); }));
   modeBtns.forEach(b => b.addEventListener("click", () => { stopAuto(); setMode(b.dataset.ftMode); changed(); sayLater(); }));
-  range.addEventListener("input", () => { stopAuto(); pct = +range.value; pctEl.textContent = pct + "%"; changed(); });   /* the slider announces itself through aria-valuetext */
+  presetBtns.forEach(b => b.addEventListener("click", () => {
+    stopAuto(); pct = +b.dataset.ftPreset;
+    presetBtns.forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+    changed(); sayLater();
+  }));
   motionSubs.push(() => { if (!running) return; if (motion.reduce) { clearInterval(simId); simId = 0; clearTimeout(autoId); cancelAnimationFrame(rafId); rafId = 0; settle(); paint(); } else { ensureSim(); kick(); } });
 
   advance(0); paint();
@@ -3700,72 +3873,70 @@ function fansDemo(card) {
 }
 
 /* ==========================================================================
-   4. Keep awake: a duration menu, a live countdown, the lid closes
+   4. Keep awake: the Keep awake tab. A ring that empties with the time left, a tile per way, the time and the app to wait for
    ========================================================================== */
 function keepDemo(card) {
-  const stage = $(".ft-stage", card), panel = $("[data-ft-kpanel]", card), dd = $("[data-ft-dd]", card), menu = $("[data-ft-menu]", card);
-  const labelEl = $("[data-ft-klabel]", card), subEl = $("[data-ft-ksub]", card), earKeep = $("[data-ft-earkeep]", card);
+  const stage = $(".ft-stage", card), page = $("[data-ft-kpanel]", card), earKeep = $("[data-ft-earkeep]", card);
+  const ring = $("[data-ft-ring]", card), arc = $("[data-ft-karc]", card), head = $("[data-ft-khead]", card), sub = $("[data-ft-ksub]", card), count = $("[data-ft-kcount]", card), off = $("[data-ft-off]", card);
+  const tilesEl = $("[data-ft-ktiles]", card), timeBox = $("[data-ft-ktime]", card), timeVal = $("[data-ft-tval]", card), appsBox = $("[data-ft-kapps]", card), mouse = $("[data-ft-mouse]", card);
   const H = 3600e3;
+  const digit = n => `<svg class="ft-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><text x="8" y="10.9" text-anchor="middle">${n}</text></svg>`;
   const OPTS = [
-    { k: "off", t: "Off" }, { k: "1h", t: "1 hour", ms: H }, { k: "4h", t: "4 hours", ms: 4 * H }, { k: "time", t: "Until a time…" },
-    { k: "until", t: "Until off" }, { k: "charge", t: "While charging" }, { k: "app", t: "While an app is open" },
+    { k: "1h", t: "1 hour", ms: H, svg: digit(1) }, { k: "4h", t: "4 hours", ms: 4 * H, svg: digit(4) },
+    { k: "until", t: "Until off", svg: icon("infinity") }, { k: "time", t: "Until a time…", svg: icon("alarm") },
+    { k: "charge", t: "While charging", svg: icon("bolt") }, { k: "app", t: "While an app is open", svg: icon("window") },
   ];
-  let cur = 1, startAt = 0, endAt = 0, endedWhy = "", began = false, running = false, tickId = 0;
+  const APPS = [["Safari", "#4ab0ff,#1a63d6"], ["Xcode", "#5ac8fa,#0a63d6"], ["Terminal", "#4a4a4f,#161618"], ["Slack", "#c15aff,#7a2ee0"], ["Notes", "#ffd60a,#ff9f0a"], ["Figma", "#ff7262,#a259ff"]];
+  let plan = null, startAt = 0, endAt = 0, appName = "", why = "", chooser = "", untilMin = 18 * 60, began = false, running = false, tickId = 0;
   const hms = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
   const clock = ts => new Date(ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  function nextAt(h, m) { const d = new Date(); d.setHours(h, m, 0, 0); if (d <= Date.now()) d.setDate(d.getDate() + 1); return d.getTime(); }
+  const minText = m => clock(new Date(2000, 0, 1, Math.floor(m / 60), m % 60).getTime());
+  function nextAt(min) { const d = new Date(); d.setHours(Math.floor(min / 60), min % 60, 0, 0); if (d <= Date.now()) d.setDate(d.getDate() + 1); return d.getTime(); }
 
-  menu.innerHTML = OPTS.map((o, i) => `<button class="ft-opt" type="button" role="option" data-ft-opt="${i}" aria-selected="${i === cur}">${icon("check")}${o.t}</button>`).join("");
-  const optEls = $$("[data-ft-opt]", menu);
+  tilesEl.innerHTML = OPTS.map(o => `<button class="ft-kt" type="button" data-ft-kk="${o.k}" aria-pressed="false">${o.svg}<span>${o.t}</span></button>`).join("");
+  const tiles = $$("[data-ft-kk]", tilesEl);
+  $("[data-ft-kappgrid]", card).innerHTML = APPS.map(([n, c]) => `<button class="ft-kapp" type="button" data-ft-kapp="${n}"><i style="background:linear-gradient(160deg,${c})"></i><span>${n}</span></button>`).join("");
 
   function render() {
-    const o = OPTS[cur], on = o.k !== "off", now = Date.now();
-    panel.setAttribute("data-awake", on ? "1" : "0");
-    labelEl.textContent = o.k === "time" ? "Until " + clock(endAt) : o.t;
-    optEls.forEach((b, i) => b.setAttribute("aria-selected", String(i === cur)));
+    const on = !!plan, now = Date.now(), o = on ? OPTS.find(x => x.k === plan) : null, total = endAt - startAt;
+    const frac = !on ? 0 : (plan === "1h" || plan === "4h") ? clamp((endAt - now) / total, 0, 1) : 1;
+    arc.setAttribute("stroke-dasharray", `${(frac * 100).toFixed(1)} 100`);
+    if (on) ring.setAttribute("data-on", ""); else ring.removeAttribute("data-on");
+    page.setAttribute("data-awake", on ? "1" : "0");
+    head.textContent = on ? "Lid closed, Mac awake" : "Lid open, Mac may sleep";
+    const detail = !on ? (why || "Choose how long below.") : plan === "until" ? "Until you turn it off" : plan === "charge" ? "While charging" : plan === "app" ? `While ${appName} is open` : `Turns off at ${clock(endAt)}`;
+    if (sub.textContent !== detail) sub.textContent = detail;
+    count.textContent = on && endAt ? hms(endAt - now) : "";
+    off.hidden = !on;
+    tiles.forEach(b => b.setAttribute("aria-pressed", String(chooser ? b.dataset.ftKk === chooser : on && b.dataset.ftKk === plan)));
+    timeBox.hidden = chooser !== "time"; appsBox.hidden = chooser !== "app";
     earKeep.classList.toggle("ft-on", on);
-    let sub = "";
-    if (!on) sub = endedWhy;
-    else if (o.k === "app") sub = `<span class="ft-app" aria-hidden="true"></span>While Safari is open`;
-    else if (o.ms || o.k === "time") sub = `Turns off in <span>${hms(endAt - now)}</span>`;
-    if (subEl.innerHTML !== sub) subEl.innerHTML = sub;
   }
-  function choose(i) {
-    const o = OPTS[i], now = Date.now(); cur = i; endedWhy = ""; startAt = now;
-    endAt = o.ms ? now + o.ms : o.k === "time" ? nextAt(18, 0) : 0;
+  function start(k, name = "") {
+    const o = OPTS.find(x => x.k === k), now = Date.now();
+    plan = k; why = ""; chooser = ""; appName = name; startAt = now;
+    endAt = o.ms ? now + o.ms : k === "time" ? nextAt(untilMin) : 0;
     render(); syncTick();
   }
+  function stop(reason = "") { plan = null; endAt = 0; why = reason; render(); syncTick(); }
   function tick() {
-    const o = OPTS[cur];
-    if (o.k !== "off" && endAt && Date.now() >= endAt) { cur = 0; endedWhy = "Turned off: the time was up."; endAt = 0; }
-    render(); syncTick();
+    if (plan && endAt && Date.now() >= endAt) stop("Turned off: the time was up."); else render();
   }
   function syncTick() {
-    const needs = running && ["1h", "4h", "time", "until"].includes(OPTS[cur].k);
+    const needs = running && plan && endAt;
     if (needs && !tickId) tickId = setInterval(tick, 1000); else if (!needs && tickId) { clearInterval(tickId); tickId = 0; }
   }
 
-  /* ---- the menu: a listbox pop-up, usable with the keyboard ---- */
-  const isOpen = () => !menu.hidden;
-  function openMenu(focusSel) {
-    menu.hidden = false; dd.setAttribute("aria-expanded", "true");
-    if (focusSel) optEls[cur].focus({ preventScroll: true });
-  }
-  function closeMenu(refocus) { if (!isOpen()) return; menu.hidden = true; dd.setAttribute("aria-expanded", "false"); if (refocus) dd.focus({ preventScroll: true }); }
-  dd.addEventListener("click", () => (isOpen() ? closeMenu(false) : openMenu(true)));
-  dd.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openMenu(true); } });
-  menu.addEventListener("click", e => { const b = e.target.closest("[data-ft-opt]"); if (!b) return; choose(+b.dataset.ftOpt); closeMenu(true); });
-  menu.addEventListener("keydown", e => {
-    const i = optEls.indexOf(document.activeElement);
-    const go = n => { e.preventDefault(); optEls[(n + optEls.length) % optEls.length].focus({ preventScroll: true }); };
-    if (e.key === "ArrowDown") go(i + 1); else if (e.key === "ArrowUp") go(i - 1);
-    else if (e.key === "Home") go(0); else if (e.key === "End") go(optEls.length - 1);
-    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
-    else if (e.key === "Tab") closeMenu(false);
+  tilesEl.addEventListener("click", e => {
+    const b = e.target.closest("[data-ft-kk]"); if (!b) return;
+    const k = b.dataset.ftKk;
+    if (k === "time" || k === "app") { chooser = chooser === k ? "" : k; render(); } else start(k);
   });
-  document.addEventListener("pointerdown", e => { if (isOpen() && !e.target.closest(".ft-ddwrap")) closeMenu(false); });
-
-  const mouse = $("[data-ft-mouse]", card);
+  off.addEventListener("click", () => { chooser = ""; stop(); });
+  timeVal.textContent = minText(untilMin);
+  $$("[data-ft-tstep]", card).forEach(b => b.addEventListener("click", () => { untilMin = (untilMin + +b.dataset.ftTstep + 1440) % 1440; timeVal.textContent = minText(untilMin); }));
+  $("[data-ft-tgo]", card).addEventListener("click", () => start("time"));
+  appsBox.addEventListener("click", e => { const b = e.target.closest("[data-ft-kapp]"); if (b) start("app", b.dataset.ftKapp); });
   mouse.addEventListener("click", () => mouse.setAttribute("aria-checked", String(mouse.getAttribute("aria-checked") !== "true")));
 
   render();
@@ -3773,10 +3944,10 @@ function keepDemo(card) {
     el: stage, card,
     start() {
       running = true; card.setAttribute("data-ft-live", "");
-      if (!began) { began = true; startAt = Date.now(); endAt = startAt + H; }
+      if (!began) { began = true; start("1h"); }
       render(); syncTick();
     },
-    stop() { running = false; card.removeAttribute("data-ft-live"); syncTick(); closeMenu(false); },
+    stop() { running = false; card.removeAttribute("data-ft-live"); syncTick(); },
   };
 }
 
@@ -4317,6 +4488,18 @@ if ("IntersectionObserver" in window) {
     <symbol id="cz-i-left" viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4"/></symbol>
     <symbol id="cz-i-right" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
     <symbol id="cz-i-grip" viewBox="0 0 16 16"><path d="M3 5h10M3 8h10M3 11h10"/></symbol>
+    <symbol id="cz-i-fan" viewBox="0 0 16 16"><circle cx="8" cy="8" r="1.4"/><path d="M8 6.6C7.2 4.6 7.6 2.4 9.4 2.1c1.7-.3 2.2 1.6.9 3.1L9.2 6.6M9.4 8C11.4 7.2 13.6 7.6 13.9 9.4c.3 1.7-1.6 2.2-3.1.9L9.4 9.2M8 9.4c.8 2-.4 4.2-1.4 4.5-1.7.3-2.2-1.6-.9-3.1l1.1-1.4M6.6 8C4.6 8.8 2.4 8.4 2.1 6.6c-.3-1.7 1.6-2.2 3.1-.9l1.4 1.1"/></symbol>
+    <symbol id="cz-i-laptop" viewBox="0 0 18 16"><rect x="3.2" y="3" width="11.6" height="7.6" rx="1"/><path d="M1.4 12.4h15.2l-.8 1.1H2.2z"/></symbol>
+    <symbol id="cz-i-timer" viewBox="0 0 16 16"><circle cx="8" cy="9" r="5"/><path d="M8 9V6.4M6.4 1.9h3.2M12.2 3.6l1 1"/></symbol>
+    <symbol id="cz-i-mic" viewBox="0 0 16 16"><rect x="5.6" y="1.8" width="4.8" height="8" rx="2.4"/><path d="M3.4 7.6a4.6 4.6 0 0 0 9.2 0M8 12.2v2.2"/></symbol>
+    <symbol id="cz-i-meet" viewBox="0 0 16 16"><circle cx="5.6" cy="5.4" r="2.1"/><path d="M1.8 13a3.8 3.8 0 0 1 7.6 0"/><circle cx="11" cy="6" r="1.7"/><path d="M10.2 9.6a3.2 3.2 0 0 1 4 3.4"/></symbol>
+    <symbol id="cz-i-switch" viewBox="0 0 16 16"><rect x="1.8" y="4.4" width="6.4" height="6.4" rx="1.6"/><rect x="7.8" y="5.2" width="6.4" height="6.4" rx="1.6"/></symbol>
+    <symbol id="cz-i-cmd" viewBox="0 0 16 16"><path d="M5.5 3.5a2 2 0 1 0 0 4h5a2 2 0 1 0 0-4 2 2 0 0 0-2 2v5a2 2 0 1 0 2-2h-5a2 2 0 1 0 2 2v-5a2 2 0 0 0-2-2z"/></symbol>
+    <symbol id="cz-i-arrange" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M8 2.8v10.4M8 8h6.2"/></symbol>
+    <symbol id="cz-i-bolt" viewBox="0 0 16 16"><path d="M9 1.8 3.8 9h3.6L6.8 14.2 12.2 7H8.6z"/></symbol>
+    <symbol id="cz-i-alarm" viewBox="0 0 16 16"><circle cx="8" cy="8.6" r="4.9"/><path d="M8 6v2.8l1.8 1M2.6 3.6 4.6 2M13.4 3.6 11.4 2"/></symbol>
+    <symbol id="cz-i-window" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.6"/><path d="M1.8 5.8h12.4"/></symbol>
+    <symbol id="cz-i-infinity" viewBox="0 0 16 16"><path d="M8 8c-1-1.6-2-2.6-3.3-2.6a2.6 2.6 0 0 0 0 5.2C6 10.6 7 9.6 8 8Zm0 0c1 1.6 2 2.6 3.3 2.6a2.6 2.6 0 0 0 0-5.2C10 5.4 9 6.4 8 8Z"/></symbol>
   </defs>
 </svg>
 <style>
@@ -4330,7 +4513,7 @@ if ("IntersectionObserver" in window) {
   --cz-win: #1b1c20; --cz-bar: #25272b; --cz-hair: rgba(255,255,255,.09); --cz-fill: rgba(255,255,255,.055);
   --cz-ink: #f5f5f7; --cz-sec: rgba(235,235,245,.64); --cz-ter: rgba(235,235,245,.5);
   --cz-focus: #9cc4ff; --cz-blue: #0a84ff;
-  --cz-low: #a8a8b0; --cz-mid: #e0b352; --cz-high: #e8874a; --cz-crit: #eb6b61; --cz-charge: #61cc85; --cz-tint: #6cb2ff;
+  --cz-timer: #ff9f0a; --cz-low: #a8a8b0; --cz-mid: #e0b352; --cz-high: #e8874a; --cz-crit: #eb6b61; --cz-charge: #61cc85; --cz-tint: #6cb2ff;
   --cz-sticky: 12px;
   position: relative; padding: clamp(72px, 10vw, 128px) 0; background: var(--bg); color: var(--text);
   border-top: 1px solid var(--line); overflow-x: clip; line-height: 1.5;
@@ -4406,13 +4589,19 @@ if ("IntersectionObserver" in window) {
 #customize .cz-ear-r { left: var(--cz-nr, 0); padding: 0 calc(5px * var(--u)) 0 calc(5px * var(--u)); }
 #customize .cz-ear.is-empty { display: none; }
 #customize .cz-park { display: none; }
-#customize .cz-it { pointer-events: auto; display: flex; align-items: center; justify-content: center; flex: none; height: calc(22px * var(--u)); min-width: calc(22px * var(--u)); border-radius: calc(11px * var(--u)); color: #fff; gap: calc(9px * var(--u)); -webkit-tap-highlight-color: transparent; transition: background-color .18s ease, transform .12s ease; }
+#customize .cz-it { pointer-events: auto; opacity: 1; display: flex; align-items: center; justify-content: center; flex: none; height: calc(22px * var(--u)); min-width: calc(22px * var(--u)); border-radius: calc(11px * var(--u)); color: #fff; gap: calc(9px * var(--u)); -webkit-tap-highlight-color: transparent; transition: opacity .2s ease, color .2s ease, transform .12s ease; }
 #customize .cz-it-sys { padding: 0 calc(5px * var(--u)); }
-#customize .cz-it.is-on { background: rgba(255,255,255,.22); }
+/* the open tab is shown by fading the other icons, as on the island */
+#customize .cz-isl.is-open .cz-ears:has(.cz-it.is-on) .cz-it:not(.is-on) { opacity: .4; }
+#customize .cz-isl.is-open .cz-ears:has(.cz-it.is-on) .cz-it:not(.is-on):hover { opacity: 1; }
 #customize .cz-it:active { transform: scale(.92); }
 #customize .cz-it:focus-visible { outline: 0; box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--cz-focus); }
 #customize .cz-it .cz-ic { width: calc(15px * var(--u)); height: calc(15px * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-#customize .cz-isl[data-ico="colored"] .cz-it[data-item="stash"], #customize .cz-isl[data-ico="colored"] .cz-it[data-item="clipboard"] { color: var(--cz-tint); }
+#customize .cz-isl[data-ico="colored"] :is(.cz-it[data-item="stash"], .cz-it[data-item="clipboard"], .cz-it[data-item="switcher"], .cz-it[data-item="commandBar"], .cz-it[data-item="arrange"]) { color: var(--cz-tint); }
+#customize .cz-isl[data-ico="colored"] .cz-it[data-item="timer"] { color: var(--cz-timer); }
+#customize .cz-isl[data-ico="colored"] :is(.cz-it[data-item="dictation"], .cz-it[data-item="meetings"]) { color: var(--cz-crit); }
+#customize .cz-isl[data-ico="colored"] .cz-it.is-live { color: var(--cz-blue); }
+#customize .cz-isl[data-ico="colored"] .cz-it.is-hot { color: var(--cz-high); }
 #customize .cz-bars { display: flex; align-items: center; gap: calc(9px * var(--u)); }
 #customize .cz-bar { width: calc(3px * var(--u)); height: calc(17px * var(--u)); border-radius: 2px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
 #customize .cz-bar i { position: absolute; inset: 0; border-radius: 2px; background: #fff; transform-origin: 50% 100%; transform: scaleY(var(--v, .4)); transition: transform .9s linear, background-color .9s linear; }
@@ -4467,6 +4656,98 @@ if ("IntersectionObserver" in window) {
   #customize .cz-newstash { padding: 3px 7px; }
   #customize .cz-card { padding: 8px 8px 7px; }
 }
+
+/* the Fans, Keep awake and Timers pages */
+#customize .cz-fns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 8px; }
+#customize .cz-fcol { display: grid; gap: 8px; align-content: start; min-width: 0; }
+#customize .cz-hero { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid transparent; transition: background-color .5s ease, border-color .5s ease; }
+#customize .cz-hero[data-heat="1"] { background: linear-gradient(180deg, rgba(232,135,74,.26), rgba(232,135,74,.08)); border-color: rgba(232,135,74,.5); }
+#customize .cz-hrow { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#customize .cz-gauge { position: relative; flex: none; width: 38px; height: 38px; display: grid; place-items: center; color: var(--cz-charge); transition: color .5s ease; }
+#customize .cz-hero[data-heat="1"] .cz-gauge { color: var(--cz-high); }
+#customize .cz-gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+#customize .cz-gauge circle { fill: none; stroke-width: 3; }
+#customize .cz-gauge .cz-gt { stroke: rgba(255,255,255,.14); }
+#customize .cz-gauge .cz-ga { stroke: currentColor; stroke-linecap: round; transition: stroke-dasharray .6s cubic-bezier(.2,.8,.2,1); }
+#customize .cz-gauge b { position: relative; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#customize .cz-htxt { min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.25; }
+#customize .cz-htxt b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#customize .cz-htxt small { font-size: 11px; color: rgba(235,235,245,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#customize .cz-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+#customize .cz-pill { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 9px; background: rgba(255,255,255,.1); font-size: 10.5px; color: rgba(235,235,245,.82); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#customize .cz-pill.cz-warn { background: var(--cz-high); color: #14110a; font-weight: 600; }
+#customize .cz-pill[hidden] { display: none; }
+#customize .cz-ftiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#customize .cz-ft { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 5px 9px; border-radius: 8px; background: rgba(255,255,255,.07); }
+#customize .cz-ft small { font-size: 11px; color: rgba(235,235,245,.7); }
+#customize .cz-ft b { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#customize .cz-graph { padding: 6px 9px 4px; border-radius: 10px; background: rgba(255,255,255,.07); }
+#customize .cz-graph > div { display: flex; justify-content: space-between; font-size: 11px; color: rgba(235,235,245,.7); }
+#customize .cz-graph > div b { font-weight: 600; color: #fff; }
+#customize .cz-graph svg { display: block; width: 100%; height: 30px; margin-top: 2px; overflow: hidden; }
+#customize .cz-graph polyline { fill: none; stroke: #e6e6eb; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#customize .cz-graph polygon { stroke: none; fill: #e6e6eb; fill-opacity: .14; }
+#customize .cz-fan { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.07); display: grid; gap: 6px; }
+#customize .cz-frow { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
+#customize .cz-frow > span:nth-child(2) { font-weight: 500; }
+#customize .cz-frow .cz-rpm { margin-left: auto; color: rgba(235,235,245,.7); font-variant-numeric: tabular-nums; }
+#customize .cz-spin { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; animation: cz-spin var(--spin, 2s) linear infinite; animation-play-state: paused; }
+#customize .cz-isl.is-open .cz-spin { animation-play-state: running; }
+#customize .cz-spin.is-still { animation: none; }
+@keyframes cz-spin { to { transform: rotate(360deg); } }
+#customize .cz-fill-bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
+#customize .cz-fill-bar i { display: block; height: 100%; border-radius: 2px; background: #e6e6eb; transform-origin: 0 50%; transform: scaleX(var(--f, 0)); transition: transform .5s cubic-bezier(.2,.8,.2,1), background-color .3s ease; }
+#customize .cz-fan[data-manual] .cz-fill-bar i { background: var(--cz-tint); }
+#customize .cz-sg { display: inline-flex; padding: 2px; border-radius: 12px; background: rgba(255,255,255,.08); max-width: 100%; }
+#customize .cz-sg[hidden] { display: none; }
+#customize .cz-sg button { height: 22px; padding: 0 9px; border-radius: 10px; font-size: 11px; color: rgba(235,235,245,.7); white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
+#customize .cz-sg button[aria-pressed="true"] { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
+#customize .cz-sg button:focus-visible, #customize .cz-kt:focus-visible, #customize .cz-off:focus-visible { outline: 2px solid var(--cz-focus); outline-offset: 1px; }
+#customize .cz-fmodes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+#customize .cz-kp { display: grid; gap: 8px; }
+#customize .cz-khero { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.07); min-width: 0; }
+#customize .cz-ring { position: relative; flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: rgba(235,235,245,.7); transition: color .3s ease; }
+#customize .cz-ring[data-on] { color: var(--cz-blue); }
+#customize .cz-ring svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+#customize .cz-ring circle { fill: none; stroke-width: 3; }
+#customize .cz-ring .cz-gt { stroke: rgba(255,255,255,.14); }
+#customize .cz-ring .cz-ga { stroke: currentColor; stroke-linecap: round; transition: stroke-dasharray .6s cubic-bezier(.2,.8,.2,1); }
+#customize .cz-ring .cz-ic { position: relative; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+#customize .cz-kr { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+#customize .cz-kcount { font: 600 17px/1.1 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#customize .cz-off { height: 22px; padding: 0 10px; border-radius: 8px; background: rgba(255,255,255,.1); font-size: 11.5px; color: #fff; transition: background-color .15s ease; }
+#customize .cz-off:hover { background: rgba(255,255,255,.18); }
+#customize .cz-off[hidden], #customize .cz-kcount:empty { display: none; }
+#customize .cz-ktiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#customize .cz-kt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 56px; padding: 6px 3px; border-radius: 9px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px transparent; color: #fff; font-size: 11px; line-height: 1.15; text-align: center; transition: background-color .15s ease, box-shadow .15s ease, color .15s ease, transform .12s ease; }
+#customize .cz-kt:hover { background: rgba(255,255,255,.12); }
+#customize .cz-kt:active { transform: scale(.96); }
+#customize .cz-kt[aria-pressed="true"] { color: var(--cz-tint); background: rgba(10,132,255,.2); box-shadow: inset 0 0 0 1px rgba(10,132,255,.6); font-weight: 600; }
+#customize .cz-kt .cz-i { width: 17px; height: 17px; }
+#customize .cz-kt text { font: 600 8px -apple-system, system-ui, sans-serif; fill: currentColor; stroke: none; }
+#customize .cz-tt { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#customize .cz-tt > span { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 52px; padding: 0 10px; border-radius: 10px; background: rgba(255,255,255,.07); }
+#customize .cz-tt b { font: 600 19px/1.15 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#customize .cz-tt small { font-size: 10.5px; color: rgba(235,235,245,.7); }
+#customize .cz-tt > span:first-child { color: var(--cz-timer); background: rgba(255,159,10,.16); box-shadow: inset 0 0 0 1px rgba(255,159,10,.45); }
+@container cz-panel (max-width: 420px) {
+  #customize .cz-fns { grid-template-columns: minmax(0, 1fr); }
+  #customize .cz-fcol:first-child .cz-ftiles, #customize .cz-graph, #customize .cz-hero .cz-pills { display: none; }
+  #customize .cz-ktiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #customize .cz-kt { min-height: 42px; flex-direction: row; gap: 6px; padding: 4px 6px; }
+  #customize .cz-kt .cz-i { width: 15px; height: 15px; }
+  #customize .cz-tt { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #customize .cz-tt > span { min-height: 44px; }
+}
+
+/* an item's visibility */
+#customize .cz-vsel { display: inline-flex; width: fit-content; max-width: 100%; }
+#customize .cz-vsel select { appearance: none; -webkit-appearance: none; max-width: 100%; height: 26px; padding: 0 26px 0 10px; border: 0; border-radius: 8px; color: var(--cz-sec); font: inherit; font-size: 12px; cursor: pointer;
+  background: rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b4b4bc' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 6.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right 7px center / 12px; transition: background-color .15s ease, color .15s ease; }
+#customize .cz-vsel select:hover { background-color: rgba(255,255,255,.14); color: #fff; }
+#customize .cz-vsel select:focus-visible { outline: 2px solid var(--cz-focus); outline-offset: 1px; }
+#customize .cz-vsel option { background: #1b1c20; color: #f5f5f7; }
+#customize .cz-g .cz-chips { margin-top: 2px; }
 
 #customize .cz-pvbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 2px 12px; }
 #customize .cz-fine { margin: 0; font-size: 12px; color: var(--cz-ter); min-width: 0; }
@@ -4581,7 +4862,8 @@ if ("IntersectionObserver" in window) {
 }
 @media (prefers-reduced-motion: reduce) {
   #customize .cz-bar i, #customize .cz-out, #customize .cz-fill, #customize .cz-ears, #customize .cz-it, #customize .cz-pg, #customize .cz-track, #customize .cz-track::after,
-  #customize .cz-ds, #customize .cz-dpill, #customize .cz-dcapsule, #customize .cz-opt span, #customize .cz-chip span { transition: none !important; }
+  #customize .cz-ds, #customize .cz-dpill, #customize .cz-dcapsule, #customize .cz-opt span, #customize .cz-chip span, #customize .cz-hero, #customize .cz-gauge .cz-ga, #customize .cz-ring .cz-ga, #customize .cz-fill-bar i, #customize .cz-kt, #customize .cz-vsel select { transition: none !important; }
+  #customize .cz-spin { animation: none !important; }
 }
 </style>
 
@@ -4615,11 +4897,8 @@ if ("IntersectionObserver" in window) {
           <svg class="cz-out" id="cz-out" aria-hidden="true"><path class="cz-fill" id="cz-fill" d=""/><path class="cz-notch" id="cz-notchpath" d=""/></svg>
           <div class="cz-hit" id="cz-hit"></div>
           <div class="cz-ears" id="cz-ears">
-            <div class="cz-ear cz-ear-l" id="cz-ear-l"><button class="cz-it cz-it-sys" type="button" data-item="system" aria-label="System" aria-pressed="false"></button></div>
-            <div class="cz-ear cz-ear-r" id="cz-ear-r">
-              <button class="cz-it" type="button" data-item="stash" aria-label="Stash" aria-pressed="false"><svg class="cz-ic" aria-hidden="true"><use href="#cz-i-stash"/></svg></button>
-              <button class="cz-it" type="button" data-item="clipboard" aria-label="Clipboard" aria-pressed="false"><svg class="cz-ic" aria-hidden="true"><use href="#cz-i-clip"/></svg></button>
-            </div>
+            <div class="cz-ear cz-ear-l" id="cz-ear-l"></div>
+            <div class="cz-ear cz-ear-r" id="cz-ear-r"></div>
             <div class="cz-park" id="cz-park"></div>
           </div>
           <div class="cz-panel" id="cz-panel" role="group" aria-label="Sysbar panel, sample numbers">
@@ -4644,6 +4923,50 @@ if ("IntersectionObserver" in window) {
               <div class="cz-search"><svg class="cz-i" aria-hidden="true"><use href="#cz-i-search"/></svg>Search clipboard history</div>
               <div class="cz-cr is-sel"><svg class="cz-i" aria-hidden="true"><use href="#cz-i-text"/></svg><span><b>brew install --cask atanur/sysbar/sysbar</b><small>Terminal · 2 min. ago</small></span></div>
               <div class="cz-cr"><svg class="cz-i" aria-hidden="true"><use href="#cz-i-link"/></svg><span><b>https://sysbar.atanur.dev</b><small>Safari · 6 min. ago</small></span></div>
+            </div>
+            <div class="cz-pg" data-page="temperature" role="group" aria-label="Fans">
+              <div class="cz-hdr"><span class="cz-ttl">Fans</span><span class="cz-gear"><svg class="cz-i" aria-hidden="true"><use href="#cz-i-gear"/></svg></span></div>
+              <div class="cz-fns">
+                <div class="cz-fcol">
+                  <div class="cz-hero" data-cz-hero data-heat="0">
+                    <div class="cz-hrow">
+                      <span class="cz-gauge" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="cz-gt" cx="18" cy="18" r="15"/><circle class="cz-ga" data-cz-garc cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="0 100"/></svg><b data-cz-gtemp>44°</b></span>
+                      <span class="cz-htxt"><b data-cz-ftitle>Running cool</b><small data-cz-fdetail>Nothing is working hard.</small></span>
+                    </div>
+                    <div class="cz-pills"><span class="cz-pill" data-cz-ftrend>↘ 0.2°/min</span><span class="cz-pill" data-cz-fwarm>CPU is the warmest</span><span class="cz-pill cz-warn" data-cz-fwarn hidden>Heat warning</span></div>
+                  </div>
+                  <div class="cz-ftiles">
+                    <div class="cz-ft"><small>CPU</small><b data-cz-ft="cpu">44°</b></div><div class="cz-ft"><small>GPU</small><b data-cz-ft="gpu">41°</b></div>
+                    <div class="cz-ft"><small>Battery</small><b data-cz-ft="bat">33°</b></div><div class="cz-ft"><small>SSD</small><b data-cz-ft="ssd">38°</b></div>
+                  </div>
+                </div>
+                <div class="cz-fcol">
+                  <div class="cz-graph" aria-hidden="true"><div><span>Warmest part</span><b data-cz-grange>41° – 47°</b></div><svg viewBox="0 0 100 30" preserveAspectRatio="none"><polygon data-cz-a="tmp"/><polyline data-cz-l="tmp"/></svg></div>
+                  <div class="cz-fan" data-cz-fan>
+                    <div class="cz-frow"><svg class="cz-spin is-still" data-cz-spin aria-hidden="true" viewBox="0 0 16 16"><use href="#cz-i-fan"/></svg><span>Fan</span><span class="cz-rpm" data-cz-rpm>Stopped</span></div>
+                    <div class="cz-fill-bar" aria-hidden="true"><i data-cz-fbar></i></div>
+                    <div class="cz-fmodes">
+                      <div class="cz-sg" role="group" aria-label="Fan control"><button type="button" data-fmode="auto" aria-pressed="true">Automatic</button><button type="button" data-fmode="manual" aria-pressed="false">Manual</button></div>
+                      <div class="cz-sg" role="group" aria-label="Fan speed" data-cz-presets hidden><button type="button" data-fpreset=".3" aria-pressed="false">Quiet</button><button type="button" data-fpreset=".6" aria-pressed="true">Balanced</button><button type="button" data-fpreset="1" aria-pressed="false">Full</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="cz-pg" data-page="keepAwake" role="group" aria-label="Keep awake">
+              <div class="cz-hdr"><span class="cz-ttl">Keep awake</span><span class="cz-gear"><svg class="cz-i" aria-hidden="true"><use href="#cz-i-gear"/></svg></span></div>
+              <div class="cz-kp">
+                <div class="cz-khero">
+                  <span class="cz-ring" data-cz-ring><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="cz-gt" cx="22" cy="22" r="19"/><circle class="cz-ga" data-cz-karc cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="0 100"/></svg><svg class="cz-ic" viewBox="0 0 18 16" aria-hidden="true"><use href="#cz-i-laptop"/></svg></span>
+                  <span class="cz-htxt"><b data-cz-khead>Lid open, Mac may sleep</b><small data-cz-kdetail>Choose how long below.</small></span>
+                  <span class="cz-kr"><span class="cz-kcount" data-cz-kcount></span><button class="cz-off" type="button" data-cz-koff hidden>Turn off</button></span>
+                </div>
+                <div class="cz-ktiles" data-cz-ktiles role="group" aria-label="Keep awake for"></div>
+              </div>
+            </div>
+            <div class="cz-pg" data-page="timer" role="group" aria-label="Timers">
+              <div class="cz-hdr"><span class="cz-ttl">Timers</span><span class="cz-gear"><svg class="cz-i" aria-hidden="true"><use href="#cz-i-gear"/></svg></span></div>
+              <div class="cz-tt" aria-hidden="true"><span><b>5</b><small>min</small></span><span><b>10</b><small>min</small></span><span><b>15</b><small>min</small></span><span><b>30</b><small>min</small></span><span><b>45</b><small>min</small></span><span><b>1</b><small>hour</small></span></div>
             </div>
           </div>
         </div>
@@ -4672,7 +4995,14 @@ if ("IntersectionObserver" in window) {
         </div>
         <div class="cz-g">
           <h3>When it shows</h3>
-          <p class="cz-help">Show each item always, or only once the island opens. Fans and Keep awake can also show while they are on, and Dictation and Meetings while they record.</p>
+          <p class="cz-help" id="cz-help-vis">Each item has its own choice, in its row above: always, or only once the island opens. Fans and Keep awake can also show while they are on, Dictation and Meetings only while they record, and the Switcher, Command Bar and Arrange can stay off the island.</p>
+          <p class="cz-help" id="cz-help-pre">To see it, pretend that:</p>
+          <fieldset class="cz-chips" id="cz-sample" aria-describedby="cz-help-pre"><legend class="cz-sr">Pretend that</legend>
+            <label class="cz-chip"><input type="checkbox" name="cz-on" value="hot"><span>The Mac is hot</span></label>
+            <label class="cz-chip"><input type="checkbox" name="cz-on" value="keep" checked><span>Keep awake is on</span></label>
+            <label class="cz-chip"><input type="checkbox" name="cz-on" value="dictation"><span>You are dictating</span></label>
+            <label class="cz-chip"><input type="checkbox" name="cz-on" value="meetings"><span>A call is recorded</span></label>
+          </fieldset>
         </div>
         <div class="cz-g">
           <h3 id="cz-h-readings">Readings</h3>
@@ -4799,27 +5129,46 @@ const OPEN = bezier(.2, .8, .2, 1), CLOSE = bezier(.8, 0, .8, .2);
 
 /* ==========================================================================
    The layout model: the app's NotchEarLayout, as pure functions returning a new layout.
-   Three items, each in exactly one ear; "only when open" is a flag, never a way to hide one for good.
+   Eleven items, each in exactly one ear, each with a visibility it offers; only the ones that differ from the default are kept.
    ========================================================================== */
-const ITEMS = { system: { title: "System", icon: "gauge" }, stash: { title: "Stash", icon: "stash" }, clipboard: { title: "Clipboard", icon: "clip" } };
-const ORDER = ["system", "stash", "clipboard"];
-const DEFAULT_EAR = { system: "left", stash: "right", clipboard: "right" };
+const ALWAYS_OR_OPEN = ["always", "whenOpen"], LIVE_OR_OPEN = ["always", "activeOrOpen", "whenOpen"], SIGNAL_VIS = ["whileActive", "hidden"], LAUNCHER_VIS = ["always", "whenOpen", "hidden"];
+const ITEMS = {
+  system: { title: "System", icon: "gauge", kind: "tab", vis: ALWAYS_OR_OPEN, def: "always" },
+  stash: { title: "Stash", icon: "stash", kind: "tab", vis: ALWAYS_OR_OPEN, def: "always" },
+  clipboard: { title: "Clipboard", icon: "clip", kind: "tab", vis: ALWAYS_OR_OPEN, def: "always" },
+  timer: { title: "Timers", icon: "timer", kind: "tab", vis: ALWAYS_OR_OPEN, def: "always" },
+  temperature: { title: "Fans", icon: "fan", kind: "tab", vis: LIVE_OR_OPEN, def: "activeOrOpen" },
+  keepAwake: { title: "Keep awake", icon: "laptop", kind: "tab", vis: LIVE_OR_OPEN, def: "activeOrOpen" },
+  dictation: { title: "Dictation", icon: "mic", kind: "signal", vis: SIGNAL_VIS, def: "whileActive", note: "Shows while you dictate." },
+  meetings: { title: "Meetings", icon: "meet", kind: "signal", vis: SIGNAL_VIS, def: "whileActive", note: "Shows while a call is recorded or written down." },
+  switcher: { title: "Switcher", icon: "switch", kind: "launcher", vis: LAUNCHER_VIS, def: "hidden", note: "Opens the switcher." },
+  commandBar: { title: "Command Bar", icon: "cmd", kind: "launcher", vis: LAUNCHER_VIS, def: "hidden", note: "Opens the Command Bar." },
+  arrange: { title: "Arrange", icon: "arrange", kind: "launcher", vis: LAUNCHER_VIS, def: "hidden", note: "Arranges the front window." },
+};
+const ORDER = Object.keys(ITEMS);
+const isTab = item => ITEMS[item].kind === "tab";
+const VIS_LABEL = { always: "Always", activeOrOpen: "While on, and when open", whileActive: "While on", whenOpen: "Only when open", hidden: "Never" };
+const DEFAULT_LEFT = ["system", "meetings", "dictation"];
+const DEFAULT_RIGHT = ["temperature", "keepAwake", "stash", "clipboard", "timer", "switcher", "commandBar", "arrange"];
 const EAR_TITLE = { left: "left of the notch", right: "right of the notch" };
-const normalize = (left, right, whenOpen) => {
+const normalize = (left, right, vis) => {
   const seen = new Set(), out = { left: [], right: [] };
   for (const [ear, list] of [["left", left], ["right", right]]) for (const it of list) if (ORDER.includes(it) && !seen.has(it)) { seen.add(it); out[ear].push(it); }
-  for (const it of ORDER) if (!seen.has(it)) out[DEFAULT_EAR[it]].push(it);
-  return { ...out, whenOpen: new Set(whenOpen) };
+  for (const it of ORDER) if (!seen.has(it)) out[DEFAULT_LEFT.includes(it) ? "left" : "right"].push(it);
+  const chosen = {};
+  for (const it of ORDER) if (vis[it] && vis[it] !== ITEMS[it].def && ITEMS[it].vis.includes(vis[it])) chosen[it] = vis[it];
+  return { ...out, vis: chosen };
 };
 const earOf = (L, item) => (L.left.includes(item) ? "left" : "right");
+const visOf = (L, item) => L.vis[item] || ITEMS[item].def;
 const moving = (L, item, ear, at = Infinity) => {
   const rest = { left: L.left.filter(i => i !== item), right: L.right.filter(i => i !== item) };
   const target = [...rest[ear]];
   target.splice(clamp(at, 0, target.length), 0, item);
-  return normalize(ear === "left" ? target : rest.left, ear === "right" ? target : rest.right, L.whenOpen);
+  return normalize(ear === "left" ? target : rest.left, ear === "right" ? target : rest.right, L.vis);
 };
 const shifting = (L, item, by) => { const ear = earOf(L, item); return moving(L, item, ear, L[ear].indexOf(item) + by); };
-const withVisibility = (L, item, whenOpen) => { const s = new Set(L.whenOpen); if (whenOpen) s.add(item); else s.delete(item); return { ...L, whenOpen: s }; };
+const withVisibility = (L, item, visibility) => normalize(L.left, L.right, { ...L.vis, [item]: visibility });
 
 /* ==========================================================================
    State (replaced, never mutated)
@@ -4828,11 +5177,19 @@ const READINGS = [["cpu", "CPU"], ["gpu", "GPU"], ["mem", "Memory"], ["pwr", "Po
 const MAX_READINGS = 4;
 const SIZE_SCALE = { small: .85, medium: 1, large: 1.15 };
 let cfg = {
-  layout: normalize(["system"], ["stash", "clipboard"], []),
+  layout: normalize(DEFAULT_LEFT, DEFAULT_RIGHT, {}),
   background: "automatic", iconStyle: "colored", iconSize: "medium", opening: "hover", visibility: "always",
   readings: ["cpu", "mem", "pwr"], displays: "builtIn", activeDisplay: "lap",
 };
 let ui = { open: false, pinned: false, tab: "system", earOpen: false, near: false };
+/* what the sample Mac is doing: the "while on" items show for these. Fans also count as on when set by hand. */
+let sample = { hot: false, dictation: false, meetings: false, manual: false, preset: .6 };
+let keep = { k: null, start: 0, end: 0, why: "" };
+const isActive = item => item === "temperature" ? sample.hot || sample.manual : item === "keepAwake" ? !!keep.k : item === "dictation" ? sample.dictation : item === "meetings" ? sample.meetings : false;
+const shows = (item, open) => {
+  const v = visOf(cfg.layout, item);
+  return v === "always" || (v === "activeOrOpen" && (isActive(item) || open)) || (v === "whileActive" && isActive(item)) || (v === "whenOpen" && open);
+};
 const setCfg = patch => { cfg = { ...cfg, ...patch }; };
 const setUi = patch => { ui = { ...ui, ...patch }; };
 
@@ -4843,6 +5200,13 @@ const stage = $("#cz-stage"), isl = $("#cz-isl"), outSvg = $("#cz-out"), fillPat
 const hit = $("#cz-hit"), earsEl = $("#cz-ears"), earL = $("#cz-ear-l"), earR = $("#cz-ear-r"), park = $("#cz-park"), panel = $("#cz-panel");
 const zone = $("#cz-zone"), hintEl = $("#cz-hint-a"), live = $("#cz-live"), summary = $("#cz-summary");
 const lists = { left: $("#cz-list-left"), right: $("#cz-list-right") };
+for (const id of ORDER) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "cz-it" + (id === "system" ? " cz-it-sys" : ""); b.dataset.item = id; b.setAttribute("aria-label", ITEMS[id].title);
+  if (isTab(id)) b.setAttribute("aria-pressed", "false");
+  if (id !== "system") b.innerHTML = `<svg class="cz-ic" aria-hidden="true"><use href="#cz-i-${ITEMS[id].icon}"/></svg>`;
+  park.append(b);
+}
 const els = Object.fromEntries(ORDER.map(i => [i, $(`.cz-it[data-item="${i}"]`)]));
 const pages = Object.fromEntries($$(".cz-pg").map(p => [p.dataset.page, p]));
 const ears = { left: earL, right: earR };
@@ -4854,7 +5218,7 @@ const say = msg => { live.textContent = ""; clearTimeout(timers.say); timers.say
    Geometry: the hero's island outline (NotchOutline), scaled. The strip (notch, ears) scales with the room;
    the panel hanging from it keeps real type sizes.
    ========================================================================== */
-const NOTCH_W = 204, PH = 168, PW_MAX = 540, REACH = 1.52866483;
+const NOTCH_W = 204, PH = 224, PW_MAX = 620, REACH = 1.52866483;
 let G = null;
 function measure() {
   const stageW = stage.clientWidth;
@@ -4983,6 +5347,7 @@ function tickData() {
     series[k] = [...series[k].slice(1), data[k]];
   }
   paintBars(); paintPanel();
+  if (ui.open && ui.tab === "temperature") tickFans();
 }
 
 /* the strip's edges: the notch plus the width of what each ear holds */
@@ -4998,21 +5363,30 @@ function fitReadings() {
   while (n > 0 && ear !== park && ear.offsetWidth > room) renderSystemItem(--n);
 }
 /* which items each ear shows right now: those set to "only when open" are not on the closed island */
-const shownIn = ear => cfg.layout[ear].filter(i => ui.earOpen || !cfg.layout.whenOpen.has(i));
+const shownIn = ear => cfg.layout[ear].filter(i => shows(i, ui.earOpen));
 function syncEars() {
   if (!G) return;
   const before = new Map(ORDER.map(i => [i, els[i].parentElement === park ? null : els[i].getBoundingClientRect().left]));
   const visible = new Set(), focused = document.activeElement;
   /* moving a node drops its focus, so a container is only touched when its children really change */
   const place = (box, nodes) => { if (box.children.length !== nodes.length || nodes.some((n, k) => box.children[k] !== n)) box.append(...nodes); };
+  const lists2 = {};
   for (const ear of ["left", "right"]) {
-    const list = shownIn(ear);
-    place(ears[ear], list.map(i => els[i]));
-    ears[ear].classList.toggle("is-empty", !list.length);
-    list.forEach(i => visible.add(i));
+    lists2[ear] = shownIn(ear);
+    place(ears[ear], lists2[ear].map(i => els[i]));
+  }
+  fitReadings();
+  /* "only as many as fit": what still does not fit beside the notch is dropped from the outer end */
+  for (const ear of ["left", "right"]) {
+    const room = (ear === "left" ? G.NL : G.W - G.NR) - 1;
+    while (lists2[ear].length > 1 && ears[ear].offsetWidth > room) {
+      lists2[ear] = ear === "left" ? lists2[ear].slice(1) : lists2[ear].slice(0, -1);
+      place(ears[ear], lists2[ear].map(i => els[i]));
+    }
+    ears[ear].classList.toggle("is-empty", !lists2[ear].length);
+    lists2[ear].forEach(i => visible.add(i));
   }
   place(park, ORDER.filter(i => !visible.has(i)).map(i => els[i]));
-  fitReadings();
   if (focused && focused !== document.activeElement && ORDER.some(i => els[i] === focused) && visible.has(focused.dataset.item)) focused.focus({ preventScroll: true });
   if (!reduced()) {
     for (const i of visible) {
@@ -5023,8 +5397,18 @@ function syncEars() {
   }
   const t = earTargets();
   tween("x0", t.x0, 260, OPEN); tween("x1", t.x1, 260, OPEN);
-  for (const i of ORDER) { const on = ui.open && ui.tab === i; els[i].classList.toggle("is-on", on); els[i].setAttribute("aria-pressed", String(on)); }
+  paintStates();
   updateSummary();
+}
+/* the selected tab, and which items are on right now */
+function paintStates() {
+  for (const i of ORDER) {
+    const on = ui.open && ui.tab === i;
+    els[i].classList.toggle("is-on", on);
+    if (isTab(i)) els[i].setAttribute("aria-pressed", String(on));
+    els[i].classList.toggle("is-live", isActive(i) && !(i === "temperature" && sample.hot));
+    els[i].classList.toggle("is-hot", i === "temperature" && sample.hot);
+  }
 }
 function applyLook() {
   isl.dataset.fill = cfg.background === "glass" ? "glass" : "black";   /* automatic is black around the notch */
@@ -5034,7 +5418,7 @@ function applyLook() {
   paintBars(); paintPanel();
 }
 function updateSummary() {
-  const names = ear => cfg.layout[ear].map(i => ITEMS[i].title + (cfg.layout.whenOpen.has(i) ? " (only when open)" : "")).join(", ") || "nothing";
+  const names = ear => cfg.layout[ear].map(i => ITEMS[i].title + (visOf(cfg.layout, i) === "always" ? "" : ` (${VIS_LABEL[visOf(cfg.layout, i)].toLowerCase()})`)).join(", ") || "nothing";
   summary.textContent = `Left of the notch: ${names("left")}. Right of the notch: ${names("right")}. The island is ${ui.open ? "open" : "closed"}.`;
 }
 
@@ -5056,13 +5440,16 @@ function setOpen(next, { pin = false, tab } = {}) {
 }
 function syncState() {
   $$('input[name="cz-state"]').forEach(r => { r.checked = (r.value === "open") === ui.open; });
-  for (const i of ORDER) { const on = ui.open && ui.tab === i; els[i].classList.toggle("is-on", on); els[i].setAttribute("aria-pressed", String(on)); }
+  paintStates();
   isl.classList.toggle("is-near", ui.near || ui.open || stage.matches(":focus-within"));
   updateSummary(); updateHint();
 }
 const fineHover = matchMedia("(hover: hover) and (pointer: fine)");
 let keyboardNav = false;
+let hintUntil = 0;
+function flashHint(t) { hintEl.textContent = t; hintUntil = Date.now() + 2800; setTimeout(updateHint, 2850); say(t); }
 function updateHint() {
+  if (Date.now() < hintUntil) return;
   let t;
   if (keyboardNav && isl.contains(document.activeElement)) t = "Try it — press Return on the notch";
   else if (ui.open) t = "Try it — switch tabs";
@@ -5090,12 +5477,13 @@ function hoverLeave(e) {
 }
 function pressItem(item) {
   clearTimeout(timers.open); clearTimeout(timers.close);
+  if (!isTab(item)) { flashHint(`${ITEMS[item].title}: ${ITEMS[item].note}`); return; }
   if (ui.open && ui.tab === item) { if (ui.pinned) setOpen(false); else { setUi({ pinned: true }); syncState(); } }
   else setOpen(true, { pin: true, tab: item });
 }
 for (const item of ORDER) {
   const el = els[item];
-  el.addEventListener("pointerenter", e => hoverEnter(item, e));
+  el.addEventListener("pointerenter", e => { if (isTab(item)) hoverEnter(item, e); });
   el.addEventListener("pointerleave", hoverLeave);
   el.addEventListener("click", () => pressItem(item));
 }
@@ -5133,7 +5521,7 @@ function rowHTML(item, ear, i, n) {
   <span class="cz-grip" aria-hidden="true" title="Drag to change the order">${iconUse("grip")}</span>
   <span class="cz-ico" aria-hidden="true">${iconUse(m.icon)}</span>
   <div class="cz-itmain"><span class="cz-itname">${m.title}</span>
-    <label class="cz-sw"><input type="checkbox" role="switch" data-sw="${item}" aria-label="Only when open: ${m.title}"${cfg.layout.whenOpen.has(item) ? " checked" : ""}><span class="cz-track" aria-hidden="true"></span><span>Only when open</span></label></div>
+    <label class="cz-vsel"><span class="cz-sr">Visibility of ${m.title}</span><select data-sel="${item}">${m.vis.map(v => `<option value="${v}"${visOf(cfg.layout, item) === v ? " selected" : ""}>${VIS_LABEL[v]}</option>`).join("")}</select></label></div>
   <div class="cz-acts">
     <button type="button" class="cz-btn" data-act="up" aria-label="Move up: ${m.title}" title="Move up"${dis(i === 0)}>${iconUse("up")}</button>
     <button type="button" class="cz-btn" data-act="down" aria-label="Move down: ${m.title}" title="Move down"${dis(i === n - 1)}>${iconUse("down")}</button>
@@ -5164,7 +5552,8 @@ $(".cz-cols").addEventListener("click", e => {
 });
 $(".cz-cols").addEventListener("change", e => {
   const t = e.target;
-  if (t.matches("[data-sw]")) { const item = t.dataset.sw; setCfg({ layout: withVisibility(cfg.layout, item, t.checked) }); syncEars(); say(`${ITEMS[item].title}: ${t.checked ? "only when open" : "always"}.`); return; }
+  if (t.matches("[data-sel]")) { const item = t.dataset.sel; setCfg({ layout: withVisibility(cfg.layout, item, t.value) }); syncEars(); say(`${ITEMS[item].title}: ${VIS_LABEL[t.value].toLowerCase()}.`); return; }
+  if (t.name === "cz-on") { setSample(t); return; }
   if (t.name === "cz-bg") { setCfg({ background: t.value }); applyLook(); renderDisplays(); say(`Background: ${t.nextElementSibling.textContent}.`); }
   else if (t.name === "cz-ico") { setCfg({ iconStyle: t.value }); applyLook(); say(`Icon colors: ${t.nextElementSibling.textContent}.`); }
   else if (t.name === "cz-size") { setCfg({ iconSize: t.value }); applyLook(); syncEars(); say(`Icon size: ${t.nextElementSibling.textContent}.`); }
@@ -5183,6 +5572,96 @@ function setReadings(changed) {
   say(picked.length ? `System item shows ${picked.length} ${picked.length === 1 ? "reading" : "readings"}.` : "System item shows no readings.");
 }
 $('#cz-openseg').addEventListener("change", e => { setOpen(e.target.value === "open", { pin: true }); });
+
+/* ==========================================================================
+   The panel's own pages: Fans, Keep awake
+   ========================================================================== */
+const fansPg = $('[data-page="temperature"]'), keepPg = $('[data-page="keepAwake"]');
+const fq = sel => $(sel, fansPg), kq = sel => $(sel, keepPg);
+const FAN_MIN = 1300, FAN_SPAN = 4900;
+const tempSeries = Array.from({ length: 24 }, (_, i) => 43 + Math.sin(i * .6) * 1.6);
+const warmNow = () => { const j = (data.cpu - .5) * 3; return sample.hot ? { cpu: 86 + j, gpu: 79 + j * .6, bat: 39, ssd: 49 } : { cpu: 44 + j, gpu: 41 + j * .6, bat: 33, ssd: 38 }; };
+function paintFans() {
+  const t = warmNow(), warm = Math.max(t.cpu, t.gpu), gpuWarmer = t.gpu > t.cpu, hot = sample.hot;
+  const frac = sample.manual ? sample.preset : hot ? .72 : 0, rpm = frac ? Math.round(FAN_MIN + frac * FAN_SPAN) : 0;
+  fq("[data-cz-hero]").dataset.heat = hot ? "1" : "0";
+  fq("[data-cz-garc]").setAttribute("stroke-dasharray", `${(clamp((warm - 30) / 70) * 100).toFixed(1)} 100`);
+  fq("[data-cz-gtemp]").textContent = Math.round(warm) + "°";
+  fq("[data-cz-ftitle]").textContent = hot ? "Warming up" : "Running cool";
+  fq("[data-cz-fdetail]").textContent = hot ? "Heavy processor work is warming the Mac." : "Nothing is working hard.";
+  fq("[data-cz-ftrend]").textContent = hot ? "↗ 1.4°/min" : "↘ 0.2°/min";
+  fq("[data-cz-fwarm]").textContent = gpuWarmer ? "GPU is the warmest" : "CPU is the warmest";
+  fq("[data-cz-fwarn]").hidden = !hot;
+  for (const k of ["cpu", "gpu", "bat", "ssd"]) fq(`[data-cz-ft="${k}"]`).textContent = Math.round(t[k]) + "°";
+  const lo = Math.min(...tempSeries), hi = Math.max(...tempSeries);
+  fq("[data-cz-grange]").textContent = `${Math.round(lo)}° – ${Math.round(hi)}°`;
+  const pts = tempSeries.map((v, i) => `${f2(i * (100 / 23))},${f2(27 - clamp((v - 30) / 70) * 24)}`);
+  fq('[data-cz-l="tmp"]').setAttribute("points", pts.join(" ")); fq('[data-cz-a="tmp"]').setAttribute("points", `${pts.join(" ")} 100,30 0,30`);
+  const spin = fq("[data-cz-spin]");
+  spin.classList.toggle("is-still", !rpm); spin.style.setProperty("--spin", f2(2.2 - 1.8 * frac) + "s");
+  fq("[data-cz-rpm]").textContent = rpm ? rpm.toLocaleString("en-US") + " rpm" : "Stopped";
+  fq("[data-cz-fbar]").style.setProperty("--f", f2(frac));
+  if (sample.manual) fq("[data-cz-fan]").setAttribute("data-manual", ""); else fq("[data-cz-fan]").removeAttribute("data-manual");
+  $$("[data-fmode]", fansPg).forEach(b => b.setAttribute("aria-pressed", String((b.dataset.fmode === "manual") === sample.manual)));
+  fq("[data-cz-presets]").hidden = !sample.manual;
+  $$("[data-fpreset]", fansPg).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.fpreset === sample.preset)));
+}
+function tickFans() {
+  const t = warmNow(), warm = Math.max(t.cpu, t.gpu);
+  tempSeries.push(tempSeries[tempSeries.length - 1] + (warm - tempSeries[tempSeries.length - 1]) * .3 + (Math.random() - .5) * .8); tempSeries.shift();
+  paintFans();
+}
+fansPg.addEventListener("click", e => {
+  const m = e.target.closest("[data-fmode]"), p = e.target.closest("[data-fpreset]");
+  if (m) { sample = { ...sample, manual: m.dataset.fmode === "manual" }; paintFans(); syncEars(); say(sample.manual ? "Fans set by hand." : "Fans are automatic."); }
+  else if (p) { sample = { ...sample, preset: +p.dataset.fpreset }; paintFans(); say(`Fan speed: ${p.textContent}.`); }
+});
+
+const KEEP_H = 3600e3;
+const digit = n => `<svg class="cz-i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><text x="8" y="10.9" text-anchor="middle">${n}</text></svg>`;
+const KEEP_OPTS = [
+  { k: "1h", t: "1 hour", ms: KEEP_H, svg: digit(1) }, { k: "4h", t: "4 hours", ms: 4 * KEEP_H, svg: digit(4) },
+  { k: "off", t: "Until off", svg: iconUse("infinity") }, { k: "time", t: "Until a time…", svg: iconUse("alarm") },
+  { k: "charge", t: "While charging", svg: iconUse("bolt") }, { k: "app", t: "While an app is open", svg: iconUse("window") },
+];
+kq("[data-cz-ktiles]").innerHTML = KEEP_OPTS.map(o => `<button class="cz-kt" type="button" data-kk="${o.k}" aria-pressed="false">${o.svg}<span>${o.t}</span></button>`).join("");
+const hms = ms => { const t = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; };
+const clock = ts => new Date(ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+const nextAt = (h, m) => { const d = new Date(); d.setHours(h, m, 0, 0); if (d <= Date.now()) d.setDate(d.getDate() + 1); return d.getTime(); };
+function paintKeep() {
+  const on = !!keep.k, now = Date.now(), total = keep.end ? keep.end - keep.start : 0;
+  const frac = !on ? 0 : keep.end && (keep.k === "1h" || keep.k === "4h") ? clamp((keep.end - now) / total) : 1;
+  kq("[data-cz-karc]").setAttribute("stroke-dasharray", `${(frac * 100).toFixed(1)} 100`);
+  if (on) kq("[data-cz-ring]").setAttribute("data-on", ""); else kq("[data-cz-ring]").removeAttribute("data-on");
+  kq("[data-cz-khead]").textContent = on ? "Lid closed, Mac awake" : "Lid open, Mac may sleep";
+  kq("[data-cz-kdetail]").textContent = !on ? (keep.why || "Choose how long below.") : keep.k === "off" ? "Until you turn it off" : keep.k === "charge" ? "While charging" : keep.k === "app" ? "While Safari is open" : `Turns off at ${clock(keep.end)}`;
+  kq("[data-cz-kcount]").textContent = on && keep.end ? hms(keep.end - now) : "";
+  kq("[data-cz-koff]").hidden = !on;
+  $$("[data-kk]", keepPg).forEach(b => b.setAttribute("aria-pressed", String(on && b.dataset.kk === keep.k)));
+  const chip = $('input[name="cz-on"][value="keep"]'); if (chip) chip.checked = on;
+}
+function startKeep(k) {
+  const o = KEEP_OPTS.find(x => x.k === k), now = Date.now();
+  keep = { k, start: now, end: o.ms ? now + o.ms : k === "time" ? nextAt(18, 0) : 0, why: "" };
+  paintKeep(); syncEars(); startStopTick();
+}
+function stopKeep(why = "") { keep = { k: null, start: 0, end: 0, why }; paintKeep(); syncEars(); startStopTick(); }
+keepPg.addEventListener("click", e => {
+  const t = e.target.closest("[data-kk]");
+  if (t) { startKeep(t.dataset.kk); say(`Keep awake: ${KEEP_OPTS.find(x => x.k === t.dataset.kk).t}.`); }
+  else if (e.target.closest("[data-cz-koff]")) { stopKeep(); say("Keep awake is off."); }
+});
+function tickKeep() {
+  if (keep.k && keep.end && Date.now() >= keep.end) { stopKeep("Turned off: the time was up."); return; }
+  paintKeep();
+}
+function setSample(input) {
+  const v = input.value;
+  if (v === "keep") { if (input.checked) startKeep("1h"); else stopKeep(); say(`Keep awake is ${input.checked ? "on" : "off"}.`); return; }
+  sample = { ...sample, [v]: input.checked };
+  paintFans(); syncEars();
+  say({ hot: "The Mac is hot.", dictation: "Dictating.", meetings: "A call is recorded." }[v] + (input.checked ? "" : " Not any more."));
+}
 
 /* ---- drag: a pointer-events enhancement; the buttons are the real way ---- */
 let drag = null;
@@ -5251,11 +5730,15 @@ for (const k of ["lap", "ext"]) dk[k].addEventListener("click", () => { if (cfg.
 /* ==========================================================================
    Boot, resize, and the live numbers (only while the section is on screen)
    ========================================================================== */
-let tickId = 0, onScreen = false;
+let tickId = 0, keepId = 0, onScreen = false;
 function startStopTick() {
   const run = onScreen && !document.hidden && !reduced();
   if (run && !tickId) tickId = setInterval(tickData, 1000);
   else if (!run && tickId) { clearInterval(tickId); tickId = 0; }
+  /* the countdown is text, not motion: it runs with reduced motion too, but only while the section is on screen */
+  const count = onScreen && !document.hidden && keep.k && keep.end;
+  if (count && !keepId) keepId = setInterval(tickKeep, 1000);
+  else if (!count && keepId) { clearInterval(keepId); keepId = 0; }
 }
 new IntersectionObserver(es => { onScreen = es[0].isIntersecting; startStopTick(); }, { threshold: 0 }).observe(root);
 document.addEventListener("visibilitychange", startStopTick);
@@ -5267,6 +5750,7 @@ function layoutAll() {
   /* jump to the targets: a resize or the first layout never animates */
   tweens.clear(); Object.assign(vis, earTargets(), { f: ui.open ? 1 : 0 }); lastD = ""; draw();
 }
+startKeep("1h"); paintFans();
 renderLists(); renderDisplays(); paintPanel(); updateHint();
 $$('input[name="cz-rd"]').forEach(b => { b.disabled = !b.checked && cfg.readings.length >= MAX_READINGS; });
 layoutAll();
@@ -6127,10 +6611,9 @@ $("#apps-island").innerHTML = appsHTML(4);
 
 const pop = $("#pop");
 pop.innerHTML = `
-<div class="sbar"><span class="sbtn sel">${ico("gauge")}System</span><span class="sbtn" aria-hidden="true">${ico("stash")}</span><span class="sbtn" aria-hidden="true">${ico("clip")}</span>
+<div class="sbar"><span class="sbtn sel">${ico("gauge")}System</span><span class="sbtn" aria-hidden="true">${ico("fan")}</span><span class="sbtn" aria-hidden="true"><svg class="i" viewBox="0 0 18 16"><use href="#i-laptop"/></svg></span><span class="sbtn" aria-hidden="true">${ico("stash")}</span><span class="sbtn" aria-hidden="true">${ico("clip")}</span><span class="sbtn" aria-hidden="true">${ico("timer")}</span>
   <span class="sbtn gear">${ico("gear")}</span></div>
-<div class="hdr"><div class="mtabs"><span class="mtab sel">This Mac</span><span class="mtab">vps</span></div>
-  <div class="ctl"><span class="ibtn">${ico("fan")}</span><span class="ibtn"><svg class="i" viewBox="0 0 18 16"><use href="#i-laptop"/></svg></span></div></div>
+<div class="hdr"><div class="mtabs"><span class="mtab sel">This Mac</span><span class="mtab">vps</span></div></div>
 <div class="cards">${cardsHTML().split('<div class="card" data-card="4">')[0]}</div>
 <div class="apps">${appsHTML(3)}</div>`;
 $$(".card", pop).forEach(c => c.removeAttribute("data-card"));
@@ -6176,14 +6659,11 @@ function pickerHTML() {
   const tiles = stashes.map(s => `<button class="tile" type="button" data-tile="${s.id}"><span class="d" style="background:${s.color}"></span>${s.name}<small>${s.items.length}</small></button>`).join("");
   return `<div class="ptitle">Drop files on a stash</div><div class="tiles">${tiles}<button class="tile dashed" type="button" data-tile="new">${ico("plus")}New Stash</button></div>`;
 }
-const pages = { system: $("#pg-system"), stash: $("#pg-stash"), clipboard: $("#pg-clipboard"), picker: $("#pg-picker") };
+const pages = { system: $("#pg-system"), fans: $("#pg-fans"), keep: $("#pg-keep"), stash: $("#pg-stash"), clipboard: $("#pg-clipboard"), picker: $("#pg-picker") };
 function renderStash() { pages.stash.innerHTML = stashHTML(); }
 function renderClip() { pages.clipboard.innerHTML = clipHTML(); clipRows(); }
 function renderPicker() { pages.picker.innerHTML = pickerHTML(); }
 renderStash(); renderClip(); renderPicker();
-const keepOptions = [["Off", 0], ["1 hour", 3600], ["4 hours", 14400], ["Until a time…", 28800], ["Until off", -1], ["While charging", -2], ["While an app is open", -3]];
-$("#keepMenu").innerHTML = keepOptions.map((o, i) => `<button type="button" role="option" data-keep="${i}" aria-selected="${i === 0}"><svg class="i ck" aria-hidden="true"><use href="#i-check"/></svg>${o[0]}</button>`).join("");
-
 /* Sparklines: real-pixel viewBoxes (no non-scaling-stroke tricks); width read once from layout. */
 const sparks = $$("[data-spark]", $("#stage")).map(el => {
   const w = el.clientWidth || 156, h = 32, svg = el.firstElementChild;
@@ -6221,7 +6701,7 @@ function rebuildSparks() {
    5. Island state, tweens, rendering
    ========================================================================== */
 const vis = { ear: 0, earA: 0, f: 0, H: 0 };       /* ear extension, ear content alpha, sheet fraction, page body height */
-const st = { open: false, tab: "system", last: "system", pinned: false, picker: false, prior: null, introDone: false, locked: false, drawer: null, fan: "auto", fanPct: 35, keep: 0, keepEnd: 0 };
+const st = { open: false, tab: "system", last: "system", pinned: false, picker: false, prior: null, introDone: false, locked: false, fan: "auto", fanPct: 60, keep: 0, keepEnd: 0, keepTotal: 0 };
 let earScroll = 1, fScroll = 1, popP = 0, statusP = 0;   /* scroll-story factors */
 let dirty = true, follow = 0, lastD = "", lastClip = "";
 const tweens = new Map();
@@ -6262,7 +6742,7 @@ function renderIsland() {
   const ex = f2((1 - ear) * 26) + "px", exn = f2(-(1 - ear) * 26) + "px";
   const shift = f2(-(1 - ear) * 26 + CTL_W * f) + "px";
   earSys.style.setProperty("--ex", ex); earStash.style.setProperty("--ex", shift); earClip.style.setProperty("--ex", shift);
-  for (const b of ctlEars) { b.style.setProperty("--ex", exn); b.style.opacity = f2(clamp((f - .3) / .6)); b.style.visibility = f > .3 && st.open ? "visible" : "hidden"; }
+  for (const b of ctlEars) { b.style.setProperty("--ex", exn); b.style.opacity = f2(clamp((f - .3) / .6) * (st.open && !st.picker && !b.classList.contains("on") ? .4 : 1)); b.style.visibility = f > .3 && st.open ? "visible" : "hidden"; }
   const a = f2(clamp(f * 1.4));
   panel.style.opacity = a;
   panel.style.visibility = f < .01 ? "hidden" : "visible";
@@ -6286,6 +6766,7 @@ function syncUI() {
   const showTab = st.open && !st.picker ? st.tab : null;
   $$(".ear[data-tab]", $("#stage")).forEach(b => { const on = b.dataset.tab === showTab; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
   hint.classList.toggle("is-open", st.open);
+  dirty = true;                                   /* the ears that are not open fade */
 }
 function openIsland(tab, { pin = false } = {}) {
   if (!st.introDone || st.locked) return;
@@ -6298,7 +6779,7 @@ function openIsland(tab, { pin = false } = {}) {
 }
 function closeIsland() {
   if (!st.open) return;
-  st.open = false; st.pinned = false; closeKeepMenu();
+  st.open = false; st.pinned = false;
   tween("f", vis.f, 0, 300, CLOSE, v => { vis.f = 1 * v; }, () => { setPage(st.tab, true); });
   syncUI();
 }
@@ -6341,79 +6822,60 @@ document.addEventListener("pointerdown", e => {
   if (!st.introDone) { skipIntro(); return; }
   /* a click anywhere else closes it; the page's own links and buttons (Download, copy) keep it as it is */
   if (st.open && !e.target.closest("#island, a, button")) closeIsland();
-  if (!e.target.closest("#keepDD, #keepMenu")) closeKeepMenu();
 });
 document.addEventListener("keydown", e => {
   if (!st.introDone) { skipIntro(); return; }
   if (e.key !== "Escape") return;
-  if ($("#keepMenu").classList.contains("show")) { closeKeepMenu(); $("#keepDD").focus(); return; }
   if (!st.open) return;
   const inside = island.contains(document.activeElement);
   closeIsland();
   if (inside) $(`.ear[data-tab="${st.tab}"]`, $("#stage")).focus();
 });
 
-/* --- System page: fan + keep awake drawers --- */
-function setDrawer(which) {
-  st.drawer = st.drawer === which ? null : which;
-  $("#dw-fan").classList.toggle("open", st.drawer === "fan");
-  $("#dw-keep").classList.toggle("open", st.drawer === "keep");
-  $("#btnFan").setAttribute("aria-expanded", String(st.drawer === "fan"));
-  $("#btnKeep").setAttribute("aria-expanded", String(st.drawer === "keep"));
-  if (st.drawer !== "keep") closeKeepMenu();
-  for (const [id, key] of [["dw-fan", "fan"], ["dw-keep", "keep"]]) {
-    const el = document.getElementById(id);
-    el.classList.remove("settled");
-    if (st.drawer === key) { if (REDUCE) el.classList.add("settled"); else setTimeout(() => { if (st.drawer === key) el.classList.add("settled"); }, 380); }
-  }
-  if (st.drawer === "fan") setSeg();
-  follow = performance.now() + 460;               /* the island follows the page's height while the drawer unfolds */
-  dirty = true;
-}
-/* The buttons sit in the open island's right ear, on every tab; one opens its panel on the System page. */
-function ctlClick(which) {
-  clearTimeout(openTimer); clearTimeout(closeTimer);
-  if (st.picker) return;
-  if (st.open && st.tab === "system") { setDrawer(which); return; }
-  openIsland("system", { pin: true });
-  if (st.drawer !== which) setDrawer(which);
-}
-$("#btnFan").addEventListener("click", () => ctlClick("fan"));
-$("#btnKeep").addEventListener("click", () => ctlClick("keep"));
+/* --- Fans and Keep awake: tabs of their own, reached from the ears that join the right ear when the island is open --- */
 for (const b of ctlEars) { b.addEventListener("pointerenter", () => clearTimeout(closeTimer)); b.addEventListener("pointerleave", hoverLeave); }
+const fanSegBtns = $$("#fanSeg button"), fanPresetBtns = $$("#fanPresets button");
 const setSeg = () => {
-  const btns = $$("#fanSeg button"), on = btns.find(b => b.dataset.mode === st.fan);
-  btns.forEach(b => b.setAttribute("aria-pressed", String(b === on)));
-  const pill = $("#fanPill");
-  if (on.offsetWidth) { pill.style.width = on.offsetWidth + "px"; pill.style.transform = `translateX(${on.offsetLeft - 2}px)`; }
-  $("#fanSlider").classList.toggle("show", st.fan === "manual");
-  $("#btnFan").querySelector("svg").style.fill = st.fan === "manual" ? "currentColor" : "none";
-  follow = performance.now() + 100; dirty = true;
+  fanSegBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === st.fan)));
+  fanPresetBtns.forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.pct === st.fanPct)));
+  $("#fanPresets").hidden = st.fan !== "manual";
+  $("#hfFan").toggleAttribute("data-manual", st.fan === "manual");
+  $("#btnFan").classList.toggle("accent", st.fan === "manual");
+  if (st.open && st.tab === "fans") fitHeight(true, 220);
 };
-$$("#fanSeg button").forEach(b => b.addEventListener("click", () => { st.fan = b.dataset.mode; setSeg(); fanTick(); }));
-$("#fanRange").addEventListener("input", e => { st.fanPct = +e.target.value; $("#fanPct").textContent = st.fanPct + "%"; fanTick(); });
-function closeKeepMenu() { $("#keepMenu").classList.remove("show"); $("#keepDD").setAttribute("aria-expanded", "false"); }
-$("#keepDD").addEventListener("click", () => {
-  const m = $("#keepMenu"), show = !m.classList.contains("show");
-  m.classList.toggle("show", show); $("#keepDD").setAttribute("aria-expanded", String(show));
-  if (show) (m.querySelector('[aria-selected="true"]') || m.firstElementChild).focus();
-});
-$("#keepMenu").addEventListener("click", e => {
-  const b = e.target.closest("[data-keep]"); if (!b) return;
-  const o = keepOptions[+b.dataset.keep];
-  $$("#keepMenu button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
-  $("#keepLabel").textContent = o[0];
-  st.keep = o[1]; st.keepEnd = o[1] > 0 ? performance.now() + o[1] * 1000 : 0;
-  $("#btnKeep").classList.toggle("accent", o[1] !== 0);
-  closeKeepMenu(); $("#keepDD").focus(); updateKeep();
-});
+fanSegBtns.forEach(b => b.addEventListener("click", () => { st.fan = b.dataset.mode; setSeg(); fanTick(); }));
+fanPresetBtns.forEach(b => b.addEventListener("click", () => { st.fanPct = +b.dataset.pct; setSeg(); fanTick(); }));
+
+const digitSvg = n => `<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><text x="8" y="10.9" text-anchor="middle">${n}</text></svg>`;
+const keepTiles = [["1 hour", 3600, digitSvg(1)], ["4 hours", 14400, digitSvg(4)], ["Until off", -1, ico("infinity")], ["Until a time…", -4, ico("alarm")], ["While charging", -2, ico("flash")], ["While an app is open", -3, ico("window")]];
+$("#hkTiles").innerHTML = keepTiles.map((o, i) => `<button class="hk-tile" type="button" data-keep="${i}" aria-pressed="false">${o[2]}<span>${o[0]}</span></button>`).join("");
+const keepBtns = $$("#hkTiles button");
+function setKeep(secs, total) {
+  st.keep = secs; st.keepTotal = total || 0;
+  st.keepEnd = secs > 0 ? performance.now() + secs * 1000 : 0;
+  $("#btnKeep").classList.toggle("accent", secs !== 0);
+  updateKeep();
+}
+keepBtns.forEach((b, i) => b.addEventListener("click", () => {
+  const o = keepTiles[i];
+  if (o[1] === -4) { const d = new Date(); d.setHours(18, 0, 0, 0); if (d <= Date.now()) d.setDate(d.getDate() + 1); const secs = Math.round((d - Date.now()) / 1000); setKeep(secs, secs); st.keepKind = i; }
+  else { setKeep(o[1], o[1]); st.keepKind = i; }
+}));
+$("#hkOff").addEventListener("click", () => { st.keepKind = -1; setKeep(0); });
 function updateKeep() {
-  const el = $("#keepStatus");
-  if (!st.keep) { el.textContent = ""; return; }
-  if (st.keep > 0) {
-    const s = Math.max(0, Math.round((st.keepEnd - performance.now()) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
-    el.textContent = `Turns off in ${h ? h + ":" : ""}${String(m).padStart(h ? 2 : 1, "0")}:${String(s % 60).padStart(2, "0")}`;
-  } else el.textContent = st.keep === -1 ? "Lid closed, Mac awake until you turn it off." : st.keep === -2 ? "Awake while the charger is connected." : "Awake while Mail is open.";
+  const on = st.keep !== 0, left = st.keep > 0 ? Math.max(0, (st.keepEnd - performance.now()) / 1000) : 0;
+  if (on && st.keep > 0 && left <= 0) { st.keepKind = -1; setKeep(0); return; }
+  const frac = !on ? 0 : st.keep > 0 && st.keepKind <= 1 ? clamp(left / st.keepTotal) : 1;
+  $("#hkArc").setAttribute("stroke-dasharray", `${(frac * 100).toFixed(1)} 100`);
+  $("#hkRing").toggleAttribute("data-on", on);
+  $("#hkHead").textContent = on ? "Lid closed, Mac awake" : "Lid open, Mac may sleep";
+  const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), sec = Math.floor(left % 60);
+  const ends = new Date(Date.now() + left * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const detail = !on ? "Choose how long below." : st.keep === -1 ? "Until you turn it off" : st.keep === -2 ? "While charging" : st.keep === -3 ? "While Safari is open" : `Turns off at ${ends}`;
+  const el = $("#keepStatus"); if (el.textContent !== detail) el.textContent = detail;
+  $("#hkCount").textContent = on && st.keep > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : "";
+  $("#hkOff").hidden = !on;
+  keepBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(on && i === st.keepKind)));
 }
 
 /* --- Stash page --- */
@@ -6789,14 +7251,28 @@ function slideSparks(now) {
     if (tx !== s.tx) { s.tx = tx; s.g.setAttribute("transform", `translate(${f2(tx)} 0)`); }
   }
 }
+const fanHist = Array.from({ length: 30 }, (_, i) => 48 + Math.sin(i * .5) * .5);
 function fanTick() {
-  const hot = live.cpu > .5, rpm = st.fan === "manual" ? Math.round(1300 + st.fanPct * 43) : (hot ? Math.round(1400 + live.cpu * 2600) : 0);
+  const warm = Math.max(live.tcpu, live.tgpu), hot = live.cpu > .75, warming = live.cpu > .5;
+  const frac = st.fan === "manual" ? st.fanPct / 100 : (live.cpu > .5 ? clamp((live.cpu - .45) / .5) : 0), rpm = frac ? Math.round(1300 + frac * 4900) : 0;
+  fanHist.push(warm); fanHist.shift();
+  $("#hfHero").dataset.heat = hot ? "1" : "0";
+  $("#hfArc").setAttribute("stroke-dasharray", `${(clamp((warm - 30) / 70) * 100).toFixed(1)} 100`);
+  $("#hfTemp").textContent = Math.round(warm) + "°";
+  $("#fanCause").textContent = hot ? "Working hard" : warming ? "Warming up" : "Running cool";
+  $("#fanDetail").textContent = hot ? "Heavy work is warming the Mac." : warming ? "Processor work is warming the Mac." : "Nothing is working hard.";
+  const rate = (fanHist[29] - fanHist[23]) / 6 * 60 / 8;
+  $("#fanTrend").textContent = `${rate > .3 ? "↗" : rate < -.3 ? "↘" : "→"} ${Math.min(Math.abs(rate), 9.9).toFixed(1)}°/min`;
+  $("#fanWarm").textContent = `${live.tgpu > live.tcpu ? "GPU" : "CPU"} is the warmest`;
+  $("#fanWarn").hidden = !hot;
   $("#fanRpm").textContent = rpm ? `${rpm.toLocaleString("en-US")} rpm` : "Stopped";
-  const cause = live.cpu > .75 ? "Heavy work" : live.cpu > .5 ? "Processor work" : live.cpu > .25 ? "Normal" : "Cool";
-  $("#fanCause").textContent = cause;
-  $("#fanDot").style.background = live.cpu > .75 ? "var(--high)" : live.cpu > .5 ? "var(--mid)" : "var(--charge)";
-  $("#fanTrend").textContent = `${live.cpu > .4 ? "↗" : "↘"} ${(Math.abs(live.cpu - .4) * 1.4).toFixed(1)}°/min`;
-  $("#srcCpu").classList.toggle("hot", live.cpu >= live.gpu); $("#srcGpu").classList.toggle("hot", live.gpu > live.cpu);
+  $("#hfBar").style.setProperty("--f", frac.toFixed(2));
+  const spin = $("#hfSpin"); spin.classList.toggle("still", !rpm); spin.style.setProperty("--spin", (2.2 - 1.8 * frac).toFixed(2) + "s");
+  $("#srcCpu").classList.toggle("hot", live.tcpu >= live.tgpu); $("#srcGpu").classList.toggle("hot", live.tgpu > live.tcpu);
+  const pts = fanHist.map((v, i) => `${(i * 100 / 29).toFixed(1)},${(27 - clamp((v - 30) / 70) * 24).toFixed(1)}`);
+  $("#hfLine").setAttribute("points", pts.join(" ")); $("#hfArea").setAttribute("points", `${pts.join(" ")} 100,30 0,30`);
+  $("#hfRange").textContent = `${Math.round(Math.min(...fanHist))}° – ${Math.round(Math.max(...fanHist))}°`;
+  $("#pg-fans").style.setProperty("--gc", hot ? "var(--high)" : "#e6e6eb");
 }
 
 /* --- the copy buttons and small things --- */

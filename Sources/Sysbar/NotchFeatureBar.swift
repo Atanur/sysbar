@@ -219,7 +219,10 @@ struct NotchItemView: View {
 
     private var itemButton: some View {
         let isActive = model.active == section
-        return Button { model.onSelect(section) } label: { label(isActive: isActive) }
+        return Button { model.onSelect(section) } label: {
+            label.opacity(model.active != nil && !isActive ? Self.unselectedOpacity : 1)
+        }
+            .animation(.easeOut(duration: 0.15), value: model.active)
             .buttonStyle(PressScaleButtonStyle(scale: 0.9))
             .help([title, value].filter { !$0.isEmpty }.joined(separator: " · "))
             .accessibilityLabel(title)
@@ -233,6 +236,7 @@ struct NotchItemView: View {
         return Button { model.onStatus(status) } label: {
             statusGlyph(status)
                 .scaleEffect(style.scale)
+                .opacity(status.item.kind == .launcher && model.active != nil ? Self.unselectedOpacity : 1)
                 .frame(width: side, height: side)
                 .contentShape(Circle())
         }
@@ -263,9 +267,11 @@ struct NotchItemView: View {
 
     private var value: String { style.item == .system ? style.summary : feature?.value ?? "" }
 
+    /// The open island marks its tab by fading the other items, not with a backdrop.
+    static let unselectedOpacity = 0.4
+
     @ViewBuilder
-    private func label(isActive: Bool) -> some View {
-        let fill = Color.white.opacity(isActive ? 0.22 : 0)
+    private var label: some View {
         if style.item == .system, let image = style.readouts {
             // The capsule reaches past the bars into the gap beside them.
             Image(nsImage: image)
@@ -275,17 +281,14 @@ struct NotchItemView: View {
                 .foregroundStyle(.primary)
                 .padding(.horizontal, NotchGeometry.highlightPadding)
                 .frame(height: max(side, image.size.height * style.scale))
-                .background(Capsule().fill(fill))
                 .contentShape(Capsule())
         } else if style.item == .timer, case .timer(let count)? = feature?.kind, count > 0, let timers = model.timers {
             TimerRingsView(timers: timers, side: side, monochrome: style.monochrome)
                 .frame(width: TimerRings.width(count: count, side: side), height: side)
-                .background(Capsule().fill(fill))
                 .contentShape(Capsule())
         } else {
             icon
                 .frame(width: side, height: side)
-                .background(Circle().fill(fill))
                 .contentShape(Circle())
         }
     }

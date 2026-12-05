@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.12.1 — 2026-12-05
+
+- The open island marks its tab by fading the other items beside the notch, instead of a grey backdrop behind the selected one. The Switcher, Command Bar and Arrange buttons fade with them; a recording's glyph keeps its colours.
+
 ## 0.12.0 — 2026-12-05
 
 - **Fans** and **Keep awake** are tabs of their own now, in the menu bar's panel and under the notch. Fans shows the warmest part on a gauge with what is warming the Mac and why, each part's temperature, a graph of the last minutes, and every fan turning at its own pace, with Quiet, Balanced and Full steps when you set them by hand. Keep awake shows how long is left on a ring, with a tile for each way to keep the Mac awake.
