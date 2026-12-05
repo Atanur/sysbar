@@ -389,6 +389,12 @@ final class CommandBarController {
             return mode.handle(event)
         }
         let chord = CommandMode.chord(event)
+        // The quick keys work only while the bar is open: its own modifiers with 1 to 5.
+        let quickModifiers = NSEvent.ModifierFlags(rawValue: (preferences.commandBarShortcut ?? .optionSpace).modifiers)
+        if chord == quickModifiers, let slot = ShelfHotKeys.digitKeyCodes.firstIndex(of: event.keyCode) {
+            openSlot(slot)
+            return true
+        }
         if let actions = model.actions {
             switch event.keyCode {
             case 53: toggleActions()

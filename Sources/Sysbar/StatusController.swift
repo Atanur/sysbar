@@ -518,14 +518,6 @@ final class StatusController: NSObject, NSPopoverDelegate {
         shortcuts[ShelfHotKeys.dictation] = dictation.hotKey
         if preferences.commandBarEnabled {
             shortcuts[ShelfHotKeys.commandBar] = preferences.commandBarShortcut
-            // The quick keys hold the bar's own modifiers, so they are none while it has no shortcut.
-            if let modifiers = preferences.commandBarShortcut?.modifiers {
-                for (slot, path) in preferences.commandBarAppSlots.enumerated() where !path.isEmpty {
-                    shortcuts[ShelfHotKeys.commandBarSlotBase + UInt32(slot)] = KeyShortcut(
-                        keyCode: ShelfHotKeys.digitKeyCodes[slot], modifiers: modifiers, key: "\(slot + 1)"
-                    )
-                }
-            }
         } else if commandBarMade {
             commandBar.close()
         }
@@ -540,11 +532,6 @@ final class StatusController: NSObject, NSPopoverDelegate {
     private func shortcutPressed(_ id: UInt32) {
         if let placement = ShelfHotKeys.placement(for: id) {
             return arranger.perform(placement, gap: CGFloat(preferences.arrangeGap))
-        }
-        let slots = ShelfHotKeys.commandBarSlotBase..<ShelfHotKeys.commandBarSlotBase + UInt32(Preferences.appSlotCount)
-        if slots.contains(id) {
-            commandBarMade = true
-            return commandBar.openSlot(Int(id - ShelfHotKeys.commandBarSlotBase))
         }
         switch id {
         case ShelfHotKeys.newShelf: shelf.createStash(startRenaming: true, reveal: true)

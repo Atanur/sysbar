@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.12.2 — 2026-12-05
+
+- The Command Bar's quick keys (its modifiers with 1 to 5) now open their apps only while the bar is open. Before, they were global and opened those apps from anywhere, taking ⌘1 and friends from every other app.
+
 ## 0.12.1 — 2026-12-05
 
 - The open island marks its tab by fading the other items beside the notch, instead of a grey backdrop behind the selected one. The Switcher, Command Bar and Arrange buttons fade with them; a recording's glyph keeps its colours.
