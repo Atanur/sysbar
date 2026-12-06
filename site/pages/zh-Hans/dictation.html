@@ -1,0 +1,97 @@
+<!--
+title: Mac 听写：用 Whisper 在本机完成 — Sysbar
+description: 免费开源的 Mac 听写。按住 fn⇧ 说话，文字就会输入到你所在的位置。Whisper 模型在 Mac 上运行，你说的内容不会离开它。
+path: /zh-hans/dictation/
+crumb: 听写
+card: 按住 fn⇧ 说话：Whisper 在 Mac 上把它转成文字，并输入到你所在的位置。
+lang: zh-Hans
+translation-of: /dictation/
+order: 29
+-->
+  <header class="hero">
+    <p class="eyebrow">听写</p>
+    <h1>按住两个键说话，文字就会输入到你所在的位置。</h1>
+    <p class="lead">听写用在 Mac 上运行的 Whisper 语音模型，把你说的话转成文字，并输入到你所在的文本框中。你说的任何内容都不会离开这台 Mac。它免费开源，在你开启之前处于关闭状态。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>工作方式</h2>
+      <ul>
+        <li>按住 <kbd>fn</kbd><kbd>⇧</kbd> 说话。聆听期间，刘海旁会出现一个红色麦克风，它的光晕随你的声音变化；</li>
+        <li>松开。模型记录你所说内容的期间会显示一条波形，通常只需一两秒；</li>
+        <li>文字会输入到你所在的文本框中。如果前面没有文本框，文字会留在剪贴板里供你粘贴。剪贴板里原来的内容会被放回去，而且听写的内容不会进入剪贴板历史记录。</li>
+      </ul>
+      <p>当 Sysbar 位于菜单栏而不是刘海周围时，麦克风会显示在菜单栏中。</p>
+    </section>
+
+    <section>
+      <h2>选择模型</h2>
+      <p>“设置 › 扩展 › 听写”列出了六个 Whisper 模型。每个模型都按你所说的语言标出准确度和速度，并给出它在标准测试（FLEURS）中出错的单词比例。<strong>按语言的错误率</strong>可在 29 种语言中对它们进行比较。</p>
+      <ul>
+        <li><strong>Whisper Base</strong>，82 MB：体积很小、速度很快，最适合英语；</li>
+        <li><strong>Whisper Small</strong>，264 MB：又快又小，错误更多；</li>
+        <li><strong>Whisper Medium</strong>，823 MB：比 Small 更准确，比 Turbo 略快；</li>
+        <li><strong>Whisper Large v3 Turbo (compact)</strong>，574 MB：下载更小的 Turbo，准确度几乎相同；</li>
+        <li><strong>Whisper Large v3 Turbo</strong>，874 MB：准确度和速度的最佳平衡，也是推荐的模型；</li>
+        <li><strong>Whisper Large v3</strong>，1.08 GB：最准确，也最慢。</li>
+      </ul>
+      <p>模型只需下载一次，会用校验和进行核对，并保存在这台 Mac 上。它在你开始说话时加载，闲置几分钟后释放，所以你不听写时它不占用内存。</p>
+    </section>
+
+    <section>
+      <h2>语言</h2>
+      <p>选择你说的语言，或者让模型自己判断。选择语言更快也更准确。这些模型大约认识一百种语言；评分涵盖其中 29 种。</p>
+    </section>
+
+    <section>
+      <h2>样式</h2>
+      <p>为你听写的所有内容选一种样式。词语保持你说的样子，只有大小写和标点会改变：</p>
+      <ul>
+        <li><strong>书面</strong>，用于邮件和文档：大小写和完整的标点；</li>
+        <li><strong>消息</strong>，用于工作消息：有大小写，结尾没有句号；</li>
+        <li><strong>聊天</strong>，用于和朋友快速聊天：没有大写，也没有句号；</li>
+        <li><strong>欢快</strong>，想让语气轻快时：结尾加一个感叹号。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>你的词语和修正</h2>
+      <p>添加你常用的名称和术语，比如人名、产品或地点，模型会被告知预期会出现它们，从而更可能按你的写法书写。对于仍然写错的词语，添加一条修正：每当它写出“sis bar”，就改成“Sysbar”。修正按整个单词匹配，不区分大小写。</p>
+    </section>
+
+    <section>
+      <h2>录音时的其他声音</h2>
+      <p>你说话时，Mac 的声音会被调低，这样音乐不会盖过你的声音，麦克风也不会听到扬声器。你松开按键或按 <kbd>Esc</kbd> 后声音会恢复。你也可以选择改为静音，或者保持不变。</p>
+    </section>
+
+    <section>
+      <h2>你自己的快捷键</h2>
+      <p>录制另一个快捷键：单独按住 <kbd>fn</kbd> <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>⌘</kbd> 中的两个或更多，或者带修饰键的一个键，比如 <kbd>⌥</kbd><kbd>空格</kbd>。选择<strong>按住</strong>，则在按住按键期间录音；选择<strong>按下</strong>，则按一下开始、再按一下停止。</p>
+      <p><kbd>Esc</kbd> 会放弃这段录音。用 <kbd>fn</kbd><kbd>⇧</kbd> 加方向键来选择文本，绝不会开始录音。</p>
+    </section>
+
+    <section>
+      <h2>无声就保持无声</h2>
+      <p>众所周知，语音模型在什么都听不到时会编造出一句话。对于没有说话的录音，听写不会输入任何内容：它会检查录音的响度，并由一个小型人声检测器剔除没人说话的部分。</p>
+    </section>
+
+    <section>
+      <h2>权限和隐私</h2>
+      <p>听写需要麦克风权限来听你说话，需要辅助功能权限来向其他 App 输入文字。没有辅助功能权限时，文字会留在剪贴板里。录音只在转写期间保留在内存中，绝不会被保存或发送到任何地方。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>Mac 上有免费的离线听写吗？</summary>
+        <div><p>有。听写是 Sysbar 的一部分，Sysbar 以 MIT 许可证免费开源。语音模型在 Mac 上运行，所以模型下载好之后，不联网也能使用。它需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。</p></div></details>
+      <details class="q"><summary>不用命令行，能在 Mac 上使用 Whisper 吗？</summary>
+        <div><p>可以。在设置中开启听写，一键下载一个模型，然后按住 <kbd>fn</kbd><kbd>⇧</kbd> 就能在任何 App 中说话输入。</p></div></details>
+      <details class="q"><summary>我的语言应该选哪个模型？</summary>
+        <div><p>大多数人选 Large v3 Turbo。在设置中打开<strong>按语言的错误率</strong>，可以在你的语言里比较这六个模型：Base 和 Small 快得多，但错误更多；Large v3 稍微更准确，但更慢。</p></div></details>
+      <details class="q"><summary>每个 App 里都能用吗？</summary>
+        <div><p>它能输入到任何前面有文本框的 App。如果没有聚焦的文本框，文字会留在剪贴板里供你粘贴。</p></div></details>
+      <details class="q"><summary>我说的内容会被发送到别处吗？</summary>
+        <div><p>不会。音频和文字都留在这台 Mac 上。Sysbar 下载的只有你选择的模型和每天一次的更新检查。</p></div></details>
+    </section>
+  </div>

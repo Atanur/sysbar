@@ -1,0 +1,73 @@
+<!--
+title: 用键盘移动和调整 Mac 窗口 — 窗口管理 — Sysbar
+description: 免费开源的 Mac 窗口管理。用键盘把窗口排成二分之一、三分之一、四分之一、最大化，或移到另一个显示器。需要辅助功能权限。
+path: /zh-hans/arrange-windows/
+crumb: 排列
+card: 二分之一、三分之一、四分之一和显示器：用键盘移动最前面的窗口并调整大小。
+lang: zh-Hans
+translation-of: /arrange-windows/
+order: 28
+-->
+  <header class="hero">
+    <p class="eyebrow">排列</p>
+    <h1>用键盘移动最前面的窗口并调整大小。</h1>
+    <p class="lead">排列用一个快捷键就能把最前面的窗口放成二分之一、三分之一、四分之一或整个屏幕，还能把它送到另一个显示器。它免费开源，在你开启之前处于关闭状态。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>默认按键</h2>
+      <p>按住 <kbd>⌃</kbd><kbd>⌥</kbd> 再按：</p>
+      <ul>
+        <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> 对应<strong>二分之一</strong>。再按一次同一个方向，会变成三分之二，然后是三分之一；</li>
+        <li><kbd>U</kbd> <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> 对应<strong>四分之一</strong>：左上、右上、左下、右下；</li>
+        <li><kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> 对应<strong>三分之一</strong>：第一、居中、最后。在竖屏上，三分之一是从上到下排列；</li>
+        <li><kbd>E</kbd> <kbd>T</kbd> 对应<strong>三分之二</strong>；</li>
+        <li><kbd>↩</kbd> 用于<strong>最大化</strong>；</li>
+        <li><kbd>C</kbd> 用于让窗口<strong>居中</strong>，大小保持不变；</li>
+        <li><kbd>⌫</kbd> 用于<strong>还原</strong>到它首次被排列之前的位置。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>其他显示器</h2>
+      <p>加上 <kbd>⌘</kbd> 再按 <kbd>←</kbd> 或 <kbd>→</kbd>，也就是 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>←</kbd> 和 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>→</kbd>，可以把窗口送到上一个或下一个显示器。它会保持位置和占屏幕的比例：左半部分仍然是左半部分。</p>
+    </section>
+
+    <section>
+      <h2>间距、所有窗口和布局</h2>
+      <p>在“设置 › 扩展 › 排列”中设置<strong>间距</strong>，最大 40 点，二分之一、四分之一、三分之一和最大化就会与屏幕边缘以及并排的窗口之间保留这么多空隙。</p>
+      <p>四个快捷键可以一次排好前面窗口所在屏幕上的<strong>所有窗口</strong>：<kbd>⌃</kbd><kbd>⌥</kbd><kbd>A</kbd> 平铺成网格，<kbd>V</kbd> 分栏，<kbd>H</kbd> 分行，<kbd>Y</kbd> 层叠，最前面的窗口排在第一位。</p>
+      <p><kbd>⌃</kbd><kbd>⌥</kbd><kbd>S</kbd> <strong>保存</strong>每个窗口的位置，<kbd>⌃</kbd><kbd>⌥</kbd><kbd>L</kbd> 把它们放回去，每一组显示器对应一个布局。再次连接同样的显示器时，排列也可以自动把它们放回去。</p>
+    </section>
+
+    <section>
+      <h2>你自己的按键</h2>
+      <p>在“设置 › 扩展 › 排列”中，你可以从 <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>⌘</kbd> 中录制自己的两个或三个键，来更改需要按住的按键。显示器快捷键会多加一个键：<kbd>⌘</kbd>，如果已经按住了 <kbd>⌘</kbd>，则是 <kbd>⇧</kbd>。每个单独的快捷键也都可以重新录制。</p>
+      <p>每一组（二分之一、四分之一、三分之一、大小和位置、显示器）都可以关闭，这样它们的按键就可以留给其他 App。</p>
+    </section>
+
+    <section>
+      <h2>它不会碰什么</h2>
+      <p>排列没有拖到边缘贴靠的功能，因为 macOS 自带这个功能。全屏窗口不会被改动。</p>
+    </section>
+
+    <section>
+      <h2>权限</h2>
+      <p>排列需要辅助功能权限，用来移动其他 App 的窗口并调整它们的大小。任何内容都不会离开这台 Mac。在“设置 › 扩展 › 排列”中开启。首次运行的欢迎界面也提供这个选项，并可选择按键。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>在 Mac 上如何把窗口贴靠到半个屏幕？</summary>
+        <div><p>开启排列，然后按住 <kbd>⌃</kbd><kbd>⌥</kbd> 再按方向键。<kbd>←</kbd> 是左半部分，<kbd>→</kbd> 是右半部分，<kbd>↑</kbd> 是上半部分，<kbd>↓</kbd> 是下半部分。再按一次同一个方向键会变成三分之二，然后是三分之一。</p></div></details>
+      <details class="q"><summary>Mac 上有免费的窗口管理工具吗？</summary>
+        <div><p>有。排列是 Sysbar 的一部分，Sysbar 以 MIT 许可证免费开源。它需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac，在你于“设置 › 扩展 › 排列”中开启之前处于关闭状态。</p></div></details>
+      <details class="q"><summary>如何把窗口移到另一个显示器？</summary>
+        <div><p>按住 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd> 再按 <kbd>←</kbd> 或 <kbd>→</kbd>。窗口会移到上一个或下一个显示器，并保持位置和占屏幕的比例。</p></div></details>
+      <details class="q"><summary>可以更改快捷键，或避免它们与其他 App 冲突吗？</summary>
+        <div><p>可以。你可以录制自己的按住按键，重新录制任何一个快捷键，或者关闭整组快捷键，让它们的按键留给其他 App。</p></div></details>
+      <details class="q"><summary>可以撤销排列吗？</summary>
+        <div><p>按 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌫</kbd>，窗口会回到它首次被排列之前的位置。</p></div></details>
+    </section>
+  </div>

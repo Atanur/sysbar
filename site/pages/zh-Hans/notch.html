@@ -1,9 +1,9 @@
 <!--
-title: MacBook 刘海上的系统监视器 — Sysbar
-description: 让 MacBook 刘海派上用场：Sysbar 在刘海两侧显示读数和工具图标，并从刘海下方展开面板。免费开源，支持 macOS 14 及更高版本。
+title: MacBook 刘海应用：把日常工具放到刘海周围 — Sysbar
+description: 免费的 MacBook 刘海应用：窗口切换器、启动器、听写、剪贴板、计时器和系统监视器排在刘海两侧，并从刘海下方展开。
 path: /zh-hans/notch/
 crumb: 刘海周围
-card: 读数和图标排在刘海两侧，面板从刘海下方展开。
+card: 工具图标排在刘海两侧，面板从刘海下方展开。
 lang: zh-Hans
 translation-of: /notch/
 order: 6
@@ -11,10 +11,23 @@ order: 6
   <header class="hero">
     <p class="eyebrow">刘海周围</p>
     <h1>让 MacBook 的刘海派上用场。</h1>
-    <p class="lead">Sysbar 可以离开菜单栏，住到屏幕顶端。读数和工具图标排在刘海两侧的两只“耳朵”里，把指针停在上面或点按时，面板会从刘海下方展开。在没有刘海的显示器上，一个小胶囊起同样的作用。</p>
+    <p class="lead">Sysbar 把 MacBook 刘海周围的空间，变成你每天使用的工具的家。它们的图标和读数排在刘海两侧的两只“耳朵”里，把指针停在上面或点按时，面板会从刘海下方展开。在没有刘海的显示器上，一个小胶囊起同样的作用。</p>
   </header>
 
   <div class="body">
+    <section>
+      <h2>刘海周围有什么</h2>
+      <p>默认只开启系统监视器。其余的可以在首次运行的欢迎界面或“设置 › 扩展”中开启，每个工具都会在刘海旁获得一个位置：</p>
+      <ul>
+        <li><a href="/zh-hans/window-switcher/">切换器</a>：按住 <kbd>⌘</kbd> 再按 <kbd>Tab</kbd>，每个窗口都从刘海落下；</li>
+        <li><a href="/zh-hans/command-bar/">命令栏</a>：按 <kbd>⌘空格</kbd> 查找应用、文件，做计算、换算单位和货币、翻译；</li>
+        <li><a href="/zh-hans/arrange-windows/">排列</a>：用键盘移动最前面的窗口并调整大小；</li>
+        <li><a href="/zh-hans/dictation/">听写</a>和<a href="/meetings/">会议</a>：语音由 Whisper 在你的 Mac 上转成文字；</li>
+        <li><a href="/clipboard-history/">剪贴板历史记录</a>、存放文件和文本的<a href="/stash/">暂存箱</a>，以及<a href="/timers/">计时器</a>；</li>
+        <li><a href="/zh-hans/keep-awake/">保持唤醒</a>、<a href="/zh-hans/fan-control/">温度与风扇</a>，以及<a href="/zh-hans/system-monitor/">系统监视器</a>本身。</li>
+      </ul>
+    </section>
+
     <section>
       <h2>两只耳朵和一个面板</h2>
       <p>屏幕顶端的条带默认是黑色，是刘海的延伸，所以刘海、耳朵和展开的面板看起来像一个整体。在默认布局中：</p>
@@ -23,7 +36,7 @@ order: 6
         <li><strong>右耳</strong>为你开启的每个扩展放一个图标，比如暂存箱、剪贴板和计时器；</li>
         <li>温度异常期间，右耳最前面会出现一个<strong>发热警告图标</strong>；保持唤醒开启期间，则出现一个<strong>保持唤醒图标</strong>。</li>
       </ul>
-      <p>条带从不移动。里面的项目就是标签页：读数打开“系统”，图标打开各扩展的标签页。运行中的<a href="/timers/">计时器</a>会在岛上显示为圆环，<a href="/window-switcher/">窗口切换器</a>则从刘海处落下它的面板。</p>
+      <p>条带从不移动。里面的项目就是标签页：读数打开“系统”，图标打开各扩展的标签页。运行中的<a href="/timers/">计时器</a>会在岛上显示为圆环，<a href="/zh-hans/window-switcher/">窗口切换器</a>则从刘海处落下它的面板。</p>
     </section>
 
     <section>
@@ -65,9 +78,9 @@ order: 6
     <section class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">常见问题</h2>
       <details class="q"><summary>Mac 上有灵动岛吗？</summary>
-        <div><p>Sysbar 让 Mac 的刘海承担了类似的作用。读数和工具图标排在刘海两侧的两只耳朵里，把指针停在上面或点按时，面板会从刘海下方展开。它是一款带有几个小工具的系统监视器，免费开源，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。</p></div></details>
+        <div><p>Sysbar 让 Mac 的刘海承担了类似的作用。读数和工具图标排在刘海两侧的两只耳朵里，把指针停在上面或点按时，面板会从刘海下方展开。它把窗口切换器、启动器、听写、剪贴板历史记录、计时器和系统监视器等日常工具带到刘海旁，免费开源，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。</p></div></details>
       <details class="q"><summary>MacBook 刘海旁边可以放什么？</summary>
-        <div><p>一侧放你的系统读数（CPU、GPU、内存、功耗、磁盘、网络和电池），另一侧为你开启的每个工具放一个图标，比如风扇、保持唤醒、暂存箱、剪贴板和计时器。哪些放进哪只耳朵、什么顺序、何时显示，以及能放下几个读数，都由你决定。</p></div></details>
+        <div><p>一侧放你的系统读数（CPU、GPU、内存、功耗、磁盘、网络和电池），另一侧为你开启的每个工具放一个图标，比如切换器、命令栏、听写、剪贴板、暂存箱和计时器。哪些放进哪只耳朵、什么顺序、何时显示，以及能放下几个读数，都由你决定。</p></div></details>
       <details class="q"><summary>能在外接显示器或没有刘海的 Mac 上使用吗？</summary>
         <div><p>可以。在没有刘海的地方，Sysbar 会在菜单栏中间显示一个玻璃质感的小胶囊，以同样的方式展开成卡片。开启“所有显示器”设置后，每个显示器都有自己的岛。</p></div></details>
       <details class="q"><summary>刘海应用会妨碍全屏视频吗？</summary>

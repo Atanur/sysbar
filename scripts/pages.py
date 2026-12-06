@@ -3,7 +3,7 @@
 
   scripts/pages.py            writes docs/<path>/index.html for every page in site/pages, docs/changelog/index.html
                               from CHANGELOG.md, docs/sitemap.xml (with each page's last commit
-                              day) and docs/llms-full.txt (llms.txt plus every English guide as text), and in docs/index.html the guide links of its
+                              day) and docs/llms-full.txt (llms.txt plus every English guide as text), docs/404.html, and in docs/index.html the guide links of its
                               footer, its hreflang links and its language list (each between start and end comments)
 
 A page in site/pages is an HTML fragment (what goes inside <main>, after the breadcrumb) with a header comment:
@@ -198,6 +198,18 @@ def llms_full(pages):
     return "\n\n---\n\n".join(parts) + "\n"
 
 
+def not_found_page():
+    """docs/404.html, which Cloudflare serves for any address that isn't on the site."""
+    content = (
+        '  <header class="hero">\n    <p class="eyebrow">Not found</p>\n    <h1>This page isn\'t here.</h1>\n'
+        '    <p class="lead">The address may have changed or never existed. Start from the <a href="/">home page</a>, '
+        'or pick one of the guides below.</p>\n  </header>\n'
+    )
+    return {"title": "Page not found — Sysbar", "lang": "en", "order": 1001, "guide": "no",
+            "description": "This page isn't on the Sysbar website. Start from the home page or one of the guides.",
+            "path": "/404/", "crumb": "Not found", "card": "", "content": content}
+
+
 def fill_landing(parts):
     """Writes each part of the hand-made landing page between its <!-- name:start --> and <!-- name:end --> comments."""
     home = DOCS / "index.html"
@@ -246,6 +258,9 @@ def main():
         target = DOCS / page["path"].strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(template, page, pages, strings, css_version, related=page.get("guide", "yes") != "no"), encoding="utf-8")
+    missing = not_found_page()
+    (DOCS / "404.html").write_text(render(template, missing, pages, strings, css_version).replace(
+        '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', '<meta name="robots" content="noindex">').replace(f'<link rel="canonical" href="{BASE}/404/">\n', ""), encoding="utf-8")
     ordered = ["/"] + [p["path"] for p in sorted(built, key=lambda p: (p["lang"] != "en", p["order"], p["path"]))]
     sources = {"/": DOCS / "index.html", "/changelog/": ROOT / "CHANGELOG.md"}
     sources.update({p["path"]: p["source"] for p in pages})

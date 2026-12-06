@@ -1,0 +1,79 @@
+<!--
+title: Mac 启动器：应用、文件、翻译、汇率 — Sysbar
+description: 免费开源的 Mac 启动器。按 ⌘空格 打开应用和文件、做计算、换算单位和货币、翻译文本、搜索网页，都从刘海下方发起。
+path: /zh-hans/command-bar/
+crumb: 命令栏
+card: 按 ⌘空格 即可查找应用、文件，做计算、换算单位和货币、翻译，都在刘海下方。
+lang: zh-Hans
+translation-of: /command-bar/
+order: 31
+-->
+  <header class="hero">
+    <p class="eyebrow">命令栏</p>
+    <h1>按 ⌘空格，输入几个字母，事情就办好了。</h1>
+    <p class="lead">一个搜索栏从刘海下方落下，可以打开应用和文件，运行 Sysbar 的操作和 Mac 自己的命令，做计算，换算单位和货币，告诉你世界各地的时间，翻译文本，并搜索网页。它会学习你的使用习惯，让合适的结果排在最前面。免费开源，在你开启之前处于关闭状态。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>找到任何东西</h2>
+      <ul>
+        <li><strong>应用</strong>：输入名称的几个字母或首字母，比如用“vsc”找 Visual Studio Code；</li>
+        <li><strong>文件</strong>：通过聚焦按名称查找，会排除构建文件夹和依赖项；⌘Return 在访达中显示；</li>
+        <li><strong>Sysbar 的操作</strong>：开始一轮专注或倒计时（“10m”），让 Mac 保持唤醒，摆放最前面的窗口，打开剪贴板历史记录或新建一个暂存箱，以及每一个“设置”页面；</li>
+        <li><strong>Mac 的命令</strong>：锁定屏幕、睡眠、关闭显示器、深色模式、静音、清倒废纸篓、重新启动、关机和退出登录。无法撤销的命令会要求你再按一次 Return。</li>
+      </ul>
+      <p>结果按标题分组：结果、应用程序、命令、文件和网页。</p>
+    </section>
+
+    <section>
+      <h2>输入即得答案</h2>
+      <ul>
+        <li>计算：<code>12*7+3</code>；按 Return 拷贝结果；</li>
+        <li>单位：<code>10 km to mi</code>、<code>100 c in f</code>、<code>5 kg lb</code>；</li>
+        <li>货币：<code>100 usd to try</code>，使用欧洲中央银行的最新汇率；</li>
+        <li>某个城市的时间：<code>time in tokyo</code>；</li>
+        <li>网页：<code>g swift</code> 用 Google，<code>yt</code> 用 YouTube，<code>w</code> 用维基百科，<code>gh</code> 用 GitHub，还可以用你自己的关键词；</li>
+        <li>表情符号：<code>:heart</code> 会输入到光标所在的位置。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>翻译、货币、进程和端口</h2>
+      <p>有些事需要不止一行，所以它们直接在栏内展开。<strong>翻译</strong>并排显示原文和译文，并自动识别语言；按 Return 拷贝译文，按 ⌘Return 输入到你原来所在的位置。<strong>货币</strong>在两种货币之间换算，并显示它们的旗帜和汇率。<strong>退出进程</strong>和<strong>正在监听的端口</strong>会列出正在运行的内容以及占用端口的进程，比如 <code>port 3000</code>，再按一次 Return 即可退出它。按 Escape 回到搜索。</p>
+    </section>
+
+    <section>
+      <h2>它会学习你的使用习惯</h2>
+      <p>你运行得最多、最近运行的命令排在最前面。你在输入相同字母后选择的结果，下次会排在最前面，所以对于用“c”打开 Chrome 的人，“c”就能找到 Chrome。应用的排名也会随 macOS 看到它们被打开的次数而上升，所以从第一天起就管用。这些计数保存在这台 Mac 上，你可以在设置中清除。</p>
+    </section>
+
+    <section>
+      <h2>快捷键、别名和片段</h2>
+      <ul>
+        <li>最多可以把五个应用设为快捷键：⌥1 到 ⌥5 可从任何地方打开它们，它们的图标连同编号排在搜索框旁边；</li>
+        <li>在某一行上按 ⌘K 会打开它的操作：在访达中显示、拷贝路径、指定一个快捷键（已被其他应用占用的位置会显示该应用的名称）或设定别名；</li>
+        <li>别名是一个能立即运行某个命令的词；</li>
+        <li>片段是你保存的文本，会输入到光标所在的位置，其中的 <code>{date}</code>、<code>{time}</code> 和 <code>{clipboard}</code> 会被自动填入。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>隐私</h2>
+      <p>每个部分都可以在“设置 › 扩展 › 命令栏”中单独开启或关闭。只有把文本发送给 Google 翻译的“翻译”，以及向 frankfurter.dev 请求汇率的“货币”会使用网络，而且只在你使用它们的时候。锁定和深色模式不需要权限；把片段或表情符号输入到你所在的位置会用到辅助功能权限，清倒废纸篓或重新启动时，会请求 macOS 一次，允许 Sysbar 控制访达或系统。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>它是打开应用的免费聚焦替代品吗？</summary>
+        <div><p>是的。按 ⌘空格 并输入：应用、文件、Sysbar 的操作和 Mac 的命令会在你输入时找到，你打开得最多的排在最前面。命令栏开启期间，它会从聚焦手中接过 ⌘空格，关闭后再还回去；在设置中选另一个快捷键，聚焦就不受影响。</p></div></details>
+      <details class="q"><summary>它怎么决定什么排在最前面？</summary>
+        <div><p>它会统计你运行每个命令的频率和最近程度，并记住你在输入相同字母后选了什么，所以“c”会带你到用“c”打开的那个应用。应用的排名也会随 macOS 看到它们被打开的次数而上升。</p></div></details>
+      <details class="q"><summary>有内容会离开我的 Mac 吗？</summary>
+        <div><p>只有在你使用“翻译”（把文本发送给 Google 翻译）或“货币”（向 frankfurter.dev 请求欧洲中央银行的汇率）时才会。其他一切都留在这台 Mac 上，包括你最常用的内容。</p></div></details>
+      <details class="q"><summary>不用输入就能打开我最喜欢的应用吗？</summary>
+        <div><p>可以。最多可以把五个应用设为快捷键：⌥1 到 ⌥5 可从任何地方打开它们。它们的图标也排在搜索框旁边。</p></div></details>
+      <details class="q"><summary>可以添加我自己的扩展吗？</summary>
+        <div><p>不支持第三方扩展。每个部分都内置在 Sysbar 中，可以在“设置 › 扩展 › 命令栏”中单独开启或关闭。</p></div></details>
+    </section>
+  </div>

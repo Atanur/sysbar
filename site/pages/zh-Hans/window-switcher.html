@@ -1,0 +1,66 @@
+<!--
+title: 显示所有窗口的 Mac 窗口切换器 — Sysbar
+description: 刘海下方的免费开源 Mac 窗口切换器。按住 ⌘ 再按 Tab，即可看到每个桌面上的所有窗口并切换。只需要辅助功能权限。
+path: /zh-hans/window-switcher/
+crumb: 切换器
+card: 按住 ⌘ 再按 Tab，刘海下方会列出每个桌面上的所有窗口。
+lang: zh-Hans
+translation-of: /window-switcher/
+order: 27
+-->
+  <header class="hero">
+    <p class="eyebrow">切换器</p>
+    <h1>从刘海落下的窗口切换器。</h1>
+    <p class="lead">按住 <kbd>⌘</kbd> 再按 <kbd>Tab</kbd>。一个面板会从刘海落下，列出一排图标，每个桌面上每个 App 的每个窗口各占一个。松开 <kbd>⌘</kbd> 即可切换。它免费开源，在你开启之前处于关闭状态。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>每个窗口一个图标</h2>
+      <p>这一排为每个窗口各放一个图标，而不只是每个 App 一个。有三个窗口的 App 会出现三次。没有窗口的 App 排在最后，因为 <kbd>⌘</kbd><kbd>Tab</kbd> 会显示每个正在运行的 App。其他桌面上的窗口、已最小化的窗口和已隐藏的 App 也都在这一排里。</p>
+      <p>这一排下方，左侧是所选窗口的标题和所属 App。右侧是它的状态（如果有的话）：<strong>已隐藏</strong>、<strong>已最小化</strong>、<strong>其他桌面</strong>或<strong>没有窗口</strong>。</p>
+    </section>
+
+    <section>
+      <h2>按键</h2>
+      <ul>
+        <li><kbd>Tab</kbd> 沿着这一排移动，按住不放会持续移动。<kbd>⇧</kbd> 后退。</li>
+        <li>松开 <kbd>⌘</kbd> 即可切换，包括切到其他桌面上的窗口、已最小化的窗口或已隐藏的 App。</li>
+        <li><strong>快速按一下就松开</strong>，会不显示面板，直接回到上一个窗口。</li>
+        <li>每个图标都有一个数字角标。<kbd>1</kbd> 到 <kbd>9</kbd> 和 <kbd>0</kbd> 可直接切到对应窗口。</li>
+        <li><kbd>Q</kbd> 退出 App，<kbd>W</kbd> 关闭窗口，<kbd>M</kbd> 将其最小化，<kbd>H</kbd> 隐藏 App。</li>
+        <li>其他字母按标题和 App 搜索。<kbd>Esc</kbd> 取消。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>外观和快捷键</h2>
+      <p>面板与岛的背景保持一致，黑色或玻璃质感。在没有刘海的显示器上，它是菜单栏下方的一张卡片。你可以在“设置 › 扩展 › 切换器”中更改快捷键。</p>
+    </section>
+
+    <section>
+      <h2>使用 <kbd>⌘</kbd><kbd>Tab</kbd></h2>
+      <p>如果保持快捷键为 <kbd>⌘</kbd><kbd>Tab</kbd>，切换器开启期间，macOS 自带的 App 切换器会被关闭。关闭切换器或退出 Sysbar 后它会恢复；如果 Sysbar 崩溃了，则在下次启动时恢复。</p>
+    </section>
+
+    <section>
+      <h2>权限</h2>
+      <p>切换器需要辅助功能权限，用来读取窗口标题和将窗口置前。默认显示图标和标题。在“设置 › 扩展 › 切换器”中开启<strong>窗口预览</strong>，就能改为查看每个窗口的画面；这需要屏幕录制权限，画面在打开时截取，绝不会离开这台 Mac。</p>
+      <p>你从不切换到的 App，比如访达，可以在同一页面的<strong>隐藏的 App</strong>中排除。</p>
+      <p>在“设置 › 扩展 › 切换器”中开启。首次运行的欢迎界面也提供这个选项。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>Mac 上有免费的窗口切换器吗？</summary>
+        <div><p>有。切换器是 Sysbar 的一部分，Sysbar 以 MIT 许可证免费开源。它需要搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac，在你于“设置 › 扩展 › 切换器”中开启之前处于关闭状态。</p></div></details>
+      <details class="q"><summary>在 Mac 上如何在同一个 App 的多个窗口之间切换？</summary>
+        <div><p>开启切换器后，每个窗口在这一排里都有自己的图标，所以有多个窗口的 App 会出现多次。用 <kbd>Tab</kbd> 移到想要的窗口，或按它的数字，然后松开 <kbd>⌘</kbd>。</p></div></details>
+      <details class="q"><summary>需要屏幕录制权限吗？</summary>
+        <div><p>只有窗口预览需要，而它在你开启之前是关闭的。只显示图标和标题时，只需要辅助功能权限。</p></div></details>
+      <details class="q"><summary>系统自带的 ⌘Tab 会怎样？</summary>
+        <div><p>切换器开启并使用 <kbd>⌘</kbd><kbd>Tab</kbd> 期间，macOS 的 App 切换器会被关闭。关闭切换器或退出 Sysbar 后它会恢复，崩溃之后则在下次启动时恢复。你也可以为切换器选择其他快捷键。</p></div></details>
+      <details class="q"><summary>能在没有刘海的显示器上使用吗？</summary>
+        <div><p>可以。在那里，面板是菜单栏下方的一张卡片。</p></div></details>
+    </section>
+  </div>

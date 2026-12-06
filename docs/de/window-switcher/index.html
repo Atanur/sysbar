@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fensterwechsler für den Mac, der jedes Fenster zeigt — Sysbar</title>
+<meta name="description" content="Kostenloser, quelloffener Fensterwechsler für den Mac unter der Notch: ⌘ halten, Tab drücken, jedes Fenster auf jedem Schreibtisch sehen und wechseln.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/de/window-switcher/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/window-switcher/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/window-switcher/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/window-switcher/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/window-switcher/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/window-switcher/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/window-switcher/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=0fb38ace43">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/de/window-switcher/">
+<meta property="og:title" content="Fensterwechsler für den Mac, der jedes Fenster zeigt — Sysbar">
+<meta property="og:description" content="Kostenloser, quelloffener Fensterwechsler für den Mac unter der Notch: ⌘ halten, Tab drücken, jedes Fenster auf jedem Schreibtisch sehen und wechseln.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fensterwechsler für den Mac, der jedes Fenster zeigt — Sysbar">
+<meta name="twitter:description" content="Kostenloser, quelloffener Fensterwechsler für den Mac unter der Notch: ⌘ halten, Tab drücken, jedes Fenster auf jedem Schreibtisch sehen und wechseln.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/de/window-switcher/",
+   "url": "https://sysbar.atanur.dev/de/window-switcher/",
+   "name": "Fensterwechsler für den Mac, der jedes Fenster zeigt — Sysbar",
+   "description": "Kostenloser, quelloffener Fensterwechsler für den Mac unter der Notch: ⌘ halten, Tab drücken, jedes Fenster auf jedem Schreibtisch sehen und wechseln.",
+   "inLanguage": "de",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Umschalter",
+     "item": "https://sysbar.atanur.dev/de/window-switcher/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Gibt es einen kostenlosen Fensterwechsler für den Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Der Umschalter ist Teil von Sysbar, das kostenlos und quelloffen unter der MIT-Lizenz steht. Er braucht macOS 14 oder neuer auf einem Mac mit Apple Silicon und ist aus, bis Sie ihn unter Einstellungen › Erweiterungen › Umschalter einschalten."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie wechsle ich auf dem Mac zwischen Fenstern derselben App?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bei eingeschaltetem Umschalter hat jedes Fenster ein eigenes Symbol in der Reihe, eine App mit mehreren Fenstern erscheint also mehrmals. Gehen Sie mit Tab zum gewünschten Fenster oder drücken Sie seine Nummer, und lassen Sie ⌘ los."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Braucht er die Berechtigung für die Bildschirmaufnahme?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nur für die Fenstervorschau, die aus ist, bis Sie sie einschalten. Mit Symbolen und Titeln braucht er nur die Bedienungshilfen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was passiert mit dem eingebauten ⌘Tab?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Solange der Umschalter an ist und ⌘Tab nutzt, ist der Programmumschalter von macOS ausgeschaltet. Er kommt zurück, wenn der Umschalter ausgeschaltet oder Sysbar beendet wird, und nach einem Absturz beim nächsten Start. Sie können für den Umschalter auch einen anderen Kurzbefehl wählen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Funktioniert er auf einem Bildschirm ohne Notch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Dort ist das Panel eine Karte unter der Menüleiste."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="brand" href="/de/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/de/#features">Funktionen</a>
+      <a href="/changelog/">Neuerungen</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/de/#install">Installieren</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Navigationspfad"><a href="/de/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Umschalter</span></nav>
+<header class="hero">
+    <p class="eyebrow">Umschalter</p>
+    <h1>Ein Fensterwechsler, der aus der Notch herunterfällt.</h1>
+    <p class="lead">Halten Sie <kbd>⌘</kbd> gedrückt und drücken Sie <kbd>Tab</kbd>. Ein Panel fällt aus der Notch und zeigt eine Reihe von Symbolen, eines für jedes Fenster jeder App auf jedem Schreibtisch. Lassen Sie <kbd>⌘</kbd> los, um zu wechseln. Er ist kostenlos und quelloffen und bleibt aus, bis Sie ihn einschalten.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Ein Symbol pro Fenster</h2>
+      <p>Die Reihe hat ein Symbol für jedes Fenster, nicht nur für jede App. Eine App mit drei Fenstern erscheint dreimal. Apps ohne Fenster kommen zuletzt, denn <kbd>⌘</kbd><kbd>Tab</kbd> zeigt jede laufende App. Fenster auf anderen Schreibtischen, minimierte Fenster und ausgeblendete Apps sind alle in der Reihe.</p>
+      <p>Unter der Reihe stehen links Titel und App des ausgewählten Fensters. Rechts steht sein Zustand, wenn es einen hat: <strong>Ausgeblendet</strong>, <strong>Minimiert</strong>, <strong>Anderer Schreibtisch</strong> oder <strong>Keine Fenster</strong>.</p>
+    </section>
+
+    <section>
+      <h2>Tasten</h2>
+      <ul>
+        <li><kbd>Tab</kbd> bewegt sich durch die Reihe, und gehaltene Taste bewegt weiter. <kbd>⇧</kbd> geht zurück.</li>
+        <li>Lassen Sie <kbd>⌘</kbd> los, um zu wechseln, auch zu einem Fenster auf einem anderen Schreibtisch, einem minimierten Fenster oder einer ausgeblendeten App.</li>
+        <li>Ein <strong>kurzes Drücken und Loslassen</strong> springt zum vorherigen Fenster zurück, ohne das Panel zu zeigen.</li>
+        <li>Jedes Symbol hat eine Nummernmarke. <kbd>1</kbd> bis <kbd>9</kbd> und <kbd>0</kbd> wechseln direkt zu diesem Fenster.</li>
+        <li><kbd>Q</kbd> beendet die App, <kbd>W</kbd> schließt das Fenster, <kbd>M</kbd> minimiert es und <kbd>H</kbd> blendet die App aus.</li>
+        <li>Andere Buchstaben suchen nach Titel und App. <kbd>Esc</kbd> bricht ab.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Aussehen und Kurzbefehl</h2>
+      <p>Das Panel folgt dem Hintergrund der Insel, Schwarz oder Glas. Auf einem Bildschirm ohne Notch ist es eine Karte unter der Menüleiste. Den Kurzbefehl können Sie unter Einstellungen › Erweiterungen › Umschalter ändern.</p>
+    </section>
+
+    <section>
+      <h2><kbd>⌘</kbd><kbd>Tab</kbd> verwenden</h2>
+      <p>Wenn Sie den Kurzbefehl als <kbd>⌘</kbd><kbd>Tab</kbd> lassen, ist der Programmumschalter von macOS ausgeschaltet, solange der Umschalter an ist. Er kommt zurück, wenn Sie den Umschalter ausschalten oder Sysbar beenden, und nach einem Absturz von Sysbar beim nächsten Start.</p>
+    </section>
+
+    <section>
+      <h2>Berechtigung</h2>
+      <p>Der Umschalter braucht die Berechtigung für die Bedienungshilfen, um Fenstertitel zu lesen und Fenster nach vorn zu holen. Standardmäßig zeigt er Symbole und Titel. Schalten Sie unter Einstellungen › Erweiterungen › Umschalter die <strong>Fenstervorschau</strong> ein, um stattdessen ein Bild jedes Fensters zu sehen; dafür ist die Berechtigung für die Bildschirmaufnahme nötig, und die Bilder entstehen beim Öffnen und verlassen den Mac nie.</p>
+      <p>Apps, zu denen Sie nie wechseln, etwa der Finder, lassen sich auf derselben Seite unter <strong>Ausgeblendete Apps</strong> weglassen.</p>
+      <p>Schalten Sie ihn unter Einstellungen › Erweiterungen › Umschalter ein. Auch der Willkommensbildschirm beim ersten Start bietet ihn an.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details class="q"><summary>Gibt es einen kostenlosen Fensterwechsler für den Mac?</summary>
+        <div><p>Ja. Der Umschalter ist Teil von Sysbar, das kostenlos und quelloffen unter der MIT-Lizenz steht. Er braucht macOS 14 oder neuer auf einem Mac mit Apple Silicon und ist aus, bis Sie ihn unter Einstellungen › Erweiterungen › Umschalter einschalten.</p></div></details>
+      <details class="q"><summary>Wie wechsle ich auf dem Mac zwischen Fenstern derselben App?</summary>
+        <div><p>Bei eingeschaltetem Umschalter hat jedes Fenster ein eigenes Symbol in der Reihe, eine App mit mehreren Fenstern erscheint also mehrmals. Gehen Sie mit <kbd>Tab</kbd> zum gewünschten Fenster oder drücken Sie seine Nummer, und lassen Sie <kbd>⌘</kbd> los.</p></div></details>
+      <details class="q"><summary>Braucht er die Berechtigung für die Bildschirmaufnahme?</summary>
+        <div><p>Nur für die Fenstervorschau, die aus ist, bis Sie sie einschalten. Mit Symbolen und Titeln braucht er nur die Bedienungshilfen.</p></div></details>
+      <details class="q"><summary>Was passiert mit dem eingebauten ⌘Tab?</summary>
+        <div><p>Solange der Umschalter an ist und <kbd>⌘</kbd><kbd>Tab</kbd> nutzt, ist der Programmumschalter von macOS ausgeschaltet. Er kommt zurück, wenn der Umschalter ausgeschaltet oder Sysbar beendet wird, und nach einem Absturz beim nächsten Start. Sie können für den Umschalter auch einen anderen Kurzbefehl wählen.</p></div></details>
+      <details class="q"><summary>Funktioniert er auf einem Bildschirm ohne Notch?</summary>
+        <div><p>Ja. Dort ist das Panel eine Karte unter der Menüleiste.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar herunterladen</h2>
+    <p>Kostenlos und Open Source, für macOS 14 oder neuer auf Macs mit Apple Silicon. Installieren Sie es mit Homebrew oder laden Sie die App herunter.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Für macOS herunterladen</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Mehr über Sysbar</h2>
+    <ul>
+      <li><a href="/de/"><b>Deutsch</b><span>Sysbar auf Deutsch kennenlernen: die kostenlose Open-Source-App mit den Alltagswerkzeugen rund um die Notch des Mac.</span></a></li>
+      <li><a href="/de/system-monitor/"><b>Menüleisten-Monitor</b><span>CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste, mit Diagrammen und den aktivsten Apps.</span></a></li>
+      <li><a href="/de/notch/"><b>Rund um die Notch</b><span>Ihre Werkzeuge in zwei Ohren neben der Notch und ein Panel, das unter ihr aufklappt.</span></a></li>
+      <li><a href="/de/keep-awake/"><b>Wach halten</b><span>Den Mac wach halten, auch bei geschlossenem Deckel, so lange Sie möchten.</span></a></li>
+      <li><a href="/de/fan-control/"><b>Temperaturen und Lüfter</b><span>Temperaturen, eine Hitzewarnung, die den Grund nennt, und manuelle Lüftersteuerung.</span></a></li>
+      <li><a href="/de/arrange-windows/"><b>Anordnen</b><span>Hälften, Drittel, Viertel und Bildschirme: das vorderste Fenster per Tastatur bewegen und in der Größe ändern.</span></a></li>
+      <li><a href="/de/dictation/"><b>Diktat</b><span>fn⇧ halten und sprechen: Whisper macht auf dem Mac Text daraus und tippt ihn dort, wo Sie sind.</span></a></li>
+      <li><a href="/de/command-bar/"><b>Befehlsleiste</b><span>⌘Leertaste für Apps, Dateien, Rechnungen, Einheiten, Währungen und Übersetzungen, unter der Notch.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Website">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Alltägliche Mac-Werkzeuge rund um die Notch, in einer nativen App.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Fußzeile">
+      <div>
+        <h2>Anleitungen (Englisch)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="/changelog/">Versionshinweise</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Quellcode auf GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Barrierefreiheit</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT-Lizenz</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><span aria-current="page" lang="de">Deutsch</span><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

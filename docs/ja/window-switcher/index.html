@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>すべてのウインドウを表示する Mac のウインドウ切り替え — Sysbar</title>
+<meta name="description" content="ノッチの下に出る、無料のオープンソースの Mac 用ウインドウスイッチャー。⌘ を押したまま Tab で全デスクトップのウインドウを表示して切り替え。必要なのはアクセシビリティだけ。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/ja/window-switcher/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/window-switcher/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/window-switcher/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/window-switcher/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/window-switcher/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/window-switcher/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/window-switcher/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=0fb38ace43">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/ja/window-switcher/">
+<meta property="og:title" content="すべてのウインドウを表示する Mac のウインドウ切り替え — Sysbar">
+<meta property="og:description" content="ノッチの下に出る、無料のオープンソースの Mac 用ウインドウスイッチャー。⌘ を押したまま Tab で全デスクトップのウインドウを表示して切り替え。必要なのはアクセシビリティだけ。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="すべてのウインドウを表示する Mac のウインドウ切り替え — Sysbar">
+<meta name="twitter:description" content="ノッチの下に出る、無料のオープンソースの Mac 用ウインドウスイッチャー。⌘ を押したまま Tab で全デスクトップのウインドウを表示して切り替え。必要なのはアクセシビリティだけ。">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/ja/window-switcher/",
+   "url": "https://sysbar.atanur.dev/ja/window-switcher/",
+   "name": "すべてのウインドウを表示する Mac のウインドウ切り替え — Sysbar",
+   "description": "ノッチの下に出る、無料のオープンソースの Mac 用ウインドウスイッチャー。⌘ を押したまま Tab で全デスクトップのウインドウを表示して切り替え。必要なのはアクセシビリティだけ。",
+   "inLanguage": "ja",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/ja/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "スイッチャー",
+     "item": "https://sysbar.atanur.dev/ja/window-switcher/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Mac に無料のウインドウスイッチャーはありますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。スイッチャーは Sysbar の一部で、Sysbar は MIT ライセンスの無料のオープンソースです。Apple シリコンの Mac の macOS 14 以降が必要で、「設定 › 機能拡張 › スイッチャー」でオンにするまでオフです。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mac で同じ App のウインドウを切り替えるには？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "スイッチャーをオンにすると、各ウインドウに列の中の専用アイコンが付くので、ウインドウが複数ある App は複数回表示されます。Tab で目的のウインドウまで進むか、その番号を押して、⌘ を離します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "画面収録の許可は必要ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ウインドウのプレビューだけです。これはオンにするまでオフです。アイコンとタイトルの表示なら、アクセシビリティだけで動きます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "標準の ⌘Tab はどうなりますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "スイッチャーがオンで ⌘Tab を使っている間、macOS の App スイッチャーはオフになります。スイッチャーをオフにするか Sysbar を終了すると元に戻り、クラッシュ後は次の起動時に戻ります。スイッチャーに別のショートカットを選ぶこともできます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ノッチのないディスプレイでも使えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。その場合、パネルはメニューバーの下のカードになります。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <nav class="nav" aria-label="メインメニュー">
+    <a class="brand" href="/ja/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/ja/#features">機能</a>
+      <a href="/changelog/">新機能</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/ja/#install">インストール</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/ja/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">スイッチャー</span></nav>
+<header class="hero">
+    <p class="eyebrow">スイッチャー</p>
+    <h1>ノッチから下りてくるウインドウスイッチャー。</h1>
+    <p class="lead"><kbd>⌘</kbd> キーを押したまま <kbd>Tab</kbd> キーを押します。ノッチからパネルが下りてきて、すべてのデスクトップにある、すべての App のウインドウごとにアイコンが 1 つずつ並びます。<kbd>⌘</kbd> を離すと切り替わります。無料のオープンソースで、オンにするまでオフです。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>ウインドウごとにアイコンがひとつ</h2>
+      <p>列には、App ごとではなく、ウインドウごとにアイコンが並びます。ウインドウが 3 つある App は 3 回表示されます。ウインドウのない App は最後に並びます。<kbd>⌘</kbd><kbd>Tab</kbd> は、起動中のすべての App を表示するためです。ほかのデスクトップのウインドウ、最小化したウインドウ、隠した App も、すべて列に入ります。</p>
+      <p>列の下の左側には、選択中のウインドウのタイトルと App が表示されます。右側には、状態がある場合はその状態が表示されます。<strong>非表示</strong>、<strong>しまったウインドウ</strong>、<strong>別のデスクトップ</strong>、<strong>ウインドウなし</strong>のいずれかです。</p>
+    </section>
+
+    <section>
+      <h2>キー</h2>
+      <ul>
+        <li><kbd>Tab</kbd> で列を進み、押し続けると進み続けます。<kbd>⇧</kbd> で戻ります。</li>
+        <li><kbd>⌘</kbd> を離すと切り替わります。ほかのデスクトップのウインドウ、最小化したウインドウ、隠した App にも切り替えられます。</li>
+        <li><strong>さっと押してすぐ離す</strong>と、パネルを表示せずに 1 つ前のウインドウに戻ります。</li>
+        <li>各アイコンには番号のバッジが付きます。<kbd>1</kbd> から <kbd>9</kbd> と <kbd>0</kbd> で、そのウインドウに直接切り替わります。</li>
+        <li><kbd>Q</kbd> で App を終了、<kbd>W</kbd> でウインドウを閉じる、<kbd>M</kbd> で最小化、<kbd>H</kbd> で App を非表示にします。</li>
+        <li>そのほかの文字は、タイトルと App の検索になります。<kbd>Esc</kbd> でキャンセルします。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>見た目とショートカット</h2>
+      <p>パネルは、アイランドの背景（黒またはガラス）に合わせます。ノッチのないディスプレイでは、メニューバーの下のカードになります。ショートカットは「設定 › 機能拡張 › スイッチャー」で変更できます。</p>
+    </section>
+
+    <section>
+      <h2><kbd>⌘</kbd><kbd>Tab</kbd> を使う場合</h2>
+      <p>ショートカットを <kbd>⌘</kbd><kbd>Tab</kbd> のままにすると、スイッチャーがオンの間、macOS 標準の App スイッチャーはオフになります。スイッチャーをオフにするか Sysbar を終了すると元に戻り、Sysbar がクラッシュした場合は、次の起動時に戻ります。</p>
+    </section>
+
+    <section>
+      <h2>許可</h2>
+      <p>スイッチャーには、ウインドウのタイトルを読み取り、ウインドウを手前に出すために、アクセシビリティの許可が必要です。標準では、アイコンとタイトルを表示します。「設定 › 機能拡張 › スイッチャー」で<strong>ウインドウのプレビュー</strong>をオンにすると、代わりに各ウインドウの画像を表示します。その場合は画面収録の許可が必要で、画像はパネルを開くときに取得され、Mac の外には出ません。</p>
+      <p>Finder のように切り替えることのない App は、同じページの<strong>非表示の App</strong>で列から外せます。</p>
+      <p>「設定 › 機能拡張 › スイッチャー」でオンにします。初回起動時のようこそ画面でもオンにできます。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details class="q"><summary>Mac に無料のウインドウスイッチャーはありますか？</summary>
+        <div><p>はい。スイッチャーは Sysbar の一部で、Sysbar は MIT ライセンスの無料のオープンソースです。Apple シリコンの Mac の macOS 14 以降が必要で、「設定 › 機能拡張 › スイッチャー」でオンにするまでオフです。</p></div></details>
+      <details class="q"><summary>Mac で同じ App のウインドウを切り替えるには？</summary>
+        <div><p>スイッチャーをオンにすると、各ウインドウに列の中の専用アイコンが付くので、ウインドウが複数ある App は複数回表示されます。<kbd>Tab</kbd> で目的のウインドウまで進むか、その番号を押して、<kbd>⌘</kbd> を離します。</p></div></details>
+      <details class="q"><summary>画面収録の許可は必要ですか？</summary>
+        <div><p>ウインドウのプレビューだけです。これはオンにするまでオフです。アイコンとタイトルの表示なら、アクセシビリティだけで動きます。</p></div></details>
+      <details class="q"><summary>標準の ⌘Tab はどうなりますか？</summary>
+        <div><p>スイッチャーがオンで <kbd>⌘</kbd><kbd>Tab</kbd> を使っている間、macOS の App スイッチャーはオフになります。スイッチャーをオフにするか Sysbar を終了すると元に戻り、クラッシュ後は次の起動時に戻ります。スイッチャーに別のショートカットを選ぶこともできます。</p></div></details>
+      <details class="q"><summary>ノッチのないディスプレイでも使えますか？</summary>
+        <div><p>はい。その場合、パネルはメニューバーの下のカードになります。</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar を入手</h2>
+    <p>無料のオープンソースで、Apple シリコンを搭載した Mac の macOS 14 以降に対応しています。Homebrew でインストールするか、アプリをダウンロードしてください。</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">macOS 用をダウンロード</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Sysbar についてさらに詳しく</h2>
+    <ul>
+      <li><a href="/ja/"><b>日本語</b><span>Sysbar を日本語で紹介します。毎日使うツールをノッチの周りにまとめた、無料のオープンソースの Mac アプリです。</span></a></li>
+      <li><a href="/ja/system-monitor/"><b>メニューバーのモニタ</b><span>CPU、GPU、メモリ、電力、ディスク、ネットワークをメニューバーに表示。グラフと負荷の高いアプリも確認できます。</span></a></li>
+      <li><a href="/ja/notch/"><b>ノッチの周り</b><span>ツールのアイコンをノッチの両脇に表示。下からパネルが広がります。</span></a></li>
+      <li><a href="/ja/keep-awake/"><b>スリープさせない</b><span>蓋を閉じても、好きな時間だけ Mac をスリープさせません。</span></a></li>
+      <li><a href="/ja/fan-control/"><b>温度とファン</b><span>温度、理由を伝える高温警告、手動のファン制御。</span></a></li>
+      <li><a href="/ja/arrange-windows/"><b>整列</b><span>半分、3分の1、4分の1、ディスプレイ間の移動。手前のウインドウをキーボードで動かしてサイズ変更。</span></a></li>
+      <li><a href="/ja/dictation/"><b>音声入力</b><span>fn⇧ を押したまま話すと、Whisper が Mac 上で文字にして、いまの場所に入力します。</span></a></li>
+      <li><a href="/ja/command-bar/"><b>コマンドバー</b><span>⌘Space で、アプリ、ファイル、計算、単位、通貨、翻訳をノッチの下から。</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="サイト">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">毎日使う Mac のツールを、ノッチのまわりにひとつのネイティブアプリで。</p>
+    </div>
+    <nav class="foot-nav" aria-label="フッター">
+      <div>
+        <h2>ガイド（英語）</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>プロジェクト</h2>
+        <ul>
+          <li><a href="/changelog/">リリースノート</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub のソースコード</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">アクセシビリティ</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT ライセンス</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><span aria-current="page" lang="ja">日本語</span><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

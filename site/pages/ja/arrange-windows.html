@@ -1,0 +1,73 @@
+<!--
+title: キーボードで Mac のウインドウを整列・サイズ変更 — Sysbar
+description: 無料のオープンソースの Mac 用ウインドウ整列。半分、3分の1、4分の1、最大化、別のディスプレイへの移動をキーボードで。アクセシビリティの許可が必要です。
+path: /ja/arrange-windows/
+crumb: 整列
+card: 半分、3分の1、4分の1、ディスプレイ間の移動。手前のウインドウをキーボードで動かしてサイズ変更。
+lang: ja
+translation-of: /arrange-windows/
+order: 28
+-->
+  <header class="hero">
+    <p class="eyebrow">整列</p>
+    <h1>手前のウインドウを、キーボードで動かしてサイズ変更。</h1>
+    <p class="lead">整列は、手前のウインドウを、ショートカットひとつで画面の半分、3分の1、4分の1、または全体に配置し、別のディスプレイへ送ります。無料のオープンソースで、オンにするまでオフです。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>標準のキー</h2>
+      <p><kbd>⌃</kbd><kbd>⌥</kbd> を押したまま、次のキーを押します。</p>
+      <ul>
+        <li><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> で<strong>半分</strong>。同じ半分をもう一度押すと 3分の2、さらに押すと 3分の1 になります。</li>
+        <li><kbd>U</kbd> <kbd>I</kbd> <kbd>J</kbd> <kbd>K</kbd> で<strong>4分の1</strong>（左上、右上、左下、右下）。</li>
+        <li><kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> で<strong>3分の1</strong>（最初、中央、最後）。縦向きの画面では、3分の1 は上から下へ並びます。</li>
+        <li><kbd>E</kbd> <kbd>T</kbd> で <strong>3分の2</strong>。</li>
+        <li><kbd>↩</kbd> で<strong>最大化</strong>。</li>
+        <li><kbd>C</kbd> でサイズはそのままウインドウを<strong>中央</strong>に配置。</li>
+        <li><kbd>⌫</kbd> で、最初に整列する前の位置に<strong>元に戻す</strong>。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>ほかのディスプレイ</h2>
+      <p><kbd>⌘</kbd> を加えて <kbd>←</kbd> または <kbd>→</kbd> を押す（<kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>←</kbd> と <kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>→</kbd>）と、ウインドウを前または次のディスプレイへ送ります。位置と画面に占める割合は保たれ、左半分は左半分のままです。</p>
+    </section>
+
+    <section>
+      <h2>間隔、すべてのウインドウ、レイアウト</h2>
+      <p>「設定 › 機能拡張 › 整列」で、最大 40 ポイントの<strong>間隔</strong>を設定できます。半分、4分の1、3分の1、最大化では、画面の端から、また並んだウインドウの間に、その分の余白が残ります。</p>
+      <p>4 つのショートカットで、手前のウインドウがある画面の<strong>すべてのウインドウ</strong>を一度に並べられます。<kbd>⌃</kbd><kbd>⌥</kbd><kbd>A</kbd> でグリッド状にタイル表示、<kbd>V</kbd> で列、<kbd>H</kbd> で行、<kbd>Y</kbd> で重ねて表示し、手前のウインドウが最初になります。</p>
+      <p><kbd>⌃</kbd><kbd>⌥</kbd><kbd>S</kbd> ですべてのウインドウの位置を<strong>保存</strong>し、<kbd>⌃</kbd><kbd>⌥</kbd><kbd>L</kbd> で元の位置に戻せます。レイアウトは、ディスプレイの組み合わせごとにひとつ保存されます。同じディスプレイが再び接続されたときに、整列が自動で戻すこともできます。</p>
+    </section>
+
+    <section>
+      <h2>自分のキー</h2>
+      <p>「設定 › 機能拡張 › 整列」で、<kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>⌘</kbd> のうち 2 つまたは 3 つを記録して、押したままにするキーを変更できます。ディスプレイのショートカットには、もう 1 つキーが加わります（<kbd>⌘</kbd>。<kbd>⌘</kbd> がすでに含まれている場合は <kbd>⇧</kbd>）。個々のショートカットも、それぞれ記録し直せます。</p>
+      <p>各グループ（半分、4分の1、3分の1、サイズと位置、ディスプレイ）はオフにでき、そのキーをほかの App のために空けておけます。</p>
+    </section>
+
+    <section>
+      <h2>何もしないこと</h2>
+      <p>整列には、画面の端へドラッグして合わせる機能はありません。macOS 標準の機能があるためです。フルスクリーンのウインドウには何もしません。</p>
+    </section>
+
+    <section>
+      <h2>許可</h2>
+      <p>整列には、ほかの App のウインドウを動かしてサイズを変えるために、アクセシビリティの許可が必要です。何も Mac の外には出ません。「設定 › 機能拡張 › 整列」でオンにします。初回起動時のようこそ画面でも、キーの選択とともにオンにできます。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details class="q"><summary>Mac でウインドウを画面の半分に合わせるには？</summary>
+        <div><p>整列をオンにして、<kbd>⌃</kbd><kbd>⌥</kbd> を押したまま矢印キーを押します。<kbd>←</kbd> は左半分、<kbd>→</kbd> は右半分、<kbd>↑</kbd> は上半分、<kbd>↓</kbd> は下半分です。同じ矢印をもう一度押すと 3分の2、さらに押すと 3分の1 になります。</p></div></details>
+      <details class="q"><summary>Mac に無料のウインドウ管理ツールはありますか？</summary>
+        <div><p>はい。整列は Sysbar の一部で、Sysbar は MIT ライセンスの無料のオープンソースです。Apple シリコンの Mac の macOS 14 以降が必要で、「設定 › 機能拡張 › 整列」でオンにするまでオフです。</p></div></details>
+      <details class="q"><summary>ウインドウを別のディスプレイに移すには？</summary>
+        <div><p><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd> を押したまま <kbd>←</kbd> または <kbd>→</kbd> を押します。ウインドウは前または次のディスプレイへ移り、位置と画面に占める割合は保たれます。</p></div></details>
+      <details class="q"><summary>ショートカットを変更したり、ほかの App と重ならないようにしたりできますか？</summary>
+        <div><p>はい。押したままにするキーを自分で記録したり、個々のショートカットを記録し直したり、グループ全体をオフにしてそのキーをほかの App のために空けたりできます。</p></div></details>
+      <details class="q"><summary>整列を取り消せますか？</summary>
+        <div><p><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌫</kbd> を押すと、最初に整列する前の位置にウインドウが戻ります。</p></div></details>
+    </section>
+  </div>

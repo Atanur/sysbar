@@ -153,7 +153,7 @@ No. Sysbar needs macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or new
 
 ---
 
-# A system monitor for the MacBook notch — Sysbar
+# MacBook notch app: everyday tools around the notch — Sysbar
 
 Source: https://sysbar.atanur.dev/notch/
 
@@ -161,7 +161,17 @@ Around the notch
 
 ## Put the MacBook notch to work.
 
-Sysbar can leave the menu bar and live at the top of the screen. Readings and tool icons sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. On a display without a notch, a small capsule does the same job.
+Sysbar turns the space around the MacBook notch into a home for the tools you use every day. Their icons and your readings sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. On a display without a notch, a small capsule does the same job.
+
+### What lives around the notch
+
+Only the system monitor comes on. Turn on the rest in the first-run welcome or in Settings › Extensions, and each gets a place beside the notch:
+- Switcher: hold ⌘ and press Tab, and every window drops from the notch;
+- Command Bar: press ⌘Space for apps, files, sums, units, currencies and translations;
+- Arrange: move and size the front window from the keyboard;
+- Dictation and Meetings: speech turned into text by Whisper, on your Mac;
+- Clipboard history, a Stash for files and text, and timers;
+- Keep awake, temperatures and fans, and the system monitor itself.
 
 ### Two ears and a panel
 
@@ -210,11 +220,11 @@ The first-run welcome asks where Sysbar lives, in the menu bar or around the not
 
 **Is there a Dynamic Island for the Mac?**
 
-Sysbar gives the Mac's notch a similar job. Readings and tool icons sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. It is a system monitor with a few small tools, free and open source, for macOS 14 or later on Apple silicon.
+Sysbar gives the Mac's notch a similar job. Readings and tool icons sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. It brings everyday tools to the notch, such as a window switcher, a launcher, dictation, clipboard history, timers and a system monitor, free and open source, for macOS 14 or later on Apple silicon.
 
 **What can I put beside the MacBook notch?**
 
-Your system readings (CPU, GPU, memory, power, disk, network and the battery) on one side, and an icon for each tool you turn on, such as fans, keep awake, Stash, Clipboard and Timers, on the other. You choose which go in which ear, in what order, when each shows, and how many readings fit.
+Your system readings (CPU, GPU, memory, power, disk, network and the battery) on one side, and an icon for each tool you turn on, such as the Switcher, the Command Bar, Dictation, Clipboard, Stash and Timers, on the other. You choose which go in which ear, in what order, when each shows, and how many readings fit.
 
 **Does it work on an external display or a Mac without a notch?**
 

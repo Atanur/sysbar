@@ -1,0 +1,79 @@
+<!--
+title: Mac のランチャー: アプリ、ファイル、翻訳、通貨 — Sysbar
+description: 無料のオープンソースの Mac 用ランチャー。⌘Space でアプリやファイルを開き、計算、単位や通貨の換算、翻訳、Web 検索まで。ノッチの下から使えます。
+path: /ja/command-bar/
+crumb: コマンドバー
+card: ⌘Space で、アプリ、ファイル、計算、単位、通貨、翻訳をノッチの下から。
+lang: ja
+translation-of: /command-bar/
+order: 31
+-->
+  <header class="hero">
+    <p class="eyebrow">コマンドバー</p>
+    <h1>⌘Space を押して、数文字入力すれば完了。</h1>
+    <p class="lead">ノッチの下から検索バーが下りてきて、アプリやファイルを開き、Sysbar のアクションと Mac 自身のコマンドを実行し、計算し、単位や通貨を換算し、世界中の時刻を教え、テキストを翻訳し、Web を検索します。使うものを学習するので、目的のものが先頭に来ます。無料のオープンソースで、オンにするまでオフです。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>何でも見つける</h2>
+      <ul>
+        <li><strong>App</strong>: 名前の数文字、またはイニシャルを入力します。たとえば Visual Studio Code なら「vsc」。</li>
+        <li><strong>ファイル</strong>: Spotlight で名前から探します。ビルドフォルダと依存関係は除外されます。⌘Return で Finder に表示します。</li>
+        <li><strong>Sysbar のアクション</strong>: 集中ラウンドやカウントダウン（「10m」）の開始、Mac をスリープさせない、手前のウインドウの配置、クリップボード履歴や新しいスタッシュを開く、各設定ページ。</li>
+        <li><strong>Mac のコマンド</strong>: 画面をロック、スリープ、ディスプレイをオフ、ダークモード、消音、ゴミ箱を空にする、再起動、システム終了、ログアウト。取り消せないものは、Return をもう一度押すよう求められます。</li>
+      </ul>
+      <p>結果は、見出しごとにまとめて表示されます。結果、アプリケーション、コマンド、ファイル、Web です。</p>
+    </section>
+
+    <section>
+      <h2>入力すると答えが出る</h2>
+      <ul>
+        <li>計算: <code>12*7+3</code>。Return で結果をコピーします。</li>
+        <li>単位: <code>10 km to mi</code>、<code>100 c in f</code>、<code>5 kg lb</code>。</li>
+        <li>通貨: <code>100 usd to try</code>。欧州中央銀行の最新のレートを使います。</li>
+        <li>都市の時刻: <code>time in tokyo</code>。</li>
+        <li>Web: Google は <code>g swift</code>、YouTube は <code>yt</code>、Wikipedia は <code>w</code>、GitHub は <code>gh</code>、そして自分で決めたキーワード。</li>
+        <li>絵文字: <code>:heart</code> で、カーソル位置に入力します。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>翻訳、通貨、プロセス、ポート</h2>
+      <p>1 行では足りないものは、バーの中で開きます。<strong>翻訳</strong>は、テキストとその翻訳を並べて表示し、言語は自動で検出します。Return で翻訳をコピーし、⌘Return で元の場所に入力します。<strong>通貨</strong>は、2 つの通貨の間を、国旗とレートとともに換算します。<strong>プロセスを終了</strong>と<strong>待ち受け中のポート</strong>は、動作中のものや、<code>port 3000</code> のようにポートを使っているものを一覧にし、Return をもう一度押すと終了します。Escape で検索に戻ります。</p>
+    </section>
+
+    <section>
+      <h2>使うものを学習する</h2>
+      <p>よく実行するコマンドと、最近実行したコマンドが先頭に来ます。同じ文字を入力したあとに選んだものが、次回は先頭に来るので、Chrome を「c」で開く人にとっては、「c」で Chrome が見つかります。App は、macOS が開かれたのを見た回数でも上位に来るので、初日から役立ちます。回数は Mac の中にとどまり、設定で消去できます。</p>
+    </section>
+
+    <section>
+      <h2>クイックキー、エイリアス、スニペット</h2>
+      <ul>
+        <li>最大 5 つの App をクイックキーに登録できます。⌥1 から ⌥5 でどこからでも開け、アイコンが番号とともに検索フィールドの横に並びます。</li>
+        <li>行で ⌘K を押すと、その行のアクションが開きます。Finder に表示、パスをコピー、クイックキーを割り当て（ほかの App がすでに使っている枠には、その App の名前が表示されます）、エイリアスを設定。</li>
+        <li>エイリアスは、コマンドをすぐに実行する単語です。</li>
+        <li>スニペットは、保存しておくテキストで、カーソル位置に入力されます。<code>{date}</code>、<code>{time}</code>、<code>{clipboard}</code> は内容に置き換わります。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>プライバシー</h2>
+      <p>各機能は、「設定 › 機能拡張 › コマンドバー」で個別にオン／オフできます。ネットワークを使うのは、テキストを Google 翻訳に送る翻訳と、frankfurter.dev にレートを問い合わせる通貨だけで、それも使うときだけです。ロックとダークモードには許可は不要です。スニペットや絵文字をいまの場所に入力するにはアクセシビリティの許可を使い、ゴミ箱を空にしたり再起動したりするときは、Sysbar が Finder やシステムを操作することを一度だけ macOS に許可してもらいます。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details class="q"><summary>App を開く Spotlight の無料の代わりになりますか？</summary>
+        <div><p>はい。⌘Space を押して入力すると、App、ファイル、Sysbar のアクション、Mac のコマンドが入力に合わせて見つかり、よく開くものが先頭に来ます。コマンドバーがオンの間は、Spotlight から ⌘Space を引き継ぎ、オフにすると返します。設定で別のショートカットを選べば、Spotlight には手を付けません。</p></div></details>
+      <details class="q"><summary>何を先頭に出すかは、どう決めていますか？</summary>
+        <div><p>各コマンドをどれくらいの頻度で、どれくらい最近実行したかを数え、同じ文字を入力したあとに選んだものを覚えます。そのため、「c」で開く App には「c」でたどり着けます。App は、macOS が開かれたのを見た回数でも上位に来ます。</p></div></details>
+      <details class="q"><summary>Mac の外に出るものはありますか？</summary>
+        <div><p>テキストを Google 翻訳に送る翻訳と、frankfurter.dev に欧州中央銀行のレートを問い合わせる通貨を使うときだけです。よく使うものを含め、そのほかはすべて Mac の中にとどまります。</p></div></details>
+      <details class="q"><summary>入力せずにお気に入りの App を開けますか？</summary>
+        <div><p>はい。最大 5 つの App をクイックキーに登録すると、⌥1 から ⌥5 でどこからでも開けます。アイコンは検索フィールドの横にも並びます。</p></div></details>
+      <details class="q"><summary>自分の機能拡張を追加できますか？</summary>
+        <div><p>サードパーティのものはできません。各機能は Sysbar に組み込まれていて、「設定 › 機能拡張 › コマンドバー」で個別にオン／オフできます。</p></div></details>
+    </section>
+  </div>

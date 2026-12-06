@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac dikte: Whisper ile, Mac&#x27;inizin içinde — Sysbar</title>
+<meta name="description" content="Mac için ücretsiz, açık kaynaklı dikte: fn⇧ tuşlarına basılı tutup konuşun, metin bulunduğunuz yere yazılsın. Whisper Mac&#x27;te çalışır, ses dışarı çıkmaz.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/tr/dictation/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/dictation/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/dictation/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/dictation/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/dictation/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/dictation/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/dictation/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=0fb38ace43">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/tr/dictation/">
+<meta property="og:title" content="Mac dikte: Whisper ile, Mac&#x27;inizin içinde — Sysbar">
+<meta property="og:description" content="Mac için ücretsiz, açık kaynaklı dikte: fn⇧ tuşlarına basılı tutup konuşun, metin bulunduğunuz yere yazılsın. Whisper Mac&#x27;te çalışır, ses dışarı çıkmaz.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac dikte: Whisper ile, Mac&#x27;inizin içinde — Sysbar">
+<meta name="twitter:description" content="Mac için ücretsiz, açık kaynaklı dikte: fn⇧ tuşlarına basılı tutup konuşun, metin bulunduğunuz yere yazılsın. Whisper Mac&#x27;te çalışır, ses dışarı çıkmaz.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/tr/dictation/",
+   "url": "https://sysbar.atanur.dev/tr/dictation/",
+   "name": "Mac dikte: Whisper ile, Mac'inizin içinde — Sysbar",
+   "description": "Mac için ücretsiz, açık kaynaklı dikte: fn⇧ tuşlarına basılı tutup konuşun, metin bulunduğunuz yere yazılsın. Whisper Mac'te çalışır, ses dışarı çıkmaz.",
+   "inLanguage": "tr",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/tr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Dikte",
+     "item": "https://sysbar.atanur.dev/tr/dictation/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Mac için ücretsiz, çevrimdışı dikte var mı?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Evet. Dikte, MIT lisansıyla ücretsiz ve açık kaynaklı Sysbar'ın bir parçasıdır. Konuşma modelleri Mac'te çalışır; bu yüzden bir model indirildikten sonra internet bağlantısı olmadan çalışır. Apple silicon işlemcili bir Mac'te macOS 14 ya da sonrasını gerektirir."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Whisper'ı komut satırı olmadan Mac'imde kullanabilir miyim?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Evet. Ayarlar'da Dikte'yi açın, bir modeli tek tıkla indirin ve herhangi bir uygulamada konuşmak için fn⇧ tuşlarına basılı tutun."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dilim için hangi modeli seçmeliyim?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Çoğu kişi için Large v3 Turbo. Altısını kendi dilinizde karşılaştırmak için Ayarlar'da Dile göre hatalar'ı açın: Base ve Small çok daha hızlıdır ama daha çok hata yapar; Large v3 biraz daha doğrudur ama daha yavaştır."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Her uygulamada çalışır mı?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Önünüzde metin alanı olan her uygulamaya yazar. Odakta bir alan yoksa metin, yapıştırmanız için panoda bırakılır."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Söylediklerim bir yere gönderiliyor mu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hayır. Ses ve metin Mac'te kalır. Sysbar'ın indirdiği tek şeyler seçtiğiniz modeller ve günlük güncelleme denetimidir."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <nav class="nav" aria-label="Ana menü">
+    <a class="brand" href="/tr/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/tr/#ozellikler">Özellikler</a>
+      <a href="/changelog/">Yenilikler</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/tr/#kurulum">Kur</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Konum"><a href="/tr/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Dikte</span></nav>
+<header class="hero">
+    <p class="eyebrow">Dikte</p>
+    <h1>İki tuşa basılı tutun, konuşun; sözcükler bulunduğunuz yere yazılsın.</h1>
+    <p class="lead">Dikte, söylediklerinizi Mac'te çalışan Whisper konuşma modelleriyle metne çevirir ve içinde bulunduğunuz metin alanına yazar. Söylediklerinizin hiçbiri Mac'ten çıkmaz. Ücretsiz ve açık kaynaktır; siz açana kadar kapalıdır.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Nasıl çalışır</h2>
+      <ul>
+        <li><kbd>fn</kbd><kbd>⇧</kbd> tuşlarına basılı tutup konuşun. Dinlerken çentiğin yanında kırmızı bir mikrofon görünür; halesi sesinizi izler;</li>
+        <li>bırakın. Model söylediklerinizi yazıya dökerken bir dalga biçimi görünür; bu genellikle bir iki saniye sürer;</li>
+        <li>metin içinde bulunduğunuz metin alanına yazılır. Önünüzde metin alanı yoksa, yapıştırmanız için panoda bırakılır. Panodaki önceki içerik geri konur ve dikte, pano geçmişlerine alınmaz.</li>
+      </ul>
+      <p>Sysbar çentiğin çevresinde değil de menü çubuğundaysa mikrofon orada görünür.</p>
+    </section>
+
+    <section>
+      <h2>Model seçmek</h2>
+      <p>Ayarlar › Uzantılar › Dikte altı Whisper modelini listeler. Her biri, konuştuğunuz dilde doğruluk ve hız açısından derecelendirilir; standart bir testte (FLEURS) yanlış yazdığı sözcüklerin oranı da gösterilir. <strong>Dile göre hatalar</strong> bunları 29 dilde karşılaştırır.</p>
+      <ul>
+        <li><strong>Whisper Base</strong>, 82 MB: küçük ve çok hızlı, en çok İngilizce için uygun;</li>
+        <li><strong>Whisper Small</strong>, 264 MB: hızlı ve küçük, daha çok hata yapar;</li>
+        <li><strong>Whisper Medium</strong>, 823 MB: Small'dan daha doğru, Turbo'dan biraz daha hızlı;</li>
+        <li><strong>Whisper Large v3 Turbo (compact)</strong>, 574 MB: daha küçük bir indirmede Turbo, neredeyse aynı doğrulukta;</li>
+        <li><strong>Whisper Large v3 Turbo</strong>, 874 MB: doğruluk ve hız arasındaki en iyi denge; önerilen model budur;</li>
+        <li><strong>Whisper Large v3</strong>, 1,08 GB: en doğru olanı ve en yavaşı.</li>
+      </ul>
+      <p>Bir model bir kez indirilir, sağlama toplamıyla doğrulanır ve Mac'te saklanır. Konuşmaya başladığınızda yüklenir, birkaç dakika kullanılmazsa bırakılır; böylece dikte yapmadığınız sürece bellekte yer tutmaz.</p>
+    </section>
+
+    <section>
+      <h2>Dil</h2>
+      <p>Konuştuğunuz dili seçin ya da modelin anlamasına bırakın. Dili seçmek daha hızlı ve daha doğrudur. Modeller yaklaşık yüz dil bilir; derecelendirmeler bunların 29'unu kapsar.</p>
+    </section>
+
+    <section>
+      <h2>Stil</h2>
+      <p>Dikte ettiğiniz her şey için tek bir stil. Sözcükler söylediğiniz gibi kalır; yalnızca büyük harfler ve noktalama değişir:</p>
+      <ul>
+        <li><strong>Yazı</strong>, e-posta ve belgeler için: büyük harfler ve tam noktalama;</li>
+        <li><strong>Mesaj</strong>, iş mesajları için: büyük harfler, sonunda nokta olmadan;</li>
+        <li><strong>Sohbet</strong>, arkadaşlarla hızlı sohbetler için: büyük harf ve nokta yok;</li>
+        <li><strong>Neşeli</strong>, neşeli duyulması gerektiğinde: sonda bir ünlem işareti.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Kelimeleriniz ve düzeltmeler</h2>
+      <p>Kullandığınız ad ve terimleri, örneğin kişileri, ürünleri ya da yerleri ekleyin; modele bunları beklemesi söylenir, böylece onları sizin yazdığınız gibi yazma olasılığı artar. Yine de yanlış yazdığı bir sözcük için bir düzeltme ekleyin: "sis bar" yazdığında "Sysbar" yazsın. Düzeltmeler, büyük küçük harf fark etmeksizin tam sözcüklerle eşleşir.</p>
+    </section>
+
+    <section>
+      <h2>Kayıt sırasında diğer sesler</h2>
+      <p>Konuşurken Mac'in sesi kısılır; böylece müzik sizin üstünüze konuşmaz ve mikrofon hoparlörleri duymaz. Bıraktığınızda ya da <kbd>Esc</kbd>'ye bastığınızda ses geri gelir. İsterseniz sesi tamamen kapatmayı ya da olduğu gibi bırakmayı seçin.</p>
+    </section>
+
+    <section>
+      <h2>Kendi kısayolunuz</h2>
+      <p>Başka bir kısayol kaydedin: tek başlarına basılı tutulan <kbd>fn</kbd> <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>⌘</kbd> tuşlarından iki ya da daha fazlası ya da değiştirici tuşlarla bir tuş, örneğin <kbd>⌥</kbd><kbd>Boşluk</kbd>. Tuşlar basılıyken kaydetmek için <strong>Basılı tut</strong>'u, bir basışla başlayıp bir sonrakiyle durdurmak için <strong>Bas</strong>'ı seçin.</p>
+      <p><kbd>Esc</kbd> kaydı çöpe atar. Metin seçmek için <kbd>fn</kbd><kbd>⇧</kbd> tuşlarını bir ok tuşuyla kullanmak hiçbir zaman kayıt başlatmaz.</p>
+    </section>
+
+    <section>
+      <h2>Sessizlik sessiz kalır</h2>
+      <p>Konuşma modellerinin bir şey duymadıklarında cümle uydurduğu bilinir. Dikte, konuşma içermeyen bir kayıt için hiçbir şey yazmaz: kaydın ne kadar yüksek olduğuna bakar ve küçük bir ses algılayıcı, kimsenin konuşmadığı bölümleri dışarıda bırakır.</p>
+    </section>
+
+    <section>
+      <h2>İzinler ve gizlilik</h2>
+      <p>Dikte, sizi duymak için Mikrofon iznine, diğer uygulamalara yazmak için Erişilebilirlik iznine ihtiyaç duyar. Erişilebilirlik olmadan metin panoda bırakılır. Kayıtlar yalnızca yazıya dökülürken bellekte durur; hiçbir zaman kaydedilmez ya da bir yere gönderilmez.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Sık sorulanlar</h2>
+      <details class="q"><summary>Mac için ücretsiz, çevrimdışı dikte var mı?</summary>
+        <div><p>Evet. Dikte, MIT lisansıyla ücretsiz ve açık kaynaklı Sysbar'ın bir parçasıdır. Konuşma modelleri Mac'te çalışır; bu yüzden bir model indirildikten sonra internet bağlantısı olmadan çalışır. Apple silicon işlemcili bir Mac'te macOS 14 ya da sonrasını gerektirir.</p></div></details>
+      <details class="q"><summary>Whisper'ı komut satırı olmadan Mac'imde kullanabilir miyim?</summary>
+        <div><p>Evet. Ayarlar'da Dikte'yi açın, bir modeli tek tıkla indirin ve herhangi bir uygulamada konuşmak için <kbd>fn</kbd><kbd>⇧</kbd> tuşlarına basılı tutun.</p></div></details>
+      <details class="q"><summary>Dilim için hangi modeli seçmeliyim?</summary>
+        <div><p>Çoğu kişi için Large v3 Turbo. Altısını kendi dilinizde karşılaştırmak için Ayarlar'da <strong>Dile göre hatalar</strong>'ı açın: Base ve Small çok daha hızlıdır ama daha çok hata yapar; Large v3 biraz daha doğrudur ama daha yavaştır.</p></div></details>
+      <details class="q"><summary>Her uygulamada çalışır mı?</summary>
+        <div><p>Önünüzde metin alanı olan her uygulamaya yazar. Odakta bir alan yoksa metin, yapıştırmanız için panoda bırakılır.</p></div></details>
+      <details class="q"><summary>Söylediklerim bir yere gönderiliyor mu?</summary>
+        <div><p>Hayır. Ses ve metin Mac'te kalır. Sysbar'ın indirdiği tek şeyler seçtiğiniz modeller ve günlük güncelleme denetimidir.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar'ı edinin</h2>
+    <p>Ücretsiz ve açık kaynak; Apple silicon işlemcili Mac'lerde macOS 14 ve sonrası için. Homebrew ile kurun ya da uygulamayı indirin.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">macOS için indir</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Sysbar hakkında daha fazlası</h2>
+    <ul>
+      <li><a href="/tr/"><b>Türkçe</b><span>Sysbar'ı Türkçe tanıyın: günlük araçları çentiğin çevresinde bir araya getiren ücretsiz, açık kaynaklı uygulama.</span></a></li>
+      <li><a href="/tr/system-monitor/"><b>Menü çubuğu izleyicisi</b><span>CPU, GPU, bellek, güç, disk ve ağ menü çubuğunda; grafikler ve en çok kullanan uygulamalarla.</span></a></li>
+      <li><a href="/tr/notch/"><b>Çentiğin çevresinde</b><span>Araçlarınız çentiğin iki yanında; altından büyüyerek açılan bir panel.</span></a></li>
+      <li><a href="/tr/keep-awake/"><b>Uyanık tut</b><span>Mac'i, kapağı kapalıyken bile, istediğiniz süre boyunca uyanık tutun.</span></a></li>
+      <li><a href="/tr/fan-control/"><b>Sıcaklıklar ve fanlar</b><span>Sıcaklıklar, nedenini söyleyen bir ısı uyarısı ve elle fan kontrolü.</span></a></li>
+      <li><a href="/tr/window-switcher/"><b>Değiştirici</b><span>⌘ tuşuna basılı tutup Tab'a basın: çentiğin altında, her masaüstündeki her pencere için bir sıra.</span></a></li>
+      <li><a href="/tr/arrange-windows/"><b>Yerleşim</b><span>Yarım, üçte bir, dörtte bir ve ekranlar: öndeki pencereyi klavyeyle taşıyın ve boyutlandırın.</span></a></li>
+      <li><a href="/tr/command-bar/"><b>Komut Çubuğu</b><span>⌘Boşluk ile uygulamalar, dosyalar, işlemler, birimler, dövizler ve çeviriler, çentiğin altında.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Mac'te her gün kullandığınız araçlar, çentiğin çevresinde, tek bir yerel uygulamada.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Alt bilgi">
+      <div>
+        <h2>Rehberler (İngilizce)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Proje</h2>
+        <ul>
+          <li><a href="/changelog/">Sürüm notları</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub'da kaynak kodu</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Erişilebilirlik</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT lisansı</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><span aria-current="page" lang="tr">Türkçe</span><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

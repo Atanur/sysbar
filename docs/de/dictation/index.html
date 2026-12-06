@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diktat für den Mac mit Whisper, auf dem Gerät — Sysbar</title>
+<meta name="description" content="Kostenloses, quelloffenes Diktat für den Mac: fn⇧ halten, sprechen, der Text erscheint dort, wo Sie sind. Whisper läuft auf dem Mac, nichts verlässt ihn.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/de/dictation/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/dictation/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/dictation/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/dictation/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/dictation/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/dictation/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/dictation/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=0fb38ace43">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/de/dictation/">
+<meta property="og:title" content="Diktat für den Mac mit Whisper, auf dem Gerät — Sysbar">
+<meta property="og:description" content="Kostenloses, quelloffenes Diktat für den Mac: fn⇧ halten, sprechen, der Text erscheint dort, wo Sie sind. Whisper läuft auf dem Mac, nichts verlässt ihn.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diktat für den Mac mit Whisper, auf dem Gerät — Sysbar">
+<meta name="twitter:description" content="Kostenloses, quelloffenes Diktat für den Mac: fn⇧ halten, sprechen, der Text erscheint dort, wo Sie sind. Whisper läuft auf dem Mac, nichts verlässt ihn.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/de/dictation/",
+   "url": "https://sysbar.atanur.dev/de/dictation/",
+   "name": "Diktat für den Mac mit Whisper, auf dem Gerät — Sysbar",
+   "description": "Kostenloses, quelloffenes Diktat für den Mac: fn⇧ halten, sprechen, der Text erscheint dort, wo Sie sind. Whisper läuft auf dem Mac, nichts verlässt ihn.",
+   "inLanguage": "de",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Diktat",
+     "item": "https://sysbar.atanur.dev/de/dictation/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Gibt es ein kostenloses Offline-Diktat für den Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Das Diktat ist Teil von Sysbar, das kostenlos und quelloffen unter der MIT-Lizenz steht. Die Sprachmodelle laufen auf dem Mac, es funktioniert also ohne Internetverbindung, sobald ein Modell geladen ist. Es braucht macOS 14 oder neuer auf einem Mac mit Apple Silicon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kann ich Whisper auf meinem Mac ohne Kommandozeile nutzen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Schalten Sie das Diktat in den Einstellungen ein, laden Sie ein Modell mit einem Klick und halten Sie fn⇧, um in jeder App zu sprechen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Welches Modell soll ich für meine Sprache wählen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Für die meisten Large v3 Turbo. Öffnen Sie in den Einstellungen Fehler nach Sprache, um die sechs in Ihrer Sprache zu vergleichen: Base und Small sind viel schneller, machen aber mehr Fehler, und Large v3 ist etwas genauer, aber langsamer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Funktioniert es in jeder App?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Es tippt in jede App, die ein Textfeld vorn hat. Ist keines aktiv, bleibt der Text zum Einsetzen in der Zwischenablage."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wird das, was ich sage, irgendwohin gesendet?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein. Audio und Text bleiben auf dem Mac. Sysbar lädt nur die Modelle herunter, die Sie wählen, und prüft täglich auf Updates."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="brand" href="/de/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/de/#features">Funktionen</a>
+      <a href="/changelog/">Neuerungen</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/de/#install">Installieren</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Navigationspfad"><a href="/de/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Diktat</span></nav>
+<header class="hero">
+    <p class="eyebrow">Diktat</p>
+    <h1>Zwei Tasten halten, sprechen, und die Worte werden dort getippt, wo Sie sind.</h1>
+    <p class="lead">Das Diktat macht aus dem, was Sie sagen, Text, mit Whisper-Sprachmodellen, die auf dem Mac laufen, und tippt ihn in das Textfeld, in dem Sie gerade sind. Nichts, was Sie sagen, verlässt den Mac. Es ist kostenlos und quelloffen und bleibt aus, bis Sie es einschalten.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>So funktioniert es</h2>
+      <ul>
+        <li>Halten Sie <kbd>fn</kbd><kbd>⇧</kbd> gedrückt und sprechen Sie. Neben der Notch erscheint ein rotes Mikrofon, solange es zuhört, sein Schein folgt Ihrer Stimme;</li>
+        <li>lassen Sie los. Eine Wellenform erscheint, während das Modell aufschreibt, was Sie gesagt haben, meist ein bis zwei Sekunden lang;</li>
+        <li>der Text wird in das Textfeld getippt, in dem Sie sind. Ist kein Textfeld aktiv, bleibt er zum Einsetzen in der Zwischenablage. Was vorher in der Zwischenablage war, wird zurückgelegt, und das Diktat bleibt aus den Verläufen der Zwischenablage heraus.</li>
+      </ul>
+      <p>Sitzt Sysbar statt an der Notch in der Menüleiste, erscheint das Mikrofon dort.</p>
+    </section>
+
+    <section>
+      <h2>Ein Modell wählen</h2>
+      <p>Unter Einstellungen › Erweiterungen › Diktat stehen sechs Whisper-Modelle. Jedes ist für die Sprache, die Sie sprechen, nach Genauigkeit und Tempo bewertet, mit dem Anteil der Wörter, die es in einem Standardtest (FLEURS) falsch hat. <strong>Fehler nach Sprache</strong> vergleicht sie in 29 Sprachen.</p>
+      <ul>
+        <li><strong>Whisper Base</strong>, 82 MB: winzig und sehr schnell, am besten für Englisch;</li>
+        <li><strong>Whisper Small</strong>, 264 MB: schnell und klein, mit mehr Fehlern;</li>
+        <li><strong>Whisper Medium</strong>, 823 MB: genauer als Small, etwas schneller als Turbo;</li>
+        <li><strong>Whisper Large v3 Turbo (compact)</strong>, 574 MB: Turbo in einem kleineren Download, fast so genau;</li>
+        <li><strong>Whisper Large v3 Turbo</strong>, 874 MB: die beste Balance aus Genauigkeit und Tempo und das empfohlene Modell;</li>
+        <li><strong>Whisper Large v3</strong>, 1,08 GB: das genaueste und das langsamste.</li>
+      </ul>
+      <p>Ein Modell wird einmal geladen, anhand seiner Prüfsumme geprüft und auf dem Mac aufbewahrt. Es wird geladen, wenn Sie zu sprechen beginnen, und nach einigen ungenutzten Minuten wieder freigegeben, braucht also keinen Speicher, solange Sie nicht diktieren.</p>
+    </section>
+
+    <section>
+      <h2>Sprache</h2>
+      <p>Wählen Sie die Sprache, die Sie sprechen, oder lassen Sie das Modell sie erkennen. Wählen ist schneller und genauer. Die Modelle kennen etwa hundert Sprachen; die Bewertungen decken 29 davon ab.</p>
+    </section>
+
+    <section>
+      <h2>Stil</h2>
+      <p>Ein Stil für alles, was Sie diktieren. Die Wörter bleiben, wie Sie sie gesagt haben; nur Großschreibung und Satzzeichen ändern sich:</p>
+      <ul>
+        <li><strong>Text</strong>, für E-Mails und Dokumente: Großschreibung und vollständige Satzzeichen;</li>
+        <li><strong>Nachrichten</strong>, für Nachrichten bei der Arbeit: Großschreibung, ohne Punkt am Ende;</li>
+        <li><strong>Chat</strong>, für schnelle Chats mit Freunden: keine Großbuchstaben und kein Punkt;</li>
+        <li><strong>Fröhlich</strong>, wenn es beschwingt klingen soll: ein Ausrufezeichen am Ende.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Ihre Wörter und Korrekturen</h2>
+      <p>Fügen Sie die Namen und Begriffe hinzu, die Sie verwenden, etwa Personen, Produkte oder Orte, und das Modell soll sie erwarten, sodass es sie eher so schreibt wie Sie. Für ein Wort, das es trotzdem falsch schreibt, fügen Sie eine Korrektur hinzu: Schreibt es „sis bar“, soll „Sysbar“ stehen. Korrekturen passen auf ganze Wörter, egal in welcher Schreibweise.</p>
+    </section>
+
+    <section>
+      <h2>Andere Geräusche während der Aufnahme</h2>
+      <p>Solange Sie sprechen, wird der Ton des Mac leiser gestellt, damit Musik nicht dazwischenredet und das Mikrofon die Lautsprecher nicht hört. Er kommt zurück, wenn Sie loslassen oder <kbd>Esc</kbd> drücken. Sie können stattdessen auch Stummschalten oder alles lassen, wie es ist.</p>
+    </section>
+
+    <section>
+      <h2>Ihr eigener Kurzbefehl</h2>
+      <p>Nehmen Sie einen anderen Kurzbefehl auf: zwei oder mehr von <kbd>fn</kbd> <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>⌘</kbd> allein gehalten oder eine Taste mit Sondertasten, etwa <kbd>⌥</kbd><kbd>Leertaste</kbd>. Wählen Sie <strong>Halten</strong>, um aufzunehmen, solange die Tasten gedrückt sind, oder <strong>Drücken</strong>, um mit einem Druck zu starten und mit dem nächsten zu beenden.</p>
+      <p><kbd>Esc</kbd> verwirft eine Aufnahme. <kbd>fn</kbd><kbd>⇧</kbd> mit einer Pfeiltaste zum Markieren von Text startet nie eine.</p>
+    </section>
+
+    <section>
+      <h2>Stille bleibt still</h2>
+      <p>Sprachmodelle erfinden bekanntlich einen Satz, wenn sie nichts hören. Das Diktat tippt bei einer Aufnahme ohne Sprache nichts: Es prüft, wie laut die Aufnahme ist, und ein kleiner Stimmdetektor lässt die Teile weg, in denen niemand sprach.</p>
+    </section>
+
+    <section>
+      <h2>Berechtigungen und Datenschutz</h2>
+      <p>Das Diktat braucht die Berechtigung für das Mikrofon, um Sie zu hören, und für die Bedienungshilfen, um in andere Apps zu tippen. Ohne Bedienungshilfen bleibt der Text in der Zwischenablage. Aufnahmen bleiben nur im Speicher, solange sie aufgeschrieben werden, und werden nie gespeichert oder irgendwohin gesendet.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details class="q"><summary>Gibt es ein kostenloses Offline-Diktat für den Mac?</summary>
+        <div><p>Ja. Das Diktat ist Teil von Sysbar, das kostenlos und quelloffen unter der MIT-Lizenz steht. Die Sprachmodelle laufen auf dem Mac, es funktioniert also ohne Internetverbindung, sobald ein Modell geladen ist. Es braucht macOS 14 oder neuer auf einem Mac mit Apple Silicon.</p></div></details>
+      <details class="q"><summary>Kann ich Whisper auf meinem Mac ohne Kommandozeile nutzen?</summary>
+        <div><p>Ja. Schalten Sie das Diktat in den Einstellungen ein, laden Sie ein Modell mit einem Klick und halten Sie <kbd>fn</kbd><kbd>⇧</kbd>, um in jeder App zu sprechen.</p></div></details>
+      <details class="q"><summary>Welches Modell soll ich für meine Sprache wählen?</summary>
+        <div><p>Für die meisten Large v3 Turbo. Öffnen Sie in den Einstellungen <strong>Fehler nach Sprache</strong>, um die sechs in Ihrer Sprache zu vergleichen: Base und Small sind viel schneller, machen aber mehr Fehler, und Large v3 ist etwas genauer, aber langsamer.</p></div></details>
+      <details class="q"><summary>Funktioniert es in jeder App?</summary>
+        <div><p>Es tippt in jede App, die ein Textfeld vorn hat. Ist keines aktiv, bleibt der Text zum Einsetzen in der Zwischenablage.</p></div></details>
+      <details class="q"><summary>Wird das, was ich sage, irgendwohin gesendet?</summary>
+        <div><p>Nein. Audio und Text bleiben auf dem Mac. Sysbar lädt nur die Modelle herunter, die Sie wählen, und prüft täglich auf Updates.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar herunterladen</h2>
+    <p>Kostenlos und Open Source, für macOS 14 oder neuer auf Macs mit Apple Silicon. Installieren Sie es mit Homebrew oder laden Sie die App herunter.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Für macOS herunterladen</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Mehr über Sysbar</h2>
+    <ul>
+      <li><a href="/de/"><b>Deutsch</b><span>Sysbar auf Deutsch kennenlernen: die kostenlose Open-Source-App mit den Alltagswerkzeugen rund um die Notch des Mac.</span></a></li>
+      <li><a href="/de/system-monitor/"><b>Menüleisten-Monitor</b><span>CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste, mit Diagrammen und den aktivsten Apps.</span></a></li>
+      <li><a href="/de/notch/"><b>Rund um die Notch</b><span>Ihre Werkzeuge in zwei Ohren neben der Notch und ein Panel, das unter ihr aufklappt.</span></a></li>
+      <li><a href="/de/keep-awake/"><b>Wach halten</b><span>Den Mac wach halten, auch bei geschlossenem Deckel, so lange Sie möchten.</span></a></li>
+      <li><a href="/de/fan-control/"><b>Temperaturen und Lüfter</b><span>Temperaturen, eine Hitzewarnung, die den Grund nennt, und manuelle Lüftersteuerung.</span></a></li>
+      <li><a href="/de/window-switcher/"><b>Umschalter</b><span>⌘ halten und Tab drücken: eine Reihe mit jedem Fenster auf jedem Schreibtisch, unter der Notch.</span></a></li>
+      <li><a href="/de/arrange-windows/"><b>Anordnen</b><span>Hälften, Drittel, Viertel und Bildschirme: das vorderste Fenster per Tastatur bewegen und in der Größe ändern.</span></a></li>
+      <li><a href="/de/command-bar/"><b>Befehlsleiste</b><span>⌘Leertaste für Apps, Dateien, Rechnungen, Einheiten, Währungen und Übersetzungen, unter der Notch.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Website">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Alltägliche Mac-Werkzeuge rund um die Notch, in einer nativen App.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Fußzeile">
+      <div>
+        <h2>Anleitungen (Englisch)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="/changelog/">Versionshinweise</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Quellcode auf GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Barrierefreiheit</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT-Lizenz</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><span aria-current="page" lang="de">Deutsch</span><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

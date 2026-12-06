@@ -4,7 +4,9 @@
   "name": "sysbar-site",
   "compatibility_date": "2026-10-01",
   "assets": {
-    "directory": "./docs"
+    "directory": "./docs",
+    // docs/404.html (built by scripts/pages.py) for any address that isn't on the site, with a 404 status.
+    "not_found_handling": "404-page"
   },
   "routes": [
     { "pattern": "sysbar.atanur.dev", "custom_domain": true }
