@@ -1792,7 +1792,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 #system .sy-spark .a { stroke: none; fill-opacity: .16; }
 #system .sy-spark .z { stroke: rgba(255,255,255,.28); stroke-width: .7; stroke-dasharray: 2 3; }
 
-#system .sy-apps, #system .sy-temps { margin-top: 12px; }
+#system .sy-apps { margin-top: 12px; }
 #system .sy-apps-t { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
 #system .sy-arow { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 62px); align-items: center; height: 24px; font-size: 12.5px; }
 #system .sy-arow.sy-3 { grid-template-columns: minmax(0, 1fr) 64px 64px; }
@@ -1801,24 +1801,12 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 #system .sy-arow.sy-h { height: 20px; font-size: 11px; color: var(--sec); }
 #system .sy-arow.sy-h .sy-cur { color: #fff; }
 
-#system .sy-temps { padding: 12px; border-radius: 12px; background: var(--fill); }
-#system .sy-trow { display: flex; align-items: center; gap: 8px; }
-#system .sy-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--low); flex: none; transition: background-color .4s ease; }
-#system .sy-med { font-weight: 600; }
-#system .sy-cap { font-size: 11px; color: var(--sec); }
-#system .sy-sp { flex: 1; }
-#system .sy-srcs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-#system .sy-src { text-align: center; padding: 5px 0; border-radius: 7px; background: rgba(255,255,255,.04); transition: background-color .3s ease; }
-#system .sy-src.hot { background: rgba(255,255,255,.1); }
-#system .sy-src small { display: block; font-size: 10.5px; color: var(--sec); }
-#system .sy-src b { font-weight: 400; font-size: 13px; }
-#system .sy-src.hot b { font-weight: 600; }
 
 /* ring that ties an explanation to the part of the panel it describes (pointer only) */
-#system .sy-card, #system .sy-spark, #system .sy-apps, #system .sy-temps { outline: 1.5px solid transparent; outline-offset: 3px; transition: outline-color .25s ease; }
+#system .sy-card, #system .sy-spark, #system .sy-apps { outline: 1.5px solid transparent; outline-offset: 3px; transition: outline-color .25s ease; }
 #system .sy-ui[data-hl="graphs"] .sy-spark,
 #system .sy-ui[data-hl="color"] [data-card="cpu"] .sy-spark, #system .sy-ui[data-hl="color"] [data-card="gpu"] .sy-spark, #system .sy-ui[data-hl="color"] [data-card="pwr"] .sy-spark,
-#system .sy-ui[data-hl="both"] [data-mirror], #system .sy-ui[data-hl="apps"] .sy-apps, #system .sy-ui[data-hl="temps"] .sy-temps,
+#system .sy-ui[data-hl="both"] [data-mirror], #system .sy-ui[data-hl="apps"] .sy-apps,
 #system .sy-ui[data-hl="power"] [data-card="pwr"] { outline-color: rgba(156,196,255,.9); }
 
 /* ---- the six explanations ---- */
@@ -1882,7 +1870,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   #system .sy-spark { height: 38px; }
   #system .sy-arow { grid-template-columns: minmax(0, 1fr) 64px 64px; }
   #system .sy-arow .sy-opt { display: none; }
-  #system .sy-srcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #system .sy-tbody { font-size: 11.5px; padding: 12px 12px 14px; }
   #system .sy-point { grid-template-columns: 36px minmax(0, 1fr); gap: 0 14px; padding: 12px 8px; }
   #system .sy-chip { width: 36px; height: 36px; }
@@ -1891,8 +1878,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 /* Reduced motion: one still frame, no ticking; tabs and the terminal still work, instantly. */
 @media (prefers-reduced-motion: reduce) {
   #system .sy-caret { animation: none; }
-  #system .sy-dev, #system .sy-point, #system .sy-pill, #system .sy-dot, #system .sy-src,
-  #system .sy-card, #system .sy-spark, #system .sy-apps, #system .sy-temps { transition: none; }
+  #system .sy-dev, #system .sy-point, #system .sy-pill,
+  #system .sy-card, #system .sy-spark, #system .sy-apps { transition: none; }
 }
 </style>
 
@@ -1914,7 +1901,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     <symbol id="sy-i-check" viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></symbol>
     <symbol id="sy-i-updown" viewBox="0 0 16 16"><path d="m5 6.2 3-2.8 3 2.8M5 9.8l3 2.8 3-2.8"/></symbol>
     <symbol id="sy-i-list" viewBox="0 0 16 16"><path d="M5.6 4.2h8M5.6 8h8M5.6 11.8h8"/><path d="M2.4 4.2h.01M2.4 8h.01M2.4 11.8h.01" stroke-width="1.8"/></symbol>
-    <symbol id="sy-i-thermo" viewBox="0 0 16 16"><path d="M6.4 9.3V3.6a1.6 1.6 0 0 1 3.2 0v5.7a3 3 0 1 1-3.2 0Z"/><path d="M8 5.6v5"/></symbol>
     <symbol id="sy-i-bolt" viewBox="0 0 7 10"><path d="M4.2 0 0 5.6h2.9L2.4 10 7 4.2H4z" fill="currentColor" stroke="none"/></symbol>
   </defs>
 </svg>
@@ -1929,7 +1915,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   <div class="sy-glance">
     <figure class="sy-fig">
       <div class="sy-ui" id="sy-main" inert aria-hidden="true"></div>
-      <figcaption class="sy-sample"><span class="sy-sr">Sysbar's System page: cards for CPU, GPU, memory, power, disk and network, each with a live graph, then a Top apps table and the CPU, GPU, memory and battery temperatures. </span>Sample numbers. The real thing reads your Mac.</figcaption>
+      <figcaption class="sy-sample"><span class="sy-sr">Sysbar's System page: cards for CPU, GPU, memory, power, disk and network, each with a live graph and a Top apps table. </span>Sample numbers. The real thing reads your Mac.</figcaption>
     </figure>
 
     <ul class="sy-points">
@@ -1952,11 +1938,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
         <span class="sy-chip" aria-hidden="true"><svg class="sy-i"><use href="#sy-i-list"/></svg></span>
         <h3>Top apps</h3>
         <p>CPU, memory, GPU, network and estimated energy per app. Helper processes fold into their app, and CPU is a share of the whole Mac, so the rows never add up to more than the total.</p>
-      </li>
-      <li class="sy-point" data-hl="temps">
-        <span class="sy-chip" aria-hidden="true"><svg class="sy-i"><use href="#sy-i-thermo"/></svg></span>
-        <h3>Temperatures and fans</h3>
-        <p>A Fans tab shows the CPU, GPU, memory and battery temperatures, and a plain-words reason when the Mac warms up. A heat warning appears only when the heat is out of the ordinary.</p>
       </li>
       <li class="sy-point" data-hl="power">
         <span class="sy-chip" aria-hidden="true"><svg class="sy-i"><use href="#sy-i-plug"/></svg></span>
@@ -2139,8 +2120,6 @@ function tableHTML(dev) {
     : `<div class="sy-arow sy-3"><span>${r[0]}</span><span data-a="${i}:cpu"></span><span>${r[2]}</span></div>`).join("");
   return `<div class="sy-apps"><p class="sy-apps-t">${full ? "Top apps" : "Busiest processes"}</p>${head}${rows}</div>`;
 }
-const tempsHTML = `<div class="sy-temps"><div class="sy-trow"><span class="sy-dot" data-dot></span><span class="sy-med" data-cause>Normal</span><span class="sy-sp"></span><span class="sy-cap" data-trend></span></div>
-  <div class="sy-srcs"><div class="sy-src" data-src="cpu"><small>CPU</small><b data-v="tcpu"></b></div><div class="sy-src" data-src="gpu"><small>GPU</small><b data-v="tgpu"></b></div><div class="sy-src"><small>Memory</small><b data-v="tmem"></b></div><div class="sy-src"><small>Battery</small><b data-v="tbat"></b></div><div class="sy-src"><small>Fans</small><b data-fan></b></div></div></div>`;
 const gearHTML = `<span class="sy-gear">${ico("gear")}</span>`;
 const pillsHTML = (sel, all) => `<div class="sy-tabs">${all.map(([id, name]) => `<span class="sy-pill${id === sel ? " sel" : ""}">${name}</span>`).join("")}</div>`;
 const DEVICE_NAMES = [["mac", "This Mac"], ["vps", "vps"], ["mini", "mini"]];
@@ -2207,24 +2186,12 @@ function paintTable(view) {
     if (text !== c.last) { c.last = text; c.el.textContent = text; }
   }
 }
-function paintThermal(view) {
-  const t = $(".sy-temps", view.el);
-  if (!t) return;
-  const l = view.dev.live, hot = l.cpu > .5, rpm = hot ? Math.round(1400 + l.cpu * 2600) : 0;
-  const cause = l.cpu > .75 ? "Heavy work" : l.gpu > .5 ? "Graphics work" : l.cpu > .5 ? "Processor work" : l.cpu < .2 ? "Cooling down" : "Normal";
-  $("[data-cause]", t).textContent = cause;
-  $("[data-dot]", t).style.background = l.cpu > .75 ? "var(--high)" : (l.cpu > .5 || l.gpu > .5) ? "var(--mid)" : "var(--charge)";
-  $("[data-trend]", t).textContent = `${l.cpu > .4 ? "↗" : "↘"} ${(Math.abs(l.cpu - .4) * 1.4).toFixed(1)}°/min`;
-  $("[data-fan]", t).textContent = rpm ? `${rpm.toLocaleString("en-US")} rpm` : "Stopped";
-  $("[data-src=cpu]", t).classList.toggle("hot", l.cpu >= l.gpu);
-  $("[data-src=gpu]", t).classList.toggle("hot", l.gpu > l.cpu);
-}
-function paint(view) { paintValues(view); paintTable(view); paintThermal(view); drawSparks(view); }
+function paint(view) { paintValues(view); paintTable(view); drawSparks(view); }
 
 const mainView = { el: $("#sy-main"), dev: devices.mac, binds: [], cells: [], sparks: [] };
 const remoteView = { el: $("#sy-remote-ui"), dev: devices.mac, binds: [], cells: [], sparks: [] };
 views.push(mainView, remoteView);
-mount(mainView, `<div class="sy-uh">${pillsHTML("mac", [["mac", "This Mac"]])}${gearHTML}</div>${cardsHTML(devices.mac)}${tableHTML(devices.mac)}${tempsHTML}`);
+mount(mainView, `<div class="sy-uh">${pillsHTML("mac", [["mac", "This Mac"]])}${gearHTML}</div>${cardsHTML(devices.mac)}${tableHTML(devices.mac)}`);
 
 /* ==========================================================================
    5. Remote devices: a real tablist, the panel follows the selection
@@ -2320,7 +2287,7 @@ function frame(now) {
   if (!visible || document.hidden || reduce) return;
   const dt = lastNow ? Math.min(now - lastNow, 100) : 16; lastNow = now;
   if (!lastTick) lastTick = now;
-  if (now - lastTick >= TICK_MS) { lastTick = now; for (const d of Object.values(devices)) tick(d); for (const v of views) { drawSparks(v); paintTable(v); paintThermal(v); } }
+  if (now - lastTick >= TICK_MS) { lastTick = now; for (const d of Object.values(devices)) tick(d); for (const v of views) { drawSparks(v); paintTable(v); } }
   const k = 1 - Math.exp(-dt / 210), phase = clamp((now - lastTick) / TICK_MS);
   for (const d of Object.values(devices)) glide(d, k);
   for (const v of views) {
