@@ -1,0 +1,82 @@
+<!--
+title: Mac için ücretsiz menü çubuğu sistem izleyici — Sysbar
+description: Mac menü çubuğu için ücretsiz, açık kaynaklı sistem izleyici: CPU, GPU, bellek, güç, disk ve ağ; grafikler ve en çok kullanan uygulamalar. macOS 14+.
+path: /tr/system-monitor/
+crumb: Menü çubuğu izleyicisi
+card: CPU, GPU, bellek, güç, disk ve ağ menü çubuğunda; grafikler ve en çok kullanan uygulamalarla.
+lang: tr
+translation-of: /system-monitor/
+order: 5
+-->
+  <header class="hero">
+    <p class="eyebrow">Menü çubuğu izleyicisi</p>
+    <h1>Mac menü çubuğu için bir sistem izleyici.</h1>
+    <p class="lead">Sysbar, CPU, GPU, bellek, güç, disk ve ağı menü çubuğunda ince seviye çubukları ve sayılar olarak gösterir. Tıklayınca grafikler ve en çok kullanan uygulamalarla dolu bir panel açılır. Beklerken bir CPU çekirdeğinin %1'inden azını ve yaklaşık 20 MB bellek kullanır.</p>
+    <figure class="shot">
+      <img src="/assets/shots/panel.png" width="366" height="402" alt="Sysbar'ın bir MacBook Pro'daki paneli: CPU %27, GPU %2, 12,3 GB kullanılan bellek, şarj olurken 13 W güç, disk ve ağ trafiği için kartlar; her birinde bir grafik var.">
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>İstediğiniz değerleri seçin</h2>
+      <p>Bunlardan istediğinizi Sistem sayfasında, Ayarlar › Uzantılar › Sistem'de seçin ve sürükleyerek istediğiniz sıraya koyun:</p>
+      <ul>
+        <li><strong>CPU</strong> ve <strong>GPU</strong> yükü;</li>
+        <li><strong>bellek</strong> kullanımı;</li>
+        <li>Mac'in çektiği <strong>güç</strong>;</li>
+        <li><strong>disk</strong> ve <strong>ağ</strong> etkinliği.</li>
+      </ul>
+      <p>Her biri ince bir seviye çubuğu ve sabit genişlikli bir sayıdır, örneğin <code>%3</code>, <code>9.7G</code> ya da <code>12W</code>; bu yüzden bir değer %3'ten %100'e çıksa da menü çubuğu hiç kaymaz.</p>
+      <p>Pil, yalnızca önemli olduğunda aralarına katılır. Pille çalışırken şarj düzeyi, sizin seçtiğiniz bir seviyenin altına düşünce görünür: her zaman, %80, %50 (varsayılan) ya da %20. Başta nötr kalır, şarj azaldıkça sarıya, sonra kırmızıya döner.</p>
+    </section>
+
+    <section>
+      <h2>Görünümler ve renkler</h2>
+      <p>Sistem sayfasında üç görünüm vardır: <strong>çubuklar ve değerler</strong>, en küçük olan <strong>yalnızca çubuklar</strong> ya da <strong>yalnızca değerler</strong>. Çubuklar zıplamaz, yeni seviyeye kayarak geçer.</p>
+      <p>Renkli çubukları açarsanız her çubuk nötr başlar, yük arttıkça sarıya, turuncuya ve kırmızıya döner. Kapatırsanız çubuklar menü çubuğunun kendi rengini izler. İkisi de açık ve koyu menü çubuklarına uyum sağlar.</p>
+    </section>
+
+    <section>
+      <h2>Her ölçüm için bir kart içeren panel</h2>
+      <p>Değerlere tıklayın, her ölçüm için bir kart içeren bir panel açılır. Her kartta son 150 örneğin grafiği bulunur.</p>
+      <ul>
+        <li>Kartlar siyah, beyaz ve gridir. Renk yalnızca bir anlam taşıdığında görünür: yük arttıkça grafik sarıya, turuncuya ve kırmızıya döner; pile giren şarj yeşildir.</li>
+        <li>Disk, Ağ ve Güç, sıfır çizgisinin iki yanında iki çizgi çizer: okuma ve yazma, indirme ve yükleme, Mac'in kullandığı ve şarj olurken pile giden güç.</li>
+        <li>Disk kartının köşesi kalan boş yeri gösterir; %15'in altında sarı, %5'in altında kırmızıdır. Ağ kartının köşesi Wi-Fi mi Ethernet mi olduğunu gösterir.</li>
+        <li>Güç, pille çalışırken şarj düzeyini ve kalan süreyi gösterir. Adaptör takılıyken yüzdenin yanında bir şimşek simgesi durur; şarj olurken yeşildir.</li>
+      </ul>
+      <p>Bir karta tıklarsanız Etkinlik Monitörü ilgili sekmede, Güç için ise Pil ayarları açılır. Etkinlik Monitörü zaten çalışıyorsa öne gelir. Sistem sayfası kartları tek ya da iki sütun olarak dizer. Menü çubuğu öğesine sağ tıklarsanız Ayarlar, Güncellemeleri denetle, Hakkında ve Çık seçenekleri görünür.</p>
+    </section>
+
+    <section>
+      <h2>En çok kullanan uygulamalar</h2>
+      <p>Kartların altındaki En çok kullanan uygulamalar tablosu, her uygulama için CPU, bellek, GPU, ağ ve tahmini enerjiyi gösterir. Yardımcı işlemler kendi uygulamasının içinde toplanır. CPU, tıpkı CPU kartı gibi, tüm Mac'in payıdır; bu yüzden satırların toplamı hiçbir zaman toplam değeri aşmaz. Sistem sayfasından sütunları ve satır sayısını ayarlayabilir ya da tabloyu gizleyebilirsiniz.</p>
+      <p>Uygulama başına değerler yalnızca kendi kullanıcınızın işlemlerini kapsar. Enerji, macOS'un kendi tahminidir; bu yüzden toplam güçten düşüktür. Ağ, TCP ve UDP soketlerini sayar, yerel döngü (loopback) trafiğini dışarıda bırakır; bir VPN de bir uygulamanın değerinin Ağ kartından farklı çıkmasına neden olabilir.</p>
+    </section>
+
+    <section>
+      <h2>Sürekli açık bırakacak kadar hafif</h2>
+      <p>Menü çubuğunda ya da çentiğin yanında beklerken Sysbar tek bir CPU çekirdeğinin %1'inden azını ve yaklaşık 20 MB bellek kullanır. Panel bir kez açıldıktan sonra yaklaşık 35 MB'de durur. Mac ya da ekranları uyurken örnekleme yapmaz.</p>
+      <p>Yenileme hızını Sistem sayfasındaki bir kaydırıcıyla 0,1 ile 5 saniye arasında seçersiniz. Varsayılan 2 saniyedir. Daha hızlı yenileme daha çok CPU kullanır. Bir grafik 150 örnek tutar; yani en hızlı ayarda 15 saniyeyi, varsayılanda 5 dakikayı kapsar. Uygulamalar tablosu en fazla saniyede bir yenilenir.</p>
+    </section>
+
+    <section>
+      <h2>Yalnızca ölçülebilen şeyler</h2>
+      <p>CPU, bellek, disk ve ağ macOS çekirdek sayaçlarından gelir. GPU kullanımı grafik sürücüsünün istatistiklerinden, toplam güç ise Sistem Yönetim Denetleyicisi'nden (SMC) alınır. Güncel macOS'ta CPU ve bellek gücü root yetkisi olmadan okunamaz; Sysbar tahmin yürütmek yerine bunları göstermez. Tahmin olan değerler bunu belirtir.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Sık sorulanlar</h2>
+      <details class="q"><summary>Mac menü çubuğu için ücretsiz bir sistem izleyici var mı?</summary>
+        <div><p>Evet. Sysbar ücretsizdir ve MIT lisansıyla açık kaynaklıdır; hesap, reklam ya da uygulama içi satın alma yoktur. CPU, GPU, bellek, güç, disk ve ağı menü çubuğunda gösterir; Apple silicon işlemcili Mac'lerde macOS 14 ya da sonrasını gerektirir.</p></div></details>
+      <details class="q"><summary>Mac menü çubuğunda CPU kullanımını nasıl gösteririm?</summary>
+        <div><p>Sysbar'ı kurun, menü çubuğu öğesine sağ tıklayın, Ayarlar › Uzantılar › Sistem'i seçin ve değerlerden CPU'yu işaretleyin. İnce bir seviye çubuğu ve yüzde olarak görünür. Çubukların, değerlerin ya da ikisinin birden gösterilmesini aynı sayfada seçersiniz.</p></div></details>
+      <details class="q"><summary>Mac menü çubuğunda GPU kullanımını nasıl görürüm?</summary>
+        <div><p>Sistem sayfasında, Ayarlar › Uzantılar › Sistem'de GPU'yu seçin; menü çubuğunda diğer değerlerin yanında yer alır. Değeri grafik sürücüsünün istatistiklerinden gelir. Panelde grafikli bir kartı vardır, En çok kullanan uygulamalar tablosunda da bir GPU sütunu bulunur.</p></div></details>
+      <details class="q"><summary>Bir sistem izleyici Mac'imi yavaşlatır mı?</summary>
+        <div><p>Sysbar, sistemin kendi sayaçlarını kullanan, Swift ile yazılmış bir uygulamadır. Beklerken bir CPU çekirdeğinin %1'inden azını ve yaklaşık 20 MB bellek kullanır; Mac uyurken örnekleme yapmaz. Daha hızlı bir yenileme hızı daha çok CPU kullanır.</p></div></details>
+      <details class="q"><summary>Intel işlemcili Mac'lerde çalışır mı?</summary>
+        <div><p>Hayır. Sysbar, Apple silicon işlemcili (M1 ya da daha yenisi) bir Mac'te macOS 14 Sonoma ya da sonrasını gerektirir.</p></div></details>
+    </section>
+  </div>

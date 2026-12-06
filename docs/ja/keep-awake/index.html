@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac を蓋を閉じてもスリープさせない方法 — Sysbar</title>
+<meta name="description" content="MacBook を蓋を閉じたままスリープさせない。1時間、指定時刻まで、充電中、アプリの起動中など。無料のオープンソース、macOS 14 以降。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/ja/keep-awake/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/keep-awake/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/keep-awake/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/keep-awake/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/keep-awake/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/keep-awake/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/keep-awake/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/ja/keep-awake/">
+<meta property="og:title" content="Mac を蓋を閉じてもスリープさせない方法 — Sysbar">
+<meta property="og:description" content="MacBook を蓋を閉じたままスリープさせない。1時間、指定時刻まで、充電中、アプリの起動中など。無料のオープンソース、macOS 14 以降。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac を蓋を閉じてもスリープさせない方法 — Sysbar">
+<meta name="twitter:description" content="MacBook を蓋を閉じたままスリープさせない。1時間、指定時刻まで、充電中、アプリの起動中など。無料のオープンソース、macOS 14 以降。">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/ja/keep-awake/",
+   "url": "https://sysbar.atanur.dev/ja/keep-awake/",
+   "name": "Mac を蓋を閉じてもスリープさせない方法 — Sysbar",
+   "description": "MacBook を蓋を閉じたままスリープさせない。1時間、指定時刻まで、充電中、アプリの起動中など。無料のオープンソース、macOS 14 以降。",
+   "inLanguage": "ja",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/ja/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "スリープさせない",
+     "item": "https://sysbar.atanur.dev/ja/keep-awake/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "外部ディスプレイなしで、MacBook を蓋を閉じたまま起動し続けられますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい。macOS は通常、ディスプレイ、キーボード、電源がつながっていない限り、蓋を閉じるとスリープします。Sysbar は、バッテリー駆動でも電源接続中でも、選んだ時間だけ蓋を閉じたままスリープさせません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "バッテリーを消耗しますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "バッテリー駆動中に残量が 20%（選べば 10% または 30%）まで下がると、スリープさせない状態は自動的に終わります。バッテリーを使い切るまで動かす設定にはできません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "caffeinate とは何が違いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "caffeinate はアイドル中のスリープを防ぎますが、蓋を閉じると MacBook はスリープします。Sysbar は、蓋を閉じた MacBook をスリープさせず、自動的に終了し、ほかのシステムの数値と同じ場所にあります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "管理者権限が必要ですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "最初の一度だけです。macOS が、システム設定で Sysbar のヘルパーを承認するよう求めます。蓋のない Mac では、ヘルパーは不要です。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <nav class="nav" aria-label="メインメニュー">
+    <a class="brand" href="/ja/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/ja/#features">機能</a>
+      <a href="/changelog/">新機能</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/ja/#install">インストール</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/ja/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">スリープさせない</span></nav>
+<header class="hero">
+    <p class="eyebrow">スリープさせない</p>
+    <h1>蓋を閉じても、Mac をスリープさせない。</h1>
+    <p class="lead">Sysbar は、蓋を閉じた MacBook を、1 時間、指定した時刻まで、充電している間、またはアプリが開いている間、スリープさせません。時間が来るかバッテリーが少なくなると自動的に終了し、その理由を表示します。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>タブはひとつ、必要な時間だけ</h2>
+      <p>「設定 › 機能拡張」で「スリープさせない」をオンにすると、Sysbar のパネルに、メニューバーでもノッチの下でも、システムの隣に<strong>スリープさせない</strong>タブが加わります。Mac をスリープさせない方法ごとにタイルがあります。</p>
+      <ul>
+        <li><strong>1時間</strong>または <strong>4時間</strong></li>
+        <li><strong>指定した時刻まで</strong>（今日。その時刻を過ぎていれば明日）</li>
+        <li><strong>オフにするまで</strong></li>
+        <li><strong>充電器をつないでいる間</strong>（ノート型の Mac）</li>
+        <li><strong>アプリが開いている間</strong>（起動中のアプリから選択）</li>
+      </ul>
+      <p>ノート型の Mac では、蓋を閉じたまま動かし続けられるので、ダウンロードやビルド、通話は、かばんの中や外部ディスプレイでも続きます。Mac mini、Mac Studio、iMac など蓋のない Mac では、同じタイルが、アイドル中のスリープを防ぎます。</p>
+      <p>オンの間、タブには円盤の中に大きなアイコンが表示されます。時刻や時間を指定して動作中は、その周りのリングが時間とともに減っていき、横にカウントダウンと<strong>オフにする</strong>ボタンが表示されます。ノッチの周りでは、アイランド上のスリープさせないのアイコンが、オンの間アクセントカラーになります。</p>
+    </section>
+
+    <section>
+      <h2>うっかり付けっぱなしにならない</h2>
+      <p>かばんの中の閉じた Mac は熱を持つことがあります。そのため、スリープさせない状態は必ず自動的に終わります。</p>
+      <ul>
+        <li>時間が来たとき、または「充電中」の設定で充電器を抜いたとき。</li>
+        <li>バッテリー駆動中に残量が 20% まで下がったとき（設定で 10%、20%、30% から選べます。オフにはできません）。</li>
+        <li>Sysbar が終了したとき、クラッシュしたとき、応答しなくなったとき。</li>
+      </ul>
+      <p>タブには、終了した理由が表示されます。ほかの場所でスリープさせない設定がオフにされても、Sysbar は数秒以内に気づきます。</p>
+    </section>
+
+    <section>
+      <h2>毎回パスワードを求められない</h2>
+      <p>ノート型の Mac では、Sysbar は、システム設定で一度だけ承認する小さなヘルパーを通じて、システム自身のスリープのスイッチ（<code>pmset disablesleep</code>）を設定します。その後はパスワードを求められません。ヘルパーは Sysbar が使っている間だけ動き、できるのは、ファンの回転数の設定と、蓋を閉じた状態で Mac をスリープさせないことだけです。</p>
+    </section>
+
+    <section>
+      <h2>チャットアプリで「オンライン」のままにする</h2>
+      <p>タブの<strong>アイドル時にマウスを動かす</strong>スイッチをオンにすると、あなたが席を離れている間に Sysbar がマウスを動かすので、チャットアプリに離席中と表示されません。1 分間操作がないと（設定で 30 秒、1、2、5 分から選べます）、ポインタが短い曲線を描いて動き、戻ってきます。クリックや入力は行われず、画面がロックされているときやオフのときは待機し、アクセシビリティの許可を求めるのは、あなたがオンにしたときだけです。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details class="q"><summary>外部ディスプレイなしで、MacBook を蓋を閉じたまま起動し続けられますか？</summary>
+        <div><p>はい。macOS は通常、ディスプレイ、キーボード、電源がつながっていない限り、蓋を閉じるとスリープします。Sysbar は、バッテリー駆動でも電源接続中でも、選んだ時間だけ蓋を閉じたままスリープさせません。</p></div></details>
+      <details class="q"><summary>バッテリーを消耗しますか？</summary>
+        <div><p>バッテリー駆動中に残量が 20%（選べば 10% または 30%）まで下がると、スリープさせない状態は自動的に終わります。バッテリーを使い切るまで動かす設定にはできません。</p></div></details>
+      <details class="q"><summary>caffeinate とは何が違いますか？</summary>
+        <div><p><code>caffeinate</code> はアイドル中のスリープを防ぎますが、蓋を閉じると MacBook はスリープします。Sysbar は、蓋を閉じた MacBook をスリープさせず、自動的に終了し、ほかのシステムの数値と同じ場所にあります。</p></div></details>
+      <details class="q"><summary>管理者権限が必要ですか？</summary>
+        <div><p>最初の一度だけです。macOS が、システム設定で Sysbar のヘルパーを承認するよう求めます。蓋のない Mac では、ヘルパーは不要です。</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar を入手</h2>
+    <p>無料のオープンソースで、Apple シリコンを搭載した Mac の macOS 14 以降に対応しています。Homebrew でインストールするか、アプリをダウンロードしてください。</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">macOS 用をダウンロード</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Sysbar についてさらに詳しく</h2>
+    <ul>
+      <li><a href="/ja/"><b>日本語</b><span>Sysbar を日本語で紹介します。ノッチとメニューバーのための、無料のオープンソースのシステムモニタです。</span></a></li>
+      <li><a href="/ja/system-monitor/"><b>メニューバーのモニタ</b><span>CPU、GPU、メモリ、電力、ディスク、ネットワークをメニューバーに表示。グラフと負荷の高いアプリも確認できます。</span></a></li>
+      <li><a href="/ja/notch/"><b>ノッチの周り</b><span>数値とアイコンをノッチの両脇に表示。下からパネルが広がります。</span></a></li>
+      <li><a href="/ja/fan-control/"><b>温度とファン</b><span>温度、理由を伝える高温警告、手動のファン制御。</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="サイト">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Mac のノッチとメニューバーのための、ネイティブなシステムモニタ。</p>
+    </div>
+    <nav class="foot-nav" aria-label="フッター">
+      <div>
+        <h2>ガイド（英語）</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>プロジェクト</h2>
+        <ul>
+          <li><a href="/changelog/">リリースノート</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub のソースコード</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">アクセシビリティ</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT ライセンス</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><span aria-current="page" lang="ja">日本語</span><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

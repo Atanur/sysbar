@@ -1,0 +1,82 @@
+<!--
+title: Mac 菜单栏免费系统监视器 — Sysbar
+description: 免费开源的 Mac 菜单栏系统监视器：在菜单栏显示 CPU、GPU、内存、功耗、磁盘和网络，附带图表和占用最高的应用。支持 macOS 14 及更高版本。
+path: /zh-hans/system-monitor/
+crumb: 菜单栏监视器
+card: 在菜单栏显示 CPU、GPU、内存、功耗、磁盘和网络，附带图表和最忙的应用。
+lang: zh-Hans
+translation-of: /system-monitor/
+order: 5
+-->
+  <header class="hero">
+    <p class="eyebrow">菜单栏监视器</p>
+    <h1>Mac 菜单栏上的系统监视器。</h1>
+    <p class="lead">Sysbar 在菜单栏中用细细的电平条和数字显示 CPU、GPU、内存、功耗、磁盘和网络。点按它会打开一个面板，里面有图表和最忙的应用。待机时，它占用的 CPU 不到单个核心的 1%，内存约 20 MB。</p>
+    <figure class="shot">
+      <img src="/assets/shots/panel.png" width="366" height="402" alt="MacBook Pro 上的 Sysbar 面板：CPU 27%、GPU 2%、已用内存 12.3 GB、充电时功耗 13 W、磁盘和网络流量的卡片，每张都带有一张图表。">
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>选择你想看的读数</h2>
+      <p>在“设置 › 扩展 › 系统”的系统页面中，可以选择下面任意几项，并拖移成你喜欢的顺序：</p>
+      <ul>
+        <li><strong>CPU</strong> 和 <strong>GPU</strong> 负载；</li>
+        <li><strong>内存</strong>使用量；</li>
+        <li>Mac 消耗的<strong>功耗</strong>；</li>
+        <li><strong>磁盘</strong>和<strong>网络</strong>活动。</li>
+      </ul>
+      <p>每一项都是一条细细的电平条加上定宽数字，例如 <code>3%</code>、<code>9.7G</code> 或 <code>12W</code>，所以数值从 3% 变到 100% 时，菜单栏也不会错位。</p>
+      <p>电池只在需要时才加入。使用电池供电时，电量降到你选的水平才会显示：始终、80%、50%（默认）或 20%。它起初是中性色，电量降低后变为琥珀色，再变为红色。</p>
+    </section>
+
+    <section>
+      <h2>样式与颜色</h2>
+      <p>系统页面有三种样式：<strong>电平条加数值</strong>、最小的<strong>仅电平条</strong>，或<strong>仅数值</strong>。电平条会平滑地移到新的水平，而不是跳动。</p>
+      <p>开启彩色电平条后，每条电平条起初是中性色，随着负载升高依次变为琥珀色、橙色和红色。关闭后，电平条跟随菜单栏自身的颜色。两种方式都会适应浅色和深色菜单栏。</p>
+    </section>
+
+    <section>
+      <h2>每项指标一张卡片的面板</h2>
+      <p>点按这些读数，会打开一个面板，每项指标一张卡片。每张卡片都有最近 150 个样本的图表。</p>
+      <ul>
+        <li>卡片是黑、白、灰三色。只有在颜色有意义时才会出现：负载升高时，图表依次变为琥珀色、橙色和红色，充入电池的电量显示为绿色。</li>
+        <li>磁盘、网络和功耗会在零线两侧各画一条线：读取和写入、下载和上传、Mac 的用电和充电时流入电池的电量。</li>
+        <li>磁盘卡片的角上显示剩余空间，低于 15% 为琥珀色，低于 5% 为红色。网络卡片的角上显示 Wi-Fi 或以太网。</li>
+        <li>功耗显示电量和使用电池时的剩余时间。接通电源适配器时，百分比旁边有一个闪电图标，充电时为绿色。</li>
+      </ul>
+      <p>点按一张卡片，会打开活动监视器中对应的标签页，功耗则打开电池设置。如果活动监视器已在运行，它会被带到最前面。系统页面可以把卡片排成一列或两列。右键点按菜单栏项目，可以看到“设置”“检查更新”“关于”和“退出”。</p>
+    </section>
+
+    <section>
+      <h2>最忙的应用</h2>
+      <p>卡片下方的“主要应用”表格，按应用显示 CPU、内存、GPU、网络和估算的能耗。辅助进程会并入所属的应用。CPU 和 CPU 卡片一样，是占整台 Mac 的比例，所以各行相加不会超过总量。在系统页面可以设置列和行数，也可以隐藏这个表格。</p>
+      <p>每个应用的数据只涵盖你自己用户的进程。能耗是 macOS 自己的估算，所以比总功耗低。网络统计 TCP 和 UDP 套接字，不含本地回环流量，使用 VPN 时，应用的数字可能与网络卡片不同。</p>
+    </section>
+
+    <section>
+      <h2>轻到可以一直开着</h2>
+      <p>在菜单栏中或刘海旁待机时，Sysbar 占用的 CPU 不到单个核心的 1%，内存约 20 MB。打开过一次面板后，内存稳定在约 35 MB。Mac 或其显示器睡眠时，它会停止采样。</p>
+      <p>刷新频率用系统页面上的滑块选择，范围是 0.1 到 5 秒，默认是 2 秒。刷新越快，占用的 CPU 越多。一张图表保存 150 个样本，所以在最快的频率下涵盖 15 秒，在默认设置下涵盖 5 分钟。应用表格最多每秒刷新一次。</p>
+    </section>
+
+    <section>
+      <h2>只显示能测量的</h2>
+      <p>CPU、内存、磁盘和网络来自 macOS 内核的计数器。GPU 使用率来自图形驱动程序的统计数据，总功耗来自系统管理控制器。在当前的 macOS 上，没有 root 权限就无法读取 CPU 和内存的功耗，所以 Sysbar 宁可不显示，也不去猜。属于估算的数值会注明这一点。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>有没有适用于 Mac 菜单栏的免费系统监视器？</summary>
+        <div><p>有。Sysbar 免费，并以 MIT 许可证开源，没有账户、广告或应用内购买。它在菜单栏中显示 CPU、GPU、内存、功耗、磁盘和网络，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。</p></div></details>
+      <details class="q"><summary>如何在 Mac 菜单栏中显示 CPU 使用率？</summary>
+        <div><p>安装 Sysbar，右键点按它的菜单栏项目，选择“设置 › 扩展 › 系统”，在读数中选取 CPU。它会显示为一条细细的电平条和一个百分比。同一页面还可以选择电平条、数值或两者都显示。</p></div></details>
+      <details class="q"><summary>如何在 Mac 菜单栏中查看 GPU 使用率？</summary>
+        <div><p>在“设置 › 扩展 › 系统”的系统页面中选取 GPU，它就会和其他读数一起出现在菜单栏中。它的数值来自图形驱动程序的统计数据。面板中有它的卡片和图表，“主要应用”表格里也有一列 GPU。</p></div></details>
+      <details class="q"><summary>系统监视器会拖慢我的 Mac 吗？</summary>
+        <div><p>Sysbar 用 Swift 编写，使用系统自带的计数器。待机时它占用的 CPU 不到单个核心的 1%，内存约 20 MB，Mac 睡眠时会停止采样。刷新频率越快，占用的 CPU 越多。</p></div></details>
+      <details class="q"><summary>能在搭载 Intel 处理器的 Mac 上运行吗？</summary>
+        <div><p>不能。Sysbar 需要搭载 Apple 芯片（M1 或更新）的 Mac，并运行 macOS 14 Sonoma 或更高版本。</p></div></details>
+    </section>
+  </div>

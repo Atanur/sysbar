@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Systemmonitor für die MacBook-Notch — Sysbar</title>
+<meta name="description" content="Die MacBook-Notch nutzen: Sysbar zeigt Werte und Werkzeug-Symbole in zwei Ohren daneben und öffnet darunter ein Panel. Kostenlos, quelloffen, macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/de/notch/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/notch/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/notch/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/notch/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/notch/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/notch/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/notch/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/de/notch/">
+<meta property="og:title" content="Systemmonitor für die MacBook-Notch — Sysbar">
+<meta property="og:description" content="Die MacBook-Notch nutzen: Sysbar zeigt Werte und Werkzeug-Symbole in zwei Ohren daneben und öffnet darunter ein Panel. Kostenlos, quelloffen, macOS 14+.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Systemmonitor für die MacBook-Notch — Sysbar">
+<meta name="twitter:description" content="Die MacBook-Notch nutzen: Sysbar zeigt Werte und Werkzeug-Symbole in zwei Ohren daneben und öffnet darunter ein Panel. Kostenlos, quelloffen, macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/de/notch/",
+   "url": "https://sysbar.atanur.dev/de/notch/",
+   "name": "Systemmonitor für die MacBook-Notch — Sysbar",
+   "description": "Die MacBook-Notch nutzen: Sysbar zeigt Werte und Werkzeug-Symbole in zwei Ohren daneben und öffnet darunter ein Panel. Kostenlos, quelloffen, macOS 14+.",
+   "inLanguage": "de",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rund um die Notch",
+     "item": "https://sysbar.atanur.dev/de/notch/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Gibt es eine Dynamic Island für den Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar gibt der Notch des Mac eine ähnliche Aufgabe. Werte und Werkzeug-Symbole sitzen in zwei Ohren neben der Notch, und ein Panel wächst darunter hervor, wenn Sie den Zeiger dort ruhen lassen oder klicken. Es ist ein Systemmonitor mit ein paar kleinen Werkzeugen, kostenlos und quelloffen, für macOS 14 oder neuer mit Apple Silicon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was kann ich neben die MacBook-Notch legen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Auf die eine Seite Ihre Systemwerte (CPU, GPU, Speicher, Leistung, Laufwerk, Netzwerk und die Batterie), auf die andere ein Symbol für jedes eingeschaltete Werkzeug, etwa Lüfter, Wach halten, Versteck, Zwischenablage und Timer. Sie wählen, was in welches Ohr kommt, in welcher Reihenfolge, wann es erscheint und wie viele Werte Platz haben."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Funktioniert es auf einem externen Display oder einem Mac ohne Notch?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Wo es keine Notch gibt, zeigt Sysbar in der Mitte der Menüleiste eine kleine Glaskapsel, die sich genauso zu einer Karte öffnet. Ist die Einstellung für alle Displays an, hat jedes Display seine eigene Insel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Stört die Notch-App bei Videos im Vollbild?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sie bleibt aus dem Weg. Solange eine Vollbild-App auf einem Display läuft, ist dessen Insel ausgeblendet, bis Sie den Zeiger auf die Notch oder ganz an den oberen Bildschirmrand bewegen. Sie können die Insel auch so einstellen, dass sie nur erscheint, solange der Zeiger darauf ist."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie bringe ich Sysbar zurück in die Menüleiste?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Öffnen Sie Einstellungen › Allgemein › Ort und wählen Sie „Menüleiste“. Die Werte wandern zurück in die Menüleiste, und die Insel am oberen Bildschirmrand verschwindet."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="brand" href="/de/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/de/#features">Funktionen</a>
+      <a href="/changelog/">Neuerungen</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/de/#install">Installieren</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Navigationspfad"><a href="/de/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Rund um die Notch</span></nav>
+<header class="hero">
+    <p class="eyebrow">Rund um die Notch</p>
+    <h1>Machen Sie die MacBook-Notch nützlich.</h1>
+    <p class="lead">Sysbar kann die Menüleiste verlassen und am oberen Bildschirmrand wohnen. Werte und Werkzeug-Symbole sitzen in zwei Ohren neben der Notch, und ein Panel wächst darunter hervor, wenn Sie den Zeiger dort ruhen lassen oder klicken. Auf einem Bildschirm ohne Notch übernimmt eine kleine Kapsel dieselbe Aufgabe.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Zwei Ohren und ein Panel</h2>
+      <p>Der Streifen am oberen Bildschirmrand ist standardmäßig schwarz und setzt die Notch fort, sodass Notch, Ohren und geöffnetes Panel wie eine einzige Form wirken. In der Standardanordnung gilt:</p>
+      <ul>
+        <li>das <strong>linke Ohr</strong> zeigt Ihre Werte, darunter die Batterie, wenn sie angezeigt wird;</li>
+        <li>das <strong>rechte Ohr</strong> enthält ein Symbol für jede eingeschaltete Erweiterung, etwa Versteck, Zwischenablage und Timer;</li>
+        <li>solange die Hitze ungewöhnlich ist, erscheint im rechten Ohr zuerst ein <strong>Hitzewarnsymbol</strong>, und solange Wach halten an ist, ein <strong>Wach-halten-Symbol</strong>.</li>
+      </ul>
+      <p>Der Streifen bewegt sich nie. Die Einträge darin sind Tabs: Die Werte öffnen System, die Symbole den Tab der jeweiligen Erweiterung. Laufende <a href="/timers/">Timer</a> erscheinen als Ringe auf der Insel, und der <a href="/window-switcher/">Fensterumschalter</a> lässt sein Panel aus der Notch fallen.</p>
+    </section>
+
+    <section>
+      <h2>Ein Panel, das unter der Notch aufklappt</h2>
+      <p>Lassen Sie den Zeiger auf einem Eintrag ruhen oder klicken Sie darauf, und das Panel wird unter dem Streifen nach unten aufgezogen, auf dem Tab dieses Eintrags. Ruht der Zeiger auf den Werten, öffnet es sich auf System. Gehen Sie weg, schließt es sich; klicken Sie, bleibt es offen, bis Sie außerhalb klicken oder <kbd>Esc</kbd> drücken. Ein erneuter Klick auf einen Eintrag schließt das Panel.</p>
+      <p>Jede Seite ist so hoch wie ihr eigener Inhalt, das Panel wächst oder schrumpft also beim Tab-Wechsel. System hat für jeden Wert eine Karte mit Diagramm, die aktivsten Apps und, wenn Sie sie eingeschaltet haben, Schaltflächen für Temperaturen und Lüfter sowie für Wach halten. Ein Rechtsklick auf die Insel bietet Einstellungen und Beenden.</p>
+      <p>Unter Einstellungen › Notch steht <strong>Öffnen bei</strong> standardmäßig auf Darüberfahren, oder nur auf Klick. <strong>Insel anzeigen</strong> heißt immer oder nur, solange der Zeiger darauf ist, wenn der obere Bildschirmrand frei bleiben soll.</p>
+    </section>
+
+    <section>
+      <h2>Die Ohren anordnen</h2>
+      <p>Einstellungen › Notch zeigt eine maßstabsgetreue Vorschau des oberen Bildschirmrands, geschlossen oder geöffnet, während Sie etwas ändern.</p>
+      <ul>
+        <li><strong>Links und rechts der Notch:</strong> Jede Funktion ist aufgelistet: System, Temperatur und Lüfter, Wach halten, Versteck, Zwischenablage, Timer, Diktat, Meetings, Umschalter, Befehlsleiste und Anordnen. Legen Sie jede in eines der Ohren, in der gewünschten Reihenfolge. Ziehen Sie eine Zeile, oder verschieben Sie sie über ihr Menü nach oben, nach unten oder auf die andere Seite.</li>
+        <li><strong>Wann sie erscheint:</strong> Ein Tab kann <em>Immer</em> oder <em>Nur wenn geöffnet</em> erscheinen. Lüfter und Wach halten können außerdem <em>Wenn aktiv und wenn geöffnet</em> erscheinen, ihre Voreinstellung. Diktat und Meetings erscheinen <em>Wenn aktiv</em>, also während der Aufnahme, oder <em>Nie</em>. Umschalter, Befehlsleiste und Anordnen erscheinen <em>Immer</em>, <em>Nur wenn geöffnet</em> oder <em>Nie</em>, ihre Voreinstellung: eine Schaltfläche auf der Insel, die den Umschalter öffnet, die Befehlsleiste öffnet oder ein Menü mit Orten für das vorderste Fenster öffnet.</li>
+        <li><strong>Angezeigte Werte:</strong> von keinem bis vier, so viele, wie neben die Notch passen. Welche Werte und in welcher Reihenfolge, legen Sie auf der Seite „System“ fest, unter Einstellungen › Erweiterungen › System.</li>
+        <li><strong>Symbole:</strong> farbig oder einfarbig, und klein, mittel oder groß.</li>
+      </ul>
+      <p>Ein Ohr ist nie breiter als der Platz neben der Notch. Passen die Einträge nicht, entfallen die am weitesten von der Notch entfernten, und die Werte weichen zuerst. Ein Tab ist zugleich eine Seite des geöffneten Panels; einer, der nur bei geöffnetem Panel erscheinen soll, ist also weiterhin einen Klick entfernt. Um ein Werkzeug ganz zu entfernen, schalten Sie es unter Einstellungen › Erweiterungen aus.</p>
+    </section>
+
+    <section>
+      <h2>Welche Bildschirme, welcher Hintergrund</h2>
+      <p>Unter Einstellungen › Notch › <strong>Anzeigen auf</strong> wählen Sie nur das eingebaute Display (Standard), alle Displays mit jeweils eigener Insel oder das Display mit der aktiven Menüleiste. Sysbar misst die Notch jedes Mal am Display, deshalb passt es zu jedem Modell und jeder Skalierung.</p>
+      <p>Ein Display ohne Notch, etwa ein externer Bildschirm, ein Mac ohne Notch oder ein MacBook mit geschlossenem Deckel, bekommt eine kleine Glaskapsel in der Mitte der Menüleiste. Sie öffnet sich zu einer Karte, die darunter aufklappt.</p>
+      <p>Der <strong>Hintergrund</strong> ist standardmäßig automatisch: schwarz um die Notch, Glas auf einem Display ohne Notch. Sie können auch Schwarz wählen, das immer das dunkle Erscheinungsbild nutzt, oder Glas, das dem hellen oder dunklen Erscheinungsbild des Systems folgt.</p>
+    </section>
+
+    <section>
+      <h2>Im Vollbild aus dem Weg</h2>
+      <p>Solange eine Vollbild-App, etwa ein Video oder ein Spiel, auf einem Display läuft, ist dessen Insel ausgeblendet. Bewegen Sie den Zeiger auf die Notch oder ganz an den oberen Bildschirmrand darüber, kommt sie zurück, bis der Zeiger sie verlässt. Jedes Display wird für sich beurteilt.</p>
+    </section>
+
+    <section>
+      <h2>Zwischen Notch und Menüleiste wechseln</h2>
+      <p>Der Willkommensdialog beim ersten Start fragt, wo Sysbar wohnen soll, in der Menüleiste oder rund um die Notch. Um es später zu ändern, öffnen Sie Einstellungen › Allgemein › Ort und wählen „Notch“. Auf einem Mac ohne Notch heißt die Auswahl „Oberer Bildschirmrand“. Sysbar verlässt dann die Menüleiste. Mit „Menüleiste“ holen Sie es jederzeit zurück.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details class="q"><summary>Gibt es eine Dynamic Island für den Mac?</summary>
+        <div><p>Sysbar gibt der Notch des Mac eine ähnliche Aufgabe. Werte und Werkzeug-Symbole sitzen in zwei Ohren neben der Notch, und ein Panel wächst darunter hervor, wenn Sie den Zeiger dort ruhen lassen oder klicken. Es ist ein Systemmonitor mit ein paar kleinen Werkzeugen, kostenlos und quelloffen, für macOS 14 oder neuer mit Apple Silicon.</p></div></details>
+      <details class="q"><summary>Was kann ich neben die MacBook-Notch legen?</summary>
+        <div><p>Auf die eine Seite Ihre Systemwerte (CPU, GPU, Speicher, Leistung, Laufwerk, Netzwerk und die Batterie), auf die andere ein Symbol für jedes eingeschaltete Werkzeug, etwa Lüfter, Wach halten, Versteck, Zwischenablage und Timer. Sie wählen, was in welches Ohr kommt, in welcher Reihenfolge, wann es erscheint und wie viele Werte Platz haben.</p></div></details>
+      <details class="q"><summary>Funktioniert es auf einem externen Display oder einem Mac ohne Notch?</summary>
+        <div><p>Ja. Wo es keine Notch gibt, zeigt Sysbar in der Mitte der Menüleiste eine kleine Glaskapsel, die sich genauso zu einer Karte öffnet. Ist die Einstellung für alle Displays an, hat jedes Display seine eigene Insel.</p></div></details>
+      <details class="q"><summary>Stört die Notch-App bei Videos im Vollbild?</summary>
+        <div><p>Sie bleibt aus dem Weg. Solange eine Vollbild-App auf einem Display läuft, ist dessen Insel ausgeblendet, bis Sie den Zeiger auf die Notch oder ganz an den oberen Bildschirmrand bewegen. Sie können die Insel auch so einstellen, dass sie nur erscheint, solange der Zeiger darauf ist.</p></div></details>
+      <details class="q"><summary>Wie bringe ich Sysbar zurück in die Menüleiste?</summary>
+        <div><p>Öffnen Sie Einstellungen › Allgemein › Ort und wählen Sie „Menüleiste“. Die Werte wandern zurück in die Menüleiste, und die Insel am oberen Bildschirmrand verschwindet.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar herunterladen</h2>
+    <p>Kostenlos und Open Source, für macOS 14 oder neuer auf Macs mit Apple Silicon. Installieren Sie es mit Homebrew oder laden Sie die App herunter.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Für macOS herunterladen</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Mehr über Sysbar</h2>
+    <ul>
+      <li><a href="/de/"><b>Deutsch</b><span>Sysbar auf Deutsch kennenlernen: der kostenlose Open-Source-Systemmonitor für die Notch und die Menüleiste des Mac.</span></a></li>
+      <li><a href="/de/system-monitor/"><b>Menüleisten-Monitor</b><span>CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste, mit Diagrammen und den aktivsten Apps.</span></a></li>
+      <li><a href="/de/keep-awake/"><b>Wach halten</b><span>Den Mac wach halten, auch bei geschlossenem Deckel, so lange Sie möchten.</span></a></li>
+      <li><a href="/de/fan-control/"><b>Temperaturen und Lüfter</b><span>Temperaturen, eine Hitzewarnung, die den Grund nennt, und manuelle Lüftersteuerung.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Website">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Ein nativer Systemmonitor für die Notch und die Menüleiste des Mac.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Fußzeile">
+      <div>
+        <h2>Anleitungen (Englisch)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="/changelog/">Versionshinweise</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Quellcode auf GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Barrierefreiheit</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT-Lizenz</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><span aria-current="page" lang="de">Deutsch</span><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

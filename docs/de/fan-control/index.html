@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac-Temperaturanzeige und Lüftersteuerung — Sysbar</title>
+<meta name="description" content="CPU-, GPU-, Speicher- und Batterietemperatur sehen, erfahren, warum Ihr Mac heiß wird, und die Lüfter bei Apple Silicon selbst steuern. Kostenlos, macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/de/fan-control/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/fan-control/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/fan-control/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/fan-control/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/fan-control/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/fan-control/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/fan-control/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/de/fan-control/">
+<meta property="og:title" content="Mac-Temperaturanzeige und Lüftersteuerung — Sysbar">
+<meta property="og:description" content="CPU-, GPU-, Speicher- und Batterietemperatur sehen, erfahren, warum Ihr Mac heiß wird, und die Lüfter bei Apple Silicon selbst steuern. Kostenlos, macOS 14+.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac-Temperaturanzeige und Lüftersteuerung — Sysbar">
+<meta name="twitter:description" content="CPU-, GPU-, Speicher- und Batterietemperatur sehen, erfahren, warum Ihr Mac heiß wird, und die Lüfter bei Apple Silicon selbst steuern. Kostenlos, macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/de/fan-control/",
+   "url": "https://sysbar.atanur.dev/de/fan-control/",
+   "name": "Mac-Temperaturanzeige und Lüftersteuerung — Sysbar",
+   "description": "CPU-, GPU-, Speicher- und Batterietemperatur sehen, erfahren, warum Ihr Mac heiß wird, und die Lüfter bei Apple Silicon selbst steuern. Kostenlos, macOS 14+.",
+   "inLanguage": "de",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Temperaturen und Lüfter",
+     "item": "https://sysbar.atanur.dev/de/fan-control/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Warum ist mein Mac so heiß?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Öffnen Sie den Tab „Lüfter“ im Panel von Sysbar. Er nennt die Ursache: Prozessorarbeit, Grafikarbeit wie ein Sprachmodell, Rendering oder ein Spiel, beides zugleich, Restwärme von früherer Arbeit oder eine warme Umgebung, oder macOS, das zum Kühlen bremst. Steht dort, dass der Mac am Limit kühlt, prüfen Sie, ob die Lüftungsschlitze frei sind und der Mac auf einer harten Unterlage steht."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie prüfe ich die Temperatur meines Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Öffnen Sie den Tab „Lüfter“ im Panel von Sysbar. Er zeigt die Temperaturen von CPU, GPU, Speicher und Batterie, in Celsius oder Fahrenheit, und ein Diagramm der letzten Minuten. Ein Thermometer kommt nur dann in die Menüleiste, wenn die Hitze ungewöhnlich ist."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kann ich die Lüfter eines Mac mit Apple Silicon steuern?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja, auf einem Mac mit Lüftern. Stellen Sie den Tab „Lüfter“ von Automatisch auf Manuell und ziehen Sie den Regler zwischen Mindest- und Höchstdrehzahl der Lüfter, oder wählen Sie Leise, Ausgewogen oder Voll. Sysbar braucht macOS 14 oder neuer und einen kleinen Helfer, den Sie einmal bestätigen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Gehen die Lüfter zurück auf automatisch, wenn die App beendet wird?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Sie kehren in den Automatikbetrieb zurück, wenn Sysbar beendet wird, abstürzt oder nicht mehr reagiert und wenn der Mac in den Ruhezustand geht."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Braucht die Lüftersteuerung Administratorrechte?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nur einmal: macOS bittet Sie beim ersten Mal, den Helfer von Sysbar in den Systemeinstellungen zu bestätigen. Zum Auslesen der Temperaturen ist kein Helfer nötig."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="brand" href="/de/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/de/#features">Funktionen</a>
+      <a href="/changelog/">Neuerungen</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/de/#install">Installieren</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Navigationspfad"><a href="/de/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Temperaturen und Lüfter</span></nav>
+<header class="hero">
+    <p class="eyebrow">Temperaturen und Lüfter</p>
+    <h1>Wissen, warum Ihr Mac warm wird, und die Lüfter selbst steuern.</h1>
+    <p class="lead">Sysbar zeigt die Temperaturen von CPU, GPU, Speicher und Batterie und sagt in einfachen Worten, was den Mac erwärmt. Es warnt nur, wenn die Hitze ungewöhnlich ist. Auf einem Mac mit Lüftern können Sie diese von Hand einstellen, in einem eigenen Tab.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Temperaturen und ihr Grund</h2>
+      <p>Schalten Sie Temperatur und Lüfter unter Einstellungen › Erweiterungen ein, und das Panel von Sysbar bekommt neben System einen Tab <strong>Lüfter</strong>, in der Menüleiste und unter der Notch. Eine Ringanzeige zeigt die Temperatur des wärmsten Bauteils, nach Hitze eingefärbt. Darunter gibt es für jedes Bauteil eine Kachel, <strong>CPU</strong>, <strong>GPU</strong>, <strong>Speicher</strong> und <strong>Batterie</strong>, mit einem Hitzebalken, wobei das wärmste markiert ist. Jede Temperatur ist der Mittelwert der heißeren Hälfte der Sensoren dieses Bauteils. Celsius oder Fahrenheit wählen Sie unter Einstellungen › Erweiterungen › Temperatur und Lüfter.</p>
+      <p>Neben der Anzeige nennt der Tab, was den Mac erwärmt, mit einer kurzen Erklärung und dem Trend in Grad pro Minute:</p>
+      <ul>
+        <li><strong>Prozessorarbeit</strong>: Die Kerne sind das wärmste Bauteil;</li>
+        <li><strong>Grafikarbeit</strong>: Sprachmodelle, Rendering, Spiele;</li>
+        <li><strong>Schwere Arbeit</strong>: Prozessor und Grafikprozessor sind beide ausgelastet;</li>
+        <li><strong>Kühlt ab</strong>: Die Last ist gesunken, und die Temperatur fällt;</li>
+        <li><strong>Warm im Leerlauf</strong>: Es läuft wenig, aber der Mac bleibt warm;</li>
+        <li><strong>Kühlung am Limit</strong>: Die Lüfter arbeiten auf Hochtouren, und die Hitze geht nicht weg;</li>
+        <li><strong>Bremst zum Kühlen</strong>: macOS senkt die Leistung, um die Temperatur zu senken.</li>
+      </ul>
+      <p>Ist alles in Ordnung, steht dort Normal oder Kühl. Ein Diagramm unter den Kacheln verfolgt das wärmste Bauteil über die letzten Minuten, mit Tief- und Höchstwert. Lassen sich die Sensoren eines Mac nicht auslesen, sagt der Tab das, und er erscheint nur auf einem Mac, der seine Temperaturen auslesen kann.</p>
+    </section>
+
+    <section>
+      <h2>Eine Warnung, die auf einen Grund wartet</h2>
+      <p>Ein Thermometer erscheint in der Menüleiste nur, wenn die Hitze ungewöhnlich ist. Ein ausgelasteter Chip bei 80 Grad und etwas darüber gehört nicht dazu. Rund um die Notch nimmt das Lüftersymbol die Farbe der Warnung an. Ist die Warnung aktiv, führt das Öffnen des Panels direkt zum Tab „Lüfter“.</p>
+      <p>Unter Einstellungen › Erweiterungen › Temperatur und Lüfter gibt es die Auswahl <strong>Hitzewarnung</strong>:</p>
+      <ul>
+        <li><strong>Aus</strong>, <strong>Früh</strong> (etwa 10° eher), <strong>Standard</strong> oder <strong>Spät</strong> (etwa 5° später);</li>
+        <li>Wenn macOS den Mac drosselt und die Kühlung nicht mehr mitkommt, zählt das bei jeder Einstellung außer „Aus“.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Lüftersteuerung mit einem Regler</h2>
+      <p>Auf einem Mac mit Lüftern zeigt die Lüfterkarte jeden Lüfter, der sich im Tempo seiner Drehzahl dreht, mit rpm und einem Drehzahlbalken, oder „Gestoppt“, wenn er steht. Ein Schalter stellt die Lüfter auf <strong>Automatisch</strong>, wobei macOS sie steuert, oder <strong>Manuell</strong>. Manuell bietet einen Regler von der Mindest- bis zur Höchstdrehzahl jedes Lüfters und drei Stufen: <strong>Leise</strong>, <strong>Ausgewogen</strong> und <strong>Voll</strong>. Das Umschalten auf Manuell beginnt mit der aktuellen Drehzahl der Lüfter, es springt also nichts.</p>
+      <p>Rund um die Notch nimmt das Lüftersymbol auf der Insel die Farbe der Hitzewarnung an und ist gefüllt, solange Sie die Lüfter von Hand einstellen.</p>
+    </section>
+
+    <section>
+      <h2>Die Lüfter gehen zurück auf automatisch</h2>
+      <p>Manuelle Steuerung überlebt Sysbar nie. Die Lüfter kehren in den Automatikbetrieb zurück, wenn:</p>
+      <ul>
+        <li>Sysbar beendet wird, abstürzt oder nicht mehr reagiert, innerhalb von 15 Sekunden;</li>
+        <li>der Mac in den Ruhezustand geht;</li>
+        <li>Sie Temperatur und Lüfter in den Einstellungen ausschalten, was die Lüfter ebenfalls an macOS zurückgibt.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Den Helfer einmal bestätigen</h2>
+      <p>Zum Einstellen der Lüfterdrehzahlen braucht es einen kleinen Helfer, den macOS Sie einmal in den Systemeinstellungen bestätigen lässt. Danach gibt es keine Passwortabfrage mehr. Der Helfer kann nur Lüfterdrehzahlen setzen und den Mac wach halten, und er akzeptiert nur Sysbar, das vom selben Entwickler signiert ist.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details class="q"><summary>Warum ist mein Mac so heiß?</summary>
+        <div><p>Öffnen Sie den Tab „Lüfter“ im Panel von Sysbar. Er nennt die Ursache: Prozessorarbeit, Grafikarbeit wie ein Sprachmodell, Rendering oder ein Spiel, beides zugleich, Restwärme von früherer Arbeit oder eine warme Umgebung, oder macOS, das zum Kühlen bremst. Steht dort, dass der Mac am Limit kühlt, prüfen Sie, ob die Lüftungsschlitze frei sind und der Mac auf einer harten Unterlage steht.</p></div></details>
+      <details class="q"><summary>Wie prüfe ich die Temperatur meines Mac?</summary>
+        <div><p>Öffnen Sie den Tab „Lüfter“ im Panel von Sysbar. Er zeigt die Temperaturen von CPU, GPU, Speicher und Batterie, in Celsius oder Fahrenheit, und ein Diagramm der letzten Minuten. Ein Thermometer kommt nur dann in die Menüleiste, wenn die Hitze ungewöhnlich ist.</p></div></details>
+      <details class="q"><summary>Kann ich die Lüfter eines Mac mit Apple Silicon steuern?</summary>
+        <div><p>Ja, auf einem Mac mit Lüftern. Stellen Sie den Tab „Lüfter“ von Automatisch auf Manuell und ziehen Sie den Regler zwischen Mindest- und Höchstdrehzahl der Lüfter, oder wählen Sie Leise, Ausgewogen oder Voll. Sysbar braucht macOS 14 oder neuer und einen kleinen Helfer, den Sie einmal bestätigen.</p></div></details>
+      <details class="q"><summary>Gehen die Lüfter zurück auf automatisch, wenn die App beendet wird?</summary>
+        <div><p>Ja. Sie kehren in den Automatikbetrieb zurück, wenn Sysbar beendet wird, abstürzt oder nicht mehr reagiert und wenn der Mac in den Ruhezustand geht.</p></div></details>
+      <details class="q"><summary>Braucht die Lüftersteuerung Administratorrechte?</summary>
+        <div><p>Nur einmal: macOS bittet Sie beim ersten Mal, den Helfer von Sysbar in den Systemeinstellungen zu bestätigen. Zum Auslesen der Temperaturen ist kein Helfer nötig.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar herunterladen</h2>
+    <p>Kostenlos und Open Source, für macOS 14 oder neuer auf Macs mit Apple Silicon. Installieren Sie es mit Homebrew oder laden Sie die App herunter.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Für macOS herunterladen</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Mehr über Sysbar</h2>
+    <ul>
+      <li><a href="/de/"><b>Deutsch</b><span>Sysbar auf Deutsch kennenlernen: der kostenlose Open-Source-Systemmonitor für die Notch und die Menüleiste des Mac.</span></a></li>
+      <li><a href="/de/system-monitor/"><b>Menüleisten-Monitor</b><span>CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste, mit Diagrammen und den aktivsten Apps.</span></a></li>
+      <li><a href="/de/notch/"><b>Rund um die Notch</b><span>Werte und Symbole in zwei Ohren neben der Notch und ein Panel, das unter ihr aufklappt.</span></a></li>
+      <li><a href="/de/keep-awake/"><b>Wach halten</b><span>Den Mac wach halten, auch bei geschlossenem Deckel, so lange Sie möchten.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Website">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Ein nativer Systemmonitor für die Notch und die Menüleiste des Mac.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Fußzeile">
+      <div>
+        <h2>Anleitungen (Englisch)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="/changelog/">Versionshinweise</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Quellcode auf GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Barrierefreiheit</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT-Lizenz</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><span aria-current="page" lang="de">Deutsch</span><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

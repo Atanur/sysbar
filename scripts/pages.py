@@ -137,7 +137,7 @@ def render(template, page, pages, all_strings, css_version, related=True):
     strings = all_strings[page["lang"]]
     homes = translations("/", pages)
     versions = translations(page.get("translation-of") or page["path"], pages) if page["lang"] != "en" or page["path"] in homes.values() else {"en": page["path"]}
-    # The footer lists the English guides on every page; the other languages have only their home page so far.
+    # The footer lists the English guides on every page; a language's own guides show in its related cards.
     guides = guide_list(pages, "en")
     others = guide_list(pages, page["lang"], current=page["path"])
     related_html = ""

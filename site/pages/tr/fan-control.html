@@ -1,0 +1,78 @@
+<!--
+title: Mac sıcaklık izleme ve fan kontrolü — Sysbar
+description: CPU, GPU, bellek ve pil sıcaklıklarını görün, Mac'inizin neden ısındığını öğrenin, Apple silicon'da fanları elle ayarlayın. Ücretsiz, açık kaynak, macOS 14+.
+path: /tr/fan-control/
+crumb: Sıcaklıklar ve fanlar
+card: Sıcaklıklar, nedenini söyleyen bir ısı uyarısı ve elle fan kontrolü.
+lang: tr
+translation-of: /fan-control/
+order: 15
+-->
+  <header class="hero">
+    <p class="eyebrow">Sıcaklıklar ve fanlar</p>
+    <h1>Mac'inizin neden ısındığını bilin, fanları kendiniz ayarlayın.</h1>
+    <p class="lead">Sysbar, CPU, GPU, bellek ve pil sıcaklıklarını gösterir ve Mac'i neyin ısıttığını düz sözlerle söyler. Yalnızca ısı olağan dışı olduğunda uyarır. Fanı olan bir Mac'te fanları, kendi sekmesinden elle ayarlayabilirsiniz.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Sıcaklıklar ve nedenleri</h2>
+      <p>Ayarlar › Uzantılar'dan Sıcaklık ve fanlar'ı açın; Sysbar'ın paneli, menü çubuğunda ve çentiğin altında, Sistem'in yanında bir <strong>Fanlar</strong> sekmesi kazanır. Bir halka gösterge, en sıcak parçanın sıcaklığını ısıya göre renklendirerek gösterir. Altında her parça için bir kutucuk vardır: <strong>CPU</strong>, <strong>GPU</strong>, <strong>bellek</strong> ve <strong>pil</strong>; her birinde bir ısı çubuğu bulunur ve en sıcak olan işaretlenir. Her sıcaklık, o parçanın sensörlerinin daha sıcak yarısının ortalamasıdır. Celsius ya da Fahrenheit, Ayarlar › Uzantılar › Sıcaklık ve fanlar'dan seçilir.</p>
+      <p>Göstergenin yanında sekme, Mac'i neyin ısıttığını kısa bir açıklama ve dakikada derece cinsinden eğilimle birlikte söyler:</p>
+      <ul>
+        <li><strong>işlemci işi</strong>: çekirdekler en sıcak parçadır;</li>
+        <li><strong>grafik işi</strong>: dil modelleri, görüntü oluşturma, oyunlar;</li>
+        <li><strong>ağır iş</strong>: işlemci ve grafik işlemcisi birlikte meşguldür;</li>
+        <li><strong>soğuyor</strong>: yük düştü ve sıcaklık azalıyor;</li>
+        <li><strong>boştayken ılık</strong>: çok az şey çalışıyor ama Mac ılık kalıyor;</li>
+        <li><strong>soğutma sınırında</strong>: fanlar var gücüyle çalışıyor ve ısı gitmiyor;</li>
+        <li><strong>soğumak için yavaşlıyor</strong>: macOS sıcaklığı düşürmek için performansı azaltıyor.</li>
+      </ul>
+      <p>Her şey yolundayken Normal ya da Serin yazar. Kutucukların altındaki bir grafik, en sıcak parçayı son dakikalar boyunca, en düşük ve en yüksek değerleriyle izler. Bir Mac'in sensörleri okunamıyorsa sekme bunu söyler; sekme yalnızca sıcaklıklarını okuyabilen bir Mac'te görünür.</p>
+    </section>
+
+    <section>
+      <h2>Nedeni olmadan uyarmayan bir uyarı</h2>
+      <p>Menü çubuğunda bir termometre yalnızca ısı olağan dışı olduğunda görünür. 80'li derecelerdeki meşgul bir yonga bunun için yeterli değildir. Çentiğin çevresinde fanların simgesi uyarının rengini alır. Uyarı açıkken paneli açmak doğrudan Fanlar sekmesine götürür.</p>
+      <p>Ayarlar › Uzantılar › Sıcaklık ve fanlar'da bir <strong>Isı uyarısı</strong> seçeneği vardır:</p>
+      <ul>
+        <li><strong>Kapalı</strong>, <strong>Erken</strong> (yaklaşık 10° daha erken), <strong>Varsayılan</strong> ya da <strong>Geç</strong> (yaklaşık 5° daha geç);</li>
+        <li>macOS'un Mac'i yavaşlatması ve yetişemeyen soğutma, Kapalı dışındaki her ayarda sayılır.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tek kaydırıcıyla fan kontrolü</h2>
+      <p>Fanı olan bir Mac'te fan kartı, her fanı hızını izleyen bir tempoda dönerken, rpm değeri ve bir hız çubuğuyla gösterir; dönmüyorsa Durdu yazar. Bir anahtar fanları <strong>Otomatik</strong> (macOS çalıştırır) ya da <strong>Elle</strong> konumuna getirir. Elle, her fanın en düşük hızından en yükseğine uzanan bir kaydırıcı ve üç adım sunar: <strong>Sessiz</strong>, <strong>Dengeli</strong> ve <strong>Tam</strong>. Elle konumuna geçmek fanların o anki hızından başlar; yani hiçbir şey sıçramaz.</p>
+      <p>Çentiğin çevresinde, adadaki fan simgesi ısı uyarısının rengini alır ve fanları elle ayarladığınız sürece dolu görünür.</p>
+    </section>
+
+    <section>
+      <h2>Fanlar otomatiğe döner</h2>
+      <p>Elle kontrol hiçbir zaman Sysbar'dan uzun yaşamaz. Fanlar şu durumlarda otomatiğe döner:</p>
+      <ul>
+        <li>Sysbar kapanınca, çökünce ya da yanıt vermeyi bırakınca, 15 saniye içinde;</li>
+        <li>Mac uykuya geçince;</li>
+        <li>Ayarlar'da Sıcaklık ve fanlar'ı kapatınca; bu da fanları macOS'a geri verir.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Yardımcıyı bir kez onaylayın</h2>
+      <p>Fan hızlarını ayarlamak, macOS'un Sistem Ayarları'nda bir kez onaylamanızı istediği küçük bir yardımcı gerektirir. Bundan sonra parola istenmez. Yardımcı yalnızca fan hızlarını ayarlayabilir ve Mac'i uyanık tutabilir; yalnızca aynı geliştirici tarafından imzalanmış Sysbar'ı kabul eder.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Sık sorulanlar</h2>
+      <details class="q"><summary>Mac'im neden bu kadar sıcak?</summary>
+        <div><p>Sysbar'ın panelinde Fanlar sekmesini açın. Nedeni söyler: işlemci işi, bir dil modeli, görüntü oluşturma ya da oyun gibi grafik işi, ikisi birden, önceki işten kalan ısı ya da sıcak ortam, ya da macOS'un soğumak için yavaşlaması. Mac'in soğutma sınırında olduğunu söylüyorsa havalandırmaların açık olduğunu ve Mac'in sert bir yüzeyde durduğunu kontrol edin.</p></div></details>
+      <details class="q"><summary>Mac'imin sıcaklığını nasıl kontrol ederim?</summary>
+        <div><p>Sysbar'ın panelinde Fanlar sekmesini açın. CPU, GPU, bellek ve pil sıcaklıklarını Celsius ya da Fahrenheit olarak ve son dakikaların bir grafiğini gösterir. Menü çubuğuna bir termometre yalnızca ısı olağan dışı olduğunda eklenir.</p></div></details>
+      <details class="q"><summary>Apple silicon işlemcili bir Mac'te fanları kontrol edebilir miyim?</summary>
+        <div><p>Evet, fanı olan bir Mac'te. Fanlar sekmesini Otomatik'ten Elle'ye alın ve kaydırıcıyı fanların en düşük ve en yüksek hızı arasında sürükleyin ya da Sessiz, Dengeli veya Tam'ı seçin. Sysbar macOS 14 ya da sonrasını ve bir kez onayladığınız küçük bir yardımcıyı gerektirir.</p></div></details>
+      <details class="q"><summary>Uygulama kapanırsa fanlar otomatiğe döner mi?</summary>
+        <div><p>Evet. Sysbar kapanınca, çökünce ya da yanıt vermeyi bırakınca ve Mac uykuya geçince otomatiğe dönerler.</p></div></details>
+      <details class="q"><summary>Fan kontrolü yönetici hakları gerektirir mi?</summary>
+        <div><p>Yalnızca bir kez: macOS ilk seferde Sysbar'ın yardımcısını Sistem Ayarları'nda onaylamanızı ister. Sıcaklıkları okumak için yardımcı gerekmez.</p></div></details>
+    </section>
+  </div>

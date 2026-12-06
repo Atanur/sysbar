@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MacBook çentiği için sistem izleyici — Sysbar</title>
+<meta name="description" content="MacBook çentiğini işe yarar hale getirin: Sysbar değerleri ve simgeleri çentiğin iki yanında gösterir, altından panel açar. Ücretsiz, açık kaynak, macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/tr/notch/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/notch/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/notch/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/notch/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/notch/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/notch/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/notch/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/tr/notch/">
+<meta property="og:title" content="MacBook çentiği için sistem izleyici — Sysbar">
+<meta property="og:description" content="MacBook çentiğini işe yarar hale getirin: Sysbar değerleri ve simgeleri çentiğin iki yanında gösterir, altından panel açar. Ücretsiz, açık kaynak, macOS 14+.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MacBook çentiği için sistem izleyici — Sysbar">
+<meta name="twitter:description" content="MacBook çentiğini işe yarar hale getirin: Sysbar değerleri ve simgeleri çentiğin iki yanında gösterir, altından panel açar. Ücretsiz, açık kaynak, macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/tr/notch/",
+   "url": "https://sysbar.atanur.dev/tr/notch/",
+   "name": "MacBook çentiği için sistem izleyici — Sysbar",
+   "description": "MacBook çentiğini işe yarar hale getirin: Sysbar değerleri ve simgeleri çentiğin iki yanında gösterir, altından panel açar. Ücretsiz, açık kaynak, macOS 14+.",
+   "inLanguage": "tr",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/tr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Çentiğin çevresinde",
+     "item": "https://sysbar.atanur.dev/tr/notch/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Mac için Dynamic Island var mı?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar, Mac'in çentiğine benzer bir iş verir. Değerler ve araç simgeleri çentiğin iki yanında durur; imleci orada bekletince ya da tıklayınca altından bir panel büyür. Birkaç küçük araçla gelen, ücretsiz ve açık kaynaklı bir sistem izleyicidir; Apple silicon işlemcili Mac'lerde macOS 14 ya da sonrasını gerektirir."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "MacBook çentiğinin yanına neler koyabilirim?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bir yanına sistem değerlerinizi (CPU, GPU, bellek, güç, disk, ağ ve pil), öbür yanına açtığınız her araç için bir simge: fanlar, Uyanık tut, Zula, Pano geçmişi ve Zamanlayıcı gibi. Hangisinin hangi kulakçıkta, hangi sırada, ne zaman görüneceğini ve kaç değerin sığacağını siz seçersiniz."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Harici ekranda ya da çentiksiz bir Mac'te çalışır mı?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Evet. Çentik olmayan yerde Sysbar, menü çubuğunun ortasında aynı şekilde bir karta açılan küçük bir cam kapsül gösterir. Tüm ekranlar ayarı açıkken her ekranın kendi adası olur."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Çentik uygulaması tam ekran videoyu rahatsız eder mi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yolunuzdan çekilir. Bir ekranda tam ekran uygulama varken o ekranın adası, imleci çentiğe ya da ekranın en üstüne götürene kadar gizli kalır. Adayı yalnızca imleç üzerindeyken görünecek şekilde de ayarlayabilirsiniz."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sysbar'ı menü çubuğuna nasıl geri alırım?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ayarlar › Genel › Konum'u açıp Menü çubuğu'nu seçin. Değerler menü çubuğuna döner, ekranın üstündeki ada kaybolur."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <nav class="nav" aria-label="Ana menü">
+    <a class="brand" href="/tr/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/tr/#ozellikler">Özellikler</a>
+      <a href="/changelog/">Yenilikler</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/tr/#kurulum">Kur</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Konum"><a href="/tr/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Çentiğin çevresinde</span></nav>
+<header class="hero">
+    <p class="eyebrow">Çentiğin çevresinde</p>
+    <h1>MacBook çentiğini işe koşun.</h1>
+    <p class="lead">Sysbar menü çubuğundan çıkıp ekranın üstünde durabilir. Değerler ve araç simgeleri çentiğin iki yanında (kulakçıklarda) yer alır; imleci orada bekletince ya da tıklayınca altından bir panel büyür. Çentiği olmayan bir ekranda küçük bir kapsül aynı işi görür.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>İki kulakçık ve bir panel</h2>
+      <p>Ekranın üstündeki şerit varsayılan olarak siyahtır ve çentiğin devamı gibi görünür; böylece çentik, kulakçıklar ve açık panel tek bir şekil olarak okunur. Varsayılan düzende:</p>
+      <ul>
+        <li><strong>sol kulakçık</strong> değerlerinizi gösterir; pil gösteriliyorsa o da aralarındadır;</li>
+        <li><strong>sağ kulakçık</strong> açtığınız her uzantı için bir simge taşır; Zula, Pano geçmişi ve Zamanlayıcı gibi;</li>
+        <li>ısı olağan dışı olduğu sürece sağ kulakçıkta en başta bir <strong>ısı uyarısı simgesi</strong>, Uyanık tut açık olduğu sürece de bir <strong>Uyanık tut simgesi</strong> görünür.</li>
+      </ul>
+      <p>Şerit hiç kımıldamaz. İçindeki öğeler sekmedir: değerler Sistem'i, simgeler her uzantının sekmesini açar. Çalışan <a href="/timers/">zamanlayıcılar</a> adada halka olarak görünür, <a href="/window-switcher/">pencere değiştirici</a> de panelini çentikten aşağı indirir.</p>
+    </section>
+
+    <section>
+      <h2>Çentiğin altından büyüyen panel</h2>
+      <p>İmleci bir öğenin üzerinde bekletin ya da tıklayın; panel, o öğenin sekmesinde olmak üzere şeridin altından aşağı çizilir. Değerlerin üzerinde bekletirseniz Sistem'de açılır. İmleci çekerseniz kapanır; tıklarsanız siz dışına tıklayana ya da <kbd>Esc</kbd>'e basana kadar açık kalır. Paneli kapatmak için öğeye yeniden tıklayın.</p>
+      <p>Her sayfa kendi içeriği kadar yüksektir; bu yüzden sekme değiştirince panel büyür ya da küçülür. Sistem'de her ölçüm için grafikli bir kart, en çok kullanan uygulamalar ve, açtıysanız, sıcaklıklar ile fanlar ve Uyanık tut için düğmeler bulunur. Ayarlar ve Çık için adaya sağ tıklayın.</p>
+      <p>Ayarlar › Çentik'te <strong>Açılma</strong> varsayılan olarak imleci bekletmektir; isterseniz yalnızca tıklama olur. <strong>Adayı göster</strong> her zaman ya da yalnızca imleç üzerindeyken olur; ekranın üstünün boş kalmasını istediğinizde işe yarar.</p>
+    </section>
+
+    <section>
+      <h2>Kulakçıkları düzenleyin</h2>
+      <p>Ayarlar › Çentik, siz bir şeyi değiştirdikçe ekranınızın üst kısmının ölçekli bir önizlemesini, kapalı ya da açık olarak gösterir.</p>
+      <ul>
+        <li><strong>Çentiğin solu ve sağı:</strong> her özellik listelenir: Sistem, Sıcaklık ve fanlar, Uyanık tut, Zula, Pano geçmişi, Zamanlayıcı, Dikte, Toplantılar, Değiştirici, Komut Çubuğu ve Yerleşim. Her birini istediğiniz kulakçığa, istediğiniz sıraya koyun. Bir satırı sürükleyin ya da menüsünden yukarı, aşağı veya öbür tarafa taşıyın.</li>
+        <li><strong>Ne zaman görüneceği:</strong> bir sekme <em>Her zaman</em> ya da <em>Yalnızca açıkken</em> görünebilir. Fanlar ve Uyanık tut ayrıca varsayılan ayarları olan <em>Etkinken ve ada açıkken</em> seçeneğini de kullanabilir. Dikte ve Toplantılar <em>Etkinken</em>, yani kayıt sürerken ya da <em>Hiçbir zaman</em> görünür. Değiştirici, Komut Çubuğu ve Yerleşim <em>Her zaman</em>, <em>Yalnızca açıkken</em> ya da varsayılan olan <em>Hiçbir zaman</em> seçeneğini kullanır: adadaki bir düğme, değiştiriciyi açar, Komut Çubuğu'nu açar ya da öndeki pencere için bir yerler menüsü açar.</li>
+        <li><strong>Gösterilen değerler:</strong> hiç yok ile dört arası, çentiğin yanına sığdığı kadar. Hangi değerlerin ve hangi sırayla görüneceği Sistem sayfasında, Ayarlar › Uzantılar › Sistem'de ayarlanır.</li>
+        <li><strong>Simgeler:</strong> renkli ya da tek renkli; küçük, orta ya da büyük.</li>
+      </ul>
+      <p>Bir kulakçık, çentiğin yanındaki boşluktan hiçbir zaman daha geniş olmaz. Öğeler sığmadığında çentikten en uzak olanlar dışarıda kalır; önce değerler yer verir. Bir sekme aynı zamanda açık panelin bir sayfasıdır; bu yüzden yalnızca açıkken görünecek şekilde ayarlanmış olan bir sekmeye yine de bir tıkla ulaşılır. Bir aracı tamamen kaldırmak için Ayarlar › Uzantılar'dan kapatın.</p>
+    </section>
+
+    <section>
+      <h2>Hangi ekranlar, hangi arka plan</h2>
+      <p>Ayarlar › Çentik › <strong>Gösterilecek ekran</strong> yalnızca yerleşik ekranı (varsayılan), her biri kendi adasıyla tüm ekranları ya da etkin menü çubuğunun bulunduğu ekranı seçer. Sysbar çentiği her seferinde ekrandan ölçer; böylece her modele ve ölçeklemeye uyar.</p>
+      <p>Çentiği olmayan bir ekran (harici bir ekran, çentiksiz bir Mac ya da kapağı kapalı bir MacBook) menü çubuğunun ortasında küçük bir cam kapsül alır. Kapsül, altında büyüyen bir karta açılır.</p>
+      <p><strong>Arka plan</strong> varsayılan olarak otomatiktir: çentiğin çevresinde siyah, çentiksiz ekranda cam. Her zaman koyu görünümü kullanan siyahı ya da sistemin açık veya koyu görünümünü izleyen camı da seçebilirsiniz.</p>
+    </section>
+
+    <section>
+      <h2>Tam ekranda yolunuzdan çekilir</h2>
+      <p>Bir ekranda video ya da oyun gibi tam ekran bir uygulama varken o ekranın adası gizlenir. İmleci çentiğe ya da onun üstündeki ekranın en üstüne götürürseniz, imleç ayrılana kadar geri gelir. Her ekran kendi başına değerlendirilir.</p>
+    </section>
+
+    <section>
+      <h2>Çentik ile menü çubuğu arasında geçiş</h2>
+      <p>İlk açılıştaki karşılama, Sysbar'ın nerede duracağını sorar: menü çubuğunda mı, çentiğin çevresinde mi. Sonradan değiştirmek için Ayarlar › Genel › Konum'u açıp Çentik'i seçin. Çentiksiz bir Mac'te seçenek Ekranın üstü olarak görünür. Sysbar bunun üzerine menü çubuğundan ayrılır. İstediğiniz zaman Menü çubuğu'nu seçip geri alabilirsiniz.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Sık sorulanlar</h2>
+      <details class="q"><summary>Mac için Dynamic Island var mı?</summary>
+        <div><p>Sysbar, Mac'in çentiğine benzer bir iş verir. Değerler ve araç simgeleri çentiğin iki yanında durur; imleci orada bekletince ya da tıklayınca altından bir panel büyür. Birkaç küçük araçla gelen, ücretsiz ve açık kaynaklı bir sistem izleyicidir; Apple silicon işlemcili Mac'lerde macOS 14 ya da sonrasını gerektirir.</p></div></details>
+      <details class="q"><summary>MacBook çentiğinin yanına neler koyabilirim?</summary>
+        <div><p>Bir yanına sistem değerlerinizi (CPU, GPU, bellek, güç, disk, ağ ve pil), öbür yanına açtığınız her araç için bir simge: fanlar, Uyanık tut, Zula, Pano geçmişi ve Zamanlayıcı gibi. Hangisinin hangi kulakçıkta, hangi sırada, ne zaman görüneceğini ve kaç değerin sığacağını siz seçersiniz.</p></div></details>
+      <details class="q"><summary>Harici ekranda ya da çentiksiz bir Mac'te çalışır mı?</summary>
+        <div><p>Evet. Çentik olmayan yerde Sysbar, menü çubuğunun ortasında aynı şekilde bir karta açılan küçük bir cam kapsül gösterir. Tüm ekranlar ayarı açıkken her ekranın kendi adası olur.</p></div></details>
+      <details class="q"><summary>Çentik uygulaması tam ekran videoyu rahatsız eder mi?</summary>
+        <div><p>Yolunuzdan çekilir. Bir ekranda tam ekran uygulama varken o ekranın adası, imleci çentiğe ya da ekranın en üstüne götürene kadar gizli kalır. Adayı yalnızca imleç üzerindeyken görünecek şekilde de ayarlayabilirsiniz.</p></div></details>
+      <details class="q"><summary>Sysbar'ı menü çubuğuna nasıl geri alırım?</summary>
+        <div><p>Ayarlar › Genel › Konum'u açıp Menü çubuğu'nu seçin. Değerler menü çubuğuna döner, ekranın üstündeki ada kaybolur.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar'ı edinin</h2>
+    <p>Ücretsiz ve açık kaynak; Apple silicon işlemcili Mac'lerde macOS 14 ve sonrası için. Homebrew ile kurun ya da uygulamayı indirin.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">macOS için indir</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Sysbar hakkında daha fazlası</h2>
+    <ul>
+      <li><a href="/tr/"><b>Türkçe</b><span>Sysbar'ı Türkçe tanıyın: çentik ve menü çubuğu için ücretsiz, açık kaynaklı sistem izleyici.</span></a></li>
+      <li><a href="/tr/system-monitor/"><b>Menü çubuğu izleyicisi</b><span>CPU, GPU, bellek, güç, disk ve ağ menü çubuğunda; grafikler ve en çok kullanan uygulamalarla.</span></a></li>
+      <li><a href="/tr/keep-awake/"><b>Uyanık tut</b><span>Mac'i, kapağı kapalıyken bile, istediğiniz süre boyunca uyanık tutun.</span></a></li>
+      <li><a href="/tr/fan-control/"><b>Sıcaklıklar ve fanlar</b><span>Sıcaklıklar, nedenini söyleyen bir ısı uyarısı ve elle fan kontrolü.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Mac'in çentiği ve menü çubuğu için yerel bir sistem izleyici.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Alt bilgi">
+      <div>
+        <h2>Rehberler (İngilizce)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Proje</h2>
+        <ul>
+          <li><a href="/changelog/">Sürüm notları</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub'da kaynak kodu</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Erişilebilirlik</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT lisansı</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><span aria-current="page" lang="tr">Türkçe</span><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

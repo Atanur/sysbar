@@ -1,0 +1,78 @@
+<!--
+title: Mac 温度监控与风扇控制 — Sysbar
+description: 查看 CPU、GPU、内存和电池温度，了解 Mac 发热的原因，并在 Apple 芯片上手动设定风扇。免费开源，支持 macOS 14 及更高版本。
+path: /zh-hans/fan-control/
+crumb: 温度与风扇
+card: 温度、说明原因的发热警告，以及手动风扇控制。
+lang: zh-Hans
+translation-of: /fan-control/
+order: 15
+-->
+  <header class="hero">
+    <p class="eyebrow">温度与风扇</p>
+    <h1>知道 Mac 为什么发热，并自己设定风扇。</h1>
+    <p class="lead">Sysbar 显示 CPU、GPU、内存和电池的温度，并用通俗的话说明是什么让 Mac 发热。它只在温度异常时才会警告。在带风扇的 Mac 上，你可以在专属标签页中手动设定风扇。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>温度，以及原因</h2>
+      <p>在“设置 › 扩展”中开启“温度与风扇”，Sysbar 的面板就会多出一个<strong>风扇</strong>标签页，位于“系统”旁边，在菜单栏中和刘海下方都有。一个仪表环显示最热部件的温度，并按热度着色。下面是每个部件的卡片：<strong>CPU</strong>、<strong>GPU</strong>、<strong>内存</strong>和<strong>电池</strong>，各有一条热度条，最热的一个会被标出。每个温度是该部件传感器中较热的那一半的平均值。摄氏或华氏在“设置 › 扩展 › 温度与风扇”中选择。</p>
+      <p>仪表旁边，标签页会指出是什么让 Mac 发热，附有简短说明和每分钟升降的度数趋势：</p>
+      <ul>
+        <li><strong>处理器负载</strong>：处理器核心是最热的部件；</li>
+        <li><strong>图形负载</strong>：语言模型、渲染、游戏；</li>
+        <li><strong>高负载</strong>：处理器和图形处理器都很忙；</li>
+        <li><strong>正在降温</strong>：负载已降低，温度正在下降；</li>
+        <li><strong>闲置时仍偏热</strong>：运行的东西很少，但 Mac 依然偏热；</li>
+        <li><strong>散热已达极限</strong>：风扇全力运转，热量却散不掉；</li>
+        <li><strong>降速散热中</strong>：macOS 正在降低性能以压低温度。</li>
+      </ul>
+      <p>一切正常时，会显示“正常”或“凉爽”。卡片下方的图表追踪最热部件最近几分钟的变化，并标出最低和最高值。如果某台 Mac 的传感器读不出来，标签页会如实说明；这个标签页也只出现在能读取温度的 Mac 上。</p>
+    </section>
+
+    <section>
+      <h2>只在有原因时才警告</h2>
+      <p>只有在温度异常时，菜单栏中才会出现温度计。一颗忙碌的芯片到了 80 多度并不算异常。在刘海周围，风扇图标会变为警告的颜色。开启警告后，打开面板会直接进入“风扇”标签页。</p>
+      <p>“设置 › 扩展 › 温度与风扇”中有一个<strong>发热警告</strong>选项：</p>
+      <ul>
+        <li><strong>关闭</strong>、<strong>较早</strong>（约提前 10°）、<strong>默认</strong>或<strong>较晚</strong>（约推后 5°）；</li>
+        <li>macOS 为 Mac 降速，以及散热跟不上，在除“关闭”以外的每个设置下都会计入。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>一个滑块控制风扇</h2>
+      <p>在带风扇的 Mac 上，风扇卡片会让每个风扇以跟随其转速的节奏转动，并显示转速（rpm）和一条转速条，不转时显示“已停止”。一个开关可以把风扇设为<strong>自动</strong>（由 macOS 控制）或<strong>手动</strong>。手动模式有一个滑块，范围从每个风扇的最低转速到最高转速，还有三档：<strong>安静</strong>、<strong>均衡</strong>和<strong>全速</strong>。切换到手动时，会从风扇当前的转速开始，所以不会有突变。</p>
+      <p>在刘海周围，岛上的风扇图标会变为发热警告的颜色，你手动设定风扇期间，它是实心的。</p>
+    </section>
+
+    <section>
+      <h2>风扇会恢复为自动</h2>
+      <p>手动控制不会比 Sysbar 活得更久。在以下情况下，风扇会恢复为自动：</p>
+      <ul>
+        <li>Sysbar 退出、崩溃或停止响应时，在 15 秒内；</li>
+        <li>Mac 进入睡眠时；</li>
+        <li>你在设置中关闭“温度与风扇”时，这同时会把风扇交还给 macOS。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>只需批准一次助手</h2>
+      <p>设定风扇转速需要一个小助手，macOS 会请你在系统设置中批准一次。此后不再需要输入密码。这个助手只能设定风扇转速和让 Mac 保持唤醒，并且只接受由同一位开发者签名的 Sysbar。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>我的 Mac 为什么这么烫？</summary>
+        <div><p>在 Sysbar 的面板中打开“风扇”标签页。它会指出原因：处理器负载、语言模型、渲染或游戏这类图形负载、两者同时、之前工作留下的余热或环境偏热，或 macOS 为散热而降速。如果它说散热已达极限，请检查通风口是否畅通，Mac 是否放在硬质表面上。</p></div></details>
+      <details class="q"><summary>如何查看 Mac 的温度？</summary>
+        <div><p>在 Sysbar 的面板中打开“风扇”标签页。它显示 CPU、GPU、内存和电池的温度，可选摄氏或华氏，并有最近几分钟的图表。只有在温度异常时，菜单栏中才会加入温度计。</p></div></details>
+      <details class="q"><summary>能控制 Apple 芯片 Mac 的风扇吗？</summary>
+        <div><p>可以，在带风扇的 Mac 上。把“风扇”标签页从“自动”切换为“手动”，在风扇的最低和最高转速之间拖动滑块，或选择“安静”“均衡”或“全速”。Sysbar 需要 macOS 14 或更高版本，以及一个你批准一次的小助手。</p></div></details>
+      <details class="q"><summary>应用退出后，风扇会恢复为自动吗？</summary>
+        <div><p>会。Sysbar 退出、崩溃或停止响应时，以及 Mac 睡眠时，风扇都会恢复为自动。</p></div></details>
+      <details class="q"><summary>风扇控制需要管理员权限吗？</summary>
+        <div><p>只需一次：第一次使用时，macOS 会请你在系统设置中批准 Sysbar 的助手。读取温度不需要助手。</p></div></details>
+    </section>
+  </div>

@@ -1,0 +1,82 @@
+<!--
+title: Kostenloser Systemmonitor für die Mac-Menüleiste — Sysbar
+description: Kostenloser, quelloffener Systemmonitor für die Mac-Menüleiste: CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk, mit Diagrammen und Top-Apps. macOS 14+.
+path: /de/system-monitor/
+crumb: Menüleisten-Monitor
+card: CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste, mit Diagrammen und den aktivsten Apps.
+lang: de
+translation-of: /system-monitor/
+order: 5
+-->
+  <header class="hero">
+    <p class="eyebrow">Menüleisten-Monitor</p>
+    <h1>Ein Systemmonitor für die Mac-Menüleiste.</h1>
+    <p class="lead">Sysbar zeigt CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste als dünne Füllstandsbalken und Zahlen. Ein Klick öffnet ein Panel mit Diagrammen und den aktivsten Apps. Im Ruhezustand belegt es weniger als 1&nbsp;% eines CPU-Kerns und etwa 20&nbsp;MB Arbeitsspeicher.</p>
+    <figure class="shot">
+      <img src="/assets/shots/panel.png" width="366" height="402" alt="Das Panel von Sysbar auf einem MacBook Pro: Karten für CPU mit 27&nbsp;%, GPU mit 2&nbsp;%, 12,3&nbsp;GB belegten Speicher, 13&nbsp;W Leistung beim Laden, Laufwerks- und Netzwerkverkehr, jeweils mit einem Diagramm.">
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Wählen Sie die Werte, die Sie sehen möchten</h2>
+      <p>Wählen Sie auf der Seite „System“ unter Einstellungen › Erweiterungen › System, was angezeigt wird, und ziehen Sie die Werte in die gewünschte Reihenfolge:</p>
+      <ul>
+        <li><strong>CPU</strong>- und <strong>GPU</strong>-Last;</li>
+        <li><strong>Speicher</strong>belegung;</li>
+        <li>die <strong>Leistung</strong>, die der Mac aufnimmt;</li>
+        <li><strong>Laufwerks</strong>- und <strong>Netzwerk</strong>aktivität.</li>
+      </ul>
+      <p>Jeder Wert ist ein dünner Füllstandsbalken mit einer Zahl fester Breite, etwa <code>3%</code>, <code>9.7G</code> oder <code>12W</code>; die Menüleiste verschiebt sich also nie, wenn ein Wert von 3&nbsp;% auf 100&nbsp;% steigt.</p>
+      <p>Die Batterie kommt nur dazu, wenn es darauf ankommt. Im Batteriebetrieb erscheint ihr Ladestand, sobald er auf einen von Ihnen gewählten Wert fällt: immer, 80&nbsp;%, 50&nbsp;% (Standard) oder 20&nbsp;%. Zuerst bleibt er neutral, dann wird er bernsteinfarben und schließlich rot, wenn die Ladung knapp wird.</p>
+    </section>
+
+    <section>
+      <h2>Darstellungen und Farben</h2>
+      <p>Die Seite „System“ bietet drei Darstellungen: <strong>Balken und Werte</strong>, <strong>nur Balken</strong>, die kleinste, oder <strong>nur Werte</strong>. Die Balken gleiten auf einen neuen Stand, statt zu springen.</p>
+      <p>Mit farbigen Balken beginnt jeder Balken neutral und wird mit steigender Last bernsteinfarben, orange und rot. Ausgeschaltet, folgen die Balken der Farbe der Menüleiste selbst. Beides passt sich hellen und dunklen Menüleisten an.</p>
+    </section>
+
+    <section>
+      <h2>Ein Panel mit einer Karte für jeden Wert</h2>
+      <p>Klicken Sie auf die Werte, öffnet sich ein Panel mit einer Karte pro Messwert. Jede Karte hat ein Diagramm der letzten 150 Messwerte.</p>
+      <ul>
+        <li>Die Karten sind schwarz, weiß und grau. Farbe erscheint nur dort, wo sie etwas bedeutet: Ein Diagramm wird mit steigender Last bernsteinfarben, orange und rot, und die Ladung, die in die Batterie fließt, ist grün.</li>
+        <li>Laufwerk, Netzwerk und Leistung zeichnen zwei Linien beiderseits einer Nulllinie: Lesen und Schreiben, Download und Upload, was der Mac verbraucht und was beim Laden in die Batterie fließt.</li>
+        <li>In der Ecke der Laufwerkskarte steht der freie Platz, bernsteinfarben unter 15&nbsp;% und rot unter 5&nbsp;%. In der Ecke der Netzwerkkarte steht WLAN oder Ethernet.</li>
+        <li>Leistung zeigt den Ladestand und die Restzeit im Batteriebetrieb. Am Netzteil steht neben der Prozentzahl ein Blitz, grün, solange geladen wird.</li>
+      </ul>
+      <p>Ein Klick auf eine Karte öffnet die Aktivitätsanzeige auf dem passenden Tab, bei Leistung die Batterie-Einstellungen. Läuft die Aktivitätsanzeige schon, kommt sie nach vorn. Die Seite „System“ ordnet die Karten in einer oder zwei Spalten an. Ein Rechtsklick auf das Menüleisten-Symbol bietet Einstellungen, Nach Updates suchen, Über Sysbar und Beenden.</p>
+    </section>
+
+    <section>
+      <h2>Die aktivsten Apps</h2>
+      <p>Unter den Karten zeigt die Tabelle „Top-Apps“ pro App CPU, Speicher, GPU, Netzwerk und den geschätzten Energieverbrauch. Hilfsprozesse werden der zugehörigen App zugerechnet. Die CPU ist ein Anteil am gesamten Mac, wie auf der CPU-Karte, die Zeilen ergeben also nie mehr als die Gesamtlast. Auf der Seite „System“ legen Sie Spalten und Zeilenzahl fest oder blenden die Tabelle aus.</p>
+      <p>Die Werte pro App beziehen sich auf die Prozesse Ihres eigenen Benutzers. Der Energieverbrauch ist eine Schätzung von macOS selbst und daher niedriger als die Gesamtleistung. Beim Netzwerk werden TCP- und UDP-Sockets gezählt, lokaler Loopback-Verkehr bleibt außen vor, und ein VPN kann dazu führen, dass der Wert einer App von der Netzwerkkarte abweicht.</p>
+    </section>
+
+    <section>
+      <h2>Schlank genug für den Dauerbetrieb</h2>
+      <p>Im Ruhezustand, in der Menüleiste oder neben der Notch, belegt Sysbar weniger als 1&nbsp;% eines einzelnen CPU-Kerns und etwa 20&nbsp;MB Arbeitsspeicher. Nach dem ersten Öffnen des Panels pendelt es sich bei etwa 35&nbsp;MB ein. Solange der Mac oder seine Bildschirme schlafen, wird nicht gemessen.</p>
+      <p>Die Aktualisierungsrate wählen Sie mit einem Schieberegler auf der Seite „System“, von 0,1 bis 5 Sekunden. Der Standard ist 2 Sekunden. Schnellere Aktualisierung braucht mehr CPU. Ein Diagramm hält 150 Messwerte, deckt also bei der schnellsten Rate 15 Sekunden ab und im Standard 5 Minuten. Die Tabelle der Apps wird höchstens einmal pro Sekunde aktualisiert.</p>
+    </section>
+
+    <section>
+      <h2>Nur, was sich messen lässt</h2>
+      <p>CPU, Speicher, Laufwerk und Netzwerk stammen aus den Kernel-Zählern von macOS. Die GPU-Auslastung kommt aus den Statistiken des Grafiktreibers, die Gesamtleistung vom System Management Controller. Unter aktuellem macOS lassen sich die Leistung von CPU und Speicher ohne Root nicht auslesen; Sysbar lässt sie lieber weg, als zu raten. Werte, die Schätzungen sind, sagen das.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details class="q"><summary>Gibt es einen kostenlosen Systemmonitor für die Mac-Menüleiste?</summary>
+        <div><p>Ja. Sysbar ist kostenlos und quelloffen unter der MIT-Lizenz, ohne Konten, Werbung oder In-App-Käufe. Es zeigt CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste, unter macOS 14 oder neuer mit Apple Silicon.</p></div></details>
+      <details class="q"><summary>Wie zeige ich die CPU-Auslastung in der Mac-Menüleiste an?</summary>
+        <div><p>Installieren Sie Sysbar, klicken Sie mit der rechten Maustaste auf das Symbol in der Menüleiste, wählen Sie Einstellungen › Erweiterungen › System und markieren Sie unter den Werten die CPU. Sie erscheint als dünner Füllstandsbalken mit Prozentzahl. Auf derselben Seite wählen Sie Balken, Werte oder beides.</p></div></details>
+      <details class="q"><summary>Wie sehe ich die GPU-Auslastung in der Mac-Menüleiste?</summary>
+        <div><p>Wählen Sie auf der Seite „System“ unter Einstellungen › Erweiterungen › System die GPU, dann steht sie neben den anderen Werten in der Menüleiste. Ihr Wert stammt aus den Statistiken des Grafiktreibers. Im Panel hat sie eine Karte mit Diagramm, und die Tabelle „Top-Apps“ hat eine GPU-Spalte.</p></div></details>
+      <details class="q"><summary>Macht ein Systemmonitor meinen Mac langsamer?</summary>
+        <div><p>Sysbar ist in Swift geschrieben und nutzt die eigenen Zähler des Systems. Im Ruhezustand belegt es weniger als 1&nbsp;% eines CPU-Kerns und etwa 20&nbsp;MB Arbeitsspeicher und misst nicht, solange der Mac schläft. Eine höhere Aktualisierungsrate braucht mehr CPU.</p></div></details>
+      <details class="q"><summary>Läuft es auf Macs mit Intel-Prozessor?</summary>
+        <div><p>Nein. Sysbar braucht macOS 14 Sonoma oder neuer auf einem Mac mit Apple Silicon (M1 oder neuer).</p></div></details>
+    </section>
+  </div>

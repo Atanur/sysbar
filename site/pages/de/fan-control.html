@@ -1,0 +1,78 @@
+<!--
+title: Mac-Temperaturanzeige und Lüftersteuerung — Sysbar
+description: CPU-, GPU-, Speicher- und Batterietemperatur sehen, erfahren, warum Ihr Mac heiß wird, und die Lüfter bei Apple Silicon selbst steuern. Kostenlos, macOS 14+.
+path: /de/fan-control/
+crumb: Temperaturen und Lüfter
+card: Temperaturen, eine Hitzewarnung, die den Grund nennt, und manuelle Lüftersteuerung.
+lang: de
+translation-of: /fan-control/
+order: 15
+-->
+  <header class="hero">
+    <p class="eyebrow">Temperaturen und Lüfter</p>
+    <h1>Wissen, warum Ihr Mac warm wird, und die Lüfter selbst steuern.</h1>
+    <p class="lead">Sysbar zeigt die Temperaturen von CPU, GPU, Speicher und Batterie und sagt in einfachen Worten, was den Mac erwärmt. Es warnt nur, wenn die Hitze ungewöhnlich ist. Auf einem Mac mit Lüftern können Sie diese von Hand einstellen, in einem eigenen Tab.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Temperaturen und ihr Grund</h2>
+      <p>Schalten Sie Temperatur und Lüfter unter Einstellungen › Erweiterungen ein, und das Panel von Sysbar bekommt neben System einen Tab <strong>Lüfter</strong>, in der Menüleiste und unter der Notch. Eine Ringanzeige zeigt die Temperatur des wärmsten Bauteils, nach Hitze eingefärbt. Darunter gibt es für jedes Bauteil eine Kachel, <strong>CPU</strong>, <strong>GPU</strong>, <strong>Speicher</strong> und <strong>Batterie</strong>, mit einem Hitzebalken, wobei das wärmste markiert ist. Jede Temperatur ist der Mittelwert der heißeren Hälfte der Sensoren dieses Bauteils. Celsius oder Fahrenheit wählen Sie unter Einstellungen › Erweiterungen › Temperatur und Lüfter.</p>
+      <p>Neben der Anzeige nennt der Tab, was den Mac erwärmt, mit einer kurzen Erklärung und dem Trend in Grad pro Minute:</p>
+      <ul>
+        <li><strong>Prozessorarbeit</strong>: Die Kerne sind das wärmste Bauteil;</li>
+        <li><strong>Grafikarbeit</strong>: Sprachmodelle, Rendering, Spiele;</li>
+        <li><strong>Schwere Arbeit</strong>: Prozessor und Grafikprozessor sind beide ausgelastet;</li>
+        <li><strong>Kühlt ab</strong>: Die Last ist gesunken, und die Temperatur fällt;</li>
+        <li><strong>Warm im Leerlauf</strong>: Es läuft wenig, aber der Mac bleibt warm;</li>
+        <li><strong>Kühlung am Limit</strong>: Die Lüfter arbeiten auf Hochtouren, und die Hitze geht nicht weg;</li>
+        <li><strong>Bremst zum Kühlen</strong>: macOS senkt die Leistung, um die Temperatur zu senken.</li>
+      </ul>
+      <p>Ist alles in Ordnung, steht dort Normal oder Kühl. Ein Diagramm unter den Kacheln verfolgt das wärmste Bauteil über die letzten Minuten, mit Tief- und Höchstwert. Lassen sich die Sensoren eines Mac nicht auslesen, sagt der Tab das, und er erscheint nur auf einem Mac, der seine Temperaturen auslesen kann.</p>
+    </section>
+
+    <section>
+      <h2>Eine Warnung, die auf einen Grund wartet</h2>
+      <p>Ein Thermometer erscheint in der Menüleiste nur, wenn die Hitze ungewöhnlich ist. Ein ausgelasteter Chip bei 80 Grad und etwas darüber gehört nicht dazu. Rund um die Notch nimmt das Lüftersymbol die Farbe der Warnung an. Ist die Warnung aktiv, führt das Öffnen des Panels direkt zum Tab „Lüfter“.</p>
+      <p>Unter Einstellungen › Erweiterungen › Temperatur und Lüfter gibt es die Auswahl <strong>Hitzewarnung</strong>:</p>
+      <ul>
+        <li><strong>Aus</strong>, <strong>Früh</strong> (etwa 10° eher), <strong>Standard</strong> oder <strong>Spät</strong> (etwa 5° später);</li>
+        <li>Wenn macOS den Mac drosselt und die Kühlung nicht mehr mitkommt, zählt das bei jeder Einstellung außer „Aus“.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Lüftersteuerung mit einem Regler</h2>
+      <p>Auf einem Mac mit Lüftern zeigt die Lüfterkarte jeden Lüfter, der sich im Tempo seiner Drehzahl dreht, mit rpm und einem Drehzahlbalken, oder „Gestoppt“, wenn er steht. Ein Schalter stellt die Lüfter auf <strong>Automatisch</strong>, wobei macOS sie steuert, oder <strong>Manuell</strong>. Manuell bietet einen Regler von der Mindest- bis zur Höchstdrehzahl jedes Lüfters und drei Stufen: <strong>Leise</strong>, <strong>Ausgewogen</strong> und <strong>Voll</strong>. Das Umschalten auf Manuell beginnt mit der aktuellen Drehzahl der Lüfter, es springt also nichts.</p>
+      <p>Rund um die Notch nimmt das Lüftersymbol auf der Insel die Farbe der Hitzewarnung an und ist gefüllt, solange Sie die Lüfter von Hand einstellen.</p>
+    </section>
+
+    <section>
+      <h2>Die Lüfter gehen zurück auf automatisch</h2>
+      <p>Manuelle Steuerung überlebt Sysbar nie. Die Lüfter kehren in den Automatikbetrieb zurück, wenn:</p>
+      <ul>
+        <li>Sysbar beendet wird, abstürzt oder nicht mehr reagiert, innerhalb von 15 Sekunden;</li>
+        <li>der Mac in den Ruhezustand geht;</li>
+        <li>Sie Temperatur und Lüfter in den Einstellungen ausschalten, was die Lüfter ebenfalls an macOS zurückgibt.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Den Helfer einmal bestätigen</h2>
+      <p>Zum Einstellen der Lüfterdrehzahlen braucht es einen kleinen Helfer, den macOS Sie einmal in den Systemeinstellungen bestätigen lässt. Danach gibt es keine Passwortabfrage mehr. Der Helfer kann nur Lüfterdrehzahlen setzen und den Mac wach halten, und er akzeptiert nur Sysbar, das vom selben Entwickler signiert ist.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details class="q"><summary>Warum ist mein Mac so heiß?</summary>
+        <div><p>Öffnen Sie den Tab „Lüfter“ im Panel von Sysbar. Er nennt die Ursache: Prozessorarbeit, Grafikarbeit wie ein Sprachmodell, Rendering oder ein Spiel, beides zugleich, Restwärme von früherer Arbeit oder eine warme Umgebung, oder macOS, das zum Kühlen bremst. Steht dort, dass der Mac am Limit kühlt, prüfen Sie, ob die Lüftungsschlitze frei sind und der Mac auf einer harten Unterlage steht.</p></div></details>
+      <details class="q"><summary>Wie prüfe ich die Temperatur meines Mac?</summary>
+        <div><p>Öffnen Sie den Tab „Lüfter“ im Panel von Sysbar. Er zeigt die Temperaturen von CPU, GPU, Speicher und Batterie, in Celsius oder Fahrenheit, und ein Diagramm der letzten Minuten. Ein Thermometer kommt nur dann in die Menüleiste, wenn die Hitze ungewöhnlich ist.</p></div></details>
+      <details class="q"><summary>Kann ich die Lüfter eines Mac mit Apple Silicon steuern?</summary>
+        <div><p>Ja, auf einem Mac mit Lüftern. Stellen Sie den Tab „Lüfter“ von Automatisch auf Manuell und ziehen Sie den Regler zwischen Mindest- und Höchstdrehzahl der Lüfter, oder wählen Sie Leise, Ausgewogen oder Voll. Sysbar braucht macOS 14 oder neuer und einen kleinen Helfer, den Sie einmal bestätigen.</p></div></details>
+      <details class="q"><summary>Gehen die Lüfter zurück auf automatisch, wenn die App beendet wird?</summary>
+        <div><p>Ja. Sie kehren in den Automatikbetrieb zurück, wenn Sysbar beendet wird, abstürzt oder nicht mehr reagiert und wenn der Mac in den Ruhezustand geht.</p></div></details>
+      <details class="q"><summary>Braucht die Lüftersteuerung Administratorrechte?</summary>
+        <div><p>Nur einmal: macOS bittet Sie beim ersten Mal, den Helfer von Sysbar in den Systemeinstellungen zu bestätigen. Zum Auslesen der Temperaturen ist kein Helfer nötig.</p></div></details>
+    </section>
+  </div>

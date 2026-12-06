@@ -1,0 +1,64 @@
+<!--
+title: 合盖不休眠：让 Mac 保持唤醒 — Sysbar
+description: 让 MacBook 合上盖子也不休眠：保持 1 小时、到指定时间、充电期间或某个应用运行期间。免费开源，支持 macOS 14 及更高版本。
+path: /zh-hans/keep-awake/
+crumb: 保持唤醒
+card: 即使合上盖子，也让 Mac 在你选定的时间内保持唤醒。
+lang: zh-Hans
+translation-of: /keep-awake/
+order: 10
+-->
+  <header class="hero">
+    <p class="eyebrow">保持唤醒</p>
+    <h1>即使合上盖子，也让 Mac 保持唤醒。</h1>
+    <p class="lead">Sysbar 能让合上盖子的 MacBook 保持唤醒：保持 1 小时、直到你设定的时间、充电期间，或某个应用保持打开期间。时间到或电量不足时，它会自动结束，并告诉你原因。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>一个标签页，想要多久都行</h2>
+      <p>在“设置 › 扩展”中开启“保持唤醒”，Sysbar 的面板就会多出一个<strong>保持唤醒</strong>标签页，位于“系统”旁边，在菜单栏中和刘海下方都有。每种保持 Mac 唤醒的方式都有一张卡片：</p>
+      <ul>
+        <li><strong>1 小时</strong>或 <strong>4 小时</strong>；</li>
+        <li><strong>直到你设定的时间</strong>，今天；如果那个时间已过，则是明天；</li>
+        <li><strong>直到你关闭</strong>；</li>
+        <li>笔记本电脑上的<strong>连接充电器期间</strong>；</li>
+        <li><strong>某个应用保持打开期间</strong>，从正在运行的应用中选择。</li>
+      </ul>
+      <p>在笔记本电脑上，这会让 Mac 在合盖时继续运行，所以下载、构建或通话可以在你的包里或外接显示器上继续进行。在没有盖子的 Mac 上，比如 Mac mini、Mac Studio 或 iMac，同样的卡片可以防止它在闲置时进入睡眠。</p>
+      <p>开启期间，标签页会在一个圆盘中显示一个大图标。设定的时间在运行时，它周围的圆环会随着时间流逝而变空，旁边是倒计时和一个<strong>关闭</strong>按钮。在刘海周围，岛上的保持唤醒图标在开启期间会变为强调色。</p>
+    </section>
+
+    <section>
+      <h2>绝不会不小心一直开着</h2>
+      <p>合上盖子放在包里的 Mac 可能会发热，所以保持唤醒总会自动结束：</p>
+      <ul>
+        <li>时间到，或在“充电期间”模式下拔掉充电器时；</li>
+        <li>使用电池供电、电量降到 20% 时（可在设置中选 10%、20% 或 30%，且不能关闭）；</li>
+        <li>Sysbar 退出、崩溃或停止响应时。</li>
+      </ul>
+      <p>标签页会说明结束的原因。如果保持唤醒在别处被关闭，Sysbar 会在几秒内察觉。</p>
+    </section>
+
+    <section>
+      <h2>不用每次都输入密码</h2>
+      <p>在笔记本电脑上，Sysbar 通过一个你在系统设置中批准一次的小助手，来设定系统自带的睡眠开关（<code>pmset disablesleep</code>）。此后不再需要输入密码。这个助手只在 Sysbar 使用时运行，并且只能设定风扇转速和让合盖的 Mac 保持唤醒。</p>
+    </section>
+
+    <section>
+      <h2>在聊天应用里保持“在线”</h2>
+      <p>打开标签页上的<strong>闲置时移动鼠标</strong>开关后，你离开时 Sysbar 会移动鼠标，这样聊天应用不会把你显示为闲置。在 1 分钟没有任何输入后（可在设置中选 30 秒、1、2 或 5 分钟），指针会沿曲线短暂移动一下再回来。不会点按或输入任何内容；屏幕锁定或关闭时它会等待；只有你开启它时，才会请求辅助功能权限。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>MacBook 没有外接显示器，能合盖保持唤醒吗？</summary>
+        <div><p>可以。macOS 通常会在合盖时休眠，除非连接了显示器、键盘和电源。Sysbar 可以在你选定的时间内，让合盖的 MacBook 保持唤醒，无论使用电池还是接通电源。</p></div></details>
+      <details class="q"><summary>会耗尽我的电池吗？</summary>
+        <div><p>使用电池供电、电量降到 20%（或你选的 10% 或 30%）时，保持唤醒会自动结束。无法设置成把电池用光为止。</p></div></details>
+      <details class="q"><summary>和 caffeinate 有什么不同？</summary>
+        <div><p><code>caffeinate</code> 可以防止 Mac 在闲置时睡眠，但合上盖子仍会让 MacBook 休眠。Sysbar 能让合盖的 MacBook 保持唤醒，会自行结束，并且和你的其他系统读数放在一起。</p></div></details>
+      <details class="q"><summary>需要管理员权限吗？</summary>
+        <div><p>只需一次：第一次使用时，macOS 会请你在系统设置中批准 Sysbar 的助手。在没有盖子的 Mac 上不需要助手。</p></div></details>
+    </section>
+  </div>

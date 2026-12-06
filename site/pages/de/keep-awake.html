@@ -1,0 +1,64 @@
+<!--
+title: Mac wach halten, auch bei geschlossenem Deckel — Sysbar
+description: Ein MacBook bei geschlossenem Deckel wach halten: eine Stunde, bis zu einer Uhrzeit, beim Laden oder solange eine App läuft. Kostenlos, quelloffen, macOS 14+.
+path: /de/keep-awake/
+crumb: Wach halten
+card: Den Mac wach halten, auch bei geschlossenem Deckel, so lange Sie möchten.
+lang: de
+translation-of: /keep-awake/
+order: 10
+-->
+  <header class="hero">
+    <p class="eyebrow">Wach halten</p>
+    <h1>Halten Sie Ihren Mac wach, auch bei geschlossenem Deckel.</h1>
+    <p class="lead">Sysbar hält ein MacBook bei geschlossenem Deckel wach: eine Stunde, bis zu einer Uhrzeit, die Sie festlegen, solange es lädt oder solange eine App geöffnet bleibt. Läuft die Zeit ab oder wird die Batterie schwach, endet es von selbst und nennt den Grund.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Ein Tab, die Zeit, die Sie brauchen</h2>
+      <p>Schalten Sie Wach halten unter Einstellungen › Erweiterungen ein, und das Panel von Sysbar bekommt neben System einen Tab <strong>Wach halten</strong>, in der Menüleiste und unter der Notch. Er hat für jede Möglichkeit, den Mac wach zu halten, eine Kachel:</p>
+      <ul>
+        <li><strong>1 Stunde</strong> oder <strong>4 Stunden</strong>;</li>
+        <li><strong>bis zu einer Uhrzeit, die Sie festlegen</strong>, heute oder morgen, wenn sie schon vorbei ist;</li>
+        <li><strong>bis Sie es ausschalten</strong>;</li>
+        <li><strong>solange das Ladegerät angeschlossen ist</strong>, bei Laptops;</li>
+        <li><strong>solange eine App geöffnet bleibt</strong>, aus den laufenden Apps gewählt.</li>
+      </ul>
+      <p>Auf einem Laptop läuft der Mac so bei geschlossenem Deckel weiter, ein Download, ein Build oder ein Anruf geht also in der Tasche oder an einem externen Display weiter. Auf einem Mac ohne Deckel, etwa Mac mini, Mac Studio oder iMac, verhindern dieselben Kacheln, dass er im Leerlauf in den Ruhezustand geht.</p>
+      <p>Solange es an ist, zeigt der Tab ein großes Symbol in einer Scheibe. Läuft eine festgelegte Zeit, leert sich ein Ring darum, während die Zeit abläuft, mit dem Countdown daneben und einer Schaltfläche <strong>Ausschalten</strong>. Rund um die Notch nimmt das Wach-halten-Symbol auf der Insel die Akzentfarbe an, solange es an ist.</p>
+    </section>
+
+    <section>
+      <h2>Es bleibt nie aus Versehen an</h2>
+      <p>Ein geschlossener Mac in einer Tasche kann warm werden, deshalb endet Wach halten immer von selbst:</p>
+      <ul>
+        <li>wenn die Zeit abgelaufen ist oder bei „solange geladen wird“ das Ladegerät abgezogen wird;</li>
+        <li>wenn die Batterie im Batteriebetrieb auf 20&nbsp;% fällt (10, 20 oder 30&nbsp;% in den Einstellungen, und nie aus);</li>
+        <li>wenn Sysbar beendet wird, abstürzt oder nicht mehr reagiert.</li>
+      </ul>
+      <p>Der Tab sagt, warum es geendet hat. Wird Wach halten an anderer Stelle ausgeschaltet, bemerkt Sysbar das innerhalb von Sekunden.</p>
+    </section>
+
+    <section>
+      <h2>Nicht jedes Mal ein Passwort</h2>
+      <p>Auf einem Laptop setzt Sysbar den systemeigenen Ruhezustandsschalter (<code>pmset disablesleep</code>) über einen kleinen Helfer, den Sie einmal in den Systemeinstellungen bestätigen. Danach gibt es keine Passwortabfrage mehr. Der Helfer läuft nur, solange Sysbar ihn nutzt, und kann nur Lüfterdrehzahlen setzen und den Mac bei geschlossenem Deckel wach halten.</p>
+    </section>
+
+    <section>
+      <h2>In Chat-Apps „aktiv“ bleiben</h2>
+      <p>Mit dem Schalter <strong>Maus bei Inaktivität bewegen</strong> im Tab bewegt Sysbar die Maus, wenn Sie weg sind, sodass Chat-Apps Sie nicht als abwesend zeigen. Nach einer Minute ohne Eingabe (30 Sekunden, 1, 2 oder 5 Minuten in den Einstellungen) macht der Zeiger einen kurzen, geschwungenen Ausflug und kehrt zurück. Es wird nichts geklickt oder getippt, es wartet, solange der Bildschirm gesperrt oder aus ist, und es fragt nur dann nach der Berechtigung für die Bedienungshilfen, wenn Sie es einschalten.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details class="q"><summary>Kann ein MacBook ohne externes Display bei geschlossenem Deckel wach bleiben?</summary>
+        <div><p>Ja. macOS geht normalerweise in den Ruhezustand, wenn der Deckel schließt, es sei denn, Display, Tastatur und Strom sind angeschlossen. Sysbar hält es bei geschlossenem Deckel wach, im Batteriebetrieb oder am Netzteil, so lange Sie möchten.</p></div></details>
+      <details class="q"><summary>Entleert es meine Batterie?</summary>
+        <div><p>Wach halten endet von selbst, wenn die Batterie im Batteriebetrieb auf 20&nbsp;% fällt, oder auf 10 oder 30&nbsp;%, wenn Sie das wählen. Es lässt sich nicht so einstellen, dass die Batterie leerläuft.</p></div></details>
+      <details class="q"><summary>Wie unterscheidet es sich von caffeinate?</summary>
+        <div><p><code>caffeinate</code> verhindert den Ruhezustand im Leerlauf, aber das Schließen des Deckels schickt ein MacBook trotzdem schlafen. Sysbar hält ein geschlossenes MacBook wach, endet von selbst und sitzt bei Ihren übrigen Systemwerten.</p></div></details>
+      <details class="q"><summary>Braucht es Administratorrechte?</summary>
+        <div><p>Nur einmal: macOS bittet Sie beim ersten Mal, den Helfer von Sysbar in den Systemeinstellungen zu bestätigen. Auf einem Mac ohne Deckel ist kein Helfer nötig.</p></div></details>
+    </section>
+  </div>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac 菜单栏免费系统监视器 — Sysbar</title>
+<meta name="description" content="免费开源的 Mac 菜单栏系统监视器：在菜单栏显示 CPU、GPU、内存、功耗、磁盘和网络，附带图表和占用最高的应用。支持 macOS 14 及更高版本。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/zh-hans/system-monitor/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/system-monitor/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/system-monitor/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/system-monitor/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/system-monitor/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/system-monitor/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/system-monitor/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/zh-hans/system-monitor/">
+<meta property="og:title" content="Mac 菜单栏免费系统监视器 — Sysbar">
+<meta property="og:description" content="免费开源的 Mac 菜单栏系统监视器：在菜单栏显示 CPU、GPU、内存、功耗、磁盘和网络，附带图表和占用最高的应用。支持 macOS 14 及更高版本。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac 菜单栏免费系统监视器 — Sysbar">
+<meta name="twitter:description" content="免费开源的 Mac 菜单栏系统监视器：在菜单栏显示 CPU、GPU、内存、功耗、磁盘和网络，附带图表和占用最高的应用。支持 macOS 14 及更高版本。">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/zh-hans/system-monitor/",
+   "url": "https://sysbar.atanur.dev/zh-hans/system-monitor/",
+   "name": "Mac 菜单栏免费系统监视器 — Sysbar",
+   "description": "免费开源的 Mac 菜单栏系统监视器：在菜单栏显示 CPU、GPU、内存、功耗、磁盘和网络，附带图表和占用最高的应用。支持 macOS 14 及更高版本。",
+   "inLanguage": "zh-Hans",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/zh-hans/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "菜单栏监视器",
+     "item": "https://sysbar.atanur.dev/zh-hans/system-monitor/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "有没有适用于 Mac 菜单栏的免费系统监视器？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "有。Sysbar 免费，并以 MIT 许可证开源，没有账户、广告或应用内购买。它在菜单栏中显示 CPU、GPU、内存、功耗、磁盘和网络，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "如何在 Mac 菜单栏中显示 CPU 使用率？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "安装 Sysbar，右键点按它的菜单栏项目，选择“设置 › 扩展 › 系统”，在读数中选取 CPU。它会显示为一条细细的电平条和一个百分比。同一页面还可以选择电平条、数值或两者都显示。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "如何在 Mac 菜单栏中查看 GPU 使用率？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "在“设置 › 扩展 › 系统”的系统页面中选取 GPU，它就会和其他读数一起出现在菜单栏中。它的数值来自图形驱动程序的统计数据。面板中有它的卡片和图表，“主要应用”表格里也有一列 GPU。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "系统监视器会拖慢我的 Mac 吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar 用 Swift 编写，使用系统自带的计数器。待机时它占用的 CPU 不到单个核心的 1%，内存约 20 MB，Mac 睡眠时会停止采样。刷新频率越快，占用的 CPU 越多。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "能在搭载 Intel 处理器的 Mac 上运行吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不能。Sysbar 需要搭载 Apple 芯片（M1 或更新）的 Mac，并运行 macOS 14 Sonoma 或更高版本。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <nav class="nav" aria-label="主菜单">
+    <a class="brand" href="/zh-hans/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/zh-hans/#features">功能</a>
+      <a href="/changelog/">新功能</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/zh-hans/#install">安装</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="当前位置"><a href="/zh-hans/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">菜单栏监视器</span></nav>
+<header class="hero">
+    <p class="eyebrow">菜单栏监视器</p>
+    <h1>Mac 菜单栏上的系统监视器。</h1>
+    <p class="lead">Sysbar 在菜单栏中用细细的电平条和数字显示 CPU、GPU、内存、功耗、磁盘和网络。点按它会打开一个面板，里面有图表和最忙的应用。待机时，它占用的 CPU 不到单个核心的 1%，内存约 20 MB。</p>
+    <figure class="shot">
+      <img src="/assets/shots/panel.png" width="366" height="402" alt="MacBook Pro 上的 Sysbar 面板：CPU 27%、GPU 2%、已用内存 12.3 GB、充电时功耗 13 W、磁盘和网络流量的卡片，每张都带有一张图表。">
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>选择你想看的读数</h2>
+      <p>在“设置 › 扩展 › 系统”的系统页面中，可以选择下面任意几项，并拖移成你喜欢的顺序：</p>
+      <ul>
+        <li><strong>CPU</strong> 和 <strong>GPU</strong> 负载；</li>
+        <li><strong>内存</strong>使用量；</li>
+        <li>Mac 消耗的<strong>功耗</strong>；</li>
+        <li><strong>磁盘</strong>和<strong>网络</strong>活动。</li>
+      </ul>
+      <p>每一项都是一条细细的电平条加上定宽数字，例如 <code>3%</code>、<code>9.7G</code> 或 <code>12W</code>，所以数值从 3% 变到 100% 时，菜单栏也不会错位。</p>
+      <p>电池只在需要时才加入。使用电池供电时，电量降到你选的水平才会显示：始终、80%、50%（默认）或 20%。它起初是中性色，电量降低后变为琥珀色，再变为红色。</p>
+    </section>
+
+    <section>
+      <h2>样式与颜色</h2>
+      <p>系统页面有三种样式：<strong>电平条加数值</strong>、最小的<strong>仅电平条</strong>，或<strong>仅数值</strong>。电平条会平滑地移到新的水平，而不是跳动。</p>
+      <p>开启彩色电平条后，每条电平条起初是中性色，随着负载升高依次变为琥珀色、橙色和红色。关闭后，电平条跟随菜单栏自身的颜色。两种方式都会适应浅色和深色菜单栏。</p>
+    </section>
+
+    <section>
+      <h2>每项指标一张卡片的面板</h2>
+      <p>点按这些读数，会打开一个面板，每项指标一张卡片。每张卡片都有最近 150 个样本的图表。</p>
+      <ul>
+        <li>卡片是黑、白、灰三色。只有在颜色有意义时才会出现：负载升高时，图表依次变为琥珀色、橙色和红色，充入电池的电量显示为绿色。</li>
+        <li>磁盘、网络和功耗会在零线两侧各画一条线：读取和写入、下载和上传、Mac 的用电和充电时流入电池的电量。</li>
+        <li>磁盘卡片的角上显示剩余空间，低于 15% 为琥珀色，低于 5% 为红色。网络卡片的角上显示 Wi-Fi 或以太网。</li>
+        <li>功耗显示电量和使用电池时的剩余时间。接通电源适配器时，百分比旁边有一个闪电图标，充电时为绿色。</li>
+      </ul>
+      <p>点按一张卡片，会打开活动监视器中对应的标签页，功耗则打开电池设置。如果活动监视器已在运行，它会被带到最前面。系统页面可以把卡片排成一列或两列。右键点按菜单栏项目，可以看到“设置”“检查更新”“关于”和“退出”。</p>
+    </section>
+
+    <section>
+      <h2>最忙的应用</h2>
+      <p>卡片下方的“主要应用”表格，按应用显示 CPU、内存、GPU、网络和估算的能耗。辅助进程会并入所属的应用。CPU 和 CPU 卡片一样，是占整台 Mac 的比例，所以各行相加不会超过总量。在系统页面可以设置列和行数，也可以隐藏这个表格。</p>
+      <p>每个应用的数据只涵盖你自己用户的进程。能耗是 macOS 自己的估算，所以比总功耗低。网络统计 TCP 和 UDP 套接字，不含本地回环流量，使用 VPN 时，应用的数字可能与网络卡片不同。</p>
+    </section>
+
+    <section>
+      <h2>轻到可以一直开着</h2>
+      <p>在菜单栏中或刘海旁待机时，Sysbar 占用的 CPU 不到单个核心的 1%，内存约 20 MB。打开过一次面板后，内存稳定在约 35 MB。Mac 或其显示器睡眠时，它会停止采样。</p>
+      <p>刷新频率用系统页面上的滑块选择，范围是 0.1 到 5 秒，默认是 2 秒。刷新越快，占用的 CPU 越多。一张图表保存 150 个样本，所以在最快的频率下涵盖 15 秒，在默认设置下涵盖 5 分钟。应用表格最多每秒刷新一次。</p>
+    </section>
+
+    <section>
+      <h2>只显示能测量的</h2>
+      <p>CPU、内存、磁盘和网络来自 macOS 内核的计数器。GPU 使用率来自图形驱动程序的统计数据，总功耗来自系统管理控制器。在当前的 macOS 上，没有 root 权限就无法读取 CPU 和内存的功耗，所以 Sysbar 宁可不显示，也不去猜。属于估算的数值会注明这一点。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>有没有适用于 Mac 菜单栏的免费系统监视器？</summary>
+        <div><p>有。Sysbar 免费，并以 MIT 许可证开源，没有账户、广告或应用内购买。它在菜单栏中显示 CPU、GPU、内存、功耗、磁盘和网络，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。</p></div></details>
+      <details class="q"><summary>如何在 Mac 菜单栏中显示 CPU 使用率？</summary>
+        <div><p>安装 Sysbar，右键点按它的菜单栏项目，选择“设置 › 扩展 › 系统”，在读数中选取 CPU。它会显示为一条细细的电平条和一个百分比。同一页面还可以选择电平条、数值或两者都显示。</p></div></details>
+      <details class="q"><summary>如何在 Mac 菜单栏中查看 GPU 使用率？</summary>
+        <div><p>在“设置 › 扩展 › 系统”的系统页面中选取 GPU，它就会和其他读数一起出现在菜单栏中。它的数值来自图形驱动程序的统计数据。面板中有它的卡片和图表，“主要应用”表格里也有一列 GPU。</p></div></details>
+      <details class="q"><summary>系统监视器会拖慢我的 Mac 吗？</summary>
+        <div><p>Sysbar 用 Swift 编写，使用系统自带的计数器。待机时它占用的 CPU 不到单个核心的 1%，内存约 20 MB，Mac 睡眠时会停止采样。刷新频率越快，占用的 CPU 越多。</p></div></details>
+      <details class="q"><summary>能在搭载 Intel 处理器的 Mac 上运行吗？</summary>
+        <div><p>不能。Sysbar 需要搭载 Apple 芯片（M1 或更新）的 Mac，并运行 macOS 14 Sonoma 或更高版本。</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">获取 Sysbar</h2>
+    <p>免费开源，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。可以用 Homebrew 安装，也可以下载应用。</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">下载 macOS 版</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">进一步了解 Sysbar</h2>
+    <ul>
+      <li><a href="/zh-hans/"><b>简体中文</b><span>用简体中文了解 Sysbar：为刘海和菜单栏打造的免费开源系统监视器。</span></a></li>
+      <li><a href="/zh-hans/notch/"><b>刘海周围</b><span>读数和图标排在刘海两侧，面板从刘海下方展开。</span></a></li>
+      <li><a href="/zh-hans/keep-awake/"><b>保持唤醒</b><span>即使合上盖子，也让 Mac 在你选定的时间内保持唤醒。</span></a></li>
+      <li><a href="/zh-hans/fan-control/"><b>温度与风扇</b><span>温度、说明原因的发热警告，以及手动风扇控制。</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="网站">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">为 Mac 刘海和菜单栏打造的原生系统监视器。</p>
+    </div>
+    <nav class="foot-nav" aria-label="页脚">
+      <div>
+        <h2>指南（英文）</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>项目</h2>
+        <ul>
+          <li><a href="/changelog/">发行说明</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub 上的源代码</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">辅助功能</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT 许可证</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><span aria-current="page" lang="zh-Hans">简体中文</span></p></div>
+</footer>
+</body>
+</html>

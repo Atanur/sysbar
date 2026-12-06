@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MacBook 刘海上的系统监视器 — Sysbar</title>
+<meta name="description" content="让 MacBook 刘海派上用场：Sysbar 在刘海两侧显示读数和工具图标，并从刘海下方展开面板。免费开源，支持 macOS 14 及更高版本。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/zh-hans/notch/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/notch/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/notch/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/notch/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/notch/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/notch/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/notch/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/zh-hans/notch/">
+<meta property="og:title" content="MacBook 刘海上的系统监视器 — Sysbar">
+<meta property="og:description" content="让 MacBook 刘海派上用场：Sysbar 在刘海两侧显示读数和工具图标，并从刘海下方展开面板。免费开源，支持 macOS 14 及更高版本。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MacBook 刘海上的系统监视器 — Sysbar">
+<meta name="twitter:description" content="让 MacBook 刘海派上用场：Sysbar 在刘海两侧显示读数和工具图标，并从刘海下方展开面板。免费开源，支持 macOS 14 及更高版本。">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/zh-hans/notch/",
+   "url": "https://sysbar.atanur.dev/zh-hans/notch/",
+   "name": "MacBook 刘海上的系统监视器 — Sysbar",
+   "description": "让 MacBook 刘海派上用场：Sysbar 在刘海两侧显示读数和工具图标，并从刘海下方展开面板。免费开源，支持 macOS 14 及更高版本。",
+   "inLanguage": "zh-Hans",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/zh-hans/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "刘海周围",
+     "item": "https://sysbar.atanur.dev/zh-hans/notch/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Mac 上有灵动岛吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar 让 Mac 的刘海承担了类似的作用。读数和工具图标排在刘海两侧的两只耳朵里，把指针停在上面或点按时，面板会从刘海下方展开。它是一款带有几个小工具的系统监视器，免费开源，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "MacBook 刘海旁边可以放什么？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "一侧放你的系统读数（CPU、GPU、内存、功耗、磁盘、网络和电池），另一侧为你开启的每个工具放一个图标，比如风扇、保持唤醒、暂存箱、剪贴板和计时器。哪些放进哪只耳朵、什么顺序、何时显示，以及能放下几个读数，都由你决定。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "能在外接显示器或没有刘海的 Mac 上使用吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。在没有刘海的地方，Sysbar 会在菜单栏中间显示一个玻璃质感的小胶囊，以同样的方式展开成卡片。开启“所有显示器”设置后，每个显示器都有自己的岛。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "刘海应用会妨碍全屏视频吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不会碍事。当显示器上有全屏应用时，该显示器的岛会隐藏，直到你把指针移到刘海或屏幕最顶端。你也可以设置成只在指针停在岛上时才显示。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "如何把 Sysbar 移回菜单栏？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "打开“设置 › 通用 › 位置”并选择“菜单栏”。读数会回到菜单栏，屏幕顶端的岛则会消失。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <nav class="nav" aria-label="主菜单">
+    <a class="brand" href="/zh-hans/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/zh-hans/#features">功能</a>
+      <a href="/changelog/">新功能</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/zh-hans/#install">安装</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="当前位置"><a href="/zh-hans/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">刘海周围</span></nav>
+<header class="hero">
+    <p class="eyebrow">刘海周围</p>
+    <h1>让 MacBook 的刘海派上用场。</h1>
+    <p class="lead">Sysbar 可以离开菜单栏，住到屏幕顶端。读数和工具图标排在刘海两侧的两只“耳朵”里，把指针停在上面或点按时，面板会从刘海下方展开。在没有刘海的显示器上，一个小胶囊起同样的作用。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>两只耳朵和一个面板</h2>
+      <p>屏幕顶端的条带默认是黑色，是刘海的延伸，所以刘海、耳朵和展开的面板看起来像一个整体。在默认布局中：</p>
+      <ul>
+        <li><strong>左耳</strong>显示你的读数，显示电池时它也在其中；</li>
+        <li><strong>右耳</strong>为你开启的每个扩展放一个图标，比如暂存箱、剪贴板和计时器；</li>
+        <li>温度异常期间，右耳最前面会出现一个<strong>发热警告图标</strong>；保持唤醒开启期间，则出现一个<strong>保持唤醒图标</strong>。</li>
+      </ul>
+      <p>条带从不移动。里面的项目就是标签页：读数打开“系统”，图标打开各扩展的标签页。运行中的<a href="/timers/">计时器</a>会在岛上显示为圆环，<a href="/window-switcher/">窗口切换器</a>则从刘海处落下它的面板。</p>
+    </section>
+
+    <section>
+      <h2>从刘海下方展开的面板</h2>
+      <p>把指针停在某个项目上，或点按它，面板就会从条带下方向下展开，并显示该项目的标签页。停在读数上，就会打开“系统”。移开指针它会关闭；点按的话，会一直开着，直到你点按面板外部或按下 <kbd>Esc</kbd>。再次点按某个项目，面板就会关闭。</p>
+      <p>每个页面的高度由自身内容决定，所以切换标签页时，面板会变高或变矮。“系统”页有每项指标的图表卡片、最忙的应用，以及（如果你开启了）温度与风扇和保持唤醒的按钮。右键点按岛，可以看到“设置”和“退出”。</p>
+      <p>在“设置 › 刘海”中，<strong>打开方式</strong>默认是悬停，也可以只用点按。<strong>显示灵动岛</strong>可选始终显示，或仅在指针停在上面时显示，适合想让屏幕顶端保持干净的时候。</p>
+    </section>
+
+    <section>
+      <h2>安排耳朵</h2>
+      <p>“设置 › 刘海”会随着你的改动，显示屏幕顶端的等比例预览，包括收起和展开两种状态。</p>
+      <ul>
+        <li><strong>刘海的左侧和右侧：</strong>列出每一项功能：系统、温度与风扇、保持唤醒、暂存箱、剪贴板、计时器、听写、会议、切换器、命令栏和排列。把每一项放进任意一只耳朵，按你喜欢的顺序排列。可以拖移一行，也可以用它的菜单上移、下移或移到另一侧。</li>
+        <li><strong>何时显示：</strong>标签页可以设为“始终”或“仅在打开时”。风扇和保持唤醒还可以设为“开启时及打开时”，这是它们的默认值。听写和会议可设为“开启时”（即录音期间）或“永不”。切换器、命令栏和排列可设为“始终”“仅在打开时”或“永不”，默认是“永不”：它们是岛上的一个按钮，用来打开切换器、打开命令栏，或为最前面的窗口打开一个位置菜单。</li>
+        <li><strong>显示的读数：</strong>从零个到四个，取决于刘海旁容得下多少。显示哪些读数、什么顺序，在系统页面设置，即“设置 › 扩展 › 系统”。</li>
+        <li><strong>图标：</strong>彩色或单色，大小分小、中、大。</li>
+      </ul>
+      <p>耳朵的宽度不会超过刘海旁边的空间。项目放不下时，离刘海最远的会被省略，读数最先让位。标签页同时也是展开面板的一个页面，所以设为仅在展开时显示的标签页，仍然只需点按一下。要彻底移除某个工具，请在“设置 › 扩展”中把它关闭。</p>
+    </section>
+
+    <section>
+      <h2>在哪些显示器上显示，用什么背景</h2>
+      <p>“设置 › 刘海 › <strong>显示在</strong>”可选仅内建显示器（默认）、所有显示器（各有自己的岛），或带有活跃菜单栏的显示器。Sysbar 每次都会从显示器测量刘海，所以适合每一种机型和缩放比例。</p>
+      <p>没有刘海的显示器，例如外接显示器、没有刘海的 Mac，或合上盖子的 MacBook，会在菜单栏中间得到一个玻璃质感的小胶囊。它会展开成一张在下方延伸的卡片。</p>
+      <p><strong>背景</strong>默认是自动：刘海周围为黑色，没有刘海的显示器上为玻璃。你也可以选黑色（始终使用深色外观），或玻璃（跟随系统的浅色或深色外观）。</p>
+    </section>
+
+    <section>
+      <h2>全屏时不碍事</h2>
+      <p>当某个显示器上有全屏应用（比如视频或游戏）时，该显示器的岛会隐藏。把指针移到刘海上，或移到它上方屏幕的最顶端，它就会回来，直到指针离开。每个显示器单独判断。</p>
+    </section>
+
+    <section>
+      <h2>在刘海和菜单栏之间切换</h2>
+      <p>首次运行的欢迎界面会问 Sysbar 放在哪里：菜单栏，还是刘海周围。之后想更改，请打开“设置 › 通用 › 位置”并选择“刘海”。在没有刘海的 Mac 上，这个选项显示为“屏幕顶部”。这样 Sysbar 就会离开菜单栏。随时可以选“菜单栏”把它放回去。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>Mac 上有灵动岛吗？</summary>
+        <div><p>Sysbar 让 Mac 的刘海承担了类似的作用。读数和工具图标排在刘海两侧的两只耳朵里，把指针停在上面或点按时，面板会从刘海下方展开。它是一款带有几个小工具的系统监视器，免费开源，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。</p></div></details>
+      <details class="q"><summary>MacBook 刘海旁边可以放什么？</summary>
+        <div><p>一侧放你的系统读数（CPU、GPU、内存、功耗、磁盘、网络和电池），另一侧为你开启的每个工具放一个图标，比如风扇、保持唤醒、暂存箱、剪贴板和计时器。哪些放进哪只耳朵、什么顺序、何时显示，以及能放下几个读数，都由你决定。</p></div></details>
+      <details class="q"><summary>能在外接显示器或没有刘海的 Mac 上使用吗？</summary>
+        <div><p>可以。在没有刘海的地方，Sysbar 会在菜单栏中间显示一个玻璃质感的小胶囊，以同样的方式展开成卡片。开启“所有显示器”设置后，每个显示器都有自己的岛。</p></div></details>
+      <details class="q"><summary>刘海应用会妨碍全屏视频吗？</summary>
+        <div><p>不会碍事。当显示器上有全屏应用时，该显示器的岛会隐藏，直到你把指针移到刘海或屏幕最顶端。你也可以设置成只在指针停在岛上时才显示。</p></div></details>
+      <details class="q"><summary>如何把 Sysbar 移回菜单栏？</summary>
+        <div><p>打开“设置 › 通用 › 位置”并选择“菜单栏”。读数会回到菜单栏，屏幕顶端的岛则会消失。</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">获取 Sysbar</h2>
+    <p>免费开源，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。可以用 Homebrew 安装，也可以下载应用。</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">下载 macOS 版</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">进一步了解 Sysbar</h2>
+    <ul>
+      <li><a href="/zh-hans/"><b>简体中文</b><span>用简体中文了解 Sysbar：为刘海和菜单栏打造的免费开源系统监视器。</span></a></li>
+      <li><a href="/zh-hans/system-monitor/"><b>菜单栏监视器</b><span>在菜单栏显示 CPU、GPU、内存、功耗、磁盘和网络，附带图表和最忙的应用。</span></a></li>
+      <li><a href="/zh-hans/keep-awake/"><b>保持唤醒</b><span>即使合上盖子，也让 Mac 在你选定的时间内保持唤醒。</span></a></li>
+      <li><a href="/zh-hans/fan-control/"><b>温度与风扇</b><span>温度、说明原因的发热警告，以及手动风扇控制。</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="网站">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">为 Mac 刘海和菜单栏打造的原生系统监视器。</p>
+    </div>
+    <nav class="foot-nav" aria-label="页脚">
+      <div>
+        <h2>指南（英文）</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>项目</h2>
+        <ul>
+          <li><a href="/changelog/">发行说明</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub 上的源代码</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">辅助功能</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT 许可证</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><span aria-current="page" lang="zh-Hans">简体中文</span></p></div>
+</footer>
+</body>
+</html>
