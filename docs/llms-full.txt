@@ -1,6 +1,6 @@
 # Sysbar
 
-> Sysbar is a free, open-source (MIT) app for macOS 14 Sonoma or later on Macs with Apple silicon that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher (the Command Bar), on-device dictation, meeting transcripts, clipboard history, a Stash for files and text, timers, keep awake, fan control, the limits of coding agents such as Claude Code, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures that can also watch Linux servers and other Macs over SSH. Only the system monitor comes on; every other tool is an extension the user turns on.
+> Sysbar is a free, open-source (MIT) app for macOS 14 Sonoma or later on Macs with Apple silicon that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher (the Command Bar), on-device dictation, meeting transcripts, clipboard history, a Stash for files and text, timers, keep awake, fan control, text copied from anywhere on the screen, the limits of coding agents such as Claude Code, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures that can also watch Linux servers and other Macs over SSH. Only the system monitor comes on; every other tool is an extension the user turns on.
 
 Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. Its own requests are a daily update check (which can be turned off), the speech models the user chooses and the SSH sessions the user sets up; with Agent usage on, the user's own coding tools contact their own services, and only the optional OpenCode Go switch makes Sysbar send a key, to opencode.ai. At rest it uses under 1% of one CPU core and about 20 MB of memory with only System on (each extension you turn on adds its own), and it stops sampling while the Mac or its screens sleep.
 
@@ -19,6 +19,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - Menu bar or notch: readouts for CPU, GPU, memory, power, disk and network sit in the menu bar, or in two "ears" beside the notch (a small capsule at the top of displays without a notch). Settings › General chooses where it lives.
 - Panel: one card per metric with a graph, and a table of the busiest apps. Clicking a card opens Activity Monitor or Battery settings.
 - Temperatures and fans: CPU, GPU, memory and battery temperatures, a heat warning that names the cause, and manual fan control.
+- Text from screen: draw a rectangle anywhere on the screen and the text in it is copied to the clipboard, with a short preview that drops from the notch. Started by an optional shortcut the user records or from the Command Bar (type "ocr"). The picture is taken by macOS, read on the Mac with the system's Vision text recognition (languages chosen or detected) and deleted at once; nothing is saved or sent. Lines that only wrapped within a paragraph are joined; lists, columns and gaps keep their breaks. Mac key symbols such as ⌘ and ⌥ are not recognised by the system and come out as other characters. Needs the Screen Recording permission.
 - Agent usage: a tab and icons beside the notch that show how much of the limits of Claude Code, Gemini (Google's Antigravity CLI), GitHub Copilot and Codex you have used, with the time until each resets, and what OpenCode used (sessions, tokens and cost). Each tool is asked through its own command (claude, agy, gh, opencode); Codex is read from its newest session file under ~/.codex/sessions and has not yet been checked on a real install. Refreshes every 10 minutes by default (5 to 60, or only when the panel opens). Sysbar never reads or keeps a sign-in; the one exception is an optional, off-by-default switch that sends the OpenCode Go key from OpenCode's own file to opencode.ai alone, to show the limits of a Go plan. Access shown in Settings › Extensions: Commands, Files, Saved keys (all optional). Tool names belong to their owners; Sysbar is not affiliated with them.
 - Keep awake: for a set time, until a time, while charging or while an app is open, also with the lid closed. Optionally moves the mouse when idle.
 - Stash: named collections of files, text and links, filled by dragging files onto the notch or with a shortcut.
@@ -43,6 +44,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - [Stash, a shelf for files, text and links](https://sysbar.atanur.dev/stash/)
 - [Timers, focus rounds and countdowns](https://sysbar.atanur.dev/timers/)
 - [Agent usage, the limits of your coding agents](https://sysbar.atanur.dev/agent-usage/)
+- [Text from screen, copy text from anywhere on the screen](https://sysbar.atanur.dev/text-from-screen/)
 - [Window switcher that shows every window](https://sysbar.atanur.dev/window-switcher/)
 - [Arrange windows from the keyboard](https://sysbar.atanur.dev/arrange-windows/)
 - [Dictation with Whisper, on the Mac](https://sysbar.atanur.dev/dictation/)
@@ -174,6 +176,7 @@ Only the system monitor comes on. Turn on the rest in the first-run welcome or i
 - Dictation and Meetings: speech turned into text by Whisper, on your Mac;
 - Clipboard history, a Stash for files and text, and timers;
 - Agent usage, an icon for each coding tool with a ring that fills as its limit is used up;
+- Text from screen, which copies the text in a rectangle you draw and shows a preview that drops from the notch;
 - Keep awake, temperatures and fans, and the system monitor itself.
 
 ### Two ears and a panel
@@ -1015,7 +1018,7 @@ Sysbar comes with System only. Settings › Extensions lists everything else it 
 
 ### The Extensions page
 
-Open Settings › Extensions and All Extensions lists them in three groups: System, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings and Agent usage), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
+Open Settings › Extensions and All Extensions lists them in three groups: System, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings, Text from screen and Agent usage), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
 - Accessibility, Screen Recording, Microphone and System audio, the macOS permissions;
 - Automation, Local network and Helper, the small helper that sets fan speeds and keeps the Mac awake;
 - Clipboard, Files and Internet;
@@ -1395,6 +1398,74 @@ Tool names belong to their owners. Sysbar is not affiliated with them.
 
 ---
 
+# Copy text from anywhere on your Mac screen — Sysbar
+
+Source: https://sysbar.atanur.dev/text-from-screen/
+
+Text from screen
+
+## Copy text from anywhere on the screen.
+
+Text from screen reads the text in a rectangle you draw: in a picture, a video, a PDF that will not let you select, an app with no copy. The text goes to the clipboard at once, and a short preview drops from the notch to show what was copied. It runs on your Mac with the system's text recognition, and nothing leaves it.
+
+The preview that drops from the notch, with a sample line.
+
+### How it works
+
+Turn Text from screen on in the first-run welcome, or in Settings › Extensions › Text from screen. Then:
+- Press the shortcut you recorded, or open the Command Bar and type ocr.
+- Draw a rectangle round the text with macOS's own selection, the one the screenshot shortcut uses. Esc cancels.
+- The text is copied. A preview of it drops from the notch for a moment and goes away by itself. Paste it where you want it.
+
+The preview never takes the keyboard, so the app you were in stays in front. If nothing could be read in the rectangle, the preview says so and nothing is copied.
+
+### No shortcut needed
+
+The shortcut is optional. Record one in Settings › Extensions › Text from screen, and remove it with the ✕ beside it whenever you like. Without a shortcut, Text from screen stays in the Command Bar, where typing ocr or text finds it. Every shortcut in Sysbar can be removed the same way.
+
+### Languages and line breaks
+
+By default macOS detects the language of each piece of text. You can also choose the languages you read, which makes recognition more exact: the list is every language the system's text recognition supports on your Mac, with its own letters, so Turkish, Cyrillic, Arabic, Chinese, Japanese, Korean, Thai and Hindi are all there.
+
+Lines that only wrapped within a paragraph are joined into one line. A line that stops where the next word would not have fitted is the text wrapping, and a line that stops earlier is a real break. Lists, columns of a table and gaps between paragraphs keep their breaks.
+
+### What it cannot read
+
+The system's text recognition does not read Mac key symbols such as ⌘, ⌥, ⇧ and ⌃. They come out as other characters, for example ⌘A as 9A. Sysbar leaves them as they are rather than guess, because a guess would also change real text such as a room number. Handwriting and very small or blurred text are read less well, as with any text recognition.
+
+### Privacy and access
+
+The picture is taken by macOS, read on your Mac and deleted at once. It is never saved or sent anywhere, and Text from screen makes no request of its own. Settings › Extensions shows the one access it needs:
+- Screen Recording, the macOS permission to see the screen. macOS asks the first time you use it, in Privacy & Security › Screen & System Audio Recording. Without it, the rectangle you draw would show only the desktop picture.
+
+### Questions
+
+**Does Text from screen send my screen anywhere?**
+
+No. macOS takes the picture of the rectangle, Sysbar reads it with the system's text recognition on your Mac, and the picture is deleted at once. Nothing is saved or sent, and there is no account.
+
+**How do I copy text from an image or a video on a Mac?**
+
+Turn on Text from screen, press its shortcut or type ocr in the Command Bar, and draw a rectangle round the text. It is copied to the clipboard, ready to paste.
+
+**Why does it ask for Screen Recording?**
+
+It is the permission macOS requires to let an app see what is on the screen, and Text from screen has to see the rectangle to read it. It reads only the rectangle you draw, once, when you ask.
+
+**Can I use it without a shortcut?**
+
+Yes. Remove the shortcut with the ✕ beside it, or never record one, and run Text from screen from the Command Bar by typing ocr.
+
+**Why are ⌘ and ⌥ read as other characters?**
+
+macOS's text recognition does not know Mac key symbols, so it reads them as look-alike letters or digits. Sysbar does not guess, because a guess would also change real text such as 9A.
+
+**Which languages does it read?**
+
+Every language the system's text recognition supports on your Mac. Leave it on automatic, or choose the languages you read in Settings › Extensions › Text from screen.
+
+---
+
 # A free, open-source alternative to iStat Menus — Sysbar
 
 Source: https://sysbar.atanur.dev/istat-menus-alternative/
@@ -1601,6 +1672,7 @@ Turn these on in the first-run welcome or in Settings › Extensions. Each is of
 - Stash. Named collections of files, text and links, filled by dragging files onto the notch.
 - Clipboard. A searchable history of what you copied, kept on this Mac only.
 - Timers. Focus rounds with breaks, and countdowns, shown as rings beside the notch.
+- Text from screen. Draw a rectangle on the screen and the text in it is copied, read on your Mac, from a shortcut or the Command Bar.
 - Agent usage. How much of the limits of Claude Code, Gemini, Copilot and Codex you have used, and what OpenCode used, as a tab and as icons beside the notch.
 - Switcher. Hold ⌘ and press Tab for a panel with one icon per window, on every desktop.
 - Command Bar. Press ⌘Space to open apps and files, run actions, do sums and convert units.
@@ -1620,7 +1692,7 @@ Settings › Extensions lists System, Official extensions made and signed by Sys
 
 **What free utilities does Sysbar add to the Mac menu bar?**
 
-A system monitor, plus official extensions for temperatures and fans, keep awake, Stash, clipboard history, timers, a window switcher, a command bar, window arranging, dictation, meeting transcripts and the limits of your coding agents. All are free, and each is off until you turn it on.
+A system monitor, plus official extensions for temperatures and fans, keep awake, Stash, clipboard history, timers, a window switcher, a command bar, window arranging, dictation, meeting transcripts, text from the screen and the limits of your coding agents. All are free, and each is off until you turn it on.
 
 **Are all the tools on by default?**
 

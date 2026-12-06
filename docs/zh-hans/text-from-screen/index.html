@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>复制 Mac 屏幕上任何位置的文字 — Sysbar</title>
+<meta name="description" content="在 Mac 屏幕上框选一个区域，其中的文字会复制到剪贴板，由系统的文字识别在你的 Mac 上读取。免费、开源。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/zh-hans/text-from-screen/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/text-from-screen/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/text-from-screen/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/text-from-screen/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/text-from-screen/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/text-from-screen/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/text-from-screen/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=ed50a4861e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/zh-hans/text-from-screen/">
+<meta property="og:title" content="复制 Mac 屏幕上任何位置的文字 — Sysbar">
+<meta property="og:description" content="在 Mac 屏幕上框选一个区域，其中的文字会复制到剪贴板，由系统的文字识别在你的 Mac 上读取。免费、开源。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="复制 Mac 屏幕上任何位置的文字 — Sysbar">
+<meta name="twitter:description" content="在 Mac 屏幕上框选一个区域，其中的文字会复制到剪贴板，由系统的文字识别在你的 Mac 上读取。免费、开源。">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/zh-hans/text-from-screen/",
+   "url": "https://sysbar.atanur.dev/zh-hans/text-from-screen/",
+   "name": "复制 Mac 屏幕上任何位置的文字 — Sysbar",
+   "description": "在 Mac 屏幕上框选一个区域，其中的文字会复制到剪贴板，由系统的文字识别在你的 Mac 上读取。免费、开源。",
+   "inLanguage": "zh-Hans",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/zh-hans/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "屏幕文字",
+     "item": "https://sysbar.atanur.dev/zh-hans/text-from-screen/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "屏幕文字会把我的屏幕发送到别处吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不会。矩形区域的图片由 macOS 截取，Sysbar 用系统的文字识别在你的 Mac 上读取，图片随即删除。不保存、不发送任何内容，也没有账号。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "怎样复制 Mac 上图片或视频里的文字？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "开启屏幕文字，按它的快捷键，或在命令栏输入 ocr，然后框选文字。文字会复制到剪贴板，可直接粘贴。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "为什么要求屏幕录制权限？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "这是 macOS 要求的、让应用查看屏幕内容的权限，屏幕文字必须看到框选区域才能读取。它只读取你框选的区域，只在你操作时读取一次。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "可以不用快捷键吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。用旁边的 ✕ 删除快捷键（或一开始就不录制），在命令栏输入 ocr 即可运行屏幕文字。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "为什么 ⌘ 和 ⌥ 会被读成别的字符？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "macOS 的文字识别不认识 Mac 按键符号，会把它们读成相似的字母或数字。Sysbar 不去猜测，因为猜测也会改动像 9A 这样的真实文字。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "它能读取哪些语言？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "系统的文字识别在你的 Mac 上支持的每一种语言。保持自动，或在“设置 › 扩展 › 屏幕文字”中选择你阅读的语言。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <nav class="nav" aria-label="主菜单">
+    <a class="brand" href="/zh-hans/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/zh-hans/#features">功能</a>
+      <a href="/changelog/">新功能</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/zh-hans/#install">安装</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="当前位置"><a href="/zh-hans/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">屏幕文字</span></nav>
+<header class="hero">
+    <p class="eyebrow">屏幕文字</p>
+    <h1>复制屏幕上任何位置的文字。</h1>
+    <p class="lead">屏幕文字会读取你框选区域中的文字：图片里的、视频里的、不让你选择的 PDF 里的、不能复制的应用里的。文字会立刻进入剪贴板，并有一个简短的预览从刘海处落下，显示复制了什么。它在你的 Mac 上用系统的文字识别运行，没有任何内容离开你的 Mac。</p>
+    <figure class="shot">
+      <div class="ocr-pop" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></svg>
+        <span>会议改到 14:30，4B 会议室</span>
+      </div>
+      <figcaption>从刘海落下的预览，带一行示例。</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>使用方法</h2>
+      <p>在首次启动的欢迎页，或在“设置 › 扩展 › 屏幕文字”中开启屏幕文字。然后：</p>
+      <ol>
+        <li>按下你录制的快捷键，或打开<a href="/zh-hans/command-bar/">命令栏</a>并输入 <strong>ocr</strong>。</li>
+        <li>用 macOS 自带的框选（和截屏快捷键用的是同一个）在文字外框出一个矩形。按 <kbd>Esc</kbd> 取消。</li>
+        <li>文字已复制。预览会从刘海落下片刻，然后自行消失。把文字粘贴到你需要的地方即可。</li>
+      </ol>
+      <p>预览从不抢占键盘，所以你原来所在的应用仍在最前。如果框内什么也读不出来，预览会这样告诉你，也不会复制任何内容。</p>
+    </section>
+
+    <section>
+      <h2>不需要快捷键</h2>
+      <p>快捷键是可选的。在“设置 › 扩展 › 屏幕文字”中录制一个，随时可用旁边的 ✕ 删除。没有快捷键时，屏幕文字仍在命令栏中，输入 <strong>ocr</strong> 或 <strong>text</strong> 就能找到。Sysbar 中的每个快捷键都可以用同样的方式删除。</p>
+    </section>
+
+    <section>
+      <h2>语言和换行</h2>
+      <p>默认由 macOS 自动识别每段文字的语言。你也可以选择你阅读的语言，让识别更准确：列表包含系统的文字识别在你的 Mac 上支持的每一种语言，用各自的文字显示，其中有土耳其语、西里尔文、阿拉伯语、中文、日语、韩语、泰语和印地语。</p>
+      <p>段落中仅因排版而折行的几行会合并成一行。一行在下一个词放不下的位置结束，是自动折行；比这更早结束的一行，是真正的换行。列表、表格的列和段落之间的空隙会保留各自的换行。</p>
+    </section>
+
+    <section>
+      <h2>无法读取的内容</h2>
+      <p>系统的文字识别读不出 <kbd>⌘</kbd>、<kbd>⌥</kbd>、<kbd>⇧</kbd>、<kbd>⌃</kbd> 这样的 Mac 按键符号，它们会变成别的字符，例如 <kbd>⌘A</kbd> 变成 <code>9A</code>。Sysbar 保持原样而不去猜测，因为猜测也会改动房间号这样的真实文字。手写字，以及很小或模糊的文字，和任何文字识别一样，读取效果较差。</p>
+    </section>
+
+    <section>
+      <h2>隐私与权限</h2>
+      <p>图片由 macOS 截取，在你的 Mac 上读取，并立即删除。它从不被保存，也不会发送到任何地方，屏幕文字自己不发出任何请求。“设置 › 扩展”会显示它需要的唯一权限：</p>
+      <ul>
+        <li><strong>屏幕录制</strong>，即 macOS 允许查看屏幕的权限。第一次使用时 macOS 会在“隐私与安全性 › 屏幕与系统音频录制”中询问。没有它，你框选的区域只会显示桌面图片。</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>屏幕文字会把我的屏幕发送到别处吗？</summary>
+        <div><p>不会。矩形区域的图片由 macOS 截取，Sysbar 用系统的文字识别在你的 Mac 上读取，图片随即删除。不保存、不发送任何内容，也没有账号。</p></div></details>
+      <details class="q"><summary>怎样复制 Mac 上图片或视频里的文字？</summary>
+        <div><p>开启屏幕文字，按它的快捷键，或在命令栏输入 <strong>ocr</strong>，然后框选文字。文字会复制到剪贴板，可直接粘贴。</p></div></details>
+      <details class="q"><summary>为什么要求屏幕录制权限？</summary>
+        <div><p>这是 macOS 要求的、让应用查看屏幕内容的权限，屏幕文字必须看到框选区域才能读取。它只读取你框选的区域，只在你操作时读取一次。</p></div></details>
+      <details class="q"><summary>可以不用快捷键吗？</summary>
+        <div><p>可以。用旁边的 ✕ 删除快捷键（或一开始就不录制），在命令栏输入 <strong>ocr</strong> 即可运行屏幕文字。</p></div></details>
+      <details class="q"><summary>为什么 ⌘ 和 ⌥ 会被读成别的字符？</summary>
+        <div><p>macOS 的文字识别不认识 Mac 按键符号，会把它们读成相似的字母或数字。Sysbar 不去猜测，因为猜测也会改动像 <code>9A</code> 这样的真实文字。</p></div></details>
+      <details class="q"><summary>它能读取哪些语言？</summary>
+        <div><p>系统的文字识别在你的 Mac 上支持的每一种语言。保持自动，或在“设置 › 扩展 › 屏幕文字”中选择你阅读的语言。</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">获取 Sysbar</h2>
+    <p>免费开源，适用于搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac。可以用 Homebrew 安装，也可以下载应用。</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">下载 macOS 版</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">进一步了解 Sysbar</h2>
+    <ul>
+      <li><a href="/zh-hans/"><b>简体中文</b><span>用简体中文了解 Sysbar：把日常工具集中在刘海周围的免费开源 Mac 应用。</span></a></li>
+      <li><a href="/zh-hans/system-monitor/"><b>菜单栏监视器</b><span>在菜单栏显示 CPU、GPU、内存、功耗、磁盘和网络，附带图表和最忙的应用。</span></a></li>
+      <li><a href="/zh-hans/notch/"><b>刘海周围</b><span>工具图标排在刘海两侧，面板从刘海下方展开。</span></a></li>
+      <li><a href="/zh-hans/keep-awake/"><b>保持唤醒</b><span>即使合上盖子，也让 Mac 在你选定的时间内保持唤醒。</span></a></li>
+      <li><a href="/zh-hans/fan-control/"><b>温度与风扇</b><span>温度、说明原因的发热警告，以及手动风扇控制。</span></a></li>
+      <li><a href="/zh-hans/window-switcher/"><b>切换器</b><span>按住 ⌘ 再按 Tab，刘海下方会列出每个桌面上的所有窗口。</span></a></li>
+      <li><a href="/zh-hans/arrange-windows/"><b>排列</b><span>二分之一、三分之一、四分之一和显示器：用键盘移动最前面的窗口并调整大小。</span></a></li>
+      <li><a href="/zh-hans/dictation/"><b>听写</b><span>按住 fn⇧ 说话：Whisper 在 Mac 上把它转成文字，并输入到你所在的位置。</span></a></li>
+      <li><a href="/zh-hans/command-bar/"><b>命令栏</b><span>按 ⌘空格 即可查找应用、文件，做计算、换算单位和货币、翻译，都在刘海下方。</span></a></li>
+      <li><a href="/zh-hans/agent-usage/"><b>智能体用量</b><span>编程智能体的限额用了多少、何时重置，以标签页和刘海旁的图标显示。</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="网站">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">日常 Mac 工具汇聚刘海四周，尽在一款原生应用。</p>
+    </div>
+    <nav class="foot-nav" aria-label="页脚">
+      <div>
+        <h2>指南（英文）</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
+          <li><a href="/text-from-screen/">Text from screen</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>项目</h2>
+        <ul>
+          <li><a href="/changelog/">发行说明</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub 上的源代码</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">辅助功能</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT 许可证</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><span aria-current="page" lang="zh-Hans">简体中文</span></p></div>
+</footer>
+</body>
+</html>

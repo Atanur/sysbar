@@ -50,7 +50,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://sysbar.atanur.dev/#app",
    "name": "Sysbar",
-   "description": "A free, open-source macOS app that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher, on-device dictation, meeting transcripts, clipboard history, Stash, timers, keep awake, fan control, the limits of coding agents such as Claude Code, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures, also of Linux servers over SSH. Only the system monitor comes on; every other tool is an extension you turn on.",
+   "description": "A free, open-source macOS app that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher, on-device dictation, meeting transcripts, clipboard history, Stash, timers, keep awake, fan control, text copied from anywhere on the screen, the limits of coding agents such as Claude Code, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures, also of Linux servers over SSH. Only the system monitor comes on; every other tool is an extension you turn on.",
    "url": "https://sysbar.atanur.dev/",
    "image": "https://sysbar.atanur.dev/assets/og.png",
    "applicationCategory": "UtilitiesApplication",
@@ -99,6 +99,7 @@
     "Stash for files, text and links",
     "Timers: focus rounds with breaks, and countdowns",
     "Agent usage: how much of the limits of Claude Code, Gemini, Copilot and Codex you have used, and what OpenCode used",
+    "Text from screen: draw a rectangle on the screen and the text in it is copied, read on your Mac",
     "Meetings: records calls in Zoom, Teams, Meet and others, and writes them down on the Mac with who said what",
     "CPU, GPU, memory, power, disk and network readouts in the menu bar or beside the notch",
     "Temperatures, heat warning and manual fan control",
@@ -2915,6 +2916,13 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
 #features .ft-agbar i.ft-aghot { background: #ef5a4a; }
 #features .ft-agplain { margin: 0; font-size: 11px; color: rgba(255,255,255,.62); }
 @media (max-width: 400px) { #features .ft-aggrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* text from screen: a still copy of the preview that drops from the notch after a copy */
+#features .ft-ocrstage { min-height: 0; padding-bottom: 20px; }
+#features .ft-ocrstage .ft-sheet { margin-bottom: 0; }
+#features .ft-ocrpop { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.07); font-size: 14px; line-height: 1.35; color: #fff; }
+#features .ft-ocrok { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #34c759; color: #fff; }
+#features .ft-ocrok .ft-i { width: 13px; height: 13px; }
 #features .ft-xtxt { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 #features .ft-xload { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.12); color: var(--ft-ink); white-space: nowrap; }
 #features .ft-xlist { padding: 4px 6px; }
@@ -2991,6 +2999,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
     <symbol id="ft-i-updown" viewBox="0 0 16 16"><path d="m5 6.2 3-2.8 3 2.8M5 9.8l3 2.8 3-2.8"/></symbol>
     <symbol id="ft-i-lock" viewBox="0 0 16 16"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.5"/><path d="M5.4 7V5.4a2.6 2.6 0 0 1 5.2 0V7"/></symbol>
     <symbol id="ft-i-sliders" viewBox="0 0 16 16"><path d="M2 4.5h12M2 8h12M2 11.5h12"/><circle cx="5.5" cy="4.5" r="1.5" fill="#0f0f0f"/><circle cx="10.5" cy="8" r="1.5" fill="#0f0f0f"/><circle cx="6.5" cy="11.5" r="1.5" fill="#0f0f0f"/></symbol>
+    <symbol id="ft-i-ocr" viewBox="0 0 16 16"><path d="M2 5.2V3.4A1.4 1.4 0 0 1 3.4 2h1.8M10.8 2h1.8A1.4 1.4 0 0 1 14 3.4v1.8M14 10.8v1.8a1.4 1.4 0 0 1-1.4 1.4h-1.8M5.2 14H3.4A1.4 1.4 0 0 1 2 12.6v-1.8"/><path d="M5 6.5h6M5 9.5h4"/></symbol>
     <symbol id="ft-i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3.4"/><circle cx="8" cy="8" r=".9" fill="currentColor"/></symbol>
     <symbol id="ft-i-timer" viewBox="0 0 16 16"><circle cx="8" cy="9" r="5"/><path d="M8 9V6.4M6.4 1.9h3.2M12.2 3.6l1 1"/></symbol>
     <symbol id="ft-i-pause" viewBox="0 0 16 16"><path d="M5.8 3.8v8.4M10.2 3.8v8.4"/></symbol>
@@ -3544,8 +3553,38 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fo
       </article>
     </div>
 
-    <!-- ============ Extensions ============ -->
+    <!-- ============ Text from screen ============ -->
     <div class="ft-slot ft-rv" style="--ft-d:90ms">
+      <article class="ft-card" data-ft="ocr" aria-labelledby="ft-n-ocr">
+        <header class="ft-chead">
+          <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-ocr"/></svg></span>
+          <h3 class="ft-name" id="ft-n-ocr">Text from screen</h3>
+          <span class="ft-tag">Off until you turn it on</span>
+        </header>
+        <p class="ft-promise">Draw a rectangle on the screen and its text is copied.</p>
+        <div class="ft-stage ft-ocrstage" role="group" aria-label="The preview that drops from the notch after text is copied, with a sample line" style="--ft-bp: 50% 60%">
+          <div class="ft-sheet">
+            <div class="ft-strip" aria-hidden="true">
+              <span class="ft-ear"><span class="ft-bars"><i style="--l:.4"></i><i style="--l:.26"></i></span></span>
+              <span class="ft-notch"></span>
+              <span class="ft-ears-r"><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-stash"/></svg></span><span class="ft-ear ft-ear-ico"><svg class="ft-i"><use href="#ft-i-clip"/></svg></span></span>
+            </div>
+            <div class="ft-ocrpop" aria-hidden="true"><span class="ft-ocrok"><svg class="ft-i"><use href="#ft-i-check"/></svg></span><span>Meeting moved to 14:30, room 4B</span></div>
+          </div>
+          <div class="ft-dock"><p class="ft-hint">A sample line. The real preview shows what was copied from your screen.</p></div>
+        </div>
+        <ul class="ft-points">
+          <li>Press a shortcut you record, or type “ocr” in the Command Bar, and draw a rectangle with macOS's own selection. The text goes to the clipboard at once, and a short preview drops from the notch.</li>
+          <li>It is read on your Mac with the system's text recognition, in the languages you choose or detected for you. The picture is deleted as soon as it is read; nothing is saved or sent.</li>
+          <li>Lines that only wrapped come out as one line, while lists and columns keep their breaks. The system does not read Mac key symbols such as ⌘, so they come out as other characters.</li>
+          <li>It needs the Screen Recording permission, which macOS asks for the first time. Every shortcut in Sysbar can be removed with a ✕, so it can live in the Command Bar alone.</li>
+        </ul>
+        <a class="ft-more" href="/text-from-screen/">More about Text from screen<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </article>
+    </div>
+
+    <!-- ============ Extensions ============ -->
+    <div class="ft-slot ft-rv" style="--ft-d:0ms">
       <article class="ft-card" data-ft="ext" aria-labelledby="ft-n-ext">
         <header class="ft-chead">
           <span class="ft-glyph" aria-hidden="true"><svg class="ft-i"><use href="#ft-i-puzzle"/></svg></span>
@@ -6515,6 +6554,7 @@ btn.addEventListener("click", async () => {
           <li><a href="/command-bar/">Command Bar</a></li>
           <li><a href="/extensions/">Extensions</a></li>
           <li><a href="/agent-usage/">Agent usage</a></li>
+          <li><a href="/text-from-screen/">Text from screen</a></li>
           <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
           <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
           <li><a href="/macbook-running-hot/">MacBook running hot</a></li>

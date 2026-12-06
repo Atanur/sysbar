@@ -1,0 +1,75 @@
+<!--
+title: 复制 Mac 屏幕上任何位置的文字 — Sysbar
+description: 在 Mac 屏幕上框选一个区域，其中的文字会复制到剪贴板，由系统的文字识别在你的 Mac 上读取。免费、开源。
+path: /zh-hans/text-from-screen/
+crumb: 屏幕文字
+card: 在屏幕上框选一个区域，其中的文字会被复制，在你的 Mac 上读取，可用快捷键或命令栏。
+lang: zh-Hans
+translation-of: /text-from-screen/
+order: 34
+-->
+  <header class="hero">
+    <p class="eyebrow">屏幕文字</p>
+    <h1>复制屏幕上任何位置的文字。</h1>
+    <p class="lead">屏幕文字会读取你框选区域中的文字：图片里的、视频里的、不让你选择的 PDF 里的、不能复制的应用里的。文字会立刻进入剪贴板，并有一个简短的预览从刘海处落下，显示复制了什么。它在你的 Mac 上用系统的文字识别运行，没有任何内容离开你的 Mac。</p>
+    <figure class="shot">
+      <div class="ocr-pop" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></svg>
+        <span>会议改到 14:30，4B 会议室</span>
+      </div>
+      <figcaption>从刘海落下的预览，带一行示例。</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>使用方法</h2>
+      <p>在首次启动的欢迎页，或在“设置 › 扩展 › 屏幕文字”中开启屏幕文字。然后：</p>
+      <ol>
+        <li>按下你录制的快捷键，或打开<a href="/zh-hans/command-bar/">命令栏</a>并输入 <strong>ocr</strong>。</li>
+        <li>用 macOS 自带的框选（和截屏快捷键用的是同一个）在文字外框出一个矩形。按 <kbd>Esc</kbd> 取消。</li>
+        <li>文字已复制。预览会从刘海落下片刻，然后自行消失。把文字粘贴到你需要的地方即可。</li>
+      </ol>
+      <p>预览从不抢占键盘，所以你原来所在的应用仍在最前。如果框内什么也读不出来，预览会这样告诉你，也不会复制任何内容。</p>
+    </section>
+
+    <section>
+      <h2>不需要快捷键</h2>
+      <p>快捷键是可选的。在“设置 › 扩展 › 屏幕文字”中录制一个，随时可用旁边的 ✕ 删除。没有快捷键时，屏幕文字仍在命令栏中，输入 <strong>ocr</strong> 或 <strong>text</strong> 就能找到。Sysbar 中的每个快捷键都可以用同样的方式删除。</p>
+    </section>
+
+    <section>
+      <h2>语言和换行</h2>
+      <p>默认由 macOS 自动识别每段文字的语言。你也可以选择你阅读的语言，让识别更准确：列表包含系统的文字识别在你的 Mac 上支持的每一种语言，用各自的文字显示，其中有土耳其语、西里尔文、阿拉伯语、中文、日语、韩语、泰语和印地语。</p>
+      <p>段落中仅因排版而折行的几行会合并成一行。一行在下一个词放不下的位置结束，是自动折行；比这更早结束的一行，是真正的换行。列表、表格的列和段落之间的空隙会保留各自的换行。</p>
+    </section>
+
+    <section>
+      <h2>无法读取的内容</h2>
+      <p>系统的文字识别读不出 <kbd>⌘</kbd>、<kbd>⌥</kbd>、<kbd>⇧</kbd>、<kbd>⌃</kbd> 这样的 Mac 按键符号，它们会变成别的字符，例如 <kbd>⌘A</kbd> 变成 <code>9A</code>。Sysbar 保持原样而不去猜测，因为猜测也会改动房间号这样的真实文字。手写字，以及很小或模糊的文字，和任何文字识别一样，读取效果较差。</p>
+    </section>
+
+    <section>
+      <h2>隐私与权限</h2>
+      <p>图片由 macOS 截取，在你的 Mac 上读取，并立即删除。它从不被保存，也不会发送到任何地方，屏幕文字自己不发出任何请求。“设置 › 扩展”会显示它需要的唯一权限：</p>
+      <ul>
+        <li><strong>屏幕录制</strong>，即 macOS 允许查看屏幕的权限。第一次使用时 macOS 会在“隐私与安全性 › 屏幕与系统音频录制”中询问。没有它，你框选的区域只会显示桌面图片。</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>屏幕文字会把我的屏幕发送到别处吗？</summary>
+        <div><p>不会。矩形区域的图片由 macOS 截取，Sysbar 用系统的文字识别在你的 Mac 上读取，图片随即删除。不保存、不发送任何内容，也没有账号。</p></div></details>
+      <details class="q"><summary>怎样复制 Mac 上图片或视频里的文字？</summary>
+        <div><p>开启屏幕文字，按它的快捷键，或在命令栏输入 <strong>ocr</strong>，然后框选文字。文字会复制到剪贴板，可直接粘贴。</p></div></details>
+      <details class="q"><summary>为什么要求屏幕录制权限？</summary>
+        <div><p>这是 macOS 要求的、让应用查看屏幕内容的权限，屏幕文字必须看到框选区域才能读取。它只读取你框选的区域，只在你操作时读取一次。</p></div></details>
+      <details class="q"><summary>可以不用快捷键吗？</summary>
+        <div><p>可以。用旁边的 ✕ 删除快捷键（或一开始就不录制），在命令栏输入 <strong>ocr</strong> 即可运行屏幕文字。</p></div></details>
+      <details class="q"><summary>为什么 ⌘ 和 ⌥ 会被读成别的字符？</summary>
+        <div><p>macOS 的文字识别不认识 Mac 按键符号，会把它们读成相似的字母或数字。Sysbar 不去猜测，因为猜测也会改动像 <code>9A</code> 这样的真实文字。</p></div></details>
+      <details class="q"><summary>它能读取哪些语言？</summary>
+        <div><p>系统的文字识别在你的 Mac 上支持的每一种语言。保持自动，或在“设置 › 扩展 › 屏幕文字”中选择你阅读的语言。</p></div></details>
+    </section>
+  </div>

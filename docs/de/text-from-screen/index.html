@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Text von überall auf dem Mac-Bildschirm kopieren — Sysbar</title>
+<meta name="description" content="Ziehen Sie ein Rechteck auf den Bildschirm Ihres Macs, und der Text darin liegt in der Zwischenablage, auf Ihrem Mac mit der Texterkennung des Systems gelesen. Kostenlos, Open Source.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/de/text-from-screen/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/text-from-screen/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/text-from-screen/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/text-from-screen/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/text-from-screen/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/text-from-screen/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/text-from-screen/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=ed50a4861e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/de/text-from-screen/">
+<meta property="og:title" content="Text von überall auf dem Mac-Bildschirm kopieren — Sysbar">
+<meta property="og:description" content="Ziehen Sie ein Rechteck auf den Bildschirm Ihres Macs, und der Text darin liegt in der Zwischenablage, auf Ihrem Mac mit der Texterkennung des Systems gelesen. Kostenlos, Open Source.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Text von überall auf dem Mac-Bildschirm kopieren — Sysbar">
+<meta name="twitter:description" content="Ziehen Sie ein Rechteck auf den Bildschirm Ihres Macs, und der Text darin liegt in der Zwischenablage, auf Ihrem Mac mit der Texterkennung des Systems gelesen. Kostenlos, Open Source.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/de/text-from-screen/",
+   "url": "https://sysbar.atanur.dev/de/text-from-screen/",
+   "name": "Text von überall auf dem Mac-Bildschirm kopieren — Sysbar",
+   "description": "Ziehen Sie ein Rechteck auf den Bildschirm Ihres Macs, und der Text darin liegt in der Zwischenablage, auf Ihrem Mac mit der Texterkennung des Systems gelesen. Kostenlos, Open Source.",
+   "inLanguage": "de",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Text vom Bildschirm",
+     "item": "https://sysbar.atanur.dev/de/text-from-screen/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Sendet Text vom Bildschirm meinen Bildschirm irgendwohin?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein. macOS nimmt das Bild des Rechtecks auf, Sysbar liest es auf Ihrem Mac mit der Texterkennung des Systems, und das Bild wird sofort gelöscht. Nichts wird gespeichert oder gesendet, und es gibt kein Konto."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie kopiere ich Text aus einem Bild oder Video am Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Schalten Sie Text vom Bildschirm ein, drücken Sie den Kurzbefehl oder tippen Sie ocr in die Befehlsleiste und ziehen Sie ein Rechteck um den Text. Er liegt dann in der Zwischenablage, bereit zum Einfügen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Warum verlangt es die Bildschirmaufnahme?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Das ist die Berechtigung, die macOS verlangt, damit eine App sehen darf, was auf dem Bildschirm ist, und Text vom Bildschirm muss das Rechteck sehen, um es zu lesen. Es liest nur das Rechteck, das Sie aufziehen, einmal, wenn Sie es auslösen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kann ich es ohne Kurzbefehl nutzen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja. Entfernen Sie den Kurzbefehl mit dem ✕ daneben oder legen Sie nie einen fest, und starten Sie Text vom Bildschirm über die Befehlsleiste, indem Sie ocr tippen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Warum werden ⌘ und ⌥ als andere Zeichen gelesen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Die Texterkennung von macOS kennt Mac-Tastensymbole nicht und liest sie als ähnliche Buchstaben oder Ziffern. Sysbar rät nicht, denn eine Vermutung würde auch echten Text wie 9A verändern."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Welche Sprachen liest es?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Jede Sprache, die die Texterkennung des Systems auf Ihrem Mac unterstützt. Lassen Sie es auf automatisch oder wählen Sie die Sprachen, die Sie lesen, unter Einstellungen › Erweiterungen › Text vom Bildschirm."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="brand" href="/de/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/de/#features">Funktionen</a>
+      <a href="/changelog/">Neuerungen</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/de/#install">Installieren</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Navigationspfad"><a href="/de/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Text vom Bildschirm</span></nav>
+<header class="hero">
+    <p class="eyebrow">Text vom Bildschirm</p>
+    <h1>Text von überall auf dem Bildschirm kopieren.</h1>
+    <p class="lead">Text vom Bildschirm liest den Text in einem Rechteck, das Sie aufziehen: in einem Bild, einem Video, einem PDF, das sich nicht markieren lässt, einer App ohne Kopierfunktion. Der Text landet sofort in der Zwischenablage, und eine kurze Vorschau fährt aus der Notch aus und zeigt, was kopiert wurde. Alles läuft auf Ihrem Mac mit der Texterkennung des Systems, und nichts verlässt ihn.</p>
+    <figure class="shot">
+      <div class="ocr-pop" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></svg>
+        <span>Meeting auf 14:30 verschoben, Raum 4B</span>
+      </div>
+      <figcaption>Die Vorschau, die aus der Notch ausfährt, mit einer Beispielzeile.</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>So funktioniert es</h2>
+      <p>Schalten Sie Text vom Bildschirm im Willkommensfenster oder unter Einstellungen › Erweiterungen › Text vom Bildschirm ein. Dann:</p>
+      <ol>
+        <li>Drücken Sie den Kurzbefehl, den Sie festgelegt haben, oder öffnen Sie die <a href="/de/command-bar/">Befehlsleiste</a> und tippen Sie <strong>ocr</strong>.</li>
+        <li>Ziehen Sie mit der Auswahl von macOS, derselben wie beim Kurzbefehl für Bildschirmfotos, ein Rechteck um den Text. <kbd>Esc</kbd> bricht ab.</li>
+        <li>Der Text ist kopiert. Eine Vorschau fährt kurz aus der Notch aus und verschwindet von selbst. Fügen Sie den Text dort ein, wo Sie ihn brauchen.</li>
+      </ol>
+      <p>Die Vorschau nimmt nie die Tastatur, die App, in der Sie waren, bleibt also vorn. Konnte im Rechteck nichts gelesen werden, sagt die Vorschau das, und es wird nichts kopiert.</p>
+    </section>
+
+    <section>
+      <h2>Ohne Kurzbefehl</h2>
+      <p>Der Kurzbefehl ist optional. Legen Sie unter Einstellungen › Erweiterungen › Text vom Bildschirm einen fest und entfernen Sie ihn jederzeit mit dem ✕ daneben. Ohne Kurzbefehl bleibt Text vom Bildschirm in der Befehlsleiste, wo Sie ihn mit <strong>ocr</strong> oder <strong>text</strong> finden. Jeden Kurzbefehl in Sysbar können Sie auf dieselbe Weise entfernen.</p>
+    </section>
+
+    <section>
+      <h2>Sprachen und Zeilenumbrüche</h2>
+      <p>Standardmäßig erkennt macOS die Sprache jedes Textstücks selbst. Sie können auch die Sprachen wählen, die Sie lesen, das macht die Erkennung genauer: Die Liste enthält jede Sprache, die die Texterkennung des Systems auf Ihrem Mac unterstützt, mit eigener Schrift, darunter Türkisch, Kyrillisch, Arabisch, Chinesisch, Japanisch, Koreanisch, Thai und Hindi.</p>
+      <p>Zeilen, die innerhalb eines Absatzes nur umgebrochen wurden, werden zu einer Zeile verbunden. Eine Zeile, die endet, wo das nächste Wort nicht mehr gepasst hätte, ist ein automatischer Umbruch; eine Zeile, die früher endet, ist ein echter Umbruch. Listen, Tabellenspalten und Abstände zwischen Absätzen behalten ihre Umbrüche.</p>
+    </section>
+
+    <section>
+      <h2>Was nicht gelesen wird</h2>
+      <p>Die Texterkennung des Systems liest keine Mac-Tastensymbole wie <kbd>⌘</kbd>, <kbd>⌥</kbd>, <kbd>⇧</kbd> und <kbd>⌃</kbd>. Sie erscheinen als andere Zeichen, zum Beispiel <kbd>⌘A</kbd> als <code>9A</code>. Sysbar lässt sie stehen, statt zu raten, denn eine Vermutung würde auch echten Text verändern, etwa eine Raumnummer. Handschrift sowie sehr kleiner oder unscharfer Text werden schlechter gelesen, wie bei jeder Texterkennung.</p>
+    </section>
+
+    <section>
+      <h2>Datenschutz und Zugriff</h2>
+      <p>Das Bild nimmt macOS auf, es wird auf Ihrem Mac gelesen und sofort gelöscht. Es wird nie gespeichert oder irgendwohin gesendet, und Text vom Bildschirm stellt keine eigenen Anfragen. Unter Einstellungen › Erweiterungen sehen Sie den einen Zugriff, den es braucht:</p>
+      <ul>
+        <li><strong>Bildschirmaufnahme</strong>, die macOS-Berechtigung, den Bildschirm zu sehen. macOS fragt beim ersten Gebrauch, unter Datenschutz &amp; Sicherheit › Bildschirm- &amp; Systemaudioaufnahme. Ohne sie zeigte das Rechteck nur das Schreibtischbild.</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Fragen</h2>
+      <details class="q"><summary>Sendet Text vom Bildschirm meinen Bildschirm irgendwohin?</summary>
+        <div><p>Nein. macOS nimmt das Bild des Rechtecks auf, Sysbar liest es auf Ihrem Mac mit der Texterkennung des Systems, und das Bild wird sofort gelöscht. Nichts wird gespeichert oder gesendet, und es gibt kein Konto.</p></div></details>
+      <details class="q"><summary>Wie kopiere ich Text aus einem Bild oder Video am Mac?</summary>
+        <div><p>Schalten Sie Text vom Bildschirm ein, drücken Sie den Kurzbefehl oder tippen Sie <strong>ocr</strong> in die Befehlsleiste und ziehen Sie ein Rechteck um den Text. Er liegt dann in der Zwischenablage, bereit zum Einfügen.</p></div></details>
+      <details class="q"><summary>Warum verlangt es die Bildschirmaufnahme?</summary>
+        <div><p>Das ist die Berechtigung, die macOS verlangt, damit eine App sehen darf, was auf dem Bildschirm ist, und Text vom Bildschirm muss das Rechteck sehen, um es zu lesen. Es liest nur das Rechteck, das Sie aufziehen, einmal, wenn Sie es auslösen.</p></div></details>
+      <details class="q"><summary>Kann ich es ohne Kurzbefehl nutzen?</summary>
+        <div><p>Ja. Entfernen Sie den Kurzbefehl mit dem ✕ daneben oder legen Sie nie einen fest, und starten Sie Text vom Bildschirm über die Befehlsleiste, indem Sie <strong>ocr</strong> tippen.</p></div></details>
+      <details class="q"><summary>Warum werden ⌘ und ⌥ als andere Zeichen gelesen?</summary>
+        <div><p>Die Texterkennung von macOS kennt Mac-Tastensymbole nicht und liest sie als ähnliche Buchstaben oder Ziffern. Sysbar rät nicht, denn eine Vermutung würde auch echten Text wie <code>9A</code> verändern.</p></div></details>
+      <details class="q"><summary>Welche Sprachen liest es?</summary>
+        <div><p>Jede Sprache, die die Texterkennung des Systems auf Ihrem Mac unterstützt. Lassen Sie es auf automatisch oder wählen Sie die Sprachen, die Sie lesen, unter Einstellungen › Erweiterungen › Text vom Bildschirm.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar herunterladen</h2>
+    <p>Kostenlos und Open Source, für macOS 14 oder neuer auf Macs mit Apple Silicon. Installieren Sie es mit Homebrew oder laden Sie die App herunter.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Für macOS herunterladen</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Mehr über Sysbar</h2>
+    <ul>
+      <li><a href="/de/"><b>Deutsch</b><span>Sysbar auf Deutsch kennenlernen: die kostenlose Open-Source-App mit den Alltagswerkzeugen rund um die Notch des Mac.</span></a></li>
+      <li><a href="/de/system-monitor/"><b>Menüleisten-Monitor</b><span>CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste, mit Diagrammen und den aktivsten Apps.</span></a></li>
+      <li><a href="/de/notch/"><b>Rund um die Notch</b><span>Ihre Werkzeuge in zwei Ohren neben der Notch und ein Panel, das unter ihr aufklappt.</span></a></li>
+      <li><a href="/de/keep-awake/"><b>Wach halten</b><span>Den Mac wach halten, auch bei geschlossenem Deckel, so lange Sie möchten.</span></a></li>
+      <li><a href="/de/fan-control/"><b>Temperaturen und Lüfter</b><span>Temperaturen, eine Hitzewarnung, die den Grund nennt, und manuelle Lüftersteuerung.</span></a></li>
+      <li><a href="/de/window-switcher/"><b>Umschalter</b><span>⌘ halten und Tab drücken: eine Reihe mit jedem Fenster auf jedem Schreibtisch, unter der Notch.</span></a></li>
+      <li><a href="/de/arrange-windows/"><b>Anordnen</b><span>Hälften, Drittel, Viertel und Bildschirme: das vorderste Fenster per Tastatur bewegen und in der Größe ändern.</span></a></li>
+      <li><a href="/de/dictation/"><b>Diktat</b><span>fn⇧ halten und sprechen: Whisper macht auf dem Mac Text daraus und tippt ihn dort, wo Sie sind.</span></a></li>
+      <li><a href="/de/command-bar/"><b>Befehlsleiste</b><span>⌘Leertaste für Apps, Dateien, Rechnungen, Einheiten, Währungen und Übersetzungen, unter der Notch.</span></a></li>
+      <li><a href="/de/agent-usage/"><b>Agentennutzung</b><span>Wie viel vom Limit Ihrer Coding-Agenten verbraucht ist und wann es zurückgesetzt wird, als Tab und als Symbole neben der Notch.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Website">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Alltägliche Mac-Werkzeuge rund um die Notch, in einer nativen App.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Fußzeile">
+      <div>
+        <h2>Anleitungen (Englisch)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
+          <li><a href="/text-from-screen/">Text from screen</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="/changelog/">Versionshinweise</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Quellcode auf GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Barrierefreiheit</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT-Lizenz</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><span aria-current="page" lang="de">Deutsch</span><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

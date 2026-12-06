@@ -16,7 +16,7 @@
   <a href="https://sysbar.atanur.dev"><b>sysbar.atanur.dev</b></a> · <a href="CHANGELOG.md">What's new</a>
 </p>
 
-Sysbar brings the tools you reach for every day into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space Command Bar, on-device dictation and meeting notes, clipboard history and Stash, timers, keep awake, fan control, the limits of your coding agents and a system monitor. Turn on only what you need, or write your own extension in JavaScript. Native, free and open source.
+Sysbar brings the tools you reach for every day into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space Command Bar, on-device dictation and meeting notes, clipboard history and Stash, timers, keep awake, fan control, text copied from anywhere on the screen, the limits of your coding agents and a system monitor. Turn on only what you need, or write your own extension in JavaScript. Native, free and open source.
 
 <p align="center">
   <img src="docs/assets/shots/panel.png" width="600" alt="Sysbar's panel opened from the MacBook notch: cards for CPU, GPU, memory, power, disk and network, each with a graph, and the busiest apps">
@@ -46,7 +46,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | **[Arrange](https://sysbar.atanur.dev/arrange-windows/)** | Halves, thirds, quarters and displays from the keyboard, with gaps, tiling of every window and saved layouts. |
 | **[Command Bar](https://sysbar.atanur.dev/command-bar/)** | Press ⌘Space to open apps and files, run Sysbar's actions and the Mac's commands, do sums, convert units and currencies, translate text and search the web. What you use most comes first. |
 | **[Dictation](https://sysbar.atanur.dev/dictation/)** | Hold fn⇧ and speak: Whisper models turn it into text on your Mac and type it where you are. Nothing you say leaves it. |
-| **Text from screen** | Press a shortcut you record (or run it from the Command Bar, with no shortcut), draw a rectangle, and the text in it is copied to the clipboard and shown by the notch for a moment. Read on your Mac with the system's text recognition, in the languages you choose or detected for you; the picture is deleted at once. |
+| **[Text from screen](https://sysbar.atanur.dev/text-from-screen/)** | Press a shortcut you record (or run it from the Command Bar, with no shortcut), draw a rectangle, and the text in it is copied to the clipboard and shown by the notch for a moment. Read on your Mac with the system's text recognition, in the languages you choose or detected for you; the picture is deleted at once. |
 | **[Meetings](https://sysbar.atanur.dev/meetings/)** | Record a call in Zoom, Teams or Meet and get it written down on your Mac, with what you said and what the others said. |
 | **[Clipboard history](https://sysbar.atanur.dev/clipboard-history/)** | Search what you copied: text, links, images and files. Stays on your Mac. |
 | **[Stash](https://sysbar.atanur.dev/stash/)** | Drop files and text on the notch to keep them in named stashes until you need them. |

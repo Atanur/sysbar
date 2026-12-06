@@ -1,0 +1,73 @@
+<!--
+title: Copy text from anywhere on your Mac screen — Sysbar
+description: Draw a rectangle on your Mac's screen and the text in it is copied to the clipboard, read on your Mac with the system's text recognition. Free and open source.
+path: /text-from-screen/
+crumb: Text from screen
+card: Draw a rectangle on the screen and the text in it is copied, read on your Mac, from a shortcut or the Command Bar.
+order: 34
+-->
+  <header class="hero">
+    <p class="eyebrow">Text from screen</p>
+    <h1>Copy text from anywhere on the screen.</h1>
+    <p class="lead">Text from screen reads the text in a rectangle you draw: in a picture, a video, a PDF that will not let you select, an app with no copy. The text goes to the clipboard at once, and a short preview drops from the notch to show what was copied. It runs on your Mac with the system's text recognition, and nothing leaves it.</p>
+    <figure class="shot">
+      <div class="ocr-pop" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></svg>
+        <span>Meeting moved to 14:30, room 4B</span>
+      </div>
+      <figcaption>The preview that drops from the notch, with a sample line.</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>How it works</h2>
+      <p>Turn Text from screen on in the first-run welcome, or in Settings › Extensions › Text from screen. Then:</p>
+      <ol>
+        <li>Press the shortcut you recorded, or open the <a href="/command-bar/">Command Bar</a> and type <strong>ocr</strong>.</li>
+        <li>Draw a rectangle round the text with macOS's own selection, the one the screenshot shortcut uses. <kbd>Esc</kbd> cancels.</li>
+        <li>The text is copied. A preview of it drops from the notch for a moment and goes away by itself. Paste it where you want it.</li>
+      </ol>
+      <p>The preview never takes the keyboard, so the app you were in stays in front. If nothing could be read in the rectangle, the preview says so and nothing is copied.</p>
+    </section>
+
+    <section>
+      <h2>No shortcut needed</h2>
+      <p>The shortcut is optional. Record one in Settings › Extensions › Text from screen, and remove it with the ✕ beside it whenever you like. Without a shortcut, Text from screen stays in the Command Bar, where typing <strong>ocr</strong> or <strong>text</strong> finds it. Every shortcut in Sysbar can be removed the same way.</p>
+    </section>
+
+    <section>
+      <h2>Languages and line breaks</h2>
+      <p>By default macOS detects the language of each piece of text. You can also choose the languages you read, which makes recognition more exact: the list is every language the system's text recognition supports on your Mac, with its own letters, so Turkish, Cyrillic, Arabic, Chinese, Japanese, Korean, Thai and Hindi are all there.</p>
+      <p>Lines that only wrapped within a paragraph are joined into one line. A line that stops where the next word would not have fitted is the text wrapping, and a line that stops earlier is a real break. Lists, columns of a table and gaps between paragraphs keep their breaks.</p>
+    </section>
+
+    <section>
+      <h2>What it cannot read</h2>
+      <p>The system's text recognition does not read Mac key symbols such as <kbd>⌘</kbd>, <kbd>⌥</kbd>, <kbd>⇧</kbd> and <kbd>⌃</kbd>. They come out as other characters, for example <kbd>⌘A</kbd> as <code>9A</code>. Sysbar leaves them as they are rather than guess, because a guess would also change real text such as a room number. Handwriting and very small or blurred text are read less well, as with any text recognition.</p>
+    </section>
+
+    <section>
+      <h2>Privacy and access</h2>
+      <p>The picture is taken by macOS, read on your Mac and deleted at once. It is never saved or sent anywhere, and Text from screen makes no request of its own. Settings › Extensions shows the one access it needs:</p>
+      <ul>
+        <li><strong>Screen Recording</strong>, the macOS permission to see the screen. macOS asks the first time you use it, in Privacy &amp; Security › Screen &amp; System Audio Recording. Without it, the rectangle you draw would show only the desktop picture.</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Does Text from screen send my screen anywhere?</summary>
+        <div><p>No. macOS takes the picture of the rectangle, Sysbar reads it with the system's text recognition on your Mac, and the picture is deleted at once. Nothing is saved or sent, and there is no account.</p></div></details>
+      <details class="q"><summary>How do I copy text from an image or a video on a Mac?</summary>
+        <div><p>Turn on Text from screen, press its shortcut or type <strong>ocr</strong> in the Command Bar, and draw a rectangle round the text. It is copied to the clipboard, ready to paste.</p></div></details>
+      <details class="q"><summary>Why does it ask for Screen Recording?</summary>
+        <div><p>It is the permission macOS requires to let an app see what is on the screen, and Text from screen has to see the rectangle to read it. It reads only the rectangle you draw, once, when you ask.</p></div></details>
+      <details class="q"><summary>Can I use it without a shortcut?</summary>
+        <div><p>Yes. Remove the shortcut with the ✕ beside it, or never record one, and run Text from screen from the Command Bar by typing <strong>ocr</strong>.</p></div></details>
+      <details class="q"><summary>Why are ⌘ and ⌥ read as other characters?</summary>
+        <div><p>macOS's text recognition does not know Mac key symbols, so it reads them as look-alike letters or digits. Sysbar does not guess, because a guess would also change real text such as <code>9A</code>.</p></div></details>
+      <details class="q"><summary>Which languages does it read?</summary>
+        <div><p>Every language the system's text recognition supports on your Mac. Leave it on automatic, or choose the languages you read in Settings › Extensions › Text from screen.</p></div></details>
+    </section>
+  </div>

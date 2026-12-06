@@ -1,0 +1,75 @@
+<!--
+title: Mac ekranının her yerinden metin kopyalayın — Sysbar
+description: Mac'inizin ekranında bir dikdörtgen çizin, içindeki metin panoya kopyalansın; sistemin metin tanıması ile Mac'inizde okunur. Ücretsiz ve açık kaynak.
+path: /tr/text-from-screen/
+crumb: Ekrandan metin
+card: Ekranda bir dikdörtgen çizin, içindeki metin kopyalansın; Mac'inizde okunur, bir kısayoldan ya da Komut Çubuğu'ndan.
+lang: tr
+translation-of: /text-from-screen/
+order: 34
+-->
+  <header class="hero">
+    <p class="eyebrow">Ekrandan metin</p>
+    <h1>Ekranın her yerinden metin kopyalayın.</h1>
+    <p class="lead">Ekrandan metin, çizdiğiniz bir dikdörtgendeki metni okur: bir resimde, bir videoda, seçmenize izin vermeyen bir PDF'te, kopyalama özelliği olmayan bir uygulamada. Metin hemen panoya gider ve çentikten kısa bir önizleme inip neyin kopyalandığını gösterir. Mac'inizde sistemin metin tanıması ile çalışır ve hiçbir şey Mac'inizden çıkmaz.</p>
+    <figure class="shot">
+      <div class="ocr-pop" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="m3.5 8.4 3 3 6-6.6"/></svg>
+        <span>Toplantı 14:30'a alındı, oda 4B</span>
+      </div>
+      <figcaption>Çentikten inen önizleme, örnek bir satırla.</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Nasıl çalışır</h2>
+      <p>Ekrandan metni ilk açılıştaki karşılamada ya da Ayarlar › Uzantılar › Ekrandan metin'den açın. Sonra:</p>
+      <ol>
+        <li>Kaydettiğiniz kısayola basın ya da <a href="/tr/command-bar/">Komut Çubuğu</a>'nu açıp <strong>ocr</strong> yazın.</li>
+        <li>macOS'un kendi seçimiyle, ekran görüntüsü kısayolunun kullandığıyla, metnin çevresine bir dikdörtgen çizin. <kbd>Esc</kbd> iptal eder.</li>
+        <li>Metin kopyalanır. Çentikten bir önizleme kısa süre iner ve kendiliğinden kaybolur. Metni istediğiniz yere yapıştırın.</li>
+      </ol>
+      <p>Önizleme klavyeyi hiç almaz, bu yüzden içinde olduğunuz uygulama önde kalır. Dikdörtgende hiçbir şey okunamazsa önizleme bunu söyler ve hiçbir şey kopyalanmaz.</p>
+    </section>
+
+    <section>
+      <h2>Kısayol şart değil</h2>
+      <p>Kısayol isteğe bağlıdır. Ayarlar › Uzantılar › Ekrandan metin'de bir tane kaydedin, istediğiniz zaman yanındaki ✕ ile kaldırın. Kısayol yoksa Ekrandan metin Komut Çubuğu'nda durur; <strong>ocr</strong> ya da <strong>metin</strong> yazınca bulunur. Sysbar'daki her kısayol aynı şekilde kaldırılabilir.</p>
+    </section>
+
+    <section>
+      <h2>Diller ve satır sonları</h2>
+      <p>Varsayılan olarak macOS her metin parçasının dilini kendisi algılar. Okuduğunuz dilleri de seçebilirsiniz; bu tanımayı daha doğru yapar: liste, sistemin metin tanımasının Mac'inizde desteklediği her dili kendi harfleriyle içerir; Türkçe, Kiril, Arapça, Çince, Japonca, Korece, Tayca ve Hintçe hepsi vardır.</p>
+      <p>Bir paragraf içinde yalnızca kaydırılmış satırlar tek satırda birleştirilir. Bir sonraki kelimenin sığmayacağı yerde biten satır metnin kaydırılmasıdır; daha erken biten satır gerçek bir satır sonudur. Listeler, tablo sütunları ve paragraflar arasındaki boşluklar satır sonlarını korur.</p>
+    </section>
+
+    <section>
+      <h2>Okuyamadıkları</h2>
+      <p>Sistemin metin tanıması <kbd>⌘</kbd>, <kbd>⌥</kbd>, <kbd>⇧</kbd> ve <kbd>⌃</kbd> gibi Mac tuş simgelerini okumaz. Başka karakterler olarak çıkarlar, örneğin <kbd>⌘A</kbd>, <code>9A</code> olarak. Sysbar tahmin etmek yerine olduğu gibi bırakır, çünkü bir tahmin oda numarası gibi gerçek metni de değiştirirdi. El yazısı ile çok küçük ya da bulanık metin, her metin tanımasında olduğu gibi daha kötü okunur.</p>
+    </section>
+
+    <section>
+      <h2>Gizlilik ve erişim</h2>
+      <p>Resmi macOS çeker, Mac'inizde okunur ve hemen silinir. Hiçbir zaman kaydedilmez ya da bir yere gönderilmez; Ekrandan metin kendi başına hiçbir istek yapmaz. Ayarlar › Uzantılar gereken tek erişimi gösterir:</p>
+      <ul>
+        <li><strong>Ekran Kaydı</strong>, ekranı görme izni olan macOS izni. macOS ilk kullanımda Gizlilik ve Güvenlik › Ekran ve Sistem Ses Kaydı'nda sorar. O olmadan çizdiğiniz dikdörtgen yalnızca masaüstü resmini gösterirdi.</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Sorular</h2>
+      <details class="q"><summary>Ekrandan metin ekranımı bir yere gönderir mi?</summary>
+        <div><p>Hayır. Dikdörtgenin resmini macOS çeker, Sysbar onu Mac'inizde sistemin metin tanıması ile okur ve resim hemen silinir. Hiçbir şey kaydedilmez ya da gönderilmez, hesap da yoktur.</p></div></details>
+      <details class="q"><summary>Mac'te bir resimden ya da videodan metin nasıl kopyalarım?</summary>
+        <div><p>Ekrandan metni açın, kısayoluna basın ya da Komut Çubuğu'na <strong>ocr</strong> yazın ve metnin çevresine bir dikdörtgen çizin. Metin panoya kopyalanır, yapıştırmaya hazırdır.</p></div></details>
+      <details class="q"><summary>Neden Ekran Kaydı izni istiyor?</summary>
+        <div><p>macOS'un bir uygulamanın ekrandakini görmesine izin vermek için istediği izindir ve Ekrandan metin okumak için dikdörtgeni görmek zorundadır. Yalnızca sizin çizdiğiniz dikdörtgeni, siz istediğinizde, bir kez okur.</p></div></details>
+      <details class="q"><summary>Kısayolsuz kullanabilir miyim?</summary>
+        <div><p>Evet. Kısayolu yanındaki ✕ ile kaldırın ya da hiç kaydetmeyin; Ekrandan metni Komut Çubuğu'ndan <strong>ocr</strong> yazarak çalıştırın.</p></div></details>
+      <details class="q"><summary>⌘ ve ⌥ neden başka karakterler olarak okunuyor?</summary>
+        <div><p>macOS'un metin tanıması Mac tuş simgelerini bilmez, onları benzeyen harf ya da rakamlar olarak okur. Sysbar tahmin etmez, çünkü bir tahmin <code>9A</code> gibi gerçek metni de değiştirirdi.</p></div></details>
+      <details class="q"><summary>Hangi dilleri okur?</summary>
+        <div><p>Sistemin metin tanımasının Mac'inizde desteklediği her dili. Otomatikte bırakın ya da okuduğunuz dilleri Ayarlar › Uzantılar › Ekrandan metin'de seçin.</p></div></details>
+    </section>
+  </div>
