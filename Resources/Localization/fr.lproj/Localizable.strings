@@ -1232,4 +1232,5 @@
 "Text from screen" = "Texte de l’écran";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time." = "L’image est lue sur ce Mac et supprimée aussitôt ; rien n’est enregistré ni envoyé. macOS demande l’autorisation d’enregistrement de l’écran et de l’audio système la première fois.";
 "The text could not be read." = "Le texte n’a pas pu être lu.";
-"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "Appuyez sur le raccourci et tracez un rectangle. Le texte est copié dans le presse-papiers et s’affiche un instant près du notch.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Appuyez sur le raccourci et tracez un rectangle. Le texte est copié dans le presse-papiers et s’affiche un instant près du notch. Sans raccourci, lancez-le depuis la barre de commandes.";
+"Remove shortcut" = "Supprimer le raccourci";

@@ -1232,4 +1232,5 @@
 "Text from screen" = "Tekst van scherm";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time." = "De afbeelding wordt op deze Mac gelezen en direct gewist; er wordt niets bewaard of verstuurd. macOS vraagt de eerste keer om toestemming voor scherm- en systeemaudio-opname.";
 "The text could not be read." = "De tekst kon niet worden gelezen.";
-"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "Druk op de sneltoets en teken een rechthoek. De tekst wordt naar het klembord gekopieerd en even bij de notch getoond.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Druk op de sneltoets en teken een rechthoek. De tekst wordt naar het klembord gekopieerd en even bij de notch getoond. Zonder sneltoets start je het vanuit de opdrachtbalk.";
+"Remove shortcut" = "Sneltoets verwijderen";

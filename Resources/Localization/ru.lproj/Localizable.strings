@@ -1232,4 +1232,5 @@
 "Text from screen" = "Текст с экрана";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time." = "Изображение читается на этом Mac и сразу удаляется; ничего не сохраняется и не отправляется. В первый раз macOS попросит разрешить запись экрана и системного звука.";
 "The text could not be read." = "Не удалось прочитать текст.";
-"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "Нажмите сочетание клавиш и выделите прямоугольник. Текст копируется в буфер обмена и на мгновение показывается у выреза.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Нажмите сочетание клавиш и выделите прямоугольник. Текст копируется в буфер обмена и на мгновение показывается у выреза. Без сочетания клавиш запустите его из командной строки.";
+"Remove shortcut" = "Удалить сочетание клавиш";

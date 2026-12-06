@@ -33,7 +33,7 @@ extension DragShake.Sensitivity {
     }
 }
 
-/// Records a global shortcut: click, then press the keys. Escape cancels; Delete clears.
+/// Records a global shortcut: click, then press the keys. Escape cancels; Delete, or the ✕ beside it, removes it.
 struct ShortcutRecorder: View {
     @Binding var shortcut: KeyShortcut?
     /// A function key alone is refused too, for a shortcut whose modifiers have to be held.
@@ -43,12 +43,25 @@ struct ShortcutRecorder: View {
     @Environment(\.settingsRowTitle) private var title
 
     var body: some View {
-        Button(recording ? L("Type shortcut…") : shortcut?.display ?? L("Record shortcut")) {
-            recording ? stop() : start()
+        HStack(spacing: 6) {
+            Button(recording ? L("Type shortcut…") : shortcut?.display ?? L("Record shortcut")) {
+                recording ? stop() : start()
+            }
+            // Named after what it sets; the key combination is its value.
+            .accessibilityLabel(title.isEmpty ? L("Record shortcut") : title)
+            .accessibilityValue(shortcut?.display ?? "")
+            // Without a shortcut a feature is still there, in the Command Bar and the island.
+            if shortcut != nil, !recording {
+                Button {
+                    shortcut = nil
+                } label: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .help(L("Remove shortcut"))
+                .accessibilityLabel(L("Remove shortcut"))
+            }
         }
-        // Named after what it sets; the key combination is its value.
-        .accessibilityLabel(title.isEmpty ? L("Record shortcut") : title)
-        .accessibilityValue(shortcut?.display ?? "")
         .onDisappear(perform: stop)
     }
 

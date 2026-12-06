@@ -1232,4 +1232,5 @@
 "Text from screen" = "Ekrandan metin";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time." = "Görüntü bu Mac'te okunur ve hemen silinir; hiçbir şey kaydedilmez veya gönderilmez. macOS, ilk kullanımda Ekran ve Sistem Ses Kaydı izni vermenizi ister.";
 "The text could not be read." = "Metin okunamadı.";
-"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "Kısayola basıp bir dikdörtgen çizin. Metin panoya kopyalanır ve bir an notch’ın yanında gösterilir.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Kısayola basıp bir dikdörtgen çizin. Metin panoya kopyalanır ve bir an notch’ın yanında gösterilir. Kısayol yoksa Komut Çubuğu’ndan çalıştırın.";
+"Remove shortcut" = "Kısayolu kaldır";

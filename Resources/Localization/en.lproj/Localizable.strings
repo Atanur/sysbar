@@ -720,7 +720,7 @@
 "Press Return again to quit" = "Press Return again to quit";
 "Press Return at each question to keep the defaults." = "Press Return at each question to keep the defaults.";
 "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged." = "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged.";
-"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar.";
 "Preview" = "Preview";
 "Previous Display" = "Previous Display";
 "Privacy" = "Privacy";
@@ -785,6 +785,7 @@
 "Remove device" = "Remove device";
 "Remove from %@" = "Remove from %@";
 "Remove from stash" = "Remove from stash";
+"Remove shortcut" = "Remove shortcut";
 "Remove…" = "Remove…";
 "Rename" = "Rename";
 "Report a problem" = "Report a problem";

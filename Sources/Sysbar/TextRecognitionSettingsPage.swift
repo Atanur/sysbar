@@ -17,7 +17,7 @@ struct TextRecognitionSettingsPage: View {
             }
 
             Group {
-                SettingsGroup(footer: L("Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment.")) {
+                SettingsGroup(footer: L("Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar.")) {
                     SettingsRow(symbol: "keyboard", title: L("Shortcut")) {
                         ShortcutRecorder(shortcut: $preferences.ocrShortcut)
                     }
