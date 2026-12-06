@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# Builds a release Sysbar.app (ad-hoc signed) into ./build.
+# Builds a release Sysbar.app into ./build, ad-hoc signed.
+# For a local test build, DEV_SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" signs it with
+# that identity instead, so a permission macOS gave it (Screen Recording, Accessibility) survives a
+# rebuild. release.sh signs for release itself and does not use this.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -26,8 +29,9 @@ cp -R Resources/Localization/*.lproj "$APP/Contents/Resources/"
 # The changelog, for the About page's "What's new".
 cp CHANGELOG.md "$APP/Contents/Resources/CHANGELOG.md"
 # Inner code first, under the identifier the app requires of the helper.
-codesign --force --sign - --identifier "$HELPER_ID" "$APP/Contents/MacOS/SysbarFanHelper"
-codesign --force --sign - "$APP/Contents/Frameworks/whisper.framework"
-codesign --force --sign - --entitlements Resources/Sysbar.entitlements "$APP"
+IDENTITY="${DEV_SIGN_IDENTITY:--}"
+codesign --force --sign "$IDENTITY" --identifier "$HELPER_ID" "$APP/Contents/MacOS/SysbarFanHelper"
+codesign --force --sign "$IDENTITY" "$APP/Contents/Frameworks/whisper.framework"
+codesign --force --sign "$IDENTITY" --entitlements Resources/Sysbar.entitlements "$APP"
 
 echo "$APP"
