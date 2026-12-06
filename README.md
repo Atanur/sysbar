@@ -12,9 +12,11 @@
 </p>
 
 <p align="center">
-  A tiny, native system monitor for the Mac's menu bar and notch.<br>
+  Everything you reach for, around the notch.<br>
   <a href="https://sysbar.atanur.dev"><b>sysbar.atanur.dev</b></a> · <a href="CHANGELOG.md">What's new</a>
 </p>
+
+Sysbar brings the tools you reach for every day into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space Command Bar, on-device dictation and meeting notes, clipboard history and Stash, timers, keep awake, fan control and a system monitor. Turn on only what you need, or write your own extension in JavaScript. Native, free and open source.
 
 <p align="center">
   <img src="docs/assets/shots/panel.png" width="600" alt="Sysbar's panel opened from the MacBook notch: cards for CPU, GPU, memory, power, disk and network, each with a graph, and the busiest apps">
@@ -39,18 +41,18 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 
 | | |
 |---|---|
-| **[System monitor](https://sysbar.atanur.dev/system-monitor/)** | CPU, GPU, memory, power, disk and network in the menu bar, with a graph per metric and the busiest apps. |
 | **[Around the notch](https://sysbar.atanur.dev/notch/)** | Move Sysbar out of the menu bar into an island around the notch, or a small capsule on displays without one. Every feature gets a place in its ears: choose the side, the order and when it shows. |
-| **[Temperature and fans](https://sysbar.atanur.dev/fan-control/)** | A Fans tab shows what is warming the Mac, each part's temperature, a graph and every fan's pace. Get a warning only when the heat is unusual, and set fan speeds by hand. |
-| **[Keep awake](https://sysbar.atanur.dev/keep-awake/)** | A Keep awake tab keeps a laptop running with the lid closed, for a set time, while charging, or while an app is open. |
-| **[Stash](https://sysbar.atanur.dev/stash/)** | Drop files and text on the notch to keep them in named stashes until you need them. |
-| **[Clipboard history](https://sysbar.atanur.dev/clipboard-history/)** | Search what you copied: text, links, images and files. Stays on your Mac. |
-| **[Timers](https://sysbar.atanur.dev/timers/)** | Focus rounds with short and long breaks, and countdowns, as rings beside the notch. |
 | **[Switcher](https://sysbar.atanur.dev/window-switcher/)** | Hold ⌘ and press Tab for every window of every app, on every desktop, under the notch, with optional window previews. |
 | **[Arrange](https://sysbar.atanur.dev/arrange-windows/)** | Halves, thirds, quarters and displays from the keyboard, with gaps, tiling of every window and saved layouts. |
+| **[Command Bar](https://sysbar.atanur.dev/command-bar/)** | Press ⌘Space to open apps and files, run Sysbar's actions and the Mac's commands, do sums, convert units and currencies, translate text and search the web. What you use most comes first. |
 | **[Dictation](https://sysbar.atanur.dev/dictation/)** | Hold fn⇧ and speak: Whisper models turn it into text on your Mac and type it where you are. Nothing you say leaves it. |
 | **[Meetings](https://sysbar.atanur.dev/meetings/)** | Record a call in Zoom, Teams or Meet and get it written down on your Mac, with what you said and what the others said. |
-| **[Command Bar](https://sysbar.atanur.dev/command-bar/)** | Press ⌘Space to open apps and files, run Sysbar's actions and the Mac's commands, do sums, convert units and currencies, translate text and search the web. What you use most comes first. |
+| **[Clipboard history](https://sysbar.atanur.dev/clipboard-history/)** | Search what you copied: text, links, images and files. Stays on your Mac. |
+| **[Stash](https://sysbar.atanur.dev/stash/)** | Drop files and text on the notch to keep them in named stashes until you need them. |
+| **[Timers](https://sysbar.atanur.dev/timers/)** | Focus rounds with short and long breaks, and countdowns, as rings beside the notch. |
+| **[Keep awake](https://sysbar.atanur.dev/keep-awake/)** | A Keep awake tab keeps a laptop running with the lid closed, for a set time, while charging, or while an app is open. |
+| **[System monitor](https://sysbar.atanur.dev/system-monitor/)** | CPU, GPU, memory, power, disk and network in the menu bar, with a graph per metric and the busiest apps. |
+| **[Temperature and fans](https://sysbar.atanur.dev/fan-control/)** | A Fans tab shows what is warming the Mac, each part's temperature, a graph and every fan's pace. Get a warning only when the heat is unusual, and set fan speeds by hand. |
 | **[Servers over SSH](https://sysbar.atanur.dev/server-monitoring/)** | Watch a Linux server or another Mac with your own ssh keys. Nothing to install on it. |
 | **[Extensions](https://sysbar.atanur.dev/extensions/)** | Turn on only the features you use: Settings › Extensions shows each one with what it may access, and turns it on, off or removes it. Write your own in JavaScript, with no Apple account: commands in the Command Bar, an item beside the notch and a tab of its own. |
 

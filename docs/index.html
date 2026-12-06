@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sysbar — a system monitor for the Mac notch and menu bar</title>
-<meta name="description" content="Free, open-source system monitor for the Mac notch and menu bar: CPU, GPU, memory, power and temperatures, plus clipboard history, timers, a window switcher, window arranging, dictation, meeting transcripts, a command bar and SSH servers.">
+<title>Sysbar — everyday Mac tools around the notch, in one app</title>
+<meta name="description" content="Everyday Mac tools around the notch, in one free app: window switcher, window arranging, ⌘Space launcher, dictation, clipboard history, timers and a system monitor.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Atanur">
 <meta name="application-name" content="Sysbar">
@@ -50,7 +50,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://sysbar.atanur.dev/#app",
    "name": "Sysbar",
-   "description": "A free, open-source system monitor for macOS that lives around the MacBook notch or in the menu bar. It shows CPU, GPU, memory, power, disk, network and temperatures, watches Linux servers and other Macs over SSH, and adds clipboard history, Stash, fan control, keep awake, timers, a window switcher, window arranging and on-device dictation.",
+   "description": "A free, open-source macOS app that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher, on-device dictation, meeting transcripts, clipboard history, Stash, timers, keep awake, fan control and a system monitor for CPU, GPU, memory, power, disk, network and temperatures, also of Linux servers over SSH. Only the system monitor comes on; every other tool is an extension you turn on.",
    "url": "https://sysbar.atanur.dev/",
    "image": "https://sysbar.atanur.dev/assets/og.png",
    "applicationCategory": "UtilitiesApplication",
@@ -91,19 +91,19 @@
     "ar"
    ],
    "featureList": [
+    "Window switcher under the notch, opened with ⌘ Tab",
+    "Window arranging from the keyboard: halves, quarters, thirds, displays, gaps, tiling and saved layouts",
+    "Command Bar: press ⌘Space to open apps and files, run commands, do sums, convert units and currencies, translate and search the web",
+    "Dictation: hold fn⇧ and speak, typed by Whisper models on the Mac",
+    "Clipboard history",
+    "Stash for files, text and links",
+    "Timers: focus rounds with breaks, and countdowns",
+    "Meetings: records calls in Zoom, Teams, Meet and others, and writes them down on the Mac with who said what",
     "CPU, GPU, memory, power, disk and network readouts in the menu bar or beside the notch",
     "Temperatures, heat warning and manual fan control",
     "Busiest apps table",
     "Linux servers and other Macs over SSH",
-    "Clipboard history",
-    "Stash for files, text and links",
     "Keep awake, also with the lid closed",
-    "Timers: focus rounds with breaks, and countdowns",
-    "Window switcher under the notch, opened with ⌘ Tab",
-    "Window arranging from the keyboard: halves, quarters, thirds, displays, gaps, tiling and saved layouts",
-    "Dictation: hold fn⇧ and speak, typed by Whisper models on the Mac",
-    "Meetings: records calls in Zoom, Teams, Meet and others, and writes them down on the Mac with who said what",
-    "Command Bar: press ⌘Space to open apps and files, run commands, do sums, convert units and currencies, translate and search the web",
     "Extensions: turn each feature on, off or remove it, or write your own in JavaScript with no Apple account",
     "13 languages, VoiceOver and Reduce Motion support"
    ]
@@ -160,19 +160,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/">
-<meta property="og:title" content="Sysbar — see what your Mac is doing">
-<meta property="og:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control, keep awake, timers, a window switcher, window arranging and dictation.">
+<meta property="og:title" content="Sysbar — everyday Mac tools around the notch, in one app">
+<meta property="og:description" content="Everything you reach for, around the notch. A window switcher, window arranging, a ⌘Space launcher, on-device dictation, clipboard history, timers and a system monitor, in one native app. Turn on only what you need.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sysbar — see what your Mac is doing">
-<meta name="twitter:description" content="A native, private system monitor that lives around the MacBook notch or in the menu bar. With Stash, clipboard history, fan control, keep awake, timers, a window switcher, window arranging and dictation.">
+<meta name="twitter:title" content="Sysbar — everyday Mac tools around the notch, in one app">
+<meta name="twitter:description" content="Everything you reach for, around the notch. A window switcher, window arranging, a ⌘Space launcher, on-device dictation, clipboard history, timers and a system monitor, in one native app. Turn on only what you need.">
 <meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
-<meta name="twitter:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
 <script>document.documentElement.classList.add("js")</script>
 <noscript><style>.nav { opacity: 1; } .copy { visibility: visible; }</style></noscript>
 <style>
@@ -6439,7 +6439,7 @@ btn.addEventListener("click", async () => {
   <div class="sf-top">
     <div>
       <p class="sf-brand"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="6" y="14" width="3" height="7" rx="1.5" fill="#f5f5f7"/><rect x="11.5" y="9" width="3" height="12" rx="1.5" fill="#e8874a"/><rect x="17" y="16" width="3" height="5" rx="1.5" fill="#f5f5f7"/></svg><span>Sysbar</span></p>
-      <p class="sf-tag">A native system monitor for the Mac notch and menu bar.</p>
+      <p class="sf-tag">Everyday Mac tools around the notch, in one native app.</p>
     </div>
     <nav class="sf-nav" aria-label="Footer">
       <div>
