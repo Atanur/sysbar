@@ -77,8 +77,7 @@ final class TextRecognitionController: NSObject, NSWindowDelegate {
             process.terminationHandler = { _ in continuation.resume() }
             do { try process.run() } catch { continuation.resume() }
         }
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
-        return CGImageSourceCreateImageAtIndex(source, 0, nil)
+        return TextRecognition.image(contentsOf: url)
     }
 
     // MARK: The panel

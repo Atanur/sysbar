@@ -1,6 +1,9 @@
 import CoreGraphics
 import CoreText
+import Foundation
+import ImageIO
 import Testing
+import UniformTypeIdentifiers
 @testable import SysbarCore
 
 struct TextRecognitionTests {
@@ -87,6 +90,23 @@ struct TextRecognitionImageTests {
     @Test func detectsLanguageWhenNoneIsChosen() throws {
         let text = try TextRecognition.recognize(in: image(["Hello world"]), languages: [])
         #expect(text.lowercased().contains("hello"))
+    }
+
+    /// The picture `screencapture` writes is deleted as soon as it has been loaded, and an image that
+    /// decodes lazily then reads as empty.
+    @Test func aPictureStillReadsAfterItsFileIsDeleted() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("sysbar-ocr-test-\(UUID().uuidString).png")
+        let destination = try #require(CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil))
+        CGImageDestinationAddImage(destination, image(["Hello world"]), nil)
+        #expect(CGImageDestinationFinalize(destination))
+        let loaded = try #require(TextRecognition.image(contentsOf: url))
+        try FileManager.default.removeItem(at: url)
+        let text = try TextRecognition.recognize(in: loaded, languages: [])
+        #expect(text.lowercased().contains("hello"))
+    }
+
+    @Test func aMissingPictureGivesNoImage() {
+        #expect(TextRecognition.image(contentsOf: URL(fileURLWithPath: "/nonexistent/sysbar.png")) == nil)
     }
 
     @Test func aBlankImageGivesNoText() throws {

@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import ImageIO
 import Vision
 
 /// Which languages the text reader looks for, and how it reads an image. Everything runs on this
@@ -42,6 +43,15 @@ public enum TextRecognition {
         }
         if let english = supported.first(where: { $0.hasPrefix("en") }) { add(english) }
         return result
+    }
+
+    /// The picture in a file, fully decoded and held in memory, so the file can be deleted at once.
+    /// An image made straight from a file decodes only when it is first drawn or read, and by then a
+    /// deleted file leaves it empty.
+    public static func image(contentsOf url: URL) -> CGImage? {
+        guard let data = try? Data(contentsOf: url),
+              let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        return CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary)
     }
 
     /// Reads the text in `image`, top to bottom, one line per row. `languages` empty lets Vision
