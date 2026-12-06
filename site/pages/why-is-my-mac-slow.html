@@ -1,0 +1,63 @@
+<!--
+title: Find out what is slowing down your Mac — Sysbar
+description: Check CPU, memory, the busiest apps, heat, disk space and network on your Mac to find what slows it down, with Activity Monitor or Sysbar. macOS 14+.
+path: /why-is-my-mac-slow/
+crumb: Why is my Mac slow?
+card: Check CPU, memory, heat, disk and network to find what is slowing your Mac down.
+order: 41
+-->
+  <header class="hero">
+    <p class="eyebrow">How to</p>
+    <h1>Find out what is slowing down your Mac.</h1>
+    <p class="lead">A slow Mac is nearly always one of a few things: an app using the processor, memory running short, heat, a full disk or a busy network. This page shows how to check each one, with Activity Monitor, which comes with the Mac, and with Sysbar, which keeps the answers in the menu bar.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Start with the busiest apps</h2>
+      <p>Open Activity Monitor from Utilities, or click a card in Sysbar's panel to open it on the matching tab. Sort by the CPU column and look at the top rows.</p>
+      <p>Sysbar's panel has a <strong>Top apps</strong> table below the cards, with CPU, memory, GPU, network and estimated energy for each app. Helper processes fold into their app, so a browser appears as one row. CPU is a share of the whole Mac, so the rows never add up to more than the total. It covers your own user's processes.</p>
+    </section>
+
+    <section>
+      <h2>Check the processor</h2>
+      <p>If the CPU readout sits near 100% for minutes, something is working hard. Sysbar shows CPU as a thin level bar and a number in the menu bar, and the bar turns amber, orange and red as load rises. The CPU card has a graph of its last 150 samples, so you can see whether it was a spike or a steady climb. The GPU readout and card work the same way, for graphics work. See the <a href="/system-monitor/">menu bar monitor</a>.</p>
+    </section>
+
+    <section>
+      <h2>Check the memory</h2>
+      <p>The memory readout shows how much is in use, in gigabytes, and the Memory card graphs it. When it stays high, look at the memory column in Top apps to see which app holds it. Activity Monitor's Memory tab also has a memory pressure graph, which is the macOS view of whether memory is running short.</p>
+    </section>
+
+    <section>
+      <h2>Check the heat</h2>
+      <p>A Mac that gets too warm slows itself down. Turn on Temperature and fans in Settings › Extensions and the panel gets a Fans tab. It names what is warming the Mac, and it says <strong>slowing down to cool</strong> when macOS is lowering performance to bring the temperature down. A thermometer joins the menu bar only when the heat is out of the ordinary. See <a href="/macbook-running-hot/">why a MacBook runs hot</a> and <a href="/fan-control/">temperatures and fans</a>.</p>
+    </section>
+
+    <section>
+      <h2>Check the disk and the network</h2>
+      <ul>
+        <li><strong>Disk.</strong> The Disk card draws read and write as two lines either side of a zero line. Its corner shows the room left, amber under 15% and red under 5%. A disk that is nearly full is a common cause of a slow Mac.</li>
+        <li><strong>Network.</strong> The Network card draws download and upload, and its corner shows Wi-Fi or Ethernet. The Top apps table has a network column, so you can see which app is sending or receiving. A VPN can make an app's figure differ from the card.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Then act</h2>
+      <p>Quit the app that is using the most, then watch the readouts settle. If nothing stands out and the Mac is still slow, a restart clears what has built up. Sysbar never stops anything on its own. It shows the cause, and you decide: with the Command Bar on, <a href="/command-bar/">Quit a Process</a> finds a process by name and quits it after a second Return.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Why is my Mac so slow all of a sudden?</summary>
+        <div><p>Usually one app is using the processor or a lot of memory, or the Mac is hot and slowing itself down. Sort Activity Monitor by CPU, or read Sysbar's Top apps table, to find the app, and check the Fans tab for heat.</p></div></details>
+      <details class="q"><summary>How do I see which app is using the most CPU on a Mac?</summary>
+        <div><p>Open Activity Monitor and sort the CPU tab, or open Sysbar's panel and read the Top apps table. Both list the busiest apps first. Sysbar's table also shows memory, GPU, network and estimated energy for each app.</p></div></details>
+      <details class="q"><summary>How can I tell if my Mac is too hot and slowing down?</summary>
+        <div><p>Open the Fans tab in Sysbar's panel. It says slowing down to cool when macOS is lowering performance to bring the temperature down. The tab needs Temperature and fans turned on in Settings › Extensions.</p></div></details>
+      <details class="q"><summary>Does a full disk slow a Mac down?</summary>
+        <div><p>It can. Sysbar's Disk card shows the room left, in amber under 15% and in red under 5%. Free some space when it turns amber.</p></div></details>
+      <details class="q"><summary>Can Sysbar replace Activity Monitor?</summary>
+        <div><p>No, it works beside it. Sysbar keeps the main readings in view and shows the busiest apps, and clicking a card opens Activity Monitor on the matching tab when you want more detail.</p></div></details>
+    </section>
+  </div>

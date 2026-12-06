@@ -1245,3 +1245,247 @@ Sysbar lists what it will do first. The feature is turned off, what it kept on t
 **Can I install extensions other people wrote?**
 
 You can copy an extension's folder into ~/Library/Application Support/Sysbar/Extensions/. A place to publish and install extensions from inside Sysbar is planned, but not available yet.
+
+---
+
+# A free, open-source alternative to iStat Menus — Sysbar
+
+Source: https://sysbar.atanur.dev/istat-menus-alternative/
+
+Alternative
+
+## A free, open-source alternative to iStat Menus.
+
+iStat Menus is a paid menu bar system monitor for the Mac, made by Bjango. If you want a free one whose source you can read, Sysbar is that. It is MIT licensed, has no accounts or analytics, and shows CPU, GPU, memory, power, disk and network in the menu bar or beside the notch.
+
+### What Sysbar is
+
+Sysbar is a native Mac app written in Swift. Its System part is built in and shows the readouts and a panel of graphs. Everything else is an extension that stays off until you turn it on. It is free, with no ads and no in-app purchases, and the code is on GitHub under the MIT license.
+
+This page says what Sysbar does so you can decide for yourself. It makes no comparison of features, because that is for you to check against what you need.
+
+### What you get for free
+- Readouts for CPU, GPU, memory, power, disk and network, as thin level bars and fixed-width numbers. See the menu bar monitor.
+- A panel with a card and a graph for each metric, and a Top apps table with CPU, memory, GPU, network and estimated energy for each app.
+- Temperatures and a heat warning that names the cause, with manual fan control on a Mac that has fans. See temperatures and fans.
+- A home around the notch, or the menu bar if you prefer. See the notch guide.
+- Watching servers: Linux servers and other Macs over SSH, with nothing installed on them. See server monitoring.
+
+### Light, and private
+
+At rest, Sysbar uses under 1% of one CPU core and about 20 MB of memory, and it stops sampling while the Mac or its screens sleep. You can slow or speed the refresh from 0.1 to 5 seconds. It has no accounts and no analytics. Updates install from inside the app, and only when the release is signed by the same developer.
+
+### Who it suits
+- People who want a free monitor, and like being able to read its source.
+- MacBook owners who want the notch to show something useful.
+- People who want one app for the monitor and a few small tools, each one off until chosen. See menu bar and notch utilities.
+- People who write a little JavaScript and would like to add their own commands or readings. See extensions.
+
+### What to check first
+
+Sysbar needs macOS 14 Sonoma or later and a Mac with Apple silicon (M1 or newer). It does not run on Intel Macs. It is not on the Mac App Store, because it reads power data through a system interface the App Store does not allow. If you need a Mac that is older than that, Sysbar is not the right choice.
+
+On current macOS, CPU and memory power can't be read without root, so Sysbar leaves them out rather than guess.
+
+### Questions
+
+**Is there a free alternative to iStat Menus?**
+
+Yes. Sysbar is a free Mac system monitor for the menu bar and the notch, with no accounts, ads or in-app purchases. It needs macOS 14 or later on a Mac with Apple silicon.
+
+**Is there an open-source iStat Menus alternative?**
+
+Yes. Sysbar is open source under the MIT license, and its code is on GitHub. It shows CPU, GPU, memory, power, disk and network, temperatures and the busiest apps.
+
+**What is iStat Menus?**
+
+iStat Menus is a paid menu bar system monitor for the Mac, made by Bjango. Sysbar is a separate, free app that does a similar job for people who want an open-source one.
+
+**How do I install Sysbar?**
+
+Run brew install --cask atanur/sysbar/sysbar, or download the latest release from GitHub, unzip it and drag Sysbar to Applications.
+
+**Does Sysbar slow my Mac down?**
+
+No, it is made to stay out of the way. At rest it uses under 1% of one core and about 20 MB of memory, and it stops sampling while the Mac sleeps.
+
+---
+
+# Find out what is slowing down your Mac — Sysbar
+
+Source: https://sysbar.atanur.dev/why-is-my-mac-slow/
+
+How to
+
+## Find out what is slowing down your Mac.
+
+A slow Mac is nearly always one of a few things: an app using the processor, memory running short, heat, a full disk or a busy network. This page shows how to check each one, with Activity Monitor, which comes with the Mac, and with Sysbar, which keeps the answers in the menu bar.
+
+### Start with the busiest apps
+
+Open Activity Monitor from Utilities, or click a card in Sysbar's panel to open it on the matching tab. Sort by the CPU column and look at the top rows.
+
+Sysbar's panel has a Top apps table below the cards, with CPU, memory, GPU, network and estimated energy for each app. Helper processes fold into their app, so a browser appears as one row. CPU is a share of the whole Mac, so the rows never add up to more than the total. It covers your own user's processes.
+
+### Check the processor
+
+If the CPU readout sits near 100% for minutes, something is working hard. Sysbar shows CPU as a thin level bar and a number in the menu bar, and the bar turns amber, orange and red as load rises. The CPU card has a graph of its last 150 samples, so you can see whether it was a spike or a steady climb. The GPU readout and card work the same way, for graphics work. See the menu bar monitor.
+
+### Check the memory
+
+The memory readout shows how much is in use, in gigabytes, and the Memory card graphs it. When it stays high, look at the memory column in Top apps to see which app holds it. Activity Monitor's Memory tab also has a memory pressure graph, which is the macOS view of whether memory is running short.
+
+### Check the heat
+
+A Mac that gets too warm slows itself down. Turn on Temperature and fans in Settings › Extensions and the panel gets a Fans tab. It names what is warming the Mac, and it says slowing down to cool when macOS is lowering performance to bring the temperature down. A thermometer joins the menu bar only when the heat is out of the ordinary. See why a MacBook runs hot and temperatures and fans.
+
+### Check the disk and the network
+- Disk. The Disk card draws read and write as two lines either side of a zero line. Its corner shows the room left, amber under 15% and red under 5%. A disk that is nearly full is a common cause of a slow Mac.
+- Network. The Network card draws download and upload, and its corner shows Wi-Fi or Ethernet. The Top apps table has a network column, so you can see which app is sending or receiving. A VPN can make an app's figure differ from the card.
+
+### Then act
+
+Quit the app that is using the most, then watch the readouts settle. If nothing stands out and the Mac is still slow, a restart clears what has built up. Sysbar never stops anything on its own. It shows the cause, and you decide: with the Command Bar on, Quit a Process finds a process by name and quits it after a second Return.
+
+### Questions
+
+**Why is my Mac so slow all of a sudden?**
+
+Usually one app is using the processor or a lot of memory, or the Mac is hot and slowing itself down. Sort Activity Monitor by CPU, or read Sysbar's Top apps table, to find the app, and check the Fans tab for heat.
+
+**How do I see which app is using the most CPU on a Mac?**
+
+Open Activity Monitor and sort the CPU tab, or open Sysbar's panel and read the Top apps table. Both list the busiest apps first. Sysbar's table also shows memory, GPU, network and estimated energy for each app.
+
+**How can I tell if my Mac is too hot and slowing down?**
+
+Open the Fans tab in Sysbar's panel. It says slowing down to cool when macOS is lowering performance to bring the temperature down. The tab needs Temperature and fans turned on in Settings › Extensions.
+
+**Does a full disk slow a Mac down?**
+
+It can. Sysbar's Disk card shows the room left, in amber under 15% and in red under 5%. Free some space when it turns amber.
+
+**Can Sysbar replace Activity Monitor?**
+
+No, it works beside it. Sysbar keeps the main readings in view and shows the busiest apps, and clicking a card opens Activity Monitor on the matching tab when you want more detail.
+
+---
+
+# Why is my MacBook hot? Find the app heating it up — Sysbar
+
+Source: https://sysbar.atanur.dev/macbook-running-hot/
+
+How to
+
+## Why is my MacBook hot? Find the app heating it up.
+
+A MacBook gets warm when it works. The question is whether the heat is normal, and what is causing it. Sysbar shows the temperatures, names the cause in plain words, and warns only when the heat is out of the ordinary.
+
+### See the temperatures
+
+Turn on Temperature and fans in Settings › Extensions and the panel gets a Fans tab. A ring gauge shows the warmest part's temperature, and a tile for each part, CPU, GPU, memory and battery, marks the warmest one. A graph follows it over the last minutes. Celsius or Fahrenheit is your choice.
+
+### Find the cause
+
+Beside the gauge, the tab says what is warming the Mac, with the trend in degrees per minute. It tells apart:
+- processor work, and graphics work such as language models, rendering or games;
+- both at once, when the processor and the graphics processor are both busy;
+- a Mac that is warm at rest, when little is running;
+- a Mac that is cooling down after the load dropped.
+
+Once you know which part is working, open the panel's Top apps table. It lists the apps by CPU and GPU, so you can see which one is behind it. See what is slowing down your Mac.
+
+### A warning that waits for a reason
+
+A busy chip in the 80s is not a problem. A thermometer appears in the menu bar only when the heat is out of the ordinary, and around the notch the fans' icon takes the warning's colour. Settings › Extensions › Temperature and fans lets you choose Off, Early, Default or Late. macOS slowing the Mac down, and cooling that can't keep up, count at every setting except Off.
+
+### Check the fans
+
+On a Mac with fans, the fan card shows each fan's speed in rpm, or Stopped when it is not turning. If the tab says cooling at its limit, the fans are working hard and the heat is not going away. Check that the vents are free and the Mac is on a hard surface. You can also set the fans by hand. The fan control guide has the details.
+
+### What usually helps
+- Quit the app that Top apps shows at the top.
+- Keep the vents clear, and use the Mac on a hard surface.
+- Give it time. The tab says cooling down when the load has dropped.
+
+### Questions
+
+**Why is my MacBook so hot?**
+
+Open the Fans tab in Sysbar's panel. It names the cause: processor work, graphics work, both at once, heat left from earlier work, or macOS slowing down to cool. Then check the Top apps table for the app behind it.
+
+**How do I find which app is making my Mac hot?**
+
+Read the Fans tab to see whether the processor or the graphics is the source, then open the Top apps table in the panel. It lists the busiest apps by CPU and GPU.
+
+**What temperature is too hot for a MacBook?**
+
+Sysbar does not use one fixed number. A busy chip in the 80s is not unusual. It warns when the heat is out of the ordinary, or when macOS slows the Mac down or the cooling can't keep up.
+
+**How do I check my MacBook's temperature?**
+
+Turn on Temperature and fans in Settings › Extensions, then open the Fans tab. It shows the CPU, GPU, memory and battery temperatures in Celsius or Fahrenheit.
+
+**Can I make the fans spin faster?**
+
+Yes, on a Mac with fans. Switch the Fans tab from Automatic to Manual and use the slider or the Quiet, Balanced and Full steps. See the fan control guide for how it works.
+
+---
+
+# Free Mac menu bar and notch utilities in one app — Sysbar
+
+Source: https://sysbar.atanur.dev/mac-menu-bar-apps/
+
+Overview
+
+## Free Mac menu bar and notch utilities in one app.
+
+Sysbar is a free, open-source Mac app for the menu bar and the notch. It comes with a system monitor and nothing else turned on. Each other tool is an official extension that stays off until you choose it, so you add only what you will use.
+
+### The system monitor comes first
+
+System is the only part built in. It shows CPU, GPU, memory, power, disk and network, with a panel of graphs and the busiest apps. See the menu bar monitor and the notch guide.
+
+### The official extensions
+
+Turn these on in the first-run welcome or in Settings › Extensions. Each is off until you do.
+- Temperature and fans. Temperatures, a heat warning that names the cause, and manual fan control.
+- Keep awake. Keeps the Mac awake, even with the lid closed, for a set time, while charging or while an app is open.
+- Stash. Named collections of files, text and links, filled by dragging files onto the notch.
+- Clipboard. A searchable history of what you copied, kept on this Mac only.
+- Timers. Focus rounds with breaks, and countdowns, shown as rings beside the notch.
+- Switcher. Hold ⌘ and press Tab for a panel with one icon per window, on every desktop.
+- Command Bar. Press ⌘Space to open apps and files, run actions, do sums and convert units.
+- Arrange. Move and size the front window from the keyboard, and save window layouts.
+- Dictation. Hold fn and Shift and speak, and the words are typed where you are. It runs on the Mac.
+- Meetings. Records a call and writes it down on the Mac, with who said what.
+
+### Why one app
+
+Each of these would otherwise be its own menu bar item. In Sysbar they share the menu bar or the notch: the readings sit in the left ear and an icon for each extension you turned on sits in the right. A feature that is off disappears from Settings and does no work. There are no accounts and no analytics.
+
+### The extension model
+
+Settings › Extensions lists System, Official extensions made and signed by Sysbar, and Community extensions by others. You can turn each one on, off or remove it, and Sysbar lists what an extension uses. You can also write your own in JavaScript, with a manifest and one file and no Apple account. See extensions.
+
+### Questions
+
+**What free utilities does Sysbar add to the Mac menu bar?**
+
+A system monitor, plus official extensions for temperatures and fans, keep awake, Stash, clipboard history, timers, a window switcher, a command bar, window arranging, dictation and meeting transcripts. All are free, and each is off until you turn it on.
+
+**Are all the tools on by default?**
+
+No. Only System is on. Every other feature is an extension that is off until you turn it on in the first-run welcome or in Settings › Extensions.
+
+**Is Sysbar really free?**
+
+Yes. It is open source under the MIT license, with no accounts, ads or in-app purchases.
+
+**Does it work on Macs without a notch?**
+
+Yes. Sysbar can live in the menu bar, and on a display without a notch a small capsule does the notch's job.
+
+**Which Macs and macOS versions does Sysbar support?**
+
+macOS 14 Sonoma or later, on a Mac with Apple silicon (M1 or newer). Intel Macs are not supported.

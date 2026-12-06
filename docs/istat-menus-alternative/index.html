@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A free, open-source alternative to iStat Menus — Sysbar</title>
+<meta name="description" content="Looking for a free iStat Menus alternative? Sysbar is an open-source (MIT) Mac system monitor for the notch and menu bar, with no accounts. macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/istat-menus-alternative/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/istat-menus-alternative/">
+<meta property="og:title" content="A free, open-source alternative to iStat Menus — Sysbar">
+<meta property="og:description" content="Looking for a free iStat Menus alternative? Sysbar is an open-source (MIT) Mac system monitor for the notch and menu bar, with no accounts. macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A free, open-source alternative to iStat Menus — Sysbar">
+<meta name="twitter:description" content="Looking for a free iStat Menus alternative? Sysbar is an open-source (MIT) Mac system monitor for the notch and menu bar, with no accounts. macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/istat-menus-alternative/",
+   "url": "https://sysbar.atanur.dev/istat-menus-alternative/",
+   "name": "A free, open-source alternative to iStat Menus — Sysbar",
+   "description": "Looking for a free iStat Menus alternative? Sysbar is an open-source (MIT) Mac system monitor for the notch and menu bar, with no accounts. macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "iStat Menus alternative",
+     "item": "https://sysbar.atanur.dev/istat-menus-alternative/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is there a free alternative to iStat Menus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Sysbar is a free Mac system monitor for the menu bar and the notch, with no accounts, ads or in-app purchases. It needs macOS 14 or later on a Mac with Apple silicon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there an open-source iStat Menus alternative?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Sysbar is open source under the MIT license, and its code is on GitHub. It shows CPU, GPU, memory, power, disk and network, temperatures and the busiest apps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is iStat Menus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "iStat Menus is a paid menu bar system monitor for the Mac, made by Bjango. Sysbar is a separate, free app that does a similar job for people who want an open-source one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I install Sysbar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Run brew install --cask atanur/sysbar/sysbar, or download the latest release from GitHub, unzip it and drag Sysbar to Applications."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Sysbar slow my Mac down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, it is made to stay out of the way. At rest it uses under 1% of one core and about 20 MB of memory, and it stops sampling while the Mac sleeps."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">iStat Menus alternative</span></nav>
+<header class="hero">
+    <p class="eyebrow">Alternative</p>
+    <h1>A free, open-source alternative to iStat Menus.</h1>
+    <p class="lead">iStat Menus is a paid menu bar system monitor for the Mac, made by Bjango. If you want a free one whose source you can read, Sysbar is that. It is MIT licensed, has no accounts or analytics, and shows CPU, GPU, memory, power, disk and network in the menu bar or beside the notch.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>What Sysbar is</h2>
+      <p>Sysbar is a native Mac app written in Swift. Its System part is built in and shows the readouts and a panel of graphs. Everything else is an extension that stays off until you turn it on. It is free, with no ads and no in-app purchases, and the code is on <a href="https://github.com/Atanur/sysbar">GitHub</a> under the MIT license.</p>
+      <p>This page says what Sysbar does so you can decide for yourself. It makes no comparison of features, because that is for you to check against what you need.</p>
+    </section>
+
+    <section>
+      <h2>What you get for free</h2>
+      <ul>
+        <li><strong>Readouts</strong> for CPU, GPU, memory, power, disk and network, as thin level bars and fixed-width numbers. See the <a href="/system-monitor/">menu bar monitor</a>.</li>
+        <li><strong>A panel</strong> with a card and a graph for each metric, and a Top apps table with CPU, memory, GPU, network and estimated energy for each app.</li>
+        <li><strong>Temperatures</strong> and a heat warning that names the cause, with manual fan control on a Mac that has fans. See <a href="/fan-control/">temperatures and fans</a>.</li>
+        <li><strong>A home around the notch</strong>, or the menu bar if you prefer. See <a href="/notch/">the notch guide</a>.</li>
+        <li><strong>Watching servers</strong>: Linux servers and other Macs over SSH, with nothing installed on them. See <a href="/server-monitoring/">server monitoring</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Light, and private</h2>
+      <p>At rest, Sysbar uses under 1% of one CPU core and about 20 MB of memory, and it stops sampling while the Mac or its screens sleep. You can slow or speed the refresh from 0.1 to 5 seconds. It has no accounts and no analytics. Updates install from inside the app, and only when the release is signed by the same developer.</p>
+    </section>
+
+    <section>
+      <h2>Who it suits</h2>
+      <ul>
+        <li>People who want a free monitor, and like being able to read its source.</li>
+        <li>MacBook owners who want the notch to show something useful.</li>
+        <li>People who want one app for the monitor and a few small tools, each one off until chosen. See <a href="/mac-menu-bar-apps/">menu bar and notch utilities</a>.</li>
+        <li>People who write a little JavaScript and would like to add their own commands or readings. See <a href="/extensions/">extensions</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What to check first</h2>
+      <p>Sysbar needs macOS 14 Sonoma or later and a Mac with Apple silicon (M1 or newer). It does not run on Intel Macs. It is not on the Mac App Store, because it reads power data through a system interface the App Store does not allow. If you need a Mac that is older than that, Sysbar is not the right choice.</p>
+      <p>On current macOS, CPU and memory power can't be read without root, so Sysbar leaves them out rather than guess.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free alternative to iStat Menus?</summary>
+        <div><p>Yes. Sysbar is a free Mac system monitor for the menu bar and the notch, with no accounts, ads or in-app purchases. It needs macOS 14 or later on a Mac with Apple silicon.</p></div></details>
+      <details class="q"><summary>Is there an open-source iStat Menus alternative?</summary>
+        <div><p>Yes. Sysbar is open source under the MIT license, and its code is on GitHub. It shows CPU, GPU, memory, power, disk and network, temperatures and the busiest apps.</p></div></details>
+      <details class="q"><summary>What is iStat Menus?</summary>
+        <div><p>iStat Menus is a paid menu bar system monitor for the Mac, made by Bjango. Sysbar is a separate, free app that does a similar job for people who want an open-source one.</p></div></details>
+      <details class="q"><summary>How do I install Sysbar?</summary>
+        <div><p>Run <code>brew install --cask atanur/sysbar/sysbar</code>, or download the latest release from GitHub, unzip it and drag Sysbar to Applications.</p></div></details>
+      <details class="q"><summary>Does Sysbar slow my Mac down?</summary>
+        <div><p>No, it is made to stay out of the way. At rest it uses under 1% of one core and about 20 MB of memory, and it stops sampling while the Mac sleeps.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/timers/"><b>Timers</b><span>Focus rounds with breaks, and countdowns, shown as rings beside the notch.</span></a></li>
+      <li><a href="/window-switcher/"><b>Switcher</b><span>Hold ⌘ and press Tab for a row of every window, on every desktop, under the notch.</span></a></li>
+      <li><a href="/arrange-windows/"><b>Arrange</b><span>Halves, thirds, quarters and displays: move and size the front window from the keyboard.</span></a></li>
+      <li><a href="/dictation/"><b>Dictation</b><span>Hold fn⇧ and speak: Whisper turns it into text on the Mac and types it where you are.</span></a></li>
+      <li><a href="/meetings/"><b>Meetings</b><span>Record a call in Zoom, Teams or Meet, and get it written down on your Mac, with who said what.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+      <li><a href="/command-bar/"><b>Command Bar</b><span>Press ⌘Space for apps, files, sums, units, currencies and translations, under the notch.</span></a></li>
+      <li><a href="/extensions/"><b>Extensions</b><span>Turn each feature on or off, or write your own extension: a folder with a manifest and a JavaScript file.</span></a></li>
+      <li><a href="/why-is-my-mac-slow/"><b>Why is my Mac slow?</b><span>Check CPU, memory, heat, disk and network to find what is slowing your Mac down.</span></a></li>
+      <li><a href="/macbook-running-hot/"><b>MacBook running hot</b><span>Why a MacBook runs hot, which app is heating it up, and what the fans are doing.</span></a></li>
+      <li><a href="/mac-menu-bar-apps/"><b>Menu bar utilities</b><span>A system monitor plus clipboard, timers, keep awake and more, in one free app. Each is off until you choose it.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

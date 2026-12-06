@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find out what is slowing down your Mac — Sysbar</title>
+<meta name="description" content="Check CPU, memory, the busiest apps, heat, disk space and network on your Mac to find what slows it down, with Activity Monitor or Sysbar. macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/why-is-my-mac-slow/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/why-is-my-mac-slow/">
+<meta property="og:title" content="Find out what is slowing down your Mac — Sysbar">
+<meta property="og:description" content="Check CPU, memory, the busiest apps, heat, disk space and network on your Mac to find what slows it down, with Activity Monitor or Sysbar. macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Find out what is slowing down your Mac — Sysbar">
+<meta name="twitter:description" content="Check CPU, memory, the busiest apps, heat, disk space and network on your Mac to find what slows it down, with Activity Monitor or Sysbar. macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/why-is-my-mac-slow/",
+   "url": "https://sysbar.atanur.dev/why-is-my-mac-slow/",
+   "name": "Find out what is slowing down your Mac — Sysbar",
+   "description": "Check CPU, memory, the busiest apps, heat, disk space and network on your Mac to find what slows it down, with Activity Monitor or Sysbar. macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Why is my Mac slow?",
+     "item": "https://sysbar.atanur.dev/why-is-my-mac-slow/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why is my Mac so slow all of a sudden?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually one app is using the processor or a lot of memory, or the Mac is hot and slowing itself down. Sort Activity Monitor by CPU, or read Sysbar's Top apps table, to find the app, and check the Fans tab for heat."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I see which app is using the most CPU on a Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open Activity Monitor and sort the CPU tab, or open Sysbar's panel and read the Top apps table. Both list the busiest apps first. Sysbar's table also shows memory, GPU, network and estimated energy for each app."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I tell if my Mac is too hot and slowing down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the Fans tab in Sysbar's panel. It says slowing down to cool when macOS is lowering performance to bring the temperature down. The tab needs Temperature and fans turned on in Settings › Extensions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a full disk slow a Mac down?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can. Sysbar's Disk card shows the room left, in amber under 15% and in red under 5%. Free some space when it turns amber."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Sysbar replace Activity Monitor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, it works beside it. Sysbar keeps the main readings in view and shows the busiest apps, and clicking a card opens Activity Monitor on the matching tab when you want more detail."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Why is my Mac slow?</span></nav>
+<header class="hero">
+    <p class="eyebrow">How to</p>
+    <h1>Find out what is slowing down your Mac.</h1>
+    <p class="lead">A slow Mac is nearly always one of a few things: an app using the processor, memory running short, heat, a full disk or a busy network. This page shows how to check each one, with Activity Monitor, which comes with the Mac, and with Sysbar, which keeps the answers in the menu bar.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Start with the busiest apps</h2>
+      <p>Open Activity Monitor from Utilities, or click a card in Sysbar's panel to open it on the matching tab. Sort by the CPU column and look at the top rows.</p>
+      <p>Sysbar's panel has a <strong>Top apps</strong> table below the cards, with CPU, memory, GPU, network and estimated energy for each app. Helper processes fold into their app, so a browser appears as one row. CPU is a share of the whole Mac, so the rows never add up to more than the total. It covers your own user's processes.</p>
+    </section>
+
+    <section>
+      <h2>Check the processor</h2>
+      <p>If the CPU readout sits near 100% for minutes, something is working hard. Sysbar shows CPU as a thin level bar and a number in the menu bar, and the bar turns amber, orange and red as load rises. The CPU card has a graph of its last 150 samples, so you can see whether it was a spike or a steady climb. The GPU readout and card work the same way, for graphics work. See the <a href="/system-monitor/">menu bar monitor</a>.</p>
+    </section>
+
+    <section>
+      <h2>Check the memory</h2>
+      <p>The memory readout shows how much is in use, in gigabytes, and the Memory card graphs it. When it stays high, look at the memory column in Top apps to see which app holds it. Activity Monitor's Memory tab also has a memory pressure graph, which is the macOS view of whether memory is running short.</p>
+    </section>
+
+    <section>
+      <h2>Check the heat</h2>
+      <p>A Mac that gets too warm slows itself down. Turn on Temperature and fans in Settings › Extensions and the panel gets a Fans tab. It names what is warming the Mac, and it says <strong>slowing down to cool</strong> when macOS is lowering performance to bring the temperature down. A thermometer joins the menu bar only when the heat is out of the ordinary. See <a href="/macbook-running-hot/">why a MacBook runs hot</a> and <a href="/fan-control/">temperatures and fans</a>.</p>
+    </section>
+
+    <section>
+      <h2>Check the disk and the network</h2>
+      <ul>
+        <li><strong>Disk.</strong> The Disk card draws read and write as two lines either side of a zero line. Its corner shows the room left, amber under 15% and red under 5%. A disk that is nearly full is a common cause of a slow Mac.</li>
+        <li><strong>Network.</strong> The Network card draws download and upload, and its corner shows Wi-Fi or Ethernet. The Top apps table has a network column, so you can see which app is sending or receiving. A VPN can make an app's figure differ from the card.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Then act</h2>
+      <p>Quit the app that is using the most, then watch the readouts settle. If nothing stands out and the Mac is still slow, a restart clears what has built up. Sysbar never stops anything on its own. It shows the cause, and you decide: with the Command Bar on, <a href="/command-bar/">Quit a Process</a> finds a process by name and quits it after a second Return.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Why is my Mac so slow all of a sudden?</summary>
+        <div><p>Usually one app is using the processor or a lot of memory, or the Mac is hot and slowing itself down. Sort Activity Monitor by CPU, or read Sysbar's Top apps table, to find the app, and check the Fans tab for heat.</p></div></details>
+      <details class="q"><summary>How do I see which app is using the most CPU on a Mac?</summary>
+        <div><p>Open Activity Monitor and sort the CPU tab, or open Sysbar's panel and read the Top apps table. Both list the busiest apps first. Sysbar's table also shows memory, GPU, network and estimated energy for each app.</p></div></details>
+      <details class="q"><summary>How can I tell if my Mac is too hot and slowing down?</summary>
+        <div><p>Open the Fans tab in Sysbar's panel. It says slowing down to cool when macOS is lowering performance to bring the temperature down. The tab needs Temperature and fans turned on in Settings › Extensions.</p></div></details>
+      <details class="q"><summary>Does a full disk slow a Mac down?</summary>
+        <div><p>It can. Sysbar's Disk card shows the room left, in amber under 15% and in red under 5%. Free some space when it turns amber.</p></div></details>
+      <details class="q"><summary>Can Sysbar replace Activity Monitor?</summary>
+        <div><p>No, it works beside it. Sysbar keeps the main readings in view and shows the busiest apps, and clicking a card opens Activity Monitor on the matching tab when you want more detail.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/timers/"><b>Timers</b><span>Focus rounds with breaks, and countdowns, shown as rings beside the notch.</span></a></li>
+      <li><a href="/window-switcher/"><b>Switcher</b><span>Hold ⌘ and press Tab for a row of every window, on every desktop, under the notch.</span></a></li>
+      <li><a href="/arrange-windows/"><b>Arrange</b><span>Halves, thirds, quarters and displays: move and size the front window from the keyboard.</span></a></li>
+      <li><a href="/dictation/"><b>Dictation</b><span>Hold fn⇧ and speak: Whisper turns it into text on the Mac and types it where you are.</span></a></li>
+      <li><a href="/meetings/"><b>Meetings</b><span>Record a call in Zoom, Teams or Meet, and get it written down on your Mac, with who said what.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+      <li><a href="/command-bar/"><b>Command Bar</b><span>Press ⌘Space for apps, files, sums, units, currencies and translations, under the notch.</span></a></li>
+      <li><a href="/extensions/"><b>Extensions</b><span>Turn each feature on or off, or write your own extension: a folder with a manifest and a JavaScript file.</span></a></li>
+      <li><a href="/istat-menus-alternative/"><b>iStat Menus alternative</b><span>A free, open-source system monitor for the Mac menu bar and notch, if you want one without paying.</span></a></li>
+      <li><a href="/macbook-running-hot/"><b>MacBook running hot</b><span>Why a MacBook runs hot, which app is heating it up, and what the fans are doing.</span></a></li>
+      <li><a href="/mac-menu-bar-apps/"><b>Menu bar utilities</b><span>A system monitor plus clipboard, timers, keep awake and more, in one free app. Each is off until you choose it.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

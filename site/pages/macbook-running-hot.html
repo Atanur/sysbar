@@ -1,0 +1,65 @@
+<!--
+title: Why is my MacBook hot? Find the app heating it up — Sysbar
+description: Find out why your MacBook is hot: see CPU, GPU, memory and battery temperatures, get a warning that names the cause, and check the fans. macOS 14+.
+path: /macbook-running-hot/
+crumb: MacBook running hot
+card: Why a MacBook runs hot, which app is heating it up, and what the fans are doing.
+order: 42
+-->
+  <header class="hero">
+    <p class="eyebrow">How to</p>
+    <h1>Why is my MacBook hot? Find the app heating it up.</h1>
+    <p class="lead">A MacBook gets warm when it works. The question is whether the heat is normal, and what is causing it. Sysbar shows the temperatures, names the cause in plain words, and warns only when the heat is out of the ordinary.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>See the temperatures</h2>
+      <p>Turn on Temperature and fans in Settings › Extensions and the panel gets a <strong>Fans</strong> tab. A ring gauge shows the warmest part's temperature, and a tile for each part, <strong>CPU</strong>, <strong>GPU</strong>, <strong>memory</strong> and <strong>battery</strong>, marks the warmest one. A graph follows it over the last minutes. Celsius or Fahrenheit is your choice.</p>
+    </section>
+
+    <section>
+      <h2>Find the cause</h2>
+      <p>Beside the gauge, the tab says what is warming the Mac, with the trend in degrees per minute. It tells apart:</p>
+      <ul>
+        <li>processor work, and graphics work such as language models, rendering or games;</li>
+        <li>both at once, when the processor and the graphics processor are both busy;</li>
+        <li>a Mac that is warm at rest, when little is running;</li>
+        <li>a Mac that is cooling down after the load dropped.</li>
+      </ul>
+      <p>Once you know which part is working, open the panel's <strong>Top apps</strong> table. It lists the apps by CPU and GPU, so you can see which one is behind it. See <a href="/why-is-my-mac-slow/">what is slowing down your Mac</a>.</p>
+    </section>
+
+    <section>
+      <h2>A warning that waits for a reason</h2>
+      <p>A busy chip in the 80s is not a problem. A thermometer appears in the menu bar only when the heat is out of the ordinary, and around the notch the fans' icon takes the warning's colour. Settings › Extensions › Temperature and fans lets you choose Off, Early, Default or Late. macOS slowing the Mac down, and cooling that can't keep up, count at every setting except Off.</p>
+    </section>
+
+    <section>
+      <h2>Check the fans</h2>
+      <p>On a Mac with fans, the fan card shows each fan's speed in rpm, or Stopped when it is not turning. If the tab says <strong>cooling at its limit</strong>, the fans are working hard and the heat is not going away. Check that the vents are free and the Mac is on a hard surface. You can also set the fans by hand. The <a href="/fan-control/">fan control guide</a> has the details.</p>
+    </section>
+
+    <section>
+      <h2>What usually helps</h2>
+      <ul>
+        <li>Quit the app that Top apps shows at the top.</li>
+        <li>Keep the vents clear, and use the Mac on a hard surface.</li>
+        <li>Give it time. The tab says cooling down when the load has dropped.</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Why is my MacBook so hot?</summary>
+        <div><p>Open the Fans tab in Sysbar's panel. It names the cause: processor work, graphics work, both at once, heat left from earlier work, or macOS slowing down to cool. Then check the Top apps table for the app behind it.</p></div></details>
+      <details class="q"><summary>How do I find which app is making my Mac hot?</summary>
+        <div><p>Read the Fans tab to see whether the processor or the graphics is the source, then open the Top apps table in the panel. It lists the busiest apps by CPU and GPU.</p></div></details>
+      <details class="q"><summary>What temperature is too hot for a MacBook?</summary>
+        <div><p>Sysbar does not use one fixed number. A busy chip in the 80s is not unusual. It warns when the heat is out of the ordinary, or when macOS slows the Mac down or the cooling can't keep up.</p></div></details>
+      <details class="q"><summary>How do I check my MacBook's temperature?</summary>
+        <div><p>Turn on Temperature and fans in Settings › Extensions, then open the Fans tab. It shows the CPU, GPU, memory and battery temperatures in Celsius or Fahrenheit.</p></div></details>
+      <details class="q"><summary>Can I make the fans spin faster?</summary>
+        <div><p>Yes, on a Mac with fans. Switch the Fans tab from Automatic to Manual and use the slider or the Quiet, Balanced and Full steps. See the fan control guide for how it works.</p></div></details>
+    </section>
+  </div>

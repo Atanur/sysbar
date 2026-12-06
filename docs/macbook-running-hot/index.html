@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why is my MacBook hot? Find the app heating it up — Sysbar</title>
+<meta name="description" content="Find out why your MacBook is hot: see CPU, GPU, memory and battery temperatures, get a warning that names the cause, and check the fans. macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/macbook-running-hot/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=44e9d4c2d8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/macbook-running-hot/">
+<meta property="og:title" content="Why is my MacBook hot? Find the app heating it up — Sysbar">
+<meta property="og:description" content="Find out why your MacBook is hot: see CPU, GPU, memory and battery temperatures, get a warning that names the cause, and check the fans. macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: see what your Mac is doing. A native system monitor for the notch and the menu bar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why is my MacBook hot? Find the app heating it up — Sysbar">
+<meta name="twitter:description" content="Find out why your MacBook is hot: see CPU, GPU, memory and battery temperatures, get a warning that names the cause, and check the fans. macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/macbook-running-hot/",
+   "url": "https://sysbar.atanur.dev/macbook-running-hot/",
+   "name": "Why is my MacBook hot? Find the app heating it up — Sysbar",
+   "description": "Find out why your MacBook is hot: see CPU, GPU, memory and battery temperatures, get a warning that names the cause, and check the fans. macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "MacBook running hot",
+     "item": "https://sysbar.atanur.dev/macbook-running-hot/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why is my MacBook so hot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the Fans tab in Sysbar's panel. It names the cause: processor work, graphics work, both at once, heat left from earlier work, or macOS slowing down to cool. Then check the Top apps table for the app behind it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I find which app is making my Mac hot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Read the Fans tab to see whether the processor or the graphics is the source, then open the Top apps table in the panel. It lists the busiest apps by CPU and GPU."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What temperature is too hot for a MacBook?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar does not use one fixed number. A busy chip in the 80s is not unusual. It warns when the heat is out of the ordinary, or when macOS slows the Mac down or the cooling can't keep up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I check my MacBook's temperature?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Turn on Temperature and fans in Settings › Extensions, then open the Fans tab. It shows the CPU, GPU, memory and battery temperatures in Celsius or Fahrenheit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I make the fans spin faster?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on a Mac with fans. Switch the Fans tab from Automatic to Manual and use the slider or the Quiet, Balanced and Full steps. See the fan control guide for how it works."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">MacBook running hot</span></nav>
+<header class="hero">
+    <p class="eyebrow">How to</p>
+    <h1>Why is my MacBook hot? Find the app heating it up.</h1>
+    <p class="lead">A MacBook gets warm when it works. The question is whether the heat is normal, and what is causing it. Sysbar shows the temperatures, names the cause in plain words, and warns only when the heat is out of the ordinary.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>See the temperatures</h2>
+      <p>Turn on Temperature and fans in Settings › Extensions and the panel gets a <strong>Fans</strong> tab. A ring gauge shows the warmest part's temperature, and a tile for each part, <strong>CPU</strong>, <strong>GPU</strong>, <strong>memory</strong> and <strong>battery</strong>, marks the warmest one. A graph follows it over the last minutes. Celsius or Fahrenheit is your choice.</p>
+    </section>
+
+    <section>
+      <h2>Find the cause</h2>
+      <p>Beside the gauge, the tab says what is warming the Mac, with the trend in degrees per minute. It tells apart:</p>
+      <ul>
+        <li>processor work, and graphics work such as language models, rendering or games;</li>
+        <li>both at once, when the processor and the graphics processor are both busy;</li>
+        <li>a Mac that is warm at rest, when little is running;</li>
+        <li>a Mac that is cooling down after the load dropped.</li>
+      </ul>
+      <p>Once you know which part is working, open the panel's <strong>Top apps</strong> table. It lists the apps by CPU and GPU, so you can see which one is behind it. See <a href="/why-is-my-mac-slow/">what is slowing down your Mac</a>.</p>
+    </section>
+
+    <section>
+      <h2>A warning that waits for a reason</h2>
+      <p>A busy chip in the 80s is not a problem. A thermometer appears in the menu bar only when the heat is out of the ordinary, and around the notch the fans' icon takes the warning's colour. Settings › Extensions › Temperature and fans lets you choose Off, Early, Default or Late. macOS slowing the Mac down, and cooling that can't keep up, count at every setting except Off.</p>
+    </section>
+
+    <section>
+      <h2>Check the fans</h2>
+      <p>On a Mac with fans, the fan card shows each fan's speed in rpm, or Stopped when it is not turning. If the tab says <strong>cooling at its limit</strong>, the fans are working hard and the heat is not going away. Check that the vents are free and the Mac is on a hard surface. You can also set the fans by hand. The <a href="/fan-control/">fan control guide</a> has the details.</p>
+    </section>
+
+    <section>
+      <h2>What usually helps</h2>
+      <ul>
+        <li>Quit the app that Top apps shows at the top.</li>
+        <li>Keep the vents clear, and use the Mac on a hard surface.</li>
+        <li>Give it time. The tab says cooling down when the load has dropped.</li>
+      </ul>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Why is my MacBook so hot?</summary>
+        <div><p>Open the Fans tab in Sysbar's panel. It names the cause: processor work, graphics work, both at once, heat left from earlier work, or macOS slowing down to cool. Then check the Top apps table for the app behind it.</p></div></details>
+      <details class="q"><summary>How do I find which app is making my Mac hot?</summary>
+        <div><p>Read the Fans tab to see whether the processor or the graphics is the source, then open the Top apps table in the panel. It lists the busiest apps by CPU and GPU.</p></div></details>
+      <details class="q"><summary>What temperature is too hot for a MacBook?</summary>
+        <div><p>Sysbar does not use one fixed number. A busy chip in the 80s is not unusual. It warns when the heat is out of the ordinary, or when macOS slows the Mac down or the cooling can't keep up.</p></div></details>
+      <details class="q"><summary>How do I check my MacBook's temperature?</summary>
+        <div><p>Turn on Temperature and fans in Settings › Extensions, then open the Fans tab. It shows the CPU, GPU, memory and battery temperatures in Celsius or Fahrenheit.</p></div></details>
+      <details class="q"><summary>Can I make the fans spin faster?</summary>
+        <div><p>Yes, on a Mac with fans. Switch the Fans tab from Automatic to Manual and use the slider or the Quiet, Balanced and Full steps. See the fan control guide for how it works.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Readings and icons in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/timers/"><b>Timers</b><span>Focus rounds with breaks, and countdowns, shown as rings beside the notch.</span></a></li>
+      <li><a href="/window-switcher/"><b>Switcher</b><span>Hold ⌘ and press Tab for a row of every window, on every desktop, under the notch.</span></a></li>
+      <li><a href="/arrange-windows/"><b>Arrange</b><span>Halves, thirds, quarters and displays: move and size the front window from the keyboard.</span></a></li>
+      <li><a href="/dictation/"><b>Dictation</b><span>Hold fn⇧ and speak: Whisper turns it into text on the Mac and types it where you are.</span></a></li>
+      <li><a href="/meetings/"><b>Meetings</b><span>Record a call in Zoom, Teams or Meet, and get it written down on your Mac, with who said what.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+      <li><a href="/command-bar/"><b>Command Bar</b><span>Press ⌘Space for apps, files, sums, units, currencies and translations, under the notch.</span></a></li>
+      <li><a href="/extensions/"><b>Extensions</b><span>Turn each feature on or off, or write your own extension: a folder with a manifest and a JavaScript file.</span></a></li>
+      <li><a href="/istat-menus-alternative/"><b>iStat Menus alternative</b><span>A free, open-source system monitor for the Mac menu bar and notch, if you want one without paying.</span></a></li>
+      <li><a href="/why-is-my-mac-slow/"><b>Why is my Mac slow?</b><span>Check CPU, memory, heat, disk and network to find what is slowing your Mac down.</span></a></li>
+      <li><a href="/mac-menu-bar-apps/"><b>Menu bar utilities</b><span>A system monitor plus clipboard, timers, keep awake and more, in one free app. Each is off until you choose it.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">A native system monitor for the Mac notch and menu bar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

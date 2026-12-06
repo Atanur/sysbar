@@ -1,0 +1,67 @@
+<!--
+title: A free, open-source alternative to iStat Menus — Sysbar
+description: Looking for a free iStat Menus alternative? Sysbar is an open-source (MIT) Mac system monitor for the notch and menu bar, with no accounts. macOS 14+.
+path: /istat-menus-alternative/
+crumb: iStat Menus alternative
+card: A free, open-source system monitor for the Mac menu bar and notch, if you want one without paying.
+order: 40
+-->
+  <header class="hero">
+    <p class="eyebrow">Alternative</p>
+    <h1>A free, open-source alternative to iStat Menus.</h1>
+    <p class="lead">iStat Menus is a paid menu bar system monitor for the Mac, made by Bjango. If you want a free one whose source you can read, Sysbar is that. It is MIT licensed, has no accounts or analytics, and shows CPU, GPU, memory, power, disk and network in the menu bar or beside the notch.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>What Sysbar is</h2>
+      <p>Sysbar is a native Mac app written in Swift. Its System part is built in and shows the readouts and a panel of graphs. Everything else is an extension that stays off until you turn it on. It is free, with no ads and no in-app purchases, and the code is on <a href="https://github.com/Atanur/sysbar">GitHub</a> under the MIT license.</p>
+      <p>This page says what Sysbar does so you can decide for yourself. It makes no comparison of features, because that is for you to check against what you need.</p>
+    </section>
+
+    <section>
+      <h2>What you get for free</h2>
+      <ul>
+        <li><strong>Readouts</strong> for CPU, GPU, memory, power, disk and network, as thin level bars and fixed-width numbers. See the <a href="/system-monitor/">menu bar monitor</a>.</li>
+        <li><strong>A panel</strong> with a card and a graph for each metric, and a Top apps table with CPU, memory, GPU, network and estimated energy for each app.</li>
+        <li><strong>Temperatures</strong> and a heat warning that names the cause, with manual fan control on a Mac that has fans. See <a href="/fan-control/">temperatures and fans</a>.</li>
+        <li><strong>A home around the notch</strong>, or the menu bar if you prefer. See <a href="/notch/">the notch guide</a>.</li>
+        <li><strong>Watching servers</strong>: Linux servers and other Macs over SSH, with nothing installed on them. See <a href="/server-monitoring/">server monitoring</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Light, and private</h2>
+      <p>At rest, Sysbar uses under 1% of one CPU core and about 20 MB of memory, and it stops sampling while the Mac or its screens sleep. You can slow or speed the refresh from 0.1 to 5 seconds. It has no accounts and no analytics. Updates install from inside the app, and only when the release is signed by the same developer.</p>
+    </section>
+
+    <section>
+      <h2>Who it suits</h2>
+      <ul>
+        <li>People who want a free monitor, and like being able to read its source.</li>
+        <li>MacBook owners who want the notch to show something useful.</li>
+        <li>People who want one app for the monitor and a few small tools, each one off until chosen. See <a href="/mac-menu-bar-apps/">menu bar and notch utilities</a>.</li>
+        <li>People who write a little JavaScript and would like to add their own commands or readings. See <a href="/extensions/">extensions</a>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What to check first</h2>
+      <p>Sysbar needs macOS 14 Sonoma or later and a Mac with Apple silicon (M1 or newer). It does not run on Intel Macs. It is not on the Mac App Store, because it reads power data through a system interface the App Store does not allow. If you need a Mac that is older than that, Sysbar is not the right choice.</p>
+      <p>On current macOS, CPU and memory power can't be read without root, so Sysbar leaves them out rather than guess.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is there a free alternative to iStat Menus?</summary>
+        <div><p>Yes. Sysbar is a free Mac system monitor for the menu bar and the notch, with no accounts, ads or in-app purchases. It needs macOS 14 or later on a Mac with Apple silicon.</p></div></details>
+      <details class="q"><summary>Is there an open-source iStat Menus alternative?</summary>
+        <div><p>Yes. Sysbar is open source under the MIT license, and its code is on GitHub. It shows CPU, GPU, memory, power, disk and network, temperatures and the busiest apps.</p></div></details>
+      <details class="q"><summary>What is iStat Menus?</summary>
+        <div><p>iStat Menus is a paid menu bar system monitor for the Mac, made by Bjango. Sysbar is a separate, free app that does a similar job for people who want an open-source one.</p></div></details>
+      <details class="q"><summary>How do I install Sysbar?</summary>
+        <div><p>Run <code>brew install --cask atanur/sysbar/sysbar</code>, or download the latest release from GitHub, unzip it and drag Sysbar to Applications.</p></div></details>
+      <details class="q"><summary>Does Sysbar slow my Mac down?</summary>
+        <div><p>No, it is made to stay out of the way. At rest it uses under 1% of one core and about 20 MB of memory, and it stops sampling while the Mac sleeps.</p></div></details>
+    </section>
+  </div>
