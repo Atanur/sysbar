@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac で Claude Code・Codex・Gemini・Copilot の上限を確認 — Sysbar</title>
+<meta name="description" content="Claude Code、Codex、Gemini、Copilot の上限をどれだけ使ったか、いつリセットされるかを、Mac のノッチやメニューバーで確認できます。無料のオープンソース。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/ja/agent-usage/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/agent-usage/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/agent-usage/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/agent-usage/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/agent-usage/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/agent-usage/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/agent-usage/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=db23581e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/ja/agent-usage/">
+<meta property="og:title" content="Mac で Claude Code・Codex・Gemini・Copilot の上限を確認 — Sysbar">
+<meta property="og:description" content="Claude Code、Codex、Gemini、Copilot の上限をどれだけ使ったか、いつリセットされるかを、Mac のノッチやメニューバーで確認できます。無料のオープンソース。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac で Claude Code・Codex・Gemini・Copilot の上限を確認 — Sysbar">
+<meta name="twitter:description" content="Claude Code、Codex、Gemini、Copilot の上限をどれだけ使ったか、いつリセットされるかを、Mac のノッチやメニューバーで確認できます。無料のオープンソース。">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/ja/agent-usage/",
+   "url": "https://sysbar.atanur.dev/ja/agent-usage/",
+   "name": "Mac で Claude Code・Codex・Gemini・Copilot の上限を確認 — Sysbar",
+   "description": "Claude Code、Codex、Gemini、Copilot の上限をどれだけ使ったか、いつリセットされるかを、Mac のノッチやメニューバーで確認できます。無料のオープンソース。",
+   "inLanguage": "ja",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/ja/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "エージェント使用量",
+     "item": "https://sysbar.atanur.dev/ja/agent-usage/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "サインイン情報や API キーを読み取りますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "いいえ。Sysbar はご自身のツールに、そのツール自身のコマンドで尋ねるだけで、サインイン情報を読み取ったり保存したりすることはありません。唯一の例外は、標準でオフの任意のスイッチ（OpenCode Go）です。オンにすると、OpenCode 自身のファイルから OpenCode Go のキーを読み取り、opencode.ai だけに送ります。キーはどこにも保存されず、ログにも残りません。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sysbar はクラウドサービスに何かを送りますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "エージェント使用量自体は、任意の OpenCode Go のキーを opencode.ai に送る場合を除き、どこにも何も送りません。ご自身のツールのコマンドを実行するだけで、それらのツールは、ターミナルで実行したときと同じように、それぞれのサービスに接続します。Claude Code、Gemini、Copilot、OpenCode には数値を尋ね、Codex は Mac 上のファイルから読み取ります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ツールが表示されない、または使用量しか表示されないのはなぜですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "表示されるのは Mac で見つかったツールだけで、見つかっても読み取れるものがないツールは、その理由を表示します。OpenCode は Mac 上に上限を持たないので、使用量をセッション、トークン、コストで表示します。OpenCode Go プランの上限を加えるには、OpenCode Go のスイッチをオンにします。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "CPU とメモリはどのくらい使いますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code の読み取りでは、約 5 秒かかる短時間の claude プロセスを起動し、メモリのピークは約 550 MB です。平均すると、標準の 10 分間隔の更新で CPU の 1 コアの約 0.9%、5 分間隔で約 1.7% にあたります。ほかの読み取りは 1 秒もかかりません。使用量を減らすには、間隔を長くするか、パネルを開いたときだけ読み取ります。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "どのツールに対応していますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code、Gemini（Google の Antigravity CLI、agy）、GitHub Copilot、Codex、OpenCode です。最初の 4 つは上限を表示します。OpenCode は使用量を表示し、スイッチをオンにすれば Go プランの上限も表示します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Codex は動作確認されていますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "実際のインストール環境では、まだです。Sysbar は、~/.codex/sessions にある最新のセッションファイルから Codex の 5 時間と週次の上限を読み取ります。アプリの設定にも同じことが書かれています。数値がおかしく見えるときは、これが理由です。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mac で Copilot のプレミアムリクエストを確認するには？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "エージェント使用量をオンにして、GitHub CLI（gh）でサインインします。Sysbar は今月のプレミアムリクエストを「M 件中 N 件」とリセット日で表示します。GitHub は使用しているアドレスを公開していないため、使えなくなる可能性があり、その場合はカードに読み取れなかったと表示されます。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <nav class="nav" aria-label="メインメニュー">
+    <a class="brand" href="/ja/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/ja/#features">機能</a>
+      <a href="/changelog/">新機能</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/ja/#install">インストール</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="パンくずリスト"><a href="/ja/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">エージェント使用量</span></nav>
+<header class="hero">
+    <p class="eyebrow">エージェント使用量</p>
+    <h1>コーディングエージェントの上限を、どれだけ使ったか。</h1>
+    <p class="lead">エージェント使用量は、Claude Code、Gemini（Antigravity）、GitHub Copilot、Codex の上限と、OpenCode の使用量を、Sysbar のパネルの 1 つのタブと、ノッチの脇のツールごとのアイコンで表示します。上限ごとに、どれだけ使ったかと、いつリセットされるかが分かります。無料のオープンソースで、オンにするまでオフのままです。</p>
+    <figure class="shot">
+      <div class="au-grid" aria-hidden="true">
+        <div class="au-card">
+          <p class="au-name">Claude Code</p>
+          <div class="au-row"><div class="au-line"><span>5時間</span><span>42% · 2h 10m</span></div><div class="au-bar"><i style="--p:42%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>週次</span><span>87% · 3d 4h</span></div><div class="au-bar"><i class="au-warn" style="--p:87%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Codex</p>
+          <div class="au-row"><div class="au-line"><span>5時間</span><span>12% · 4h 30m</span></div><div class="au-bar"><i style="--p:12%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>週次</span><span>96% · 1d 2h</span></div><div class="au-bar"><i class="au-hot" style="--p:96%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Gemini</p>
+          <div class="au-row"><div class="au-line"><span>5時間</span><span>30% · 3h 5m</span></div><div class="au-bar"><i style="--p:30%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>週次</span><span>55% · 5d 1h</span></div><div class="au-bar"><i style="--p:55%"></i></div></div>
+          <span class="au-more">他 2 件</span>
+        </div>
+        <div class="au-card">
+          <p class="au-name">GitHub Copilot</p>
+          <div class="au-row"><div class="au-line"><span>プレミアムリクエスト</span><span>180 / 300</span></div><div class="au-bar"><i style="--p:60%"></i></div></div>
+          <p class="au-plain">毎月 1 日にリセット</p>
+        </div>
+        <div class="au-card">
+          <p class="au-name">OpenCode</p>
+          <p class="au-plain">今日: 6 セッション、1.2M トークン、$2.10</p>
+          <p class="au-plain">7日間: 31 セッション、9.8M トークン、$15.40</p>
+        </div>
+      </div>
+      <figcaption>数値はサンプルです。実際の画面では Mac から読み取ります。</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>表示される内容</h2>
+      <p>エージェント使用量は、初回起動時のウェルカム画面か、「設定 › 機能拡張 › エージェント使用量」でオンにします。Sysbar のパネルには、アイランドでもメニューバーのポップオーバーでも<strong>エージェント使用量</strong>のタブが加わり、アイランドにはツールごとのアイコンが並びます。</p>
+      <p>タブは、ツールごとに 1 枚のカードを並べた、コンパクトな 2 列のグリッドです。上限は 1 つにつき 1 行で、細いバー、パーセンテージ、リセットまでの時間が表示されます。収まりきらない数の上限があるカードには<strong>他 N 件</strong>と表示され、残りはツールチップで確認できます。タブの高さは最大でも約 336 pt です。</p>
+      <p>表示されるのは、Mac で見つかったツールだけです。見つかっても読み取れるものがないツールは、その理由を表示します。</p>
+    </section>
+
+    <section>
+      <h2>ツールごとの仕組み</h2>
+      <p>Sysbar は、ターミナルで自分で尋ねるのと同じ方法で、各ツールに尋ねます。下で説明する任意のキーを除き、サインイン情報を読み取ることはありません。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ツール</th><th>表示される内容</th><th>読み取り方法</th><th>補足</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>5 時間、週次、モデルごとの週次の上限と、プランにある場合は日次や月次の上限。それぞれ、パーセンテージとリセット時刻で表示します。</td><td><code>claude -p "/usage"</code> をバックグラウンドで実行します。セッションは保存されません。</td><td>最も負荷の重い読み取りです。コストは下をご覧ください。</td></tr>
+            <tr><th scope="row">Gemini</th><td>報告されるモデルグループ（Gemini モデル、Claude と GPT のモデル）ごとの、5 時間と週次の上限。</td><td>Google の Antigravity CLI である <code>agy</code> の <code>usage</code> コマンド。古いバージョンは <code>agy -p "/usage"</code> に応答します。</td><td><code>agy</code> を実行すると、自己更新することがあります。</td></tr>
+            <tr><th scope="row">GitHub Copilot</th><td>今月のプレミアムリクエストを「M 件中 N 件」とリセット日で表示。チャットとコード補完が無制限の場合はそれも表示します。</td><td><code>gh api copilot_internal/user</code>。GitHub CLI 自身のサインインを使います。</td><td>GitHub はこのアドレスを公開していないため、使えなくなる可能性があります。その場合、カードに読み取れなかったと表示されます。</td></tr>
+            <tr><th scope="row">Codex</th><td>5 時間と週次の上限。</td><td><code>~/.codex/sessions</code> にある最新のセッションファイルから。</td><td>実際のインストール環境では、まだ確認していません。</td></tr>
+            <tr><th scope="row">OpenCode</th><td>今日、7 日間、30 日間の使用量（セッション、トークン、コスト）。OpenCode は Mac 上に上限を持たないため、上限は表示しません。</td><td><code>opencode stats</code>。OpenCode 自身のコマンドです。</td><td>任意のスイッチで OpenCode Go プランの上限を加えられます。下をご覧ください。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>OpenCode Go の上限</h2>
+      <p>スイッチ<strong>OpenCode Go の上限をアカウントから読み取る</strong>は、標準ではオフです。オンにすると、Sysbar は OpenCode 自身のファイルから OpenCode Go のキーを読み取り、<code>opencode.ai</code> だけに送って、OpenCode Go プランの 5 時間、週次、月次の上限を表示します。キーは毎回読み取り、どこにも保存せず、ログにも残しません。スイッチがオフのときは、OpenCode 自身の統計から、使用量を表示します。</p>
+    </section>
+
+    <section>
+      <h2>アイランドのアイコン</h2>
+      <p>Sysbar をノッチの周りに表示していると、ツールごとに専用のアイコンがアイランドに並びます。アイコンを囲むリングは、そのツールで最も使用率の高い上限に合わせて満ちていき、残りが少なくなるとオレンジ、さらに赤に変わります。</p>
+      <p>アイコンを表示するタイミングは、<strong>「設定 › ノッチ」</strong>で選びます。</p>
+      <ul>
+        <li><strong>常に</strong></li>
+        <li><strong>上限が高いとき、および開いているとき</strong>（50、70、80、90% から選べ、標準は 80%）</li>
+        <li><strong>開いているときのみ</strong></li>
+        <li><strong>表示しない</strong></li>
+      </ul>
+      <p>拡張機能自身のページ（「設定 › 機能拡張 › エージェント使用量」）では、アイコンを表示するツール、表示するツール、数値を<strong>使用済み</strong>にするか<strong>残り</strong>にするか、読み取りの頻度を選べます。</p>
+    </section>
+
+    <section>
+      <h2>読み取りの頻度</h2>
+      <p>標準は 10 分ごとです。5、15、30、60 分ごと、またはパネルを開いたときだけ、も選べます。数値が 2 分より古いときは、パネルを開くと再度読み取ります。Mac やディスプレイがスリープしている間は何も読み取らず、失敗した後は Sysbar が間隔を空けます。ツールは 1 つずつ順に読み取ります。</p>
+    </section>
+
+    <section>
+      <h2>コスト</h2>
+      <p>Claude Code の読み取りでは、短時間だけ動く <code>claude</code> プロセスを起動します。所要時間は約 5 秒、メモリのピークは約 550 MB です。平均すると、標準の 10 分間隔で CPU の 1 コアの約 0.9%、5 分間隔で約 1.7% にあたります。ほかの読み取りは 1 秒もかかりません。負荷が気になる場合は、間隔を長くするか、パネルを開いたときだけ読み取るようにしてください。</p>
+    </section>
+
+    <section>
+      <h2>プライバシーとアクセス</h2>
+      <p>Sysbar は、上の任意の OpenCode Go のキーを除き、サインイン情報を読み取ったり保存したりすることはありません。「設定 › 機能拡張」には、エージェント使用量が使える項目が表示され、そのどれもが任意です。</p>
+      <ul>
+        <li><strong>コマンド</strong>は、ご自身の <code>claude</code>、<code>agy</code>、<code>gh</code>、<code>opencode</code> のコマンドをバックグラウンドで実行して、上限と使用量を読み取ります。</li>
+        <li><strong>ファイル</strong>は、Codex の最新のセッションファイルから上限を読み取り、各ツールのフォルダを探します。</li>
+        <li><strong>保存済みのキー</strong>は、OpenCode Go のスイッチがオンのときだけ使われます。OpenCode 自身のファイルからキーを読み取り、<code>opencode.ai</code> だけに送ります。</li>
+      </ul>
+      <p>Sysbar 自身の通信は変わりません。1 日 1 回のアップデート確認、選んだ音声モデルのダウンロード、設定した SSH セッションです。エージェント使用量をオンにすると、ご自身のツールが、自分で実行したときと同じように、それぞれのサービスに接続します。Sysbar 自身がキーを送るのは OpenCode Go のスイッチをオンにしたときだけで、送り先は <code>opencode.ai</code> だけです。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details class="q"><summary>サインイン情報や API キーを読み取りますか？</summary>
+        <div><p>いいえ。Sysbar はご自身のツールに、そのツール自身のコマンドで尋ねるだけで、サインイン情報を読み取ったり保存したりすることはありません。唯一の例外は、標準でオフの任意のスイッチ（OpenCode Go）です。オンにすると、OpenCode 自身のファイルから OpenCode Go のキーを読み取り、opencode.ai だけに送ります。キーはどこにも保存されず、ログにも残りません。</p></div></details>
+      <details class="q"><summary>Sysbar はクラウドサービスに何かを送りますか？</summary>
+        <div><p>エージェント使用量自体は、任意の OpenCode Go のキーを opencode.ai に送る場合を除き、どこにも何も送りません。ご自身のツールのコマンドを実行するだけで、それらのツールは、ターミナルで実行したときと同じように、それぞれのサービスに接続します。Claude Code、Gemini、Copilot、OpenCode には数値を尋ね、Codex は Mac 上のファイルから読み取ります。</p></div></details>
+      <details class="q"><summary>ツールが表示されない、または使用量しか表示されないのはなぜですか？</summary>
+        <div><p>表示されるのは Mac で見つかったツールだけで、見つかっても読み取れるものがないツールは、その理由を表示します。OpenCode は Mac 上に上限を持たないので、使用量をセッション、トークン、コストで表示します。OpenCode Go プランの上限を加えるには、OpenCode Go のスイッチをオンにします。</p></div></details>
+      <details class="q"><summary>CPU とメモリはどのくらい使いますか？</summary>
+        <div><p>Claude Code の読み取りでは、約 5 秒かかる短時間の <code>claude</code> プロセスを起動し、メモリのピークは約 550 MB です。平均すると、標準の 10 分間隔の更新で CPU の 1 コアの約 0.9%、5 分間隔で約 1.7% にあたります。ほかの読み取りは 1 秒もかかりません。使用量を減らすには、間隔を長くするか、パネルを開いたときだけ読み取ります。</p></div></details>
+      <details class="q"><summary>どのツールに対応していますか？</summary>
+        <div><p>Claude Code、Gemini（Google の Antigravity CLI、<code>agy</code>）、GitHub Copilot、Codex、OpenCode です。最初の 4 つは上限を表示します。OpenCode は使用量を表示し、スイッチをオンにすれば Go プランの上限も表示します。</p></div></details>
+      <details class="q"><summary>Codex は動作確認されていますか？</summary>
+        <div><p>実際のインストール環境では、まだです。Sysbar は、<code>~/.codex/sessions</code> にある最新のセッションファイルから Codex の 5 時間と週次の上限を読み取ります。アプリの設定にも同じことが書かれています。数値がおかしく見えるときは、これが理由です。</p></div></details>
+      <details class="q"><summary>Mac で Copilot のプレミアムリクエストを確認するには？</summary>
+        <div><p>エージェント使用量をオンにして、GitHub CLI（<code>gh</code>）でサインインします。Sysbar は今月のプレミアムリクエストを「M 件中 N 件」とリセット日で表示します。GitHub は使用しているアドレスを公開していないため、使えなくなる可能性があり、その場合はカードに読み取れなかったと表示されます。</p></div></details>
+    </section>
+
+    <p class="note">ツール名はそれぞれの所有者に帰属します。Sysbar はそれらと提携していません。</p>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar を入手</h2>
+    <p>無料のオープンソースで、Apple シリコンを搭載した Mac の macOS 14 以降に対応しています。Homebrew でインストールするか、アプリをダウンロードしてください。</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">macOS 用をダウンロード</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Sysbar についてさらに詳しく</h2>
+    <ul>
+      <li><a href="/ja/"><b>日本語</b><span>Sysbar を日本語で紹介します。毎日使うツールをノッチの周りにまとめた、無料のオープンソースの Mac アプリです。</span></a></li>
+      <li><a href="/ja/system-monitor/"><b>メニューバーのモニタ</b><span>CPU、GPU、メモリ、電力、ディスク、ネットワークをメニューバーに表示。グラフと負荷の高いアプリも確認できます。</span></a></li>
+      <li><a href="/ja/notch/"><b>ノッチの周り</b><span>ツールのアイコンをノッチの両脇に表示。下からパネルが広がります。</span></a></li>
+      <li><a href="/ja/keep-awake/"><b>スリープさせない</b><span>蓋を閉じても、好きな時間だけ Mac をスリープさせません。</span></a></li>
+      <li><a href="/ja/fan-control/"><b>温度とファン</b><span>温度、理由を伝える高温警告、手動のファン制御。</span></a></li>
+      <li><a href="/ja/window-switcher/"><b>スイッチャー</b><span>⌘ を押したまま Tab を押すと、全デスクトップのウインドウがノッチの下に並びます。</span></a></li>
+      <li><a href="/ja/arrange-windows/"><b>整列</b><span>半分、3分の1、4分の1、ディスプレイ間の移動。手前のウインドウをキーボードで動かしてサイズ変更。</span></a></li>
+      <li><a href="/ja/dictation/"><b>音声入力</b><span>fn⇧ を押したまま話すと、Whisper が Mac 上で文字にして、いまの場所に入力します。</span></a></li>
+      <li><a href="/ja/command-bar/"><b>コマンドバー</b><span>⌘Space で、アプリ、ファイル、計算、単位、通貨、翻訳をノッチの下から。</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="サイト">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">毎日使う Mac のツールを、ノッチのまわりにひとつのネイティブアプリで。</p>
+    </div>
+    <nav class="foot-nav" aria-label="フッター">
+      <div>
+        <h2>ガイド（英語）</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>プロジェクト</h2>
+        <ul>
+          <li><a href="/changelog/">リリースノート</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub のソースコード</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">アクセシビリティ</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT ライセンス</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><span aria-current="page" lang="ja">日本語</span><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

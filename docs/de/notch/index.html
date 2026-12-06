@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/notch/">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/page.css?v=0fb38ace43">
+<link rel="stylesheet" href="/assets/page.css?v=db23581e17">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/de/notch/">
@@ -150,6 +150,7 @@
         <li><a href="/de/arrange-windows/">Anordnen</a>: das vorderste Fenster per Tastatur bewegen und in der Größe ändern;</li>
         <li><a href="/de/dictation/">Diktat</a> und <a href="/meetings/">Meetings</a>: Sprache wird von Whisper auf Ihrem Mac in Text verwandelt;</li>
         <li><a href="/clipboard-history/">Verlauf der Zwischenablage</a>, ein <a href="/stash/">Versteck</a> für Dateien und Text und <a href="/timers/">Timer</a>;</li>
+        <li><a href="/de/agent-usage/">Agentennutzung</a>: ein Symbol für jedes Coding-Werkzeug, mit einem Ring, der sich füllt, je mehr von seinem Limit verbraucht ist;</li>
         <li><a href="/de/keep-awake/">Wach halten</a>, <a href="/de/fan-control/">Temperaturen und Lüfter</a> und der <a href="/de/system-monitor/">Systemmonitor</a> selbst.</li>
       </ul>
     </section>
@@ -159,7 +160,7 @@
       <p>Der Streifen am oberen Bildschirmrand ist standardmäßig schwarz und setzt die Notch fort, sodass Notch, Ohren und geöffnetes Panel wie eine einzige Form wirken. In der Standardanordnung gilt:</p>
       <ul>
         <li>das <strong>linke Ohr</strong> zeigt Ihre Werte, darunter die Batterie, wenn sie angezeigt wird;</li>
-        <li>das <strong>rechte Ohr</strong> enthält ein Symbol für jede eingeschaltete Erweiterung, etwa Versteck, Zwischenablage und Timer;</li>
+        <li>das <strong>rechte Ohr</strong> enthält ein Symbol für jede eingeschaltete Erweiterung, etwa Versteck, Zwischenablage, Timer und Agentennutzung;</li>
         <li>solange die Hitze ungewöhnlich ist, erscheint im rechten Ohr zuerst ein <strong>Hitzewarnsymbol</strong>, und solange Wach halten an ist, ein <strong>Wach-halten-Symbol</strong>.</li>
       </ul>
       <p>Der Streifen bewegt sich nie. Die Einträge darin sind Tabs: Die Werte öffnen System, die Symbole den Tab der jeweiligen Erweiterung. Laufende <a href="/timers/">Timer</a> erscheinen als Ringe auf der Insel, und der <a href="/de/window-switcher/">Fensterumschalter</a> lässt sein Panel aus der Notch fallen.</p>
@@ -176,8 +177,8 @@
       <h2>Die Ohren anordnen</h2>
       <p>Einstellungen › Notch zeigt eine maßstabsgetreue Vorschau des oberen Bildschirmrands, geschlossen oder geöffnet, während Sie etwas ändern.</p>
       <ul>
-        <li><strong>Links und rechts der Notch:</strong> Jede Funktion ist aufgelistet: System, Temperatur und Lüfter, Wach halten, Versteck, Zwischenablage, Timer, Diktat, Meetings, Umschalter, Befehlsleiste und Anordnen. Legen Sie jede in eines der Ohren, in der gewünschten Reihenfolge. Ziehen Sie eine Zeile, oder verschieben Sie sie über ihr Menü nach oben, nach unten oder auf die andere Seite.</li>
-        <li><strong>Wann sie erscheint:</strong> Ein Tab kann <em>Immer</em> oder <em>Nur wenn geöffnet</em> erscheinen. Lüfter und Wach halten können außerdem <em>Wenn aktiv und wenn geöffnet</em> erscheinen, ihre Voreinstellung. Diktat und Meetings erscheinen <em>Wenn aktiv</em>, also während der Aufnahme, oder <em>Nie</em>. Umschalter, Befehlsleiste und Anordnen erscheinen <em>Immer</em>, <em>Nur wenn geöffnet</em> oder <em>Nie</em>, ihre Voreinstellung: eine Schaltfläche auf der Insel, die den Umschalter öffnet, die Befehlsleiste öffnet oder ein Menü mit Orten für das vorderste Fenster öffnet.</li>
+        <li><strong>Links und rechts der Notch:</strong> Jede Funktion ist aufgelistet: System, Temperatur und Lüfter, Wach halten, Versteck, Zwischenablage, Timer, Agentennutzung, Diktat, Meetings, Umschalter, Befehlsleiste und Anordnen. Legen Sie jede in eines der Ohren, in der gewünschten Reihenfolge. Ziehen Sie eine Zeile, oder verschieben Sie sie über ihr Menü nach oben, nach unten oder auf die andere Seite.</li>
+        <li><strong>Wann sie erscheint:</strong> Ein Tab kann <em>Immer</em> oder <em>Nur wenn geöffnet</em> erscheinen. Lüfter und Wach halten können außerdem <em>Wenn aktiv und wenn geöffnet</em> erscheinen, ihre Voreinstellung. Diktat und Meetings erscheinen <em>Wenn aktiv</em>, also während der Aufnahme, oder <em>Nie</em>. Umschalter, Befehlsleiste und Anordnen erscheinen <em>Immer</em>, <em>Nur wenn geöffnet</em> oder <em>Nie</em>, ihre Voreinstellung: eine Schaltfläche auf der Insel, die den Umschalter öffnet, die Befehlsleiste öffnet oder ein Menü mit Orten für das vorderste Fenster öffnet. Die Agentennutzung erscheint <em>Immer</em>, <em>Wenn ein Limit hoch ist, und wenn geöffnet</em> (ab 50, 70, 80 oder 90&nbsp;%, standardmäßig 80), <em>Nur wenn geöffnet</em> oder <em>Nie</em>.</li>
         <li><strong>Angezeigte Werte:</strong> von keinem bis vier, so viele, wie neben die Notch passen. Welche Werte und in welcher Reihenfolge, legen Sie auf der Seite „System“ fest, unter Einstellungen › Erweiterungen › System.</li>
         <li><strong>Symbole:</strong> farbig oder einfarbig, und klein, mittel oder groß.</li>
       </ul>
@@ -235,6 +236,7 @@
       <li><a href="/de/arrange-windows/"><b>Anordnen</b><span>Hälften, Drittel, Viertel und Bildschirme: das vorderste Fenster per Tastatur bewegen und in der Größe ändern.</span></a></li>
       <li><a href="/de/dictation/"><b>Diktat</b><span>fn⇧ halten und sprechen: Whisper macht auf dem Mac Text daraus und tippt ihn dort, wo Sie sind.</span></a></li>
       <li><a href="/de/command-bar/"><b>Befehlsleiste</b><span>⌘Leertaste für Apps, Dateien, Rechnungen, Einheiten, Währungen und Übersetzungen, unter der Notch.</span></a></li>
+      <li><a href="/de/agent-usage/"><b>Agentennutzung</b><span>Wie viel vom Limit Ihrer Coding-Agenten verbraucht ist und wann es zurückgesetzt wird, als Tab und als Symbole neben der Notch.</span></a></li>
     </ul>
   </section>
 </main>
@@ -263,6 +265,7 @@
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
           <li><a href="/command-bar/">Command Bar</a></li>
           <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
           <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
           <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
           <li><a href="/macbook-running-hot/">MacBook running hot</a></li>

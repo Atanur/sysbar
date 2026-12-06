@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mac&#x27;te Claude Code, Codex, Gemini ve Copilot limitleri — Sysbar</title>
+<meta name="description" content="Claude Code, Codex, Gemini ve Copilot limitlerinin ne kadarını kullandığınızı ve ne zaman sıfırlandığını Mac&#x27;te çentikte görün. Ücretsiz, açık kaynak.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/tr/agent-usage/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/agent-usage/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/agent-usage/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/agent-usage/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/agent-usage/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/agent-usage/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/agent-usage/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=db23581e17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/tr/agent-usage/">
+<meta property="og:title" content="Mac&#x27;te Claude Code, Codex, Gemini ve Copilot limitleri — Sysbar">
+<meta property="og:description" content="Claude Code, Codex, Gemini ve Copilot limitlerinin ne kadarını kullandığınızı ve ne zaman sıfırlandığını Mac&#x27;te çentikte görün. Ücretsiz, açık kaynak.">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac&#x27;te Claude Code, Codex, Gemini ve Copilot limitleri — Sysbar">
+<meta name="twitter:description" content="Claude Code, Codex, Gemini ve Copilot limitlerinin ne kadarını kullandığınızı ve ne zaman sıfırlandığını Mac&#x27;te çentikte görün. Ücretsiz, açık kaynak.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/tr/agent-usage/",
+   "url": "https://sysbar.atanur.dev/tr/agent-usage/",
+   "name": "Mac'te Claude Code, Codex, Gemini ve Copilot limitleri — Sysbar",
+   "description": "Claude Code, Codex, Gemini ve Copilot limitlerinin ne kadarını kullandığınızı ve ne zaman sıfırlandığını Mac'te çentikte görün. Ücretsiz, açık kaynak.",
+   "inLanguage": "tr",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/tr/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Ajan kullanımı",
+     "item": "https://sysbar.atanur.dev/tr/agent-usage/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Oturum açma bilgilerimi ya da API anahtarlarımı okuyor mu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hayır. Sysbar kendi araçlarınıza onların kendi komutlarıyla sorar ve hiçbir oturum açma bilgisini ne okur ne de saklar. Tek istisna, varsayılan olarak kapalı olan isteğe bağlı OpenCode Go anahtarıdır: OpenCode Go anahtarını OpenCode'un kendi dosyasından okur ve yalnızca opencode.ai'ye gönderir. Anahtar hiçbir yerde saklanmaz ve hiçbir zaman günlüğe yazılmaz."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Sysbar bir bulut hizmetine bir şey gönderiyor mu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ajan kullanımının kendisi, isteğe bağlı OpenCode Go anahtarının opencode.ai'ye gönderilmesi dışında hiçbir yere hiçbir şey göndermez. Araçlarınızın kendi komutlarını çalıştırır; o araçlar da bir terminalde çalıştırdığınızda olduğu gibi kendi hizmetlerine bağlanır. Claude Code, Gemini, Copilot ve OpenCode'a sayıları sorulur, Codex ise Mac'inizdeki bir dosyadan okunur."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Bir araç neden yok ya da neden yalnızca ne kadar kullandığımı gösteriyor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yalnızca Mac'inizde bulunan araçlar görünür; bulunan ama okunacak bir şey vermeyen araç nedenini söyler. OpenCode, Mac'inizde limit tutmadığı için ne kadar kullandığınızı oturum, token ve maliyet olarak gösterir. Bir OpenCode Go planının limitlerini eklemek için OpenCode Go anahtarını açın."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ne kadar CPU ve bellek kullanır?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code okuması, yaklaşık 5 saniye süren ve belleği yaklaşık 550 MB'a kadar çıkan kısa ömürlü bir claude işlemi başlatır. Bu, varsayılan 10 dakikalık yenilemede bir CPU çekirdeğinin ortalama yaklaşık %0,9'una, 5 dakikada yaklaşık %1,7'sine denk gelir. Diğer okumalar bir saniyeden kısa sürer. Daha azını kullanmak için daha uzun bir aralık seçin ya da yalnızca panel açılınca okuyun."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hangi araçları destekliyor?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code, Gemini (Google'ın Antigravity CLI'ı, agy), GitHub Copilot, Codex ve OpenCode. İlk dördü limit gösterir. OpenCode ne kadar kullandığını gösterir; o anahtarı açarsanız Go planının limitlerini de."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Codex denendi mi?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Gerçek bir kurulumda henüz değil. Sysbar, Codex'in 5 saatlik ve haftalık limitlerini ~/.codex/sessions altındaki en yeni oturum dosyasından okur; uygulama da ayarlarında aynısını söyler. Sayılar yanlış görünüyorsa nedeni budur."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Mac'te Copilot premium isteklerimi nasıl görebilirim?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ajan kullanımını açın ve GitHub CLI (gh) ile oturum açın. Sysbar bu ayki premium istekleri \"M içinden N\" ve sıfırlanma tarihiyle gösterir. GitHub kullandığı adresi belgelemez, bu yüzden çalışmayı bırakabilir; kart o zaman okuyamadığını söyler."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+  <nav class="nav" aria-label="Ana menü">
+    <a class="brand" href="/tr/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/tr/#ozellikler">Özellikler</a>
+      <a href="/changelog/">Yenilikler</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/tr/#kurulum">Kur</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Konum"><a href="/tr/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Ajan kullanımı</span></nav>
+<header class="hero">
+    <p class="eyebrow">Ajan kullanımı</p>
+    <h1>Kodlama ajanlarınızın limitlerinin ne kadarı kullanıldı?</h1>
+    <p class="lead">Ajan kullanımı; Claude Code, Gemini (Antigravity), GitHub Copilot ve Codex'in limitlerini ve OpenCode'un ne kadar kullanıldığını Sysbar panelinin tek bir sekmesinde, çentiğin yanında da araç başına bir simgeyle gösterir. Her limitte ne kadarının kullanıldığı ve ne zaman sıfırlanacağı görünür. Ücretsiz ve açık kaynaktır; siz açana kadar kapalı kalır.</p>
+    <figure class="shot">
+      <div class="au-grid" aria-hidden="true">
+        <div class="au-card">
+          <p class="au-name">Claude Code</p>
+          <div class="au-row"><div class="au-line"><span>5 saat</span><span>42% · 2h 10m</span></div><div class="au-bar"><i style="--p:42%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>Haftalık</span><span>87% · 3d 4h</span></div><div class="au-bar"><i class="au-warn" style="--p:87%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Codex</p>
+          <div class="au-row"><div class="au-line"><span>5 saat</span><span>12% · 4h 30m</span></div><div class="au-bar"><i style="--p:12%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>Haftalık</span><span>96% · 1d 2h</span></div><div class="au-bar"><i class="au-hot" style="--p:96%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Gemini</p>
+          <div class="au-row"><div class="au-line"><span>5 saat</span><span>30% · 3h 5m</span></div><div class="au-bar"><i style="--p:30%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>Haftalık</span><span>55% · 5d 1h</span></div><div class="au-bar"><i style="--p:55%"></i></div></div>
+          <span class="au-more">+2 daha</span>
+        </div>
+        <div class="au-card">
+          <p class="au-name">GitHub Copilot</p>
+          <div class="au-row"><div class="au-line"><span>Premium istekler</span><span>300 içinden 180</span></div><div class="au-bar"><i style="--p:60%"></i></div></div>
+          <p class="au-plain">Ayın 1'inde sıfırlanır</p>
+        </div>
+        <div class="au-card">
+          <p class="au-name">OpenCode</p>
+          <p class="au-plain">Bugün: 6 oturum, 1.2M token, $2.10</p>
+          <p class="au-plain">7 gün: 31 oturum, 9.8M token, $15.40</p>
+        </div>
+      </div>
+      <figcaption>Örnek rakamlar. Gerçeği Mac'inizi okur.</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Ne gösterir?</h2>
+      <p>Ajan kullanımını ilk açılıştaki karşılamada ya da Ayarlar › Uzantılar › Ajan kullanımı'ndan açın. Sysbar'ın paneline, adada ve menü çubuğu açılır penceresinde, bir <strong>Ajan kullanımı</strong> sekmesi eklenir; ada da her araç için bir simge alır.</p>
+      <p>Sekme, araç başına bir kart içeren sıkı, iki sütunlu bir ızgaradır. Her limit, ince bir çubuk, yüzde ve sıfırlanmasına kalan süreyle tek satırdır. Sığandan fazla limiti olan bir kartta <strong>+N daha</strong> yazar, kalanı bir ipucu balonunda görünür. Sekme en fazla yaklaşık 336 pt yüksekliğindedir.</p>
+      <p>Yalnızca Mac'inizde bulunan araçlar listelenir. Bulunan ama okunacak bir şey vermeyen araç, nedenini söyler.</p>
+    </section>
+
+    <section>
+      <h2>Araç araç</h2>
+      <p>Sysbar her araca sizin bir terminalde soracağınız gibi sorar. Aşağıda anlatılan, isteğe bağlı tek bir anahtar dışında hiçbir oturum açma bilgisini okumaz.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Araç</th><th>Ne gösterir</th><th>Nasıl okunur</th><th>Bilmekte fayda var</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>5 saatlik, haftalık ve model başına haftalık limitler; planında varsa günlük ya da aylık olanlar da. Her biri yüzde ve sıfırlanma zamanıyla gösterilir.</td><td><code>claude -p "/usage"</code>, arka planda çalıştırılır, oturum kaydedilmez.</td><td>En ağır okuma budur: maliyeti için aşağıya bakın.</td></tr>
+            <tr><th scope="row">Gemini</th><td>Bildirdiği her model grubu için 5 saatlik ve haftalık limitler (Gemini modelleri; Claude ve GPT modelleri).</td><td>Google'ın Antigravity CLI'ı <code>agy</code>'nin <code>usage</code> komutu. Eski sürümler <code>agy -p "/usage"</code> ile yanıt verir.</td><td><code>agy</code>'yi çalıştırmak kendini güncellemesine yol açabilir.</td></tr>
+            <tr><th scope="row">GitHub Copilot</th><td>Bu ayki premium istekler, "M içinden N" ve sıfırlanma tarihiyle; sınırsız olduğunda sohbet ve tamamlamalar.</td><td><code>gh api copilot_internal/user</code>, GitHub CLI'ın kendi oturum açma bilgisiyle.</td><td>GitHub bu adresi belgelemez, bu yüzden çalışmayı bırakabilir. Kart o zaman okuyamadığını söyler.</td></tr>
+            <tr><th scope="row">Codex</th><td>5 saatlik ve haftalık limitler.</td><td><code>~/.codex/sessions</code> altındaki en yeni oturum dosyasından.</td><td>Gerçek bir kurulumda henüz denenmedi.</td></tr>
+            <tr><th scope="row">OpenCode</th><td>Bugün, 7 günde ve 30 günde ne kadar kullandığı: oturum, token ve maliyet. Limit yoktur, çünkü OpenCode Mac'inizde limit tutmaz.</td><td><code>opencode stats</code>, OpenCode'un kendi komutu.</td><td>İsteğe bağlı bir anahtar, bir OpenCode Go planının limitlerini ekleyebilir. Aşağıya bakın.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>OpenCode Go limitleri</h2>
+      <p><strong>OpenCode Go limitlerini hesabından oku</strong> anahtarı varsayılan olarak kapalıdır. Açtığınızda Sysbar, OpenCode Go anahtarını OpenCode'un kendi dosyasından okur ve yalnızca <code>opencode.ai</code>'ye gönderir; amaç, bir OpenCode Go planının 5 saatlik, haftalık ve aylık limitlerini göstermektir. Anahtar her seferinde okunur, hiçbir yerde saklanmaz ve hiçbir zaman günlüğe yazılmaz. Anahtar kapalıyken OpenCode, kendi istatistiklerinden, ne kadar kullandığınızı gösterir.</p>
+    </section>
+
+    <section>
+      <h2>Adadaki simgeler</h2>
+      <p>Sysbar çentiğin çevresindeyken her aracın adada kendi simgesi olur. Simgenin çevresindeki bir halka, aracın en çok kullanılan limitiyle dolar; limit tükendikçe turuncuya, sonra kırmızıya döner.</p>
+      <p>Simgelerin ne zaman görüneceğini <strong>Ayarlar › Çentik</strong> belirler:</p>
+      <ul>
+        <li><strong>Her zaman</strong>;</li>
+        <li><strong>Limit yükseldiğinde ve ada açıkken</strong>, yüzde 50, 70, 80 ya da 90'dan (varsayılan 80);</li>
+        <li><strong>Yalnızca açıkken</strong>;</li>
+        <li><strong>Hiçbir zaman</strong>.</li>
+      </ul>
+      <p>Uzantının kendi sayfasında, Ayarlar › Uzantılar › Ajan kullanımı'nda, hangi araçların simge alacağını, hangi araçların gösterileceğini, sayıların <strong>kullanılanı</strong> mı yoksa <strong>kalanı</strong> mı göstereceğini ve ne sıklıkla okunacağını seçersiniz.</p>
+    </section>
+
+    <section>
+      <h2>Ne sıklıkla okur?</h2>
+      <p>Varsayılan her 10 dakikadır. 5, 15, 30 ya da 60 dakikayı veya yalnızca panel açılınca okumayı da seçebilirsiniz. Sayılar 2 dakikadan eskiyse paneli açmak yeniden okur. Mac ya da ekranları uykudayken hiçbir şey okunmaz, bir hatadan sonra Sysbar bir süre geri çekilir. Araçlar birbiri ardına okunur.</p>
+    </section>
+
+    <section>
+      <h2>Maliyeti nedir?</h2>
+      <p>Claude Code okuması kısa ömürlü bir <code>claude</code> işlemi başlatır. Yaklaşık 5 saniye sürer ve belleği yaklaşık 550 MB'a kadar çıkar. Ortalamada bu, varsayılan 10 dakikada bir CPU çekirdeğinin yaklaşık %0,9'u, 5 dakikada yaklaşık %1,7'sidir. Diğer okumalar bir saniyeden kısa sürer. Fazla geliyorsa daha uzun bir aralık seçin ya da yalnızca panel açılınca okuyun.</p>
+    </section>
+
+    <section>
+      <h2>Gizlilik ve erişim</h2>
+      <p>Sysbar, yukarıdaki isteğe bağlı OpenCode Go anahtarı dışında hiçbir oturum açma bilgisini ne okur ne de saklar. Ayarlar › Uzantılar, Ajan kullanımının neleri kullanabileceğini gösterir ve bunların her biri isteğe bağlıdır:</p>
+      <ul>
+        <li><strong>Komutlar</strong>, limitlerini ve kullanımlarını okumak için kendi <code>claude</code>, <code>agy</code>, <code>gh</code> ve <code>opencode</code> komutlarınızı arka planda çalıştırır;</li>
+        <li><strong>Dosyalar</strong>, limitleri için Codex'in en yeni oturum dosyasını okur ve her aracın klasörünü arar;</li>
+        <li><strong>Kayıtlı anahtarlar</strong> yalnızca OpenCode Go anahtarı açıkken kullanılır: anahtarı OpenCode'un kendi dosyasından okur ve yalnızca <code>opencode.ai</code>'ye gönderir.</li>
+      </ul>
+      <p>Sysbar'ın kendi istekleri değişmedi: günlük güncelleme denetimi, seçtiğiniz konuşma modelleri ve kurduğunuz SSH oturumları. Ajan kullanımı açıkken kendi araçlarınız, siz kendiniz çalıştırdığınızda olduğu gibi, kendi hizmetlerine bağlanır. Sysbar'ın kendisinin bir anahtar göndermesine yalnızca OpenCode Go anahtarı yol açar, o da yalnızca <code>opencode.ai</code>'ye.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Sık sorulanlar</h2>
+      <details class="q"><summary>Oturum açma bilgilerimi ya da API anahtarlarımı okuyor mu?</summary>
+        <div><p>Hayır. Sysbar kendi araçlarınıza onların kendi komutlarıyla sorar ve hiçbir oturum açma bilgisini ne okur ne de saklar. Tek istisna, varsayılan olarak kapalı olan isteğe bağlı OpenCode Go anahtarıdır: OpenCode Go anahtarını OpenCode'un kendi dosyasından okur ve yalnızca opencode.ai'ye gönderir. Anahtar hiçbir yerde saklanmaz ve hiçbir zaman günlüğe yazılmaz.</p></div></details>
+      <details class="q"><summary>Sysbar bir bulut hizmetine bir şey gönderiyor mu?</summary>
+        <div><p>Ajan kullanımının kendisi, isteğe bağlı OpenCode Go anahtarının opencode.ai'ye gönderilmesi dışında hiçbir yere hiçbir şey göndermez. Araçlarınızın kendi komutlarını çalıştırır; o araçlar da bir terminalde çalıştırdığınızda olduğu gibi kendi hizmetlerine bağlanır. Claude Code, Gemini, Copilot ve OpenCode'a sayıları sorulur, Codex ise Mac'inizdeki bir dosyadan okunur.</p></div></details>
+      <details class="q"><summary>Bir araç neden yok ya da neden yalnızca ne kadar kullandığımı gösteriyor?</summary>
+        <div><p>Yalnızca Mac'inizde bulunan araçlar görünür; bulunan ama okunacak bir şey vermeyen araç nedenini söyler. OpenCode, Mac'inizde limit tutmadığı için ne kadar kullandığınızı oturum, token ve maliyet olarak gösterir. Bir OpenCode Go planının limitlerini eklemek için OpenCode Go anahtarını açın.</p></div></details>
+      <details class="q"><summary>Ne kadar CPU ve bellek kullanır?</summary>
+        <div><p>Claude Code okuması, yaklaşık 5 saniye süren ve belleği yaklaşık 550 MB'a kadar çıkan kısa ömürlü bir <code>claude</code> işlemi başlatır. Bu, varsayılan 10 dakikalık yenilemede bir CPU çekirdeğinin ortalama yaklaşık %0,9'una, 5 dakikada yaklaşık %1,7'sine denk gelir. Diğer okumalar bir saniyeden kısa sürer. Daha azını kullanmak için daha uzun bir aralık seçin ya da yalnızca panel açılınca okuyun.</p></div></details>
+      <details class="q"><summary>Hangi araçları destekliyor?</summary>
+        <div><p>Claude Code, Gemini (Google'ın Antigravity CLI'ı, <code>agy</code>), GitHub Copilot, Codex ve OpenCode. İlk dördü limit gösterir. OpenCode ne kadar kullandığını gösterir; o anahtarı açarsanız Go planının limitlerini de.</p></div></details>
+      <details class="q"><summary>Codex denendi mi?</summary>
+        <div><p>Gerçek bir kurulumda henüz değil. Sysbar, Codex'in 5 saatlik ve haftalık limitlerini <code>~/.codex/sessions</code> altındaki en yeni oturum dosyasından okur; uygulama da ayarlarında aynısını söyler. Sayılar yanlış görünüyorsa nedeni budur.</p></div></details>
+      <details class="q"><summary>Mac'te Copilot premium isteklerimi nasıl görebilirim?</summary>
+        <div><p>Ajan kullanımını açın ve GitHub CLI (<code>gh</code>) ile oturum açın. Sysbar bu ayki premium istekleri "M içinden N" ve sıfırlanma tarihiyle gösterir. GitHub kullandığı adresi belgelemez, bu yüzden çalışmayı bırakabilir; kart o zaman okuyamadığını söyler.</p></div></details>
+    </section>
+
+    <p class="note">Araç adları sahiplerine aittir. Sysbar onlarla bağlantılı değildir.</p>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar'ı edinin</h2>
+    <p>Ücretsiz ve açık kaynak; Apple silicon işlemcili Mac'lerde macOS 14 ve sonrası için. Homebrew ile kurun ya da uygulamayı indirin.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">macOS için indir</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Sysbar hakkında daha fazlası</h2>
+    <ul>
+      <li><a href="/tr/"><b>Türkçe</b><span>Sysbar'ı Türkçe tanıyın: günlük araçları çentiğin çevresinde bir araya getiren ücretsiz, açık kaynaklı uygulama.</span></a></li>
+      <li><a href="/tr/system-monitor/"><b>Menü çubuğu izleyicisi</b><span>CPU, GPU, bellek, güç, disk ve ağ menü çubuğunda; grafikler ve en çok kullanan uygulamalarla.</span></a></li>
+      <li><a href="/tr/notch/"><b>Çentiğin çevresinde</b><span>Araçlarınız çentiğin iki yanında; altından büyüyerek açılan bir panel.</span></a></li>
+      <li><a href="/tr/keep-awake/"><b>Uyanık tut</b><span>Mac'i, kapağı kapalıyken bile, istediğiniz süre boyunca uyanık tutun.</span></a></li>
+      <li><a href="/tr/fan-control/"><b>Sıcaklıklar ve fanlar</b><span>Sıcaklıklar, nedenini söyleyen bir ısı uyarısı ve elle fan kontrolü.</span></a></li>
+      <li><a href="/tr/window-switcher/"><b>Değiştirici</b><span>⌘ tuşuna basılı tutup Tab'a basın: çentiğin altında, her masaüstündeki her pencere için bir sıra.</span></a></li>
+      <li><a href="/tr/arrange-windows/"><b>Yerleşim</b><span>Yarım, üçte bir, dörtte bir ve ekranlar: öndeki pencereyi klavyeyle taşıyın ve boyutlandırın.</span></a></li>
+      <li><a href="/tr/dictation/"><b>Dikte</b><span>fn⇧ tuşlarına basılı tutup konuşun: Whisper bunu Mac'te metne çevirir ve bulunduğunuz yere yazar.</span></a></li>
+      <li><a href="/tr/command-bar/"><b>Komut Çubuğu</b><span>⌘Boşluk ile uygulamalar, dosyalar, işlemler, birimler, dövizler ve çeviriler, çentiğin altında.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Mac'te her gün kullandığınız araçlar, çentiğin çevresinde, tek bir yerel uygulamada.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Alt bilgi">
+      <div>
+        <h2>Rehberler (İngilizce)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Proje</h2>
+        <ul>
+          <li><a href="/changelog/">Sürüm notları</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">GitHub'da kaynak kodu</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Erişilebilirlik</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT lisansı</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><span aria-current="page" lang="tr">Türkçe</span><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

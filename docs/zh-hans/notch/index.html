@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/notch/">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/page.css?v=0fb38ace43">
+<link rel="stylesheet" href="/assets/page.css?v=db23581e17">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/zh-hans/notch/">
@@ -150,6 +150,7 @@
         <li><a href="/zh-hans/arrange-windows/">排列</a>：用键盘移动最前面的窗口并调整大小；</li>
         <li><a href="/zh-hans/dictation/">听写</a>和<a href="/meetings/">会议</a>：语音由 Whisper 在你的 Mac 上转成文字；</li>
         <li><a href="/clipboard-history/">剪贴板历史记录</a>、存放文件和文本的<a href="/stash/">暂存箱</a>，以及<a href="/timers/">计时器</a>；</li>
+        <li><a href="/zh-hans/agent-usage/">智能体用量</a>：每个编程工具一个图标，外圈会随它的限额被用掉而逐渐填满；</li>
         <li><a href="/zh-hans/keep-awake/">保持唤醒</a>、<a href="/zh-hans/fan-control/">温度与风扇</a>，以及<a href="/zh-hans/system-monitor/">系统监视器</a>本身。</li>
       </ul>
     </section>
@@ -159,7 +160,7 @@
       <p>屏幕顶端的条带默认是黑色，是刘海的延伸，所以刘海、耳朵和展开的面板看起来像一个整体。在默认布局中：</p>
       <ul>
         <li><strong>左耳</strong>显示你的读数，显示电池时它也在其中；</li>
-        <li><strong>右耳</strong>为你开启的每个扩展放一个图标，比如暂存箱、剪贴板和计时器；</li>
+        <li><strong>右耳</strong>为你开启的每个扩展放一个图标，比如暂存箱、剪贴板、计时器和智能体用量；</li>
         <li>温度异常期间，右耳最前面会出现一个<strong>发热警告图标</strong>；保持唤醒开启期间，则出现一个<strong>保持唤醒图标</strong>。</li>
       </ul>
       <p>条带从不移动。里面的项目就是标签页：读数打开“系统”，图标打开各扩展的标签页。运行中的<a href="/timers/">计时器</a>会在岛上显示为圆环，<a href="/zh-hans/window-switcher/">窗口切换器</a>则从刘海处落下它的面板。</p>
@@ -176,8 +177,8 @@
       <h2>安排耳朵</h2>
       <p>“设置 › 刘海”会随着你的改动，显示屏幕顶端的等比例预览，包括收起和展开两种状态。</p>
       <ul>
-        <li><strong>刘海的左侧和右侧：</strong>列出每一项功能：系统、温度与风扇、保持唤醒、暂存箱、剪贴板、计时器、听写、会议、切换器、命令栏和排列。把每一项放进任意一只耳朵，按你喜欢的顺序排列。可以拖移一行，也可以用它的菜单上移、下移或移到另一侧。</li>
-        <li><strong>何时显示：</strong>标签页可以设为“始终”或“仅在打开时”。风扇和保持唤醒还可以设为“开启时及打开时”，这是它们的默认值。听写和会议可设为“开启时”（即录音期间）或“永不”。切换器、命令栏和排列可设为“始终”“仅在打开时”或“永不”，默认是“永不”：它们是岛上的一个按钮，用来打开切换器、打开命令栏，或为最前面的窗口打开一个位置菜单。</li>
+        <li><strong>刘海的左侧和右侧：</strong>列出每一项功能：系统、温度与风扇、保持唤醒、暂存箱、剪贴板、计时器、智能体用量、听写、会议、切换器、命令栏和排列。把每一项放进任意一只耳朵，按你喜欢的顺序排列。可以拖移一行，也可以用它的菜单上移、下移或移到另一侧。</li>
+        <li><strong>何时显示：</strong>标签页可以设为“始终”或“仅在打开时”。风扇和保持唤醒还可以设为“开启时及打开时”，这是它们的默认值。听写和会议可设为“开启时”（即录音期间）或“永不”。切换器、命令栏和排列可设为“始终”“仅在打开时”或“永不”，默认是“永不”：它们是岛上的一个按钮，用来打开切换器、打开命令栏，或为最前面的窗口打开一个位置菜单。智能体用量可设为“始终”“限额偏高时及打开时”（从 50%、70%、80% 或 90% 起，默认 80%）“仅在打开时”或“永不”。</li>
         <li><strong>显示的读数：</strong>从零个到四个，取决于刘海旁容得下多少。显示哪些读数、什么顺序，在系统页面设置，即“设置 › 扩展 › 系统”。</li>
         <li><strong>图标：</strong>彩色或单色，大小分小、中、大。</li>
       </ul>
@@ -235,6 +236,7 @@
       <li><a href="/zh-hans/arrange-windows/"><b>排列</b><span>二分之一、三分之一、四分之一和显示器：用键盘移动最前面的窗口并调整大小。</span></a></li>
       <li><a href="/zh-hans/dictation/"><b>听写</b><span>按住 fn⇧ 说话：Whisper 在 Mac 上把它转成文字，并输入到你所在的位置。</span></a></li>
       <li><a href="/zh-hans/command-bar/"><b>命令栏</b><span>按 ⌘空格 即可查找应用、文件，做计算、换算单位和货币、翻译，都在刘海下方。</span></a></li>
+      <li><a href="/zh-hans/agent-usage/"><b>智能体用量</b><span>编程智能体的限额用了多少、何时重置，以标签页和刘海旁的图标显示。</span></a></li>
     </ul>
   </section>
 </main>
@@ -263,6 +265,7 @@
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
           <li><a href="/command-bar/">Command Bar</a></li>
           <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
           <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
           <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
           <li><a href="/macbook-running-hot/">MacBook running hot</a></li>

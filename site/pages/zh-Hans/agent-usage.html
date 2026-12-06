@@ -1,0 +1,131 @@
+<!--
+title: 在 Mac 上查看 Claude Code、Codex、Gemini、Copilot 限额 — Sysbar
+description: 在 Mac 的刘海或菜单栏里，查看 Claude Code、Codex、Gemini 和 Copilot 的限额已用多少、何时重置。免费开源。
+path: /zh-hans/agent-usage/
+crumb: 智能体用量
+card: 编程智能体的限额用了多少、何时重置，以标签页和刘海旁的图标显示。
+lang: zh-Hans
+translation-of: /agent-usage/
+order: 33
+-->
+  <header class="hero">
+    <p class="eyebrow">智能体用量</p>
+    <h1>你的编程智能体，限额用了多少。</h1>
+    <p class="lead">智能体用量会在 Sysbar 面板的一个标签页里，以及刘海旁每个工具一个的图标上，显示 Claude Code、Gemini（Antigravity）、GitHub Copilot 和 Codex 的限额，以及 OpenCode 的用量。每项限额都会显示已用多少、何时重置。它免费开源，在你开启之前处于关闭状态。</p>
+    <figure class="shot">
+      <div class="au-grid" aria-hidden="true">
+        <div class="au-card">
+          <p class="au-name">Claude Code</p>
+          <div class="au-row"><div class="au-line"><span>5 小时</span><span>42% · 2h 10m</span></div><div class="au-bar"><i style="--p:42%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>每周</span><span>87% · 3d 4h</span></div><div class="au-bar"><i class="au-warn" style="--p:87%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Codex</p>
+          <div class="au-row"><div class="au-line"><span>5 小时</span><span>12% · 4h 30m</span></div><div class="au-bar"><i style="--p:12%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>每周</span><span>96% · 1d 2h</span></div><div class="au-bar"><i class="au-hot" style="--p:96%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Gemini</p>
+          <div class="au-row"><div class="au-line"><span>5 小时</span><span>30% · 3h 5m</span></div><div class="au-bar"><i style="--p:30%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>每周</span><span>55% · 5d 1h</span></div><div class="au-bar"><i style="--p:55%"></i></div></div>
+          <span class="au-more">另有 2 项</span>
+        </div>
+        <div class="au-card">
+          <p class="au-name">GitHub Copilot</p>
+          <div class="au-row"><div class="au-line"><span>高级请求</span><span>180 / 300</span></div><div class="au-bar"><i style="--p:60%"></i></div></div>
+          <p class="au-plain">每月 1 日重置</p>
+        </div>
+        <div class="au-card">
+          <p class="au-name">OpenCode</p>
+          <p class="au-plain">今天：6 个会话，1.2M 词元，$2.10</p>
+          <p class="au-plain">7 天：31 个会话，9.8M 词元，$15.40</p>
+        </div>
+      </div>
+      <figcaption>示例数字。实际使用时读取的是你的 Mac。</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>它显示什么</h2>
+      <p>可以在首次运行的欢迎界面中开启智能体用量，也可以在“设置 › 扩展 › 智能体用量”中开启。Sysbar 的面板会多出一个<strong>智能体用量</strong>标签页，在岛上和菜单栏弹出窗口里都有，岛上还会为每个工具添加一个图标。</p>
+      <p>这个标签页是紧凑的两列网格，每个工具一张卡片。每项限额占一行，有一条细细的进度条、百分比，以及距离重置的时间。限额多得放不下的卡片会显示<strong>另有 N 项</strong>，其余的在提示框里。标签页最高约 336 pt。</p>
+      <p>只会列出在你的 Mac 上找到的工具。找到了却没有可读内容的工具，会说明原因。</p>
+    </section>
+
+    <section>
+      <h2>逐个工具说明</h2>
+      <p>Sysbar 询问每个工具的方式，和你在终端里自己询问一样。除了下面介绍的一个可选密钥，它从不读取任何登录凭据。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>工具</th><th>显示内容</th><th>读取方式</th><th>需要了解</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>5 小时、每周以及每个模型的每周限额，套餐里有的话还包括每日或每月限额。每项都是百分比加重置时间。</td><td>在后台运行 <code>claude -p "/usage"</code>，不保存会话。</td><td>这是最重的一次读取：开销见下文。</td></tr>
+            <tr><th scope="row">Gemini</th><td>它报告的每个模型组的 5 小时和每周限额（Gemini 模型；Claude 和 GPT 模型）。</td><td>Google 的 Antigravity CLI <code>agy</code> 的 <code>usage</code> 命令。旧版本响应 <code>agy -p "/usage"</code>。</td><td>运行 <code>agy</code> 可能会让它自行更新。</td></tr>
+            <tr><th scope="row">GitHub Copilot</th><td>本月的高级请求，显示为“N / M”并附重置日期；聊天和补全不限量时也会显示。</td><td><code>gh api copilot_internal/user</code>，使用 GitHub CLI 自己的登录。</td><td>GitHub 没有公开这个地址，所以它可能失效。那时卡片会说明读取失败。</td></tr>
+            <tr><th scope="row">Codex</th><td>5 小时和每周限额。</td><td>来自 <code>~/.codex/sessions</code> 下最新的会话文件。</td><td>尚未在真实安装环境中验证。</td></tr>
+            <tr><th scope="row">OpenCode</th><td>它今天、7 天和 30 天的用量：会话、词元和费用。没有限额，因为 OpenCode 不在你的 Mac 上保存限额。</td><td><code>opencode stats</code>，OpenCode 自己的命令。</td><td>一个可选开关可以加入 OpenCode Go 套餐的限额。见下文。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>OpenCode Go 限额</h2>
+      <p>开关<strong>从你的账户读取 OpenCode Go 限额</strong>默认关闭。开启后，Sysbar 会从 OpenCode 自己的文件里读取 OpenCode Go 密钥，并且只把它发送给 <code>opencode.ai</code>，用来显示 OpenCode Go 套餐的 5 小时、每周和每月限额。密钥每次都重新读取，不保存在任何地方，也从不写入日志。不开启这个开关时，OpenCode 会根据它自己的统计，显示你用了多少。</p>
+    </section>
+
+    <section>
+      <h2>岛上的图标</h2>
+      <p>当 Sysbar 放在刘海周围时，每个工具在岛上都有自己的图标。图标外面的圆环会随该工具用得最多的那项限额逐渐填满，快用完时先变橙色，再变红色。</p>
+      <p><strong>“设置 › 刘海”</strong>决定图标何时显示：</p>
+      <ul>
+        <li><strong>始终</strong>；</li>
+        <li><strong>限额偏高时及打开时</strong>，从 50%、70%、80% 或 90% 起（默认 80%）；</li>
+        <li><strong>仅在打开时</strong>；</li>
+        <li><strong>永不</strong>。</li>
+      </ul>
+      <p>在这个扩展自己的页面，也就是“设置 › 扩展 › 智能体用量”中，你可以选择哪些工具显示图标、显示哪些工具、数字显示<strong>已用量</strong>还是<strong>剩余量</strong>，以及多久读取一次。</p>
+    </section>
+
+    <section>
+      <h2>多久读取一次</h2>
+      <p>默认每 10 分钟一次。你也可以选择 5、15、30 或 60 分钟，或者只在打开面板时读取。数字超过 2 分钟没有更新时，打开面板会重新读取。Mac 或其显示器睡眠时不会读取任何内容，出现失败后 Sysbar 会放慢节奏。各个工具依次读取。</p>
+    </section>
+
+    <section>
+      <h2>开销有多大</h2>
+      <p>读取 Claude Code 会启动一个短暂的 <code>claude</code> 进程，约需 5 秒，内存峰值约 550 MB。平均下来，默认 10 分钟间隔时约占单个 CPU 核心的 0.9%，5 分钟间隔时约占 1.7%。其他读取都不到 1 秒。如果觉得太多，可以选择更长的间隔，或者只在打开面板时读取。</p>
+    </section>
+
+    <section>
+      <h2>隐私与访问</h2>
+      <p>除了上面那个可选的 OpenCode Go 密钥，Sysbar 从不读取或保存任何登录凭据。“设置 › 扩展”会显示智能体用量可能用到的内容，其中每一项都是可选的：</p>
+      <ul>
+        <li><strong>命令</strong>会在后台运行你自己的 <code>claude</code>、<code>agy</code>、<code>gh</code> 和 <code>opencode</code> 命令，来读取它们的限额和用量；</li>
+        <li><strong>文件</strong>会读取 Codex 最新的会话文件来获取它的限额，并查找各个工具的文件夹；</li>
+        <li><strong>已保存的密钥</strong>只在开启 OpenCode Go 开关时使用：它从 OpenCode 自己的文件里读取密钥，并且只发送给 <code>opencode.ai</code>。</li>
+      </ul>
+      <p>Sysbar 自身的请求没有变化：每天一次的更新检查、你选择的语音模型，以及你设置的 SSH 会话。开启智能体用量后，你自己的工具会像你亲手运行它们时一样，去连接它们各自的服务。只有 OpenCode Go 开关会让 Sysbar 自己发送密钥，而且只发送给 <code>opencode.ai</code>。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>它会读取我的登录凭据或 API 密钥吗？</summary>
+        <div><p>不会。Sysbar 通过你自己工具的命令去询问它们，从不读取或保存任何登录凭据。唯一的例外是默认关闭的可选 OpenCode Go 开关：它从 OpenCode 自己的文件里读取 OpenCode Go 密钥，并且只发送给 opencode.ai。密钥不保存在任何地方，也从不写入日志。</p></div></details>
+      <details class="q"><summary>Sysbar 会向云服务发送任何内容吗？</summary>
+        <div><p>除了可选的 OpenCode Go 密钥会发送给 opencode.ai，智能体用量本身不会向任何地方发送任何内容。它运行你自己工具的命令，而这些工具会像你在终端里运行它们时一样，去连接它们各自的服务。Claude Code、Gemini、Copilot 和 OpenCode 是通过询问得到数字，Codex 则从你 Mac 上的文件读取。</p></div></details>
+      <details class="q"><summary>为什么缺少某个工具，或者它只显示我用了多少？</summary>
+        <div><p>只有在你的 Mac 上找到的工具才会出现，找到了却没有可读内容的工具会说明原因。OpenCode 以会话、词元和费用显示你用了多少，因为它不在你的 Mac 上保存限额。开启 OpenCode Go 开关，可以加入 OpenCode Go 套餐的限额。</p></div></details>
+      <details class="q"><summary>它占用多少 CPU 和内存？</summary>
+        <div><p>读取 Claude Code 会启动一个短暂的 <code>claude</code> 进程，约需 5 秒，内存峰值约 550 MB。平均下来，默认 10 分钟的刷新间隔约占单个 CPU 核心的 0.9%，5 分钟约占 1.7%。其他读取都不到 1 秒。想占用更少，可以选择更长的间隔，或者只在打开面板时读取。</p></div></details>
+      <details class="q"><summary>它支持哪些工具？</summary>
+        <div><p>Claude Code、Gemini（Google 的 Antigravity CLI，<code>agy</code>）、GitHub Copilot、Codex 和 OpenCode。前四个显示限额。OpenCode 显示它的用量，开启那个开关后还会显示它的 Go 套餐限额。</p></div></details>
+      <details class="q"><summary>Codex 测试过吗？</summary>
+        <div><p>还没有在真实安装环境中测试过。Sysbar 从 <code>~/.codex/sessions</code> 下最新的会话文件读取 Codex 的 5 小时和每周限额，应用在设置里也是这么说明的。如果数字看起来不对，原因就在这里。</p></div></details>
+      <details class="q"><summary>如何在 Mac 上查看 Copilot 的高级请求？</summary>
+        <div><p>开启智能体用量，并用 GitHub CLI（<code>gh</code>）登录。Sysbar 会把本月的高级请求显示为“N / M”并附重置日期。GitHub 没有公开它所用的地址，所以它可能失效，那时卡片会说明读取失败。</p></div></details>
+    </section>
+
+    <p class="note">工具名称归其各自所有者所有。Sysbar 与它们没有任何关联。</p>
+  </div>

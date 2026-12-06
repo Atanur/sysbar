@@ -1,8 +1,8 @@
 # Sysbar
 
-> Sysbar is a free, open-source (MIT) app for macOS 14 Sonoma or later on Macs with Apple silicon that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher (the Command Bar), on-device dictation, meeting transcripts, clipboard history, a Stash for files and text, timers, keep awake, fan control, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures that can also watch Linux servers and other Macs over SSH. Only the system monitor comes on; every other tool is an extension the user turns on.
+> Sysbar is a free, open-source (MIT) app for macOS 14 Sonoma or later on Macs with Apple silicon that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher (the Command Bar), on-device dictation, meeting transcripts, clipboard history, a Stash for files and text, timers, keep awake, fan control, the limits of coding agents such as Claude Code, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures that can also watch Linux servers and other Macs over SSH. Only the system monitor comes on; every other tool is an extension the user turns on.
 
-Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. At rest it uses under 1% of one CPU core and about 20 MB of memory with only System on (each extension you turn on adds its own), and it stops sampling while the Mac or its screens sleep.
+Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. Its own requests are a daily update check (which can be turned off), the speech models the user chooses and the SSH sessions the user sets up; with Agent usage on, the user's own coding tools contact their own services, and only the optional OpenCode Go switch makes Sysbar send a key, to opencode.ai. At rest it uses under 1% of one CPU core and about 20 MB of memory with only System on (each extension you turn on adds its own), and it stops sampling while the Mac or its screens sleep.
 
 ## Install
 
@@ -19,6 +19,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - Menu bar or notch: readouts for CPU, GPU, memory, power, disk and network sit in the menu bar, or in two "ears" beside the notch (a small capsule at the top of displays without a notch). Settings › General chooses where it lives.
 - Panel: one card per metric with a graph, and a table of the busiest apps. Clicking a card opens Activity Monitor or Battery settings.
 - Temperatures and fans: CPU, GPU, memory and battery temperatures, a heat warning that names the cause, and manual fan control.
+- Agent usage: a tab and icons beside the notch that show how much of the limits of Claude Code, Gemini (Google's Antigravity CLI), GitHub Copilot and Codex you have used, with the time until each resets, and what OpenCode used (sessions, tokens and cost). Each tool is asked through its own command (claude, agy, gh, opencode); Codex is read from its newest session file under ~/.codex/sessions and has not yet been checked on a real install. Refreshes every 10 minutes by default (5 to 60, or only when the panel opens). Sysbar never reads or keeps a sign-in; the one exception is an optional, off-by-default switch that sends the OpenCode Go key from OpenCode's own file to opencode.ai alone, to show the limits of a Go plan. Access shown in Settings › Extensions: Commands, Files, Saved keys (all optional). Tool names belong to their owners; Sysbar is not affiliated with them.
 - Keep awake: for a set time, until a time, while charging or while an app is open, also with the lid closed. Optionally moves the mouse when idle.
 - Stash: named collections of files, text and links, filled by dragging files onto the notch or with a shortcut.
 - Clipboard history: text, links, rich text, images and files, searchable, kept on the Mac only; copies marked concealed by password managers are never kept.
@@ -41,6 +42,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - [Clipboard history](https://sysbar.atanur.dev/clipboard-history/)
 - [Stash, a shelf for files, text and links](https://sysbar.atanur.dev/stash/)
 - [Timers, focus rounds and countdowns](https://sysbar.atanur.dev/timers/)
+- [Agent usage, the limits of your coding agents](https://sysbar.atanur.dev/agent-usage/)
 - [Window switcher that shows every window](https://sysbar.atanur.dev/window-switcher/)
 - [Arrange windows from the keyboard](https://sysbar.atanur.dev/arrange-windows/)
 - [Dictation with Whisper, on the Mac](https://sysbar.atanur.dev/dictation/)
@@ -171,13 +173,14 @@ Only the system monitor comes on. Turn on the rest in the first-run welcome or i
 - Arrange: move and size the front window from the keyboard;
 - Dictation and Meetings: speech turned into text by Whisper, on your Mac;
 - Clipboard history, a Stash for files and text, and timers;
+- Agent usage, an icon for each coding tool with a ring that fills as its limit is used up;
 - Keep awake, temperatures and fans, and the system monitor itself.
 
 ### Two ears and a panel
 
 The strip at the top of the screen is black by default and continues the notch, so the notch, the ears and the open panel read as one shape. In the default layout:
 - the left ear shows your readings, with the battery among them when it is shown;
-- the right ear holds an icon for each extension you have turned on, such as Stash, Clipboard and Timers;
+- the right ear holds an icon for each extension you have turned on, such as Stash, Clipboard, Timers and Agent usage;
 - while the heat is out of the ordinary, a heat-warning glyph shows first in the right ear, and while keep awake is on, a keep-awake glyph does.
 
 The strip never moves. The items in it are tabs: the readings open System, the icons open each extension's tab. Running timers show as rings on the island, and the window switcher drops its panel from the notch.
@@ -193,8 +196,8 @@ In Settings › Notch, Open on is hover by default, or click only. Show the isla
 ### Arrange the ears
 
 Settings › Notch shows a true-to-scale preview of the top of your screen, closed or open, as you change things.
-- Left and right of the notch: every feature is listed: System, Temperature and fans, Keep awake, Stash, Clipboard, Timers, Dictation, Meetings, Switcher, Command Bar and Arrange. Put each in either ear, in the order you like. Drag a row, or use its menu to move it up, down or to the other side.
-- When it shows: a tab can show Always or Only when open. Fans and keep awake can also show While on, and when open, which is their default. Dictation and Meetings show While on, while they record, or Never. The Switcher, the Command Bar and Arrange show Always, Only when open or Never, which is their default: a button on the island that opens the switcher, opens the Command Bar, or opens a menu of places for the front window.
+- Left and right of the notch: every feature is listed: System, Temperature and fans, Keep awake, Stash, Clipboard, Timers, Agent usage, Dictation, Meetings, Switcher, Command Bar and Arrange. Put each in either ear, in the order you like. Drag a row, or use its menu to move it up, down or to the other side.
+- When it shows: a tab can show Always or Only when open. Fans and keep awake can also show While on, and when open, which is their default. Dictation and Meetings show While on, while they record, or Never. The Switcher, the Command Bar and Arrange show Always, Only when open or Never, which is their default: a button on the island that opens the switcher, opens the Command Bar, or opens a menu of places for the front window. Agent usage shows Always, When a limit runs high, and when open (from 50, 70, 80 or 90%, 80 by default), Only when open or Never.
 - Readouts shown: from none to four, as many as fit beside the notch. Which readings, and in what order, is set on the System page, in Settings › Extensions › System.
 - Icons: colored or monochrome, and small, medium or large.
 
@@ -1012,10 +1015,11 @@ Sysbar comes with System only. Settings › Extensions lists everything else it 
 
 ### The Extensions page
 
-Open Settings › Extensions and All Extensions lists them in three groups: System, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation and Meetings), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
+Open Settings › Extensions and All Extensions lists them in three groups: System, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings and Agent usage), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
 - Accessibility, Screen Recording, Microphone and System audio, the macOS permissions;
 - Automation, Local network and Helper, the small helper that sets fan speeds and keeps the Mac awake;
-- Clipboard, Files and Internet.
+- Clipboard, Files and Internet;
+- Commands, which runs your own tools' commands, as Agent usage does with claude, agy, gh and opencode, and Saved keys, which reads a key another app saved, only if you turn on the OpenCode Go switch in Agent usage. Both are optional there.
 
 Below All Extensions the sidebar has a System page, then a page for each official extension that is on, then a page for each community extension that is on. Pages of extensions that are off are not listed. Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.
 
@@ -1258,6 +1262,139 @@ You can copy an extension's folder into ~/Library/Application Support/Sysbar/Ext
 
 ---
 
+# Claude Code, Codex, Gemini and Copilot limits on Mac — Sysbar
+
+Source: https://sysbar.atanur.dev/agent-usage/
+
+Agent usage
+
+## How much of your coding agents' limits is used.
+
+Agent usage shows the limits of Claude Code, Gemini (Antigravity), GitHub Copilot and Codex, and what OpenCode used, in one tab of Sysbar's panel and as an icon per tool beside the notch. Each limit shows how much is used and when it resets. It is free and open source, and it is off until you turn it on.
+
+42% · 2h 10m
+
+Weekly87% · 3d 4h
+
+Codex
+
+5-hour12% · 4h 30m
+
+Weekly96% · 1d 2h
+
+Gemini
+
+5-hour30% · 3h 5m
+
+Weekly55% · 5d 1h
+
++2 more
+
+GitHub Copilot
+
+Premium requests180 of 300
+
+Resets on the 1st
+
+OpenCode
+
+Today: 6 sessions, 1.2M tokens, $2.10
+
+7 days: 31 sessions, 9.8M tokens, $15.40
+
+Sample numbers. The real thing reads your Mac.
+
+### What it shows
+
+Turn Agent usage on in the first-run welcome, or in Settings › Extensions › Agent usage. Sysbar's panel gets an Agent usage tab, in the island and in the menu bar popover, and the island gets an icon for each tool.
+
+The tab is a compact two-column grid with one card per tool. Each limit is one line with a thin bar, the percentage and the time until it resets. A card with more limits than fit shows +N more, and the rest are in a tooltip. The tab is about 336 pt tall at most.
+
+Only tools found on your Mac are listed. A tool that is found but has nothing to read says why.
+
+### Tool by tool
+
+Sysbar asks each tool the way you would, in a terminal. It never reads a sign-in, apart from one optional key described below.
+
+ToolWhat it showsHow it is readGood to know
+
+Claude CodeThe 5-hour, weekly and per-model weekly limits, plus daily or monthly where a plan has them. Each is a percentage with its reset time.claude -p "/usage", run in the background with no session saved.This is the heaviest read: see what it costs below.
+
+GeminiThe 5-hour and weekly limits for each model group it reports (Gemini models; Claude and GPT models).The usage command of agy, Google's Antigravity CLI. Older versions answer agy -p "/usage".Running agy can make it update itself.
+
+GitHub CopilotPremium requests this month as "N of M" with the reset date, and chat and completions when they are unlimited.gh api copilot_internal/user, using the GitHub CLI's own sign-in.GitHub does not document that address, so it may stop working. The card then says it couldn't read.
+
+CodexThe 5-hour and weekly limits.From the newest session file under ~/.codex/sessions.Not yet checked on a real install.
+
+OpenCodeWhat it used today, in 7 days and in 30 days: sessions, tokens and cost. No limit, because OpenCode keeps none on your Mac.opencode stats, OpenCode's own command.An optional switch can add the limits of an OpenCode Go plan. See below.
+
+### OpenCode Go limits
+
+The switch Read OpenCode Go limits from your account is off by default. When you turn it on, Sysbar reads the OpenCode Go key from OpenCode's own file and sends it to opencode.ai alone, to show the 5-hour, weekly and monthly limits of an OpenCode Go plan. The key is read each time, kept nowhere and never logged. Without the switch, OpenCode shows what you used, from its own statistics.
+
+### Icons on the island
+
+With Sysbar around the notch, each tool has its own icon on the island. A ring around it fills with the tool's most used limit, and turns orange, then red, as it runs out.
+
+Settings › Notch chooses when the icons show:
+- Always;
+- When a limit runs high, and when open, from 50, 70, 80 or 90% (80% by default);
+- Only when open;
+- Never.
+
+On the extension's own page, under Settings › Extensions › Agent usage, you choose which tools get an icon, which tools show, whether numbers are what is used or what is left, and how often to read.
+
+### How often it reads
+
+The default is every 10 minutes. You can also choose 5, 15, 30 or 60 minutes, or only when the panel opens. Opening the panel reads again when the numbers are older than 2 minutes. Nothing is read while the Mac or its screens sleep, and Sysbar backs off after a failure. The tools are read one after another.
+
+### What it costs
+
+The Claude Code read starts a short-lived claude process. It takes about 5 seconds and peaks at about 550 MB of memory. Averaged out, that is about 0.9% of one CPU core at the 10-minute default, and about 1.7% at 5 minutes. The other reads take under a second. If that is too much, choose a longer interval, or read only when the panel opens.
+
+### Privacy and access
+
+Sysbar never reads or keeps a sign-in, except for the one opt-in OpenCode Go key above. Settings › Extensions shows what Agent usage may use, and each of these is optional:
+- Commands runs your own claude, agy, gh and opencode commands in the background to read their limits and use;
+- Files reads Codex's newest session file for its limits, and looks for each tool's folder;
+- Saved keys is used only with the OpenCode Go switch on: it reads the key from OpenCode's own file and sends it to opencode.ai alone.
+
+Sysbar's own requests are unchanged: the daily update check, the speech models you choose and the SSH sessions you set up. With Agent usage on, your own tools contact their own services, as they do when you run them yourself. Only the OpenCode Go switch makes Sysbar itself send a key, and only to opencode.ai.
+
+### Questions
+
+**Does it read my sign-in or API keys?**
+
+No. Sysbar asks your own tools through their own commands and never reads or keeps a sign-in. The one exception is the optional OpenCode Go switch, off by default, which reads the OpenCode Go key from OpenCode's own file and sends it to opencode.ai alone. The key is kept nowhere and never logged.
+
+**Does Sysbar send anything to a cloud service?**
+
+Agent usage itself sends nothing anywhere, except the optional OpenCode Go key to opencode.ai. It runs your tools' own commands, and those tools contact their own services, as they do when you run them in a terminal. Claude Code, Gemini, Copilot and OpenCode are asked for their numbers, and Codex is read from a file on your Mac.
+
+**Why is a tool missing, or why does it show only what I used?**
+
+Only tools found on your Mac appear, and a tool that is found but has nothing to read says why. OpenCode shows what you used, as sessions, tokens and cost, because it keeps no limit on your Mac. Turn on the OpenCode Go switch to add the limits of an OpenCode Go plan.
+
+**How much CPU and memory does it use?**
+
+The Claude Code read starts a short-lived claude process that takes about 5 seconds and peaks at about 550 MB of memory. That averages about 0.9% of one CPU core at the default 10-minute refresh, and about 1.7% at 5 minutes. The other reads take under a second. Choose a longer interval, or read only when the panel opens, to use less.
+
+**Which tools does it support?**
+
+Claude Code, Gemini (Google's Antigravity CLI, agy), GitHub Copilot, Codex and OpenCode. The first four show limits. OpenCode shows what it used, and its Go plan limits too if you turn on that switch.
+
+**Is Codex tested?**
+
+Not yet on a real install. Sysbar reads Codex's 5-hour and weekly limits from its newest session file under ~/.codex/sessions, and the app says the same in its settings. If the numbers look wrong, that is why.
+
+**How can I check my Copilot premium requests on a Mac?**
+
+Turn on Agent usage and sign in with the GitHub CLI (gh). Sysbar shows premium requests this month as "N of M" with the reset date. GitHub does not document the address it uses, so it may stop working, and then the card says it couldn't read.
+
+Tool names belong to their owners. Sysbar is not affiliated with them.
+
+---
+
 # A free, open-source alternative to iStat Menus — Sysbar
 
 Source: https://sysbar.atanur.dev/istat-menus-alternative/
@@ -1464,6 +1601,7 @@ Turn these on in the first-run welcome or in Settings › Extensions. Each is of
 - Stash. Named collections of files, text and links, filled by dragging files onto the notch.
 - Clipboard. A searchable history of what you copied, kept on this Mac only.
 - Timers. Focus rounds with breaks, and countdowns, shown as rings beside the notch.
+- Agent usage. How much of the limits of Claude Code, Gemini, Copilot and Codex you have used, and what OpenCode used, as a tab and as icons beside the notch.
 - Switcher. Hold ⌘ and press Tab for a panel with one icon per window, on every desktop.
 - Command Bar. Press ⌘Space to open apps and files, run actions, do sums and convert units.
 - Arrange. Move and size the front window from the keyboard, and save window layouts.
@@ -1472,7 +1610,7 @@ Turn these on in the first-run welcome or in Settings › Extensions. Each is of
 
 ### Why one app
 
-Each of these would otherwise be its own menu bar item. In Sysbar they share the menu bar or the notch: the readings sit in the left ear and an icon for each extension you turned on sits in the right. A feature that is off disappears from Settings and does no work. There are no accounts and no analytics.
+Each of these would otherwise be its own menu bar item. In Sysbar they share the menu bar or the notch: the readings sit in the left ear and an icon for each extension you turned on sits in the right. A feature that is off disappears from Settings and does no work. There are no accounts and no analytics. Sysbar reads no sign-in of yours, apart from one optional key, for OpenCode Go's limits, that you must turn on yourself.
 
 ### The extension model
 
@@ -1482,7 +1620,7 @@ Settings › Extensions lists System, Official extensions made and signed by Sys
 
 **What free utilities does Sysbar add to the Mac menu bar?**
 
-A system monitor, plus official extensions for temperatures and fans, keep awake, Stash, clipboard history, timers, a window switcher, a command bar, window arranging, dictation and meeting transcripts. All are free, and each is off until you turn it on.
+A system monitor, plus official extensions for temperatures and fans, keep awake, Stash, clipboard history, timers, a window switcher, a command bar, window arranging, dictation, meeting transcripts and the limits of your coding agents. All are free, and each is off until you turn it on.
 
 **Are all the tools on by default?**
 

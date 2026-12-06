@@ -3,6 +3,12 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.15.0 — 2026-12-06
+
+- **Agent usage**: a new extension, off until you turn it on, shows how much of your coding tools' limits you have used, by kind of limit: 5 hours, weekly, per-model weekly, monthly. Claude Code, Gemini (Google's Antigravity CLI) and GitHub Copilot are asked through their own commands, so Sysbar never reads their sign-ins; Codex is read from its session files (not yet checked on a real install); for OpenCode it shows what you used, from its own statistics.
+- Its tab is a compact grid with a card per tool, each limit on one line with a bar and the time until it resets, and each tool gets its own icon on the island with a ring that fills as its limit does. You choose how often the limits are read (every 5 minutes to every hour, or only when the panel opens), which tools show, used or left, and, in Settings › Notch, when the icons show: always, only when a limit runs high, only when the island is open, or never.
+- Optional and off by default: OpenCode Go's 5-hour, weekly and monthly limits, read with the Go key from OpenCode's own file and sent only to opencode.ai. Settings › Extensions lists what Agent usage may do as Commands (it runs your tools' own commands) and Saved keys.
+
 ## 0.14.1 — 2026-12-06
 
 - System has a page of its own at the top of Extensions, with everything about the readouts in one place: which ones and in what order, their look, the panel's cards and apps table, and how often they refresh. The Readouts, Menu Bar and Panel pages are gone; your choices are kept.

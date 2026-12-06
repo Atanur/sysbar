@@ -17,7 +17,7 @@ order: 0
   <div class="body">
     <section id="features">
       <h2>Recursos</h2>
-      <p>O Sysbar é um conjunto de ferramentas de uso diário ao redor do notch: alternador de janelas, organização de janelas, Barra de Comandos, ditado, reuniões, histórico da área de transferência, timers, manter ativo e um monitor de sistema. Só o Sistema, o monitor, vem com o app; todo o resto são extensões que você ativa por conta própria.</p>
+      <p>O Sysbar é um conjunto de ferramentas de uso diário ao redor do notch: alternador de janelas, organização de janelas, Barra de Comandos, ditado, reuniões, histórico da área de transferência, timers, uso de agentes, manter ativo e um monitor de sistema. Só o Sistema, o monitor, vem com o app; todo o resto são extensões que você ativa por conta própria.</p>
 
       <h3>Na barra de menus ou ao redor do notch</h3>
       <p>O Sysbar começa na barra de menus. Se você escolher Notch em Ajustes › Geral › Local, ele passa a ficar ao redor do notch: as leituras ficam dos dois lados, com um ícone para cada ferramenta. Deixe o ponteiro parado sobre um item e um painel se abre por baixo, formando com o notch uma única forma preta. Em telas sem notch, como uma tela externa, uma pequena cápsula de vidro no meio da barra de menus faz o mesmo papel. Apps em tela cheia não são incomodados: o Sysbar fica oculto até o ponteiro chegar ao topo da tela. Em Ajustes você escolhe, para cada função, de que lado do notch ela fica, em que ordem e quando aparece; Ventoinhas e Manter ativo são abas próprias ao lado de Sistema.</p>
@@ -28,7 +28,7 @@ order: 0
       <p>A cor só aparece quando significa algo. Os cartões são pretos, brancos e cinza; conforme a carga sobe, o gráfico passa a âmbar, laranja e vermelho; a carga que entra na bateria é verde.</p>
 
       <h3>Ferramentas do dia a dia</h3>
-      <p>Todas as ferramentas são opcionais; você as ativa e desativa uma a uma em Ajustes › Extensões. Temperatura e ventoinhas, Manter ativo, Esconderijo, Histórico da área de transferência, Timers, Alternador, Organizar, Ditado e Reuniões começam desativados.</p>
+      <p>Todas as ferramentas são opcionais; você as ativa e desativa uma a uma em Ajustes › Extensões. Temperatura e ventoinhas, Manter ativo, Esconderijo, Histórico da área de transferência, Timers, Uso de agentes, Alternador, Organizar, Ditado e Reuniões começam desativados.</p>
       <ul>
         <li><strong>Esconderijo.</strong> Reúna arquivos, textos e links em esconderijos com os nomes que você escolher (por exemplo Trabalho ou Escola). Você arrasta os arquivos até o notch, solta em um esconderijo e depois arrasta de volta para fora. Os arquivos não são copiados: o Sysbar lembra onde estão por meio de um marcador, então eles são encontrados mesmo que você os mova ou renomeie no Finder. O esconderijo Principal sempre existe.</li>
         <li><strong>Histórico da área de transferência.</strong> O que você copia (texto, links, texto formatado, imagens e arquivos) é guardado, do mais recente para o mais antigo. Dá para buscar e filtrar por tipo. Um atalho que você escolhe abre um painel ao lado do ponteiro: digite para buscar, escolha o tipo com as teclas ⌘1 a ⌘5 e pressione Return para copiar de volta. O que os gerenciadores de senhas marcam como oculto nunca é guardado.</li>
@@ -51,7 +51,7 @@ order: 0
 
     <section id="privacy">
       <h2>Privado e leve</h2>
-      <p>Sem contas e sem analytics. Além das sessões SSH que você mesmo configura, a única requisição do Sysbar é uma verificação diária de nova versão no GitHub, que você pode desativar. Nada sobre o seu Mac é enviado. Os esconderijos e o histórico da área de transferência ficam neste Mac, em pastas que só a sua conta pode ler.</p>
+      <p>Sem contas e sem analytics. Além das sessões SSH que você mesmo configura, as requisições do próprio Sysbar são uma verificação diária de nova versão no GitHub, que você pode desativar. Com Uso de agentes ativado, as suas próprias ferramentas de programação se conectam aos serviços delas, e só o interruptor opcional do OpenCode Go faz o Sysbar enviar uma chave, para opencode.ai. Nada sobre o seu Mac é enviado. Os esconderijos e o histórico da área de transferência ficam neste Mac, em pastas que só a sua conta pode ler.</p>
       <p>Enquanto espera na barra de menus ou ao lado do notch, ele usa menos de 1% de um núcleo da CPU e cerca de 20 MB de memória; depois que o painel é aberto uma vez, a memória se estabiliza em torno de 35 MB. Ele não faz amostragem enquanto o Mac ou as telas estão em repouso.</p>
       <p>O Sysbar é assinado com um Developer ID e notarizado pela Apple. As atualizações só são instaladas se forem assinadas pelo mesmo desenvolvedor.</p>
     </section>
@@ -80,7 +80,7 @@ order: 0
       <details class="q"><summary>Funciona em Macs com processador Intel?</summary>
         <div><p>Não. O Sysbar exige macOS 14 Sonoma ou posterior em um Mac com Apple silicon (M1 ou mais recente).</p></div></details>
       <details class="q"><summary>O Sysbar envia dados?</summary>
-        <div><p>Não. Sem contas e sem analytics. Além das sessões SSH que você mesmo configura, a única requisição é uma verificação diária de nova versão no GitHub, que você pode desativar. Nada sobre o seu Mac é enviado.</p></div></details>
+        <div><p>Não. Sem contas e sem analytics. Além das sessões SSH que você mesmo configura, as requisições do próprio Sysbar são uma verificação diária de nova versão no GitHub, que você pode desativar. Com Uso de agentes ativado, as suas próprias ferramentas de programação se conectam aos serviços delas, e só o interruptor opcional do OpenCode Go faz o Sysbar enviar uma chave, para opencode.ai. Nada sobre o seu Mac é enviado.</p></div></details>
       <details class="q"><summary>Ele consegue monitorar meus servidores?</summary>
         <div><p>Sim. Adicione um servidor Linux ou outro Mac por SSH; o Sysbar usa suas próprias chaves ou o ssh-agent. Você vê CPU, memória, carga, rede, disco e GPU NVIDIA. Nada é instalado no servidor.</p></div></details>
       <details class="q"><summary>Por que o Sysbar não está na Mac App Store?</summary>

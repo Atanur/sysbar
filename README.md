@@ -16,7 +16,7 @@
   <a href="https://sysbar.atanur.dev"><b>sysbar.atanur.dev</b></a> · <a href="CHANGELOG.md">What's new</a>
 </p>
 
-Sysbar brings the tools you reach for every day into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space Command Bar, on-device dictation and meeting notes, clipboard history and Stash, timers, keep awake, fan control and a system monitor. Turn on only what you need, or write your own extension in JavaScript. Native, free and open source.
+Sysbar brings the tools you reach for every day into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space Command Bar, on-device dictation and meeting notes, clipboard history and Stash, timers, keep awake, fan control, the limits of your coding agents and a system monitor. Turn on only what you need, or write your own extension in JavaScript. Native, free and open source.
 
 <p align="center">
   <img src="docs/assets/shots/panel.png" width="600" alt="Sysbar's panel opened from the MacBook notch: cards for CPU, GPU, memory, power, disk and network, each with a graph, and the busiest apps">
@@ -35,7 +35,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 - **Glanceable.** Thin level bars and fixed-width numbers, so the menu bar never jumps.
 - **Light.** Under 1% of one core and about 20 MB of memory at rest, with only System on; each extension you turn on adds its own. It stops sampling while the Mac sleeps.
 - **Honest.** It shows what can be measured, and labels estimates as estimates.
-- **Private.** No accounts, no analytics. The only requests it makes are a daily update check, which you can turn off, and the speech models you choose to download. Dictation runs on your Mac.
+- **Private.** No accounts, no analytics. The only requests it makes are a daily update check, which you can turn off, the speech models you choose to download and the SSH sessions you set up. With Agent usage on, your own coding tools contact their own services, and only the optional OpenCode Go switch makes Sysbar send a key, to opencode.ai. Dictation runs on your Mac.
 
 ## What it does
 
@@ -50,6 +50,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | **[Clipboard history](https://sysbar.atanur.dev/clipboard-history/)** | Search what you copied: text, links, images and files. Stays on your Mac. |
 | **[Stash](https://sysbar.atanur.dev/stash/)** | Drop files and text on the notch to keep them in named stashes until you need them. |
 | **[Timers](https://sysbar.atanur.dev/timers/)** | Focus rounds with short and long breaks, and countdowns, as rings beside the notch. |
+| **[Agent usage](https://sysbar.atanur.dev/agent-usage/)** | See how much of the limits of Claude Code, Gemini (Antigravity), Copilot and Codex you have used, and what OpenCode used, as a tab and as icons beside the notch. Sysbar reads no sign-in. |
 | **[Keep awake](https://sysbar.atanur.dev/keep-awake/)** | A Keep awake tab keeps a laptop running with the lid closed, for a set time, while charging, or while an app is open. |
 | **[System monitor](https://sysbar.atanur.dev/system-monitor/)** | CPU, GPU, memory, power, disk and network in the menu bar, with a graph per metric and the busiest apps. |
 | **[Temperature and fans](https://sysbar.atanur.dev/fan-control/)** | A Fans tab shows what is warming the Mac, each part's temperature, a graph and every fan's pace. Get a warning only when the heat is unusual, and set fan speeds by hand. |

@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://sysbar.atanur.dev/changelog/">
 <link rel="icon" href="/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
-<link rel="stylesheet" href="/assets/page.css?v=0fb38ace43">
+<link rel="stylesheet" href="/assets/page.css?v=db23581e17">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/changelog/">
@@ -89,6 +89,7 @@
     <p class="lead">Every release of Sysbar, newest first, in plain words. The app offers each one as it comes out, and installs it only when it is signed by the same developer.</p>
   </header>
   <div class="rel">
+    <article id="v0.15.0"><h2>0.15.0 <time datetime="2026-12-06">Dec 6, 2026</time></h2><ul><li><b>Agent usage</b>: a new extension, off until you turn it on, shows how much of your coding tools&#x27; limits you have used, by kind of limit: 5 hours, weekly, per-model weekly, monthly. Claude Code, Gemini (Google&#x27;s Antigravity CLI) and GitHub Copilot are asked through their own commands, so Sysbar never reads their sign-ins; Codex is read from its session files (not yet checked on a real install); for OpenCode it shows what you used, from its own statistics.</li><li>Its tab is a compact grid with a card per tool, each limit on one line with a bar and the time until it resets, and each tool gets its own icon on the island with a ring that fills as its limit does. You choose how often the limits are read (every 5 minutes to every hour, or only when the panel opens), which tools show, used or left, and, in Settings › Notch, when the icons show: always, only when a limit runs high, only when the island is open, or never.</li><li>Optional and off by default: OpenCode Go&#x27;s 5-hour, weekly and monthly limits, read with the Go key from OpenCode&#x27;s own file and sent only to opencode.ai. Settings › Extensions lists what Agent usage may do as Commands (it runs your tools&#x27; own commands) and Saved keys.</li></ul></article>
     <article id="v0.14.1"><h2>0.14.1 <time datetime="2026-12-06">Dec 6, 2026</time></h2><ul><li>System has a page of its own at the top of Extensions, with everything about the readouts in one place: which ones and in what order, their look, the panel&#x27;s cards and apps table, and how often they refresh. The Readouts, Menu Bar and Panel pages are gone; your choices are kept.</li><li>Notch moves under About in the Settings sidebar.</li></ul></article>
     <article id="v0.14.0"><h2>0.14.0 <time datetime="2026-12-06">Dec 6, 2026</time></h2><ul><li>Sysbar now comes with System only; every other feature is an extension you choose. After this update, settings are set back once and the welcome opens to pick them again: your stashes, clipboard history, recorded calls, speech models and devices stay.</li><li>The welcome shows every extension, with what each may access, and a last step that sets the shortcuts of the ones you chose and asks for the permissions they need: Accessibility, Screen Recording, the microphone and system audio.</li><li>Settings › Extensions is in three groups: System, Official and Community. Turning Clipboard off no longer deletes its history; removing it does, to the Trash.</li><li>The Command Bar opens with ⌘Space. It takes the shortcut from Spotlight while it is on and gives it back when it is turned off, another shortcut is chosen, or Sysbar quits.</li><li>In the Command Bar&#x27;s actions, a quick key that already opens another app says which.</li><li>The island&#x27;s panel no longer stays too short for the page after switching from a shorter tab, which cut off the bottom of Stash.</li><li>Fixed a crash when settings were reset.</li></ul></article>
     <article id="v0.13.1"><h2>0.13.1 <time datetime="2026-12-05">Dec 5, 2026</time></h2><ul><li>Each added extension chooses on its own page in Settings when it shows beside the notch: always, while it shows something and when the island is open, only when open, or never. The Extensions item in Settings › Notch now only says where they sit.</li><li>The tabs of the menu bar&#x27;s panel are icons only, with their names as tooltips, so every tab fits.</li></ul></article>
@@ -173,6 +174,7 @@
           <li><a href="/server-monitoring/">Servers over SSH</a></li>
           <li><a href="/command-bar/">Command Bar</a></li>
           <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
           <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
           <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
           <li><a href="/macbook-running-hot/">MacBook running hot</a></li>

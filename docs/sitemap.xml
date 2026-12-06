@@ -61,6 +61,10 @@
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
+    <loc>https://sysbar.atanur.dev/agent-usage/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
     <loc>https://sysbar.atanur.dev/istat-menus-alternative/</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
@@ -254,6 +258,22 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/zh-hans/command-bar/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://sysbar.atanur.dev/de/agent-usage/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://sysbar.atanur.dev/ja/agent-usage/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://sysbar.atanur.dev/tr/agent-usage/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://sysbar.atanur.dev/zh-hans/agent-usage/</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

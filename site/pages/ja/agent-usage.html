@@ -1,0 +1,131 @@
+<!--
+title: Mac で Claude Code・Codex・Gemini・Copilot の上限を確認 — Sysbar
+description: Claude Code、Codex、Gemini、Copilot の上限をどれだけ使ったか、いつリセットされるかを、Mac のノッチやメニューバーで確認できます。無料のオープンソース。
+path: /ja/agent-usage/
+crumb: エージェント使用量
+card: コーディングエージェントの上限をどれだけ使ったかと、リセットの時刻を、タブとノッチ脇のアイコンで表示します。
+lang: ja
+translation-of: /agent-usage/
+order: 33
+-->
+  <header class="hero">
+    <p class="eyebrow">エージェント使用量</p>
+    <h1>コーディングエージェントの上限を、どれだけ使ったか。</h1>
+    <p class="lead">エージェント使用量は、Claude Code、Gemini（Antigravity）、GitHub Copilot、Codex の上限と、OpenCode の使用量を、Sysbar のパネルの 1 つのタブと、ノッチの脇のツールごとのアイコンで表示します。上限ごとに、どれだけ使ったかと、いつリセットされるかが分かります。無料のオープンソースで、オンにするまでオフのままです。</p>
+    <figure class="shot">
+      <div class="au-grid" aria-hidden="true">
+        <div class="au-card">
+          <p class="au-name">Claude Code</p>
+          <div class="au-row"><div class="au-line"><span>5時間</span><span>42% · 2h 10m</span></div><div class="au-bar"><i style="--p:42%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>週次</span><span>87% · 3d 4h</span></div><div class="au-bar"><i class="au-warn" style="--p:87%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Codex</p>
+          <div class="au-row"><div class="au-line"><span>5時間</span><span>12% · 4h 30m</span></div><div class="au-bar"><i style="--p:12%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>週次</span><span>96% · 1d 2h</span></div><div class="au-bar"><i class="au-hot" style="--p:96%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Gemini</p>
+          <div class="au-row"><div class="au-line"><span>5時間</span><span>30% · 3h 5m</span></div><div class="au-bar"><i style="--p:30%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>週次</span><span>55% · 5d 1h</span></div><div class="au-bar"><i style="--p:55%"></i></div></div>
+          <span class="au-more">他 2 件</span>
+        </div>
+        <div class="au-card">
+          <p class="au-name">GitHub Copilot</p>
+          <div class="au-row"><div class="au-line"><span>プレミアムリクエスト</span><span>180 / 300</span></div><div class="au-bar"><i style="--p:60%"></i></div></div>
+          <p class="au-plain">毎月 1 日にリセット</p>
+        </div>
+        <div class="au-card">
+          <p class="au-name">OpenCode</p>
+          <p class="au-plain">今日: 6 セッション、1.2M トークン、$2.10</p>
+          <p class="au-plain">7日間: 31 セッション、9.8M トークン、$15.40</p>
+        </div>
+      </div>
+      <figcaption>数値はサンプルです。実際の画面では Mac から読み取ります。</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>表示される内容</h2>
+      <p>エージェント使用量は、初回起動時のウェルカム画面か、「設定 › 機能拡張 › エージェント使用量」でオンにします。Sysbar のパネルには、アイランドでもメニューバーのポップオーバーでも<strong>エージェント使用量</strong>のタブが加わり、アイランドにはツールごとのアイコンが並びます。</p>
+      <p>タブは、ツールごとに 1 枚のカードを並べた、コンパクトな 2 列のグリッドです。上限は 1 つにつき 1 行で、細いバー、パーセンテージ、リセットまでの時間が表示されます。収まりきらない数の上限があるカードには<strong>他 N 件</strong>と表示され、残りはツールチップで確認できます。タブの高さは最大でも約 336 pt です。</p>
+      <p>表示されるのは、Mac で見つかったツールだけです。見つかっても読み取れるものがないツールは、その理由を表示します。</p>
+    </section>
+
+    <section>
+      <h2>ツールごとの仕組み</h2>
+      <p>Sysbar は、ターミナルで自分で尋ねるのと同じ方法で、各ツールに尋ねます。下で説明する任意のキーを除き、サインイン情報を読み取ることはありません。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ツール</th><th>表示される内容</th><th>読み取り方法</th><th>補足</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>5 時間、週次、モデルごとの週次の上限と、プランにある場合は日次や月次の上限。それぞれ、パーセンテージとリセット時刻で表示します。</td><td><code>claude -p "/usage"</code> をバックグラウンドで実行します。セッションは保存されません。</td><td>最も負荷の重い読み取りです。コストは下をご覧ください。</td></tr>
+            <tr><th scope="row">Gemini</th><td>報告されるモデルグループ（Gemini モデル、Claude と GPT のモデル）ごとの、5 時間と週次の上限。</td><td>Google の Antigravity CLI である <code>agy</code> の <code>usage</code> コマンド。古いバージョンは <code>agy -p "/usage"</code> に応答します。</td><td><code>agy</code> を実行すると、自己更新することがあります。</td></tr>
+            <tr><th scope="row">GitHub Copilot</th><td>今月のプレミアムリクエストを「M 件中 N 件」とリセット日で表示。チャットとコード補完が無制限の場合はそれも表示します。</td><td><code>gh api copilot_internal/user</code>。GitHub CLI 自身のサインインを使います。</td><td>GitHub はこのアドレスを公開していないため、使えなくなる可能性があります。その場合、カードに読み取れなかったと表示されます。</td></tr>
+            <tr><th scope="row">Codex</th><td>5 時間と週次の上限。</td><td><code>~/.codex/sessions</code> にある最新のセッションファイルから。</td><td>実際のインストール環境では、まだ確認していません。</td></tr>
+            <tr><th scope="row">OpenCode</th><td>今日、7 日間、30 日間の使用量（セッション、トークン、コスト）。OpenCode は Mac 上に上限を持たないため、上限は表示しません。</td><td><code>opencode stats</code>。OpenCode 自身のコマンドです。</td><td>任意のスイッチで OpenCode Go プランの上限を加えられます。下をご覧ください。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>OpenCode Go の上限</h2>
+      <p>スイッチ<strong>OpenCode Go の上限をアカウントから読み取る</strong>は、標準ではオフです。オンにすると、Sysbar は OpenCode 自身のファイルから OpenCode Go のキーを読み取り、<code>opencode.ai</code> だけに送って、OpenCode Go プランの 5 時間、週次、月次の上限を表示します。キーは毎回読み取り、どこにも保存せず、ログにも残しません。スイッチがオフのときは、OpenCode 自身の統計から、使用量を表示します。</p>
+    </section>
+
+    <section>
+      <h2>アイランドのアイコン</h2>
+      <p>Sysbar をノッチの周りに表示していると、ツールごとに専用のアイコンがアイランドに並びます。アイコンを囲むリングは、そのツールで最も使用率の高い上限に合わせて満ちていき、残りが少なくなるとオレンジ、さらに赤に変わります。</p>
+      <p>アイコンを表示するタイミングは、<strong>「設定 › ノッチ」</strong>で選びます。</p>
+      <ul>
+        <li><strong>常に</strong></li>
+        <li><strong>上限が高いとき、および開いているとき</strong>（50、70、80、90% から選べ、標準は 80%）</li>
+        <li><strong>開いているときのみ</strong></li>
+        <li><strong>表示しない</strong></li>
+      </ul>
+      <p>拡張機能自身のページ（「設定 › 機能拡張 › エージェント使用量」）では、アイコンを表示するツール、表示するツール、数値を<strong>使用済み</strong>にするか<strong>残り</strong>にするか、読み取りの頻度を選べます。</p>
+    </section>
+
+    <section>
+      <h2>読み取りの頻度</h2>
+      <p>標準は 10 分ごとです。5、15、30、60 分ごと、またはパネルを開いたときだけ、も選べます。数値が 2 分より古いときは、パネルを開くと再度読み取ります。Mac やディスプレイがスリープしている間は何も読み取らず、失敗した後は Sysbar が間隔を空けます。ツールは 1 つずつ順に読み取ります。</p>
+    </section>
+
+    <section>
+      <h2>コスト</h2>
+      <p>Claude Code の読み取りでは、短時間だけ動く <code>claude</code> プロセスを起動します。所要時間は約 5 秒、メモリのピークは約 550 MB です。平均すると、標準の 10 分間隔で CPU の 1 コアの約 0.9%、5 分間隔で約 1.7% にあたります。ほかの読み取りは 1 秒もかかりません。負荷が気になる場合は、間隔を長くするか、パネルを開いたときだけ読み取るようにしてください。</p>
+    </section>
+
+    <section>
+      <h2>プライバシーとアクセス</h2>
+      <p>Sysbar は、上の任意の OpenCode Go のキーを除き、サインイン情報を読み取ったり保存したりすることはありません。「設定 › 機能拡張」には、エージェント使用量が使える項目が表示され、そのどれもが任意です。</p>
+      <ul>
+        <li><strong>コマンド</strong>は、ご自身の <code>claude</code>、<code>agy</code>、<code>gh</code>、<code>opencode</code> のコマンドをバックグラウンドで実行して、上限と使用量を読み取ります。</li>
+        <li><strong>ファイル</strong>は、Codex の最新のセッションファイルから上限を読み取り、各ツールのフォルダを探します。</li>
+        <li><strong>保存済みのキー</strong>は、OpenCode Go のスイッチがオンのときだけ使われます。OpenCode 自身のファイルからキーを読み取り、<code>opencode.ai</code> だけに送ります。</li>
+      </ul>
+      <p>Sysbar 自身の通信は変わりません。1 日 1 回のアップデート確認、選んだ音声モデルのダウンロード、設定した SSH セッションです。エージェント使用量をオンにすると、ご自身のツールが、自分で実行したときと同じように、それぞれのサービスに接続します。Sysbar 自身がキーを送るのは OpenCode Go のスイッチをオンにしたときだけで、送り先は <code>opencode.ai</code> だけです。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details class="q"><summary>サインイン情報や API キーを読み取りますか？</summary>
+        <div><p>いいえ。Sysbar はご自身のツールに、そのツール自身のコマンドで尋ねるだけで、サインイン情報を読み取ったり保存したりすることはありません。唯一の例外は、標準でオフの任意のスイッチ（OpenCode Go）です。オンにすると、OpenCode 自身のファイルから OpenCode Go のキーを読み取り、opencode.ai だけに送ります。キーはどこにも保存されず、ログにも残りません。</p></div></details>
+      <details class="q"><summary>Sysbar はクラウドサービスに何かを送りますか？</summary>
+        <div><p>エージェント使用量自体は、任意の OpenCode Go のキーを opencode.ai に送る場合を除き、どこにも何も送りません。ご自身のツールのコマンドを実行するだけで、それらのツールは、ターミナルで実行したときと同じように、それぞれのサービスに接続します。Claude Code、Gemini、Copilot、OpenCode には数値を尋ね、Codex は Mac 上のファイルから読み取ります。</p></div></details>
+      <details class="q"><summary>ツールが表示されない、または使用量しか表示されないのはなぜですか？</summary>
+        <div><p>表示されるのは Mac で見つかったツールだけで、見つかっても読み取れるものがないツールは、その理由を表示します。OpenCode は Mac 上に上限を持たないので、使用量をセッション、トークン、コストで表示します。OpenCode Go プランの上限を加えるには、OpenCode Go のスイッチをオンにします。</p></div></details>
+      <details class="q"><summary>CPU とメモリはどのくらい使いますか？</summary>
+        <div><p>Claude Code の読み取りでは、約 5 秒かかる短時間の <code>claude</code> プロセスを起動し、メモリのピークは約 550 MB です。平均すると、標準の 10 分間隔の更新で CPU の 1 コアの約 0.9%、5 分間隔で約 1.7% にあたります。ほかの読み取りは 1 秒もかかりません。使用量を減らすには、間隔を長くするか、パネルを開いたときだけ読み取ります。</p></div></details>
+      <details class="q"><summary>どのツールに対応していますか？</summary>
+        <div><p>Claude Code、Gemini（Google の Antigravity CLI、<code>agy</code>）、GitHub Copilot、Codex、OpenCode です。最初の 4 つは上限を表示します。OpenCode は使用量を表示し、スイッチをオンにすれば Go プランの上限も表示します。</p></div></details>
+      <details class="q"><summary>Codex は動作確認されていますか？</summary>
+        <div><p>実際のインストール環境では、まだです。Sysbar は、<code>~/.codex/sessions</code> にある最新のセッションファイルから Codex の 5 時間と週次の上限を読み取ります。アプリの設定にも同じことが書かれています。数値がおかしく見えるときは、これが理由です。</p></div></details>
+      <details class="q"><summary>Mac で Copilot のプレミアムリクエストを確認するには？</summary>
+        <div><p>エージェント使用量をオンにして、GitHub CLI（<code>gh</code>）でサインインします。Sysbar は今月のプレミアムリクエストを「M 件中 N 件」とリセット日で表示します。GitHub は使用しているアドレスを公開していないため、使えなくなる可能性があり、その場合はカードに読み取れなかったと表示されます。</p></div></details>
+    </section>
+
+    <p class="note">ツール名はそれぞれの所有者に帰属します。Sysbar はそれらと提携していません。</p>
+  </div>

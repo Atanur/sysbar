@@ -17,7 +17,7 @@ order: 0
   <div class="body">
     <section id="features">
       <h2>Functies</h2>
-      <p>Sysbar is een verzameling alledaagse hulpmiddelen rond de notch: vensterwisselaar, vensters schikken, opdrachtbalk, dicteren, vergaderingen, klembordgeschiedenis, timers, wakker houden en een systeemmonitor. Alleen Systeem, de monitor, wordt met de app meegeleverd; al het andere zijn extensies die je zelf aanzet.</p>
+      <p>Sysbar is een verzameling alledaagse hulpmiddelen rond de notch: vensterwisselaar, vensters schikken, opdrachtbalk, dicteren, vergaderingen, klembordgeschiedenis, timers, agentgebruik, wakker houden en een systeemmonitor. Alleen Systeem, de monitor, wordt met de app meegeleverd; al het andere zijn extensies die je zelf aanzet.</p>
 
       <h3>In de menubalk of rond de notch</h3>
       <p>Sysbar start in de menubalk. Kies je in Instellingen › Algemeen › Locatie voor Notch, dan verhuist hij naar de notch: de meetwaarden staan aan beide kanten ervan, met voor elk hulpmiddel een icoon. Laat de aanwijzer op een item rusten en er opent een paneel onder, dat samen met de notch één zwart geheel vormt. Op schermen zonder notch, zoals een extern scherm, doet een kleine glazen capsule midden in de menubalk hetzelfde. Apps op volledig scherm blijven met rust: Sysbar blijft verborgen tot de aanwijzer de bovenkant van het scherm bereikt. In Instellingen kies je per functie aan welke kant van de notch hij staat, in welke volgorde en wanneer hij zichtbaar is; Ventilatoren en Wakker houden zijn eigen tabbladen naast Systeem.</p>
@@ -28,7 +28,7 @@ order: 0
       <p>Kleur verschijnt alleen als het iets betekent. De kaarten zijn zwart, wit en grijs; naarmate de belasting stijgt, wordt de grafiek amber, oranje en rood; lading die de batterij in gaat is groen.</p>
 
       <h3>Alledaagse hulpmiddelen</h3>
-      <p>Alle hulpmiddelen zijn optioneel; je zet ze een voor een aan of uit via Instellingen › Extensies. Temperatuur en ventilatoren, Wakker houden, Bergplaats, Klembordgeschiedenis, Timers, Wisselaar, Schikken, Dicteren en Vergaderingen staan standaard uit.</p>
+      <p>Alle hulpmiddelen zijn optioneel; je zet ze een voor een aan of uit via Instellingen › Extensies. Temperatuur en ventilatoren, Wakker houden, Bergplaats, Klembordgeschiedenis, Timers, Agentgebruik, Wisselaar, Schikken, Dicteren en Vergaderingen staan standaard uit.</p>
       <ul>
         <li><strong>Bergplaats.</strong> Verzamel bestanden, tekst en links in bergplaatsen waarvan je zelf de naam kiest (bijvoorbeeld Werk of School). Je sleept bestanden naar de notch en laat ze op een bergplaats vallen, en sleept ze later weer naar buiten. Bestanden worden niet gekopieerd: met een bladwijzer wordt onthouden waar ze staan, dus je vindt ze ook terug als je ze in de Finder verplaatst of hernoemt. De bergplaats Hoofd is er altijd.</li>
         <li><strong>Klembordgeschiedenis.</strong> Wat je kopieert (tekst, links, opgemaakte tekst, afbeeldingen en bestanden) wordt bewaard, de nieuwste bovenaan. Je kunt erin zoeken en op soort filteren. Een toetscombinatie naar keuze opent een paneel naast de aanwijzer: typ om te zoeken, kies de soort met ⌘1 tot en met ⌘5 en druk op Return om terug te kopiëren. Wat wachtwoordbeheerders als verborgen markeren, wordt nooit bewaard.</li>
@@ -51,7 +51,7 @@ order: 0
 
     <section id="privacy">
       <h2>Privé en licht</h2>
-      <p>Geen accounts en geen analytics. Behalve de SSH-sessies die je zelf instelt, is het enige verzoek van Sysbar een dagelijkse controle op een nieuwe versie bij GitHub, die je kunt uitzetten. Er wordt niets over je Mac verstuurd. Bergplaatsen en klembordgeschiedenis blijven op deze Mac, in mappen die alleen jouw account kan lezen.</p>
+      <p>Geen accounts en geen analytics. Behalve de SSH-sessies die je zelf instelt, bestaan de eigen verzoeken van Sysbar uit een dagelijkse controle op een nieuwe versie bij GitHub, die je kunt uitzetten. Met Agentgebruik aan nemen je eigen codeertools contact op met hun eigen diensten, en alleen de optionele OpenCode Go-schakelaar zorgt ervoor dat Sysbar een sleutel verstuurt, naar opencode.ai. Er wordt niets over je Mac verstuurd. Bergplaatsen en klembordgeschiedenis blijven op deze Mac, in mappen die alleen jouw account kan lezen.</p>
       <p>Terwijl het in de menubalk of naast de notch wacht, gebruikt het minder dan 1% van één CPU-kern en ongeveer 20 MB geheugen; zodra het paneel één keer is geopend, blijft het geheugengebruik rond 35 MB hangen. Het meet niet terwijl de Mac of zijn schermen slapen.</p>
       <p>Sysbar is ondertekend met een Developer ID en genotariseerd door Apple. Updates worden alleen geïnstalleerd als ze door dezelfde ontwikkelaar zijn ondertekend.</p>
     </section>
@@ -80,7 +80,7 @@ order: 0
       <details class="q"><summary>Werkt het op Macs met een Intel-processor?</summary>
         <div><p>Nee. Sysbar vereist macOS 14 Sonoma of nieuwer op een Mac met Apple silicon (M1 of nieuwer).</p></div></details>
       <details class="q"><summary>Verstuurt Sysbar gegevens?</summary>
-        <div><p>Nee. Geen accounts en geen analytics. Behalve de SSH-sessies die je zelf instelt, is het enige verzoek een dagelijkse controle op een nieuwe versie bij GitHub, die je kunt uitzetten. Er wordt niets over je Mac verstuurd.</p></div></details>
+        <div><p>Nee. Geen accounts en geen analytics. Behalve de SSH-sessies die je zelf instelt, bestaan de eigen verzoeken van Sysbar uit een dagelijkse controle op een nieuwe versie bij GitHub, die je kunt uitzetten. Met Agentgebruik aan nemen je eigen codeertools contact op met hun eigen diensten, en alleen de optionele OpenCode Go-schakelaar zorgt ervoor dat Sysbar een sleutel verstuurt, naar opencode.ai. Er wordt niets over je Mac verstuurd.</p></div></details>
       <details class="q"><summary>Kan het mijn servers volgen?</summary>
         <div><p>Ja. Voeg een Linux-server of een andere Mac toe via SSH; Sysbar gebruikt je eigen sleutels of ssh-agent. Je ziet CPU, geheugen, belasting, netwerk, schijf en NVIDIA-GPU. Op de server wordt niets geïnstalleerd.</p></div></details>
       <details class="q"><summary>Waarom staat Sysbar niet in de Mac App Store?</summary>

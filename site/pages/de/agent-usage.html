@@ -1,0 +1,131 @@
+<!--
+title: Limits von Claude Code, Codex, Gemini und Copilot am Mac — Sysbar
+description: Wie viel von Ihren Limits bei Claude Code, Codex, Gemini und Copilot verbraucht ist und wann sie zurückgesetzt werden, in der Mac-Notch. Kostenlos, Open Source.
+path: /de/agent-usage/
+crumb: Agentennutzung
+card: Wie viel vom Limit Ihrer Coding-Agenten verbraucht ist und wann es zurückgesetzt wird, als Tab und als Symbole neben der Notch.
+lang: de
+translation-of: /agent-usage/
+order: 33
+-->
+  <header class="hero">
+    <p class="eyebrow">Agentennutzung</p>
+    <h1>Wie viel vom Limit Ihrer Coding-Agenten verbraucht ist.</h1>
+    <p class="lead">Die Agentennutzung zeigt die Limits von Claude Code, Gemini (Antigravity), GitHub Copilot und Codex und was OpenCode verbraucht hat, in einem Tab im Panel von Sysbar und als Symbol pro Werkzeug neben der Notch. Jedes Limit zeigt, wie viel verbraucht ist und wann es zurückgesetzt wird. Sie ist kostenlos und quelloffen und bleibt aus, bis Sie sie einschalten.</p>
+    <figure class="shot">
+      <div class="au-grid" aria-hidden="true">
+        <div class="au-card">
+          <p class="au-name">Claude Code</p>
+          <div class="au-row"><div class="au-line"><span>5 Stunden</span><span>42% · 2h 10m</span></div><div class="au-bar"><i style="--p:42%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>Wöchentlich</span><span>87% · 3d 4h</span></div><div class="au-bar"><i class="au-warn" style="--p:87%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Codex</p>
+          <div class="au-row"><div class="au-line"><span>5 Stunden</span><span>12% · 4h 30m</span></div><div class="au-bar"><i style="--p:12%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>Wöchentlich</span><span>96% · 1d 2h</span></div><div class="au-bar"><i class="au-hot" style="--p:96%"></i></div></div>
+        </div>
+        <div class="au-card">
+          <p class="au-name">Gemini</p>
+          <div class="au-row"><div class="au-line"><span>5 Stunden</span><span>30% · 3h 5m</span></div><div class="au-bar"><i style="--p:30%"></i></div></div>
+          <div class="au-row"><div class="au-line"><span>Wöchentlich</span><span>55% · 5d 1h</span></div><div class="au-bar"><i style="--p:55%"></i></div></div>
+          <span class="au-more">+2 weitere</span>
+        </div>
+        <div class="au-card">
+          <p class="au-name">GitHub Copilot</p>
+          <div class="au-row"><div class="au-line"><span>Premium-Anfragen</span><span>180 von 300</span></div><div class="au-bar"><i style="--p:60%"></i></div></div>
+          <p class="au-plain">Wird am 1. zurückgesetzt</p>
+        </div>
+        <div class="au-card">
+          <p class="au-name">OpenCode</p>
+          <p class="au-plain">Heute: 6 Sitzungen, 1.2M Tokens, $2.10</p>
+          <p class="au-plain">7 Tage: 31 Sitzungen, 9.8M Tokens, $15.40</p>
+        </div>
+      </div>
+      <figcaption>Beispielzahlen. In Wirklichkeit liest es Ihren Mac.</figcaption>
+    </figure>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Was sie zeigt</h2>
+      <p>Schalten Sie die Agentennutzung im Willkommensdialog beim ersten Start ein oder unter Einstellungen › Erweiterungen › Agentennutzung. Das Panel von Sysbar bekommt einen Tab <strong>Agentennutzung</strong>, auf der Insel und im Popover der Menüleiste, und die Insel bekommt für jedes Werkzeug ein Symbol.</p>
+      <p>Der Tab ist ein kompaktes Raster mit zwei Spalten und einer Karte pro Werkzeug. Jedes Limit ist eine Zeile mit einem dünnen Balken, der Prozentzahl und der Zeit bis zum Zurücksetzen. Hat eine Karte mehr Limits, als hineinpassen, steht dort <strong>+N weitere</strong>, und der Rest steht in einem Tooltip. Der Tab ist höchstens etwa 336 pt hoch.</p>
+      <p>Aufgelistet werden nur Werkzeuge, die auf Ihrem Mac gefunden werden. Ein Werkzeug, das gefunden wird, aber nichts zu lesen hergibt, nennt den Grund.</p>
+    </section>
+
+    <section>
+      <h2>Werkzeug für Werkzeug</h2>
+      <p>Sysbar fragt jedes Werkzeug so, wie Sie es im Terminal täten. Es liest nie eine Anmeldung, abgesehen von einem optionalen Schlüssel, der unten beschrieben ist.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Werkzeug</th><th>Was es zeigt</th><th>Wie es gelesen wird</th><th>Gut zu wissen</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Claude Code</th><td>Die Limits für 5 Stunden, pro Woche und pro Modell und Woche, dazu täglich oder monatlich, wo ein Tarif sie hat. Jedes als Prozentzahl mit Zeitpunkt des Zurücksetzens.</td><td><code>claude -p "/usage"</code>, im Hintergrund ausgeführt, ohne dass eine Sitzung gespeichert wird.</td><td>Das ist das aufwendigste Lesen: Was es kostet, steht weiter unten.</td></tr>
+            <tr><th scope="row">Gemini</th><td>Die Limits für 5 Stunden und pro Woche für jede gemeldete Modellgruppe (Gemini-Modelle; Claude- und GPT-Modelle).</td><td>Der Befehl <code>usage</code> von <code>agy</code>, Googles Antigravity-CLI. Ältere Versionen antworten auf <code>agy -p "/usage"</code>.</td><td>Beim Ausführen von <code>agy</code> kann es sich selbst aktualisieren.</td></tr>
+            <tr><th scope="row">GitHub Copilot</th><td>Premium-Anfragen in diesem Monat als „N von M“ mit Datum des Zurücksetzens, und Chat und Vervollständigungen, wenn sie unbegrenzt sind.</td><td><code>gh api copilot_internal/user</code>, mit der eigenen Anmeldung der GitHub-CLI.</td><td>GitHub dokumentiert diese Adresse nicht, deshalb kann sie nicht mehr funktionieren. Die Karte sagt dann, dass sie nicht lesen konnte.</td></tr>
+            <tr><th scope="row">Codex</th><td>Die Limits für 5 Stunden und pro Woche.</td><td>Aus der neuesten Sitzungsdatei unter <code>~/.codex/sessions</code>.</td><td>Noch nicht an einer echten Installation geprüft.</td></tr>
+            <tr><th scope="row">OpenCode</th><td>Was es heute, in 7 Tagen und in 30 Tagen verbraucht hat: Sitzungen, Tokens und Kosten. Kein Limit, denn OpenCode führt auf Ihrem Mac keines.</td><td><code>opencode stats</code>, OpenCodes eigener Befehl.</td><td>Ein optionaler Schalter kann die Limits eines OpenCode-Go-Tarifs hinzufügen. Siehe unten.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>OpenCode-Go-Limits</h2>
+      <p>Der Schalter <strong>OpenCode-Go-Limits aus deinem Konto lesen</strong> ist standardmäßig aus. Schalten Sie ihn ein, liest Sysbar den OpenCode-Go-Schlüssel aus der eigenen Datei von OpenCode und sendet ihn ausschließlich an <code>opencode.ai</code>, um die Limits für 5 Stunden, pro Woche und pro Monat eines OpenCode-Go-Tarifs zu zeigen. Der Schlüssel wird jedes Mal gelesen, nirgends gespeichert und nie protokolliert. Ohne den Schalter zeigt OpenCode, was Sie verbraucht haben, aus seiner eigenen Statistik.</p>
+    </section>
+
+    <section>
+      <h2>Symbole auf der Insel</h2>
+      <p>Wohnt Sysbar rund um die Notch, hat jedes Werkzeug auf der Insel sein eigenes Symbol. Ein Ring darum füllt sich mit dem am stärksten genutzten Limit des Werkzeugs und wird orange, dann rot, je knapper es wird.</p>
+      <p><strong>Einstellungen › Notch</strong> legt fest, wann die Symbole erscheinen:</p>
+      <ul>
+        <li><strong>Immer</strong>;</li>
+        <li><strong>Wenn ein Limit hoch ist, und wenn geöffnet</strong>, ab 50, 70, 80 oder 90&nbsp;% (standardmäßig 80&nbsp;%);</li>
+        <li><strong>Nur wenn geöffnet</strong>;</li>
+        <li><strong>Nie</strong>.</li>
+      </ul>
+      <p>Auf der eigenen Seite der Erweiterung, unter Einstellungen › Erweiterungen › Agentennutzung, wählen Sie, welche Werkzeuge ein Symbol bekommen, welche Werkzeuge erscheinen, ob die Zahlen <strong>was genutzt ist</strong> oder <strong>was übrig ist</strong> zeigen und wie oft gelesen wird.</p>
+    </section>
+
+    <section>
+      <h2>Wie oft sie liest</h2>
+      <p>Standard ist alle 10 Minuten. Sie können auch 5, 15, 30 oder 60 Minuten wählen oder nur beim Öffnen des Panels. Beim Öffnen des Panels wird neu gelesen, wenn die Zahlen älter als 2 Minuten sind. Solange der Mac oder seine Bildschirme schlafen, wird nichts gelesen, und nach einem Fehler hält Sysbar sich zurück. Die Werkzeuge werden nacheinander gelesen.</p>
+    </section>
+
+    <section>
+      <h2>Was es kostet</h2>
+      <p>Das Lesen von Claude Code startet einen kurzlebigen <code>claude</code>-Prozess. Er dauert etwa 5 Sekunden und belegt höchstens etwa 550&nbsp;MB Arbeitsspeicher. Im Durchschnitt sind das etwa 0,9&nbsp;% eines CPU-Kerns beim Standard von 10 Minuten und etwa 1,7&nbsp;% bei 5 Minuten. Die übrigen Lesevorgänge dauern weniger als eine Sekunde. Ist Ihnen das zu viel, wählen Sie ein längeres Intervall oder lesen Sie nur beim Öffnen des Panels.</p>
+    </section>
+
+    <section>
+      <h2>Datenschutz und Zugriff</h2>
+      <p>Sysbar liest oder speichert nie eine Anmeldung, außer dem einen optionalen OpenCode-Go-Schlüssel von oben. Einstellungen › Erweiterungen zeigt, was die Agentennutzung verwenden darf, und jedes davon ist optional:</p>
+      <ul>
+        <li><strong>Befehle</strong> führt Ihre eigenen Befehle <code>claude</code>, <code>agy</code>, <code>gh</code> und <code>opencode</code> im Hintergrund aus, um Limits und Nutzung zu lesen;</li>
+        <li><strong>Dateien</strong> liest die neueste Sitzungsdatei von Codex für dessen Limits und sucht den Ordner jedes Werkzeugs;</li>
+        <li><strong>Gespeicherte Schlüssel</strong> wird nur bei eingeschaltetem OpenCode-Go-Schalter verwendet: Es liest den Schlüssel aus der eigenen Datei von OpenCode und sendet ihn ausschließlich an <code>opencode.ai</code>.</li>
+      </ul>
+      <p>Die eigenen Anfragen von Sysbar bleiben unverändert: die tägliche Suche nach Updates, die Sprachmodelle, die Sie auswählen, und die SSH-Sitzungen, die Sie einrichten. Ist die Agentennutzung an, wenden sich Ihre eigenen Werkzeuge an ihre eigenen Dienste, so wie wenn Sie sie selbst ausführen. Nur der OpenCode-Go-Schalter lässt Sysbar selbst einen Schlüssel senden, und nur an <code>opencode.ai</code>.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <details class="q"><summary>Liest sie meine Anmeldung oder API-Schlüssel?</summary>
+        <div><p>Nein. Sysbar fragt Ihre eigenen Werkzeuge über deren eigene Befehle und liest oder speichert nie eine Anmeldung. Die einzige Ausnahme ist der optionale OpenCode-Go-Schalter, standardmäßig aus: Er liest den OpenCode-Go-Schlüssel aus der eigenen Datei von OpenCode und sendet ihn ausschließlich an opencode.ai. Der Schlüssel wird nirgends gespeichert und nie protokolliert.</p></div></details>
+      <details class="q"><summary>Sendet Sysbar etwas an einen Cloud-Dienst?</summary>
+        <div><p>Die Agentennutzung selbst sendet nirgendwohin etwas, außer dem optionalen OpenCode-Go-Schlüssel an opencode.ai. Sie führt die eigenen Befehle Ihrer Werkzeuge aus, und diese Werkzeuge wenden sich an ihre eigenen Dienste, so wie wenn Sie sie im Terminal ausführen. Claude Code, Gemini, Copilot und OpenCode werden nach ihren Zahlen gefragt, und Codex wird aus einer Datei auf Ihrem Mac gelesen.</p></div></details>
+      <details class="q"><summary>Warum fehlt ein Werkzeug, oder warum zeigt es nur, was ich verbraucht habe?</summary>
+        <div><p>Es erscheinen nur Werkzeuge, die auf Ihrem Mac gefunden werden, und ein Werkzeug, das gefunden wird, aber nichts zu lesen hergibt, nennt den Grund. OpenCode zeigt, was Sie verbraucht haben, als Sitzungen, Tokens und Kosten, weil es auf Ihrem Mac kein Limit führt. Schalten Sie den OpenCode-Go-Schalter ein, um die Limits eines OpenCode-Go-Tarifs hinzuzufügen.</p></div></details>
+      <details class="q"><summary>Wie viel CPU und Arbeitsspeicher braucht sie?</summary>
+        <div><p>Das Lesen von Claude Code startet einen kurzlebigen <code>claude</code>-Prozess, der etwa 5 Sekunden dauert und höchstens etwa 550&nbsp;MB Arbeitsspeicher belegt. Im Durchschnitt sind das etwa 0,9&nbsp;% eines CPU-Kerns bei der Standard-Aktualisierung von 10 Minuten und etwa 1,7&nbsp;% bei 5 Minuten. Die übrigen Lesevorgänge dauern weniger als eine Sekunde. Wählen Sie ein längeres Intervall oder lesen Sie nur beim Öffnen des Panels, um weniger zu verbrauchen.</p></div></details>
+      <details class="q"><summary>Welche Werkzeuge unterstützt sie?</summary>
+        <div><p>Claude Code, Gemini (Googles Antigravity-CLI, <code>agy</code>), GitHub Copilot, Codex und OpenCode. Die ersten vier zeigen Limits. OpenCode zeigt, was es verbraucht hat, und mit dem entsprechenden Schalter auch die Limits seines Go-Tarifs.</p></div></details>
+      <details class="q"><summary>Ist Codex getestet?</summary>
+        <div><p>Noch nicht an einer echten Installation. Sysbar liest die Limits von Codex für 5 Stunden und pro Woche aus der neuesten Sitzungsdatei unter <code>~/.codex/sessions</code>, und die App sagt in ihren Einstellungen dasselbe. Wirken die Zahlen falsch, liegt es daran.</p></div></details>
+      <details class="q"><summary>Wie sehe ich meine Copilot-Premium-Anfragen am Mac?</summary>
+        <div><p>Schalten Sie die Agentennutzung ein und melden Sie sich mit der GitHub-CLI (<code>gh</code>) an. Sysbar zeigt die Premium-Anfragen dieses Monats als „N von M“ mit dem Datum des Zurücksetzens. GitHub dokumentiert die verwendete Adresse nicht, deshalb kann sie nicht mehr funktionieren, und dann sagt die Karte, dass sie nicht lesen konnte.</p></div></details>
+    </section>
+
+    <p class="note">Die Namen der Werkzeuge gehören ihren Inhabern. Sysbar steht in keiner Verbindung zu ihnen.</p>
+  </div>

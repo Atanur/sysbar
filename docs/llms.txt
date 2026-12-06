@@ -1,8 +1,8 @@
 # Sysbar
 
-> Sysbar is a free, open-source (MIT) app for macOS 14 Sonoma or later on Macs with Apple silicon that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher (the Command Bar), on-device dictation, meeting transcripts, clipboard history, a Stash for files and text, timers, keep awake, fan control, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures that can also watch Linux servers and other Macs over SSH. Only the system monitor comes on; every other tool is an extension the user turns on.
+> Sysbar is a free, open-source (MIT) app for macOS 14 Sonoma or later on Macs with Apple silicon that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher (the Command Bar), on-device dictation, meeting transcripts, clipboard history, a Stash for files and text, timers, keep awake, fan control, the limits of coding agents such as Claude Code, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures that can also watch Linux servers and other Macs over SSH. Only the system monitor comes on; every other tool is an extension the user turns on.
 
-Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. At rest it uses under 1% of one CPU core and about 20 MB of memory with only System on (each extension you turn on adds its own), and it stops sampling while the Mac or its screens sleep.
+Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. Its own requests are a daily update check (which can be turned off), the speech models the user chooses and the SSH sessions the user sets up; with Agent usage on, the user's own coding tools contact their own services, and only the optional OpenCode Go switch makes Sysbar send a key, to opencode.ai. At rest it uses under 1% of one CPU core and about 20 MB of memory with only System on (each extension you turn on adds its own), and it stops sampling while the Mac or its screens sleep.
 
 ## Install
 
@@ -19,6 +19,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - Menu bar or notch: readouts for CPU, GPU, memory, power, disk and network sit in the menu bar, or in two "ears" beside the notch (a small capsule at the top of displays without a notch). Settings › General chooses where it lives.
 - Panel: one card per metric with a graph, and a table of the busiest apps. Clicking a card opens Activity Monitor or Battery settings.
 - Temperatures and fans: CPU, GPU, memory and battery temperatures, a heat warning that names the cause, and manual fan control.
+- Agent usage: a tab and icons beside the notch that show how much of the limits of Claude Code, Gemini (Google's Antigravity CLI), GitHub Copilot and Codex you have used, with the time until each resets, and what OpenCode used (sessions, tokens and cost). Each tool is asked through its own command (claude, agy, gh, opencode); Codex is read from its newest session file under ~/.codex/sessions and has not yet been checked on a real install. Refreshes every 10 minutes by default (5 to 60, or only when the panel opens). Sysbar never reads or keeps a sign-in; the one exception is an optional, off-by-default switch that sends the OpenCode Go key from OpenCode's own file to opencode.ai alone, to show the limits of a Go plan. Access shown in Settings › Extensions: Commands, Files, Saved keys (all optional). Tool names belong to their owners; Sysbar is not affiliated with them.
 - Keep awake: for a set time, until a time, while charging or while an app is open, also with the lid closed. Optionally moves the mouse when idle.
 - Stash: named collections of files, text and links, filled by dragging files onto the notch or with a shortcut.
 - Clipboard history: text, links, rich text, images and files, searchable, kept on the Mac only; copies marked concealed by password managers are never kept.
@@ -41,6 +42,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - [Clipboard history](https://sysbar.atanur.dev/clipboard-history/)
 - [Stash, a shelf for files, text and links](https://sysbar.atanur.dev/stash/)
 - [Timers, focus rounds and countdowns](https://sysbar.atanur.dev/timers/)
+- [Agent usage, the limits of your coding agents](https://sysbar.atanur.dev/agent-usage/)
 - [Window switcher that shows every window](https://sysbar.atanur.dev/window-switcher/)
 - [Arrange windows from the keyboard](https://sysbar.atanur.dev/arrange-windows/)
 - [Dictation with Whisper, on the Mac](https://sysbar.atanur.dev/dictation/)
