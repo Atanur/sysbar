@@ -791,6 +791,7 @@ section[id] { scroll-margin-top: 0; }
     <symbol id="i-display" viewBox="0 0 16 16"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.4"/><path d="M5.8 13.6h4.4M8 11v2.6"/></symbol>
     <symbol id="i-mem" viewBox="0 0 16 16"><rect x="1.6" y="4.4" width="12.8" height="7" rx="1.2"/><path d="M4.6 6.6v2.6M7 6.6v2.6M9.4 6.6v2.6M11.8 6.6v2.6M4 11.4v1.6M6.4 11.4v1.6M9.6 11.4v1.6M12 11.4v1.6"/></symbol>
     <symbol id="i-plug" viewBox="0 0 16 16"><path d="M6 2v3M10 2v3M4.6 5h6.8v2.9a3.4 3.4 0 0 1-6.8 0z"/><path d="M8 11.4V14"/></symbol>
+    <symbol id="i-net" viewBox="0 0 16 16"><path d="M5 13V3M2.6 5.4 5 3l2.4 2.4M11 3v10M8.6 10.6 11 13l2.4-2.4"/></symbol>
     <symbol id="i-drive" viewBox="0 0 16 16"><path d="M3.4 4.4h9.2l1.6 4.4v2.4a1.4 1.4 0 0 1-1.4 1.4H3.2a1.4 1.4 0 0 1-1.4-1.4V8.8z"/><path d="M1.9 8.8h12.2M10.8 10.9h.01M12.4 10.9h.01" stroke-width="1.6"/></symbol>
     <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="m10.3 10.3 3.4 3.4"/></symbol>
     <symbol id="i-link" viewBox="0 0 16 16"><path d="M6.8 9.2a2.5 2.5 0 0 0 3.5 0l2-2a2.5 2.5 0 0 0-3.5-3.5l-.8.8M9.2 6.8a2.5 2.5 0 0 0-3.5 0l-2 2a2.5 2.5 0 0 0 3.5 3.5l.8-.8"/></symbol>
@@ -831,8 +832,8 @@ section[id] { scroll-margin-top: 0; }
 
     <div class="copy" id="copy">
       <p class="eyebrow" data-r>Sysbar for macOS</p>
-      <h1 data-r>See what your Mac <span class="glance">is doing.</span></h1>
-      <p class="lead" data-r>Sysbar is a native system monitor that lives around the notch or in the menu bar. CPU, memory, power, temperatures — and your servers over SSH when you ask.</p>
+      <h1 data-r>Everything you reach for, <span class="glance">around the notch.</span></h1>
+      <p class="lead" data-r>Sysbar brings the tools you use every day into the space around the MacBook notch: switch and arrange windows, launch with ⌘Space, dictate, keep your clipboard, run timers and watch your Mac. Turn on only what you need.</p>
       <div class="cta" data-r>
         <a class="btn primary" href="https://github.com/atanur/sysbar/releases/latest"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>Download for macOS</a>
         <button class="btn brew" type="button" id="brew" aria-label="Copy the Homebrew install command: brew install --cask atanur/sysbar/sysbar"><span class="p" aria-hidden="true">$</span><span>brew install --cask atanur/sysbar/sysbar</span><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button>
@@ -6613,17 +6614,19 @@ const step = m => {
 const walks = {
   cpu: walk(.31, .05, .92, .16), gpu: walk(.17, .03, .8, .12), mem: walk(.7, .66, .84, .03),
   pwr: walk(12.4, 5, 27, .12), rd: walk(6.6, .2, 90, .12), wr: walk(3.2, .1, 40, .1),
+  dn: walk(.8, .02, 24, .1), up: walk(.12, .01, 6, .08),
 };
-const live = { cpu: .31, gpu: .17, mem: .7, pwr: 12.4, chg: 1.1, rd: 6.6, wr: 3.2, batt: .86, tcpu: 58, tgpu: 52, tmem: 44, tbat: 33 };
+const live = { cpu: .31, gpu: .17, mem: .7, pwr: 12.4, chg: 1.1, rd: 6.6, wr: 3.2, dn: .8, up: .12, batt: .86, tcpu: 58, tgpu: 52, tmem: 44, tbat: 33 };
 const disp = { ...live };
 const SERIES_N = 60, TICK_MS = 1000;
-const series = { cpu: [], gpu: [], mem: [], pwr: [], chg: [], rd: [], wr: [] };
+const series = { cpu: [], gpu: [], mem: [], pwr: [], chg: [], rd: [], wr: [], dn: [], up: [] };
 const norm = {
   cpu: v => v, gpu: v => v, mem: v => (v - .5) / .45, pwr: v => v / 30, chg: v => v / 9, rd: v => Math.sqrt(v / 90), wr: v => Math.sqrt(v / 90),
+  dn: v => Math.sqrt(v / 24), up: v => Math.sqrt(v / 24),
 };
 function tickData() {
   Object.values(walks).forEach(step);
-  live.cpu = walks.cpu.v; live.gpu = walks.gpu.v; live.mem = walks.mem.v; live.pwr = walks.pwr.v; live.rd = walks.rd.v; live.wr = walks.wr.v;
+  live.cpu = walks.cpu.v; live.gpu = walks.gpu.v; live.mem = walks.mem.v; live.pwr = walks.pwr.v; live.rd = walks.rd.v; live.wr = walks.wr.v; live.dn = walks.dn.v; live.up = walks.up.v;
   live.chg = clamp(1.1 + (live.batt < 1 ? (14 - live.pwr) * .08 : 0), 0, 9);
   live.batt = Math.min(1, live.batt + .0004);
   live.tcpu += (44 + live.cpu * 46 - live.tcpu) * .18; live.tgpu += (41 + live.gpu * 42 - live.tgpu) * .18;
@@ -6638,7 +6641,7 @@ const loadColor = f => f < .5 ? "var(--low)" : f < .75 ? "var(--mid)" : f < .9 ?
 const FORMAT = {
   cpu: v => `${Math.round(v * 100)}%`, gpu: v => `${Math.round(v * 100)}%`,
   mem: v => `${(16 * v).toFixed(1)} GB`, memG: v => `${(16 * v).toFixed(1)}G`, pwr: v => `${v.toFixed(1)} W`, pwrW: v => `${v.toFixed(1)}W`,
-  chg: v => `+${v.toFixed(1)} W`, rd: v => `↓${fmtRate(v)}`, wr: v => `↑${fmtRate(v)}`,
+  chg: v => `+${v.toFixed(1)} W`, rd: v => `↓${fmtRate(v)}`, wr: v => `↑${fmtRate(v)}`, dn: v => `↓${fmtRate(v)}`, up: v => `↑${fmtRate(v)}`,
   batt: v => `${Math.round(v * 100)}%`, tcpu: v => `${Math.round(v)}°`, tgpu: v => `${Math.round(v)}°`, tmem: v => `${Math.round(v)}°`, tbat: v => `${Math.round(v)}°`,
 };
 const SOURCE = { memG: "mem", pwrW: "pwr" };
@@ -6656,7 +6659,8 @@ function cardsHTML() {
 <div class="card" data-card="1"><div class="c-head">${ico("display")}<span class="c-title">GPU</span><span class="c-note" data-v="tgpu"></span></div><div class="c-value" data-v="gpu"></div>${sparkHTML("gpu")}</div>
 <div class="card" data-card="2"><div class="c-head">${ico("mem")}<span class="c-title">Memory</span><span class="c-note">16GB</span></div><div class="c-value" data-v="mem"></div>${sparkHTML("mem")}</div>
 <div class="card" data-card="3"><div class="c-head">${ico("plug")}<span class="c-title">Power</span><span class="c-note"><span data-v="batt"></span>${bolt}</span></div><div class="c-value two"><span data-v="pwr"></span><span class="chg" data-v="chg"></span></div>${sparkHTML("pwr", true)}</div>
-<div class="card" data-card="4"><div class="c-head">${ico("drive")}<span class="c-title">Disk</span><span class="c-note warn">39.3 GB free</span></div><div class="c-value two"><span data-v="rd"></span><span class="out" data-v="wr"></span><span class="unit">/s</span></div>${sparkHTML("disk", true)}</div>`;
+<div class="card" data-card="4"><div class="c-head">${ico("drive")}<span class="c-title">Disk</span><span class="c-note">412 GB free</span></div><div class="c-value two"><span data-v="rd"></span><span class="out" data-v="wr"></span><span class="unit">/s</span></div>${sparkHTML("disk", true)}</div>
+<div class="card" data-card="5"><div class="c-head">${ico("net")}<span class="c-title">Network</span><span class="c-note">Wi-Fi</span></div><div class="c-value two"><span data-v="dn"></span><span class="out" data-v="up"></span><span class="unit">/s</span></div>${sparkHTML("net", true)}</div>`;
 }
 const APPS = [["Safari", .34, "1.6G"], ["Xcode", .24, "2.4G"], ["Slack", .12, "840M"], ["Sysbar", .01, "58M"]];
 function appsHTML(n) {
@@ -6736,9 +6740,9 @@ function sparkPath(vals, w, base, dir, amp) {
 }
 const sparkColors = {
   cpu: () => loadColor(live.cpu), gpu: () => loadColor(live.gpu), mem: () => loadColor(live.mem > .8 ? .6 : .2),
-  pwr: ["var(--in)", "var(--charge)"], disk: ["var(--in)", "var(--out)"],
+  pwr: ["var(--in)", "var(--charge)"], disk: ["var(--in)", "var(--out)"], net: ["var(--in)", "var(--out)"],
 };
-const sparkSeries = { cpu: ["cpu"], gpu: ["gpu"], mem: ["mem"], pwr: ["pwr", "chg"], disk: ["rd", "wr"] };
+const sparkSeries = { cpu: ["cpu"], gpu: ["gpu"], mem: ["mem"], pwr: ["pwr", "chg"], disk: ["rd", "wr"], net: ["dn", "up"] };
 function rebuildSparks() {
   for (const s of sparks) {
     const keys = sparkSeries[s.id], col = sparkColors[s.id];

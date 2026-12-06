@@ -59,7 +59,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px) 0
 h1 { margin: 0; font-size: clamp(36px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -.035em; font-weight: 750; text-wrap: balance; max-width: 15em; }
 .lead { margin: 20px 0 0; max-width: 38em; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--muted); }
 .shot { margin: clamp(28px, 4vw, 44px) 0 0; padding: clamp(20px, 4vw, 48px); border-radius: 26px; background: radial-gradient(120% 120% at 0% 100%, #3a4fd0 0, transparent 55%), radial-gradient(120% 120% at 100% 100%, #a33d93 0, transparent 55%), #1a1530; display: grid; place-items: center; overflow: hidden; }
-.shot img { display: block; width: auto; max-height: 560px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
+.shot img { display: block; width: auto; max-width: 100%; height: auto; max-height: 560px; border-radius: 18px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
 .shot figcaption, figure.shot + p.cap { color: rgba(245,245,247,.75); font-size: 14px; margin-top: 14px; }
 .body { display: grid; gap: clamp(28px, 4vw, 44px); max-width: 760px; padding: clamp(28px, 5vw, 56px) 0; }
 .body section { display: grid; gap: 12px; }

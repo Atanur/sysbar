@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/shots/panel.png" width="366" alt="Sysbar's panel: cards for CPU, GPU, memory, power, disk and network, each with a graph">
+  <img src="docs/assets/shots/panel.png" width="600" alt="Sysbar's panel opened from the MacBook notch: cards for CPU, GPU, memory, power, disk and network, each with a graph, and the busiest apps">
 </p>
 
 ## Install
