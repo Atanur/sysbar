@@ -53,6 +53,55 @@ struct TextRecognitionTests {
         #expect(TextRecognition.assemble(lines) == "hello world\nbelow")
     }
 
+    /// A line of `text` at `top`, `width` wide from the left margin, in a text 0.04 tall per line.
+    private func line(_ text: String, top: CGFloat, width: CGFloat) -> TextRecognition.Line {
+        TextRecognition.Line(text: text, box: CGRect(x: 0.1, y: top - 0.04, width: width, height: 0.04))
+    }
+
+    @Test func linesWrappedWithinAParagraphAreJoinedWithASpace() {
+        // The first two lines stop where the next word would not have fitted.
+        let lines = [
+            line("the quick brown fox jumps", top: 0.9, width: 0.8),
+            line("over the lazy dog and", top: 0.85, width: 0.672),
+            line("elephants, then", top: 0.8, width: 0.4),
+        ]
+        #expect(TextRecognition.assemble(lines) == "the quick brown fox jumps over the lazy dog and elephants, then")
+    }
+
+    @Test func aShortLineThatCouldHaveTakenTheNextWordKeepsItsBreak() {
+        let lines = [
+            line("Dear Ali,", top: 0.9, width: 0.2),
+            line("This is a long line that fills the whole width", top: 0.85, width: 0.8),
+        ]
+        #expect(TextRecognition.assemble(lines) == "Dear Ali,\nThis is a long line that fills the whole width")
+    }
+
+    @Test func listItemsKeepTheirBreaksEvenAfterAFullLine() {
+        let lines = [
+            line("a line that runs right up to the margin", top: 0.9, width: 0.8),
+            line("- first item", top: 0.85, width: 0.2),
+            line("2. second item", top: 0.8, width: 0.2),
+        ]
+        #expect(TextRecognition.assemble(lines) == "a line that runs right up to the margin\n- first item\n2. second item")
+    }
+
+    @Test func aGapBetweenParagraphsKeepsTheBreak() {
+        let lines = [
+            line("one paragraph that fills the whole width of it", top: 0.9, width: 0.8),
+            line("another that starts after a gap", top: 0.7, width: 0.5),
+        ]
+        #expect(TextRecognition.assemble(lines) == "one paragraph that fills the whole width of it\nanother that starts after a gap")
+    }
+
+    @Test func piecesOfARowInColumnsAreNeverJoinedToTheRowBelow() {
+        let lines = [
+            TextRecognition.Line(text: "Name", box: CGRect(x: 0.1, y: 0.86, width: 0.3, height: 0.04)),
+            TextRecognition.Line(text: "Size", box: CGRect(x: 0.6, y: 0.86, width: 0.3, height: 0.04)),
+            line("Report.pdf", top: 0.85, width: 0.3),
+        ]
+        #expect(TextRecognition.assemble(lines) == "Name Size\nReport.pdf")
+    }
+
     @Test func noLinesGiveAnEmptyString() {
         #expect(TextRecognition.assemble([]).isEmpty)
     }
@@ -80,7 +129,7 @@ struct TextRecognitionImageTests {
     }
 
     @Test func readsTurkishLinesInOrder() throws {
-        let text = try TextRecognition.recognize(in: image(["Merhaba dünya", "Şükrü ığdır"]), languages: ["tr-TR"])
+        let text = try TextRecognition.recognize(in: image(["Merhaba", "Şükrü ığdır"]), languages: ["tr-TR"])
         #expect(text.contains("Merhaba"))
         let lines = text.split(separator: "\n")
         #expect(lines.count == 2)

@@ -162,6 +162,7 @@ private struct TextResultView: View {
                     .font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 Spacer(minLength: 8)
                 Button(L("Copy"), action: onCopy)
+                    .buttonStyle(.borderedProminent)
                     .disabled(model.text.isEmpty)
             }
         }

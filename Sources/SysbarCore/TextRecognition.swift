@@ -82,19 +82,59 @@ public enum TextRecognition {
 
     /// Puts lines in reading order and joins them. Lines whose vertical centres fall within half a
     /// line height of each other are one row, read left to right (for text split into columns of a
-    /// table or a chat bubble). Rows are separated by a newline.
+    /// table or a chat bubble). A row that was only wrapped is joined to the next with a space, so a
+    /// paragraph comes out as one line; every other row ends in a newline.
     static func assemble(_ lines: [Line]) -> String {
         let ordered = lines.sorted { $0.box.midY > $1.box.midY }
-        var rows: [[Line]] = []
+        var grouped: [[Line]] = []
         for line in ordered {
-            if let last = rows.last?.first, abs(last.box.midY - line.box.midY) < max(last.box.height, line.box.height) / 2 {
-                rows[rows.count - 1].append(line)
+            if let last = grouped.last?.first, abs(last.box.midY - line.box.midY) < max(last.box.height, line.box.height) / 2 {
+                grouped[grouped.count - 1].append(line)
             } else {
-                rows.append([line])
+                grouped.append([line])
             }
         }
-        return rows
-            .map { $0.sorted { $0.box.minX < $1.box.minX }.map(\.text).joined(separator: " ") }
-            .joined(separator: "\n")
+        let rows = grouped.map { Row(pieces: $0.sorted { $0.box.minX < $1.box.minX }) }
+        // The margin the text wraps at: the right edge of its longest line.
+        let margin = rows.map(\.box.maxX).max() ?? 0
+        var output = ""
+        for (index, row) in rows.enumerated() {
+            if index > 0 { output += separator(after: rows[index - 1], before: row, margin: margin) }
+            output += row.text
+        }
+        return output
+    }
+
+    /// A row of one or more pieces read left to right.
+    private struct Row {
+        let pieces: [Line]
+        var text: String { pieces.map(\.text).joined(separator: " ") }
+        var box: CGRect { pieces.dropFirst().reduce(pieces[0].box) { $0.union($1.box) } }
+    }
+
+    /// How close lines must be, in line heights, to belong to one paragraph.
+    private static let paragraphGap: CGFloat = 0.8
+    /// Room beyond the next word's estimated width that still counts as "it would not have fitted":
+    /// letters differ in width, so the estimate from the line's average is loose.
+    private static let wrapTolerance: CGFloat = 1.25
+
+    /// What goes between two rows: a space when the upper only wrapped to the lower (it is close,
+    /// neither is a column or a list item, and the upper left no room for the lower's first word), or
+    /// nothing after a hyphen that split a word; otherwise a newline.
+    private static func separator(after upper: Row, before lower: Row, margin: CGFloat) -> String {
+        let height = max(upper.box.height, lower.box.height)
+        guard upper.pieces.count == 1, lower.pieces.count == 1,
+              upper.box.minY - lower.box.maxY < height * paragraphGap,
+              !startsListItem(lower.text) else { return "\n" }
+        let firstWord = lower.text.prefix { !$0.isWhitespace }
+        let characterWidth = upper.box.width / CGFloat(max(upper.text.count, 1))
+        let room = margin - upper.box.maxX
+        guard room < CGFloat(firstWord.count + 1) * characterWidth * wrapTolerance else { return "\n" }
+        return upper.text.hasSuffix("-") ? "" : " "
+    }
+
+    /// Whether a line opens with a bullet or a number, so it starts an item rather than continuing text.
+    private static func startsListItem(_ text: String) -> Bool {
+        text.range(of: #"^\s*([-•*–·]|\d{1,3}[.)])\s"#, options: .regularExpression) != nil
     }
 }
