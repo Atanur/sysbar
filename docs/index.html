@@ -1138,6 +1138,7 @@ section[id] { scroll-margin-top: 0; }
 
 /* capsule on a display without a notch */
 #placement .th-vbar.tall { height: 16px; }
+#placement .th-vbar.notch { height: 17px; }
 #placement .th-vcap { position: absolute; top: 2px; left: 50%; width: 64px; margin-left: -32px; height: 12px; border-radius: 6px; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 6px;
   background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 #placement .th-vcap i { display: block; width: 1.8px; height: 6px; border-radius: 1px; background: #fff; }
@@ -1150,6 +1151,7 @@ section[id] { scroll-margin-top: 0; }
 #placement .th-vscr { position: absolute; top: 20px; height: 64px; border-radius: 6px 6px 2px 2px; overflow: hidden; background: linear-gradient(165deg, #2c3a9a, #6a2f8c); box-shadow: 0 0 0 2px #0b0c0f, 0 0 0 3px rgba(255,255,255,.14); }
 #placement .th-vscr.a { left: 8%; width: 46%; } #placement .th-vscr.b { right: 8%; width: 32%; }
 #placement .th-vscr .th-vbar { height: 6px; }
+#placement .th-vscr.a .th-vbar { height: 9px; } /* the notch is as tall as the menu bar, never lower */
 #placement .th-vscr .th-vstrip { width: 44px; margin-left: -22px; height: 9px; padding: 0 4px; border-radius: 0 0 4px 4px; }
 #placement .th-vscr .th-vstrip em i { width: 1.2px; height: 4px; }
 #placement .th-vscr .th-vstrip em i:nth-child(2) { height: 2.5px; } #placement .th-vscr .th-vstrip em i:nth-child(3) { height: 3.5px; }
@@ -1325,7 +1327,7 @@ section[id] { scroll-margin-top: 0; }
       <p class="th-line">The readings sit beside the notch, with an icon for each tool. Rest the pointer on one and a panel drops from under it, in one black shape with the notch.</p>
       <ul class="th-pts">
         <li>
-          <div class="th-vig" aria-hidden="true"><i class="th-vbar"></i>
+          <div class="th-vig" aria-hidden="true"><i class="th-vbar notch"></i>
             <svg class="th-vclosed" viewBox="0 0 176 85" aria-hidden="true"><path fill="#000" d="M40 -4L136 -4L136 7.83L136 7.83C136 10.47 136 11.79 135.55 13.21 C134.99 14.76 133.76 15.99 132.21 16.55 C130.79 17 129.47 17 126.83 17 L49.17 17L49.17 17C46.53 17 45.21 17 43.79 16.55 C42.24 15.99 41.01 14.76 40.45 13.21 C40 11.79 40 10.47 40 7.83 L40 -4Z"/></svg>
             <div class="th-vopen th-a-panel"><svg viewBox="0 0 176 85" aria-hidden="true"><path fill="#000" d="M40 -4L136 -4L136 4.77L136 4.77C136 8.29 136 10.05 136.6 11.95 C137.35 14.02 138.98 15.65 141.05 16.4 C142.95 17 144.71 17 148.23 17 L162.24 17L162.24 17C166.2 17 168.18 17 170.32 17.67 C172.64 18.52 174.48 20.36 175.33 22.68 C176 24.82 176 26.8 176 30.76 L176 71.24L176 71.24C176 75.2 176 77.18 175.33 79.32 C174.48 81.64 172.64 83.48 170.32 84.33 C168.18 85 166.2 85 162.24 85 L13.76 85L13.76 85C9.8 85 7.82 85 5.68 84.33 C3.36 83.48 1.52 81.64 0.67 79.32 C0 77.18 0 75.2 0 71.24 L0 30.76L0 30.76C0 26.8 0 24.82 0.67 22.68 C1.52 20.36 3.36 18.52 5.68 17.67 C7.82 17 9.8 17 13.76 17 L27.77 17L27.77 17C31.29 17 33.05 17 34.95 16.4 C37.02 15.65 38.65 14.02 39.4 11.95 C40 10.05 40 8.29 40 4.77 L40 -4Z"/></svg><div class="th-vin"><i></i><i></i><i></i><i></i></div></div>
             <div class="th-vstrip nobg"><em><i></i><i></i><i></i></em><span class="rt"><b></b></span></div>
