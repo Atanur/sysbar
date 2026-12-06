@@ -11,7 +11,7 @@ import SysbarCore
 final class TextRecognitionController {
     private static let popupSize = CGSize(width: 420, height: 92)
     /// How long the copied text stays in view: only long enough to see what was copied.
-    private static let copiedDisplay: Duration = .milliseconds(500)
+    private static let copiedDisplay: Duration = .milliseconds(1200)
     /// How long a message that nothing was copied stays, which is read rather than glimpsed.
     private static let messageDisplay: Duration = .seconds(2)
     private static let askedForAccessKey = "ocrAskedForScreenAccess"
