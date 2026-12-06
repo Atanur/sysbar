@@ -12,7 +12,8 @@
 
 ## Checklist
 
-- [ ] `swift test` passes, with tests for any logic that changed
-- [ ] `./scripts/strings.py check` passes; new text is in every language, or the missing ones are named above
+- [ ] `./scripts/check-pr.sh` passes (build, tests, translations and website, as CI runs them)
+- [ ] Tests added or updated in `Tests/SysbarCoreTests` for any logic that changed, or the reason there are none is given above
+- [ ] New text is in every language, or the missing ones are named above
 - [ ] Tried in the app built with `./scripts/bundle.sh`
 - [ ] UI changes work with VoiceOver and with Reduce Motion on

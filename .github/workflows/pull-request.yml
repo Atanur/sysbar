@@ -1,0 +1,88 @@
+# Checks for every pull request, the same as scripts/check-pr.sh run locally. Translations and the generated
+# website are checked on every pull request; the Swift build and tests run on Apple silicon when the change
+# touches more than the website and the Markdown docs. No secrets are used, and the app is not bundled, signed
+# or notarized here: that stays in scripts/ship.sh.
+name: pull request
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: what changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.code.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: code
+        # Two lines, so a failure here fails the job instead of quietly skipping the build.
+        run: |
+          code="$(scripts/check-pr.sh code --base "$BASE_SHA")"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+
+  site-and-strings:
+    name: translations and website
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/check-pr.sh strings
+      - run: scripts/check-pr.sh site
+
+  tests-included:
+    name: code changes come with tests
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: scripts/check-pr.sh tests --base "$BASE_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SYSBAR_NO_TESTS_NEEDED: ${{ contains(github.event.pull_request.labels.*.name, 'no-tests-needed') && '1' || '' }}
+
+  swift:
+    name: swift build and test
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    # Apple silicon. The app uses the macOS 26 SDK (NSGlassEffectView), so it needs Xcode 26 or later,
+    # which brings Swift 6.2; Package.swift asks for swift-tools-version 6.0.
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          sdk="$(xcrun --sdk macosx --show-sdk-version)"
+          echo "macOS SDK $sdk"
+          if [ "${sdk%%.*}" -lt 26 ]; then
+            echo "::error::Sysbar needs the macOS 26 SDK (Xcode 26 or later); this runner has $sdk"
+            exit 1
+          fi
+      - run: scripts/check-pr.sh build
+      - run: scripts/check-pr.sh test
