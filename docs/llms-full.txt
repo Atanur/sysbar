@@ -1,0 +1,1247 @@
+# Sysbar
+
+> Sysbar is a free, open-source (MIT) system monitor for macOS 14 Sonoma or later on Macs with Apple silicon. It lives around the MacBook notch or in the menu bar and shows CPU, GPU, memory, power, disk, network and temperatures. It can also watch Linux servers and other Macs over SSH, and adds clipboard history, a Stash for files and text, timers, a window switcher, keyboard window arranging, fan control and keep awake.
+
+Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. At rest it uses under 1% of one CPU core and about 20 MB of memory, and it stops sampling while the Mac or its screens sleep.
+
+## Install
+
+- Homebrew: `brew install --cask atanur/sysbar/sysbar`
+- Download: https://github.com/Atanur/sysbar/releases/latest (unzip and drag Sysbar to Applications)
+- Requirements: macOS 14 or later, Apple silicon (M1 or newer). Intel Macs are not supported.
+- Sysbar is not on the Mac App Store, because it reads power data through a system interface the App Store does not allow.
+- Updates install from inside the app, only when the release is signed by the same developer.
+
+## Features
+
+Sysbar comes with System (the readouts and panel) only. Every other feature below is an extension that is off until you turn it on, in the first-run welcome or in Settings › Extensions, which groups them as System, Official (made and signed by Sysbar) and Community (by others). System has a settings page of its own, which holds the readouts, their order and style, the panel's cards and top-apps table, and the refresh rate.
+
+- Menu bar or notch: readouts for CPU, GPU, memory, power, disk and network sit in the menu bar, or in two "ears" beside the notch (a small capsule at the top of displays without a notch). Settings › General chooses where it lives.
+- Panel: one card per metric with a graph, and a table of the busiest apps. Clicking a card opens Activity Monitor or Battery settings.
+- Temperatures and fans: CPU, GPU, memory and battery temperatures, a heat warning that names the cause, and manual fan control.
+- Keep awake: for a set time, until a time, while charging or while an app is open, also with the lid closed. Optionally moves the mouse when idle.
+- Stash: named collections of files, text and links, filled by dragging files onto the notch or with a shortcut.
+- Clipboard history: text, links, rich text, images and files, searchable, kept on the Mac only; copies marked concealed by password managers are never kept.
+- Timers: pomodoro-style focus rounds with short and long breaks, and countdowns, shown as rings beside the notch or as a menu bar item; can pause when you step away and turn on a Focus mode through two Shortcuts you make.
+- Switcher: hold ⌘ and press Tab for a panel under the notch with one icon per window, of every app on every desktop. Release ⌘ to switch; number keys, Q, W, M, H and search work in the panel. Needs Accessibility; optional window previews also need Screen Recording. Apps such as Finder can be left out.
+- Arrange: moves and sizes the front window from the keyboard (halves, thirds, quarters, maximize, center, restore, move to another display) with ⌃⌥ shortcuts you can change, with an optional gap around windows. Also tiles every window on the screen (grid, columns, rows, cascade) and saves and restores window layouts per set of displays. Needs Accessibility.
+- Dictation: hold fn⇧ and speak; when you let go the words are typed into the focused text field (or left on the clipboard). Six Whisper models (Base, Small, Medium, Large v3 Turbo in two sizes, Large v3) run on the Mac with Metal, rated for accuracy and speed in 29 languages and downloaded once; nothing said leaves the Mac. Silence types nothing. A style (Writing, Messages, Chat, Cheerful) sets capitals and punctuation; a word list and fixes correct names; the Mac's sound is turned down while recording. The shortcut can be recorded, held or toggled. Needs Microphone, and Accessibility to type.
+- Meetings: when a call app (Zoom, Teams, Meet in a browser, FaceTime, Slack, Webex and others) starts using the microphone, Sysbar asks from the notch whether to record. The microphone (Me) and the Mac's sound (Others) are recorded apart; when the call ends it is written down on the Mac with the Dictation model as a Markdown transcript with times and speakers. No bot joins and nothing leaves the Mac. Needs Microphone and System Audio Recording (macOS 14.2+ for the others' side).
+- Command Bar: press ⌘Space for a search under the notch that opens apps and files (it takes ⌘Space from Spotlight while it is on and gives it back when turned off; any other shortcut leaves Spotlight alone), runs Sysbar's actions and the Mac's commands (lock, sleep, dark mode, mute, empty trash, restart), opens Settings pages, does sums, converts units and currencies (European Central Bank rates via frankfurter.dev), tells the time in a city, starts countdowns and searches the web. Translate (Google Translate), Currency, and process and port lists open inside the bar. Ranks by use, recency, what was chosen after the same letters, and macOS launch counts. Quick keys ⌥1–⌥5 for apps, aliases, snippets, emoji, ⌘K actions. Each part can be turned off.
+- Remote devices: Linux servers and other Macs over SSH with your own keys or ssh-agent (CPU, memory, load, network, disk, NVIDIA GPU). Nothing is installed on the server.
+- 13 languages: English, Türkçe, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, Русский, 日本語, 한국어, 简体中文, العربية.
+- Accessibility: every control is named for VoiceOver, nothing relies on colour alone, Reduce Motion is respected. The aim is WCAG 2.2 level AA.
+
+## Guides
+
+- [Menu bar system monitor](https://sysbar.atanur.dev/system-monitor/)
+- [A system monitor around the MacBook notch](https://sysbar.atanur.dev/notch/)
+- [Keep a Mac awake with the lid closed](https://sysbar.atanur.dev/keep-awake/)
+- [Temperatures and fan control](https://sysbar.atanur.dev/fan-control/)
+- [Clipboard history](https://sysbar.atanur.dev/clipboard-history/)
+- [Stash, a shelf for files, text and links](https://sysbar.atanur.dev/stash/)
+- [Timers, focus rounds and countdowns](https://sysbar.atanur.dev/timers/)
+- [Window switcher that shows every window](https://sysbar.atanur.dev/window-switcher/)
+- [Arrange windows from the keyboard](https://sysbar.atanur.dev/arrange-windows/)
+- [Dictation with Whisper, on the Mac](https://sysbar.atanur.dev/dictation/)
+- [Record and transcribe calls on the Mac](https://sysbar.atanur.dev/meetings/)
+- [A keyboard command bar for the Mac notch](https://sysbar.atanur.dev/command-bar/)
+- [Monitor Linux servers and Macs over SSH](https://sysbar.atanur.dev/server-monitoring/)
+- [Every release](https://sysbar.atanur.dev/changelog/)
+
+## Other languages
+
+- [العربية](https://sysbar.atanur.dev/ar/)
+- [Deutsch](https://sysbar.atanur.dev/de/)
+- [Español](https://sysbar.atanur.dev/es/)
+- [Français](https://sysbar.atanur.dev/fr/)
+- [Italiano](https://sysbar.atanur.dev/it/)
+- [日本語](https://sysbar.atanur.dev/ja/)
+- [한국어](https://sysbar.atanur.dev/ko/)
+- [Nederlands](https://sysbar.atanur.dev/nl/)
+- [Português (Brasil)](https://sysbar.atanur.dev/pt-br/)
+- [Русский](https://sysbar.atanur.dev/ru/)
+- [Türkçe](https://sysbar.atanur.dev/tr/)
+- [简体中文](https://sysbar.atanur.dev/zh-hans/)
+
+## Links
+
+- [Website](https://sysbar.atanur.dev/)
+- [Every guide in one file](https://sysbar.atanur.dev/llms-full.txt)
+- [Source code](https://github.com/Atanur/sysbar)
+- [Changelog](https://github.com/Atanur/sysbar/blob/main/CHANGELOG.md)
+- [Accessibility](https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md)
+- [License (MIT)](https://github.com/Atanur/sysbar/blob/main/LICENSE)
+
+---
+
+# Free Mac menu bar system monitor — Sysbar
+
+Source: https://sysbar.atanur.dev/system-monitor/
+
+Menu bar monitor
+
+## A system monitor for the Mac menu bar.
+
+Sysbar shows CPU, GPU, memory, power, disk and network in the menu bar as thin level bars and numbers. Click it for a panel of graphs and the busiest apps. It uses under 1% of one core and about 20 MB of memory while it waits.
+
+### Pick the readouts you want
+
+Choose any of these on the System page, in Settings › Extensions › System, and drag them into the order you like:
+- CPU and GPU load;
+- memory use;
+- power the Mac draws;
+- disk and network activity.
+
+Each one is a thin level bar and a fixed-width number, such as 3%, 9.7G or 12W, so the menu bar never shifts when a value goes from 3% to 100%.
+
+The battery joins them only when it matters. On battery power, its charge appears once it drops to a level you choose: always, 80%, 50% (the default) or 20%. It stays neutral at first, then turns amber and red as the charge runs low.
+
+### Styles and colors
+
+The System page has three styles: bars and values, bars only, which is the smallest, or values only. The bars glide to a new level instead of jumping.
+
+Turn on colored bars and each bar starts neutral, then turns amber, orange and red as load rises. Turn it off and the bars follow the menu bar's own color. Both adapt to light and dark menu bars.
+
+### A panel with a card for each metric
+
+Click the readouts and a panel opens with one card per metric. Each card has a graph of its last 150 samples.
+- Cards are black, white and gray. Color appears only where it means something: a graph turns amber, orange and red as its load rises, and the charge going into the battery is green.
+- Disk, Network and Power draw two lines either side of a zero line: read and write, download and upload, what the Mac uses and what goes into the battery while it charges.
+- The Disk card's corner shows the room left, amber under 15% and red under 5%. The Network card's shows Wi-Fi or Ethernet.
+- Power shows the charge and time left on battery. On the adapter, a bolt sits beside the percentage, green while it charges.
+
+Click a card to open Activity Monitor on the matching tab, or Battery settings for Power. If Activity Monitor is already running, it comes to the front. The System page lays the cards out in one column or two. Right-click the menu bar item for Settings, Check for updates, About and Quit.
+
+### The busiest apps
+
+Below the cards, a Top apps table shows CPU, memory, GPU, network and estimated energy for each app. Helper processes fold into their app. CPU is a share of the whole Mac, like the CPU card, so the rows never add up to more than the total. The System page sets the columns and the number of rows, or hides the table.
+
+Per-app figures cover your own user's processes. Energy is macOS's own estimate, so it is lower than the total power. Network counts TCP and UDP sockets and leaves out local loopback traffic, and a VPN can make an app's figure differ from the Network card.
+
+### Light enough to leave on
+
+At rest, in the menu bar or beside the notch, Sysbar uses under 1% of a single core and about 20 MB of memory. Once the panel has been opened it settles at around 35 MB. It stops sampling while the Mac or its screens sleep.
+
+You choose the refresh rate with a slider on the System page, from 0.1 to 5 seconds. The default is 2 seconds. Faster refreshes use more CPU. A graph holds 150 samples, so it covers 15 seconds at the fastest rate and 5 minutes at the default. The apps table refreshes at most once a second.
+
+### Only what can be measured
+
+CPU, memory, disk and network come from macOS kernel counters. GPU usage comes from the graphics driver's statistics, and total power from the System Management Controller. On current macOS, CPU and memory power can't be read without root, so Sysbar leaves them out rather than guess. Values that are estimates say so.
+
+### Questions
+
+**Is there a free system monitor for the Mac menu bar?**
+
+Yes. Sysbar is free and open source under the MIT license, with no accounts, ads or in-app purchases. It shows CPU, GPU, memory, power, disk and network in the menu bar, on macOS 14 or later with Apple silicon.
+
+**How do I show CPU usage in the Mac menu bar?**
+
+Install Sysbar, right-click its menu bar item, choose Settings › Extensions › System and pick CPU under the readouts. It appears as a thin level bar with a percentage. The same page chooses bars, values or both.
+
+**How do I see GPU usage in the Mac menu bar?**
+
+Pick GPU on the System page, in Settings › Extensions › System, and it sits in the menu bar beside the other readouts. Its figure comes from the graphics driver's statistics. The panel gives it a card with a graph, and the Top apps table has a GPU column.
+
+**Will a system monitor slow my Mac down?**
+
+Sysbar is written in Swift against the system's own counters. At rest it uses under 1% of one core and about 20 MB of memory, and it stops sampling while the Mac sleeps. A faster refresh rate uses more CPU.
+
+**Does it work on Intel Macs?**
+
+No. Sysbar needs macOS 14 Sonoma or later on a Mac with Apple silicon (M1 or newer).
+
+---
+
+# A system monitor for the MacBook notch — Sysbar
+
+Source: https://sysbar.atanur.dev/notch/
+
+Around the notch
+
+## Put the MacBook notch to work.
+
+Sysbar can leave the menu bar and live at the top of the screen. Readings and tool icons sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. On a display without a notch, a small capsule does the same job.
+
+### Two ears and a panel
+
+The strip at the top of the screen is black by default and continues the notch, so the notch, the ears and the open panel read as one shape. In the default layout:
+- the left ear shows your readings, with the battery among them when it is shown;
+- the right ear holds an icon for each extension you have turned on, such as Stash, Clipboard and Timers;
+- while the heat is out of the ordinary, a heat-warning glyph shows first in the right ear, and while keep awake is on, a keep-awake glyph does.
+
+The strip never moves. The items in it are tabs: the readings open System, the icons open each extension's tab. Running timers show as rings on the island, and the window switcher drops its panel from the notch.
+
+### A panel that grows from under the notch
+
+Rest the pointer on an item, or click it, and the panel is drawn down from under the strip, on that item's tab. Rest it on the readings and it opens on System. Move away and it closes, or click to keep it open until you click outside it or press Esc. Click an item again to close the panel.
+
+Each page has the height of its own content, so the panel grows or shrinks when you change tab. System has a card with a graph for each metric, the busiest apps, and, when you have turned them on, buttons for temperatures and fans and for keep awake. Right-click the island for Settings and Quit.
+
+In Settings › Notch, Open on is hover by default, or click only. Show the island is always, or only while the pointer is on it, for when you want the top of the screen clear.
+
+### Arrange the ears
+
+Settings › Notch shows a true-to-scale preview of the top of your screen, closed or open, as you change things.
+- Left and right of the notch: every feature is listed: System, Temperature and fans, Keep awake, Stash, Clipboard, Timers, Dictation, Meetings, Switcher, Command Bar and Arrange. Put each in either ear, in the order you like. Drag a row, or use its menu to move it up, down or to the other side.
+- When it shows: a tab can show Always or Only when open. Fans and keep awake can also show While on, and when open, which is their default. Dictation and Meetings show While on, while they record, or Never. The Switcher, the Command Bar and Arrange show Always, Only when open or Never, which is their default: a button on the island that opens the switcher, opens the Command Bar, or opens a menu of places for the front window.
+- Readouts shown: from none to four, as many as fit beside the notch. Which readings, and in what order, is set on the System page, in Settings › Extensions › System.
+- Icons: colored or monochrome, and small, medium or large.
+
+An ear is never wider than the room beside the notch. When its items don't fit, the ones farthest from the notch are left out, and the readings give way first. A tab is also a page of the open panel, so one that is set to show only when open is still a click away. To remove a tool altogether, turn it off in Settings › Extensions.
+
+### Which displays, and what background
+
+Settings › Notch › Show on chooses the built-in display only (the default), all displays, each with its own island, or the display with the active menu bar. Sysbar measures the notch from the display each time, so it fits every model and scaling.
+
+A display without a notch, such as an external display, a Mac without a notch, or a MacBook with its lid closed, gets a small glass capsule in the middle of the menu bar. It opens into a card that grows beneath it.
+
+The background is automatic by default: black around the notch, glass on a display without one. You can also pick black, which always uses the dark look, or glass, which follows the system's light or dark look.
+
+### Out of the way in full screen
+
+While a full-screen app, such as a video or a game, is on a display, that display's island is hidden. Move the pointer onto the notch, or to the very top of the screen above it, and it comes back until the pointer leaves. Each display is judged on its own.
+
+### Switch between the notch and the menu bar
+
+The first-run welcome asks where Sysbar lives, in the menu bar or around the notch. To change it later, open Settings › General › Location and choose Notch. On a Mac without a notch the choice reads Top of screen. Sysbar then leaves the menu bar. Choose Menu bar to put it back whenever you like.
+
+### Questions
+
+**Is there a Dynamic Island for the Mac?**
+
+Sysbar gives the Mac's notch a similar job. Readings and tool icons sit in two ears beside the notch, and a panel grows from under it when you rest the pointer there or click. It is a system monitor with a few small tools, free and open source, for macOS 14 or later on Apple silicon.
+
+**What can I put beside the MacBook notch?**
+
+Your system readings (CPU, GPU, memory, power, disk, network and the battery) on one side, and an icon for each tool you turn on, such as fans, keep awake, Stash, Clipboard and Timers, on the other. You choose which go in which ear, in what order, when each shows, and how many readings fit.
+
+**Does it work on an external display or a Mac without a notch?**
+
+Yes. Where there is no notch, Sysbar shows a small glass capsule in the middle of the menu bar that opens into a card, the same way. With the setting for all displays on, each display has its own island.
+
+**Does the notch app get in the way of full-screen video?**
+
+It stays out of the way. While a full-screen app is on a display, that display's island is hidden until you move the pointer to the notch or the very top of the screen. You can also set the island to show only while the pointer is on it.
+
+**How do I move Sysbar back to the menu bar?**
+
+Open Settings › General › Location and choose Menu bar. The readings go back to the menu bar, and the island at the top of the screen goes away.
+
+---
+
+# Keep your Mac awake with the lid closed — Sysbar
+
+Source: https://sysbar.atanur.dev/keep-awake/
+
+Keep awake
+
+## Keep your Mac awake, even with the lid closed.
+
+Sysbar keeps a MacBook awake with its lid shut, for an hour, until a time you set, while it is charging or for as long as an app stays open. It turns itself off when the time is up or the battery runs low, and tells you why.
+
+### One tab, the time you need
+
+Turn on Keep awake in Settings › Extensions and Sysbar's panel gets a Keep awake tab, next to System, in the menu bar and under the notch. It has a tile for each way to keep the Mac awake:
+- 1 hour or 4 hours;
+- until a time you set, today, or tomorrow if that time has passed;
+- until you turn it off;
+- while the charger is connected, on laptops;
+- while an app stays open, picked from the apps that are running.
+
+On a laptop this keeps the Mac running with the lid closed, so a download, a build or a call carries on in your bag or on an external display. On a Mac without a lid, such as a Mac mini, Mac Studio or iMac, the same tiles keep it from going to sleep while idle.
+
+While it is on, the tab shows a large icon in a disc. When a set time is running, a ring around it empties as the time runs out, with the countdown beside it and a Turn off button. Around the notch, the keep-awake icon on the island takes the accent colour while it is on.
+
+### It never stays on by accident
+
+A closed Mac in a bag can get warm, so keeping awake always ends by itself:
+- when its time is up, or when the charger is unplugged for "while charging";
+- when the battery falls to 20% on battery power (10, 20 or 30% in Settings, and never off);
+- when Sysbar quits, crashes or stops responding.
+
+The tab says why it ended. If keeping awake is switched off elsewhere, Sysbar notices within seconds.
+
+### No password every time
+
+On a laptop, Sysbar sets the system's own sleep switch (pmset disablesleep) through a small helper that you approve once in System Settings. After that there is no password prompt. The helper only runs while Sysbar uses it, and can only set fan speeds and keep the Mac awake with the lid closed.
+
+### Stay "active" in chat apps
+
+With the Move the mouse when idle switch on the tab, Sysbar moves the mouse when you are away, so chat apps don't show you as idle. After a minute without input (30 seconds, 1, 2 or 5 minutes in Settings) the pointer takes a short curved trip and comes back. Nothing is clicked or typed, it waits while the screen is locked or off, and it asks for the Accessibility permission only when you turn it on.
+
+### Questions
+
+**Can a MacBook stay awake with the lid closed without an external display?**
+
+Yes. macOS normally sleeps when the lid closes unless a display, keyboard and power are connected. Sysbar keeps it awake with the lid closed on battery or on power, for the time you choose.
+
+**Will it drain my battery?**
+
+Keeping awake ends by itself when the battery falls to 20% on battery power, or 10 or 30% if you choose. It can't be set to run the battery flat.
+
+**How is it different from caffeinate?**
+
+caffeinate keeps the Mac from going to sleep while idle, but closing the lid still puts a MacBook to sleep. Sysbar keeps a closed MacBook awake, ends on its own, and lives with the rest of your system readings.
+
+**Does it need administrator rights?**
+
+Only once: macOS asks you to approve Sysbar's helper in System Settings the first time. On a Mac without a lid no helper is needed.
+
+---
+
+# Mac temperature monitor and fan control — Sysbar
+
+Source: https://sysbar.atanur.dev/fan-control/
+
+Temperatures and fans
+
+## Know why your Mac is warm, and set the fans yourself.
+
+Sysbar shows the CPU, GPU, memory and battery temperatures, and says in plain words what is warming the Mac. It warns only when the heat is out of the ordinary. On a Mac with fans, you can set them by hand, from a tab of their own.
+
+### Temperatures, and the reason for them
+
+Turn on Temperature and fans in Settings › Extensions and Sysbar's panel gets a Fans tab, next to System, in the menu bar and under the notch. A ring gauge shows the warmest part's temperature, coloured by heat. Below it is a tile for each part, CPU, GPU, memory and battery, with a heat bar and the warmest one marked. Each temperature is the mean of the hotter half of that part's sensors. Celsius or Fahrenheit is chosen in Settings › Extensions › Temperature and fans.
+
+Beside the gauge, the tab names what is warming the Mac, with a short explanation and the trend in degrees per minute:
+- processor work: the cores are the warmest part;
+- graphics work: language models, rendering, games;
+- heavy work: the processor and the graphics processor are both busy;
+- cooling down: the load has dropped and the temperature is falling;
+- warm at rest: little is running, but the Mac stays warm;
+- cooling at its limit: the fans are working hard and the heat isn't going away;
+- slowing down to cool: macOS is lowering performance to bring the temperature down.
+
+When all is well, it says Normal or Cool. A graph under the tiles follows the warmest part over the last minutes, with its low and high. If a Mac's sensors can't be read, the tab says so, and it only appears on a Mac that reads its temperatures.
+
+### A warning that waits for a reason
+
+A thermometer appears in the menu bar only when the heat is out of the ordinary. A busy chip in the 80s is not. Around the notch, the fans' icon takes the warning's colour. With the warning on, opening the panel goes straight to the Fans tab.
+
+Settings › Extensions › Temperature and fans has a Heat warning choice:
+- Off, Early (about 10° sooner), Default or Late (about 5° later);
+- macOS slowing the Mac down, and cooling that can't keep up, count at every setting except Off.
+
+### Fan control with one slider
+
+On a Mac with fans, the fan card shows each fan turning at a pace that follows its speed, with its rpm and a speed bar, or Stopped when it isn't turning. A switch sets the fans to Automatic, where macOS runs them, or Manual. Manual has a slider, from each fan's minimum speed to its maximum, and three steps: Quiet, Balanced and Full. Switching to Manual starts from the fans' current speed, so nothing jumps.
+
+Around the notch, the fans' icon on the island takes the heat warning's colour, and is filled while you set the fans by hand.
+
+### Fans go back to automatic
+
+Manual control never outlives Sysbar. The fans return to automatic when:
+- Sysbar quits, crashes or stops responding, within 15 seconds;
+- the Mac goes to sleep;
+- you turn Temperature and fans off in Settings, which also gives the fans back to macOS.
+
+### Approve the helper once
+
+Setting fan speeds needs a small helper, which macOS asks you to approve once in System Settings. After that there is no password prompt. The helper can only set fan speeds and keep the Mac awake, and it accepts only Sysbar signed by the same developer.
+
+### Questions
+
+**Why is my Mac so hot?**
+
+Open the Fans tab in Sysbar's panel. It names the cause: processor work, graphics work such as a language model, rendering or a game, both at once, heat left from earlier work or warm surroundings, or macOS slowing down to cool. If it says the Mac is cooling at its limit, check that the vents are free and the Mac is on a hard surface.
+
+**How do I check my Mac's temperature?**
+
+Open the Fans tab in Sysbar's panel. It shows the CPU, GPU, memory and battery temperatures, in Celsius or Fahrenheit, and a graph of the last minutes. A thermometer joins the menu bar only when the heat is out of the ordinary.
+
+**Can I control the fans on an Apple silicon Mac?**
+
+Yes, on a Mac with fans. Switch the Fans tab from Automatic to Manual and drag the slider between the fans' minimum and maximum speed, or pick Quiet, Balanced or Full. Sysbar needs macOS 14 or later and a small helper that you approve once.
+
+**Do the fans go back to automatic if the app quits?**
+
+Yes. They return to automatic when Sysbar quits, crashes or stops responding, and when the Mac sleeps.
+
+**Does fan control need administrator rights?**
+
+Only once: macOS asks you to approve Sysbar's helper in System Settings the first time. Reading the temperatures needs no helper.
+
+---
+
+# Clipboard history for Mac, free and open source — Sysbar
+
+Source: https://sysbar.atanur.dev/clipboard-history/
+
+Clipboard history
+
+## Clipboard history for your Mac, kept on your Mac.
+
+Sysbar remembers what you copy: text, links, rich text, images and files. Search it, and put anything back on the clipboard later. One shortcut opens the list at the pointer. Nothing leaves the Mac, concealed copies from password managers are never kept, and it stays off until you turn it on.
+
+### What it keeps
+
+Everything you copy, newest first:
+- text and links;
+- rich text, with its formatting;
+- images, of any size;
+- files.
+
+Each kind can be switched off in Settings › Extensions › Clipboard. Kinds that are off are not recorded at all, except that rich text turned off is kept as plain text. With the history on, Sysbar's panel has a Clipboard tab where you search the copies, filter them by kind and clear them. If the Stash is on too, a copied file, text or link can go from the history into any stash.
+
+### One shortcut, at the pointer
+
+Record a shortcut under Show Clipboard History in the same settings page. Press it and a small panel opens at the pointer:
+- type to search the copies;
+- ⌘1 to ⌘5 filter by kind;
+- the arrow keys move through the list;
+- Return puts the item back on the clipboard, ready to paste with ⌘V.
+
+Sysbar reads the clipboard's change count twice a second and needs no permission from macOS.
+
+### How much it keeps
+
+You choose how many items to keep, from 25 to 200 (50 by default), and for how long: 1 day, 1 week, 1 month, 3 months or forever, which is the default. Older copies are deleted, counted from the last time an item was copied. When you copy the same thing twice, the first copy moves to the top, or you can keep both.
+
+### Concealed copies are never kept
+
+When a password manager marks a copy as concealed, Sysbar never records it. Anything copied in Keychain Access or Passwords is skipped too, and you can add other apps to the list of ignored applications.
+
+### Stored only on this Mac
+
+The history lives in ~/Library/Application Support/Sysbar/Clipboard, in a folder only your account can read, unless you pick another folder in Settings. Moving the folder carries the history with it. Sysbar has no accounts and no analytics, and nothing you copy is sent anywhere.
+
+Clear Clipboard History deletes every copy. Turning the history off keeps it, so it is there when you turn it back on. Removing Clipboard in Settings › Extensions (the ⋯ menu, then Remove…) moves the history to the Trash.
+
+### Questions
+
+**Is there a free clipboard manager for Mac?**
+
+Yes. Sysbar is free and open source under the MIT license, and clipboard history is one of its features. It needs macOS 14 or later on a Mac with Apple silicon, and the history is off until you turn it on in Settings › Extensions › Clipboard.
+
+**How do I see my clipboard history on a Mac?**
+
+Open the Clipboard tab in Sysbar's panel, or press the shortcut you recorded for Show Clipboard History. The shortcut opens a panel at the pointer where you type to search, press ⌘1 to ⌘5 to filter by kind, and press Return to copy an item back.
+
+**Does a clipboard manager keep my passwords?**
+
+Sysbar never keeps copies that password managers mark as concealed, nor anything copied in Keychain Access, Passwords or the other apps you ignore.
+
+**Where is my clipboard history stored?**
+
+Only on your Mac, in a folder that only your account can read. The default is ~/Library/Application Support/Sysbar/Clipboard, and Settings can move it. Turning the history off keeps it; removing Clipboard in Settings › Extensions moves it to the Trash.
+
+**Does it need any permission from macOS?**
+
+No. It checks the clipboard's change count twice a second and needs no permission.
+
+---
+
+# Mac file shelf: stash files, text and links — Sysbar
+
+Source: https://sysbar.atanur.dev/stash/
+
+Stash
+
+## A file shelf at the top of your Mac's screen.
+
+Stash holds files, text and links while you move between apps. Drag files to the notch, drop them on a stash you named, and drag them out again when you need them. Nothing is copied: Sysbar remembers where each file is. It is free and open source, and it is off until you turn it on.
+
+### Named stashes, each with a colour
+
+A stash is a named place for things you want close at hand: Work, School, Project. There is always a Main stash, which cannot be renamed or deleted. Add as many others as you like, and each gets its own colour from a fixed palette, so you can tell them apart by colour as well as by name.
+
+Turn Stash on in Settings › Extensions › Stash and Sysbar's panel gets a Stash tab. A tab bar along its top has one tab per stash, with its colour, name and number of items, and a New Stash tab at the end. Choose a tab to see what is in that stash, or drop files on it to add them. Double-click a stash, or use its menu, to rename it, change its colour or delete it. Two stashes cannot share a name.
+
+### Files are followed, not copied
+
+A file in a stash is remembered by where it is. If you move or rename it in Finder, Sysbar still finds it. If it is gone, the item says File not found. Text and links go into a stash too, from the clipboard.
+
+Each item can be:
+- dragged out into any other app, and it stays in the stash;
+- opened, or previewed with Quick Look, or shown in Finder;
+- moved to another stash from its Move to menu;
+- removed.
+
+A double-click opens a link or copies text back to the clipboard.
+
+### Pick a stash while you drag
+
+Stashes live in Sysbar's island or panel, not in windows of their own, so nothing else appears on your desktop. Start dragging files, then do any one of these:
+- drag them over the notch, and the island opens downward into a picker;
+- shake the pointer during the drag;
+- hold a modifier key, ⇧ by default (Shift, Option, Control or Command).
+
+The picker shows one coloured tile per stash, plus New Stash. Drop the files on a tile and they are filed there. Dropping on New Stash makes a stash with the next free name, adds the files and brings up the Stash tab so you can name it. With Sysbar in the menu bar rather than around the notch, shaking or the modifier key opens the Stash tab of the popover instead.
+
+In Settings › Extensions › Stash you can set how sensitive the shake is, which key opens the picker, whether dragging over the island opens it, and which apps never bring it up. Shaking and the modifier key read mouse events only, so Stash needs no permission.
+
+### Keyboard shortcuts
+
+Record two global shortcuts under Settings › Extensions › Stash › Keyboard shortcuts:
+- New Stash makes one and brings up its tab with the name ready to type;
+- Add Clipboard to Stash puts the files or text you just copied in a stash: the one that last took something, Main, or one you name in Settings.
+
+Add Clipboard to Stash reads the clipboard itself, so it works even with clipboard history off.
+
+### Where stashes are kept
+
+Stashes are saved in ~/Library/Application Support/Sysbar/Stashes, in a folder only your account can read. You can keep them in another folder under Storage in the same settings page. Turning Stash off, or resetting Settings, does not delete them.
+
+### Questions
+
+**Is there a free file shelf for Mac?**
+
+Yes. Sysbar's Stash is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Extensions › Stash.
+
+**How do I drag files to the notch on a Mac?**
+
+Turn on Stash, and put Sysbar around the notch in Settings › General › Location. Then drag files toward the notch. It opens downward into a picker with one tile per stash, and you drop the files on the one you want.
+
+**Does a stash copy or move my files?**
+
+Neither. A stash remembers where each file is, so the file stays where it was, and Sysbar follows it if you move or rename it in Finder.
+
+**Does it work on a Mac or display without a notch?**
+
+Yes. On a display without a notch, such as an external one, a small glass capsule in the middle of the menu bar does the same job. If Sysbar lives in the menu bar, shaking the pointer or holding a modifier key while you drag opens the Stash tab of its popover.
+
+**What happens to my files when I delete a stash?**
+
+Sysbar asks first if the stash holds items. By default its items move to Main, and you can choose in Settings to delete them with it. The files themselves are never touched.
+
+---
+
+# Pomodoro and countdown timers for Mac — Sysbar
+
+Source: https://sysbar.atanur.dev/timers/
+
+Timers
+
+## Focus rounds and countdowns, beside the notch.
+
+Timers runs pomodoro-style focus rounds with short and long breaks, and plain countdowns. Click a length to start. Whatever is running shows as a ring on Sysbar's island, or as an item of its own in the menu bar. It is free and open source, and it is off until you turn it on.
+
+### Start with one click
+
+Turn Timers on in Settings › Extensions › Timers and Sysbar's panel gets a Timers tab. It lists a few ready lengths for focus rounds and for countdowns. Click one and it starts. Custom offers more lengths.
+
+A focus round alternates work and rest: focus, a short break, focus again, and after a number of rounds a long break. A countdown is a single timer that counts down once.
+
+A running focus shows a dial with pause, skip and stop. Skip moves on to the next part, whether that is a break or the next focus.
+
+### Rings on the island, or a menu bar item
+
+With Sysbar around the notch, each running timer is a small ring on the island beside the notch. Rest the pointer on the notch and it can preview the timers without opening the panel. When Sysbar lives in the menu bar instead, running timers get a menu bar item of their own, which you can switch off in settings.
+
+When a timer ends, the island or panel opens on the Timers tab, and an alert sound plays unless you turned it off.
+
+### Settings you can change
+
+Under Settings › Extensions › Timers:
+- lengths of a focus round, a short break and a long break, and how many rounds come before a long break;
+- start the next part by itself, so a break begins when focus ends, instead of waiting for you;
+- pause when you step away, and ask what to do when you come back. The keep-awake mouse mover does not count as you, so it will not fool this;
+- a Focus mode during focus rounds, through two shortcuts you make in the Shortcuts app, one that turns it on and one that turns it off;
+- the alert sound and the menu bar item;
+- keep the Mac awake while a timer runs.
+
+The Focus mode part needs those two shortcuts to exist. Sysbar runs them at the start and end of a focus round, and does nothing else with Focus.
+
+### Questions
+
+**Is there a free pomodoro timer for the Mac menu bar?**
+
+Yes. Timers is part of Sysbar, which is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and Timers is off until you turn it on in Settings › Extensions › Timers.
+
+**Can I see a timer at the notch?**
+
+Yes. With Sysbar around the notch, running timers show as rings on the island beside it, and resting the pointer on the notch can preview them. On a display without a notch, a small capsule in the middle of the menu bar does the same job.
+
+**How do I make a custom timer length?**
+
+Choose Custom on the Timers tab. The lengths of focus rounds and breaks, and how many rounds come before a long break, are set in Settings › Extensions › Timers.
+
+**Can a timer turn on Focus mode?**
+
+Yes, through two shortcuts you make in the Shortcuts app, one to turn Focus on and one to turn it off. Choose them in Timers settings and Sysbar runs them around focus rounds.
+
+**Does it keep my Mac awake?**
+
+Only if you ask it to. There is a setting to keep the Mac awake while a timer runs.
+
+---
+
+# Window switcher for Mac that shows every window — Sysbar
+
+Source: https://sysbar.atanur.dev/window-switcher/
+
+Switcher
+
+## A window switcher that drops down from the notch.
+
+Hold ⌘ and press Tab. A panel drops down from the notch with a row of icons, one for each window of every app, on every desktop. Release ⌘ to switch. It is free and open source, and it is off until you turn it on.
+
+### One icon per window
+
+The row has an icon for every window, not only for every app. An app with three windows shows three times. Apps that have no windows come last, because ⌘Tab shows every running app. Windows on other desktops, minimized windows and hidden apps are all in the row.
+
+Under the row, the title and app of the selected window are on the left. On the right is its state when it has one: Hidden, Minimized, Other desktop or No windows.
+
+### Keys
+- Tab moves along the row, and holding it keeps moving. ⇧ goes back.
+- Release ⌘ to switch, including to a window on another desktop, a minimized window or a hidden app.
+- A quick press and release goes back to the previous window without showing the panel.
+- Each icon has a number badge. 1 to 9 and 0 switch straight to that window.
+- Q quits the app, W closes the window, M minimizes it and H hides the app.
+- Other letters search by title and app. Esc cancels.
+
+### Looks and shortcut
+
+The panel follows the island's background, black or glass. On a display without a notch it is a card under the menu bar. You can change the shortcut in Settings › Extensions › Switcher.
+
+### Using ⌘Tab
+
+If you keep the shortcut as ⌘Tab, macOS's own app switcher is turned off while Switcher is on. It comes back when you turn Switcher off or quit Sysbar, and if Sysbar crashed, at the next launch.
+
+### Permission
+
+Switcher needs the Accessibility permission, to read window titles and raise windows. By default it shows icons and titles. Turn on Window previews in Settings › Extensions › Switcher to see a picture of each window instead; that needs the Screen Recording permission, and the pictures are taken when it opens and never leave the Mac.
+
+Apps you never switch to, Finder for example, can be left out under Hidden apps on the same page.
+
+Turn it on in Settings › Extensions › Switcher. The first-run welcome offers it too.
+
+### Questions
+
+**Is there a free window switcher for Mac?**
+
+Yes. Switcher is part of Sysbar, which is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Extensions › Switcher.
+
+**How do I switch between windows of the same app on a Mac?**
+
+With Switcher on, every window has its own icon in the row, so an app with several windows appears several times. Press Tab to the one you want, or press its number, and release ⌘.
+
+**Does it need Screen Recording permission?**
+
+Only for window previews, which are off until you turn them on. With icons and titles it needs Accessibility only.
+
+**What happens to the built-in ⌘Tab?**
+
+While Switcher is on and uses ⌘Tab, macOS's app switcher is turned off. It comes back when Switcher is turned off or Sysbar quits, and after a crash it comes back at the next launch. You can also choose a different shortcut for Switcher.
+
+**Does it work on a display without a notch?**
+
+Yes. There the panel is a card under the menu bar.
+
+---
+
+# Move and resize Mac windows with keyboard shortcuts — Sysbar
+
+Source: https://sysbar.atanur.dev/arrange-windows/
+
+Arrange
+
+## Move and size the front window from the keyboard.
+
+Arrange puts the front window in a half, a third, a quarter or the whole screen with one shortcut, and sends it to another display. It is free and open source, and it is off until you turn it on.
+
+### The default keys
+
+Hold ⌃⌥ and press:
+- ← → ↑ ↓ for a half. Press the same half again and it becomes two thirds, then one third;
+- U I J K for the quarters: top left, top right, bottom left, bottom right;
+- D F G for the thirds: first, center, last. On a portrait screen the thirds run top to bottom;
+- E T for two thirds;
+- ↩ to maximize;
+- C to center the window, keeping its size;
+- ⌫ to restore it to where it was before it was first arranged.
+
+### Other displays
+
+Add ⌘ and press ← or →, so ⌃⌥⌘← and ⌃⌥⌘→, to send the window to the previous or next display. It keeps its place and its share of the screen: a left half stays a left half.
+
+### Gaps, every window, and layouts
+
+Set a gap in Settings › Extensions › Arrange, up to 40 points, and halves, quarters, thirds and maximize keep that much room from the screen's edges and between windows side by side.
+
+Four shortcuts lay out every window on the front window's screen at once: ⌃⌥A tiles them in a grid, V in columns, H in rows and Y in a cascade, the front window first.
+
+⌃⌥S saves where every window is and ⌃⌥L puts them back, one layout for each set of displays. Arrange can also put them back by itself when the same displays are connected again.
+
+### Your own keys
+
+In Settings › Extensions › Arrange you can change the held keys by recording your own two or three of ⌃ ⌥ ⇧ ⌘. The display shortcuts add one more key, ⌘, or ⇧ if ⌘ is already held. Every single shortcut can also be recorded again.
+
+Each group (halves, quarters, thirds, size and position, displays) can be turned off, so its keys stay free for other apps.
+
+### What it leaves alone
+
+Arrange has no drag-to-edge snapping, because macOS has its own. Full-screen windows are left alone.
+
+### Permission
+
+Arrange needs the Accessibility permission, to move and resize other apps' windows. Nothing leaves the Mac. Turn it on in Settings › Extensions › Arrange. The first-run welcome offers it too, with the choice of keys.
+
+### Questions
+
+**How do I snap a window to half the screen on a Mac?**
+
+Turn on Arrange, then hold ⌃⌥ and press an arrow key. ← is the left half, → the right, ↑ the top and ↓ the bottom. Press the same arrow again for two thirds, then one third.
+
+**Is there a free window manager for Mac?**
+
+Yes. Arrange is part of Sysbar, which is free and open source under the MIT license. It needs macOS 14 or later on a Mac with Apple silicon, and it is off until you turn it on in Settings › Extensions › Arrange.
+
+**How do I move a window to another display?**
+
+Hold ⌃⌥⌘ and press ← or →. The window goes to the previous or next display and keeps its place and share of the screen.
+
+**Can I change the shortcuts or stop them clashing with another app?**
+
+Yes. Record your own held keys, re-record any single shortcut, or turn off a whole group so its keys are free for other apps.
+
+**Can I undo an arrangement?**
+
+Press ⌃⌥⌫ to put the window back where it was before it was first arranged.
+
+---
+
+# Dictation for Mac with Whisper, on device — Sysbar
+
+Source: https://sysbar.atanur.dev/dictation/
+
+Dictation
+
+## Hold two keys, speak, and the words are typed where you are.
+
+Dictation turns what you say into text with Whisper speech models that run on the Mac, and types it into the text field you are in. Nothing you say leaves the Mac. It is free and open source, and it is off until you turn it on.
+
+### How it works
+- Hold fn⇧ and speak. A red microphone appears beside the notch while it listens, its halo following your voice;
+- let go. A waveform shows while the model writes down what you said, usually in a second or two;
+- the text is typed into the text field you are in. With no text field in front, it is left on the clipboard to paste. What was on the clipboard before is put back, and the dictation is kept out of clipboard histories.
+
+When Sysbar is in the menu bar instead of around the notch, the microphone shows there.
+
+### Choosing a model
+
+Settings › Extensions › Dictation lists six Whisper models. Each is rated for accuracy and speed in the language you speak, with the share of words it gets wrong in a standard test (FLEURS). Errors by language compares them in 29 languages.
+- Whisper Base, 82 MB: tiny and very fast, best for English;
+- Whisper Small, 264 MB: fast and small, with more mistakes;
+- Whisper Medium, 823 MB: more accurate than Small, a little quicker than Turbo;
+- Whisper Large v3 Turbo (compact), 574 MB: Turbo in a smaller download, nearly as accurate;
+- Whisper Large v3 Turbo, 874 MB: the best balance of accuracy and speed, and the one recommended;
+- Whisper Large v3, 1.08 GB: the most accurate, and the slowest.
+
+A model is downloaded once, checked against its checksum, and kept on the Mac. It is loaded when you start speaking and let go of after a few minutes unused, so it takes no memory while you are not dictating.
+
+### Language
+
+Choose the language you speak, or let the model tell. Choosing it is faster and more accurate. The models know about a hundred languages; the ratings cover 29 of them.
+
+### Style
+
+One style for everything you dictate. The words stay as you said them; only the capitals and the punctuation change:
+- Writing, for email and documents: capitals and full punctuation;
+- Messages, for work messages: capitals, without the full stop at the end;
+- Chat, for quick chats with friends: no capitals and no full stop;
+- Cheerful, when it should sound upbeat: an exclamation mark at the end.
+
+### Your words, and fixes
+
+Add the names and terms you use, such as people, products or places, and the model is told to expect them, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: whenever it writes "sis bar", type "Sysbar". Fixes match whole words, whatever their case.
+
+### Other sounds while recording
+
+While you speak, the Mac's sound is turned down, so music does not talk over you and the microphone does not hear the speakers. It comes back when you let go, or when you press Esc. Choose to mute it instead, or to leave it.
+
+### Your own shortcut
+
+Record another shortcut: two or more of fn ⌃ ⌥ ⇧ ⌘ held on their own, or a key with modifiers, such as ⌥Space. Choose Hold to record while the keys are down, or Press to start with one press and stop with the next.
+
+Esc throws a recording away. Using fn⇧ with an arrow key to select text never starts one.
+
+### Silence stays silent
+
+Speech models are known to make up a sentence when they hear nothing. Dictation types nothing for a recording without speech: it checks how loud the recording is, and a small voice detector leaves out the parts where nobody spoke.
+
+### Permissions and privacy
+
+Dictation needs the Microphone permission, to hear you, and Accessibility, to type into other apps. Without Accessibility the text is left on the clipboard. Recordings stay in memory only while they are written down and are never saved or sent anywhere.
+
+### Questions
+
+**Is there free, offline dictation for Mac?**
+
+Yes. Dictation is part of Sysbar, which is free and open source under the MIT license. The speech models run on the Mac, so it works without an internet connection once a model is downloaded. It needs macOS 14 or later on a Mac with Apple silicon.
+
+**Can I use Whisper on my Mac without the command line?**
+
+Yes. Turn on Dictation in Settings, download a model with one click, and hold fn⇧ to speak in any app.
+
+**Which model should I pick for my language?**
+
+Large v3 Turbo for most people. Open Errors by language in Settings to compare the six in your language: Base and Small are much quicker but make more mistakes, and Large v3 is a little more accurate but slower.
+
+**Does it work in every app?**
+
+It types into any app that has a text field in front. If none is focused, the text is left on the clipboard for you to paste.
+
+**Is what I say sent anywhere?**
+
+No. The audio and the text stay on the Mac. The only things Sysbar downloads are the models you choose and its daily update check.
+
+---
+
+# Record and transcribe Zoom, Teams and Meet calls on your Mac — Sysbar
+
+Source: https://sysbar.atanur.dev/meetings/
+
+Meetings
+
+## Record a call, and get it written down on your Mac.
+
+When a call starts, Sysbar asks from the notch whether to record it. When it ends, the call is written down on this Mac with Whisper, saying who spoke when. No bot joins the call and nothing leaves the Mac. It is free and open source, and it is off until you turn it on.
+
+### How it works
+- A call app starts using the microphone: Zoom, Microsoft Teams, Google Meet in a browser, FaceTime, Slack, Webex, Discord, WhatsApp or Telegram. A question drops from the notch: Record this call? With no answer, it goes away after half a minute;
+- choose Record. A red light beside the notch shows while it records; click it to stop;
+- the call ends when the app lets go of the microphone. Sysbar then writes it down with the speech model chosen in Dictation, in its language, with its words and fixes.
+
+### Who said what
+
+Your microphone and what the Mac plays are recorded apart: your side is Me, everyone else's is Others. The two are put together by time into one conversation, each line marked with its time and speaker. When the microphone also picks up the speakers, those lines are recognised and left out, so the others' words are not written twice.
+
+### Where the transcripts are
+
+Each call gets a folder with its transcript as a Markdown file, in Settings › Extensions › Meetings, where calls can be opened, shown in Finder or deleted. The recording is deleted once the call is written down, unless you turn on Keep the audio.
+
+### Consent
+
+Recording a call may need everyone's consent where you live. Tell the others before you record; the question under the notch reminds you each time.
+
+### Permissions and privacy
+
+Meetings needs the Microphone permission for your side, and System Audio Recording, which macOS asks for the first time you record, for the others'. Recording the others needs macOS 14.2 or later. Audio and transcripts stay on the Mac; nothing is uploaded, and no bot joins the call.
+
+### Questions
+
+**How do I transcribe a Zoom or Teams call on a Mac for free?**
+
+Turn on Meetings in Sysbar and download a speech model in Dictation. When the call starts, choose Record; when it ends, the transcript is written on your Mac.
+
+**Does a bot join the meeting?**
+
+No. Sysbar records what your Mac hears and plays, so nobody else sees anything join the call. That is also why you should tell the others you are recording.
+
+**Does it work with Google Meet?**
+
+Yes. Meet runs in your browser, and Sysbar asks when the browser starts using the microphone for the call.
+
+**Can it tell the other people apart?**
+
+Not yet. It tells your side from everyone else's, because the two are recorded apart. Telling several other people apart is planned.
+
+**Does it summarise the call?**
+
+No. It writes down what was said, word for word, on your Mac. There is no summary, which would need a language model.
+
+---
+
+# Monitor a Linux server from the Mac menu bar — Sysbar
+
+Source: https://sysbar.atanur.dev/server-monitoring/
+
+Servers over SSH
+
+## Watch your servers from the Mac menu bar.
+
+Add a Linux server or another Mac and it gets its own tab beside This Mac, with its CPU, memory, load, network and busiest processes. Sysbar reads it over SSH with your own keys, and installs nothing on it.
+
+### Nothing to install on the server
+
+For each sample, Sysbar sends a small read-only script to the machine over ssh. The script prints a few numbers and ends. No agent is installed and nothing on the server is changed.
+
+The connection uses the ssh already on your Mac:
+- your ssh keys or ssh-agent. Sysbar never asks for a password and never stores one;
+- known host keys only. An unknown host key is never accepted automatically, so you connect once from Terminal first;
+- no retries. A failed login isn't tried again, so it won't trip fail2ban.
+
+The ssh connection is shared between samples, so reopening the panel does not log in again.
+
+### What you see
+
+Each device has its own cards, with a graph for each:
+- CPU and memory;
+- load average;
+- network, download and upload;
+- disk and NVIDIA GPU, where the machine reports them;
+- a table of the busiest processes.
+
+On a Linux server the table leaves out idle kernel threads. On a remote Mac it lists apps the way Activity Monitor does, with helper processes counted toward their app.
+
+### Another Mac, with a Power card
+
+A Mac with Remote Login turned on works like a server. It can also show a Power card: the watts it draws with a graph and, for a laptop, the charge, the time left, the adapter and what goes into the battery. Hovering splits the draw into CPU, GPU and Neural Engine.
+
+The Power card needs passwordless sudo for powermetrics on that Mac. It shows the chip's draw, not the wall's. Turn it on on the device's page in Settings.
+
+### Find devices instead of typing addresses
+
+In Settings › Devices, the add button offers Add manually… and Find on this network…. Finding lists the Macs with Remote Login on in your network, and your Macs and Linux machines in Tailscale, each with the commands to connect it already filled in. Sysbar only reads these lists and connects to nothing until you add a device. macOS asks once to allow Sysbar on the local network, and a Tailscale address also works away from this network.
+
+The same page has How to connect a device: the few commands to run once on a server and on this Mac, each with a copy button. Sysbar runs none of them and never sees your password.
+
+### Set each device up on its own
+
+A device's page in Settings checks it when you open it and shows a green or red dot in the sidebar. There you choose:
+- its cards, turned on or off and dragged into any order;
+- its refresh rate, from 2 to 30 seconds (5 by default);
+- keep monitoring after closing: off, 1, 5, 15 or 60 minutes, or always (5 minutes by default);
+- its icon: a server, cloud, NAS, PC or a Mac.
+
+A device is sampled while its tab is shown, and for the keep-monitoring time after the panel closes, so its graphs are still there when you come back. Removing a device only makes Sysbar forget it. Nothing changes on the device.
+
+### Questions
+
+**How can I monitor a Linux server from my Mac menu bar?**
+
+Add it in Settings › Devices with its address and your user name. Sysbar connects over SSH with your own key or ssh-agent, and the server gets its own tab beside This Mac with CPU, memory, load average, network, disk and NVIDIA GPU where available, plus its busiest processes.
+
+**Do I need to install an agent on the server?**
+
+No. Sysbar sends a small read-only script over ssh for each sample. Nothing is installed on the server.
+
+**Does it use passwords or SSH keys?**
+
+Your ssh keys or ssh-agent. Sysbar never asks for a password and never stores one, and it never accepts an unknown host key on its own, so connect once from Terminal first.
+
+**Can I monitor another Mac remotely?**
+
+Yes. Turn on Remote Login on that Mac and add it like a server. It can also show a Power card, which needs passwordless sudo for powermetrics on that Mac.
+
+**Does it keep watching after I close the panel?**
+
+For as long as you choose, per device: off, 1, 5, 15 or 60 minutes, or always. The default is 5 minutes, so the graphs are still there when you come back.
+
+---
+
+# A keyboard launcher for the Mac notch: apps, files, translate, currency — Sysbar
+
+Source: https://sysbar.atanur.dev/command-bar/
+
+Command Bar
+
+## Press ⌘Space, type a few letters, and it is done.
+
+A search drops from under the notch that opens apps and files, runs Sysbar's actions and the Mac's own commands, does sums, converts units and currencies, tells the time anywhere, translates text and searches the web. It learns what you use, so the right thing comes first. Free, open source, and off until you turn it on.
+
+### Find anything
+- Apps: type a few letters of the name, or its initials, as in “vsc” for Visual Studio Code;
+- files: found by name through Spotlight, with build folders and dependencies left out; ⌘Return shows one in Finder;
+- Sysbar's actions: start a focus round or a countdown (“10m”), keep the Mac awake, place the front window, open the clipboard history or a new stash, and every Settings page;
+- the Mac's commands: lock the screen, sleep, turn off the displays, dark mode, mute, empty the trash, restart, shut down and log out. Those that cannot be taken back ask for Return a second time.
+
+Results are grouped under headings: Results, Applications, Commands, Files and Web.
+
+### Type to get an answer
+- Sums: 12*7+3; Return copies the result;
+- units: 10 km to mi, 100 c in f, 5 kg lb;
+- currencies: 100 usd to try, at the European Central Bank's latest rates;
+- the time in a city: time in tokyo;
+- the web: g swift for Google, yt for YouTube, w for Wikipedia, gh for GitHub, and your own keywords;
+- emoji: :heart types it where the cursor is.
+
+### Translate, Currency, processes and ports
+
+Some things need more than one line, so they open inside the bar itself. Translate shows the text and its translation side by side, with the language found for you; Return copies the translation and ⌘Return types it where you were. Currency converts between two currencies with their flags and the rate. Quit a Process and Listening Ports list what is running and what holds a port, such as port 3000, and quit it after a second Return. Escape goes back to the search.
+
+### It learns what you use
+
+The commands you run most, and lately, come first. What you chose after typing the same letters comes first next time, so “c” finds Chrome for someone who opens Chrome with “c”. Apps also rise with how often macOS has seen them opened, so this works from the first day. The counts stay on this Mac, and Settings can forget them.
+
+### Quick keys, aliases and snippets
+- Put up to five apps on quick keys: ⌥1 to ⌥5 open them from anywhere, and their icons sit beside the search field with their numbers;
+- ⌘K on a row opens its actions: show in Finder, copy the path, assign a quick key (a slot another app already uses shows that app's name) or set an alias;
+- an alias is a word that runs a command at once;
+- snippets are text you keep, typed where the cursor is, with {date}, {time} and {clipboard} filled in.
+
+### Privacy
+
+Each part can be turned on or off on its own in Settings › Extensions › Command Bar. Only Translate, which sends the text to Google Translate, and Currency, which asks frankfurter.dev for the rates, use the network, and only when you use them. Lock and dark mode need no permission; typing a snippet or an emoji where you are uses the Accessibility permission, and emptying the trash or restarting asks macOS once to let Sysbar control Finder or the system.
+
+### Questions
+
+**Is it a free alternative to Spotlight for opening apps?**
+
+Yes. Press ⌘Space and type: apps, files, Sysbar's actions and the Mac's commands are found as you type, and the ones you open most come first. While the Command Bar is on, it takes ⌘Space from Spotlight and gives it back when you turn it off; pick another shortcut in Settings and Spotlight is left alone.
+
+**How does it decide what comes first?**
+
+It counts how often and how lately you run each command, and remembers what you chose after typing the same letters, so “c” leads to the app you open with “c”. Apps also rise with how often macOS has seen them opened.
+
+**Does anything leave my Mac?**
+
+Only when you use Translate, which sends the text to Google Translate, or Currency, which asks frankfurter.dev for the European Central Bank's rates. Everything else stays on the Mac, including what you use most.
+
+**Can I open my favourite apps without typing?**
+
+Yes. Put up to five apps on quick keys: ⌥1 to ⌥5 open them from anywhere. Their icons also sit beside the search field.
+
+**Can I add my own extensions?**
+
+Not third-party ones. Every part is built into Sysbar and can be turned on or off on its own in Settings › Extensions › Command Bar.
+
+---
+
+# Sysbar extensions: turn features on or off, or write your own in JavaScript
+
+Source: https://sysbar.atanur.dev/extensions/
+
+Extensions
+
+## Every feature is an extension. Write your own, too.
+
+Sysbar comes with System only. Settings › Extensions lists everything else it can do, what each part uses, and a switch for each; all of them start off. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.
+
+### The Extensions page
+
+Open Settings › Extensions and All Extensions lists them in three groups: System, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation and Meetings), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
+- Accessibility, Screen Recording, Microphone and System audio, the macOS permissions;
+- Automation, Local network and Helper, the small helper that sets fan speeds and keeps the Mac awake;
+- Clipboard, Files and Internet.
+
+Below All Extensions the sidebar has a System page, then a page for each official extension that is on, then a page for each community extension that is on. Pages of extensions that are off are not listed. Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.
+
+### Turn a feature on, off or remove it
+
+A feature that is off disappears from the Settings sidebar and from the menus, and it does no work. Turn it on again here whenever you like; its settings are kept, and so is what it stored: turning Clipboard off, for example, does not delete its history.
+
+Remove goes further. Sysbar lists what it will do before it does it: the feature is turned off, what it kept on this Mac goes to the Trash (removing Clipboard moves its history there), and what it took is given back. Fans go back to automatic, and ⌘⇥ is given back to macOS when you remove the Switcher.
+
+### Extensions anyone can write
+
+An extension is a folder with two files: manifest.json, which says who it is and what it asks for, and main.js, the JavaScript. It can add three things to Sysbar:
+- Command Bar commands. Lists of rows that open links, copy text or run functions.
+- A small item beside the notch. An icon and up to 16 characters.
+- A tab of its own in the panel and the island, with sections of rows that can show values and progress bars.
+
+Load a folder with Settings › Extensions › Load Folder…. Sysbar reloads it each time you save a file in it, and a log in the row's menu shows what it wrote and where it failed. Extensions you load are listed under Community and get a page in the Settings sidebar while they are on.
+
+### What an extension can and cannot do
+
+An extension runs in JavaScriptCore, the engine Safari uses, inside Sysbar. It has no window, no document and no way to read files or start programs. It can only use what its manifest asks for and you allow:
+- network, only to the hosts it lists, redirects included;
+- notifications;
+- clipboard write, and clipboard read, which Settings shows in colour because it sees what you copy.
+
+It can never use the microphone, the screen, Accessibility, your files or run programs. Sysbar lists what an extension asks for, with its reasons, and asks before turning it on. An update that asks for more stays off until you allow it again.
+
+All extensions share one JavaScript engine, so each extra one costs about 0.1 to 0.2 MB. One that shows nothing beside the notch goes to sleep after a minute idle.
+
+### Try one in a minute
+- Download the Extensions folder from GitHub, or only Examples/hello. For a clean start, copy the Template folder instead.
+- Turn on the Command Bar in Settings › Extensions.
+- Open Settings › Extensions and click Load Folder…, then choose the folder.
+- Turn it on. Sysbar lists what it asks for and asks first.
+- Open the Command Bar with ⌘Space and type count or hello.
+
+Edit main.js, save, and the change is there at once. Show Log in the row's menu shows your console.log lines and errors with their line numbers.
+
+### manifest.json
+
+{
+"id": "dev.you.weather",
+"name": "Weather",
+"version": "1.0.0",
+"apiVersion": 1,
+"description": "Today's weather where you are.",
+"author": "You",
+"symbol": "cloud.sun",
+"permissions": {
+"network": "Fetches the forecast",
+"notifications": "Tells you when rain is coming"
+},
+"network": ["api.open-meteo.com"]
+}
+
+FieldWhat it is
+
+idLowercase letters, digits, dots and dashes, starting with a letter. It must stay the same between versions.
+
+nameUp to 40 characters.
+
+versionAny text, such as 1.2.0.
+
+apiVersion1. An extension written for a newer API is not loaded.
+
+descriptionUp to 200 characters, shown in Settings.
+
+symbolAn SF Symbol name for its icon.
+
+mainThe script, if it is not main.js. It must sit beside the manifest.
+
+permissionsWhat it asks for, each with the reason shown before it is turned on.
+
+networkThe hosts sysbar.fetch may reach: api.example.com, or *.example.com for its subdomains.
+
+### Permissions
+
+PermissionLets it
+
+networkMake requests with sysbar.fetch to the hosts in network, and nowhere else, redirects included.
+
+notificationsShow a notification with sysbar.notify.
+
+clipboardWritePut text on the clipboard with sysbar.clipboard.writeText.
+
+clipboardReadRead the clipboard with sysbar.clipboard.readText. Settings shows this one in colour, as it sees what you copy.
+
+### main.js: commands
+
+Call sysbar.register once with the commands you add. Calling it again replaces them.
+
+sysbar.register({
+commands: [
+{
+id: "today",
+title: "Weather Today",
+symbol: "cloud.sun",
+keywords: ["forecast"],
+async run() {
+const response = await sysbar.fetch("https://api.open-meteo.com/v1/forecast?latitude=41&longitude=29&current=temperature_2m");
+const data = await response.json();
+return { rows: [{ title: `${data.current.temperature_2m} °C`, subtitle: "Istanbul", copy: String(data.current.temperature_2m) }] };
+},
+},
+],
+});
+A command has a title and a run function, and may have an id (keep it the same between versions, so the Command Bar remembers how often you use it), a subtitle, a symbol and keywords that find it. run may be async. Up to 50 commands.
+
+#### What run returns
+- nothing: the bar closes;
+- { rows: [...] }: the bar shows a list;
+- { open: url }: opens an http, https or mailto address;
+- { copy: text }: puts text on the clipboard.
+
+#### Rows
+
+A row has a title and may have a subtitle and a symbol. Choosing it does the first of these it has: open an address, copy text, or run a function that returns more rows. On a tab, a row can also show a value at its end and a progress bar from 0 to 1. Up to 500 rows in a list.
+
+### Beside the notch
+
+sysbar.island.set({ symbol: "cloud.sun", text: "18°" }); // up to 16 characters
+sysbar.island.clear();
+Everything the extensions show sits together in one item of the island, which you can place and hide in Settings › Notch like the others. Updates faster than once a second are merged.
+
+### A tab of its own
+
+sysbar.register({
+commands: [/* … */],
+async panel() {
+return {
+sections: [
+{ title: "Today", rows: [
+{ title: "Rain", symbol: "cloud.rain", value: "40%", progress: 0.4 },
+{ title: "Open the forecast", symbol: "safari", open: "https://example.com" },
+] },
+],
+};
+},
+});
+panel is asked again each time the tab opens, every 30 seconds while it stays open, and after a row with run is chosen. It returns { sections: [...] } or just { rows: [...] }.
+
+### The rest of the API
+
+CallWhat it does
+
+sysbar.fetch(url, options)Makes a request, with method, headers and body as options. The response has status, ok, headers (names in lowercase), text() and json(). Needs network.
+
+sysbar.storageget(key), set(key, value) and remove(key): the extension's own values, kept as JSON on this Mac.
+
+sysbar.notify(title, body)Shows a notification. Needs notifications.
+
+sysbar.open(url)Opens an http, https or mailto address.
+
+sysbar.clipboardwriteText(text) needs clipboardWrite; readText() needs clipboardRead.
+
+consolelog, info, warn and error, shown in the log.
+
+TimerssetTimeout, clearTimeout, setInterval (at most once a second) and clearInterval.
+
+Modern JavaScript works: async and await, classes, Promise, JSON, Math, Date and Intl. Browser APIs such as fetch, URL and TextEncoder are not there; use sysbar.fetch. Put everything in the one script, or bundle it into one with a tool such as esbuild.
+
+### A complete small example
+
+A rain check: the temperature beside the notch, a row on the extension's tab, a Command Bar command, and a notification when it starts to rain. Save the manifest above as manifest.json and this as main.js.
+
+const FORECAST = "https://api.open-meteo.com/v1/forecast?latitude=41&longitude=29&current=temperature_2m,precipitation";
+
+async function check() {
+const response = await sysbar.fetch(FORECAST);
+if (!response.ok) return console.warn("forecast failed", response.status);
+const { current } = await response.json();
+const raining = current.precipitation > 0;
+if (raining && !sysbar.storage.get("raining")) sysbar.notify("Rain", "It has started to rain.");
+sysbar.storage.set("raining", raining);
+sysbar.storage.set("now", { temperature: current.temperature_2m, rain: current.precipitation });
+sysbar.island.set({ symbol: raining ? "cloud.rain" : "cloud.sun", text: `${Math.round(current.temperature_2m)}°` });
+}
+
+sysbar.register({
+commands: [
+{ id: "check", title: "Check the Weather", symbol: "cloud.sun", async run() { await check(); } },
+],
+panel() {
+const now = sysbar.storage.get("now");
+if (!now) return { rows: [{ title: "Checking…", symbol: "clock" }] };
+return { sections: [{ title: "Istanbul", rows: [
+{ title: "Temperature", symbol: "thermometer", value: `${now.temperature} °C` },
+{ title: "Rain", symbol: "cloud.rain", value: `${now.rain} mm`, progress: Math.min(now.rain / 5, 1) },
+] }] };
+},
+});
+
+check();
+setInterval(check, 15 * 60 * 1000);
+
+### Limits
+- main.js up to 2 MB; storage up to 1 MB; responses up to 5 MB; requests time out after 20 seconds.
+- Up to 50 commands, 500 rows per list and 100 timers at once.
+- The island text is up to 16 characters; updates faster than once a second are merged, and setInterval runs at most once a second.
+
+### Debugging
+
+Show Log in the extension's row menu shows what it wrote with console.log, and its errors with their line numbers. Reload in the same menu runs it again. The same lines go to the macOS Console app, in the category extensions. If a row says the extension is not running, it has failed to load; the log may say why.
+
+### Installing an extension
+
+Copy its folder into ~/Library/Application Support/Sysbar/Extensions/. Open Extensions Folder in Settings › Extensions opens it. Extensions there are installed for good; folders loaded with Load Folder… are for development, and removing one only makes Sysbar stop loading it, without touching the folder. A place to publish extensions, so that others can install them from inside Sysbar, is planned and not available yet.
+
+The author guide, the types and the examples are on GitHub:
+- Extensions/README.md, the author guide;
+- sysbar.d.ts, the API types, for completion in your editor;
+- Examples: hello and hacker-news;
+- Template, a starter folder.
+
+### Questions
+
+**Do I need an Apple developer account to write a Sysbar extension?**
+
+No. An extension is a folder with a manifest and a JavaScript file. There is nothing to sign, no Xcode and no build step. Load the folder from Settings › Extensions and it runs.
+
+**Can an extension read my microphone or screen?**
+
+No. An extension can ask only for network access to hosts it lists, notifications, and the clipboard. It cannot use the microphone, the screen, Accessibility or your files, and it cannot run programs. Sysbar shows what it asks for and asks before turning it on.
+
+**Does an extension slow down Sysbar?**
+
+Very little. All extensions share one JavaScript engine, and each extra one costs about 0.1 to 0.2 MB. One that shows nothing beside the notch sleeps after a minute idle.
+
+**Can I write an extension in TypeScript?**
+
+Yes. Sysbar runs one JavaScript file, so compile or bundle your TypeScript into a single main.js. The types are in sysbar.d.ts.
+
+**What happens when I remove an official extension?**
+
+Sysbar lists what it will do first. The feature is turned off, what it kept on this Mac goes to the Trash, and what it took is given back: fans return to automatic, and ⌘⇥ goes back to macOS.
+
+**Can I install extensions other people wrote?**
+
+You can copy an extension's folder into ~/Library/Application Support/Sysbar/Extensions/. A place to publish and install extensions from inside Sysbar is planned, but not available yet.

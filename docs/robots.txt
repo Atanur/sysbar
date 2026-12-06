@@ -1,4 +1,4 @@
-# The site is public; the sitemap lists its one page.
+# The site is public, for search engines and AI assistants alike; the sitemap lists every page.
 User-agent: *
 Allow: /
 

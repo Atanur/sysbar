@@ -67,6 +67,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 ## Links
 
 - [Website](https://sysbar.atanur.dev/)
+- [Every guide in one file](https://sysbar.atanur.dev/llms-full.txt)
 - [Source code](https://github.com/Atanur/sysbar)
 - [Changelog](https://github.com/Atanur/sysbar/blob/main/CHANGELOG.md)
 - [Accessibility](https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md)

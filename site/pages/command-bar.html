@@ -1,0 +1,77 @@
+<!--
+title: A keyboard launcher for the Mac notch: apps, files, translate, currency — Sysbar
+description: Free, open-source command bar for Mac. Press ⌘Space to open apps and files, run system commands, do sums, convert units and currencies, translate text and search the web, from under the notch.
+path: /command-bar/
+crumb: Command Bar
+card: Press ⌘Space for apps, files, sums, units, currencies and translations, under the notch.
+order: 31
+-->
+<header class="hero">
+    <p class="eyebrow">Command Bar</p>
+    <h1>Press ⌘Space, type a few letters, and it is done.</h1>
+    <p class="lead">A search drops from under the notch that opens apps and files, runs Sysbar's actions and the Mac's own commands, does sums, converts units and currencies, tells the time anywhere, translates text and searches the web. It learns what you use, so the right thing comes first. Free, open source, and off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Find anything</h2>
+      <ul>
+        <li><strong>Apps</strong>: type a few letters of the name, or its initials, as in “vsc” for Visual Studio Code;</li>
+        <li><strong>files</strong>: found by name through Spotlight, with build folders and dependencies left out; ⌘Return shows one in Finder;</li>
+        <li><strong>Sysbar's actions</strong>: start a focus round or a countdown (“10m”), keep the Mac awake, place the front window, open the clipboard history or a new stash, and every Settings page;</li>
+        <li><strong>the Mac's commands</strong>: lock the screen, sleep, turn off the displays, dark mode, mute, empty the trash, restart, shut down and log out. Those that cannot be taken back ask for Return a second time.</li>
+      </ul>
+      <p>Results are grouped under headings: Results, Applications, Commands, Files and Web.</p>
+    </section>
+
+    <section>
+      <h2>Type to get an answer</h2>
+      <ul>
+        <li>Sums: <code>12*7+3</code>; Return copies the result;</li>
+        <li>units: <code>10 km to mi</code>, <code>100 c in f</code>, <code>5 kg lb</code>;</li>
+        <li>currencies: <code>100 usd to try</code>, at the European Central Bank's latest rates;</li>
+        <li>the time in a city: <code>time in tokyo</code>;</li>
+        <li>the web: <code>g swift</code> for Google, <code>yt</code> for YouTube, <code>w</code> for Wikipedia, <code>gh</code> for GitHub, and your own keywords;</li>
+        <li>emoji: <code>:heart</code> types it where the cursor is.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Translate, Currency, processes and ports</h2>
+      <p>Some things need more than one line, so they open inside the bar itself. <strong>Translate</strong> shows the text and its translation side by side, with the language found for you; Return copies the translation and ⌘Return types it where you were. <strong>Currency</strong> converts between two currencies with their flags and the rate. <strong>Quit a Process</strong> and <strong>Listening Ports</strong> list what is running and what holds a port, such as <code>port 3000</code>, and quit it after a second Return. Escape goes back to the search.</p>
+    </section>
+
+    <section>
+      <h2>It learns what you use</h2>
+      <p>The commands you run most, and lately, come first. What you chose after typing the same letters comes first next time, so “c” finds Chrome for someone who opens Chrome with “c”. Apps also rise with how often macOS has seen them opened, so this works from the first day. The counts stay on this Mac, and Settings can forget them.</p>
+    </section>
+
+    <section>
+      <h2>Quick keys, aliases and snippets</h2>
+      <ul>
+        <li>Put up to five apps on quick keys: ⌥1 to ⌥5 open them from anywhere, and their icons sit beside the search field with their numbers;</li>
+        <li>⌘K on a row opens its actions: show in Finder, copy the path, assign a quick key (a slot another app already uses shows that app's name) or set an alias;</li>
+        <li>an alias is a word that runs a command at once;</li>
+        <li>snippets are text you keep, typed where the cursor is, with <code>{date}</code>, <code>{time}</code> and <code>{clipboard}</code> filled in.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <p>Each part can be turned on or off on its own in Settings › Extensions › Command Bar. Only Translate, which sends the text to Google Translate, and Currency, which asks frankfurter.dev for the rates, use the network, and only when you use them. Lock and dark mode need no permission; typing a snippet or an emoji where you are uses the Accessibility permission, and emptying the trash or restarting asks macOS once to let Sysbar control Finder or the system.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is it a free alternative to Spotlight for opening apps?</summary>
+        <div><p>Yes. Press ⌘Space and type: apps, files, Sysbar's actions and the Mac's commands are found as you type, and the ones you open most come first. While the Command Bar is on, it takes ⌘Space from Spotlight and gives it back when you turn it off; pick another shortcut in Settings and Spotlight is left alone.</p></div></details>
+      <details class="q"><summary>How does it decide what comes first?</summary>
+        <div><p>It counts how often and how lately you run each command, and remembers what you chose after typing the same letters, so “c” leads to the app you open with “c”. Apps also rise with how often macOS has seen them opened.</p></div></details>
+      <details class="q"><summary>Does anything leave my Mac?</summary>
+        <div><p>Only when you use Translate, which sends the text to Google Translate, or Currency, which asks frankfurter.dev for the European Central Bank's rates. Everything else stays on the Mac, including what you use most.</p></div></details>
+      <details class="q"><summary>Can I open my favourite apps without typing?</summary>
+        <div><p>Yes. Put up to five apps on quick keys: ⌥1 to ⌥5 open them from anywhere. Their icons also sit beside the search field.</p></div></details>
+      <details class="q"><summary>Can I add my own extensions?</summary>
+        <div><p>Not third-party ones. Every part is built into Sysbar and can be turned on or off on its own in Settings › Extensions › Command Bar.</p></div></details>
+    </section>
+  </div>

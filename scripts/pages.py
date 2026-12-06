@@ -2,7 +2,8 @@
 """Builds the website's guide pages, its changelog page and its sitemap from site/.
 
   scripts/pages.py            writes docs/<path>/index.html for every page in site/pages, docs/changelog/index.html
-                              from CHANGELOG.md and docs/sitemap.xml, and in docs/index.html the guide links of its
+                              from CHANGELOG.md, docs/sitemap.xml (with each page's last commit
+                              day) and docs/llms-full.txt (llms.txt plus every English guide as text), and in docs/index.html the guide links of its
                               footer, its hreflang links and its language list (each between start and end comments)
 
 A page in site/pages is an HTML fragment (what goes inside <main>, after the breadcrumb) with a header comment:
@@ -29,6 +30,8 @@ import importlib.util
 import json
 import pathlib
 import re
+import subprocess
+import datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -70,6 +73,7 @@ def read_page(path):
     meta.setdefault("lang", "en")
     meta["order"] = int(meta.get("order", 100))
     meta["content"] = text[header.end():].rstrip() + "\n"
+    meta["source"] = path
     return meta
 
 
@@ -171,6 +175,29 @@ def changelog_page():
             "path": "/changelog/", "crumb": "Changelog", "card": "Every release, newest first.", "content": content}
 
 
+def as_text(fragment):
+    """A guide's words as Markdown-like plain text, for answer engines: headings, paragraphs and list items."""
+    text = re.sub(r"<(script|style|svg)\b.*?</\1>", "", fragment, flags=re.S)
+    text = re.sub(r'<[^>]*aria-hidden="true"[^>]*>.*?</(div|span|figure)>', "", text, flags=re.S)
+    for level in (1, 2, 3):
+        text = re.sub(rf"<h{level}[^>]*>(.*?)</h{level}>", lambda m, l=level: "\n\n" + "#" * (l + 1) + " " + m.group(1) + "\n\n", text, flags=re.S)
+    text = re.sub(r"<summary[^>]*>(.*?)</summary>", r"\n\n**\1**\n", text, flags=re.S)
+    text = re.sub(r"<li[^>]*>", "\n- ", text)
+    text = re.sub(r"</(p|li|ul|ol|div|section|header|details|figcaption|tr)>|<br\s*/?>", "\n", text)
+    text = html.unescape(TAG.sub("", text))
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.splitlines()]
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
+    return re.sub(r"\n\n(?=- )", "\n", text).strip()
+
+
+def llms_full(pages):
+    """llms.txt followed by the full text of every English guide, so a model can read the whole site in one file."""
+    parts = [(DOCS / "llms.txt").read_text(encoding="utf-8").strip()]
+    for page in sorted((p for p in pages if p["lang"] == "en"), key=lambda p: (p["order"], p["path"])):
+        parts.append(f"# {page['title']}\n\nSource: {BASE}{page['path']}\n\n{as_text(page['content'])}")
+    return "\n\n---\n\n".join(parts) + "\n"
+
+
 def fill_landing(parts):
     """Writes each part of the hand-made landing page between its <!-- name:start --> and <!-- name:end --> comments."""
     home = DOCS / "index.html"
@@ -185,8 +212,19 @@ def fill_landing(parts):
     home.write_text(page, encoding="utf-8")
 
 
-def sitemap(paths):
-    rows = "\n".join(f"  <url>\n    <loc>{BASE}{path}</loc>\n  </url>" for path in paths)
+def last_changed(path):
+    """The day a source file was last committed, or today while it has changes that aren't committed yet."""
+    if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", str(path)], cwd=ROOT).returncode == 0:
+        day = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=ROOT,
+                             capture_output=True, text=True).stdout.strip()
+        if day:
+            return day
+    return datetime.date.today().isoformat()
+
+
+def sitemap(paths, sources):
+    rows = "\n".join(f"  <url>\n    <loc>{BASE}{path}</loc>\n    <lastmod>{last_changed(sources[path])}</lastmod>\n  </url>"
+                     for path in paths)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
 
 
@@ -209,7 +247,10 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(template, page, pages, strings, css_version, related=page.get("guide", "yes") != "no"), encoding="utf-8")
     ordered = ["/"] + [p["path"] for p in sorted(built, key=lambda p: (p["lang"] != "en", p["order"], p["path"]))]
-    (DOCS / "sitemap.xml").write_text(sitemap(ordered), encoding="utf-8")
+    sources = {"/": DOCS / "index.html", "/changelog/": ROOT / "CHANGELOG.md"}
+    sources.update({p["path"]: p["source"] for p in pages})
+    (DOCS / "sitemap.xml").write_text(sitemap(ordered, sources), encoding="utf-8")
+    (DOCS / "llms-full.txt").write_text(llms_full(pages), encoding="utf-8")
     homes = translations("/", pages)
     fill_landing({
         "guides": "".join(f'          <li><a href="{p["path"]}">{p["crumb"]}</a></li>\n' for p in guide_list(pages, "en")),

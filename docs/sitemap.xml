@@ -2,83 +2,114 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sysbar.atanur.dev/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/system-monitor/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/notch/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/keep-awake/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/fan-control/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/clipboard-history/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/stash/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/timers/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/window-switcher/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/arrange-windows/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/dictation/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/meetings/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/server-monitoring/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://sysbar.atanur.dev/command-bar/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/extensions/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/changelog/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/ar/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/de/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/es/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/fr/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/it/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/ja/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/ko/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/nl/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/pt-br/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/ru/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/tr/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/zh-hans/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>
