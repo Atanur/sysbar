@@ -1224,13 +1224,12 @@
 "Draw a rectangle and get its text" = "사각형을 그려 텍스트 가져오기";
 "Languages" = "언어";
 "No text found in that area." = "이 영역에서 텍스트를 찾지 못했습니다.";
-"Press the shortcut, draw a rectangle, and the text opens in a panel you can edit. Return copies it." = "단축키를 누르고 사각형을 그리면 편집할 수 있는 패널에 텍스트가 열립니다. Return을 누르면 복사됩니다.";
 "Reading text…" = "텍스트 읽는 중…";
 "Reads the text in a region you draw" = "그린 영역의 텍스트를 읽습니다";
 "Recognized text" = "인식된 텍스트";
-"Return copies and closes. Option-Return adds a line." = "Return은 복사 후 닫기, Option-Return은 줄 추가입니다.";
 "Sees the region you draw, only to read its text; nothing is saved or sent" = "그린 영역을 글자를 읽는 용도로만 봅니다. 저장되거나 전송되는 것은 없습니다";
 "Sysbar needs to see the screen" = "Sysbar가 화면을 볼 수 있어야 합니다";
 "Text from screen" = "화면에서 텍스트";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time." = "이미지는 이 Mac에서 읽은 뒤 바로 삭제되며, 아무것도 저장하거나 전송하지 않습니다. 처음에는 macOS가 화면 및 시스템 오디오 녹음 허용을 요청합니다.";
 "The text could not be read." = "텍스트를 읽을 수 없습니다.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "단축키를 누르고 사각형을 그리면 텍스트가 클립보드에 복사되고 노치 옆에 잠깐 표시됩니다.";

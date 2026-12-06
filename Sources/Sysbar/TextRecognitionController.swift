@@ -4,19 +4,24 @@ import SwiftUI
 import SysbarCore
 
 /// Reads the text in a region of the screen. A global shortcut starts macOS's own region picker;
-/// the picture is read on this Mac and deleted at once, and the text opens in a popup that drops from
-/// the notch, like the Command Bar's, to correct. Return copies it and closes the popup. The popup
-/// takes the keyboard without bringing Sysbar forward, so the app in front stays active.
+/// the picture is read on this Mac and deleted at once, and the text goes to the clipboard. A small
+/// popup that drops from the notch, like the Command Bar's, shows it for a moment and goes away. It
+/// never takes the keyboard, so the app in front stays active.
 @MainActor
 final class TextRecognitionController {
-    /// The popup's size: a few lines of text show at once, and a longer text scrolls.
-    private static let popupSize = CGSize(width: 460, height: 160)
+    private static let popupSize = CGSize(width: 420, height: 92)
+    /// How long the copied text stays in view: only long enough to see what was copied.
+    private static let copiedDisplay: Duration = .milliseconds(500)
+    /// How long a message that nothing was copied stays, which is read rather than glimpsed.
+    private static let messageDisplay: Duration = .seconds(2)
     private static let askedForAccessKey = "ocrAskedForScreenAccess"
 
     private let preferences: Preferences
     private var popup: NotchPopup?
     private var model: TextPanelModel?
     private var recognition: Task<Void, Never>?
+    /// Takes the popup away once it has been seen.
+    private var dismissal: Task<Void, Never>?
     /// The region picker is open; a second press of the shortcut then does nothing.
     private var picking = false
 
@@ -87,39 +92,46 @@ final class TextRecognitionController {
         closePanel()
         let model = TextPanelModel()
         self.model = model
-        let view = NSHostingView(rootView: TextResultView(
-            model: model, onCopy: { [weak self] in self?.copyAndClose() }, onClose: { [weak self] in self?.closePanel() }
-        ).frame(maxWidth: .infinity, maxHeight: .infinity))
+        let view = NSHostingView(rootView: TextResultView(model: model).frame(maxWidth: .infinity, maxHeight: .infinity))
         let popup = NotchPopup(content: view, label: L("Recognized text"))
         self.popup = popup
         // Where the pointer is, which is where the selection just ended.
         let pointer = NSEvent.mouseLocation
         guard let screen = NSScreen.screens.first(where: { $0.frame.contains(pointer) }) ?? NSScreen.main else { return }
         popup.present(on: screen, size: Self.popupSize, background: preferences.notchBackground)
-        popup.makeKey()
 
         let chosen = preferences.ocrLanguages
-        recognition = Task { [weak model] in
+        recognition = Task { [weak self, weak model] in
             let result = await Task.detached(priority: .userInitiated) { () -> Result<String, Error> in
                 let languages = TextRecognition.languages(chosen: chosen, supported: TextRecognition.supportedLanguages())
                 return Result { try TextRecognition.recognize(in: image, languages: languages) }
             }.value
             guard !Task.isCancelled else { return }
             model?.finish(result)
+            self?.finished(model?.state ?? .failed, text: model?.text ?? "")
         }
     }
 
-    private func copyAndClose() {
-        if let text = model?.text, !text.isEmpty {
+    /// Copies what was read and shows it briefly; a message that nothing was read stays longer.
+    private func finished(_ state: TextPanelModel.State, text: String) {
+        let copied = state == .done && !text.isEmpty
+        if copied {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
+            announce(L("Copied"))
         }
-        closePanel()
+        dismissal = Task { [weak self] in
+            try? await Task.sleep(for: copied ? Self.copiedDisplay : Self.messageDisplay)
+            guard !Task.isCancelled else { return }
+            self?.closePanel()
+        }
     }
 
     private func closePanel() {
         recognition?.cancel()
         recognition = nil
+        dismissal?.cancel()
+        dismissal = nil
         popup?.dismiss()
         popup = nil
         model = nil
@@ -130,8 +142,8 @@ final class TextRecognitionController {
 final class TextPanelModel: ObservableObject {
     enum State { case reading, done, failed }
 
-    @Published var text = ""
-    @Published var state = State.reading
+    @Published private(set) var text = ""
+    @Published private(set) var state = State.reading
 
     func finish(_ result: Result<String, Error>) {
         switch result {
@@ -144,110 +156,31 @@ final class TextPanelModel: ObservableObject {
     }
 }
 
+/// What the popup shows: that the text is being read, the text that was copied, or why nothing was.
 private struct TextResultView: View {
     @ObservedObject var model: TextPanelModel
-    let onCopy: () -> Void
-    let onClose: () -> Void
 
     var body: some View {
-        VStack(spacing: 10) {
-            ZStack {
-                EditableText(text: $model.text, isEditable: model.state != .reading, onCommit: onCopy, onCancel: onClose)
-                    .accessibilityLabel(L("Recognized text"))
-                overlay
-            }
-            .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
-            HStack(spacing: 10) {
-                Text(L("Return copies and closes. Option-Return adds a line."))
-                    .font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                Spacer(minLength: 8)
-                Button(L("Copy"), action: onCopy)
-                    .buttonStyle(.borderedProminent)
-                    .disabled(model.text.isEmpty)
-            }
-        }
-        .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 12)
-    }
-
-    @ViewBuilder
-    private var overlay: some View {
-        switch model.state {
-        case .reading:
-            HStack(spacing: 8) {
+        HStack(spacing: 10) {
+            switch model.state {
+            case .reading:
                 ProgressView().controlSize(.small)
                 Text(L("Reading text…")).foregroundStyle(.secondary)
-            }
-        case .done where model.text.isEmpty:
-            Text(L("No text found in that area.")).foregroundStyle(.secondary).allowsHitTesting(false)
-        case .failed:
-            Text(L("The text could not be read.")).foregroundStyle(.secondary).allowsHitTesting(false)
-        default:
-            EmptyView()
-        }
-    }
-}
-
-/// A plain text editor where Return commits and Option-Return (or Shift-Return) adds a line.
-private struct EditableText: NSViewRepresentable {
-    @Binding var text: String
-    let isEditable: Bool
-    let onCommit: () -> Void
-    let onCancel: () -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(self) }
-
-    func makeNSView(context: Context) -> NSScrollView {
-        let scroll = NSTextView.scrollableTextView()
-        scroll.drawsBackground = false
-        scroll.borderType = .noBorder
-        guard let view = scroll.documentView as? NSTextView else { return scroll }
-        view.delegate = context.coordinator
-        view.font = .systemFont(ofSize: 13)
-        view.isRichText = false
-        view.allowsUndo = true
-        view.drawsBackground = false
-        view.textContainerInset = NSSize(width: 8, height: 8)
-        view.isAutomaticQuoteSubstitutionEnabled = false
-        view.isAutomaticDashSubstitutionEnabled = false
-        view.isAutomaticSpellingCorrectionEnabled = false
-        view.string = text
-        DispatchQueue.main.async { view.window?.makeFirstResponder(view) }
-        return scroll
-    }
-
-    func updateNSView(_ scroll: NSScrollView, context: Context) {
-        context.coordinator.parent = self
-        guard let view = scroll.documentView as? NSTextView else { return }
-        view.isEditable = isEditable
-        if view.string != text {
-            view.string = text
-            view.selectAll(nil)
-            view.window?.makeFirstResponder(view)
-        }
-    }
-
-    final class Coordinator: NSObject, NSTextViewDelegate {
-        var parent: EditableText
-        init(_ parent: EditableText) { self.parent = parent }
-
-        func textDidChange(_ notification: Notification) {
-            guard let view = notification.object as? NSTextView else { return }
-            parent.text = view.string
-        }
-
-        func textView(_ textView: NSTextView, doCommandBy selector: Selector) -> Bool {
-            switch selector {
-            case #selector(NSResponder.insertNewline(_:)):
-                let flags = NSApp.currentEvent?.modifierFlags ?? []
-                if flags.contains(.option) || flags.contains(.shift) { return false }
-                parent.onCommit()
-                return true
-            case #selector(NSResponder.cancelOperation(_:)):
-                parent.onCancel()
-                return true
-            default:
-                return false
+            case .done where model.text.isEmpty:
+                message(L("No text found in that area."))
+            case .done:
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green).imageScale(.large)
+                Text(model.text).lineLimit(3).truncationMode(.tail)
+            case .failed:
+                message(L("The text could not be read."))
             }
         }
+        .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func message(_ text: String) -> some View {
+        Text(text).foregroundStyle(.secondary)
     }
 }

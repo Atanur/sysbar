@@ -720,7 +720,7 @@
 "Press Return again to quit" = "Press Return again to quit";
 "Press Return at each question to keep the defaults." = "Press Return at each question to keep the defaults.";
 "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged." = "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged.";
-"Press the shortcut, draw a rectangle, and the text opens in a panel you can edit. Return copies it." = "Press the shortcut, draw a rectangle, and the text opens in a panel you can edit. Return copies it.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment.";
 "Preview" = "Preview";
 "Previous Display" = "Previous Display";
 "Privacy" = "Privacy";
@@ -807,7 +807,6 @@
 "Results" = "Results";
 "Resume" = "Resume";
 "Return chooses the row. Escape goes back." = "Return chooses the row. Escape goes back.";
-"Return copies and closes. Option-Return adds a line." = "Return copies and closes. Option-Return adds a line.";
 "Return copies the item, then paste it with ⌘V." = "Return copies the item, then paste it with ⌘V.";
 "Return copies the result." = "Return copies the result.";
 "Return quits after you press it again. ⌘Return forces it to quit." = "Return quits after you press it again. ⌘Return forces it to quit.";

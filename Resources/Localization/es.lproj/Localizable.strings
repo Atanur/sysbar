@@ -1224,13 +1224,12 @@
 "Draw a rectangle and get its text" = "Dibuja un rectángulo y obtén su texto";
 "Languages" = "Idiomas";
 "No text found in that area." = "No se encontró texto en esa zona.";
-"Press the shortcut, draw a rectangle, and the text opens in a panel you can edit. Return copies it." = "Pulsa el atajo, dibuja un rectángulo y el texto se abre en un panel que puedes editar. Intro lo copia.";
 "Reading text…" = "Leyendo texto…";
 "Reads the text in a region you draw" = "Lee el texto de una zona que dibujas";
 "Recognized text" = "Texto reconocido";
-"Return copies and closes. Option-Return adds a line." = "Intro copia y cierra. Opción-Intro añade una línea.";
 "Sees the region you draw, only to read its text; nothing is saved or sent" = "Ve la región que dibujas, solo para leer su texto; no se guarda ni se envía nada";
 "Sysbar needs to see the screen" = "Sysbar necesita ver la pantalla";
 "Text from screen" = "Texto de la pantalla";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time." = "La imagen se lee en este Mac y se elimina de inmediato; no se guarda ni se envía nada. macOS te pide permiso de grabación de pantalla y audio del sistema la primera vez.";
 "The text could not be read." = "No se pudo leer el texto.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "Pulsa el atajo y dibuja un rectángulo. El texto se copia al portapapeles y se muestra un instante junto al notch.";

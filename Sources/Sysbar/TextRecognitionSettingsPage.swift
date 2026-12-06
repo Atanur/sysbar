@@ -17,7 +17,7 @@ struct TextRecognitionSettingsPage: View {
             }
 
             Group {
-                SettingsGroup(footer: L("Press the shortcut, draw a rectangle, and the text opens in a panel you can edit. Return copies it.")) {
+                SettingsGroup(footer: L("Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment.")) {
                     SettingsRow(symbol: "keyboard", title: L("Shortcut")) {
                         ShortcutRecorder(shortcut: $preferences.ocrShortcut)
                     }

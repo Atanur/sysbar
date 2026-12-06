@@ -1224,13 +1224,12 @@
 "Draw a rectangle and get its text" = "Rechteck aufziehen und den Text erhalten";
 "Languages" = "Sprachen";
 "No text found in that area." = "In diesem Bereich wurde kein Text gefunden.";
-"Press the shortcut, draw a rectangle, and the text opens in a panel you can edit. Return copies it." = "Drücke das Kürzel, ziehe ein Rechteck auf, und der Text öffnet sich in einem Fenster, das du bearbeiten kannst. Return kopiert ihn.";
 "Reading text…" = "Text wird gelesen …";
 "Reads the text in a region you draw" = "Liest den Text in einem Bereich, den du aufziehst";
 "Recognized text" = "Erkannter Text";
-"Return copies and closes. Option-Return adds a line." = "Return kopiert und schließt. Wahltaste-Return fügt eine Zeile ein.";
 "Sees the region you draw, only to read its text; nothing is saved or sent" = "Sieht den Bereich, den du aufziehst, nur um seinen Text zu lesen; nichts wird gespeichert oder gesendet";
 "Sysbar needs to see the screen" = "Sysbar muss den Bildschirm sehen können";
 "Text from screen" = "Text vom Bildschirm";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time." = "Das Bild wird auf diesem Mac gelesen und sofort gelöscht; nichts wird gespeichert oder gesendet. macOS fragt beim ersten Mal nach der Erlaubnis für Bildschirm- & Systemaudioaufnahme.";
 "The text could not be read." = "Der Text konnte nicht gelesen werden.";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "Drücke den Kurzbefehl und ziehe ein Rechteck auf. Der Text wird in die Zwischenablage kopiert und kurz am Notch angezeigt.";

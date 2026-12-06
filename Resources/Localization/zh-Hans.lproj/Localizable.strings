@@ -1224,13 +1224,12 @@
 "Draw a rectangle and get its text" = "画一个矩形，获取其中的文字";
 "Languages" = "语言";
 "No text found in that area." = "该区域未找到文字。";
-"Press the shortcut, draw a rectangle, and the text opens in a panel you can edit. Return copies it." = "按下快捷键，画一个矩形，文字会在可编辑的面板中打开。按 Return 复制。";
 "Reading text…" = "正在读取文字…";
 "Reads the text in a region you draw" = "读取你框选区域中的文字";
 "Recognized text" = "识别出的文字";
-"Return copies and closes. Option-Return adds a line." = "按 Return 复制并关闭。按 Option-Return 换行。";
 "Sees the region you draw, only to read its text; nothing is saved or sent" = "仅为读取文字而查看你框选的区域；不保存、不发送";
 "Sysbar needs to see the screen" = "Sysbar 需要查看屏幕";
 "Text from screen" = "屏幕文字";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time." = "图像在这台 Mac 上读取后立即删除；不会保存或发送任何内容。首次使用时，macOS 会请求你允许屏幕与系统音频录制。";
 "The text could not be read." = "无法读取文字。";
+"Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment." = "按下快捷键并框选一个区域，文字会复制到剪贴板，并在刘海旁短暂显示。";
