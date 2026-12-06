@@ -4,26 +4,27 @@ import SwiftUI
 import SysbarCore
 
 /// Reads the text in a region of the screen. A global shortcut starts macOS's own region picker;
-/// the picture is read on this Mac and deleted at once, and the text opens in a small panel to
-/// correct. Return copies it and closes the panel.
+/// the picture is read on this Mac and deleted at once, and the text opens in a popup that drops from
+/// the notch, like the Command Bar's, to correct. Return copies it and closes the popup. The popup
+/// takes the keyboard without bringing Sysbar forward, so the app in front stays active.
 @MainActor
-final class TextRecognitionController: NSObject, NSWindowDelegate {
+final class TextRecognitionController {
+    /// The popup's size: wide enough for a few lines of text, tall enough to edit them.
+    private static let popupSize = CGSize(width: 460, height: 240)
+    private static let askedForAccessKey = "ocrAskedForScreenAccess"
+
     private let preferences: Preferences
-    private var panel: NSPanel?
+    private var popup: NotchPopup?
     private var model: TextPanelModel?
     private var recognition: Task<Void, Never>?
     /// The region picker is open; a second press of the shortcut then does nothing.
     private var picking = false
-    /// The app that was in front before the panel, which gets focus back when the panel closes.
-    private var previousApp: NSRunningApplication?
-
-    private static let askedForAccessKey = "ocrAskedForScreenAccess"
 
     init(preferences: Preferences) {
         self.preferences = preferences
     }
 
-    /// The panel goes away with the feature.
+    /// The popup goes away with the feature.
     func sync() {
         if !preferences.ocrEnabled { closePanel() }
     }
@@ -66,7 +67,7 @@ final class TextRecognitionController: NSObject, NSWindowDelegate {
     // MARK: Picking a region
 
     /// Runs `screencapture -i` and returns the picture, or nil when the user pressed Escape. The
-    /// file is deleted as soon as it has been read.
+    /// picture is held in memory, so the file is deleted as soon as it has been read.
     private static func pickRegion() async -> CGImage? {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("sysbar-ocr-\(UUID().uuidString).png")
         defer { try? FileManager.default.removeItem(at: url) }
@@ -80,33 +81,22 @@ final class TextRecognitionController: NSObject, NSWindowDelegate {
         return TextRecognition.image(contentsOf: url)
     }
 
-    // MARK: The panel
+    // MARK: The popup
 
     private func show(reading image: CGImage) {
         closePanel()
         let model = TextPanelModel()
         self.model = model
-        previousApp = NSWorkspace.shared.frontmostApplication.flatMap {
-            $0.processIdentifier == ProcessInfo.processInfo.processIdentifier ? nil : $0
-        }
-        let panel = TextResultPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 440, height: 260),
-            styleMask: [.titled, .closable, .resizable, .utilityWindow],
-            backing: .buffered, defer: false
-        )
-        panel.title = L("Recognized text")
-        panel.level = .floating
-        panel.isReleasedWhenClosed = false
-        panel.hidesOnDeactivate = false
-        panel.minSize = NSSize(width: 300, height: 160)
-        panel.delegate = self
-        panel.contentView = NSHostingView(rootView: TextResultView(
+        let view = NSHostingView(rootView: TextResultView(
             model: model, onCopy: { [weak self] in self?.copyAndClose() }, onClose: { [weak self] in self?.closePanel() }
-        ))
-        panel.setFrameOrigin(Self.origin(for: panel.frame.size))
-        self.panel = panel
-        NSApp.activate(ignoringOtherApps: true)
-        panel.makeKeyAndOrderFront(nil)
+        ).frame(maxWidth: .infinity, maxHeight: .infinity))
+        let popup = NotchPopup(content: view, label: L("Recognized text"))
+        self.popup = popup
+        // Where the pointer is, which is where the selection just ended.
+        let pointer = NSEvent.mouseLocation
+        guard let screen = NSScreen.screens.first(where: { $0.frame.contains(pointer) }) ?? NSScreen.main else { return }
+        popup.present(on: screen, size: Self.popupSize, background: preferences.notchBackground)
+        popup.makeKey()
 
         let chosen = preferences.ocrLanguages
         recognition = Task { [weak model] in
@@ -117,18 +107,6 @@ final class TextRecognitionController: NSObject, NSWindowDelegate {
             guard !Task.isCancelled else { return }
             model?.finish(result)
         }
-    }
-
-    /// Below and to the right of the pointer, where the selection just ended, kept on that screen.
-    private static func origin(for size: NSSize) -> NSPoint {
-        let mouse = NSEvent.mouseLocation
-        let screen = NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main
-        let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-        var x = mouse.x + 12
-        var y = mouse.y - size.height - 12
-        x = min(max(x, visible.minX + 8), visible.maxX - size.width - 8)
-        y = min(max(y, visible.minY + 8), visible.maxY - size.height - 8)
-        return NSPoint(x: x, y: y)
     }
 
     private func copyAndClose() {
@@ -142,29 +120,10 @@ final class TextRecognitionController: NSObject, NSWindowDelegate {
     private func closePanel() {
         recognition?.cancel()
         recognition = nil
-        guard let panel else { return }
-        panel.delegate = nil
-        panel.close()
-        self.panel = nil
+        popup?.dismiss()
+        popup = nil
         model = nil
-        previousApp?.activate()
-        previousApp = nil
     }
-
-    func windowWillClose(_ notification: Notification) {
-        recognition?.cancel()
-        recognition = nil
-        panel?.delegate = nil
-        panel = nil
-        model = nil
-        previousApp?.activate()
-        previousApp = nil
-    }
-}
-
-/// A panel that takes keyboard focus even though it is a utility window.
-private final class TextResultPanel: NSPanel {
-    override var canBecomeKey: Bool { true }
 }
 
 @MainActor
@@ -191,13 +150,13 @@ private struct TextResultView: View {
     let onClose: () -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 10) {
             ZStack {
                 EditableText(text: $model.text, isEditable: model.state != .reading, onCommit: onCopy, onCancel: onClose)
                     .accessibilityLabel(L("Recognized text"))
                 overlay
             }
-            Divider()
+            .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
             HStack(spacing: 10) {
                 Text(L("Return copies and closes. Option-Return adds a line."))
                     .font(.caption).foregroundStyle(.secondary).lineLimit(2)
@@ -205,8 +164,8 @@ private struct TextResultView: View {
                 Button(L("Copy"), action: onCopy)
                     .disabled(model.text.isEmpty)
             }
-            .padding(.horizontal, 12).padding(.vertical, 8)
         }
+        .padding(.horizontal, 14).padding(.top, 4).padding(.bottom, 12)
     }
 
     @ViewBuilder
