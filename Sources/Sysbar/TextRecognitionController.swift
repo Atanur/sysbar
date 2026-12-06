@@ -9,8 +9,8 @@ import SysbarCore
 /// takes the keyboard without bringing Sysbar forward, so the app in front stays active.
 @MainActor
 final class TextRecognitionController {
-    /// The popup's size: wide enough for a few lines of text, tall enough to edit them.
-    private static let popupSize = CGSize(width: 460, height: 240)
+    /// The popup's size: a few lines of text show at once, and a longer text scrolls.
+    private static let popupSize = CGSize(width: 460, height: 160)
     private static let askedForAccessKey = "ocrAskedForScreenAccess"
 
     private let preferences: Preferences
@@ -166,7 +166,7 @@ private struct TextResultView: View {
                     .disabled(model.text.isEmpty)
             }
         }
-        .padding(.horizontal, 14).padding(.top, 4).padding(.bottom, 12)
+        .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 12)
     }
 
     @ViewBuilder
