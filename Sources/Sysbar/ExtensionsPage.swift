@@ -130,6 +130,7 @@ extension Preferences {
         case .dictation: \.dictationEnabled
         case .meetings: \.meetingsEnabled
         case .agentUsage: \.agentUsageEnabled
+        case .textRecognition: \.ocrEnabled
         }
     }
 
@@ -245,6 +246,7 @@ extension FeatureID {
         case .dictation: L("Dictation")
         case .meetings: L("Meetings")
         case .agentUsage: L("Agent usage")
+        case .textRecognition: L("Text from screen")
         case .devices: L("Devices")
         }
     }

@@ -46,6 +46,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | **[Arrange](https://sysbar.atanur.dev/arrange-windows/)** | Halves, thirds, quarters and displays from the keyboard, with gaps, tiling of every window and saved layouts. |
 | **[Command Bar](https://sysbar.atanur.dev/command-bar/)** | Press ⌘Space to open apps and files, run Sysbar's actions and the Mac's commands, do sums, convert units and currencies, translate text and search the web. What you use most comes first. |
 | **[Dictation](https://sysbar.atanur.dev/dictation/)** | Hold fn⇧ and speak: Whisper models turn it into text on your Mac and type it where you are. Nothing you say leaves it. |
+| **Text from screen** | Press a shortcut you record, draw a rectangle, and the text in it opens in a panel you can correct: Return copies it. Read on your Mac with the system's text recognition, in the languages you choose or detected for you; the picture is deleted at once. |
 | **[Meetings](https://sysbar.atanur.dev/meetings/)** | Record a call in Zoom, Teams or Meet and get it written down on your Mac, with what you said and what the others said. |
 | **[Clipboard history](https://sysbar.atanur.dev/clipboard-history/)** | Search what you copied: text, links, images and files. Stays on your Mac. |
 | **[Stash](https://sysbar.atanur.dev/stash/)** | Drop files and text on the notch to keep them in named stashes until you need them. |

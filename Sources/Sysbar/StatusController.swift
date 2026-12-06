@@ -24,6 +24,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var clipboardModule = ClipboardModule(host: self, stash: stashModule)
     private lazy var timersModule = TimersModule(host: self)
     private lazy var agentUsageModule = AgentUsageModule(host: self)
+    private lazy var textRecognitionModule = TextRecognitionModule(host: self)
     private var shelf: ShelfController { stashModule.controller }
     /// The clipboard history, a feature of its own: it needs neither the stash nor an open panel.
     private var clipboard: ClipboardController { clipboardModule.controller }
@@ -39,6 +40,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var modules: [SysbarModule] = [
         fansModule, keepAwakeModule, stashModule, clipboardModule, timersModule,
         switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule, agentUsageModule,
+        textRecognitionModule,
     ]
     private lazy var dictationModule = DictationModule(host: self)
     private lazy var meetingsModule = MeetingsModule(host: self)

@@ -3,7 +3,7 @@ import Foundation
 /// One of Sysbar's own features, as the Extensions page lists it. Each will become a module that can
 /// be installed and removed on its own; for now each is built in and turned on and off.
 public enum FeatureID: String, CaseIterable, Sendable {
-    case system, fans, keepAwake, stash, clipboard, timers, switcher, commandBar, arrange, dictation, meetings, agentUsage, devices
+    case system, fans, keepAwake, stash, clipboard, timers, switcher, commandBar, arrange, dictation, meetings, agentUsage, textRecognition, devices
 
     /// What the feature uses beyond Sysbar itself, in the order the list shows it.
     public var uses: [FeatureUse] {
@@ -53,6 +53,8 @@ public enum FeatureID: String, CaseIterable, Sendable {
                 FeatureUse(.files, L("Reads Codex's newest session file for its limits, and looks for each tool's folder"), isOptional: true),
                 FeatureUse(.savedKeys, L("Only if you turn it on: reads the OpenCode Go key from OpenCode's own file and sends it to opencode.ai alone, to ask how much of your Go limits is used"), isOptional: true),
             ]
+        case .textRecognition:
+            [FeatureUse(.screenRecording, L("Sees the region you draw, only to read its text; nothing is saved or sent"))]
         case .devices:
             [
                 FeatureUse(.localNetwork, L("Finds Macs on this network")),
@@ -76,6 +78,7 @@ public enum FeatureID: String, CaseIterable, Sendable {
         case .dictation: .dictation
         case .meetings: .meetings
         case .agentUsage: .agentUsage
+        case .textRecognition: .textRecognition
         case .devices: .thisMac
         }
     }

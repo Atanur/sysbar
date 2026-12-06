@@ -8,7 +8,7 @@ public enum SettingsPage: Hashable, Sendable {
     /// Devices found on this network and in Tailscale, opened from the devices section's add button.
     case findDevices
     case general, extensions, system, notch
-    case fans, keepAwake, shelf, clipboard, timer, switcher, commandBar, arrange, dictation, meetings, agentUsage
+    case fans, keepAwake, shelf, clipboard, timer, switcher, commandBar, arrange, dictation, meetings, agentUsage, textRecognition
     case about
     /// An added extension's own page, by its id, listed while it is on.
     case addedExtension(String)
@@ -44,7 +44,7 @@ public enum SettingsSection: CaseIterable, Sendable {
     public func pages(deviceIDs: [UUID]) -> [SettingsPage] {
         switch self {
         case .app: [.general, .about, .notch]
-        case .features: [.extensions, .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage]
+        case .features: [.extensions, .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition]
         case .devices: [.thisMac] + deviceIDs.map(SettingsPage.device)
         }
     }

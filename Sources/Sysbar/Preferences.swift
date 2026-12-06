@@ -90,6 +90,9 @@ final class Preferences: ObservableObject {
         static let switcherHiddenApps = "switcherHiddenApps"
         static let switcherPreviews = "switcherPreviews"
         static let dictationEnabled = "dictationEnabled"
+        static let ocrEnabled = "ocrEnabled"
+        static let ocrShortcut = "ocrShortcut"
+        static let ocrLanguages = "ocrLanguages"
         static let dictationTrigger = "dictationTrigger"
         static let dictationMode = "dictationMode"
         static let dictationLanguage = "dictationLanguage"
@@ -398,6 +401,19 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(switcherPreviews, forKey: Key.switcherPreviews) }
     }
 
+    /// Reading the text in a region of the screen. Off until the user turns it on.
+    @Published var ocrEnabled: Bool {
+        didSet { defaults.set(ocrEnabled, forKey: Key.ocrEnabled) }
+    }
+    /// The global shortcut that starts a selection.
+    @Published var ocrShortcut: KeyShortcut? {
+        didSet { defaults.set(ocrShortcut.flatMap { try? JSONEncoder().encode($0) }, forKey: Key.ocrShortcut) }
+    }
+    /// Languages to read, as Vision's codes, in the order chosen. Empty detects the language.
+    @Published var ocrLanguages: [String] {
+        didSet { defaults.set(ocrLanguages, forKey: Key.ocrLanguages) }
+    }
+
     /// Dictation: speak while the shortcut is held, and the words are typed. Off until the user turns it on.
     @Published var dictationEnabled: Bool {
         didSet { defaults.set(dictationEnabled, forKey: Key.dictationEnabled) }
@@ -650,6 +666,9 @@ final class Preferences: ObservableObject {
         arrangeRestoresLayouts = defaults.bool(forKey: Key.arrangeRestoresLayouts)
         switcherHiddenApps = defaults.stringArray(forKey: Key.switcherHiddenApps) ?? []
         dictationEnabled = defaults.bool(forKey: Key.dictationEnabled)
+        ocrEnabled = defaults.bool(forKey: Key.ocrEnabled)
+        ocrShortcut = defaults.data(forKey: Key.ocrShortcut).flatMap { try? JSONDecoder().decode(KeyShortcut.self, from: $0) }
+        ocrLanguages = defaults.stringArray(forKey: Key.ocrLanguages) ?? []
         dictationTrigger = defaults.data(forKey: Key.dictationTrigger)
             .flatMap { try? JSONDecoder().decode(DictationTrigger.self, from: $0) } ?? .standard
         dictationMode = defaults.string(forKey: Key.dictationMode).flatMap(DictationMode.init(rawValue:)) ?? .hold
@@ -841,6 +860,9 @@ final class Preferences: ObservableObject {
         arrangeGap = 0
         arrangeRestoresLayouts = false
         switcherHiddenApps = []
+        ocrEnabled = false
+        ocrShortcut = nil
+        ocrLanguages = []
         dictationEnabled = false
         dictationTrigger = .standard
         dictationMode = .hold

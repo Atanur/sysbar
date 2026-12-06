@@ -50,6 +50,13 @@ import Testing
         #expect(!FeatureID.agentUsage.isAlwaysOn)
     }
 
+    @Test func textRecognitionNeedsScreenRecordingToSeeTheRegionAndNothingElse() {
+        #expect(FeatureID.textRecognition.uses.map(\.access) == [.screenRecording])
+        #expect(FeatureID.textRecognition.requiredAccess == [.screenRecording])
+        #expect(FeatureID.textRecognition.settingsPage == .textRecognition)
+        #expect(!FeatureID.textRecognition.isAlwaysOn)
+    }
+
     @Test func runningACommandIsSensitiveAccess() {
         #expect(FeatureAccess.runsCommands.isSensitive)
     }
