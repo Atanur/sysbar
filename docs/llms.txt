@@ -2,7 +2,7 @@
 
 > Sysbar is a free, open-source (MIT) system monitor for macOS 14 Sonoma or later on Macs with Apple silicon. It lives around the MacBook notch or in the menu bar and shows CPU, GPU, memory, power, disk, network and temperatures. It can also watch Linux servers and other Macs over SSH, and adds clipboard history, a Stash for files and text, timers, a window switcher, keyboard window arranging, fan control and keep awake.
 
-Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. At rest it uses under 1% of one CPU core and about 20 MB of memory, and it stops sampling while the Mac or its screens sleep.
+Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. At rest it uses under 1% of one CPU core and about 20 MB of memory with only System on (each extension you turn on adds its own), and it stops sampling while the Mac or its screens sleep.
 
 ## Install
 

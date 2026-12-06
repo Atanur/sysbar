@@ -31,7 +31,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 ## Why Sysbar
 
 - **Glanceable.** Thin level bars and fixed-width numbers, so the menu bar never jumps.
-- **Light.** Under 1% of one core and about 20 MB of memory at rest. It stops sampling while the Mac sleeps.
+- **Light.** Under 1% of one core and about 20 MB of memory at rest, with only System on; each extension you turn on adds its own. It stops sampling while the Mac sleeps.
 - **Honest.** It shows what can be measured, and labels estimates as estimates.
 - **Private.** No accounts, no analytics. The only requests it makes are a daily update check, which you can turn off, and the speech models you choose to download. Dictation runs on your Mac.
 
