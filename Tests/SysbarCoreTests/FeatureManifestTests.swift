@@ -41,6 +41,27 @@ import Testing
         }
     }
 
+    @Test func agentUsageRunsYourOwnToolsAndReadsTheirFilesAndNeedsNeitherToWork() {
+        let uses = FeatureID.agentUsage.uses
+        #expect(uses.map(\.access) == [.runsCommands, .files, .savedKeys])
+        #expect(uses.allSatisfy { $0.isOptional })
+        #expect(FeatureID.agentUsage.requiredAccess.isEmpty)
+        #expect(FeatureID.agentUsage.settingsPage == .agentUsage)
+        #expect(!FeatureID.agentUsage.isAlwaysOn)
+    }
+
+    @Test func runningACommandIsSensitiveAccess() {
+        #expect(FeatureAccess.runsCommands.isSensitive)
+    }
+
+    @Test func readingASavedKeyIsSensitiveAndNeverRequired() {
+        #expect(FeatureAccess.savedKeys.isSensitive)
+        #expect(!FeatureID.allCases.contains { $0.requiredAccess.contains(.savedKeys) })
+        let use = FeatureID.agentUsage.uses.first { $0.access == .savedKeys }
+        #expect(use?.isOptional == true)
+        #expect(use?.reason.isEmpty == false)
+    }
+
     @Test func theExtensionsSectionStartsWithTheListOfThemAll() {
         #expect(SettingsSection.features.pages(deviceIDs: []).first == .extensions)
         #expect(!SettingsSection.app.pages(deviceIDs: []).contains(.extensions))

@@ -17,6 +17,7 @@ extension Preferences {
         case .switcher: switcherEnabled
         case .commandBar: commandBarEnabled
         case .arrange: arrangeEnabled
+        case .agentUsage: agentUsageEnabled
         case .extensions: ExtensionManager.shared.hasSurface
         }
     }
@@ -40,6 +41,7 @@ extension NotchItem {
         case .switcher: L("Switcher is off")
         case .commandBar: L("Command Bar is off")
         case .arrange: L("Arrange is off")
+        case .agentUsage: L("Agent usage is off")
         case .extensions: L("No extension shows anything here yet")
         }
     }
@@ -55,6 +57,7 @@ extension NotchItem {
         case .switcher: L("Opens the switcher")
         case .commandBar: L("Opens the Command Bar")
         case .arrange: L("Arranges the front window")
+        case .agentUsage: L("An icon for each coding tool, with a ring for its most used limit")
         case .extensions: L("Where your extensions sit; each one's page in Settings says when it shows")
         }
     }
@@ -97,6 +100,7 @@ struct NotchEarRows: View {
             ForEach(Array(items.enumerated()), id: \.element) { index, item in
                 if index > 0 { RowDivider() }
                 row(item, index: index, count: items.count)
+                if item == .agentUsage, preferences.isAvailable(item) { agentUsageRows }
             }
         }
         .contentShape(Rectangle())
@@ -114,7 +118,7 @@ struct NotchEarRows: View {
             symbol: item.symbol, title: item.title, subtitle: available ? item.visibilityNote : item.unavailableReason
         ) {
             Picker(L("Visibility of %@", item.title), selection: visibility(item)) {
-                ForEach(item.visibilities, id: \.self) { Text($0.title).tag($0) }
+                ForEach(item.visibilities, id: \.self) { Text($0.title(for: item)).tag($0) }
             }
             .labelsHidden()
             .pickerStyle(.menu)
@@ -156,6 +160,27 @@ struct NotchEarRows: View {
         .accessibilityAction(named: L("Move up")) { update { $0.shifting(item, by: -1) } }
         .accessibilityAction(named: L("Move down")) { update { $0.shifting(item, by: 1) } }
         .accessibilityAction(named: ear.opposite.moveTitle) { update { $0.moving(item, to: ear.opposite) } }
+    }
+
+    // MARK: Agent usage
+
+    /// Under the Agent usage row, what its visibility choice needs: the percent a limit runs high from
+    /// when the icons show for that. The value is Agent usage's own setting; this is the one place it is
+    /// chosen. Which tools get an icon is chosen on the extension's own page.
+    @ViewBuilder
+    private var agentUsageRows: some View {
+        let shown = preferences.notchEars.visibility(of: .agentUsage)
+        if shown.usesAlertThreshold(for: .agentUsage) {
+            RowDivider()
+            SettingsRow(title: L("A limit runs high from")) {
+                Picker(L("A limit runs high from"), selection: $preferences.agentUsage.alertPercent) {
+                    ForEach(AgentUsageSettings.alertChoices, id: \.self) { Text("\($0)%").tag($0) }
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .fixedSize()
+            }
+        }
     }
 
     private func visibility(_ item: NotchItem) -> Binding<NotchVisibility> {

@@ -29,12 +29,12 @@ final class PopoverViewModel: ObservableObject {
 /// the System page shows.
 @MainActor
 enum PopoverSection: Hashable {
-    case system, fans, keepAwake, stash, clipboard, timer
+    case system, fans, keepAwake, stash, clipboard, timer, agentUsage
     /// An extension's own tab, by its id.
     case extensionTab(String)
 
     /// Sysbar's own tabs, in order; the extensions' come after them.
-    static let builtIn: [PopoverSection] = [.system, .fans, .keepAwake, .stash, .clipboard, .timer]
+    static let builtIn: [PopoverSection] = [.system, .fans, .keepAwake, .stash, .clipboard, .timer, .agentUsage]
 
     var title: String {
         switch self {
@@ -44,6 +44,7 @@ enum PopoverSection: Hashable {
         case .stash: Stash.title
         case .clipboard: L("Clipboard")
         case .timer: L("Timers")
+        case .agentUsage: L("Agent usage")
         case .extensionTab(let id): ExtensionManager.shared.manifest(for: id)?.name ?? id
         }
     }
@@ -56,6 +57,7 @@ enum PopoverSection: Hashable {
         case .stash: Stash.symbol
         case .clipboard: "doc.on.clipboard"
         case .timer: "timer"
+        case .agentUsage: "speedometer"
         case .extensionTab(let id): ExtensionManager.shared.manifest(for: id)?.symbol ?? "puzzlepiece.extension"
         }
     }
@@ -108,6 +110,7 @@ struct PopoverView: View {
     @ObservedObject private var extensions = ExtensionManager.shared
     let clipboard: ClipboardController
     let timers: TimerController
+    let agentUsage: AgentUsageController
     /// The island's strip, whose icon size the settings button shares; used while `isWide`.
     @ObservedObject var topRow: NotchRowModel
     let onSelect: (DeviceSelection) -> Void
@@ -171,6 +174,7 @@ struct PopoverView: View {
         case .stash: StashPage(shelf: shelf, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
         case .clipboard: ClipboardPage(clipboard: clipboard, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
         case .timer: TimerPage(timers: timers, preferences: preferences, isWide: isWide)
+        case .agentUsage: AgentUsagePage(usage: agentUsage, preferences: preferences, isWide: isWide)
         case .extensionTab(let id): ExtensionTabPage(extensions: .shared, id: id, isWide: isWide, maxHeight: pageLimit)
         }
     }
@@ -199,6 +203,7 @@ struct PopoverView: View {
         if preferences.shelfEnabled { sections.append(.stash) }
         if preferences.clipboardHistoryEnabled { sections.append(.clipboard) }
         if preferences.timerEnabled { sections.append(.timer) }
+        if preferences.agentUsageEnabled { sections.append(.agentUsage) }
         sections += extensions.tabIDs.map(PopoverSection.extensionTab)
         return sections
     }
@@ -238,6 +243,8 @@ struct PopoverView: View {
                     .padding(.horizontal, 10)
                 Spacer(minLength: 0)
             }
+            // The Agent usage tab has no row of its own: when it was read and Refresh sit by Settings.
+            if shownSection == .agentUsage { AgentUsageHeaderTools(usage: agentUsage) }
             settingsButton
         }
         .frame(minHeight: topRow.iconSide)
@@ -309,6 +316,7 @@ struct PopoverView: View {
         case .stash: return .shelf
         case .clipboard: return .clipboard
         case .timer: return .timer
+        case .agentUsage: return .agentUsage
         case .extensionTab: return .extensions
         }
     }

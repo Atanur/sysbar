@@ -100,6 +100,8 @@ final class Preferences: ObservableObject {
         static let dictationQuiet = "dictationQuiet"
         static let dictationStyle = "dictationStyle"
         static let meetingsEnabled = "meetingsEnabled"
+        static let agentUsageEnabled = "agentUsageEnabled"
+        static let agentUsage = "agentUsageSettings"
         static let meetingsKeepAudio = "meetingsKeepAudio"
         static let thisMacName = "thisMacName"
         static let searchesLocalNetwork = "searchesLocalNetwork"
@@ -439,6 +441,15 @@ final class Preferences: ObservableObject {
     @Published var meetingsEnabled: Bool {
         didSet { defaults.set(meetingsEnabled, forKey: Key.meetingsEnabled) }
     }
+    /// Agent usage: how much of the coding tools' limits is used, in a tab and on the island. Off until
+    /// the user turns it on.
+    @Published var agentUsageEnabled: Bool {
+        didSet { defaults.set(agentUsageEnabled, forKey: Key.agentUsageEnabled) }
+    }
+    /// How often it reads, which tools it shows, used or left, and when a limit counts as high.
+    @Published var agentUsage: AgentUsageSettings {
+        didSet { if let data = try? JSONEncoder().encode(agentUsage) { defaults.set(data, forKey: Key.agentUsage) } }
+    }
     /// Keep the recordings once they are written down, instead of deleting them.
     @Published var meetingsKeepAudio: Bool {
         didSet { defaults.set(meetingsKeepAudio, forKey: Key.meetingsKeepAudio) }
@@ -652,6 +663,8 @@ final class Preferences: ObservableObject {
         dictationStyle = defaults.string(forKey: Key.dictationStyle).flatMap(DictationStyle.init(rawValue:)) ?? .formal
         meetingsEnabled = defaults.bool(forKey: Key.meetingsEnabled)
         meetingsKeepAudio = defaults.bool(forKey: Key.meetingsKeepAudio)
+        agentUsageEnabled = defaults.bool(forKey: Key.agentUsageEnabled)
+        agentUsage = defaults.data(forKey: Key.agentUsage).flatMap { try? JSONDecoder().decode(AgentUsageSettings.self, from: $0) } ?? .standard
         switcherPreviews = defaults.bool(forKey: Key.switcherPreviews)
         switcherShortcut = defaults.data(forKey: Key.switcherShortcut)
             .map { (try? JSONDecoder().decode(KeyShortcut?.self, from: $0)) ?? .commandTab } ?? .commandTab
@@ -840,6 +853,8 @@ final class Preferences: ObservableObject {
         dictationStyle = .formal
         meetingsEnabled = false
         meetingsKeepAudio = false
+        agentUsageEnabled = false
+        agentUsage = .standard
         switcherPreviews = false
         if !keepingDevices {
             thisMacName = ""

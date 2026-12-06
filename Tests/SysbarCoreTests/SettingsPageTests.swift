@@ -29,7 +29,7 @@ import Testing
         #expect(Set(pages).count == pages.count)
         let expected: [SettingsPage] = [
             .thisMac, .device(first), .findDevices, .general, .extensions, .system, .notch,
-            .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .about,
+            .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .about,
         ]
         #expect(Set(pages) == Set(expected))
     }
@@ -50,7 +50,7 @@ import Testing
 
     @Test func theClipboardTheTimersAndTheWindowFeaturesHaveTheirOwnPagesAfterTheStash() {
         let features = SettingsSection.features.pages(deviceIDs: [])
-        #expect(features == [.extensions, .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings])
+        #expect(features == [.extensions, .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage])
     }
 
     @Test func onlyTheNotchPageBelongsToAPlacement() {

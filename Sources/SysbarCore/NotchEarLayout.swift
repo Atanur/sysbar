@@ -6,6 +6,7 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
     case system, stash, clipboard, timer, extensions
     case temperature, keepAwake, dictation, meetings
     case switcher, commandBar, arrange
+    case agentUsage
 
     /// What the item is on the island, which decides how it may be shown.
     public enum Kind: Sendable {
@@ -20,7 +21,7 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
 
     public var kind: Kind {
         switch self {
-        case .system, .stash, .clipboard, .timer, .temperature, .keepAwake, .extensions: .tab
+        case .system, .stash, .clipboard, .timer, .temperature, .keepAwake, .agentUsage, .extensions: .tab
         case .dictation, .meetings: .signal
         case .switcher, .commandBar, .arrange: .launcher
         }
@@ -32,6 +33,9 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
         switch self {
         case .system, .stash, .clipboard, .timer: [.always, .whenOpen]
         case .temperature, .keepAwake: [.always, .activeOrOpen, .whenOpen]
+        // Closed while a limit has run high, open as its tab, always, or never: unlike the other tabs it can
+        // be left off the island, as the Command Bar and the menu bar's popover open it too.
+        case .agentUsage: [.always, .activeOrOpen, .whenOpen, .hidden]
         // A place for the extensions only: when each shows is chosen on its own page.
         case .extensions: [.always]
         case .dictation, .meetings: [.whileActive, .hidden]
@@ -45,7 +49,7 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
     public var defaultVisibility: NotchVisibility {
         switch self {
         case .system, .stash, .clipboard, .timer: .always
-        case .temperature, .keepAwake: .activeOrOpen
+        case .temperature, .keepAwake, .agentUsage: .activeOrOpen
         case .extensions: .always
         case .dictation, .meetings: .whileActive
         case .switcher, .commandBar, .arrange: .hidden
@@ -88,7 +92,7 @@ public struct NotchEarLayout: Equatable, Codable, Sendable {
     /// The default ears: the readouts left with a recording's glyph by the notch; on the right the
     /// fans and keep awake by the notch, then the other tabs, then the launchers.
     static let defaultLeft: [NotchItem] = [.system, .meetings, .dictation]
-    static let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .extensions, .switcher, .commandBar, .arrange]
+    static let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .agentUsage, .extensions, .switcher, .commandBar, .arrange]
 
     public static let standard = NotchEarLayout(left: defaultLeft, right: defaultRight)
 

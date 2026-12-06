@@ -501,6 +501,7 @@ final class NotchController {
     private func width(of item: NotchItem, side: CGFloat) -> CGFloat {
         switch features.features.first(where: { $0.item == item })?.kind {
         case .timer(let count)?: TimerRings.width(count: count, side: side)
+        case .agentUsage(let icons)? where !icons.isEmpty: AgentIslandIcons.width(count: icons.count, side: side)
         default: side
         }
     }

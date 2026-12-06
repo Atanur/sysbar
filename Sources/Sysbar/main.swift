@@ -75,6 +75,19 @@ if let flag = CommandLine.arguments.firstIndex(of: "--render-menubar"), flag + 1
     exit(0)
 }
 
+// `Sysbar --render-agent-usage PATH` draws the Agent usage tab from sample numbers (one to five cards,
+// the fullest it gets, dark and light, at the island's width and the popover's), measures it, and writes
+// sheets of PNGs beside PATH, to check the drawing by eye. Run with `-AppleLanguages "(de)"` for another
+// language. `--render-agent-usage-live PATH` draws it with what the tools on this Mac say now.
+if let flag = CommandLine.arguments.firstIndex(of: "--render-agent-usage"), flag + 1 < CommandLine.arguments.count {
+    MainActor.assumeIsolated { AgentUsagePreview.write(to: URL(fileURLWithPath: CommandLine.arguments[flag + 1])) }
+    exit(0)
+}
+if let flag = CommandLine.arguments.firstIndex(of: "--render-agent-usage-live"), flag + 1 < CommandLine.arguments.count {
+    MainActor.assumeIsolated { AgentUsagePreview.writeLive(to: URL(fileURLWithPath: CommandLine.arguments[flag + 1])) }
+    exit(0)
+}
+
 // `Sysbar --remote-script` prints the script sent to remote machines; `Sysbar --parse-remote`
 // reads that script's output from standard input and prints what the parser makes of it.
 if CommandLine.arguments.contains("--remote-script") {

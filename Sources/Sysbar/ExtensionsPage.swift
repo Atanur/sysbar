@@ -129,6 +129,7 @@ extension Preferences {
         case .arrange: \.arrangeEnabled
         case .dictation: \.dictationEnabled
         case .meetings: \.meetingsEnabled
+        case .agentUsage: \.agentUsageEnabled
         }
     }
 
@@ -222,7 +223,7 @@ enum AccessReader {
             }
         case .systemAudio, .automation, .localNetwork:
             .unknown
-        case .clipboard, .files, .internet:
+        case .clipboard, .files, .internet, .runsCommands, .savedKeys:
             .disclosed
         }
     }
@@ -243,6 +244,7 @@ extension FeatureID {
         case .arrange: L("Arrange")
         case .dictation: L("Dictation")
         case .meetings: L("Meetings")
+        case .agentUsage: L("Agent usage")
         case .devices: L("Devices")
         }
     }
@@ -277,6 +279,8 @@ extension FeatureAccess {
         case .clipboard: L("Clipboard")
         case .files: L("Files")
         case .internet: L("Internet")
+        case .runsCommands: L("Commands")
+        case .savedKeys: L("Saved keys")
         }
     }
 
@@ -292,6 +296,8 @@ extension FeatureAccess {
         case .clipboard: "doc.on.clipboard"
         case .files: "folder"
         case .internet: "globe"
+        case .runsCommands: "terminal"
+        case .savedKeys: "key"
         }
     }
 }

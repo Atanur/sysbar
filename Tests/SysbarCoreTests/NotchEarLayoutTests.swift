@@ -7,8 +7,8 @@ import Testing
     private let everything = Set(NotchItem.allCases)
 
     private let tabs: Set<NotchItem> = [.system, .stash, .clipboard, .timer]
-    private let everyTab: Set<NotchItem> = [.system, .temperature, .keepAwake, .stash, .clipboard, .timer, .extensions]
-    private let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .extensions, .switcher, .commandBar, .arrange]
+    private let everyTab: Set<NotchItem> = [.system, .temperature, .keepAwake, .stash, .clipboard, .timer, .agentUsage, .extensions]
+    private let defaultRight: [NotchItem] = [.temperature, .keepAwake, .stash, .clipboard, .timer, .agentUsage, .extensions, .switcher, .commandBar, .arrange]
 
     @Test func theStandardLayoutHasTheReadoutsLeftAndTheFeatureIconsRight() {
         let layout = NotchEarLayout.standard
@@ -28,7 +28,7 @@ import Testing
         #expect(layout.ears(available: everything, active: active, open: false).right == [.keepAwake, .stash, .clipboard, .timer, .extensions])
         #expect(layout.ears(available: everything, active: active, open: false).left == [.system, .dictation])
         // Open, the fans' and keep awake's tabs are there whether or not they apply.
-        #expect(layout.ears(available: everything, open: true).right == [.temperature, .keepAwake, .stash, .clipboard, .timer, .extensions])
+        #expect(layout.ears(available: everything, open: true).right == [.temperature, .keepAwake, .stash, .clipboard, .timer, .agentUsage, .extensions])
         #expect(Set(NotchItem.allCases.filter { $0.kind == .tab }) == everyTab)
     }
 
@@ -59,7 +59,8 @@ import Testing
         #expect(layout.setting(.temperature, to: .whileActive) == layout)
         for item in NotchItem.allCases {
             #expect(item.visibilities.contains(item.defaultVisibility))
-            if item.kind == .tab { #expect(!item.visibilities.contains(.hidden)) }
+            // A tab is the way to its page, so it cannot be hidden; Agent usage may be, as the Command Bar opens it too.
+            if item.kind == .tab, item != .agentUsage { #expect(!item.visibilities.contains(.hidden)) }
         }
     }
 
@@ -73,7 +74,7 @@ import Testing
     @Test func duplicatesAreDroppedAndTheFirstPlaceWins() {
         let layout = NotchEarLayout(left: [.stash, .stash, .clipboard], right: [.clipboard, .stash])
         #expect(layout.left == [.system, .stash, .clipboard, .meetings, .dictation])
-        #expect(layout.right == [.temperature, .keepAwake, .timer, .extensions, .switcher, .commandBar, .arrange])
+        #expect(layout.right == [.temperature, .keepAwake, .timer, .agentUsage, .extensions, .switcher, .commandBar, .arrange])
         #expect(Set(layout.left + layout.right) == everything)
         #expect((layout.left + layout.right).count == everything.count)
     }
@@ -85,10 +86,10 @@ import Testing
     @Test func aMissingItemGoesToItsDefaultPlace() {
         let layout = NotchEarLayout(left: [.stash], right: [])
         #expect(layout.left == [.system, .stash, .meetings, .dictation])
-        #expect(layout.right == [.temperature, .keepAwake, .clipboard, .timer, .extensions, .switcher, .commandBar, .arrange])
+        #expect(layout.right == [.temperature, .keepAwake, .clipboard, .timer, .agentUsage, .extensions, .switcher, .commandBar, .arrange])
         // A layout from before the glyphs were items: they go by the notch, the launchers last.
         let old = NotchEarLayout(left: [.system], right: [.timer, .stash, .clipboard])
-        #expect(old.right == [.temperature, .keepAwake, .timer, .stash, .clipboard, .extensions, .switcher, .commandBar, .arrange])
+        #expect(old.right == [.temperature, .keepAwake, .timer, .stash, .clipboard, .agentUsage, .extensions, .switcher, .commandBar, .arrange])
     }
 
     @Test func movingAnItemAcrossKeepsEveryItemOnce() {
@@ -108,7 +109,7 @@ import Testing
 
     @Test func shiftingStaysInsideTheEar() {
         let layout = NotchEarLayout.standard
-        #expect(layout.shifting(.clipboard, by: -1).right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .extensions, .switcher, .commandBar, .arrange])
+        #expect(layout.shifting(.clipboard, by: -1).right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .agentUsage, .extensions, .switcher, .commandBar, .arrange])
         #expect(layout.shifting(.temperature, by: -1) == layout)
         #expect(layout.shifting(.arrange, by: 1) == layout)
     }
@@ -150,7 +151,7 @@ import Testing
         let newer = Data(#"{"left":["hologram","stash"],"right":["clipboard"],"whenOpen":["hologram","clipboard"],"visibility":{"hologram":"always","dictation":"sometimes","keepAwake":"always","temperature":"hidden"}}"#.utf8)
         let read = try JSONDecoder().decode(NotchEarLayout.self, from: newer)
         #expect(read.left == [.system, .stash, .meetings, .dictation])
-        #expect(read.right == [.temperature, .keepAwake, .clipboard, .timer, .extensions, .switcher, .commandBar, .arrange])
+        #expect(read.right == [.temperature, .keepAwake, .clipboard, .timer, .agentUsage, .extensions, .switcher, .commandBar, .arrange])
         #expect(read.whenOpen == [.clipboard])
         #expect(read.visibility(of: .keepAwake) == .always)
         #expect(read.visibility(of: .temperature) == .activeOrOpen)
@@ -167,7 +168,7 @@ import Testing
         let stored = Data(#"{"left":["system","fan"],"right":["clipboard","stash"],"whenOpen":["fan","stash"]}"#.utf8)
         let read = try JSONDecoder().decode(NotchEarLayout.self, from: stored)
         #expect(read.left == [.system, .meetings, .dictation])
-        #expect(read.right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .extensions, .switcher, .commandBar, .arrange])
+        #expect(read.right == [.temperature, .keepAwake, .clipboard, .stash, .timer, .agentUsage, .extensions, .switcher, .commandBar, .arrange])
         #expect(read.whenOpen == [.stash])
     }
 
@@ -230,5 +231,48 @@ import Testing
         let widths: [CGFloat] = [60]
         #expect(NotchGeometry.earReadouts(slots, widths: widths, room: 100) == [0])
         #expect(NotchGeometry.earReadouts(slots, widths: widths, room: 59).isEmpty)
+    }
+}
+
+@Suite struct AgentUsageNotchItemTests {
+    @Test func agentUsageIsATabInTheRightEarThatAppliesWhenALimitRunsHigh() {
+        #expect(NotchItem.agentUsage.kind == .tab)
+        #expect(NotchItem.agentUsage.defaultEar == .right)
+        #expect(NotchItem.agentUsage.defaultVisibility == .activeOrOpen)
+        #expect(NotchItem.agentUsage.visibilities == [.always, .activeOrOpen, .whenOpen, .hidden])
+    }
+
+    @Test func itShowsClosedOnlyWhileALimitIsHighAndAlwaysOpen() {
+        let layout = NotchEarLayout.standard
+        let available: Set<NotchItem> = [.system, .agentUsage]
+        #expect(layout.ears(available: available, open: false).right.isEmpty)
+        #expect(layout.ears(available: available, active: [.agentUsage], open: false).right == [.agentUsage])
+        #expect(layout.ears(available: available, open: true).right == [.agentUsage])
+    }
+
+    @Test func eachVisibilityTheUserCanChooseWorks() {
+        let available: Set<NotchItem> = [.agentUsage]
+        let always = NotchEarLayout.standard.setting(.agentUsage, to: .always)
+        #expect(always.ears(available: available, open: false).right == [.agentUsage])
+        let whenOpen = NotchEarLayout.standard.setting(.agentUsage, to: .whenOpen)
+        #expect(whenOpen.ears(available: available, active: [.agentUsage], open: false).right.isEmpty)
+        #expect(whenOpen.ears(available: available, open: true).right == [.agentUsage])
+        let never = NotchEarLayout.standard.setting(.agentUsage, to: .hidden)
+        #expect(never.ears(available: available, active: [.agentUsage], open: true).right.isEmpty)
+        // A visibility the item does not offer is ignored.
+        #expect(NotchEarLayout.standard.setting(.agentUsage, to: .whileActive) == .standard)
+    }
+
+    @Test func theLimitPercentForTheIconsIsNotPartOfTheLayoutAndShowsOnlyForTheChoiceThatUsesIt() throws {
+        // One source of truth: the layout holds how the item shows, Agent usage's settings hold the percent.
+        let layout = NotchEarLayout.standard.setting(.agentUsage, to: .activeOrOpen)
+        let json = String(decoding: try JSONEncoder().encode(layout), as: UTF8.self).lowercased()
+        #expect(!json.contains("alert"))
+        #expect(!json.contains("percent"))
+        #expect(AgentUsageSettings.standard.alertPercent == 80)
+        // The Notch page shows the percent only under the choice "when a limit runs high".
+        for visibility in NotchItem.agentUsage.visibilities {
+            #expect(visibility.usesAlertThreshold(for: .agentUsage) == (visibility == .activeOrOpen))
+        }
     }
 }

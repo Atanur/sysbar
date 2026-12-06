@@ -12,6 +12,8 @@ struct NotchFeature: Equatable {
         /// What the fans do and how hard, and the heat warning's level while it warns.
         case fans(state: FanState, load: Double, heat: LoadLevel?)
         case keepAwake(isActive: Bool)
+        /// The coding tools with limits, each with the ring of its most used one; none while nothing is read.
+        case agentUsage(icons: [AgentIslandIcon])
         /// What one extension shows beside the notch; nil while it shows nothing there.
         case extensionValue(ExtensionIslandValue?)
     }
@@ -28,6 +30,7 @@ struct NotchFeature: Equatable {
         switch kind {
         case let .fans(state, _, heat): heat != nil || state == .manual
         case .keepAwake(let isActive): isActive
+        case .agentUsage(let icons): icons.contains { $0.level != .normal }
         case .extensionValue(let value): value != nil
         case .stash, .clipboard, .timer: false
         }
@@ -44,6 +47,7 @@ extension PopoverSection {
         case .stash: .stash
         case .clipboard: .clipboard
         case .timer: .timer
+        case .agentUsage: .agentUsage
         case .extensionTab: .extensions
         }
     }
@@ -59,6 +63,7 @@ extension NotchItem {
         case .stash: .stash
         case .clipboard: .clipboard
         case .timer: .timer
+        case .agentUsage: .agentUsage
         case .extensions, .dictation, .meetings, .switcher, .commandBar, .arrange: nil
         }
     }
@@ -69,6 +74,7 @@ extension NotchItem {
         case .system, .stash, .clipboard, .timer, .extensions: nil
         case .temperature: .fans
         case .keepAwake: .keepAwake
+        case .agentUsage: .agentUsage
         case .dictation: .dictation
         case .meetings: .meetings
         case .switcher: .switcher
@@ -292,6 +298,10 @@ struct NotchItemView: View {
         } else if style.item == .timer, case .timer(let count)? = feature?.kind, count > 0, let timers = model.timers {
             TimerRingsView(timers: timers, side: side, monochrome: style.monochrome)
                 .frame(width: TimerRings.width(count: count, side: side), height: side)
+                .contentShape(Capsule())
+        } else if style.item == .agentUsage, case .agentUsage(let icons)? = feature?.kind, !icons.isEmpty {
+            AgentIslandIcons(icons: icons, side: side, monochrome: style.monochrome)
+                .frame(width: AgentIslandIcons.width(count: icons.count, side: side), height: side)
                 .contentShape(Capsule())
         } else if case .extensionValue(let value)? = feature?.kind, let value {
             ExtensionIslandStrip(values: [value], side: side)

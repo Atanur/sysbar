@@ -22,6 +22,7 @@ extension SettingsPage {
         case .arrange: L("Arrange")
         case .dictation: L("Dictation")
         case .meetings: L("Meetings")
+        case .agentUsage: L("Agent usage")
         case .general: L("General")
         case .extensions: L("All Extensions")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.name ?? id
@@ -45,6 +46,7 @@ extension SettingsPage {
         case .arrange: L("Moves and sizes the front window with shortcuts")
         case .dictation: L("Speak, and the words are typed where you are")
         case .meetings: L("Record calls and write them down on this Mac")
+        case .agentUsage: L("How much of your coding tools' limits is used, by kind of limit")
         case .general: L("Where Sysbar lives, language, startup, updates and reset")
         case .extensions: L("Every feature, what it uses, and whether it is on")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.description ?? ""
@@ -69,6 +71,7 @@ extension SettingsPage {
         case .arrange: "rectangle.split.2x1"
         case .dictation: "mic"
         case .meetings: "person.2.wave.2"
+        case .agentUsage: "speedometer"
         case .general: "gearshape"
         case .extensions: "puzzlepiece.extension"
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.symbol ?? "puzzlepiece.extension"
@@ -352,6 +355,7 @@ struct SettingsView: View {
         case .arrange: ArrangeSettingsPage(preferences: preferences)
         case .dictation: DictationSettingsPage(preferences: preferences, models: .shared)
         case .meetings: MeetingsSettingsPage(preferences: preferences, store: .shared)
+        case .agentUsage: AgentUsageSettingsPage(preferences: preferences) { navigation.selection = .notch }
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .extensions: ExtensionsPage(preferences: preferences, helper: helper) { navigation.selection = $0 }
         case .addedExtension(let id): AddedExtensionPage(extensions: .shared, id: id) { navigation.selection = .extensions }

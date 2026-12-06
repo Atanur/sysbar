@@ -23,6 +23,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var stashModule = StashModule(host: self)
     private lazy var clipboardModule = ClipboardModule(host: self, stash: stashModule)
     private lazy var timersModule = TimersModule(host: self)
+    private lazy var agentUsageModule = AgentUsageModule(host: self)
     private var shelf: ShelfController { stashModule.controller }
     /// The clipboard history, a feature of its own: it needs neither the stash nor an open panel.
     private var clipboard: ClipboardController { clipboardModule.controller }
@@ -37,7 +38,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     /// commands, and the app only goes through the list.
     private lazy var modules: [SysbarModule] = [
         fansModule, keepAwakeModule, stashModule, clipboardModule, timersModule,
-        switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule,
+        switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule, agentUsageModule,
     ]
     private lazy var dictationModule = DictationModule(host: self)
     private lazy var meetingsModule = MeetingsModule(host: self)
@@ -822,6 +823,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
                 shelf: shelf,
                 clipboard: clipboard,
                 timers: timers,
+                agentUsage: agentUsageModule.controller,
                 topRow: row ?? NotchRowModel(),
                 onSelect: { [weak self] in self?.select($0) },
                 onRetry: { [weak self] in self?.retryRemote() },

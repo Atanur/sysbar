@@ -3,7 +3,7 @@ import Foundation
 /// One of Sysbar's own features, as the Extensions page lists it. Each will become a module that can
 /// be installed and removed on its own; for now each is built in and turned on and off.
 public enum FeatureID: String, CaseIterable, Sendable {
-    case system, fans, keepAwake, stash, clipboard, timers, switcher, commandBar, arrange, dictation, meetings, devices
+    case system, fans, keepAwake, stash, clipboard, timers, switcher, commandBar, arrange, dictation, meetings, agentUsage, devices
 
     /// What the feature uses beyond Sysbar itself, in the order the list shows it.
     public var uses: [FeatureUse] {
@@ -47,6 +47,12 @@ public enum FeatureID: String, CaseIterable, Sendable {
                 FeatureUse(.systemAudio, L("Records the others on a call")),
                 FeatureUse(.internet, L("Downloads the speech model once; calls stay on this Mac")),
             ]
+        case .agentUsage:
+            [
+                FeatureUse(.runsCommands, L("Runs your own claude, agy, gh and opencode commands in the background to read their limits and use. For Copilot, gh asks a GitHub address that GitHub doesn't document"), isOptional: true),
+                FeatureUse(.files, L("Reads Codex's newest session file for its limits, and looks for each tool's folder"), isOptional: true),
+                FeatureUse(.savedKeys, L("Only if you turn it on: reads the OpenCode Go key from OpenCode's own file and sends it to opencode.ai alone, to ask how much of your Go limits is used"), isOptional: true),
+            ]
         case .devices:
             [
                 FeatureUse(.localNetwork, L("Finds Macs on this network")),
@@ -69,6 +75,7 @@ public enum FeatureID: String, CaseIterable, Sendable {
         case .arrange: .arrange
         case .dictation: .dictation
         case .meetings: .meetings
+        case .agentUsage: .agentUsage
         case .devices: .thisMac
         }
     }
@@ -86,12 +93,16 @@ public enum FeatureID: String, CaseIterable, Sendable {
 public enum FeatureAccess: String, CaseIterable, Sendable {
     case accessibility, screenRecording, microphone, systemAudio, automation, localNetwork
     case privilegedHelper, clipboard, files, internet
+    /// Runs one of the user's own programs, such as a coding tool's command, to ask it something.
+    case runsCommands
+    /// Reads a key or token another app saved, to ask that app's service something on the user's behalf.
+    case savedKeys
 
     /// Access to what you do, say, see or type, or to the Mac as administrator. The list shows these
     /// in colour, the others in grey.
     public var isSensitive: Bool {
         switch self {
-        case .accessibility, .screenRecording, .microphone, .systemAudio, .privilegedHelper, .clipboard: true
+        case .accessibility, .screenRecording, .microphone, .systemAudio, .privilegedHelper, .clipboard, .runsCommands, .savedKeys: true
         case .automation, .localNetwork, .files, .internet: false
         }
     }
