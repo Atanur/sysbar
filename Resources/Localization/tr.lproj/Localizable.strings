@@ -1234,3 +1234,5 @@
 "The text could not be read." = "Metin okunamadı.";
 "Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Kısayola basıp bir dikdörtgen çizin. Metin panoya kopyalanır ve bir an notch’ın yanında gösterilir. Kısayol yoksa Komut Çubuğu’ndan çalıştırın.";
 "Remove shortcut" = "Kısayolu kaldır";
+
+"Remove from Recent" = "Son Kullanılanlardan Kaldır";

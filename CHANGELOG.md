@@ -3,6 +3,11 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.16.1 — 2026-12-07
+
+- The Command Bar learns faster: an app you pick after typing the same letters again and again now comes first for those letters, ahead of apps that are merely used more on the Mac.
+- Press ⌘K on a row and choose **Remove from Recent** to take an app or command out of Recent and reset what the Command Bar learned about it.
+
 ## 0.16.0 — 2026-12-07
 
 - **Text from screen**: a new extension, off until you turn it on. Draw a rectangle anywhere on the screen and the text in it is copied to the clipboard, with a short preview that drops from the notch. The picture is read on your Mac with the system's text recognition and deleted at once; nothing is saved or sent. Run it from a shortcut you record or, with no shortcut, from the Command Bar. macOS asks you to allow Screen & System Audio Recording the first time.

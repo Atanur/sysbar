@@ -53,6 +53,26 @@ import Testing
         #expect(CommandRanking.ranked(candidates, query: "calculator", usage: usage).first == "b")
     }
 
+    @Test func aCommandChosenAfterTheSameTextBeatsPopularOnes() {
+        let popular = [
+            CommandCandidate(id: "weather", title: "Weather", popularity: 9_000),
+            CommandCandidate(id: "whatsapp", title: "WhatsApp", popularity: 0),
+        ]
+        #expect(CommandRanking.ranked(popular, query: "w", usage: CommandUsage()).first == "weather")
+        var usage = CommandUsage()
+        for _ in 0..<3 { usage = usage.recording("whatsapp", query: "w") }
+        #expect(CommandRanking.ranked(popular, query: "w", usage: usage).first == "whatsapp")
+    }
+
+    @Test func forgettingACommandTakesItOutOfRecentAndOffItsRise() {
+        var usage = CommandUsage().recording("c", query: "n").recording("c", query: "n").recording("a")
+        #expect(CommandRanking.ranked(candidates, query: "", usage: usage) == ["c", "a"])
+        usage = usage.forgetting("c")
+        #expect(CommandRanking.ranked(candidates, query: "", usage: usage) == ["a"])
+        #expect(usage.boost("c", query: "n") == 0)
+        #expect(usage.entries["c"] == nil)
+    }
+
     @Test func nothingTypedShowsTheMostUsed() {
         #expect(CommandRanking.ranked(candidates, query: "", usage: CommandUsage()).isEmpty)
         let usage = CommandUsage().recording("c").recording("c").recording("a")

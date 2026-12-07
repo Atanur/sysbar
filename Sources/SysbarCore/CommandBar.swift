@@ -128,6 +128,18 @@ public struct CommandUsage: Codable, Equatable, Sendable {
         return CommandUsage(entries: entries, picks: picks)
     }
 
+    /// `id` as if it had never been run: out of Recent, and without the rise its uses gave it.
+    public func forgetting(_ id: String) -> CommandUsage {
+        var entries = entries
+        entries[id] = nil
+        var picks = picks
+        for key in picks.keys {
+            picks[key]?[id] = nil
+            if picks[key]?.isEmpty == true { picks[key] = nil }
+        }
+        return CommandUsage(entries: entries, picks: picks)
+    }
+
     /// Points for how often and how lately `id` was used, and for being chosen after `query` before.
     public func boost(_ id: String, query: String = "", now: Date = Date()) -> Int {
         var points = 0
@@ -138,7 +150,8 @@ public struct CommandUsage: Codable, Equatable, Sendable {
         }
         let typed = CommandMatch.folded(query.trimmingCharacters(in: .whitespacesAndNewlines))
         if !typed.isEmpty, let chosen = picks[String(typed.prefix(Self.pickLength))]?[id] {
-            points += Self.pickPoints + 50 * min(chosen - 1, 4)
+            // Each choice after the same text counts more, up to enough to pass any popularity boost.
+            points += Self.pickPoints + 100 * min(chosen - 1, 6)
         }
         return points
     }

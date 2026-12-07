@@ -347,6 +347,13 @@ final class CommandBarController {
                 self.enter(AliasMode(preferences: self.preferences, commandID: item.id, commandTitle: item.title))
             })
         }
+        if item.counts, preferences.commandBarUsage.entries[item.id] != nil {
+            actions.append(CommandAction(id: "forget", title: L("Remove from Recent"), symbol: "clock.badge.xmark") { [weak self] in
+                guard let self else { return }
+                self.preferences.commandBarUsage = self.preferences.commandBarUsage.forgetting(item.id)
+                self.search()
+            })
+        }
         model.actions = actions
         model.actionSelection = 0
         resize()

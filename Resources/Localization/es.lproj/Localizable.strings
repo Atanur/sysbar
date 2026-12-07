@@ -1234,3 +1234,5 @@
 "The text could not be read." = "No se pudo leer el texto.";
 "Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Pulsa el atajo y dibuja un rectángulo. El texto se copia al portapapeles y se muestra un instante junto al notch. Sin atajo, ejecútalo desde la barra de comandos.";
 "Remove shortcut" = "Quitar atajo";
+
+"Remove from Recent" = "Quitar de Recientes";

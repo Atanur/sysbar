@@ -1234,3 +1234,5 @@
 "The text could not be read." = "Impossibile leggere il testo.";
 "Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Premi la scorciatoia e disegna un rettangolo. Il testo viene copiato negli appunti e mostrato per un momento vicino al notch. Senza scorciatoia, avvialo dalla barra dei comandi.";
 "Remove shortcut" = "Rimuovi scorciatoia";
+
+"Remove from Recent" = "Rimuovi dai Recenti";

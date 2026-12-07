@@ -1234,3 +1234,5 @@
 "The text could not be read." = "De tekst kon niet worden gelezen.";
 "Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar." = "Druk op de sneltoets en teken een rechthoek. De tekst wordt naar het klembord gekopieerd en even bij de notch getoond. Zonder sneltoets start je het vanuit de opdrachtbalk.";
 "Remove shortcut" = "Sneltoets verwijderen";
+
+"Remove from Recent" = "Verwijderen uit recent";
