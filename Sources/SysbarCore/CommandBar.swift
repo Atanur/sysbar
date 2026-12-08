@@ -96,6 +96,8 @@ public struct CommandUsage: Codable, Equatable, Sendable {
     /// Chosen after typing the same text: enough to lift a word-start match over a name-start one.
     public static let pickPoints = 350
     public static let pickLength = 8
+    /// Extra choices after the same text that still add points, so 11 picks lead 9 and not tie with them.
+    public static let pickRiseLimit = 30
     public static let pickKeyLimit = 500
 
     public init(entries: [String: Entry] = [:], picks: [String: [String: Int]] = [:]) {
@@ -150,8 +152,8 @@ public struct CommandUsage: Codable, Equatable, Sendable {
         }
         let typed = CommandMatch.folded(query.trimmingCharacters(in: .whitespacesAndNewlines))
         if !typed.isEmpty, let chosen = picks[String(typed.prefix(Self.pickLength))]?[id] {
-            // Each choice after the same text counts more, up to enough to pass any popularity boost.
-            points += Self.pickPoints + 100 * min(chosen - 1, 6)
+            // Each choice after the same text counts more, so what is chosen most for it stays on top.
+            points += Self.pickPoints + 100 * min(chosen - 1, Self.pickRiseLimit)
         }
         return points
     }

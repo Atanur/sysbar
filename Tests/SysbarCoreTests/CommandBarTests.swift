@@ -291,6 +291,19 @@ import Testing
     }
 }
 
+@Suite struct CommandBarLearnedOrderTests {
+    @Test func theMostChosenAppForTheTextLeadsEvenWhenAnotherIsPopularInSpotlight() {
+        var usage = CommandUsage()
+        for _ in 0..<11 { usage = usage.recording("whatsapp", query: "w") }
+        for _ in 0..<9 { usage = usage.recording("weather", query: "w") }
+        let candidates = [
+            CommandCandidate(id: "weather", title: "Weather", popularity: 75),
+            CommandCandidate(id: "whatsapp", title: "WhatsApp", popularity: 0),
+        ]
+        #expect(CommandRanking.ranked(candidates, query: "w", usage: usage) == ["whatsapp", "weather"])
+    }
+}
+
 @Suite struct CommandBarShortcutTests {
     @Test func theDefaultIsCommandSpaceWhichTakesSpotlightsShortcut() {
         #expect(KeyShortcut.commandSpace.usesCommandSpace)

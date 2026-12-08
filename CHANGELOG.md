@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.16.2 — 2026-12-08
+
+- The app you pick most often after typing the same letters now stays first for them. Before, nine picks counted the same as eleven, so on a Mac whose Spotlight index does not know your apps, Weather could sit above WhatsApp for "w".
+
 ## 0.16.1 — 2026-12-07
 
 - The Command Bar learns faster: an app you pick after typing the same letters again and again now comes first for those letters, ahead of apps that are merely used more on the Mac.
