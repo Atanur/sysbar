@@ -42,6 +42,7 @@ final class DictationController {
     /// The volume before recording turned it down, to give back after.
     private var savedVolume: Float?
     private var unloadTask: Task<Void, Never>?
+    private let copiedPopup = CopiedTextPopup()
 
     init(preferences: Preferences, models: DictationModelStore, onIndicator: @escaping (DictationIndicator?) -> Void,
          onNeedsSetup: @escaping () -> Void) {
@@ -289,7 +290,10 @@ final class DictationController {
 
     // MARK: Typing
 
+    /// Types the text where the cursor is; when there is no field to type into it stays on the clipboard
+    /// and is shown in a popup, so it is never lost without a word.
     private func insert(_ text: String) {
-        TextInserter.insert(text)
+        guard !TextInserter.insert(text) else { return }
+        copiedPopup.show(text, background: preferences.notchBackground)
     }
 }

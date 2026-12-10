@@ -13,7 +13,7 @@ enum TextInserter {
     @discardableResult
     static func insert(_ text: String) -> Bool {
         let pasteboard = NSPasteboard.general
-        guard focusedFieldIsEditable() else {
+        guard canTryPaste() else {
             pasteboard.clearContents()
             pasteboard.setString(text, forType: .string)
             return false
@@ -54,6 +54,21 @@ enum TextInserter {
             let event = CGEvent(keyboardEventSource: source, virtualKey: vKey, keyDown: down)
             event?.flags = .maskCommand
             event?.post(tap: .cghidEventTap)
+        }
+    }
+
+    /// Whether pasting is worth a try: Sysbar may post keys, and the focused element is not known to be
+    /// something that takes no text. Browsers and Electron apps often answer nothing about their focus
+    /// even with a text box active, so an unanswered question counts as a yes; a copy shown in the
+    /// popup is for when we know better.
+    static func canTryPaste() -> Bool {
+        guard AXIsProcessTrusted() else { return false }
+        var focused: CFTypeRef?
+        let result = AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedUIElementAttribute as CFString, &focused)
+        switch result {
+        case .success: return focusedFieldIsEditable()
+        case .noValue: return false
+        default: return true
         }
     }
 
