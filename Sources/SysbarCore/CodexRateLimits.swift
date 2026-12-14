@@ -68,6 +68,17 @@ public enum CodexRateLimits {
         return found
     }
 
+    /// The newest rollout files of a folder that holds them directly (Codex moves finished sessions to
+    /// `archived_sessions`, without dated folders), newest first.
+    public static func newestFlatRollouts(in folder: URL, limit: Int) -> [URL] {
+        let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        return files
+            .filter { $0.lastPathComponent.hasPrefix("rollout-") && $0.pathExtension == "jsonl" }
+            .sorted { $0.lastPathComponent > $1.lastPathComponent }
+            .prefix(limit)
+            .map { $0 }
+    }
+
     /// The last `bytes` of a file, from the start of a whole line.
     public static func tail(of url: URL, bytes: Int) -> String? {
         guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }

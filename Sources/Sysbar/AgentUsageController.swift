@@ -275,8 +275,11 @@ final class AgentUsageController: ObservableObject {
     /// Codex's limits from the end of its newest session file that has any.
     private static func readCodex() async -> Reading {
         await Task.detached {
-            let root = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".codex/sessions")
-            for file in CodexRateLimits.newestRollouts(in: root, limit: 3) {
+            let codex = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".codex")
+            // Codex moves finished sessions to archived_sessions, so both places are looked at.
+            let files = CodexRateLimits.newestRollouts(in: codex.appendingPathComponent("sessions"), limit: 3)
+                + CodexRateLimits.newestFlatRollouts(in: codex.appendingPathComponent("archived_sessions"), limit: 3)
+            for file in files {
                 guard let tail = CodexRateLimits.tail(of: file, bytes: 512 * 1024) else { continue }
                 let windows = CodexRateLimits.windows(inTail: tail, now: Date())
                 if !windows.isEmpty {
