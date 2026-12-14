@@ -3,6 +3,12 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.16.3 — 2026-12-14
+
+- After switching apps with Option-Tab, the keyboard focus now lands in the app you switched to. Before, it could stay in Sysbar for a moment, so pasting into the app did nothing until you clicked it.
+- **Agent usage** shows Codex's limits again. Codex moves its finished sessions to a different folder after a while, and with nothing left in the old one the Codex card said "No limits to show".
+- Dictation still pastes when the app does not say what is focused, and when the text could only be copied it now shows it in a popup instead of leaving you guessing.
+
 ## 0.16.2 — 2026-12-08
 
 - The app you pick most often after typing the same letters now stays first for them. Before, nine picks counted the same as eleven, so on a Mac whose Spotlight index does not know your apps, Weather could sit above WhatsApp for "w".
