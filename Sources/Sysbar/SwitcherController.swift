@@ -296,11 +296,12 @@ final class SwitcherController {
             return
         }
         let chosen = model.selected
-        close()
+        // The panel leaves at once: left key while it retracts, it would keep the focus from the app chosen.
+        close(animated: chosen == nil)
         if let chosen { focus(chosen) }
     }
 
-    func close() {
+    func close(animated: Bool = true) {
         guard isOpen else { return }
         isOpen = false
         commitsWhenFresh = false
@@ -316,7 +317,7 @@ final class SwitcherController {
         if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
         clickMonitor = nil
         previews.cancel()
-        panel.dismiss()
+        panel.dismiss(animated: animated)
     }
 
     // MARK: Pointer and keys

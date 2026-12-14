@@ -142,8 +142,15 @@ final class NotchPopup: NSPanel {
     }
 
     /// Pulls it back up into the strip, then takes it off the screen.
-    func dismiss() {
+    func dismiss(animated: Bool = true) {
         guard isVisible, !isClosing else { return }
+        // Still key while it retracts, it would hold the keyboard focus from the app being switched to.
+        guard animated else {
+            motion += 1
+            isMoving = false
+            orderOut(nil)
+            return
+        }
         let up = CGRect(x: frame.minX, y: frame.maxY - max(background.header, 1), width: frame.width, height: max(background.header, 1))
         isClosing = true
         move(to: up, curve: Self.closeCurve, alpha: 0) { [weak self] in
