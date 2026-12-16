@@ -36,8 +36,7 @@ struct AboutPage: View {
                 RowDivider()
                 linkRow("doc.text", L("Release notes"), L("Every release, on the website"), ProjectLinks.changelog)
                 RowDivider()
-                SettingsRow(
-                    symbol: "doc.on.clipboard", title: L("Copy diagnostic info"),
+                SettingsRow(title: L("Copy diagnostic info"),
                     subtitle: L("Version, Mac and settings for a problem report; no device addresses")
                 ) {
                     Button(copiedDiagnostics ? L("Copied") : L("Copy"), action: copyDiagnostics)
@@ -118,7 +117,7 @@ struct AboutPage: View {
     }
 
     private func linkRow(_ symbol: String, _ title: String, _ subtitle: String, _ url: URL) -> some View {
-        SettingsRow(symbol: symbol, title: title, subtitle: subtitle) {
+        SettingsRow(title: title, subtitle: subtitle) {
             Button { NSWorkspace.shared.open(url) } label: {
                 Image(systemName: "arrow.up.right.square")
             }
@@ -129,7 +128,7 @@ struct AboutPage: View {
     }
 
     private func infoRow(_ symbol: String, _ title: String, _ subtitle: String) -> some View {
-        SettingsRow(symbol: symbol, title: title, subtitle: subtitle) { EmptyView() }
+        SettingsRow(title: title, subtitle: subtitle) { EmptyView() }
     }
 }
 

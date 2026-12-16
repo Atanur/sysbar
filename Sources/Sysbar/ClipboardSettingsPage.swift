@@ -15,8 +15,7 @@ struct ClipboardSettingsPage: View {
             SettingsGroup(
                 footer: L("Copied text, links, images and files are kept on this Mac only. Copies that password managers mark as concealed are never kept. Turning this off stops keeping copies; removing Clipboard in Extensions deletes the history.")
             ) {
-                SettingsRow(
-                    symbol: "doc.on.clipboard", title: L("Clipboard history"),
+                SettingsRow(title: L("Clipboard history"),
                     subtitle: L("Keeps what you copy. The newest are on the Clipboard tab; a shortcut opens them all.")
                 ) {
                     RowToggle(isOn: $preferences.clipboardHistoryEnabled)
@@ -50,7 +49,7 @@ struct ClipboardSettingsPage: View {
                 ) {
                     ForEach(Array(ClipboardKind.allCases.enumerated()), id: \.element) { index, kind in
                         if index > 0 { RowDivider(inset: 12) }
-                        SettingsRow(symbol: ClipboardController.symbol(for: kind), title: kind.title) {
+                        SettingsRow(title: kind.title) {
                             RowToggle(isOn: kindBinding(kind))
                         }
                     }
@@ -60,11 +59,11 @@ struct ClipboardSettingsPage: View {
                     title: L("Apps and shortcut"),
                     footer: L("Click a shortcut, then press the keys. Press Delete to clear it.")
                 ) {
-                    SettingsRow(symbol: "nosign", title: L("Ignored applications")) {
+                    SettingsRow(title: L("Ignored applications")) {
                         Button(L("Edit…")) { editingIgnored = true }
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "keyboard", title: L("Show Clipboard History")) {
+                    SettingsRow(title: L("Show Clipboard History")) {
                         ShortcutRecorder(shortcut: Binding(
                             get: { preferences.clipboardShortcut },
                             set: { preferences.clipboardShortcut = $0 }
@@ -82,7 +81,7 @@ struct ClipboardSettingsPage: View {
                         onChoose: chooseFolder, onReset: { change(to: StorageLocation.defaultParent) }
                     )
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "internaldrive", title: L("History size"), subtitle: sizeText) {
+                    SettingsRow(title: L("History size"), subtitle: sizeText) {
                         Button(L("Clear Clipboard History")) { confirmsClear = true }
                             .disabled(clipboard.entries.isEmpty)
                     }

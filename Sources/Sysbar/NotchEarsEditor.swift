@@ -117,8 +117,7 @@ struct NotchEarRows: View {
 
     private func row(_ item: NotchItem, index: Int, count: Int) -> some View {
         let available = preferences.isAvailable(item)
-        return SettingsRow(
-            symbol: item.symbol, title: item.title, subtitle: available ? item.visibilityNote : item.unavailableReason
+        return SettingsRow(title: item.title, subtitle: available ? item.visibilityNote : item.unavailableReason
         ) {
             Picker(L("Visibility of %@", item.title), selection: visibility(item)) {
                 ForEach(item.visibilities, id: \.self) { Text($0.title(for: item)).tag($0) }

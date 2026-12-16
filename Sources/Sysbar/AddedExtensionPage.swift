@@ -30,11 +30,11 @@ struct AddedExtensionPage: View {
             SettingsGroup(title: L("What it asks for")) {
                 let asked = manifest.askedPermissions
                 if asked.isEmpty {
-                    SettingsRow(symbol: "checkmark.shield", title: L("Needs no special access")) { EmptyView() }
+                    SettingsRow(title: L("Needs no special access")) { EmptyView() }
                 }
                 ForEach(Array(asked.enumerated()), id: \.element) { index, permission in
                     if index > 0 { RowDivider() }
-                    SettingsRow(symbol: permission.symbol, title: permission.title, subtitle: reason(permission, manifest)) {
+                    SettingsRow(title: permission.title, subtitle: reason(permission, manifest)) {
                         if isOn { Text(L("Allowed")).font(.caption).foregroundStyle(.secondary) }
                     }
                 }
@@ -42,13 +42,11 @@ struct AddedExtensionPage: View {
 
             SettingsGroup(title: L("What it adds")) {
                 let commands = extensions.commands[id] ?? []
-                SettingsRow(
-                    symbol: "command", title: L("Command Bar"),
+                SettingsRow(title: L("Command Bar"),
                     subtitle: commands.isEmpty ? L("No commands") : commands.map(\.title).joined(separator: ", ")
                 ) { EmptyView() }
                 RowDivider()
-                SettingsRow(
-                    symbol: "macbook", title: L("Beside the notch"),
+                SettingsRow(title: L("Beside the notch"),
                     subtitle: extensions.islands[id].map { [$0.text].filter { !$0.isEmpty }.joined() } ?? L("Nothing now")
                 ) {
                     Picker(L("Beside the notch"), selection: Binding(
@@ -61,25 +59,23 @@ struct AddedExtensionPage: View {
                     .fixedSize()
                 }
                 RowDivider()
-                SettingsRow(
-                    symbol: "rectangle.on.rectangle", title: L("A tab of its own"),
+                SettingsRow(title: L("A tab of its own"),
                     subtitle: extensions.panelIDs.contains(id) ? L("In the panel and the island") : L("None")
                 ) { EmptyView() }
             }
 
             SettingsGroup(title: L("Details")) {
-                SettingsRow(symbol: "number", title: L("Version")) {
+                SettingsRow(title: L("Version")) {
                     Text(manifest.version).foregroundStyle(.secondary)
                 }
                 if !manifest.author.isEmpty {
                     RowDivider()
-                    SettingsRow(symbol: "person", title: L("Author")) {
+                    SettingsRow(title: L("Author")) {
                         Text(manifest.author).foregroundStyle(.secondary)
                     }
                 }
                 RowDivider()
-                SettingsRow(
-                    symbol: "folder", title: entry.isDeveloper ? L("Loaded from a folder for development") : L("Installed"),
+                SettingsRow(title: entry.isDeveloper ? L("Loaded from a folder for development") : L("Installed"),
                     subtitle: entry.folder.path
                 ) {
                     Button(L("Show in Finder")) { extensions.reveal(entry) }

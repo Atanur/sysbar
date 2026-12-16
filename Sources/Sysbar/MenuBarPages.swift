@@ -32,7 +32,7 @@ struct ReadoutGroups: View {
                     title: L("Battery"),
                     footer: L("Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low.")
                 ) {
-                    SettingsRow(symbol: "battery.50", title: L("Battery charge")) {
+                    SettingsRow(title: L("Battery charge")) {
                         Picker(L("Battery charge"), selection: $preferences.batteryMenuBarThreshold) {
                             ForEach(BatteryMenuBar.thresholds, id: \.self) { Text(Self.thresholdTitle($0)).tag($0) }
                         }
@@ -61,7 +61,7 @@ struct ReadoutStyleGroup: View {
     var body: some View {
         Group {
             SettingsGroup(title: L("Look")) {
-                SettingsRow(symbol: "rectangle.split.3x1", title: L("Style")) {
+                SettingsRow(title: L("Style")) {
                     Picker(L("Style"), selection: $preferences.menuBarStyle) {
                         ForEach(MenuBarStyle.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
@@ -70,8 +70,7 @@ struct ReadoutStyleGroup: View {
                     .fixedSize()
                 }
                 RowDivider()
-                SettingsRow(
-                    symbol: "paintpalette.fill", title: L("Colored bars"),
+                SettingsRow(title: L("Colored bars"),
                     subtitle: L("Bars start neutral and turn amber, orange and red as load rises")
                 ) {
                     RowToggle(isOn: $preferences.coloredMenuBar)

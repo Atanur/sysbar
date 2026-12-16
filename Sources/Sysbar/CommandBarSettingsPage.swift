@@ -19,8 +19,7 @@ struct CommandBarSettingsPage: View {
             SettingsGroup(
                 footer: L("Type to search, ↑ and ↓ to choose, Return to run, ⌘K for more, Escape to close. It opens under the notch, or at the top of the screen.")
             ) {
-                SettingsRow(
-                    symbol: "command", title: L("Command Bar"),
+                SettingsRow(title: L("Command Bar"),
                     subtitle: L("Apps, files, Sysbar's actions, system commands and tools, from one shortcut.")
                 ) {
                     RowToggle(isOn: $preferences.commandBarEnabled)
@@ -47,21 +46,21 @@ struct CommandBarSettingsPage: View {
                 quickKeysGroup
 
                 SettingsGroup(title: L("Your lists")) {
-                    SettingsRow(symbol: "link", title: L("Web searches and links"), subtitle: count(preferences.commandBarQuickLinks.count)) {
+                    SettingsRow(title: L("Web searches and links"), subtitle: count(preferences.commandBarQuickLinks.count)) {
                         Button(L("Edit…")) { editing = .links }
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "text.quote", title: L("Snippets"), subtitle: count(preferences.commandBarSnippets.count)) {
+                    SettingsRow(title: L("Snippets"), subtitle: count(preferences.commandBarSnippets.count)) {
                         Button(L("Edit…")) { editing = .snippets }
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "character.cursor.ibeam", title: L("Aliases"), subtitle: count(preferences.commandBarAliases.count)) {
+                    SettingsRow(title: L("Aliases"), subtitle: count(preferences.commandBarAliases.count)) {
                         Button(L("Edit…")) { editing = .aliases }
                     }
                 }
 
                 SettingsGroup(footer: L("Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened.")) {
-                    SettingsRow(symbol: "arrow.counterclockwise", title: L("Forget what I use most")) {
+                    SettingsRow(title: L("Forget what I use most")) {
                         Button(forgotten ? L("Forgotten") : L("Forget")) {
                             preferences.commandBarUsage = CommandUsage()
                             forgotten = true
@@ -92,7 +91,7 @@ struct CommandBarSettingsPage: View {
         ) {
             ForEach(Array(CommandModule.allCases.enumerated()), id: \.element) { index, module in
                 if index > 0 { RowDivider(inset: 12) }
-                SettingsRow(symbol: module.symbol, title: module.title, subtitle: module.detail) {
+                SettingsRow(title: module.title, subtitle: module.detail) {
                     RowToggle(isOn: Binding(
                         get: { !preferences.commandBarOffModules.contains(module) },
                         set: { on in

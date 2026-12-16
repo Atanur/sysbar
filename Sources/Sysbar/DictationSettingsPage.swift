@@ -15,8 +15,7 @@ struct DictationSettingsPage: View {
             SettingsGroup(
                 footer: L("Everything is heard and written on this Mac: nothing you say leaves it.")
             ) {
-                SettingsRow(
-                    symbol: "mic", title: L("Dictation"),
+                SettingsRow(title: L("Dictation"),
                     subtitle: L("Hold the shortcut and speak; let go and the words are typed into the text field you are in.")
                 ) {
                     RowToggle(isOn: $preferences.dictationEnabled)
@@ -70,7 +69,7 @@ struct DictationSettingsPage: View {
                     title: L("Language"),
                     footer: L("Choosing the language you speak is faster and more accurate than letting the model tell.")
                 ) {
-                    SettingsRow(symbol: "globe", title: L("Spoken language")) {
+                    SettingsRow(title: L("Spoken language")) {
                         Picker(L("Spoken language"), selection: $preferences.dictationLanguage) {
                             Text(L("Detect automatically")).tag("")
                             Divider()
@@ -132,7 +131,7 @@ struct DictationSettingsPage: View {
                 }
 
                 SettingsGroup(title: L("Permission"), footer: L("The microphone records what you say; Accessibility lets Sysbar type it into other apps.")) {
-                    SettingsRow(symbol: "mic", title: L("Microphone")) {
+                    SettingsRow(title: L("Microphone")) {
                         if microphoneAllowed {
                             Label(L("Allowed"), systemImage: "checkmark.circle.fill").foregroundStyle(.secondary)
                         } else {

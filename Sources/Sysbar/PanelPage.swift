@@ -14,7 +14,7 @@ struct PanelGroups: View {
                 title: L("Cards"),
                 footer: L("Each device's page, under Devices, sets which cards its tab shows and in what order.")
             ) {
-                SettingsRow(symbol: "square.grid.2x2", title: L("Card layout"), subtitle: layoutDetail) {
+                SettingsRow(title: L("Card layout"), subtitle: layoutDetail) {
                     Picker(L("Card layout"), selection: $preferences.cardLayout) {
                         ForEach(CardLayoutMode.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
@@ -23,17 +23,17 @@ struct PanelGroups: View {
                     .fixedSize()
                 }
                 RowDivider()
-                SettingsRow(symbol: "rectangle.stack", title: L("Cards"), subtitle: L("Chosen for each device")) {
+                SettingsRow(title: L("Cards"), subtitle: L("Chosen for each device")) {
                     Button(L("Show this Mac's cards"), action: showThisMac)
                 }
             }
 
             SettingsGroup(title: L("Top apps")) {
-                SettingsRow(symbol: "list.bullet", title: L("Show table")) {
+                SettingsRow(title: L("Show table")) {
                     RowToggle(isOn: $preferences.showsApps)
                 }
                 RowDivider()
-                SettingsRow(symbol: "number", title: L("Row count")) {
+                SettingsRow(title: L("Row count")) {
                     Stepper(value: $preferences.appRows, in: Preferences.appRowRange) {
                         Text("\(preferences.appRows)").monospacedDigit().frame(minWidth: 20, alignment: .trailing)
                     }
@@ -46,7 +46,7 @@ struct PanelGroups: View {
             SettingsGroup(title: L("Table columns"), footer: L("At least one column must stay visible.")) {
                 ForEach(Array(AppSortKey.allCases.enumerated()), id: \.element) { index, column in
                     if index > 0 { RowDivider() }
-                    SettingsRow(symbol: column.symbol, title: column.columnTitle) {
+                    SettingsRow(title: column.columnTitle) {
                         RowToggle(isOn: Binding(
                             get: { preferences.isColumnVisible(column) },
                             set: { _ in preferences.toggleColumn(column) }

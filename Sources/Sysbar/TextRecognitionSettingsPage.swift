@@ -11,18 +11,18 @@ struct TextRecognitionSettingsPage: View {
             SettingsGroup(
                 footer: L("The picture is read on this Mac and deleted at once; nothing is saved or sent. macOS asks you to allow Screen & System Audio Recording the first time.")
             ) {
-                SettingsRow(symbol: "text.viewfinder", title: L("Text from screen"), subtitle: L("Draw a rectangle and get its text")) {
+                SettingsRow(title: L("Text from screen"), subtitle: L("Draw a rectangle and get its text")) {
                     RowToggle(isOn: $preferences.ocrEnabled)
                 }
             }
 
             Group {
                 SettingsGroup(footer: L("Press the shortcut and draw a rectangle. The text is copied to the clipboard and shown by the notch for a moment. Without a shortcut, run it from the Command Bar.")) {
-                    SettingsRow(symbol: "keyboard", title: L("Shortcut")) {
+                    SettingsRow(title: L("Shortcut")) {
                         ShortcutRecorder(shortcut: $preferences.ocrShortcut)
                     }
                     RowDivider()
-                    SettingsRow(symbol: "globe", title: L("Languages"), subtitle: languageSummary) {
+                    SettingsRow(title: L("Languages"), subtitle: languageSummary) {
                         Button(L("Choose…")) { choosingLanguages = true }
                     }
                 }

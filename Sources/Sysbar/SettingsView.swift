@@ -10,8 +10,9 @@ extension SettingsPage {
         case .thisMac: L("This Mac")
         case .device: L("Device")
         case .findDevices: L("Find devices")
+        case .devices: L("Devices")
         case .system: L("System")
-        case .notch: L("Notch")
+        case .notch: SysbarPlace.current.title
         case .fans: L("Temperature and fans")
         case .keepAwake: L("Keep awake")
         case .shelf: Stash.title
@@ -26,7 +27,7 @@ extension SettingsPage {
         case .textRecognition: L("Text from screen")
         case .keyboardLight: L("Keyboard light")
         case .general: L("General")
-        case .extensions: L("All Extensions")
+        case .extensions: L("Extensions")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.name ?? id
         case .about: L("About")
         }
@@ -36,8 +37,9 @@ extension SettingsPage {
         switch self {
         case .thisMac, .device: ""
         case .findDevices: L("Macs on this network and machines in your Tailscale")
+        case .devices: L("This Mac and the machines Sysbar watches over SSH")
         case .system: L("What the readouts show and how they look, in the menu bar, beside the notch and in the panel")
-        case .notch: L("The island at the top of the screen: displays, background, ears and icons")
+        case .notch: SysbarPlace.current.subtitle
         case .fans: L("Temperature readings and fan control, in their own tab")
         case .keepAwake: L("Keeps the Mac from sleeping, in its own tab")
         case .shelf: L("Keeps files and copies close at hand")
@@ -51,8 +53,8 @@ extension SettingsPage {
         case .agentUsage: L("How much of your coding tools' limits is used, by kind of limit")
         case .textRecognition: L("Reads the text in a region you draw")
         case .keyboardLight: L("Turns the keyboard backlight on and off")
-        case .general: L("Where Sysbar lives, language, startup, updates and reset")
-        case .extensions: L("Every feature, what it uses, and whether it is on")
+        case .general: L("Language, startup, updates and reset")
+        case .extensions: L("Every feature, and whether it is on")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.description ?? ""
         case .about: L("What's new, help, privacy and data sources")
         }
@@ -63,8 +65,9 @@ extension SettingsPage {
         case .thisMac: "laptopcomputer"
         case .device: "server.rack"
         case .findDevices: "antenna.radiowaves.left.and.right"
+        case .devices: "server.rack"
         case .system: "gauge.with.dots.needle.33percent"
-        case .notch: "macbook"
+        case .notch: SysbarPlace.current.symbol
         case .fans: "fan"
         case .keepAwake: KeepAwakeController.hasLid ? "laptopcomputer" : "cup.and.saucer"
         case .shelf: Stash.symbol
@@ -86,39 +89,66 @@ extension SettingsPage {
     }
 }
 
-extension SettingsSection {
-    /// The header's title; empty for a section without a header.
+@MainActor
+extension SettingsPage {
+    /// The name its pages' back buttons carry.
+    var backTitle: String { title }
+}
+
+/// Where Sysbar lives now, which names the sidebar's second row and its page: the menu bar, the
+/// notch, or the top of a screen without a notch.
+@MainActor
+enum SysbarPlace {
+    case menuBar, notch, topOfScreen
+
+    static var hasNotch: Bool { NSScreen.screens.contains { $0.safeAreaInsets.top > 0 } }
+
+    /// Set by the settings window from the preferences, so page titles follow the choice at once.
+    static var current = SysbarPlace.notch
+
+    static func of(_ placement: SysbarPlacement) -> SysbarPlace {
+        switch placement {
+        case .menuBar: .menuBar
+        case .notch: hasNotch ? .notch : .topOfScreen
+        }
+    }
+
     var title: String {
         switch self {
-        case .features: L("Extensions")
-        case .devices: L("Devices")
-        case .app: ""
+        case .menuBar: L("Menu bar")
+        case .notch: L("Notch")
+        case .topOfScreen: L("Top of screen")
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .menuBar: L("Where Sysbar lives, and how its readouts look there")
+        case .notch: L("Where Sysbar lives, and what sits beside the notch")
+        case .topOfScreen: L("Where Sysbar lives, and what sits in its capsule")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .menuBar: "menubar.rectangle"
+        case .notch: "macbook"
+        case .topOfScreen: "rectangle.topthird.inset.filled"
         }
     }
 }
 
-/// Marks the Menu Bar or Notch page in the sidebar while Sysbar lives there.
-private struct InUseTag: View {
-    var body: some View {
-        Text(L("In use"))
-            .font(.caption2.weight(.medium))
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 1)
-            .background(Capsule().fill(Color.primary.opacity(0.08)))
-    }
-}
-
-/// The page shown in the settings window. Held outside the view so the menu and the popover can
-/// open the window straight onto a given page.
+/// The page shown in the settings window, and how to open the panel on a tab. Held outside the view
+/// so the menu, the panel and the Command Bar can open the window straight onto a given page.
 @MainActor
 final class SettingsNavigation: ObservableObject {
     @Published var selection: SettingsPage = .start
+    var openTab: (PopoverSection) -> Void = { _ in }
 }
 
-/// The settings window: a grouped sidebar of pages on the left, the selected page on the right.
-/// The devices section lists this Mac and every remote device, and its add button adds another.
-/// Quitting the app lives at the bottom of the sidebar rather than in the popover.
+/// The settings window: five fixed rows in the sidebar, the selected page on the right. An
+/// extension's page opens from the Extensions list and a device's from the Devices list, each with a
+/// back button, while their row stays selected in the sidebar.
 struct SettingsView: View {
     @ObservedObject var preferences: Preferences
     let updater: UpdateChecker
@@ -129,62 +159,56 @@ struct SettingsView: View {
     @ObservedObject var navigation: SettingsNavigation
     @ObservedObject private var extensions = ExtensionManager.shared
     @StateObject private var statuses = DeviceStatusStore()
+    @StateObject private var permissions: PermissionWatch
     /// A new device in the editor, before it is saved.
     @State private var adding: RemoteDevice?
-    /// The add button's hover highlight, so its small symbol has a clear, comfortable target.
-    @State private var addHovered = false
-    /// Sidebar sections folded away by their chevron.
-    @State private var collapsed: Set<SettingsSection> = []
+
+    init(
+        preferences: Preferences, updater: UpdateChecker, helper: HelperConnection, keepAwake: KeepAwakeController,
+        shelf: ShelfController, clipboard: ClipboardController, navigation: SettingsNavigation
+    ) {
+        self.preferences = preferences
+        self.updater = updater
+        self.helper = helper
+        self.keepAwake = keepAwake
+        self.shelf = shelf
+        self.clipboard = clipboard
+        self.navigation = navigation
+        _permissions = StateObject(wrappedValue: PermissionWatch(preferences: preferences, helper: helper))
+        SysbarPlace.current = SysbarPlace.of(preferences.sysbarPlacement)
+    }
 
     private var deviceIDs: [UUID] { preferences.devices.map(\.id) }
 
-    /// The selection, with a removed device's page replaced by this Mac's.
+    /// The selection, with a removed device's or extension's page replaced by its list.
     private var shown: SettingsPage {
         let page = navigation.selection.resolved(deviceIDs: deviceIDs)
         if case .addedExtension(let id) = page, extensions.manifest(for: id) == nil { return .extensions }
         return page
     }
 
-    /// A section's pages as the sidebar lists them: a feature's only while it is on, and after the
-    /// built-in ones, a page for each added extension that is on.
-    private func sidebarPages(_ section: SettingsSection) -> [SettingsPage] {
-        let pages = section.pages(deviceIDs: deviceIDs).filter(preferences.lists)
-        guard section == .features else { return pages }
-        return pages + extensions.entries.filter(extensions.isOn).map { .addedExtension($0.id) }
+    /// The sidebar's selection: the row of the page shown. Picking a row shows that row's page.
+    private var sidebarSelection: Binding<SettingsPage> {
+        Binding(
+            get: { shown.sidebarRow },
+            set: { row in if row != shown.sidebarRow || row != shown { navigation.selection = row } }
+        )
     }
 
     var body: some View {
         NavigationSplitView {
             VStack(spacing: 0) {
-                List(selection: $navigation.selection) {
-                    // Headers are plain rows rather than `Section` headers: the native ones show
-                    // their chevron only on hover and push the add button aside to make room.
-                    ForEach(SettingsSection.allCases, id: \.self) { section in
-                        if section.hasHeader {
-                            sectionHeader(section)
-                                .selectionDisabled()
-                                .listRowSeparator(.hidden)
-                        } else if section != SettingsSection.allCases.first {
-                            // A section without a header still stands apart from the one above.
-                            Color.clear.frame(height: 4)
-                                .selectionDisabled()
-                                .listRowSeparator(.hidden)
-                                .accessibilityHidden(true)
-                        }
-                        if !collapsed.contains(section) {
-                            ForEach(sidebarPages(section), id: \.self) { page in
-                                sidebarRow(page).tag(page)
-                            }
-                        }
+                List(selection: sidebarSelection) {
+                    ForEach(SettingsPage.sidebar, id: \.self) { page in
+                        sidebarRow(page).tag(page)
                     }
                 }
                 .listStyle(.sidebar)
                 .scrollContentBackground(.hidden)
-                .motion(.easeInOut(duration: 0.18), value: collapsed)
                 sidebarFooter
             }
             .background(SidebarMaterial().ignoresSafeArea())
-            .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 300)
+            .navigationSplitViewColumnWidth(min: 200, ideal: 210, max: 260)
         } detail: {
             // A soft cross-fade between pages.
             ZStack {
@@ -194,7 +218,13 @@ struct SettingsView: View {
             .background(Color(nsColor: .windowBackgroundColor).ignoresSafeArea())
         }
         .frame(minWidth: 760, minHeight: 520)
-        // A removed device's page gives way to this Mac's, in the sidebar too.
+        .environment(\.openSettingsPage) { navigation.selection = $0 }
+        .environment(\.openPanelTab) { navigation.openTab($0) }
+        .environmentObject(permissions)
+        .onAppear { permissions.start() }
+        .onChange(of: preferences.sysbarPlacement) { _, placement in SysbarPlace.current = SysbarPlace.of(placement) }
+        .onDisappear { permissions.stop() }
+        // A removed device's page gives way to the Devices list.
         .onChange(of: deviceIDs) { _, ids in navigation.selection = navigation.selection.resolved(deviceIDs: ids) }
         .sheet(item: $adding) { device in
             DeviceEditor(
@@ -209,110 +239,24 @@ struct SettingsView: View {
         }
     }
 
-    /// A section's title, with the add button (Devices only) and an always-visible chevron at fixed
-    /// widths on the right, so nothing moves when the pointer passes over them.
-    private func sectionHeader(_ section: SettingsSection) -> some View {
-        let isExpanded = !collapsed.contains(section)
-        return HStack(spacing: 6) {
-            Button {
-                toggle(section)
-            } label: {
-                Text(section.title)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(section.title)
-            .accessibilityValue(isExpanded ? L("Expanded") : L("Collapsed"))
-            .accessibilityAddTraits(.isHeader)
-            if section == .devices {
-                addMenu
-            }
-            Button {
-                toggle(section)
-            } label: {
-                Image(systemName: "chevron.down")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(.tertiary)
-                    .rotationEffect(.degrees(isExpanded ? 0 : -90))
-                    .frame(width: 24, height: 24)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityHidden(true)
-        }
-        .padding(.top, 8)
-    }
-
-    private func toggle(_ section: SettingsSection) {
-        if collapsed.contains(section) {
-            collapsed = collapsed.subtracting([section])
-        } else {
-            collapsed = collapsed.union([section])
-        }
-    }
-
-    private var addMenu: some View {
-        Menu {
-            Button(L("Add manually…")) { adding = .blank }
-            Button(L("Find on this network…")) { navigation.selection = .findDevices }
-        } label: {
-            Image(systemName: "plus")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(.secondary)
-                .frame(width: 24, height: 24)
-                .background(Circle().fill(Color.primary.opacity(addHovered ? 0.10 : 0.04)))
-                .contentShape(Circle())
-        }
-        // The button style draws the label as SwiftUI does, in its secondary colour in both
-        // appearances; `.borderlessButton` turned it into a fixed image, black in dark mode.
-        .menuStyle(.button)
-        .buttonStyle(.plain)
-        .menuIndicator(.hidden)
-        .fixedSize()
-        .onHover { addHovered = $0 }
-        .motion(.easeOut(duration: 0.12), value: addHovered)
-        .help(L("Add device"))
-        .accessibilityLabel(L("Add device"))
-    }
-
     private func sidebarRow(_ page: SettingsPage) -> some View {
-        // Same plain grey symbol as the page headers, instead of the sidebar's default
-        // accent-coloured icons.
-        Label {
+        let place = SysbarPlace.of(preferences.sysbarPlacement)
+        return Label {
             HStack {
-                Text(title(of: page)).lineLimit(1)
-                if case .device(let id) = page, let status = statuses.status(of: id) {
+                Text(page == .notch ? place.title : page.title).lineLimit(1)
+                if page == .extensions, !permissions.lacking.isEmpty {
                     Spacer(minLength: 4)
-                    StatusDot(status: status)
-                } else if let placement = page.placement, placement == preferences.sysbarPlacement {
-                    Spacer(minLength: 4)
-                    InUseTag()
+                    NeedsPermissionMark()
                 }
             }
         } icon: {
             // Scaled down so the symbol stands no taller than the title beside it.
-            Image(systemName: symbol(of: page))
+            Image(systemName: page == .notch ? place.symbol : page.symbol)
                 .symbolRenderingMode(.monochrome)
                 .foregroundStyle(.secondary)
                 .font(.body)
                 .imageScale(.small)
                 .frame(width: 16)
-        }
-    }
-
-    private func symbol(of page: SettingsPage) -> String {
-        if case .device(let id) = page, let device = preferences.device(id: id) { return device.icon.symbol }
-        return page.symbol
-    }
-
-    private func title(of page: SettingsPage) -> String {
-        switch page {
-        case .thisMac: preferences.thisMacTitle
-        case .device(let id): preferences.device(id: id)?.name ?? page.title
-        default: page.title
         }
     }
 
@@ -343,6 +287,7 @@ struct SettingsView: View {
     @ViewBuilder
     private var page: some View {
         switch shown {
+        case .devices: DevicesPage(preferences: preferences, statuses: statuses) { adding = .blank }
         case .thisMac: ThisMacPage(preferences: preferences)
         case .device(let id):
             if let device = preferences.device(id: id) {
@@ -365,10 +310,20 @@ struct SettingsView: View {
         case .textRecognition: TextRecognitionSettingsPage(preferences: preferences)
         case .keyboardLight: KeyboardLightSettingsPage(preferences: preferences)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
-        case .extensions: ExtensionsPage(preferences: preferences, helper: helper) { navigation.selection = $0 }
+        case .extensions: ExtensionsPage(preferences: preferences, helper: helper)
         case .addedExtension(let id): AddedExtensionPage(extensions: .shared, id: id) { navigation.selection = .extensions }
         case .about: AboutPage(updater: updater, preferences: preferences)
         }
+    }
+}
+
+/// The orange mark of an extension that lacks a permission it needs, in the list and the sidebar.
+struct NeedsPermissionMark: View {
+    var body: some View {
+        Image(systemName: "exclamationmark.circle.fill")
+            .foregroundStyle(.orange)
+            .help(L("Needs a permission to work"))
+            .accessibilityLabel(L("Needs a permission to work"))
     }
 }
 

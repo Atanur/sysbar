@@ -18,8 +18,7 @@ struct SystemSettingsPage: View {
                 title: L("Sampling"),
                 footer: L("Faster refreshes use more CPU. Each graph holds 150 samples, so its time span follows the refresh rate. The apps table refreshes at most once a second.")
             ) {
-                SettingsRow(
-                    symbol: "timer", title: L("Refresh rate"),
+                SettingsRow(title: L("Refresh rate"),
                     subtitle: L("Graphs show %@", SamplingInterval.windowText(for: preferences.samplingInterval))
                 ) {
                     IntervalSlider(

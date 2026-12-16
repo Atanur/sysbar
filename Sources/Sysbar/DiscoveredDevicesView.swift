@@ -58,12 +58,12 @@ struct DiscoveredDevicesView: View {
             if !preferences.searchesLocalNetwork {
                 searchRow
             } else if shown.isEmpty, hiddenCount == 0 {
-                SettingsRow(symbol: "antenna.radiowaves.left.and.right", title: L("No other devices found yet.")) {
+                SettingsRow(title: L("No other devices found yet.")) {
                     if finder.isBrowsing { ProgressView().controlSize(.small) }
                 }
             }
             if hiddenCount > 0 {
-                SettingsRow(symbol: "eye.slash", title: L("%@ hidden", "\(hiddenCount)")) {
+                SettingsRow(title: L("%@ hidden", "\(hiddenCount)")) {
                     Button(L("Show")) { preferences.hiddenSuggestions = [] }
                 }
             }
@@ -87,7 +87,7 @@ struct DiscoveredDevicesView: View {
     }
 
     private func row(_ device: DeviceDiscovery.Found) -> some View {
-        SettingsRow(symbol: Self.symbol(of: device), title: device.name, subtitle: Self.addresses(of: device)) {
+        SettingsRow(title: device.name, subtitle: Self.addresses(of: device)) {
             HStack(spacing: 8) {
                 Button(L("Add…")) { connecting = device }
                 Button { preferences.hiddenSuggestions = preferences.hiddenSuggestions + [device.id] } label: {
@@ -103,8 +103,7 @@ struct DiscoveredDevicesView: View {
     }
 
     private var searchRow: some View {
-        SettingsRow(
-            symbol: "antenna.radiowaves.left.and.right", title: L("Look for Macs on this network"),
+        SettingsRow(title: L("Look for Macs on this network"),
             subtitle: L("macOS asks once to allow Sysbar on the local network.")
         ) {
             Button(L("Search")) {

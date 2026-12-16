@@ -15,25 +15,32 @@ struct IconTile: View {
     }
 }
 
-/// A settings page: a header with a tile, title, one line of description and an optional control
-/// at the right, then content.
+/// A settings page: a back button on a page opened from a list, a header with a symbol, title, one
+/// line of description and an optional control at the right, then content. A row made with
+/// `SubpageRow` replaces the content with its own page, with a back button to this one.
 struct SettingsPageScaffold<Content: View, Accessory: View>: View {
     let symbol: String
     let title: String
     let subtitle: String
+    /// The page the back button returns to; nil for a page of the sidebar.
+    var back: SettingsPage?
     /// Whatever, when it changes, reshapes the page (rows appearing, a group replaced), so that
     /// change is animated.
     var animating: AnyHashable = 0
     let accessory: Accessory
     let content: Content
 
+    @State private var subpage: Subpage?
+    @Environment(\.openSettingsPage) private var openPage
+
     init(
-        symbol: String, title: String, subtitle: String, animating: AnyHashable = 0,
+        symbol: String, title: String, subtitle: String, back: SettingsPage? = nil, animating: AnyHashable = 0,
         @ViewBuilder accessory: () -> Accessory, @ViewBuilder content: () -> Content
     ) {
         self.symbol = symbol
         self.title = title
         self.subtitle = subtitle
+        self.back = back
         self.animating = animating
         self.accessory = accessory()
         self.content = content()
@@ -42,19 +49,17 @@ struct SettingsPageScaffold<Content: View, Accessory: View>: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                HStack(spacing: 14) {
-                    IconTile(symbol: symbol, size: 36)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(title).font(.title2.weight(.semibold)).lineLimit(1)
-                            .accessibilityAddTraits(.isHeader)
-                        if !subtitle.isEmpty {
-                            Text(subtitle).font(.callout).foregroundStyle(.secondary)
-                        }
+                if let subpage {
+                    BackButton(title: title) { self.subpage = nil }
+                    SettingsHeader(symbol: nil, title: subpage.title, subtitle: subpage.subtitle) { EmptyView() }
+                    subpage.content
+                } else {
+                    if let back {
+                        BackButton(title: back.backTitle) { openPage(back) }
                     }
-                    Spacer(minLength: 12)
-                    accessory
+                    SettingsHeader(symbol: symbol, title: title, subtitle: subtitle) { accessory }
+                    content
                 }
-                content
             }
             .motion(.snappy(duration: 0.25), value: animating)
             .padding(.horizontal, 28)
@@ -63,16 +68,119 @@ struct SettingsPageScaffold<Content: View, Accessory: View>: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .environment(\.openSubpage) { subpage = $0 }
     }
 }
 
 extension SettingsPageScaffold where Accessory == EmptyView {
-    /// A fixed page, with the page's own title, description and symbol.
+    /// A fixed page, with the page's own title, description and symbol, and a back button to the
+    /// list it is opened from.
     init(page: SettingsPage, animating: AnyHashable = 0, @ViewBuilder content: () -> Content) {
         self.init(
-            symbol: page.symbol, title: page.title, subtitle: page.subtitle, animating: animating,
+            symbol: page.symbol, title: page.title, subtitle: page.subtitle, back: page.parent, animating: animating,
             accessory: { EmptyView() }, content: content
         )
+    }
+}
+
+/// The header of a page or a subpage: symbol, title, description and a control at the right.
+struct SettingsHeader<Accessory: View>: View {
+    let symbol: String?
+    let title: String
+    let subtitle: String
+    @ViewBuilder let accessory: Accessory
+
+    var body: some View {
+        HStack(spacing: 14) {
+            if let symbol { IconTile(symbol: symbol, size: 36) }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.title2.weight(.semibold)).lineLimit(1)
+                    .accessibilityAddTraits(.isHeader)
+                if !subtitle.isEmpty {
+                    Text(subtitle).font(.callout).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 12)
+            accessory
+        }
+    }
+}
+
+/// "‹ Extensions": back to the list a page was opened from.
+struct BackButton: View {
+    let title: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(title, systemImage: "chevron.left")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L("Back to %@", title))
+        .keyboardShortcut("[", modifiers: .command)
+        .padding(.bottom, -8)
+    }
+}
+
+/// A page inside a page, for a list too long to sit in a group: ignored apps, a vocabulary, shortcuts.
+struct Subpage {
+    let title: String
+    var subtitle = ""
+    let content: AnyView
+}
+
+/// A row that opens a list or an editor as a page of its own, with a value or count beside its chevron.
+struct SubpageRow<Destination: View>: View {
+    let title: String
+    var subtitle: String?
+    /// What is in it now, shown at the right: "3", "Detected automatically".
+    var value: String?
+    /// The subpage's description, under its title.
+    var description = ""
+    @ViewBuilder let destination: () -> Destination
+    @Environment(\.openSubpage) private var open
+
+    var body: some View {
+        Button {
+            open(Subpage(title: title, subtitle: description, content: AnyView(destination())))
+        } label: {
+            SettingsRow(title: title, subtitle: subtitle) {
+                if let value { Text(value).foregroundStyle(.secondary).lineLimit(1) }
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(value ?? "")
+    }
+}
+
+/// One orange card at the top of a page, for what the feature needs and lacks: a permission, the
+/// helper. It is the only place a page asks for one; it goes away once given.
+struct SettingsNotice<Action: View>: View {
+    let message: String
+    @ViewBuilder let action: Action
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(.orange)
+                .accessibilityHidden(true)
+            Text(message).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 12)
+            action
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.orange.opacity(0.12)))
+        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Color.orange.opacity(0.35)))
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -93,7 +201,7 @@ struct SettingsGroup<Content: View>: View {
             }
             VStack(spacing: 0) { content }
                 .settingsCard()
-            if let footer {
+            if let footer, !footer.isEmpty {
                 Text(footer)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -104,20 +212,20 @@ struct SettingsGroup<Content: View>: View {
     }
 }
 
-/// One line in a group: optional tile, title, optional subtitle, and a control at the right.
+/// One line in a group: a title, an optional subtitle, and one control at the right. Rows carry no
+/// symbol; the page's header has the only one.
 struct SettingsRow<Accessory: View>: View {
-    var symbol: String?
     let title: String
     var subtitle: String?
     @ViewBuilder let accessory: Accessory
 
     var body: some View {
         HStack(spacing: 10) {
-            if let symbol { IconTile(symbol: symbol, size: 24) }
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
-                if let subtitle {
+                if let subtitle, !subtitle.isEmpty {
                     Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer(minLength: 12)
@@ -125,7 +233,7 @@ struct SettingsRow<Accessory: View>: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .frame(minHeight: 42)
+        .frame(minHeight: 40)
     }
 }
 
@@ -134,11 +242,17 @@ extension EnvironmentValues {
     /// own, so it takes this one as its accessibility name: VoiceOver says "Launch at login, switch",
     /// not just "switch".
     @Entry var settingsRowTitle = ""
+    /// Shows another page of the settings window, as the sidebar would.
+    @Entry var openSettingsPage: @MainActor (SettingsPage) -> Void = { _ in }
+    /// Opens the island or the menu bar's panel on a tab.
+    @Entry var openPanelTab: @MainActor (PopoverSection) -> Void = { _ in }
+    /// Shows a subpage in place of the page; set by the page's scaffold.
+    @Entry var openSubpage: @MainActor (Subpage) -> Void = { _ in }
 }
 
-/// Hairline between rows, starting after the tile.
+/// Hairline between rows, lined up with their titles.
 struct RowDivider: View {
-    var inset: CGFloat = 46
+    var inset: CGFloat = 12
 
     var body: some View {
         Divider().padding(.leading, inset)
@@ -242,7 +356,7 @@ struct ArrangedRows<Item: ArrangedItem, Accessory: View>: View {
     var body: some View {
         ForEach(Array(order.enumerated()), id: \.element) { index, metric in
             if index > 0 { RowDivider() }
-            SettingsRow(symbol: metric.symbol, title: metric.displayName) {
+            SettingsRow(title: metric.displayName) {
                 accessory(metric)
                 Image(systemName: "line.3.horizontal")
                     .foregroundStyle(.tertiary)

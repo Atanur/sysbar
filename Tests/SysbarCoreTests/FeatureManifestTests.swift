@@ -5,7 +5,7 @@ import Testing
     @Test func everyFeatureOpensItsOwnSettingsPageOrADisplayPage() {
         let pages = FeatureID.allCases.map(\.settingsPage)
         #expect(Set(pages).count == pages.count)
-        let featurePages = SettingsSection.features.pages(deviceIDs: []).filter { $0 != .extensions }
+        let featurePages = SettingsPage.features
         #expect(FeatureID.system.settingsPage == .system)
         for page in featurePages {
             #expect(pages.contains(page), "no feature opens \(page)")
@@ -69,8 +69,8 @@ import Testing
         #expect(use?.reason.isEmpty == false)
     }
 
-    @Test func theExtensionsSectionStartsWithTheListOfThemAll() {
-        #expect(SettingsSection.features.pages(deviceIDs: []).first == .extensions)
-        #expect(!SettingsSection.app.pages(deviceIDs: []).contains(.extensions))
+    @Test func theListOfThemAllIsARowOfTheSidebar() {
+        #expect(SettingsPage.sidebar.contains(.extensions))
+        #expect(!SettingsPage.features.contains(.extensions))
     }
 }

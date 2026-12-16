@@ -17,7 +17,7 @@ struct GeneralSettingsPage: View {
     var body: some View {
         SettingsPageScaffold(page: .general) {
             SettingsGroup(title: L("Location"), footer: Self.placementFooter) {
-                SettingsRow(symbol: Self.hasNotch ? "macbook" : "menubar.rectangle", title: L("Show Sysbar in")) {
+                SettingsRow(title: L("Show Sysbar in")) {
                     Picker(L("Show Sysbar in"), selection: $preferences.sysbarPlacement) {
                         Text(L("Menu bar")).tag(SysbarPlacement.menuBar)
                         Text(Self.hasNotch ? L("Notch") : L("Top of screen")).tag(SysbarPlacement.notch)
@@ -29,7 +29,7 @@ struct GeneralSettingsPage: View {
             }
 
             SettingsGroup(title: L("Language")) {
-                SettingsRow(symbol: "globe", title: L("Language")) {
+                SettingsRow(title: L("Language")) {
                     Picker(L("Language"), selection: Binding(get: { language }, set: { language = $0; AppLanguage.select($0) })) {
                         ForEach(AppLanguage.allCases) { Text($0.nativeName).tag($0) }
                     }
@@ -39,14 +39,14 @@ struct GeneralSettingsPage: View {
                 }
                 if language != launchLanguage {
                     RowDivider()
-                    SettingsRow(symbol: "arrow.clockwise", title: L("Restart Sysbar to use the new language")) {
+                    SettingsRow(title: L("Restart Sysbar to use the new language")) {
                         Button(L("Restart")) { AppLanguage.relaunch() }
                     }
                 }
             }
 
             SettingsGroup(title: L("Startup"), footer: launchError) {
-                SettingsRow(symbol: "power", title: L("Launch at login")) {
+                SettingsRow(title: L("Launch at login")) {
                     RowToggle(isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin))
                 }
             }
@@ -54,8 +54,7 @@ struct GeneralSettingsPage: View {
             UpdateSettingsGroup(updater: updater)
 
             SettingsGroup(title: L("Reset")) {
-                SettingsRow(
-                    symbol: "arrow.counterclockwise", title: L("Reset all settings"),
+                SettingsRow(title: L("Reset all settings"),
                     subtitle: L("Language and launch at login are kept")
                 ) {
                     Button(L("Reset…")) { confirmsReset = true }

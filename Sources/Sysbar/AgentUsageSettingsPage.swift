@@ -13,7 +13,7 @@ struct AgentUsageSettingsPage: View {
     var body: some View {
         SettingsPageScaffold(page: .agentUsage) {
             SettingsGroup(footer: L("Shows how much of your coding tools' limits is used, for each kind of limit: 5 hours, weekly, daily or monthly, and what you used where a tool has no limit to show. Claude Code, Gemini, Copilot and OpenCode are asked through their own commands and Codex is read from its session files; Sysbar never reads or keeps a sign-in.")) {
-                SettingsRow(symbol: "speedometer", title: L("Agent usage"), subtitle: L("Adds the Agent usage tab and its icons on the island.")) {
+                SettingsRow(title: L("Agent usage"), subtitle: L("Adds the Agent usage tab and its icons on the island.")) {
                     RowToggle(isOn: $preferences.agentUsageEnabled)
                 }
             }
@@ -23,7 +23,7 @@ struct AgentUsageSettingsPage: View {
                     title: L("Updating"),
                     footer: L("Each reading starts the tools' own commands, one after another, for a few seconds. Opening the panel reads again when the numbers are more than 2 minutes old. Nothing is read while the Mac or its screens sleep.")
                 ) {
-                    SettingsRow(symbol: "arrow.clockwise", title: L("Read the limits")) {
+                    SettingsRow(title: L("Read the limits")) {
                         Picker(L("Read the limits"), selection: $preferences.agentUsage.refresh) {
                             ForEach(AgentRefresh.allCases, id: \.self) { Text($0.title).tag($0) }
                         }
@@ -55,7 +55,7 @@ struct AgentUsageSettingsPage: View {
                 }
 
                 SettingsGroup(title: L("Numbers")) {
-                    SettingsRow(symbol: "percent", title: L("Show")) {
+                    SettingsRow(title: L("Show")) {
                         Picker(L("Show"), selection: $preferences.agentUsage.showsLeft) {
                             Text(L("What is used")).tag(false)
                             Text(L("What is left")).tag(true)
@@ -71,8 +71,7 @@ struct AgentUsageSettingsPage: View {
                         title: L("OpenCode Go"),
                         footer: L("Without it OpenCode shows what you used, from its own statistics. With it, the 5-hour, weekly and monthly limits of your OpenCode Go plan show too. The key is read each time, kept nowhere and never logged, and no other address is asked.")
                     ) {
-                        SettingsRow(
-                            symbol: "key", title: L("Read OpenCode Go limits from your account"),
+                        SettingsRow(title: L("Read OpenCode Go limits from your account"),
                             subtitle: L("Reads the Go key from OpenCode's own file and sends it to opencode.ai only.")
                         ) {
                             RowToggle(isOn: $preferences.agentUsage.readsOpenCodeGoLimits)
@@ -85,7 +84,7 @@ struct AgentUsageSettingsPage: View {
                     footer: L("Which tools get an icon is chosen here. Where and when the icons show on the island is set in Settings › Notch.")
                 ) {
                     if !iconAgents.isEmpty {
-                        SettingsRow(symbol: "circle.dashed", title: L("Icons for")) {
+                        SettingsRow(title: L("Icons for")) {
                             Menu {
                                 ForEach(iconAgents, id: \.self) { agent in
                                     Toggle(agent.title, isOn: iconBinding(agent))
@@ -99,7 +98,7 @@ struct AgentUsageSettingsPage: View {
                         }
                         RowDivider(inset: 12)
                     }
-                    SettingsRow(symbol: "macbook", title: L("When they show")) {
+                    SettingsRow(title: L("When they show")) {
                         Button(L("Open Notch Settings"), action: openNotch)
                     }
                 }

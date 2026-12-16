@@ -56,9 +56,13 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     )
     /// Sysbar at the top of the screen, when Settings puts it there instead of in the menu bar.
     private let notch = NotchDisplays()
-    private lazy var settingsWindow = SettingsWindowController(
-        preferences: preferences, updater: updater, helper: helper, keepAwake: keepAwake, shelf: shelf, clipboard: clipboard
-    )
+    private lazy var settingsWindow: SettingsWindowController = {
+        let window = SettingsWindowController(
+            preferences: preferences, updater: updater, helper: helper, keepAwake: keepAwake, shelf: shelf, clipboard: clipboard
+        )
+        window.openTab = { [weak self] in self?.showSection($0) }
+        return window
+    }()
     private lazy var welcomeWindow: WelcomeWindowController = {
         let window = WelcomeWindowController(preferences: preferences, helper: helper, keepAwake: keepAwake)
         window.onFinish = { [weak self] in self?.showSection(.system) }

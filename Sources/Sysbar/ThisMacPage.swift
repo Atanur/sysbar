@@ -63,7 +63,7 @@ struct ThisMacPage: View {
             RowDivider()
             infoRow("clock", L("Uptime"), Format.uptime(info.uptime))
             RowDivider()
-            SettingsRow(symbol: "doc.on.doc", title: L("Copy as text"), subtitle: L("The details of this Mac")) {
+            SettingsRow(title: L("Copy as text"), subtitle: L("The details of this Mac")) {
                 Button(copied ? L("Copied") : L("Copy"), action: copySummary)
             }
         }
@@ -139,7 +139,7 @@ struct ThisMacPage: View {
     }
 
     private func infoRow(_ symbol: String, _ title: String, _ value: String) -> some View {
-        SettingsRow(symbol: symbol, title: title) {
+        SettingsRow(title: title) {
             Text(value)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()

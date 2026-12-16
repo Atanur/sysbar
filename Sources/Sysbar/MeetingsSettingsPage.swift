@@ -14,8 +14,7 @@ struct MeetingsSettingsPage: View {
             SettingsGroup(
                 footer: L("Recording a call may need everyone's consent where you live. Tell the others before you start.")
             ) {
-                SettingsRow(
-                    symbol: "person.2.wave.2", title: L("Meetings"),
+                SettingsRow(title: L("Meetings"),
                     subtitle: L("When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends.")
                 ) {
                     RowToggle(isOn: $preferences.meetingsEnabled)
@@ -27,14 +26,13 @@ struct MeetingsSettingsPage: View {
                     title: L("Recordings"),
                     footer: L("Calls are written down with the model chosen in Dictation, in its language. Your side and the others' are recorded apart, so the transcript says who spoke.")
                 ) {
-                    SettingsRow(
-                        symbol: "waveform", title: L("Keep the audio"),
+                    SettingsRow(title: L("Keep the audio"),
                         subtitle: L("Otherwise the recording is deleted once the call is written down.")
                     ) {
                         RowToggle(isOn: $preferences.meetingsKeepAudio)
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "folder", title: L("Folder")) {
+                    SettingsRow(title: L("Folder")) {
                         Button(L("Show in Finder")) {
                             try? FileManager.default.createDirectory(at: MeetingStore.directory, withIntermediateDirectories: true)
                             NSWorkspace.shared.open(MeetingStore.directory)
@@ -44,7 +42,7 @@ struct MeetingsSettingsPage: View {
 
                 SettingsGroup(title: L("Calls"), footer: store.meetings.isEmpty ? L("Calls you record show here.") : nil) {
                     if store.meetings.isEmpty {
-                        SettingsRow(symbol: "text.bubble", title: L("No calls yet")) { EmptyView() }
+                        SettingsRow(title: L("No calls yet")) { EmptyView() }
                     }
                     ForEach(Array(store.meetings.enumerated()), id: \.element.id) { index, meeting in
                         if index > 0 { RowDivider(inset: 12) }
@@ -56,7 +54,7 @@ struct MeetingsSettingsPage: View {
                     title: L("Permission"),
                     footer: L("The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others.")
                 ) {
-                    SettingsRow(symbol: "mic", title: L("Microphone")) {
+                    SettingsRow(title: L("Microphone")) {
                         if microphoneAllowed {
                             Label(L("Allowed"), systemImage: "checkmark.circle.fill").foregroundStyle(.secondary)
                         } else {
@@ -64,7 +62,7 @@ struct MeetingsSettingsPage: View {
                         }
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "speaker.wave.2", title: L("System Audio Recording")) {
+                    SettingsRow(title: L("System Audio Recording")) {
                         Button(L("Open Settings…")) {
                             if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AudioCapture") {
                                 NSWorkspace.shared.open(url)

@@ -89,13 +89,12 @@ struct UpdateSettingsGroup: View {
             title: L("Updates"),
             footer: L("Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent.")
         ) {
-            SettingsRow(
-                symbol: "arrow.triangle.2.circlepath", title: L("Check automatically"), subtitle: L("Once a day")
+            SettingsRow(title: L("Check automatically"), subtitle: L("Once a day")
             ) {
                 RowToggle(isOn: $updater.isAutomatic)
             }
             RowDivider()
-            SettingsRow(symbol: "arrow.down.circle", title: statusTitle, subtitle: statusDetail) {
+            SettingsRow(title: statusTitle, subtitle: statusDetail) {
                 actions
             }
         }

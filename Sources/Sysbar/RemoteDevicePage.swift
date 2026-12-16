@@ -58,7 +58,7 @@ struct RemoteDevicePage: View {
     private var problemsGroup: some View {
         SettingsGroup(footer: L("Fix this with Edit; until then changes on this page are not saved.")) {
             ForEach(device.problems, id: \.self) { problem in
-                SettingsRow(symbol: "exclamationmark.triangle", title: DeviceEditor.message(for: problem)) {}
+                SettingsRow(title: DeviceEditor.message(for: problem)) {}
             }
         }
     }
@@ -67,7 +67,7 @@ struct RemoteDevicePage: View {
         SettingsGroup(title: L("Status")) {
             switch statuses.status(of: device.id) ?? .checking {
             case .checking:
-                SettingsRow(symbol: "antenna.radiowaves.left.and.right", title: L("Checking…")) {
+                SettingsRow(title: L("Checking…")) {
                     ProgressView().controlSize(.small)
                 }
             case .connected(let text):
@@ -138,7 +138,7 @@ struct RemoteDevicePage: View {
             title: L("Sampling"),
             footer: L("A device is sampled while its tab is shown, and for its keep-monitoring time after the popover closes.")
         ) {
-            SettingsRow(symbol: "timer", title: L("Refresh rate")) {
+            SettingsRow(title: L("Refresh rate")) {
                 IntervalSlider(
                     value: Binding(get: { device.interval }, set: { save(interval: $0) }),
                     range: SamplingInterval.remoteRange,
@@ -148,7 +148,7 @@ struct RemoteDevicePage: View {
                 )
             }
             RowDivider()
-            SettingsRow(symbol: "clock.arrow.circlepath", title: L("Keep monitoring after closing")) {
+            SettingsRow(title: L("Keep monitoring after closing")) {
                 Picker(L("Keep monitoring after closing"), selection: Binding(get: { device.keepMonitoring }, set: { save(keepMonitoring: $0) })) {
                     ForEach(KeepMonitoring.choices, id: \.self) { Text(Self.title(of: $0)).tag($0) }
                 }
@@ -161,8 +161,7 @@ struct RemoteDevicePage: View {
 
     private var removeGroup: some View {
         SettingsGroup {
-            SettingsRow(
-                symbol: "trash", title: L("Remove device"),
+            SettingsRow(title: L("Remove device"),
                 subtitle: L("Only Sysbar forgets it; nothing changes on the device")
             ) {
                 Button(L("Remove…"), role: .destructive) { confirmsRemoval = true }
@@ -180,7 +179,7 @@ struct RemoteDevicePage: View {
     }
 
     private func infoRow(_ symbol: String, _ title: String, _ value: String) -> some View {
-        SettingsRow(symbol: symbol, title: title) {
+        SettingsRow(title: title) {
             Text(value)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)

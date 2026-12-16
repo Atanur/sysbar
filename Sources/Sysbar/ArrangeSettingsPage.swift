@@ -11,8 +11,7 @@ struct ArrangeSettingsPage: View {
             SettingsGroup(
                 footer: L("Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged.")
             ) {
-                SettingsRow(
-                    symbol: "rectangle.split.2x1", title: L("Arrange"),
+                SettingsRow(title: L("Arrange"),
                     subtitle: L("Shortcuts that move and size the front window.")
                 ) {
                     RowToggle(isOn: $preferences.arrangeEnabled)
@@ -24,7 +23,7 @@ struct ArrangeSettingsPage: View {
                     title: L("Keyboard shortcuts"),
                     footer: L("Every shortcut is held with these keys; the displays' add one more. A shortcut recorded below keeps its own keys.")
                 ) {
-                    SettingsRow(symbol: "command", title: L("Hold"), subtitle: L("Click, then hold two or three of ⌃ ⌥ ⇧ ⌘ and let go.")) {
+                    SettingsRow(title: L("Hold"), subtitle: L("Click, then hold two or three of ⌃ ⌥ ⇧ ⌘ and let go.")) {
                         ModifierRecorder(modifiers: $preferences.arrangeModifiers)
                     }
                     ForEach(ArrangePlacement.Group.allCases, id: \.self) { group in
@@ -52,7 +51,7 @@ struct ArrangeSettingsPage: View {
                     title: L("Spacing"),
                     footer: L("Room left around arranged windows and between them. 0 fills the screen edge to edge.")
                 ) {
-                    SettingsRow(symbol: "square.dashed", title: L("Gap")) {
+                    SettingsRow(title: L("Gap")) {
                         HStack(spacing: 10) {
                             Slider(value: gapBinding, in: Double(ArrangeGap.range.lowerBound)...Double(ArrangeGap.range.upperBound))
                                 .frame(width: 160)
@@ -74,8 +73,7 @@ struct ArrangeSettingsPage: View {
                         }
                         if group == .layouts {
                             RowDivider()
-                            SettingsRow(
-                                symbol: "display.2", title: L("Restore when displays change"),
+                            SettingsRow(title: L("Restore when displays change"),
                                 subtitle: L("Puts the windows back where they were saved when the same displays are connected.")
                             ) {
                                 RowToggle(isOn: $preferences.arrangeRestoresLayouts)

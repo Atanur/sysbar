@@ -12,7 +12,7 @@ struct TimerSettingsPage: View {
     var body: some View {
         SettingsPageScaffold(page: .timer) {
             SettingsGroup(footer: L("A pomodoro, countdowns and a stopwatch, in a tab of their own. Running timers show as rings on the island; rest the pointer on them, or open the tab, for their times.")) {
-                SettingsRow(symbol: "timer", title: L("Timers"), subtitle: L("Adds the Timers tab and its item on the island.")) {
+                SettingsRow(title: L("Timers"), subtitle: L("Adds the Timers tab and its item on the island.")) {
                     RowToggle(isOn: $preferences.timerEnabled)
                 }
             }
@@ -38,7 +38,7 @@ struct TimerSettingsPage: View {
                     title: L("When you step away"),
                     footer: L("Focus and the stopwatch stop where they were when you left; breaks and countdowns go on. The cursor that keep awake moves does not count as you.")
                 ) {
-                    SettingsRow(symbol: "figure.walk", title: L("Pause when away")) {
+                    SettingsRow(title: L("Pause when away")) {
                         RowToggle(isOn: $preferences.timerPausesWhenAway)
                     }
                     RowDivider(inset: 12)
@@ -59,17 +59,17 @@ struct TimerSettingsPage: View {
                     title: L("Focus mode"),
                     footer: L("In Shortcuts, make two shortcuts named “%1$@” and “%2$@”, each with the Set Focus action turning your Focus on or off. Sysbar runs them as focus rounds start and end.", TimerController.focusOnShortcut, TimerController.focusOffShortcut)
                 ) {
-                    SettingsRow(symbol: "moon", title: L("Turn on a Focus during focus rounds")) {
+                    SettingsRow(title: L("Turn on a Focus during focus rounds")) {
                         RowToggle(isOn: $preferences.timerFocusMode)
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "square.stack.3d.up", title: L("Shortcuts"), subtitle: shortcutsText) {
+                    SettingsRow(title: L("Shortcuts"), subtitle: shortcutsText) {
                         Button(L("Open Shortcuts")) { openShortcuts() }
                     }
                 }
 
                 SettingsGroup(title: L("Alerts and menu bar"), footer: L("When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar.")) {
-                    SettingsRow(symbol: "speaker.wave.2", title: L("Sound")) {
+                    SettingsRow(title: L("Sound")) {
                         Picker(L("Sound"), selection: soundBinding) {
                             Text(L("None")).tag("")
                             ForEach(TimerSound.choices, id: \.self) { Text($0).tag($0) }
@@ -79,11 +79,11 @@ struct TimerSettingsPage: View {
                         .fixedSize()
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "menubar.rectangle", title: L("Menu bar item")) {
+                    SettingsRow(title: L("Menu bar item")) {
                         menu(L("Menu bar item"), $preferences.timerMenuBar, TimerMenuBarItem.allCases) { $0.title }
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(symbol: "cup.and.saucer", title: L("Keep the Mac awake while a timer runs")) {
+                    SettingsRow(title: L("Keep the Mac awake while a timer runs")) {
                         RowToggle(isOn: $preferences.timerKeepsAwake)
                     }
                 }

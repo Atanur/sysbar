@@ -13,8 +13,7 @@ struct SwitcherSettingsPage: View {
             SettingsGroup(
                 footer: L("Hold the shortcut's modifier and press its key to go down the list; let go to switch. ⇧ goes back up. 1 to 9 and 0 switch to that window; Q, W, M and H quit, close, minimize and hide; other letters search; Escape cancels.")
             ) {
-                SettingsRow(
-                    symbol: "rectangle.stack", title: L("Switcher"),
+                SettingsRow(title: L("Switcher"),
                     subtitle: L("Every open window, on every desktop, in a list under the notch.")
                 ) {
                     RowToggle(isOn: $preferences.switcherEnabled)
@@ -41,15 +40,14 @@ struct SwitcherSettingsPage: View {
                     title: L("Windows"),
                     footer: L("Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac.")
                 ) {
-                    SettingsRow(
-                        symbol: "photo", title: L("Window previews"),
+                    SettingsRow(title: L("Window previews"),
                         subtitle: L("Show a picture of each window instead of only its app's icon.")
                     ) {
                         RowToggle(isOn: $preferences.switcherPreviews)
                     }
                     if preferences.switcherPreviews {
                         RowDivider(inset: 12)
-                        SettingsRow(symbol: "rectangle.dashed.badge.record", title: L("Screen Recording")) {
+                        SettingsRow(title: L("Screen Recording")) {
                             if canCapture {
                                 Label(L("Allowed"), systemImage: "checkmark.circle.fill")
                                     .foregroundStyle(.secondary)
@@ -59,8 +57,7 @@ struct SwitcherSettingsPage: View {
                         }
                     }
                     RowDivider(inset: 12)
-                    SettingsRow(
-                        symbol: "nosign", title: L("Hidden apps"),
+                    SettingsRow(title: L("Hidden apps"),
                         subtitle: preferences.switcherHiddenApps.isEmpty ? nil : hiddenSummary
                     ) {
                         Button(L("Edit…")) { editingHidden = true }
@@ -105,8 +102,7 @@ struct AccessibilityPermissionGroup: View {
 
     var body: some View {
         SettingsGroup(title: title, footer: footer) {
-            SettingsRow(
-                symbol: "lock", title: L("Accessibility"),
+            SettingsRow(title: L("Accessibility"),
                 subtitle: L("Lets Sysbar see other apps' windows and move them.")
             ) {
                 if isTrusted {
