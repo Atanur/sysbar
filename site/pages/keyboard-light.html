@@ -1,0 +1,92 @@
+<!--
+title: Control your MacBook keyboard backlight: off when idle, glow when typing — Sysbar
+description: Turn the MacBook keyboard light off when idle, light it as you type or let it breathe, and set its brightness. Free and open source, for macOS 14+.
+path: /keyboard-light/
+crumb: Keyboard light
+card: Set the MacBook keyboard backlight by hand, or let it go out when idle, glow as you type or breathe.
+order: 35
+-->
+  <header class="hero">
+    <p class="eyebrow">Keyboard light</p>
+    <h1>Control your MacBook's keyboard backlight.</h1>
+    <p class="lead">Keyboard light turns the backlight on or off and sets its brightness in percent. It can also put the light out when you have not touched the Mac for a while, light it the moment you type, follow how fast you type, or let it breathe slowly. It is for MacBooks with a backlit keyboard, and it is off until you turn it on.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Turn it on</h2>
+      <p>Open Settings › Extensions and turn on <strong>Keyboard light</strong>. It is offered only on a MacBook with a backlit keyboard. On any other Mac it does not appear. Like the rest of Sysbar it needs macOS 14 or later.</p>
+    </section>
+
+    <section>
+      <h2>By hand</h2>
+      <p>Switch the light on or off and drag its brightness from:</p>
+      <ul>
+        <li>the <strong>Keyboard light</strong> tab, in the menu bar's panel and on the island beside the <a href="/notch/">notch</a>;</li>
+        <li>Settings › Extensions › Keyboard light;</li>
+        <li>the <a href="/command-bar/">Command Bar</a>: <strong>Turn Keyboard Light On</strong> and <strong>Turn Keyboard Light Off</strong>.</li>
+      </ul>
+      <p>Sysbar remembers the brightness the light had, and comes back to it when you turn the light on again.</p>
+      <p>The switch, the brightness slider and the two commands are there in Manual and in Off when idle. In Typing glow, Typing speed and Breathing the mode sets the brightness itself, so they are hidden.</p>
+    </section>
+
+    <section>
+      <h2>Five modes</h2>
+      <p>Choose a mode with the tiles in the tab or in Settings. The light is one light for the whole keyboard, and every mode changes only its brightness.</p>
+      <ul>
+        <li><strong>Manual</strong>: the light stays as you set it.</li>
+        <li><strong>Off when idle</strong>: the light goes out when you have not used the keyboard or the mouse for 10 seconds, 30 seconds, 1, 2 or 5 minutes, and comes back at its old brightness when you do.</li>
+        <li><strong>Typing glow</strong>: the light rests dim and goes to a brighter level the moment you press a key. About half a second after you stop it dims again. Full brightness arrives about 55 milliseconds after the key. You set the <strong>Resting brightness</strong> (0 to 50%) and the <strong>Typing brightness</strong> (20 to 100%).</li>
+        <li><strong>Typing speed</strong>: the faster you type, the brighter the light, between the same resting and typing brightness. It is at full brightness at about 7 keys a second, roughly 85 words a minute, and falls back when you slow down.</li>
+        <li><strong>Breathing</strong>: the light rises and falls slowly between a <strong>Lowest brightness</strong> and a <strong>Highest brightness</strong>. One breath takes 2, 4 or 6 seconds.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Signals</h2>
+      <p>The light can also say something for the rest of Sysbar. Each signal is on by default and has its own switch in Settings › Extensions › Keyboard light, under <strong>Signals</strong>:</p>
+      <ul>
+        <li><strong>Flash when a timer ends</strong>: three flashes when a countdown or a pomodoro part from <a href="/timers/">Timers</a> finishes.</li>
+        <li><strong>Pulse when the Mac gets hot</strong>: five pulses when Sysbar's <a href="/macbook-running-hot/">heat warning</a> shows. It then stops, even if the Mac stays hot.</li>
+        <li><strong>Dim while recording</strong>: the light dims to a low level while <a href="/dictation/">Dictation</a> or a call in <a href="/meetings/">Meetings</a> is being recorded. It does not dim in Typing glow or Typing speed, and a light that is already that dim stays as it is.</li>
+      </ul>
+      <p>Afterwards the light goes back to what it was doing. A keyboard you have turned off only flashes for a timer: heat and recording leave it dark.</p>
+    </section>
+
+    <section>
+      <h2>Your brightness comes back</h2>
+      <p>When you leave a mode, or quit Sysbar, your own brightness is put back. If Sysbar was killed instead of quit, it is put back at the next launch.</p>
+    </section>
+
+    <section>
+      <h2>With the lid closed</h2>
+      <p>macOS holds the backlight off while the lid is closed or the display is asleep. The controls are unavailable until you open the lid.</p>
+    </section>
+
+    <section>
+      <h2>Privacy and access</h2>
+      <p>Only two modes need a permission:</p>
+      <ul>
+        <li><strong>Accessibility</strong>, for Typing glow and Typing speed, so they can follow what you type in other apps. macOS hides the keys that type text from apps without it. Without it the light follows only keys such as the arrows and Delete.</li>
+      </ul>
+      <p>Sysbar only notes that a key was pressed, never which one. Nothing is stored or sent. Manual, Breathing and the signals need no permission. Off when idle only reads how long ago the keyboard and the mouse were last used.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Does it work on a Mac without a backlit keyboard?</summary>
+        <div><p>No. Keyboard light is offered only on MacBooks with a backlit keyboard. On a Mac mini, an iMac or any Mac without the backlight, it does not appear in Settings › Extensions.</p></div></details>
+      <details class="q"><summary>How do I turn the keyboard light off when idle?</summary>
+        <div><p>Turn on Keyboard light, choose the <strong>Off when idle</strong> tile and pick how long to wait, from 10 seconds to 5 minutes. The light goes out when you stop using the keyboard and the mouse, and returns at its old brightness when you start again.</p></div></details>
+      <details class="q"><summary>Why does the light not follow my typing?</summary>
+        <div><p>Typing glow and Typing speed need the Accessibility permission to see keys pressed in other apps. Without it the light reacts only to keys such as the arrows and Delete. Allow Sysbar in System Settings › Privacy &amp; Security › Accessibility.</p></div></details>
+      <details class="q"><summary>Why is 1% not dark?</summary>
+        <div><p>The keyboard has a minimum brightness. Any level above 0% is at least dimly lit, and 0% is off.</p></div></details>
+      <details class="q"><summary>Does Keyboard light read what I type?</summary>
+        <div><p>It only notes that a key was pressed, never which one. Nothing is stored or sent.</p></div></details>
+      <details class="q"><summary>What happens to my own brightness?</summary>
+        <div><p>Sysbar puts it back when you leave a mode or quit, and at the next launch if Sysbar was killed.</p></div></details>
+      <details class="q"><summary>Can it light single keys or change the colour?</summary>
+        <div><p>No. There is one light for the whole keyboard. Sysbar changes its brightness only, with no per-key effects and no colours.</p></div></details>
+    </section>
+  </div>

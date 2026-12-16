@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die Tastaturbeleuchtung des MacBooks steuern: aus bei Inaktivität, Leuchten beim Tippen — Sysbar</title>
+<meta name="description" content="Schalten Sie die Tastaturbeleuchtung des MacBooks bei Inaktivität aus, lassen Sie sie beim Tippen leuchten oder atmen und stellen Sie die Helligkeit ein. Kostenlos, Open Source, macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/de/keyboard-light/">
+<link rel="alternate" hreflang="en" href="https://sysbar.atanur.dev/keyboard-light/">
+<link rel="alternate" hreflang="de" href="https://sysbar.atanur.dev/de/keyboard-light/">
+<link rel="alternate" hreflang="ja" href="https://sysbar.atanur.dev/ja/keyboard-light/">
+<link rel="alternate" hreflang="tr" href="https://sysbar.atanur.dev/tr/keyboard-light/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sysbar.atanur.dev/zh-hans/keyboard-light/">
+<link rel="alternate" hreflang="x-default" href="https://sysbar.atanur.dev/keyboard-light/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=ed50a4861e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/de/keyboard-light/">
+<meta property="og:title" content="Die Tastaturbeleuchtung des MacBooks steuern: aus bei Inaktivität, Leuchten beim Tippen — Sysbar">
+<meta property="og:description" content="Schalten Sie die Tastaturbeleuchtung des MacBooks bei Inaktivität aus, lassen Sie sie beim Tippen leuchten oder atmen und stellen Sie die Helligkeit ein. Kostenlos, Open Source, macOS 14+.">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Die Tastaturbeleuchtung des MacBooks steuern: aus bei Inaktivität, Leuchten beim Tippen — Sysbar">
+<meta name="twitter:description" content="Schalten Sie die Tastaturbeleuchtung des MacBooks bei Inaktivität aus, lassen Sie sie beim Tippen leuchten oder atmen und stellen Sie die Helligkeit ein. Kostenlos, Open Source, macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/de/keyboard-light/",
+   "url": "https://sysbar.atanur.dev/de/keyboard-light/",
+   "name": "Die Tastaturbeleuchtung des MacBooks steuern: aus bei Inaktivität, Leuchten beim Tippen — Sysbar",
+   "description": "Schalten Sie die Tastaturbeleuchtung des MacBooks bei Inaktivität aus, lassen Sie sie beim Tippen leuchten oder atmen und stellen Sie die Helligkeit ein. Kostenlos, Open Source, macOS 14+.",
+   "inLanguage": "de",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/de/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tastaturbeleuchtung",
+     "item": "https://sysbar.atanur.dev/de/keyboard-light/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Funktioniert es auf einem Mac ohne beleuchtete Tastatur?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein. Tastaturbeleuchtung wird nur auf MacBooks mit beleuchteter Tastatur angeboten. Auf einem Mac mini, einem iMac oder jedem Mac ohne Tastaturbeleuchtung erscheint sie nicht unter Einstellungen › Erweiterungen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Wie schalte ich die Tastaturbeleuchtung bei Inaktivität aus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Schalten Sie Tastaturbeleuchtung ein, wählen Sie die Kachel Bei Inaktivität aus und legen Sie fest, wie lange gewartet wird, von 10 Sekunden bis 5 Minuten. Das Licht geht aus, wenn Sie Tastatur und Maus nicht mehr benutzen, und kommt mit der alten Helligkeit zurück, sobald Sie wieder anfangen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Warum folgt das Licht meinem Tippen nicht?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tipp-Leuchten und Tippgeschwindigkeit brauchen die Berechtigung Bedienungshilfen, um Tastendrücke in anderen Apps zu sehen. Ohne sie reagiert das Licht nur auf Tasten wie die Pfeiltasten und Löschen. Erlauben Sie Sysbar unter Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Warum ist 1 % nicht dunkel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Die Tastatur hat eine Mindesthelligkeit. Jede Stufe über 0 % leuchtet zumindest schwach, und 0 % ist aus."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Liest Tastaturbeleuchtung, was ich tippe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sie bemerkt nur, dass eine Taste gedrückt wurde, nie welche. Nichts wird gespeichert oder gesendet."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Was passiert mit meiner eigenen Helligkeit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sysbar stellt sie wieder her, wenn Sie einen Modus verlassen oder beenden, und beim nächsten Start, falls Sysbar abgebrochen wurde."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kann es einzelne Tasten beleuchten oder die Farbe ändern?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nein. Es gibt ein Licht für die ganze Tastatur. Sysbar ändert nur seine Helligkeit, ohne Effekte für einzelne Tasten und ohne Farben."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a class="brand" href="/de/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/de/#features">Funktionen</a>
+      <a href="/changelog/">Neuerungen</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/de/#install">Installieren</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Navigationspfad"><a href="/de/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Tastaturbeleuchtung</span></nav>
+<header class="hero">
+    <p class="eyebrow">Tastaturbeleuchtung</p>
+    <h1>Die Tastaturbeleuchtung Ihres MacBooks steuern.</h1>
+    <p class="lead">Tastaturbeleuchtung schaltet die Beleuchtung ein oder aus und stellt ihre Helligkeit in Prozent ein. Sie kann das Licht auch ausschalten, wenn Sie den Mac eine Weile nicht angefasst haben, es beim Tippen sofort aufleuchten lassen, der Tippgeschwindigkeit folgen oder langsam atmen. Sie ist für MacBooks mit beleuchteter Tastatur gedacht und bleibt aus, bis Sie sie einschalten.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Einschalten</h2>
+      <p>Öffnen Sie Einstellungen › Erweiterungen und schalten Sie <strong>Tastaturbeleuchtung</strong> ein. Sie wird nur auf einem MacBook mit beleuchteter Tastatur angeboten. Auf jedem anderen Mac erscheint sie nicht. Wie der Rest von Sysbar braucht sie macOS 14 oder neuer.</p>
+    </section>
+
+    <section>
+      <h2>Von Hand</h2>
+      <p>Schalten Sie das Licht ein oder aus und ziehen Sie seine Helligkeit:</p>
+      <ul>
+        <li>im Tab <strong>Tastaturbeleuchtung</strong>, im Panel der Menüleiste und auf der Insel neben der <a href="/de/notch/">Notch</a>;</li>
+        <li>unter Einstellungen › Erweiterungen › Tastaturbeleuchtung;</li>
+        <li>in der <a href="/de/command-bar/">Befehlsleiste</a>: <strong>Tastaturbeleuchtung einschalten</strong> und <strong>Tastaturbeleuchtung ausschalten</strong>.</li>
+      </ul>
+      <p>Sysbar merkt sich die Helligkeit, die das Licht hatte, und kehrt zu ihr zurück, wenn Sie es wieder einschalten.</p>
+      <p>Den Schalter, den Helligkeitsregler und die beiden Befehle gibt es in Manuell und in Bei Inaktivität aus. In Tipp-Leuchten, Tippgeschwindigkeit und Atmen stellt der Modus die Helligkeit selbst ein, daher sind sie ausgeblendet.</p>
+    </section>
+
+    <section>
+      <h2>Fünf Modi</h2>
+      <p>Wählen Sie einen Modus mit den Kacheln im Tab oder in den Einstellungen. Es gibt ein Licht für die ganze Tastatur, und jeder Modus ändert nur dessen Helligkeit.</p>
+      <ul>
+        <li><strong>Manuell</strong>: Das Licht bleibt so, wie Sie es eingestellt haben.</li>
+        <li><strong>Bei Inaktivität aus</strong>: Das Licht geht aus, wenn Sie Tastatur und Maus 10 Sekunden, 30 Sekunden, 1, 2 oder 5 Minuten nicht benutzt haben, und kommt mit der alten Helligkeit zurück, sobald Sie weitermachen.</li>
+        <li><strong>Tipp-Leuchten</strong>: Das Licht bleibt gedimmt und springt auf eine hellere Stufe, sobald Sie eine Taste drücken. Etwa eine halbe Sekunde nachdem Sie aufgehört haben, dimmt es wieder. Die volle Helligkeit ist etwa 55 Millisekunden nach dem Tastendruck da. Sie stellen die <strong>Ruhehelligkeit</strong> (0 bis 50&nbsp;%) und die <strong>Helligkeit beim Tippen</strong> (20 bis 100&nbsp;%) ein.</li>
+        <li><strong>Tippgeschwindigkeit</strong>: Je schneller Sie tippen, desto heller das Licht, zwischen derselben Ruhehelligkeit und Helligkeit beim Tippen. Bei etwa 7 Tasten pro Sekunde, grob 85 Wörtern pro Minute, ist es voll hell, und es fällt zurück, wenn Sie langsamer werden.</li>
+        <li><strong>Atmen</strong>: Das Licht steigt und fällt langsam zwischen einer <strong>Niedrigsten Helligkeit</strong> und einer <strong>Höchsten Helligkeit</strong>. Ein Atemzug dauert 2, 4 oder 6 Sekunden.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Signale</h2>
+      <p>In jedem Modus kann das Licht etwas für den Rest von Sysbar anzeigen. Jedes Signal ist standardmäßig an und hat unter Einstellungen › Erweiterungen › Tastaturbeleuchtung bei <strong>Signale</strong> einen eigenen Schalter:</p>
+      <ul>
+        <li><strong>Blinken, wenn ein Timer endet</strong>: dreimal Blinken, wenn ein Countdown oder ein Pomodoro-Abschnitt aus den <a href="/timers/">Timern</a> abläuft.</li>
+        <li><strong>Pulsieren, wenn der Mac heiß wird</strong>: fünfmal Pulsieren, wenn die <a href="/macbook-running-hot/">Hitzewarnung</a> von Sysbar erscheint. Danach hört es auf, auch wenn der Mac heiß bleibt.</li>
+        <li><strong>Während der Aufnahme dimmen</strong>: Das Licht dimmt auf eine niedrige Stufe, solange <a href="/de/dictation/">Diktat</a> oder ein Anruf in <a href="/meetings/">Meetings</a> aufgenommen wird. In Tipp-Leuchten und Tippgeschwindigkeit dimmt es nicht, und ein Licht, das schon so dunkel ist, bleibt, wie es ist.</li>
+      </ul>
+      <p>Danach macht das Licht weiter wie zuvor. Eine Tastatur, die Sie ausgeschaltet haben, blinkt nur für einen Timer: Bei Hitze und Aufnahme bleibt sie dunkel.</p>
+    </section>
+
+    <section>
+      <h2>Ihre Helligkeit kommt zurück</h2>
+      <p>Wenn Sie einen Modus verlassen oder Sysbar beenden, wird Ihre eigene Helligkeit wiederhergestellt. Wurde Sysbar abgebrochen statt beendet, geschieht das beim nächsten Start.</p>
+    </section>
+
+    <section>
+      <h2>Bei geschlossenem Deckel</h2>
+      <p>macOS hält die Beleuchtung aus, solange der Deckel geschlossen oder das Display im Ruhezustand ist. Die Bedienelemente sind nicht verfügbar, bis Sie den Deckel öffnen.</p>
+    </section>
+
+    <section>
+      <h2>Datenschutz und Zugriff</h2>
+      <p>Nur zwei Modi brauchen eine Berechtigung:</p>
+      <ul>
+        <li><strong>Bedienungshilfen</strong>, für Tipp-Leuchten und Tippgeschwindigkeit, damit sie verfolgen können, was Sie in anderen Apps tippen. macOS verbirgt die Tasten, die Text tippen, vor Apps ohne diese Berechtigung. Ohne sie folgt das Licht nur Tasten wie den Pfeiltasten und Löschen.</li>
+      </ul>
+      <p>Sysbar bemerkt nur, dass eine Taste gedrückt wurde, nie welche. Nichts wird gespeichert oder gesendet. Manuell, Atmen und die Signale brauchen keine Berechtigung. Bei Inaktivität aus liest nur, wie lange Tastatur und Maus zuletzt benutzt wurden.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Fragen</h2>
+      <details class="q"><summary>Funktioniert es auf einem Mac ohne beleuchtete Tastatur?</summary>
+        <div><p>Nein. Tastaturbeleuchtung wird nur auf MacBooks mit beleuchteter Tastatur angeboten. Auf einem Mac mini, einem iMac oder jedem Mac ohne Tastaturbeleuchtung erscheint sie nicht unter Einstellungen › Erweiterungen.</p></div></details>
+      <details class="q"><summary>Wie schalte ich die Tastaturbeleuchtung bei Inaktivität aus?</summary>
+        <div><p>Schalten Sie Tastaturbeleuchtung ein, wählen Sie die Kachel <strong>Bei Inaktivität aus</strong> und legen Sie fest, wie lange gewartet wird, von 10 Sekunden bis 5 Minuten. Das Licht geht aus, wenn Sie Tastatur und Maus nicht mehr benutzen, und kommt mit der alten Helligkeit zurück, sobald Sie wieder anfangen.</p></div></details>
+      <details class="q"><summary>Warum folgt das Licht meinem Tippen nicht?</summary>
+        <div><p>Tipp-Leuchten und Tippgeschwindigkeit brauchen die Berechtigung Bedienungshilfen, um Tastendrücke in anderen Apps zu sehen. Ohne sie reagiert das Licht nur auf Tasten wie die Pfeiltasten und Löschen. Erlauben Sie Sysbar unter Systemeinstellungen › Datenschutz &amp; Sicherheit › Bedienungshilfen.</p></div></details>
+      <details class="q"><summary>Warum ist 1&nbsp;% nicht dunkel?</summary>
+        <div><p>Die Tastatur hat eine Mindesthelligkeit. Jede Stufe über 0&nbsp;% leuchtet zumindest schwach, und 0&nbsp;% ist aus.</p></div></details>
+      <details class="q"><summary>Liest Tastaturbeleuchtung, was ich tippe?</summary>
+        <div><p>Sie bemerkt nur, dass eine Taste gedrückt wurde, nie welche. Nichts wird gespeichert oder gesendet.</p></div></details>
+      <details class="q"><summary>Was passiert mit meiner eigenen Helligkeit?</summary>
+        <div><p>Sysbar stellt sie wieder her, wenn Sie einen Modus verlassen oder beenden, und beim nächsten Start, falls Sysbar abgebrochen wurde.</p></div></details>
+      <details class="q"><summary>Kann es einzelne Tasten beleuchten oder die Farbe ändern?</summary>
+        <div><p>Nein. Es gibt ein Licht für die ganze Tastatur. Sysbar ändert nur seine Helligkeit, ohne Effekte für einzelne Tasten und ohne Farben.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Sysbar herunterladen</h2>
+    <p>Kostenlos und Open Source, für macOS 14 oder neuer auf Macs mit Apple Silicon. Installieren Sie es mit Homebrew oder laden Sie die App herunter.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Für macOS herunterladen</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Mehr über Sysbar</h2>
+    <ul>
+      <li><a href="/de/"><b>Deutsch</b><span>Sysbar auf Deutsch kennenlernen: die kostenlose Open-Source-App mit den Alltagswerkzeugen rund um die Notch des Mac.</span></a></li>
+      <li><a href="/de/system-monitor/"><b>Menüleisten-Monitor</b><span>CPU, GPU, Speicher, Leistung, Laufwerk und Netzwerk in der Menüleiste, mit Diagrammen und den aktivsten Apps.</span></a></li>
+      <li><a href="/de/notch/"><b>Rund um die Notch</b><span>Ihre Werkzeuge in zwei Ohren neben der Notch und ein Panel, das unter ihr aufklappt.</span></a></li>
+      <li><a href="/de/keep-awake/"><b>Wach halten</b><span>Den Mac wach halten, auch bei geschlossenem Deckel, so lange Sie möchten.</span></a></li>
+      <li><a href="/de/fan-control/"><b>Temperaturen und Lüfter</b><span>Temperaturen, eine Hitzewarnung, die den Grund nennt, und manuelle Lüftersteuerung.</span></a></li>
+      <li><a href="/de/window-switcher/"><b>Umschalter</b><span>⌘ halten und Tab drücken: eine Reihe mit jedem Fenster auf jedem Schreibtisch, unter der Notch.</span></a></li>
+      <li><a href="/de/arrange-windows/"><b>Anordnen</b><span>Hälften, Drittel, Viertel und Bildschirme: das vorderste Fenster per Tastatur bewegen und in der Größe ändern.</span></a></li>
+      <li><a href="/de/dictation/"><b>Diktat</b><span>fn⇧ halten und sprechen: Whisper macht auf dem Mac Text daraus und tippt ihn dort, wo Sie sind.</span></a></li>
+      <li><a href="/de/command-bar/"><b>Befehlsleiste</b><span>⌘Leertaste für Apps, Dateien, Rechnungen, Einheiten, Währungen und Übersetzungen, unter der Notch.</span></a></li>
+      <li><a href="/de/agent-usage/"><b>Agentennutzung</b><span>Wie viel vom Limit Ihrer Coding-Agenten verbraucht ist und wann es zurückgesetzt wird, als Tab und als Symbole neben der Notch.</span></a></li>
+      <li><a href="/de/text-from-screen/"><b>Text vom Bildschirm</b><span>Ziehen Sie ein Rechteck auf den Bildschirm, und der Text darin wird kopiert, auf Ihrem Mac gelesen, per Kurzbefehl oder Befehlsleiste.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Website">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Alltägliche Mac-Werkzeuge rund um die Notch, in einer nativen App.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Fußzeile">
+      <div>
+        <h2>Anleitungen (Englisch)</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
+          <li><a href="/text-from-screen/">Text from screen</a></li>
+          <li><a href="/keyboard-light/">Keyboard light</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Projekt</h2>
+        <ul>
+          <li><a href="/changelog/">Versionshinweise</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Quellcode auf GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Barrierefreiheit</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT-Lizenz</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><a href="/" hreflang="en" lang="en" dir="ltr">English</a><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><span aria-current="page" lang="de">Deutsch</span><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

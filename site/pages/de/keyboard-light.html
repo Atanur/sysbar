@@ -1,0 +1,94 @@
+<!--
+title: Die Tastaturbeleuchtung des MacBooks steuern: aus bei Inaktivität, Leuchten beim Tippen — Sysbar
+description: Schalten Sie die Tastaturbeleuchtung des MacBooks bei Inaktivität aus, lassen Sie sie beim Tippen leuchten oder atmen und stellen Sie die Helligkeit ein. Kostenlos, Open Source, macOS 14+.
+path: /de/keyboard-light/
+crumb: Tastaturbeleuchtung
+card: Stellen Sie die Tastaturbeleuchtung des MacBooks von Hand ein, oder lassen Sie sie bei Inaktivität ausgehen, beim Tippen leuchten oder atmen.
+lang: de
+translation-of: /keyboard-light/
+order: 35
+-->
+  <header class="hero">
+    <p class="eyebrow">Tastaturbeleuchtung</p>
+    <h1>Die Tastaturbeleuchtung Ihres MacBooks steuern.</h1>
+    <p class="lead">Tastaturbeleuchtung schaltet die Beleuchtung ein oder aus und stellt ihre Helligkeit in Prozent ein. Sie kann das Licht auch ausschalten, wenn Sie den Mac eine Weile nicht angefasst haben, es beim Tippen sofort aufleuchten lassen, der Tippgeschwindigkeit folgen oder langsam atmen. Sie ist für MacBooks mit beleuchteter Tastatur gedacht und bleibt aus, bis Sie sie einschalten.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Einschalten</h2>
+      <p>Öffnen Sie Einstellungen › Erweiterungen und schalten Sie <strong>Tastaturbeleuchtung</strong> ein. Sie wird nur auf einem MacBook mit beleuchteter Tastatur angeboten. Auf jedem anderen Mac erscheint sie nicht. Wie der Rest von Sysbar braucht sie macOS 14 oder neuer.</p>
+    </section>
+
+    <section>
+      <h2>Von Hand</h2>
+      <p>Schalten Sie das Licht ein oder aus und ziehen Sie seine Helligkeit:</p>
+      <ul>
+        <li>im Tab <strong>Tastaturbeleuchtung</strong>, im Panel der Menüleiste und auf der Insel neben der <a href="/de/notch/">Notch</a>;</li>
+        <li>unter Einstellungen › Erweiterungen › Tastaturbeleuchtung;</li>
+        <li>in der <a href="/de/command-bar/">Befehlsleiste</a>: <strong>Tastaturbeleuchtung einschalten</strong> und <strong>Tastaturbeleuchtung ausschalten</strong>.</li>
+      </ul>
+      <p>Sysbar merkt sich die Helligkeit, die das Licht hatte, und kehrt zu ihr zurück, wenn Sie es wieder einschalten.</p>
+      <p>Den Schalter, den Helligkeitsregler und die beiden Befehle gibt es in Manuell und in Bei Inaktivität aus. In Tipp-Leuchten, Tippgeschwindigkeit und Atmen stellt der Modus die Helligkeit selbst ein, daher sind sie ausgeblendet.</p>
+    </section>
+
+    <section>
+      <h2>Fünf Modi</h2>
+      <p>Wählen Sie einen Modus mit den Kacheln im Tab oder in den Einstellungen. Es gibt ein Licht für die ganze Tastatur, und jeder Modus ändert nur dessen Helligkeit.</p>
+      <ul>
+        <li><strong>Manuell</strong>: Das Licht bleibt so, wie Sie es eingestellt haben.</li>
+        <li><strong>Bei Inaktivität aus</strong>: Das Licht geht aus, wenn Sie Tastatur und Maus 10 Sekunden, 30 Sekunden, 1, 2 oder 5 Minuten nicht benutzt haben, und kommt mit der alten Helligkeit zurück, sobald Sie weitermachen.</li>
+        <li><strong>Tipp-Leuchten</strong>: Das Licht bleibt gedimmt und springt auf eine hellere Stufe, sobald Sie eine Taste drücken. Etwa eine halbe Sekunde nachdem Sie aufgehört haben, dimmt es wieder. Die volle Helligkeit ist etwa 55 Millisekunden nach dem Tastendruck da. Sie stellen die <strong>Ruhehelligkeit</strong> (0 bis 50&nbsp;%) und die <strong>Helligkeit beim Tippen</strong> (20 bis 100&nbsp;%) ein.</li>
+        <li><strong>Tippgeschwindigkeit</strong>: Je schneller Sie tippen, desto heller das Licht, zwischen derselben Ruhehelligkeit und Helligkeit beim Tippen. Bei etwa 7 Tasten pro Sekunde, grob 85 Wörtern pro Minute, ist es voll hell, und es fällt zurück, wenn Sie langsamer werden.</li>
+        <li><strong>Atmen</strong>: Das Licht steigt und fällt langsam zwischen einer <strong>Niedrigsten Helligkeit</strong> und einer <strong>Höchsten Helligkeit</strong>. Ein Atemzug dauert 2, 4 oder 6 Sekunden.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Signale</h2>
+      <p>In jedem Modus kann das Licht etwas für den Rest von Sysbar anzeigen. Jedes Signal ist standardmäßig an und hat unter Einstellungen › Erweiterungen › Tastaturbeleuchtung bei <strong>Signale</strong> einen eigenen Schalter:</p>
+      <ul>
+        <li><strong>Blinken, wenn ein Timer endet</strong>: dreimal Blinken, wenn ein Countdown oder ein Pomodoro-Abschnitt aus den <a href="/timers/">Timern</a> abläuft.</li>
+        <li><strong>Pulsieren, wenn der Mac heiß wird</strong>: fünfmal Pulsieren, wenn die <a href="/macbook-running-hot/">Hitzewarnung</a> von Sysbar erscheint. Danach hört es auf, auch wenn der Mac heiß bleibt.</li>
+        <li><strong>Während der Aufnahme dimmen</strong>: Das Licht dimmt auf eine niedrige Stufe, solange <a href="/de/dictation/">Diktat</a> oder ein Anruf in <a href="/meetings/">Meetings</a> aufgenommen wird. In Tipp-Leuchten und Tippgeschwindigkeit dimmt es nicht, und ein Licht, das schon so dunkel ist, bleibt, wie es ist.</li>
+      </ul>
+      <p>Danach macht das Licht weiter wie zuvor. Eine Tastatur, die Sie ausgeschaltet haben, blinkt nur für einen Timer: Bei Hitze und Aufnahme bleibt sie dunkel.</p>
+    </section>
+
+    <section>
+      <h2>Ihre Helligkeit kommt zurück</h2>
+      <p>Wenn Sie einen Modus verlassen oder Sysbar beenden, wird Ihre eigene Helligkeit wiederhergestellt. Wurde Sysbar abgebrochen statt beendet, geschieht das beim nächsten Start.</p>
+    </section>
+
+    <section>
+      <h2>Bei geschlossenem Deckel</h2>
+      <p>macOS hält die Beleuchtung aus, solange der Deckel geschlossen oder das Display im Ruhezustand ist. Die Bedienelemente sind nicht verfügbar, bis Sie den Deckel öffnen.</p>
+    </section>
+
+    <section>
+      <h2>Datenschutz und Zugriff</h2>
+      <p>Nur zwei Modi brauchen eine Berechtigung:</p>
+      <ul>
+        <li><strong>Bedienungshilfen</strong>, für Tipp-Leuchten und Tippgeschwindigkeit, damit sie verfolgen können, was Sie in anderen Apps tippen. macOS verbirgt die Tasten, die Text tippen, vor Apps ohne diese Berechtigung. Ohne sie folgt das Licht nur Tasten wie den Pfeiltasten und Löschen.</li>
+      </ul>
+      <p>Sysbar bemerkt nur, dass eine Taste gedrückt wurde, nie welche. Nichts wird gespeichert oder gesendet. Manuell, Atmen und die Signale brauchen keine Berechtigung. Bei Inaktivität aus liest nur, wie lange Tastatur und Maus zuletzt benutzt wurden.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Fragen</h2>
+      <details class="q"><summary>Funktioniert es auf einem Mac ohne beleuchtete Tastatur?</summary>
+        <div><p>Nein. Tastaturbeleuchtung wird nur auf MacBooks mit beleuchteter Tastatur angeboten. Auf einem Mac mini, einem iMac oder jedem Mac ohne Tastaturbeleuchtung erscheint sie nicht unter Einstellungen › Erweiterungen.</p></div></details>
+      <details class="q"><summary>Wie schalte ich die Tastaturbeleuchtung bei Inaktivität aus?</summary>
+        <div><p>Schalten Sie Tastaturbeleuchtung ein, wählen Sie die Kachel <strong>Bei Inaktivität aus</strong> und legen Sie fest, wie lange gewartet wird, von 10 Sekunden bis 5 Minuten. Das Licht geht aus, wenn Sie Tastatur und Maus nicht mehr benutzen, und kommt mit der alten Helligkeit zurück, sobald Sie wieder anfangen.</p></div></details>
+      <details class="q"><summary>Warum folgt das Licht meinem Tippen nicht?</summary>
+        <div><p>Tipp-Leuchten und Tippgeschwindigkeit brauchen die Berechtigung Bedienungshilfen, um Tastendrücke in anderen Apps zu sehen. Ohne sie reagiert das Licht nur auf Tasten wie die Pfeiltasten und Löschen. Erlauben Sie Sysbar unter Systemeinstellungen › Datenschutz &amp; Sicherheit › Bedienungshilfen.</p></div></details>
+      <details class="q"><summary>Warum ist 1&nbsp;% nicht dunkel?</summary>
+        <div><p>Die Tastatur hat eine Mindesthelligkeit. Jede Stufe über 0&nbsp;% leuchtet zumindest schwach, und 0&nbsp;% ist aus.</p></div></details>
+      <details class="q"><summary>Liest Tastaturbeleuchtung, was ich tippe?</summary>
+        <div><p>Sie bemerkt nur, dass eine Taste gedrückt wurde, nie welche. Nichts wird gespeichert oder gesendet.</p></div></details>
+      <details class="q"><summary>Was passiert mit meiner eigenen Helligkeit?</summary>
+        <div><p>Sysbar stellt sie wieder her, wenn Sie einen Modus verlassen oder beenden, und beim nächsten Start, falls Sysbar abgebrochen wurde.</p></div></details>
+      <details class="q"><summary>Kann es einzelne Tasten beleuchten oder die Farbe ändern?</summary>
+        <div><p>Nein. Es gibt ein Licht für die ganze Tastatur. Sysbar ändert nur seine Helligkeit, ohne Effekte für einzelne Tasten und ohne Farben.</p></div></details>
+    </section>
+  </div>

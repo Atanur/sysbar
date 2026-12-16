@@ -1,6 +1,6 @@
 # Sysbar
 
-> Sysbar is a free, open-source (MIT) app for macOS 14 Sonoma or later on Macs with Apple silicon that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher (the Command Bar), on-device dictation, meeting transcripts, clipboard history, a Stash for files and text, timers, keep awake, fan control, text copied from anywhere on the screen, the limits of coding agents such as Claude Code, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures that can also watch Linux servers and other Macs over SSH. Only the system monitor comes on; every other tool is an extension the user turns on.
+> Sysbar is a free, open-source (MIT) app for macOS 14 Sonoma or later on Macs with Apple silicon that brings everyday tools into the space around the MacBook notch, or the menu bar: a window switcher, keyboard window arranging, a ⌘Space launcher (the Command Bar), on-device dictation, meeting transcripts, clipboard history, a Stash for files and text, timers, keep awake, fan control, text copied from anywhere on the screen, the keyboard backlight, the limits of coding agents such as Claude Code, and a system monitor for CPU, GPU, memory, power, disk, network and temperatures that can also watch Linux servers and other Macs over SSH. Only the system monitor comes on; every other tool is an extension the user turns on.
 
 Sysbar is a native app written in Swift (AppKit and SwiftUI). It has no accounts and no analytics. Its own requests are a daily update check (which can be turned off), the speech models the user chooses and the SSH sessions the user sets up; with Agent usage on, the user's own coding tools contact their own services, and only the optional OpenCode Go switch makes Sysbar send a key, to opencode.ai. At rest it uses under 1% of one CPU core and about 20 MB of memory with only System on (each extension you turn on adds its own), and it stops sampling while the Mac or its screens sleep.
 
@@ -20,6 +20,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - Panel: one card per metric with a graph, and a table of the busiest apps. Clicking a card opens Activity Monitor or Battery settings.
 - Temperatures and fans: CPU, GPU, memory and battery temperatures, a heat warning that names the cause, and manual fan control.
 - Text from screen: draw a rectangle anywhere on the screen and the text in it is copied to the clipboard, with a short preview that drops from the notch. Started by an optional shortcut the user records or from the Command Bar (type "ocr"). The picture is taken by macOS, read on the Mac with the system's Vision text recognition (languages chosen or detected) and deleted at once; nothing is saved or sent. Lines that only wrapped within a paragraph are joined; lists, columns and gaps keep their breaks. Mac key symbols such as ⌘ and ⌥ are not recognised by the system and come out as other characters. Needs the Screen Recording permission.
+- Keyboard light: turns the MacBook keyboard backlight on or off and sets its brightness, from its own tab on the island, the menu bar panel, Settings or the Command Bar ("Turn Keyboard Light On" and "Turn Keyboard Light Off"). Five modes: Manual; Off when idle (the light goes out after 10 seconds to 5 minutes without keyboard or mouse use and comes back when you return); Typing glow (dim at rest, bright the moment a key is pressed, dim again about half a second after you stop); Typing speed (brighter the faster you type, full at about 7 keys a second); Breathing (rises and falls slowly between two levels, one breath of 2, 4 or 6 seconds). Signals that can each be turned off: a triple flash when a timer ends, five pulses when the Mac gets hot, and a light dimmed to a low level while Dictation or a call is recorded (not in Typing glow or Typing speed). A keyboard the user turned off only flashes for a timer. The on/off switch, the brightness slider and the Command Bar commands are there in Manual and Off when idle; the other modes set the brightness themselves. The user's own brightness is put back when a mode is left or Sysbar quits. One light for the whole keyboard: no per-key effects or colours. macOS ignores the light with the lid closed. Only offered on MacBooks with a backlit keyboard. Typing glow and Typing speed need the Accessibility permission to see keys typed in other apps; Sysbar notes only that a key was pressed, never which one, and nothing is stored or sent. The other modes and the signals need no permission.
 - Agent usage: a tab and icons beside the notch that show how much of the limits of Claude Code, Gemini (Google's Antigravity CLI), GitHub Copilot and Codex you have used, with the time until each resets, and what OpenCode used (sessions, tokens and cost). Each tool is asked through its own command (claude, agy, gh, opencode); Codex is read from its newest session file under ~/.codex/sessions and has not yet been checked on a real install. Refreshes every 10 minutes by default (5 to 60, or only when the panel opens). Sysbar never reads or keeps a sign-in; the one exception is an optional, off-by-default switch that sends the OpenCode Go key from OpenCode's own file to opencode.ai alone, to show the limits of a Go plan. Access shown in Settings › Extensions: Commands, Files, Saved keys (all optional). Tool names belong to their owners; Sysbar is not affiliated with them.
 - Keep awake: for a set time, until a time, while charging or while an app is open, also with the lid closed. Optionally moves the mouse when idle.
 - Stash: named collections of files, text and links, filled by dragging files onto the notch or with a shortcut.
@@ -45,6 +46,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - [Timers, focus rounds and countdowns](https://sysbar.atanur.dev/timers/)
 - [Agent usage, the limits of your coding agents](https://sysbar.atanur.dev/agent-usage/)
 - [Text from screen, copy text from anywhere on the screen](https://sysbar.atanur.dev/text-from-screen/)
+- [Keyboard light, the MacBook keyboard backlight](https://sysbar.atanur.dev/keyboard-light/)
 - [Window switcher that shows every window](https://sysbar.atanur.dev/window-switcher/)
 - [Arrange windows from the keyboard](https://sysbar.atanur.dev/arrange-windows/)
 - [Dictation with Whisper, on the Mac](https://sysbar.atanur.dev/dictation/)
@@ -177,6 +179,7 @@ Only the system monitor comes on. Turn on the rest in the first-run welcome or i
 - Clipboard history, a Stash for files and text, and timers;
 - Agent usage, an icon for each coding tool with a ring that fills as its limit is used up;
 - Text from screen, which copies the text in a rectangle you draw and shows a preview that drops from the notch;
+- Keyboard light, which sets the keyboard backlight and runs its modes: off when idle, glow as you type, or breathing;
 - Keep awake, temperatures and fans, and the system monitor itself.
 
 ### Two ears and a panel
@@ -199,7 +202,7 @@ In Settings › Notch, Open on is hover by default, or click only. Show the isla
 ### Arrange the ears
 
 Settings › Notch shows a true-to-scale preview of the top of your screen, closed or open, as you change things.
-- Left and right of the notch: every feature is listed: System, Temperature and fans, Keep awake, Stash, Clipboard, Timers, Agent usage, Dictation, Meetings, Switcher, Command Bar and Arrange. Put each in either ear, in the order you like. Drag a row, or use its menu to move it up, down or to the other side.
+- Left and right of the notch: every feature is listed: System, Temperature and fans, Keep awake, Stash, Clipboard, Timers, Agent usage, Keyboard light, Dictation, Meetings, Switcher, Command Bar and Arrange. Put each in either ear, in the order you like. Drag a row, or use its menu to move it up, down or to the other side.
 - When it shows: a tab can show Always or Only when open. Fans and keep awake can also show While on, and when open, which is their default. Dictation and Meetings show While on, while they record, or Never. The Switcher, the Command Bar and Arrange show Always, Only when open or Never, which is their default: a button on the island that opens the switcher, opens the Command Bar, or opens a menu of places for the front window. Agent usage shows Always, When a limit runs high, and when open (from 50, 70, 80 or 90%, 80 by default), Only when open or Never.
 - Readouts shown: from none to four, as many as fit beside the notch. Which readings, and in what order, is set on the System page, in Settings › Extensions › System.
 - Icons: colored or monochrome, and small, medium or large.
@@ -1018,7 +1021,7 @@ Sysbar comes with System only. Settings › Extensions lists everything else it 
 
 ### The Extensions page
 
-Open Settings › Extensions and All Extensions lists them in three groups: System, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings, Text from screen and Agent usage), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
+Open Settings › Extensions and All Extensions lists them in three groups: System, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings, Text from screen, Keyboard light and Agent usage), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
 - Accessibility, Screen Recording, Microphone and System audio, the macOS permissions;
 - Automation, Local network and Helper, the small helper that sets fan speeds and keeps the Mac awake;
 - Clipboard, Files and Internet;
@@ -1466,6 +1469,96 @@ Every language the system's text recognition supports on your Mac. Leave it on a
 
 ---
 
+# Control your MacBook keyboard backlight: off when idle, glow when typing — Sysbar
+
+Source: https://sysbar.atanur.dev/keyboard-light/
+
+Keyboard light
+
+## Control your MacBook's keyboard backlight.
+
+Keyboard light turns the backlight on or off and sets its brightness in percent. It can also put the light out when you have not touched the Mac for a while, light it the moment you type, follow how fast you type, or let it breathe slowly. It is for MacBooks with a backlit keyboard, and it is off until you turn it on.
+
+### Turn it on
+
+Open Settings › Extensions and turn on Keyboard light. It is offered only on a MacBook with a backlit keyboard. On any other Mac it does not appear. Like the rest of Sysbar it needs macOS 14 or later.
+
+### By hand
+
+Switch the light on or off and drag its brightness from:
+- the Keyboard light tab, in the menu bar's panel and on the island beside the notch;
+- Settings › Extensions › Keyboard light;
+- the Command Bar: Turn Keyboard Light On and Turn Keyboard Light Off.
+
+Sysbar remembers the brightness the light had, and comes back to it when you turn the light on again.
+
+The switch, the brightness slider and the two commands are there in Manual and in Off when idle. In Typing glow, Typing speed and Breathing the mode sets the brightness itself, so they are hidden.
+
+### Five modes
+
+Choose a mode with the tiles in the tab or in Settings. The light is one light for the whole keyboard, and every mode changes only its brightness.
+- Manual: the light stays as you set it.
+- Off when idle: the light goes out when you have not used the keyboard or the mouse for 10 seconds, 30 seconds, 1, 2 or 5 minutes, and comes back at its old brightness when you do.
+- Typing glow: the light rests dim and goes to a brighter level the moment you press a key. About half a second after you stop it dims again. Full brightness arrives about 55 milliseconds after the key. You set the Resting brightness (0 to 50%) and the Typing brightness (20 to 100%).
+- Typing speed: the faster you type, the brighter the light, between the same resting and typing brightness. It is at full brightness at about 7 keys a second, roughly 85 words a minute, and falls back when you slow down.
+- Breathing: the light rises and falls slowly between a Lowest brightness and a Highest brightness. One breath takes 2, 4 or 6 seconds.
+
+### Signals
+
+The light can also say something for the rest of Sysbar. Each signal is on by default and has its own switch in Settings › Extensions › Keyboard light, under Signals:
+- Flash when a timer ends: three flashes when a countdown or a pomodoro part from Timers finishes.
+- Pulse when the Mac gets hot: five pulses when Sysbar's heat warning shows. It then stops, even if the Mac stays hot.
+- Dim while recording: the light dims to a low level while Dictation or a call in Meetings is being recorded. It does not dim in Typing glow or Typing speed, and a light that is already that dim stays as it is.
+
+Afterwards the light goes back to what it was doing. A keyboard you have turned off only flashes for a timer: heat and recording leave it dark.
+
+### Your brightness comes back
+
+When you leave a mode, or quit Sysbar, your own brightness is put back. If Sysbar was killed instead of quit, it is put back at the next launch.
+
+### With the lid closed
+
+macOS holds the backlight off while the lid is closed or the display is asleep. The controls are unavailable until you open the lid.
+
+### Privacy and access
+
+Only two modes need a permission:
+- Accessibility, for Typing glow and Typing speed, so they can follow what you type in other apps. macOS hides the keys that type text from apps without it. Without it the light follows only keys such as the arrows and Delete.
+
+Sysbar only notes that a key was pressed, never which one. Nothing is stored or sent. Manual, Breathing and the signals need no permission. Off when idle only reads how long ago the keyboard and the mouse were last used.
+
+### Questions
+
+**Does it work on a Mac without a backlit keyboard?**
+
+No. Keyboard light is offered only on MacBooks with a backlit keyboard. On a Mac mini, an iMac or any Mac without the backlight, it does not appear in Settings › Extensions.
+
+**How do I turn the keyboard light off when idle?**
+
+Turn on Keyboard light, choose the Off when idle tile and pick how long to wait, from 10 seconds to 5 minutes. The light goes out when you stop using the keyboard and the mouse, and returns at its old brightness when you start again.
+
+**Why does the light not follow my typing?**
+
+Typing glow and Typing speed need the Accessibility permission to see keys pressed in other apps. Without it the light reacts only to keys such as the arrows and Delete. Allow Sysbar in System Settings › Privacy & Security › Accessibility.
+
+**Why is 1% not dark?**
+
+The keyboard has a minimum brightness. Any level above 0% is at least dimly lit, and 0% is off.
+
+**Does Keyboard light read what I type?**
+
+It only notes that a key was pressed, never which one. Nothing is stored or sent.
+
+**What happens to my own brightness?**
+
+Sysbar puts it back when you leave a mode or quit, and at the next launch if Sysbar was killed.
+
+**Can it light single keys or change the colour?**
+
+No. There is one light for the whole keyboard. Sysbar changes its brightness only, with no per-key effects and no colours.
+
+---
+
 # A free, open-source alternative to iStat Menus — Sysbar
 
 Source: https://sysbar.atanur.dev/istat-menus-alternative/
@@ -1673,6 +1766,7 @@ Turn these on in the first-run welcome or in Settings › Extensions. Each is of
 - Clipboard. A searchable history of what you copied, kept on this Mac only.
 - Timers. Focus rounds with breaks, and countdowns, shown as rings beside the notch.
 - Text from screen. Draw a rectangle on the screen and the text in it is copied, read on your Mac, from a shortcut or the Command Bar.
+- Keyboard light. Turn the MacBook keyboard backlight on or off and set its brightness, or let it go out when idle, glow as you type or breathe.
 - Agent usage. How much of the limits of Claude Code, Gemini, Copilot and Codex you have used, and what OpenCode used, as a tab and as icons beside the notch.
 - Switcher. Hold ⌘ and press Tab for a panel with one icon per window, on every desktop.
 - Command Bar. Press ⌘Space to open apps and files, run actions, do sums and convert units.
@@ -1692,7 +1786,7 @@ Settings › Extensions lists System, Official extensions made and signed by Sys
 
 **What free utilities does Sysbar add to the Mac menu bar?**
 
-A system monitor, plus official extensions for temperatures and fans, keep awake, Stash, clipboard history, timers, a window switcher, a command bar, window arranging, dictation, meeting transcripts, text from the screen and the limits of your coding agents. All are free, and each is off until you turn it on.
+A system monitor, plus official extensions for temperatures and fans, keep awake, Stash, clipboard history, timers, a window switcher, a command bar, window arranging, dictation, meeting transcripts, text from the screen, the keyboard light and the limits of your coding agents. All are free, and each is off until you turn it on.
 
 **Are all the tools on by default?**
 

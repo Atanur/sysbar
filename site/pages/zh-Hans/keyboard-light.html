@@ -1,0 +1,94 @@
+<!--
+title: 控制 MacBook 键盘背光：闲置时关闭，打字时发光 — Sysbar
+description: 让 MacBook 键盘灯在闲置时关闭、随打字亮起或缓缓呼吸，并可设置亮度。免费、开源，支持 macOS 14 及更高版本。
+path: /zh-hans/keyboard-light/
+crumb: 键盘灯
+card: 手动设置 MacBook 键盘背光，或让它在闲置时熄灭、随打字发光、缓缓呼吸。
+lang: zh-Hans
+translation-of: /keyboard-light/
+order: 35
+-->
+  <header class="hero">
+    <p class="eyebrow">键盘灯</p>
+    <h1>控制 MacBook 的键盘背光。</h1>
+    <p class="lead">键盘灯可以打开或关闭背光，并按百分比设置亮度。它还能在你一段时间没有操作 Mac 时熄灭灯光，在你打字的瞬间点亮，跟随你打字的快慢，或者让灯光缓缓呼吸。它适用于带背光键盘的 MacBook，默认关闭，需要你自己开启。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>开启方法</h2>
+      <p>打开“设置 › 扩展”，开启<strong>键盘灯</strong>。只有带背光键盘的 MacBook 才会提供它，其他 Mac 上不会出现。和 Sysbar 的其余部分一样，它需要 macOS 14 或更高版本。</p>
+    </section>
+
+    <section>
+      <h2>手动控制</h2>
+      <p>你可以从以下位置打开或关闭灯光，并拖动调节亮度：</p>
+      <ul>
+        <li><strong>键盘灯</strong>标签页，在菜单栏的面板中，以及刘海旁的灵动岛上；</li>
+        <li>“设置 › 扩展 › 键盘灯”；</li>
+        <li><a href="/zh-hans/command-bar/">命令栏</a>：<strong>打开键盘灯</strong>和<strong>关闭键盘灯</strong>。</li>
+      </ul>
+      <p>Sysbar 会记住灯光之前的亮度，下次打开时恢复到这个亮度。</p>
+      <p>开关、亮度滑块和两条命令在“手动”和“闲置时关闭”模式下可用。在“打字发光”“打字速度”和“呼吸”模式下，亮度由模式自行调节，因此它们会被隐藏。</p>
+    </section>
+
+    <section>
+      <h2>五种模式</h2>
+      <p>在标签页或设置中，用磁贴选择模式。整个键盘只有一盏灯，每种模式改变的都只是它的亮度。</p>
+      <ul>
+        <li><strong>手动</strong>：灯光保持你设置的样子。</li>
+        <li><strong>闲置时关闭</strong>：你有 10 秒、30 秒、1 分钟、2 分钟或 5 分钟没有使用键盘或鼠标时，灯光熄灭；重新使用时，灯光以原来的亮度回来。</li>
+        <li><strong>打字发光</strong>：灯光平时保持较暗，你一按键就变到较亮的亮度。停止打字约半秒后，它再次变暗。按键后约 55 毫秒，灯光就达到最大亮度。你可以设置<strong>待机亮度</strong>（0 到 50%）和<strong>打字亮度</strong>（20 到 100%）。</li>
+        <li><strong>打字速度</strong>：打字越快，灯光越亮，亮度介于同样的待机亮度和打字亮度之间。每秒约 7 次按键（大约每分钟 85 个词）时达到最大亮度，慢下来时会回落。</li>
+        <li><strong>呼吸</strong>：灯光在<strong>最低亮度</strong>和<strong>最高亮度</strong>之间缓慢地变亮和变暗。一次呼吸需要 2、4 或 6 秒。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>信号</h2>
+      <p>无论处于哪种模式，灯光都可以为 Sysbar 的其他功能给出提示。每个信号默认开启，在“设置 › 扩展 › 键盘灯”的<strong>信号</strong>下各有一个开关：</p>
+      <ul>
+        <li><strong>计时结束时闪烁</strong>：<a href="/timers/">计时器</a>中的倒计时或番茄钟的一个阶段结束时，闪烁三次。</li>
+        <li><strong>Mac 变热时脉动</strong>：Sysbar 的<a href="/macbook-running-hot/">发热警告</a>出现时，脉动五次。之后即使 Mac 仍然很热，它也会停下。</li>
+        <li><strong>录制时调暗</strong>：<a href="/zh-hans/dictation/">听写</a>或<a href="/meetings/">会议</a>中的通话正在录制时，灯光调暗到较低的亮度。在“打字发光”和“打字速度”模式下不会调暗，已经那么暗的灯光则保持不变。</li>
+      </ul>
+      <p>之后灯光会恢复原来的状态。已关闭的键盘只会在计时结束时闪烁：发热和录制时，它保持熄灭。</p>
+    </section>
+
+    <section>
+      <h2>你的亮度会恢复</h2>
+      <p>当你离开某个模式或退出 Sysbar 时，你自己设置的亮度会被恢复。如果 Sysbar 是被强制结束而不是正常退出，则会在下次启动时恢复。</p>
+    </section>
+
+    <section>
+      <h2>合上盖子时</h2>
+      <p>合盖或显示器休眠时，macOS 会让背光保持关闭。在你打开盖子之前，这些控件不可用。</p>
+    </section>
+
+    <section>
+      <h2>隐私与权限</h2>
+      <p>只有两种模式需要权限：</p>
+      <ul>
+        <li><strong>辅助功能</strong>，用于打字发光和打字速度，让它们能看到你在其他 App 中的打字。没有这个权限，macOS 会对应用隐藏输入文字的按键，灯光就只会跟随方向键和删除键等按键。</li>
+      </ul>
+      <p>Sysbar 只知道有按键被按下，从不知道是哪个键。不保存、不发送任何内容。手动、呼吸和各个信号不需要任何权限。闲置时关闭只读取键盘和鼠标上一次使用距今多久。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>没有背光键盘的 Mac 能用吗？</summary>
+        <div><p>不能。键盘灯只提供给带背光键盘的 MacBook。在 Mac mini、iMac 或任何没有背光的 Mac 上，它不会出现在“设置 › 扩展”中。</p></div></details>
+      <details class="q"><summary>怎样让键盘灯在闲置时关闭？</summary>
+        <div><p>开启键盘灯，选择<strong>闲置时关闭</strong>磁贴，再选择等待多久，从 10 秒到 5 分钟。你停止使用键盘和鼠标时，灯光熄灭；重新使用时，它以原来的亮度回来。</p></div></details>
+      <details class="q"><summary>为什么灯光不跟随我打字？</summary>
+        <div><p>打字发光和打字速度需要辅助功能权限，才能看到你在其他 App 中按下的键。没有它，灯光只会对方向键和删除键等按键作出反应。请在“系统设置 › 隐私与安全性 › 辅助功能”中允许 Sysbar。</p></div></details>
+      <details class="q"><summary>为什么 1% 也不是全黑？</summary>
+        <div><p>键盘有一个最低亮度。任何高于 0% 的亮度，至少都会有微弱的光，0% 才是关闭。</p></div></details>
+      <details class="q"><summary>键盘灯会读取我输入的内容吗？</summary>
+        <div><p>它只知道有按键被按下，从不知道是哪个键。不保存、不发送任何内容。</p></div></details>
+      <details class="q"><summary>我自己设置的亮度会怎样？</summary>
+        <div><p>你离开某个模式或退出时，Sysbar 会把它恢复；如果 Sysbar 被强制结束，则在下次启动时恢复。</p></div></details>
+      <details class="q"><summary>能点亮单个按键或改变颜色吗？</summary>
+        <div><p>不能。整个键盘只有一盏灯。Sysbar 只改变它的亮度，没有逐键效果，也没有颜色。</p></div></details>
+    </section>
+  </div>
