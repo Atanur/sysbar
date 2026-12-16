@@ -108,17 +108,25 @@ public enum MeetingTranscript {
     /// How close two pieces by the same speaker have to be to read as one line.
     static let joinGap: TimeInterval = 2
 
+    /// Whether `a` was said before `b`; at the same moment, your own line comes first.
+    private static func saidEarlier(_ a: MeetingLine, _ b: MeetingLine) -> Bool {
+        if a.start != b.start { return a.start < b.start }
+        let aIsMine: Bool = a.speaker == .me
+        let bIsMine: Bool = b.speaker == .me
+        return aIsMine && !bIsMine
+    }
+
     /// The lines of both sides in the order they were said; consecutive pieces by the same speaker,
     /// close enough in time, are joined. Empty pieces are dropped.
     public static func merged(_ me: [MeetingLine], _ others: [MeetingLine]) -> [MeetingLine] {
-        let all = (me + others)
-            .map { line in
-                var line = line
-                line.text = line.text.trimmingCharacters(in: .whitespacesAndNewlines)
-                return line
-            }
+        let trimmed: [MeetingLine] = (me + others).map { line in
+            var line = line
+            line.text = line.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            return line
+        }
+        let all: [MeetingLine] = trimmed
             .filter { !$0.text.isEmpty }
-            .sorted { ($0.start, $0.speaker == .me ? 0 : 1) < ($1.start, $1.speaker == .me ? 0 : 1) }
+            .sorted(by: saidEarlier)
         var result: [MeetingLine] = []
         for line in all {
             if var last = result.last, last.speaker == line.speaker, line.start - last.end <= joinGap {
