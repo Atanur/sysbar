@@ -85,10 +85,10 @@ struct TimerPage: View {
         }
     }
 
-    /// Starts a round on the plan; picking a length is starting.
+    /// Starts a round on these lengths; picking a length is starting. The plan saved in Settings is
+    /// not changed.
     private func startFocus(_ plan: FocusPlan) {
-        preferences.timerPlan = plan
-        timers.startFocus(label: "")
+        timers.startFocus(label: "", plan: plan)
     }
 
     private func focusDial(_ focus: FocusSession) -> some View {
@@ -166,8 +166,7 @@ struct TimerPage: View {
         )
     }
 
-    /// The ready-made lengths as tiles, and a tile with a menu of any other focus length and of the
-    /// break's; a click on a length starts the round. The one last used is lit.
+    /// The ready-made lengths as tiles, and a tile with a menu of any other focus length; a click on a length starts the round. The saved plan's lengths are lit.
     private var planChips: some View {
         let plan = timers.plan
         let isPreset = FocusPlan.presets.contains(where: plan.hasLengths)
@@ -188,9 +187,6 @@ struct TimerPage: View {
                     ForEach(FocusPlan.focusMinutes, id: \.self) { minutes in
                         Button(TimerController.length(TimeInterval(minutes * 60))) { startFocus(plan.with(focus: minutes)) }
                     }
-                }
-                Picker(L("Short break"), selection: breakBinding) {
-                    ForEach(FocusPlan.shortBreakMinutes, id: \.self) { Text(TimerController.length(TimeInterval($0 * 60))).tag($0) }
                 }
             } label: {
                 if isPreset {
@@ -216,14 +212,6 @@ struct TimerPage: View {
     private static let tileSpacing: CGFloat = 8
     private static let focusTileHeight: CGFloat = 2 * RailMetrics.rowHeight + RailMetrics.spacing
     private static let timerTileHeight: CGFloat = 52
-
-    /// The break's length is chosen without starting anything.
-    private var breakBinding: Binding<Int> {
-        Binding(
-            get: { preferences.timerPlan.shortBreak },
-            set: { preferences.timerPlan = preferences.timerPlan.with(shortBreak: $0) }
-        )
-    }
 
     // MARK: Timers
 

@@ -185,6 +185,9 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(showsKeepAwakeButton, forKey: Key.showsKeepAwakeButton) }
     }
 
+    /// The stored key of `sysbarPlacement`, for titles that name the place without holding the preferences.
+    static let placementKey = Key.sysbarPlacement
+
     /// Where Sysbar shows itself: its menu bar item, or around the notch (a capsule at the top of a
     /// screen without one). Only one of them at a time.
     @Published var sysbarPlacement: SysbarPlacement {

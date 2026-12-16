@@ -1,107 +1,97 @@
 import SwiftUI
 import SysbarCore
 
-/// Arrange: whether its shortcuts are on, each placement's shortcut with a small picture of where it
-/// puts the window, and the permission it needs.
+/// Arrange: the keys it is held with, the gap around windows, and the shortcut of each placement on a
+/// page of its own. Without Accessibility, a notice says it cannot move windows.
 struct ArrangeSettingsPage: View {
     @ObservedObject var preferences: Preferences
+    @State private var isTrusted = AccessibilityAccess.isGranted
 
     var body: some View {
-        SettingsPageScaffold(page: .arrange) {
+        ExtensionPageScaffold(feature: .arrange, preferences: preferences, animating: isTrusted) {
+            if !isTrusted {
+                SettingsNotice(message: L("Without Accessibility, Arrange cannot move windows.")) {
+                    Button(L("Allow…")) { AccessibilityAccess.ask() }
+                }
+            }
+        } content: {
             SettingsGroup(
                 footer: L("Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged.")
             ) {
-                SettingsRow(
-                    symbol: "rectangle.split.2x1", title: L("Arrange"),
-                    subtitle: L("Shortcuts that move and size the front window.")
+                SettingsRow(title: L("Hold"), subtitle: L("Click, then hold two or three of ⌃ ⌥ ⇧ ⌘ and let go.")) {
+                    ModifierRecorder(modifiers: $preferences.arrangeModifiers)
+                }
+                RowDivider()
+                SubpageRow(
+                    title: L("Shortcuts"),
+                    value: L("%@ of %@ set", "\(setCount)", "\(ArrangePlacement.allCases.count)"),
+                    description: L("Every shortcut is held with the keys you chose; the displays' add one more. A shortcut recorded here keeps its own keys, and one that does nothing may already be used by another app.")
                 ) {
-                    RowToggle(isOn: $preferences.arrangeEnabled)
+                    ArrangeShortcutsList(preferences: preferences)
+                }
+                RowDivider()
+                SettingsRow(title: L("Gap"), subtitle: L("Room left around arranged windows and between them. 0 fills the screen edge to edge.")) {
+                    HStack(spacing: 10) {
+                        Slider(value: gapBinding, in: Double(ArrangeGap.range.lowerBound)...Double(ArrangeGap.range.upperBound))
+                            .frame(width: 160)
+                            .accessibilityLabel(L("Gap"))
+                        Text(verbatim: "\(preferences.arrangeGap) pt")
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                            .frame(width: 44, alignment: .trailing)
+                    }
+                }
+                if preferences.isArrangeGroupOn(.layouts) {
+                    RowDivider()
+                    SettingsRow(title: L("Restore when displays change"),
+                        subtitle: L("Puts the windows back where they were saved when the same displays are connected.")
+                    ) {
+                        RowToggle(isOn: $preferences.arrangeRestoresLayouts)
+                    }
                 }
             }
-
-            Group {
-                SettingsGroup(
-                    title: L("Keyboard shortcuts"),
-                    footer: L("Every shortcut is held with these keys; the displays' add one more. A shortcut recorded below keeps its own keys.")
-                ) {
-                    SettingsRow(symbol: "command", title: L("Hold"), subtitle: L("Click, then hold two or three of ⌃ ⌥ ⇧ ⌘ and let go.")) {
-                        ModifierRecorder(modifiers: $preferences.arrangeModifiers)
-                    }
-                    ForEach(ArrangePlacement.Group.allCases, id: \.self) { group in
-                        RowDivider()
-                        HStack(spacing: 10) {
-                            PlacementGlyph(placement: group.example)
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(group.title)
-                                Text(group.detail).font(.caption).foregroundStyle(.secondary)
-                            }
-                            Spacer(minLength: 12)
-                            RowToggle(isOn: Binding(
-                                get: { preferences.isArrangeGroupOn(group) },
-                                set: { preferences.setArrangeGroup(group, on: $0) }
-                            ))
-                            .environment(\.settingsRowTitle, group.title)
-                        }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .frame(minHeight: 42)
-                    }
-                }
-
-                SettingsGroup(
-                    title: L("Spacing"),
-                    footer: L("Room left around arranged windows and between them. 0 fills the screen edge to edge.")
-                ) {
-                    SettingsRow(symbol: "square.dashed", title: L("Gap")) {
-                        HStack(spacing: 10) {
-                            Slider(value: gapBinding, in: Double(ArrangeGap.range.lowerBound)...Double(ArrangeGap.range.upperBound))
-                                .frame(width: 160)
-                                .accessibilityLabel(L("Gap"))
-                            Text(verbatim: "\(preferences.arrangeGap) pt")
-                                .monospacedDigit()
-                                .foregroundStyle(.secondary)
-                                .frame(width: 44, alignment: .trailing)
-                        }
-                    }
-                }
-
-                ForEach(ArrangePlacement.Group.allCases.filter(preferences.isArrangeGroupOn), id: \.self) { group in
-                    SettingsGroup(title: group.title, footer: footer(for: group)) {
-                        let placements = ArrangePlacement.allCases.filter { $0.group == group }
-                        ForEach(Array(placements.enumerated()), id: \.element) { index, placement in
-                            if index > 0 { RowDivider() }
-                            row(placement)
-                        }
-                        if group == .layouts {
-                            RowDivider()
-                            SettingsRow(
-                                symbol: "display.2", title: L("Restore when displays change"),
-                                subtitle: L("Puts the windows back where they were saved when the same displays are connected.")
-                            ) {
-                                RowToggle(isOn: $preferences.arrangeRestoresLayouts)
-                            }
-                        }
-                    }
-                }
-
-                AccessibilityPermissionGroup(footer: L("Without it, Arrange cannot move windows."))
-            }
-            .disabled(!preferences.arrangeEnabled)
         }
+        .task {
+            while !Task.isCancelled {
+                isTrusted = AccessibilityAccess.isGranted
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
+    }
+
+    private var setCount: Int {
+        ArrangePlacement.allCases.filter { preferences.arrangeShortcut($0) != nil }.count
     }
 
     private var gapBinding: Binding<Double> {
         Binding(get: { Double(preferences.arrangeGap) }, set: { preferences.arrangeGap = ArrangeGap.clamped(Int($0.rounded())) })
     }
+}
 
-    /// Under the last group shown, a word on shortcuts that do nothing.
-    private func footer(for group: ArrangePlacement.Group) -> String? {
-        group == ArrangePlacement.Group.allCases.last(where: preferences.isArrangeGroupOn)
-            ? L("A shortcut that does nothing may already be used by another app.")
-            : nil
+/// The placements, a group each: whether its shortcuts are used, and while they are, each one's keys.
+struct ArrangeShortcutsList: View {
+    @ObservedObject var preferences: Preferences
+
+    var body: some View {
+        ForEach(ArrangePlacement.Group.allCases, id: \.self) { group in
+            SettingsGroup(title: group.title) {
+                SettingsRow(title: L("Use these shortcuts"), subtitle: group.detail) {
+                    RowToggle(isOn: Binding(
+                        get: { preferences.isArrangeGroupOn(group) },
+                        set: { preferences.setArrangeGroup(group, on: $0) }
+                    ))
+                }
+                if preferences.isArrangeGroupOn(group) {
+                    ForEach(ArrangePlacement.allCases.filter { $0.group == group }, id: \.self) { placement in
+                        RowDivider()
+                        row(placement)
+                    }
+                }
+            }
+        }
     }
 
-    /// Laid out as a settings row, with the placement's picture where a row's icon goes.
+    /// Laid out as a settings row, with the placement's picture of where it puts the window.
     private func row(_ placement: ArrangePlacement) -> some View {
         HStack(spacing: 10) {
             PlacementGlyph(placement: placement)

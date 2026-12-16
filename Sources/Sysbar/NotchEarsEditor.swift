@@ -103,7 +103,6 @@ struct NotchEarRows: View {
             ForEach(Array(items.enumerated()), id: \.element) { index, item in
                 if index > 0 { RowDivider() }
                 row(item, index: index, count: items.count)
-                if item == .agentUsage, preferences.isAvailable(item) { agentUsageRows }
             }
         }
         .contentShape(Rectangle())
@@ -117,8 +116,7 @@ struct NotchEarRows: View {
 
     private func row(_ item: NotchItem, index: Int, count: Int) -> some View {
         let available = preferences.isAvailable(item)
-        return SettingsRow(
-            symbol: item.symbol, title: item.title, subtitle: available ? item.visibilityNote : item.unavailableReason
+        return SettingsRow(title: item.title, subtitle: available ? item.visibilityNote : item.unavailableReason
         ) {
             Picker(L("Visibility of %@", item.title), selection: visibility(item)) {
                 ForEach(item.visibilities, id: \.self) { Text($0.title(for: item)).tag($0) }
@@ -163,27 +161,6 @@ struct NotchEarRows: View {
         .accessibilityAction(named: L("Move up")) { update { $0.shifting(item, by: -1) } }
         .accessibilityAction(named: L("Move down")) { update { $0.shifting(item, by: 1) } }
         .accessibilityAction(named: ear.opposite.moveTitle) { update { $0.moving(item, to: ear.opposite) } }
-    }
-
-    // MARK: Agent usage
-
-    /// Under the Agent usage row, what its visibility choice needs: the percent a limit runs high from
-    /// when the icons show for that. The value is Agent usage's own setting; this is the one place it is
-    /// chosen. Which tools get an icon is chosen on the extension's own page.
-    @ViewBuilder
-    private var agentUsageRows: some View {
-        let shown = preferences.notchEars.visibility(of: .agentUsage)
-        if shown.usesAlertThreshold(for: .agentUsage) {
-            RowDivider()
-            SettingsRow(title: L("A limit runs high from")) {
-                Picker(L("A limit runs high from"), selection: $preferences.agentUsage.alertPercent) {
-                    ForEach(AgentUsageSettings.alertChoices, id: \.self) { Text("\($0)%").tag($0) }
-                }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .fixedSize()
-            }
-        }
     }
 
     private func visibility(_ item: NotchItem) -> Binding<NotchVisibility> {

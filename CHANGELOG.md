@@ -3,6 +3,16 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.18.0 — 2026-12-17
+
+- **A new Settings window.** The sidebar has five rows that stay the same however many extensions and machines you add: General, the place Sysbar lives (named Menu bar, Notch or Top of screen after where it is), Extensions, Devices and About.
+- **Extensions** is one list with a search field: System first, then every extension A to Z, Sysbar's own and the ones you added alike. Each has its switch in the list, and an orange mark when it lacks a permission it needs; the same mark shows on the Extensions row of the sidebar. A row opens the extension's page, and a back button (or ⌘[) takes you back to the list.
+- **Every extension's page is laid out the same way**: its switch at the top, an orange note only while it needs a permission, its settings, and **About this extension** with who made it, its version and Remove. While an extension is off, its settings are hidden and the page says what it would use. Long lists, such as ignored apps, shortcuts or the dictation vocabulary, open as a page of their own.
+- **One place for each control.** What you change while using a feature now lives only in its tab: the Keyboard light modes and sliders, the backlight switch, Keep awake's mouse mover, and clearing the clipboard history. Settings keeps what you set once, and says where the rest went, with a button that opens the tab.
+- **The place page** has the Menu bar / Notch choice, moved here from General, and only the settings of the place in use: in the menu bar, how the readouts look and the background of Sysbar's popups; around the notch, what sits on either side of it, the readouts, behaviour, look and displays. When a limit of **Agent usage** counts as high is now set on the Agent usage page.
+- **Devices** is a list of this Mac and your machines, with Find on this network and Add manually.
+- **Timers**: a round started from the tab with a length of its own no longer changes the plan saved in Settings, and keeps its lengths if Sysbar restarts.
+
 ## 0.17.1 — 2026-12-16
 
 - **Keyboard light**: Typing glow and Typing speed now also follow Command, Option, Control, Shift, fn and Caps Lock, and the volume, mute, brightness and media keys. Before, only the keys that are not modifiers counted, so the light stayed dark while you changed the volume or held a shortcut.

@@ -2,166 +2,169 @@ import AppKit
 import SwiftUI
 import SysbarCore
 
-/// Dictation: whether it is on, its shortcut and how it records, the language spoken, the speech
-/// models with how well and how fast each does in that language, and the permissions it needs.
+/// Dictation: its shortcut and how it records, the language spoken, the style it writes in, and
+/// subpages for the speech models and the vocabulary. A notice shows while it lacks a permission.
 struct DictationSettingsPage: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var models: DictationModelStore
     @State private var microphoneAllowed = DictationRecorder.isAllowed
-    @State private var showsLanguages = false
+    @State private var accessibilityAllowed = AXIsProcessTrusted()
 
     var body: some View {
-        SettingsPageScaffold(page: .dictation) {
-            SettingsGroup(
-                footer: L("Everything is heard and written on this Mac: nothing you say leaves it.")
-            ) {
-                SettingsRow(
-                    symbol: "mic", title: L("Dictation"),
-                    subtitle: L("Hold the shortcut and speak; let go and the words are typed into the text field you are in.")
-                ) {
-                    RowToggle(isOn: $preferences.dictationEnabled)
+        ExtensionPageScaffold(
+            feature: .dictation, preferences: preferences,
+            animating: AnyHashable([microphoneAllowed, accessibilityAllowed, preferences.dictationTrigger != .standard])
+        ) {
+            if !microphoneAllowed {
+                SettingsNotice(message: L("Dictation needs the microphone to hear you.")) {
+                    Button(L("Allow…"), action: askForMicrophone)
+                }
+            } else if !accessibilityAllowed {
+                SettingsNotice(message: L("Dictation needs Accessibility to type where you are. Without it, what you say is left on the clipboard to paste.")) {
+                    Button(L("Allow…"), action: askForAccessibility)
                 }
             }
-
-            Group {
-                SettingsGroup(
-                    title: L("Shortcut"),
-                    footer: L("Hold, to record while the keys are down. Press, to start with one press and stop with the next. Escape throws a recording away.")
-                ) {
-                    SettingsRow(title: L("Start dictating")) {
-                        HStack(spacing: 8) {
-                            if preferences.dictationTrigger != .standard {
-                                Button(L("Use fn⇧")) { preferences.dictationTrigger = .standard }
-                            }
-                            DictationTriggerRecorder(trigger: $preferences.dictationTrigger)
-                        }
-                    }
-                    RowDivider(inset: 12)
-                    SettingsRow(title: L("Mode")) {
-                        Picker(L("Mode"), selection: $preferences.dictationMode) {
-                            Text(L("Hold")).tag(DictationMode.hold)
-                            Text(L("Press")).tag(DictationMode.toggle)
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.segmented)
-                        .fixedSize()
-                    }
-                    RowDivider(inset: 12)
-                    SettingsRow(title: L("Sounds")) {
-                        RowToggle(isOn: $preferences.dictationSounds)
-                    }
-                    RowDivider(inset: 12)
-                    SettingsRow(
-                        title: L("Other sounds while recording"),
-                        subtitle: L("So music does not talk over you, and the microphone does not hear the speakers.")
-                    ) {
-                        Picker(L("Other sounds while recording"), selection: $preferences.dictationQuiet) {
-                            Text(L("Leave")).tag(DictationQuiet.off)
-                            Text(L("Turn down")).tag(DictationQuiet.lower)
-                            Text(L("Mute")).tag(DictationQuiet.mute)
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.segmented)
-                        .fixedSize()
-                    }
-                }
-
-                SettingsGroup(
-                    title: L("Language"),
-                    footer: L("Choosing the language you speak is faster and more accurate than letting the model tell.")
-                ) {
-                    SettingsRow(symbol: "globe", title: L("Spoken language")) {
-                        Picker(L("Spoken language"), selection: $preferences.dictationLanguage) {
-                            Text(L("Detect automatically")).tag("")
-                            Divider()
-                            ForEach(Self.languages, id: \.code) { Text($0.name).tag($0.code) }
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
-                    }
-                }
-
-                SettingsGroup(
-                    title: L("Style"),
-                    footer: L("The words stay as you said them; the style only changes the capitals and the punctuation.")
-                ) {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Picker(L("Style"), selection: $preferences.dictationStyle) {
-                            ForEach(DictationStyle.allCases, id: \.self) { Text($0.title).tag($0) }
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.segmented)
-                        Text(preferences.dictationStyle.usage)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Text(preferences.dictationStyle.apply(to: L("Hey, are you free for lunch tomorrow? Let me know."), language: Self.appLanguage))
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 7)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.quaternary.opacity(0.5)))
-                            .accessibilityLabel(L("Example"))
-                            .accessibilityValue(preferences.dictationStyle.apply(to: L("Hey, are you free for lunch tomorrow? Let me know."), language: Self.appLanguage))
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                }
-
-                DictationVocabularyGroup(preferences: preferences)
-
-                SettingsGroup(title: L("Model"), footer: modelFooter) {
-                    ForEach(Array(DictationCatalog.models.enumerated()), id: \.element.id) { index, model in
-                        if index > 0 { RowDivider(inset: 12) }
-                        DictationModelRow(
-                            model: model, language: ratedLanguage, store: models,
-                            isChosen: preferences.dictationModel == model.id,
-                            onChoose: { preferences.dictationModel = model.id }
-                        )
-                    }
-                    RowDivider(inset: 12)
-                    DisclosureGroup(isExpanded: $showsLanguages) {
-                        DictationLanguageTable(chosen: ratedLanguage)
-                            .padding(.top, 6)
-                    } label: {
-                        Text(L("Errors by language"))
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                }
-
-                SettingsGroup(title: L("Permission"), footer: L("The microphone records what you say; Accessibility lets Sysbar type it into other apps.")) {
-                    SettingsRow(symbol: "mic", title: L("Microphone")) {
-                        if microphoneAllowed {
-                            Label(L("Allowed"), systemImage: "checkmark.circle.fill").foregroundStyle(.secondary)
-                        } else {
-                            Button(L("Allow…"), action: askForMicrophone)
-                        }
-                    }
-                }
-                AccessibilityPermissionGroup(title: nil, footer: L("Without it, what you say is left on the clipboard to paste."))
-            }
-            .disabled(!preferences.dictationEnabled)
+        } content: {
+            mainGroup
+            styleGroup
+            recordingGroup
+            speechGroup
         }
         .task {
             while !Task.isCancelled {
                 microphoneAllowed = DictationRecorder.isAllowed
+                accessibilityAllowed = AXIsProcessTrusted()
                 try? await Task.sleep(for: .seconds(1))
             }
         }
     }
 
-    /// The language the ratings are shown for: the one chosen, or with automatic detection the Mac's own,
-    /// or English.
-    private var ratedLanguage: String {
-        if !preferences.dictationLanguage.isEmpty { return preferences.dictationLanguage }
-        let code = Locale.preferredLanguages.first.map { String($0.prefix(2)) } ?? "en"
-        return DictationCatalog.ratedLanguages.contains(code) ? code : "en"
+    private var mainGroup: some View {
+        SettingsGroup(
+            footer: L("Hold records while the keys are down; Press starts and stops with a press. Escape throws a recording away.")
+        ) {
+            SettingsRow(title: L("Start dictating")) {
+                DictationTriggerRecorder(trigger: $preferences.dictationTrigger)
+            }
+            if preferences.dictationTrigger != .standard {
+                RowDivider()
+                SettingsRow(title: L("Standard shortcut")) {
+                    Button(L("Use fn⇧")) { preferences.dictationTrigger = .standard }
+                }
+            }
+            RowDivider()
+            SettingsRow(title: L("Mode")) {
+                Picker(L("Mode"), selection: $preferences.dictationMode) {
+                    Text(L("Hold")).tag(DictationMode.hold)
+                    Text(L("Press")).tag(DictationMode.toggle)
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .fixedSize()
+            }
+            RowDivider()
+            SettingsRow(
+                title: L("Spoken language"),
+                subtitle: L("Choosing the language you speak is faster and more accurate than letting the model tell.")
+            ) {
+                Picker(L("Spoken language"), selection: $preferences.dictationLanguage) {
+                    Text(L("Detect automatically")).tag("")
+                    Divider()
+                    ForEach(Self.languages, id: \.code) { Text($0.name).tag($0.code) }
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .fixedSize()
+            }
+        }
+    }
+
+    private var styleGroup: some View {
+        SettingsGroup(
+            title: L("Style"),
+            footer: L("The words stay as you said them; the style only changes the capitals and the punctuation.")
+        ) {
+            VStack(alignment: .leading, spacing: 10) {
+                Picker(L("Style"), selection: $preferences.dictationStyle) {
+                    ForEach(DictationStyle.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                Text(preferences.dictationStyle.usage)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(preferences.dictationStyle.apply(to: L("Hey, are you free for lunch tomorrow? Let me know."), language: Self.appLanguage))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 7)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.quaternary.opacity(0.5)))
+                    .accessibilityLabel(L("Example"))
+                    .accessibilityValue(preferences.dictationStyle.apply(to: L("Hey, are you free for lunch tomorrow? Let me know."), language: Self.appLanguage))
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+        }
+    }
+
+    private var recordingGroup: some View {
+        SettingsGroup(title: L("Recording")) {
+            SettingsRow(title: L("Sounds")) {
+                RowToggle(isOn: $preferences.dictationSounds)
+            }
+            RowDivider()
+            SettingsRow(
+                title: L("Other sounds while recording"),
+                subtitle: L("So music does not talk over you, and the microphone does not hear the speakers.")
+            ) {
+                Picker(L("Other sounds while recording"), selection: $preferences.dictationQuiet) {
+                    Text(L("Leave")).tag(DictationQuiet.off)
+                    Text(L("Turn down")).tag(DictationQuiet.lower)
+                    Text(L("Mute")).tag(DictationQuiet.mute)
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .fixedSize()
+            }
+        }
+    }
+
+    private var speechGroup: some View {
+        SettingsGroup(
+            title: L("Speech"),
+            footer: L("Everything is heard and written on this Mac: nothing you say leaves it.")
+        ) {
+            SubpageRow(
+                title: L("Speech model"), value: chosenModelName,
+                description: modelFooter
+            ) {
+                DictationModelsList(preferences: preferences, models: models)
+            }
+            RowDivider()
+            SubpageRow(
+                title: L("Words"), value: "\(preferences.dictationWords.count)",
+                description: L("Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too.")
+            ) {
+                DictationWordsGroup(preferences: preferences)
+            }
+            RowDivider()
+            SubpageRow(
+                title: L("Fixes"), value: "\(preferences.dictationReplacements.count)",
+                description: L("For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it.")
+            ) {
+                DictationFixesGroup(preferences: preferences)
+            }
+        }
+    }
+
+    /// The model in use, when it is downloaded.
+    private var chosenModelName: String {
+        DictationCatalog.models.first { $0.id == preferences.dictationModel && models.isInstalled($0) }?.name ?? L("None")
     }
 
     private var modelFooter: String {
-        L("Accuracy and speed are for %@. Errors are the share of words a model gets wrong in a standard test; the models are downloaded once and kept on this Mac.", Self.name(of: ratedLanguage))
+        L("Accuracy and speed are for %@. Errors are the share of words a model gets wrong in a standard test; the models are downloaded once and kept on this Mac.", Self.name(of: Self.ratedLanguage(for: preferences)))
     }
 
     private func askForMicrophone() {
@@ -172,6 +175,23 @@ struct DictationSettingsPage: View {
             }
             microphoneAllowed = DictationRecorder.isAllowed
         }
+    }
+
+    private func askForAccessibility() {
+        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
+        if !AXIsProcessTrustedWithOptions(options),
+           let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+            NSWorkspace.shared.open(url)
+        }
+        accessibilityAllowed = AXIsProcessTrusted()
+    }
+
+    /// The language the ratings are shown for: the one chosen, or with automatic detection the Mac's own,
+    /// or English.
+    static func ratedLanguage(for preferences: Preferences) -> String {
+        if !preferences.dictationLanguage.isEmpty { return preferences.dictationLanguage }
+        let code = Locale.preferredLanguages.first.map { String($0.prefix(2)) } ?? "en"
+        return DictationCatalog.ratedLanguages.contains(code) ? code : "en"
     }
 
     /// The language Sysbar shows itself in, for the example's lowercase.
@@ -205,6 +225,37 @@ extension DictationStyle {
         case .casual: L("For work messages: capitals, without the full stop at the end.")
         case .veryCasual: L("For quick chats with friends: no capitals and no full stop.")
         case .excited: L("When it should sound upbeat: an exclamation mark at the end.")
+        }
+    }
+}
+
+/// Every speech model, with how well and how fast it does in the chosen language, and a table of
+/// its errors in each language.
+private struct DictationModelsList: View {
+    @ObservedObject var preferences: Preferences
+    @ObservedObject var models: DictationModelStore
+    @State private var showsLanguages = false
+
+    var body: some View {
+        let language = DictationSettingsPage.ratedLanguage(for: preferences)
+        SettingsGroup {
+            ForEach(Array(DictationCatalog.models.enumerated()), id: \.element.id) { index, model in
+                if index > 0 { RowDivider() }
+                DictationModelRow(
+                    model: model, language: language, store: models,
+                    isChosen: preferences.dictationModel == model.id,
+                    onChoose: { preferences.dictationModel = model.id }
+                )
+            }
+            RowDivider()
+            DisclosureGroup(isExpanded: $showsLanguages) {
+                DictationLanguageTable(chosen: language)
+                    .padding(.top, 6)
+            } label: {
+                Text(L("Errors by language"))
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
         }
     }
 }

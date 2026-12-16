@@ -4,113 +4,197 @@ import CoreGraphics
 import SwiftUI
 import SysbarCore
 
-/// Every feature in one list: what it is, what it uses (each access an icon, coloured when it touches
-/// what you do, say, see or type, orange while macOS hasn't allowed it), and whether it is on.
+/// Every extension in one list, Sysbar's own and the ones added from a folder alike: System first,
+/// then A to Z. Each row has its switch and opens its page; an orange mark says it lacks a permission.
 struct ExtensionsPage: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var helper: HelperConnection
     @ObservedObject private var extensions = ExtensionManager.shared
-    let openPage: (SettingsPage) -> Void
-    /// Bumped every few seconds while the page shows, so permissions given in System Settings show.
-    @State private var tick = 0
+    @EnvironmentObject private var permissions: PermissionWatch
+    @Environment(\.openSettingsPage) private var openPage
+    @State private var search = ""
+    /// The added extension whose log is open.
+    @State private var logsFor: String?
 
-    private static let refresh: Duration = .seconds(2)
+    private struct LogTarget: Identifiable { let id: String }
 
-    var body: some View {
-        SettingsPageScaffold(page: .extensions) {
-            SettingsGroup(title: L("System"), footer: L("What Sysbar is: it comes with it and is always on.")) {
-                ForEach(Array(FeatureID.allCases.filter(\.isAlwaysOn).enumerated()), id: \.element) { index, feature in
-                    if index > 0 { RowDivider(inset: 50) }
-                    row(feature)
-                }
-            }
-            SettingsGroup(
-                title: L("Official"),
-                footer: L("Made and signed by Sysbar, with the access a feature like these needs. Coloured icons are access to what you do, say, see or type; an orange one is a permission macOS hasn't given yet. Point at an icon to see what it is for.")
-            ) {
-                ForEach(Array(FeatureID.allCases.filter { !$0.isAlwaysOn && $0.isOfferedHere }.enumerated()), id: \.element) { index, feature in
-                    if index > 0 { RowDivider(inset: 50) }
-                    row(feature)
-                }
-            }
-            AddedExtensionsGroup(preferences: preferences, extensions: extensions, openPage: openPage)
-        }
-        .task {
-            while !Task.isCancelled {
-                try? await Task.sleep(for: Self.refresh)
-                tick &+= 1
+    /// One row of the list: one of Sysbar's features, or an added extension.
+    private enum Item: Identifiable {
+        case feature(FeatureID)
+        case added(ExtensionManager.Entry)
+
+        var id: String {
+            switch self {
+            case .feature(let feature): "feature.\(feature.rawValue)"
+            case .added(let entry): "added.\(entry.id)"
             }
         }
     }
 
-    private func row(_ feature: FeatureID) -> some View {
-        let isOn = isOn(feature)
-        let states = feature.uses.map { AccessReader.state($0.access, helper: helper) }
-        let lacksRequired = isOn && zip(feature.uses, states).contains { !$0.isOptional && $1 == .missing }
-        return HStack(alignment: .top, spacing: 12) {
-            IconTile(symbol: feature.symbol, size: 28)
-            VStack(alignment: .leading, spacing: 5) {
-                Text(feature.title).fontWeight(.medium)
-                Text(feature.summary).font(.caption).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if feature.uses.isEmpty {
-                    Text(L("Needs no special access")).font(.caption2).foregroundStyle(.tertiary)
-                } else {
-                    HStack(spacing: 5) {
-                        ForEach(Array(zip(feature.uses, states)), id: \.0) { use, state in
-                            AccessBadge(use: use, state: state, isOn: isOn)
-                        }
-                    }
+    var body: some View {
+        SettingsPageScaffold(page: .extensions, animating: AnyHashable(search)) {
+            HStack(spacing: 8) {
+                HStack(spacing: 6) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
+                    TextField(L("Search"), text: $search)
+                        .textFieldStyle(.plain)
                 }
-                if lacksRequired {
-                    Label(L("Needs a permission to work"), systemImage: "exclamationmark.triangle.fill")
-                        .font(.caption)
-                        .foregroundStyle(.orange)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 5)
+                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.primary.opacity(0.06)))
+                Menu(L("Add")) {
+                    Button(L("Load Folder…")) { extensions.addDeveloperFolder() }
+                    Button(L("Open Extensions Folder")) { extensions.openInstallFolder() }
+                }
+                .fixedSize()
+            }
+            SettingsGroup(footer: L("An extension you add runs JavaScript that can only do what it asks for, and Sysbar asks you before turning it on.")) {
+                let items = shownItems
+                if items.isEmpty {
+                    SettingsRow(title: L("No extension matches “%@”", search)) { EmptyView() }
+                }
+                ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                    if index > 0 { RowDivider(inset: 46) }
+                    row(item)
                 }
             }
-            Spacer(minLength: 12)
-            HStack(spacing: 10) {
-                if let binding = binding(feature) {
-                    RowToggle(isOn: binding).environment(\.settingsRowTitle, feature.title)
-                } else {
-                    Text(L("Always on")).font(.caption).foregroundStyle(.secondary)
-                }
-                if !feature.isAlwaysOn {
-                    Menu {
-                        Button(L("Remove…")) { ModuleRemoval.remove?(feature) }
-                    } label: {
-                        Image(systemName: "ellipsis.circle")
+        }
+        .sheet(item: Binding(get: { logsFor.map(LogTarget.init) }, set: { logsFor = $0?.id })) { target in
+            ExtensionLogView(extensions: extensions, id: target.id)
+        }
+    }
+
+    /// System first, then every other extension by name, narrowed by the search.
+    private var shownItems: [Item] {
+        let features = FeatureID.allCases.filter { $0 != .devices && $0.isOfferedHere }.map(Item.feature)
+        let added = extensions.entries.map(Item.added)
+        let sorted = (features + added).sorted { left, right in
+            if isSystem(left) != isSystem(right) { return isSystem(left) }
+            return name(left).localizedCaseInsensitiveCompare(name(right)) == .orderedAscending
+        }
+        let query = search.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return sorted }
+        return sorted.filter { name($0).localizedCaseInsensitiveContains(query) || summary($0).localizedCaseInsensitiveContains(query) }
+    }
+
+    private func isSystem(_ item: Item) -> Bool {
+        if case .feature(let feature) = item { return feature.isAlwaysOn }
+        return false
+    }
+
+    private func name(_ item: Item) -> String {
+        switch item {
+        case .feature(let feature): feature.title
+        case .added(let entry): entry.manifest?.name ?? entry.folder.lastPathComponent
+        }
+    }
+
+    private func summary(_ item: Item) -> String {
+        switch item {
+        case .feature(let feature): feature.summary
+        case .added(let entry): entry.problem ?? entry.manifest?.description ?? ""
+        }
+    }
+
+    private func symbol(_ item: Item) -> String {
+        switch item {
+        case .feature(let feature): feature.symbol
+        case .added(let entry): entry.manifest?.symbol ?? "puzzlepiece.extension"
+        }
+    }
+
+    /// The page the row opens; none for an added extension Sysbar could not read.
+    private func page(_ item: Item) -> SettingsPage? {
+        switch item {
+        case .feature(let feature): feature.settingsPage
+        case .added(let entry): entry.manifest == nil ? nil : .addedExtension(entry.id)
+        }
+    }
+
+    private func needsAttention(_ item: Item) -> Bool {
+        switch item {
+        case .feature(let feature): permissions.lacking.contains(feature)
+        case .added(let entry): entry.problem != nil || extensions.needsApproval(entry)
+        }
+    }
+
+    /// A row: its name opens its page; the switch beside it turns it on or off. An added extension
+    /// Sysbar could not read has no page, so its row keeps the menu to read its log, reload or remove it.
+    private func row(_ item: Item) -> some View {
+        let page = page(item)
+        return HStack(spacing: 10) {
+            Button {
+                if let page { openPage(page) }
+            } label: {
+                HStack(spacing: 10) {
+                    IconTile(symbol: symbol(item), size: 24)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(name(item))
+                        Text(summary(item)).font(.caption).foregroundStyle(isBroken(item) ? Color.orange : .secondary)
+                            .lineLimit(isBroken(item) ? 3 : 1)
                     }
-                    .menuStyle(.borderlessButton)
-                    .menuIndicator(.hidden)
-                    .fixedSize()
-                    .accessibilityLabel(L("More"))
+                    Spacer(minLength: 12)
                 }
-                // An extension that is off has no settings to show, as it has no page in the sidebar.
-                Button { openPage(feature.settingsPage) } label: {
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(page == nil)
+            .accessibilityHint(page == nil ? "" : L("Opens its page"))
+            if needsAttention(item) { NeedsPermissionMark() }
+            control(item)
+            if page != nil {
+                Button { if let page { openPage(page) } } label: {
                     Image(systemName: "chevron.right")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.tertiary)
-                        .frame(width: 20, height: 20)
+                        .frame(width: 16, height: 24)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help(L("Settings"))
-                .accessibilityLabel(L("%@ settings", feature.title))
-                .opacity(isOn ? 1 : 0)
-                .disabled(!isOn)
+                .accessibilityHidden(true)
             }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .id(tick)
+        .padding(.vertical, 8)
+        .frame(minHeight: 44)
+        .accessibilityElement(children: .contain)
     }
 
-    private func isOn(_ feature: FeatureID) -> Bool { preferences.isOn(feature) }
+    private func isBroken(_ item: Item) -> Bool {
+        if case .added(let entry) = item { return entry.manifest == nil }
+        return false
+    }
 
-    private func binding(_ feature: FeatureID) -> Binding<Bool>? {
-        guard preferences.switchKeyPath(feature) != nil else { return nil }
-        return Binding(get: { preferences.isOn(feature) }, set: { preferences.setOn(feature, $0) })
+    @ViewBuilder
+    private func control(_ item: Item) -> some View {
+        switch item {
+        case .feature(let feature):
+            if preferences.switchKeyPath(feature) != nil {
+                RowToggle(isOn: Binding(get: { preferences.isOn(feature) }, set: { preferences.setOn(feature, $0) }))
+                    .environment(\.settingsRowTitle, feature.title)
+            } else {
+                Text(L("Always on")).font(.caption).foregroundStyle(.secondary)
+            }
+        case .added(let entry):
+            if entry.manifest != nil, entry.problem == nil {
+                RowToggle(isOn: Binding(get: { extensions.isOn(entry) }, set: { extensions.setOn($0, for: entry) }))
+                    .environment(\.settingsRowTitle, entry.manifest?.name ?? "")
+            } else if entry.manifest == nil {
+                Menu {
+                    Button(L("Show Log")) { logsFor = entry.id }
+                    Button(L("Reload")) { extensions.reload(entry) }
+                    Button(L("Show in Finder")) { extensions.reveal(entry) }
+                    Divider()
+                    Button(L("Remove…")) { extensions.remove(entry) }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .accessibilityLabel(L("More"))
+            }
+        }
     }
 }
 
@@ -236,7 +320,7 @@ extension FeatureID {
     var title: String {
         switch self {
         case .system: L("System")
-        case .fans: L("Fans")
+        case .fans: L("Temperature and fans")
         case .keepAwake: L("Keep awake")
         case .stash: Stash.title
         case .clipboard: L("Clipboard")

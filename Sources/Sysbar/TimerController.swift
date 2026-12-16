@@ -37,6 +37,8 @@ struct TimerRing: Equatable, Identifiable {
 final class TimerController: ObservableObject {
     nonisolated private static let log = Logger(subsystem: "com.atanur.sysbar", category: "timers")
     private static let storeKey = "timerBoard"
+    /// Where the lengths of a round started from the tab are kept, so a restart keeps timing it with them.
+    private static let oneOffKey = "timerOneOffPlan"
     /// `kCGAnyInputEventType`, as for the mouse mover.
     private static let anyInputEvent = CGEventType(rawValue: 0xFFFF_FFFF)!
     /// Input this soon after the mouse mover moved the cursor is its own, not the user's.
@@ -67,9 +69,25 @@ final class TimerController: ObservableObject {
         self.defaults = defaults
         let stored = defaults.data(forKey: Self.storeKey).flatMap { try? JSONDecoder().decode(TimerBoard.self, from: $0) }
         board = (stored ?? TimerBoard()).restored(at: Date())
+        oneOffPlan = defaults.data(forKey: Self.oneOffKey).flatMap { try? JSONDecoder().decode(FocusPlan.self, from: $0) }
     }
 
-    var plan: FocusPlan { preferences.timerPlan }
+    /// The lengths of a round the Timers tab started with a choice of its own; Settings' plan is not
+    /// changed by it. It is kept across a restart, and replaced when the next round starts.
+    @Published private var oneOffPlan: FocusPlan? {
+        didSet {
+            if let oneOffPlan, let data = try? JSONEncoder().encode(oneOffPlan) {
+                defaults.set(data, forKey: Self.oneOffKey)
+            } else {
+                defaults.removeObject(forKey: Self.oneOffKey)
+            }
+        }
+    }
+
+    /// The plan the round under way follows: its one-off lengths, else the one saved in Settings.
+    var plan: FocusPlan {
+        board.focus == nil ? preferences.timerPlan : oneOffPlan ?? preferences.timerPlan
+    }
 
     /// Starts or stops the clock and what hangs on it, to match Settings and the board.
     func sync() {
@@ -217,7 +235,9 @@ final class TimerController: ObservableObject {
         return focus.phase == .focus && !focus.finished
     }
 
-    func startFocus(label: String) {
+    /// Starts a round. With `plan`, this round follows it and the saved plan stays as it was.
+    func startFocus(label: String, plan: FocusPlan? = nil) {
+        oneOffPlan = plan
         let date = Date()
         let session = FocusSession.starting(at: date, label: label.trimmingCharacters(in: .whitespacesAndNewlines))
         change { back($0, at: date).with(focus: .some(session)) }

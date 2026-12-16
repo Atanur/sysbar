@@ -37,13 +37,13 @@ Apple's accessibility guidelines.
   name of the tab shown, are at the left). Escape, or a click outside the panel, closes it. The panel
   is drawn down from under the strip like a sheet, which itself never moves; with Reduce Motion it
   appears at once.
-- **Hiding the island**: in full screen, or when Show the island (Settings › Notch) is set to
+- **Hiding the island**: in full screen, or when Show the island (Settings › Notch, or Top of screen) is set to
   "Only when the pointer is on it", the island is invisible and takes no clicks until the pointer
   reaches the notch or the top edge of the screen above it, and it is hidden again a moment after the
   pointer leaves (never while its panel, the stash picker or its menu is open). Someone who cannot
   place the pointer there can still open the island's features with their global shortcuts (the stash
   picker and the clipboard history). The setting is a pop-up button named "Show the island".
-- **Customising the island** (Settings › Notch): every control is named after its row,
+- **Customising the island** (Settings › Notch, or Top of screen): every control is named after its row,
   and the preview is one element named "Notch preview" whose value lists the items of each ear
   (closed or open, as its Closed/Open control says). *Left of the notch* and *Right of the notch* list
   the items as rows; each row has a "Visibility of …" menu (Always, Only when open), and an "Arrange …"
@@ -56,9 +56,15 @@ Apple's accessibility guidelines.
   keyboard use. State is never carried by colour alone: the monochrome style keeps every icon's
   state in its accessibility value. Black always uses the dark look; glass follows the
   system's light or dark look.
-- **Settings** names every switch, menu, slider and stepper after its row, such as "Launch at login,
+- **Settings** names every switch, menu, slider and stepper after its row, such as "Open at login,
   switch". Page and group titles are headings, so VoiceOver's heading rotor moves between them. The
-  sidebar is a standard list and works with the arrow keys.
+  sidebar is a standard list of five rows (General, the place Sysbar lives, Extensions, Devices,
+  About) and works with the arrow keys. On the Extensions and Devices lists every row is a button
+  that opens its page, with an extension's switch beside it; an orange mark, read as "Needs a
+  permission to work", shows an extension that lacks one. Every page opened from a list has a back
+  button at the top, also on ⌘[. A long list, such as ignored apps or shortcuts, is a row that opens
+  its own page the same way. The only place a page asks for a permission is the orange card at its
+  top, whose button is named after what it does.
 - **Popover cards** are read as one item each: the metric, then its value in words, such as "Disk,
   read 1.2 MB per second, write 300 KB per second". Each top app is read as one row, such as
   "Safari, CPU 12%, Memory 340M", and the sorted column is marked as selected.
@@ -74,7 +80,7 @@ Apple's accessibility guidelines.
   besides dragging, is offered as Move up and Move down in each row's menu and as VoiceOver
   actions. Text fields support the usual ⌘C, ⌘V, ⌘A and ⌘Z, and ⌘W closes the settings window.
 - **The stash** can be used without dragging: on the Stash tab of the Sysbar panel, every stash is a tab in the bar along the top, a button that VoiceOver reads by name and number of items, with the chosen one marked selected; New Stash makes one and puts its name in an edit field, Rename, Color and Delete Stash are in each stash's menu, with Rename and Delete Stash also VoiceOver actions, and Add Clipboard to Stash (or a shortcut you record) puts copied files or text in the chosen stash, or in the one Settings names for the shortcut. Each item is a button named with its kind, folder or link, or File not found; Open, Quick Look, Show in Finder, Move to and Remove from stash are in its menu, and Open, Quick Look, Show in Finder and Remove are VoiceOver actions. Colours are never the only difference between stashes: each also has its name, and the colour menu names every colour. Deleting a stash that holds items asks in a strip on the tab, not in a dialog, and says whether its items move to Main or go with it.
-- **The clipboard history** works from the keyboard: its shortcut opens a panel where typing searches, ⌘1 to ⌘5 choose a kind filter (All, Text, Links, Images, Files, as far as there are items of that kind), the arrow keys choose an item, Return copies it, ⌘⌫ deletes it and Escape closes the panel. The filter chips are buttons VoiceOver reads by name, with the chosen one marked selected. Each item is a button VoiceOver reads by its text or file name, the app it came from and when; Copy, Add to Stash and Delete are in its menu. The copies are also on the Clipboard tab of the Sysbar panel, which is there while the history is on (in Settings › Features › Clipboard), with or without the stash. Add to Stash is in the menu only while the stash is on. That page's controls are named after their setting: each switch, menu and shortcut button, and the folder's Choose… button and its More menu, which name what they set the folder for; the shortcut button's value is the key combination. Moving the folder asks in a standard alert with labelled buttons, and Clear Clipboard History asks in a confirmation dialog.
+- **The clipboard history** works from the keyboard: its shortcut opens a panel where typing searches, ⌘1 to ⌘5 choose a kind filter (All, Text, Links, Images, Files, as far as there are items of that kind), the arrow keys choose an item, Return copies it, ⌘⌫ deletes it and Escape closes the panel. The filter chips are buttons VoiceOver reads by name, with the chosen one marked selected. Each item is a button VoiceOver reads by its text or file name, the app it came from and when; Copy, Add to Stash and Delete are in its menu. The copies are also on the Clipboard tab of the Sysbar panel, which is there while the history is on (in Settings › Extensions › Clipboard), with or without the stash. Add to Stash is in the menu only while the stash is on. That page's controls are named after their setting: each switch, menu and shortcut button, and the folder's Choose… button and its More menu, which name what they set the folder for; the shortcut button's value is the key combination. Moving the folder asks in a standard alert with labelled buttons. Clearing the history is on the Clipboard tab.
 - **Disclosures**, such as the connection guide and an update's What's new, say whether they are
   expanded or collapsed.
 

@@ -1,54 +1,54 @@
 import Foundation
 
-/// A page of the settings window. Each remote device has a page of its own, so the sidebar's
-/// devices section is built from the device list.
+/// A page of the settings window. The sidebar has five fixed rows; every extension's page opens from
+/// the Extensions list and every device's from the Devices list, so the sidebar never grows.
 public enum SettingsPage: Hashable, Sendable {
+    case general
+    /// Where Sysbar lives: titled Menu bar, Notch or Top of screen after the place it is in now.
+    case notch
+    case extensions, devices, about
+    case system
+    case fans, keepAwake, shelf, clipboard, timer, switcher, commandBar, arrange, dictation, meetings, agentUsage, textRecognition, keyboardLight
+    /// An added extension's own page, by its id.
+    case addedExtension(String)
     case thisMac
     case device(UUID)
-    /// Devices found on this network and in Tailscale, opened from the devices section's add button.
+    /// Devices found on this network and in Tailscale, opened from the Devices page's add menu.
     case findDevices
-    case general, extensions, system, notch
-    case fans, keepAwake, shelf, clipboard, timer, switcher, commandBar, arrange, dictation, meetings, agentUsage, textRecognition, keyboardLight
-    case about
-    /// An added extension's own page, by its id, listed while it is on.
-    case addedExtension(String)
 
-    /// Where the settings window opens when no page is asked for: the first page of the sidebar.
+    /// The sidebar, top to bottom. It has the same five rows however many extensions and devices there are.
+    public static let sidebar: [SettingsPage] = [.general, .notch, .extensions, .devices, .about]
+
+    /// The extensions' pages, opened from the Extensions list.
+    public static let features: [SettingsPage] = [
+        .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange,
+        .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight,
+    ]
+
+    /// Where the settings window opens when no page is asked for: the first row of the sidebar.
     public static let start = SettingsPage.general
 
-    /// Every page, in sidebar order, with finding devices last.
+    /// Every page: the sidebar's, the extensions', this Mac and each device, and finding devices.
     public static func all(deviceIDs: [UUID]) -> [SettingsPage] {
-        SettingsSection.allCases.flatMap { $0.pages(deviceIDs: deviceIDs) } + [.findDevices]
+        sidebar + features + [.thisMac] + deviceIDs.map(SettingsPage.device) + [.findDevices]
     }
 
-    /// Where Sysbar lives when the page's settings apply, for the pages of the two places it can live.
-    public var placement: SysbarPlacement? {
+    /// The sidebar row that is selected while this page shows: Extensions for an extension's page,
+    /// Devices for a device's, and the page itself for a sidebar page.
+    public var sidebarRow: SettingsPage {
         switch self {
-        case .notch: .notch
-        default: nil
+        case .general, .notch, .extensions, .devices, .about: self
+        case .thisMac, .device, .findDevices: .devices
+        default: .extensions
         }
     }
 
-    /// The page to show: a device's page whose device has been removed goes back to this Mac.
+    /// The page its back button returns to; nil for a sidebar page, which has none.
+    public var parent: SettingsPage? { sidebarRow == self ? nil : sidebarRow }
+
+    /// The page to show: a device's page whose device has been removed goes back to the Devices list.
     public func resolved(deviceIDs: [UUID]) -> SettingsPage {
-        if case .device(let id) = self, !deviceIDs.contains(id) { return .thisMac }
+        if case .device(let id) = self, !deviceIDs.contains(id) { return .devices }
         return self
     }
-}
-
-/// A group of pages in the settings sidebar, in its order: General, About and the notch first, then
-/// the extensions, and the devices it watches.
-public enum SettingsSection: CaseIterable, Sendable {
-    case app, features, devices
-
-    public func pages(deviceIDs: [UUID]) -> [SettingsPage] {
-        switch self {
-        case .app: [.general, .about, .notch]
-        case .features: [.extensions, .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight]
-        case .devices: [.thisMac] + deviceIDs.map(SettingsPage.device)
-        }
-    }
-
-    /// Whether the section has a titled header that folds it away; the first stands on its own.
-    public var hasHeader: Bool { self == .features || self == .devices }
 }

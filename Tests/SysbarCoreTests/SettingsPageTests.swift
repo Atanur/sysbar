@@ -6,16 +6,35 @@ import Testing
     private let first = UUID()
     private let second = UUID()
 
-    @Test func devicesSectionListsThisMacFirstThenEachDeviceInOrder() {
-        #expect(SettingsSection.devices.pages(deviceIDs: [first, second]) == [.thisMac, .device(first), .device(second)])
+    @Test func theSidebarHasFiveFixedRows() {
+        #expect(SettingsPage.sidebar == [.general, .notch, .extensions, .devices, .about])
     }
 
-    @Test func devicesSectionAlwaysHasThisMac() {
-        #expect(SettingsSection.devices.pages(deviceIDs: []) == [.thisMac])
+    @Test func theSidebarDoesNotGrowWithExtensionsOrDevices() {
+        let pages = SettingsPage.all(deviceIDs: [first, second])
+        #expect(Set(pages.map(\.sidebarRow)) == Set(SettingsPage.sidebar))
     }
 
-    @Test func aRemovedDevicesPageFallsBackToThisMac() {
-        #expect(SettingsPage.device(first).resolved(deviceIDs: [second]) == .thisMac)
+    @Test func everyExtensionsPageBelongsToTheExtensionsRow() {
+        for page in SettingsPage.features + [.addedExtension("com.example.hello")] {
+            #expect(page.sidebarRow == .extensions)
+            #expect(page.parent == .extensions)
+        }
+    }
+
+    @Test func everyDevicePageBelongsToTheDevicesRow() {
+        for page in [SettingsPage.thisMac, .device(first), .findDevices] {
+            #expect(page.sidebarRow == .devices)
+            #expect(page.parent == .devices)
+        }
+    }
+
+    @Test func sidebarPagesHaveNoBackButton() {
+        #expect(SettingsPage.sidebar.allSatisfy { $0.parent == nil && $0.sidebarRow == $0 })
+    }
+
+    @Test func aRemovedDevicesPageFallsBackToTheDevicesList() {
+        #expect(SettingsPage.device(first).resolved(deviceIDs: [second]) == .devices)
     }
 
     @Test func pagesThatStillExistAreKept() {
@@ -28,39 +47,21 @@ import Testing
         let pages = SettingsPage.all(deviceIDs: [first])
         #expect(Set(pages).count == pages.count)
         let expected: [SettingsPage] = [
-            .thisMac, .device(first), .findDevices, .general, .extensions, .system, .notch,
-            .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight, .about,
+            .general, .notch, .extensions, .devices, .about,
+            .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight,
+            .thisMac, .device(first), .findDevices,
         ]
         #expect(Set(pages) == Set(expected))
     }
 
-    @Test func theSidebarStartsWithGeneralAndAboutThenHowSysbarShowsItself() {
-        #expect(SettingsSection.allCases == [.app, .features, .devices])
-        #expect(SettingsSection.app.pages(deviceIDs: []) == [.general, .about, .notch])
+    @Test func everyFeatureHasItsPageInTheExtensionsList() {
+        for feature in FeatureID.allCases where feature != .devices {
+            #expect(SettingsPage.features.contains(feature.settingsPage))
+        }
     }
 
-    @Test func onlyTheFeaturesAndTheDevicesHaveAHeader() {
-        #expect(SettingsSection.allCases.filter(\.hasHeader) == [.features, .devices])
-    }
-
-    @Test func findingDevicesIsReachedFromTheAddButtonNotTheSidebar() {
-        let sidebar = SettingsSection.allCases.flatMap { $0.pages(deviceIDs: [first]) }
-        #expect(!sidebar.contains(.findDevices))
-    }
-
-    @Test func theClipboardTheTimersAndTheWindowFeaturesHaveTheirOwnPagesAfterTheStash() {
-        let features = SettingsSection.features.pages(deviceIDs: [])
-        #expect(features == [.extensions, .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight])
-    }
-
-    @Test func onlyTheNotchPageBelongsToAPlacement() {
-        #expect(SettingsPage.notch.placement == .notch)
-        let others = SettingsPage.all(deviceIDs: [first]).filter { $0 != .notch }
-        #expect(others.allSatisfy { $0.placement == nil })
-    }
-
-    @Test func theWindowOpensOnTheFirstPageOfTheSidebar() {
-        #expect(SettingsPage.start == SettingsSection.allCases.first?.pages(deviceIDs: []).first)
+    @Test func theWindowOpensOnTheFirstRowOfTheSidebar() {
+        #expect(SettingsPage.start == SettingsPage.sidebar.first)
     }
 }
 

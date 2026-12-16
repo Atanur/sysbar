@@ -1,21 +1,14 @@
 import SwiftUI
 import SysbarCore
 
-/// The words Dictation should expect, and the fixes it applies to what it writes: names and terms the
-/// model is told about before it listens, and pairs of what it heard and what to type instead.
-struct DictationVocabularyGroup: View {
+/// The names and terms Dictation should expect, told to the model before it listens.
+struct DictationWordsGroup: View {
     @ObservedObject var preferences: Preferences
     @State private var newWord = ""
-    @State private var newHeard = ""
-    @State private var newWritten = ""
 
     var body: some View {
-        SettingsGroup(
-            title: L("Vocabulary"),
-            footer: L("Words are names and terms the model is told to expect, which makes it more likely to spell them as you do. For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it.")
-        ) {
+        SettingsGroup {
             VStack(alignment: .leading, spacing: 10) {
-                Text(L("Words")).fontWeight(.medium)
                 if !preferences.dictationWords.isEmpty {
                     DictationChipFlow(spacing: 6) {
                         ForEach(preferences.dictationWords, id: \.self) { word in
@@ -29,39 +22,6 @@ struct DictationVocabularyGroup: View {
                         .onSubmit(addWord)
                     Button(L("Add"), action: addWord)
                         .disabled(newWord.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
-
-            RowDivider(inset: 12)
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text(L("Fixes")).fontWeight(.medium)
-                ForEach(Array(preferences.dictationReplacements.enumerated()), id: \.offset) { index, fix in
-                    HStack(spacing: 8) {
-                        Text(fix.heard).foregroundStyle(.secondary).lineLimit(1)
-                        Image(systemName: "arrow.right").font(.caption).foregroundStyle(.tertiary)
-                        Text(fix.written).lineLimit(1)
-                        Spacer(minLength: 8)
-                        Button { preferences.dictationReplacements.remove(at: index) } label: {
-                            Image(systemName: "minus.circle.fill").foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.borderless)
-                        .help(L("Remove"))
-                        .accessibilityLabel(L("Remove"))
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-                HStack(spacing: 8) {
-                    TextField(L("When it writes"), text: $newHeard)
-                        .textFieldStyle(.roundedBorder)
-                    Image(systemName: "arrow.right").font(.caption).foregroundStyle(.tertiary)
-                    TextField(L("Type instead"), text: $newWritten)
-                        .textFieldStyle(.roundedBorder)
-                        .onSubmit(addFix)
-                    Button(L("Add"), action: addFix)
-                        .disabled(newHeard.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
             .padding(.horizontal, 12)
@@ -94,6 +54,47 @@ struct DictationVocabularyGroup: View {
             preferences.dictationWords.append(word)
         }
         newWord = ""
+    }
+}
+
+/// The fixes Dictation applies to what it writes: pairs of what it heard and what to type instead.
+struct DictationFixesGroup: View {
+    @ObservedObject var preferences: Preferences
+    @State private var newHeard = ""
+    @State private var newWritten = ""
+
+    var body: some View {
+        SettingsGroup {
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(preferences.dictationReplacements.enumerated()), id: \.offset) { index, fix in
+                    HStack(spacing: 8) {
+                        Text(fix.heard).foregroundStyle(.secondary).lineLimit(1)
+                        Image(systemName: "arrow.right").font(.caption).foregroundStyle(.tertiary)
+                        Text(fix.written).lineLimit(1)
+                        Spacer(minLength: 8)
+                        Button { preferences.dictationReplacements.remove(at: index) } label: {
+                            Image(systemName: "minus.circle.fill").foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.borderless)
+                        .help(L("Remove"))
+                        .accessibilityLabel(L("Remove"))
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                HStack(spacing: 8) {
+                    TextField(L("When it writes"), text: $newHeard)
+                        .textFieldStyle(.roundedBorder)
+                    Image(systemName: "arrow.right").font(.caption).foregroundStyle(.tertiary)
+                    TextField(L("Type instead"), text: $newWritten)
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit(addFix)
+                    Button(L("Add"), action: addFix)
+                        .disabled(newHeard.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+        }
     }
 
     private func addFix() {

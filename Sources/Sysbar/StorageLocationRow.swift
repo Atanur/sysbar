@@ -16,8 +16,7 @@ struct StorageLocationRow: View {
     let onReset: () -> Void
 
     var body: some View {
-        SettingsRow(
-            symbol: "folder", title: L("Folder"),
+        SettingsRow(title: L("Folder"),
             subtitle: isAvailable
                 ? StorageLocation.displayPath(directory.path)
                 : StorageLocation.displayPath(directory.path) + " · " + L("Not available")

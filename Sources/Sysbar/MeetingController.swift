@@ -286,7 +286,7 @@ final class MeetingController {
         var record = record
         store.log(record.id, "Writing down started")
         guard let model = DictationCatalog.model(id: preferences.dictationModel), DictationModelStore.shared.isInstalled(model) else {
-            return finish(record, failure: L("Download a speech model in Settings › Dictation, then try again."))
+            return finish(record, failure: L("Download a speech model on the Dictation page in Settings › Extensions, then try again."))
         }
         let language = preferences.dictationLanguage.isEmpty ? nil : preferences.dictationLanguage
         let prompt = DictationText.prompt(for: preferences.dictationWords)

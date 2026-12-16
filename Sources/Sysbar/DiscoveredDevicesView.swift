@@ -11,14 +11,17 @@ struct FindDevicesPage: View {
     var body: some View {
         SettingsPageScaffold(page: .findDevices, animating: AnyHashable(preferences.devices.map(\.id))) {
             DiscoveredDevicesView(preferences: preferences, onAdd: onAdd)
-            DeviceSetupGuideView()
+            SettingsGroup {
+                SubpageRow(
+                    title: L("How to connect a device"),
+                    subtitle: L("A few commands to run once, for a Mac or a Linux server")
+                ) {
+                    DeviceSetupGuideView()
+                }
+            }
             HStack {
                 Spacer()
-                Button {
-                    onAdd(.blank)
-                } label: {
-                    Label(L("Add manually…"), systemImage: "plus")
-                }
+                Button(L("Add manually…")) { onAdd(.blank) }
             }
         }
     }
@@ -48,7 +51,7 @@ struct DiscoveredDevicesView: View {
         let hiddenCount = all.count - shown.count
         SettingsGroup(
             title: L("Found on your network"),
-            footer: L("Macs with Remote Login on in this network, and your Macs and Linux machines in Tailscale. Sysbar only reads these lists; it connects to nothing until you add a device.")
+            footer: L("Macs with Remote Login on, and your Tailscale machines. Nothing connects until you add one.")
         ) {
             ForEach(Array(shown.enumerated()), id: \.element.id) { index, device in
                 if index > 0 { RowDivider() }
@@ -58,12 +61,12 @@ struct DiscoveredDevicesView: View {
             if !preferences.searchesLocalNetwork {
                 searchRow
             } else if shown.isEmpty, hiddenCount == 0 {
-                SettingsRow(symbol: "antenna.radiowaves.left.and.right", title: L("No other devices found yet.")) {
+                SettingsRow(title: L("No other devices found yet.")) {
                     if finder.isBrowsing { ProgressView().controlSize(.small) }
                 }
             }
             if hiddenCount > 0 {
-                SettingsRow(symbol: "eye.slash", title: L("%@ hidden", "\(hiddenCount)")) {
+                SettingsRow(title: L("%@ hidden", "\(hiddenCount)")) {
                     Button(L("Show")) { preferences.hiddenSuggestions = [] }
                 }
             }
@@ -87,7 +90,7 @@ struct DiscoveredDevicesView: View {
     }
 
     private func row(_ device: DeviceDiscovery.Found) -> some View {
-        SettingsRow(symbol: Self.symbol(of: device), title: device.name, subtitle: Self.addresses(of: device)) {
+        SettingsRow(title: device.name, subtitle: Self.addresses(of: device)) {
             HStack(spacing: 8) {
                 Button(L("Add…")) { connecting = device }
                 Button { preferences.hiddenSuggestions = preferences.hiddenSuggestions + [device.id] } label: {
@@ -103,8 +106,7 @@ struct DiscoveredDevicesView: View {
     }
 
     private var searchRow: some View {
-        SettingsRow(
-            symbol: "antenna.radiowaves.left.and.right", title: L("Look for Macs on this network"),
+        SettingsRow(title: L("Look for Macs on this network"),
             subtitle: L("macOS asks once to allow Sysbar on the local network.")
         ) {
             Button(L("Search")) {
@@ -113,10 +115,6 @@ struct DiscoveredDevicesView: View {
             }
             .buttonStyle(.bordered)
         }
-    }
-
-    private static func symbol(of device: DeviceDiscovery.Found) -> String {
-        (device.system == .linux ? DeviceIcon.server : .laptop).symbol
     }
 
     /// "Tailscale 100.64.0.3 · Air.local", with "offline" when Tailscale says so.

@@ -405,7 +405,7 @@ struct PopoverView: View {
     @ViewBuilder
     private var localContent: some View {
         if preferences.visibleCards.isEmpty && !preferences.showsApps {
-            Text(L("Nothing is selected to show. Open the Window page in Settings."))
+            Text(L("Nothing is selected to show. Choose cards in Settings › Devices › This Mac."))
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }

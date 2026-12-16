@@ -2,51 +2,12 @@ import AppKit
 import SysbarCore
 import SwiftUI
 
-/// "How to connect a device", folded under the device list: the commands to run on a Mac or a Linux
-/// server and then on this Mac, each with a copy button. Sysbar runs none of them.
+/// "How to connect a device": the commands to run on a Mac or a Linux server and then on this Mac,
+/// each with a copy button. Sysbar runs none of them. It is the content of a subpage.
 struct DeviceSetupGuideView: View {
-    @State private var isOpen = false
     @State private var system = DeviceSetupGuide.System.mac
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            header
-            if isOpen {
-                Divider()
-                content.padding(12)
-            }
-        }
-        .settingsCard()
-        .motion(.snappy(duration: 0.2), value: isOpen)
-    }
-
-    private var header: some View {
-        Button { isOpen.toggle() } label: {
-            HStack(spacing: 10) {
-                IconTile(symbol: "terminal", size: 24)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(L("How to connect a device"))
-                    Text(L("A few commands to run once, for a Mac or a Linux server"))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 12)
-                Image(systemName: "chevron.down")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .rotationEffect(.degrees(isOpen ? 180 : 0))
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .frame(minHeight: 42)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityValue(isOpen ? L("Expanded") : L("Collapsed"))
-    }
-
-    private var content: some View {
         VStack(alignment: .leading, spacing: 14) {
             Picker(L("System"), selection: $system) {
                 Text(verbatim: "Mac").tag(DeviceSetupGuide.System.mac)
@@ -58,6 +19,9 @@ struct DeviceSetupGuideView: View {
 
             GuideSteps(steps: DeviceSetupGuide.steps(for: system, existingKey: Self.existingKey()))
         }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .settingsCard()
     }
 
     /// Looked up each time the guide is drawn, so a key made while it is open shows up.

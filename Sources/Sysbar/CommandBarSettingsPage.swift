@@ -2,145 +2,85 @@ import AppKit
 import SwiftUI
 import SysbarCore
 
-/// The command bar: whether it is on, its shortcut, which of its parts are on, the apps on its quick
-/// keys, and the lists the user keeps (links, snippets, aliases).
+/// The command bar: its shortcut, which of its parts are on, the apps on its quick keys, and the
+/// lists the user keeps (links, snippets, aliases), each long list on a page of its own.
 struct CommandBarSettingsPage: View {
     @ObservedObject var preferences: Preferences
     @State private var forgotten = false
-    @State private var editing: Editor?
-
-    enum Editor: String, Identifiable {
-        case links, snippets, aliases
-        var id: String { rawValue }
-    }
 
     var body: some View {
-        SettingsPageScaffold(page: .commandBar) {
+        ExtensionPageScaffold(
+            feature: .commandBar, preferences: preferences,
+            animating: preferences.commandBarShortcut == nil
+        ) {
             SettingsGroup(
-                footer: L("Type to search, ↑ and ↓ to choose, Return to run, ⌘K for more, Escape to close. It opens under the notch, or at the top of the screen.")
+                footer: L("With ⌘Space, the Command Bar takes Spotlight's shortcut, and gives it back when it is turned off or Sysbar quits. A shortcut another app already uses does not reach Sysbar.")
             ) {
-                SettingsRow(
-                    symbol: "command", title: L("Command Bar"),
-                    subtitle: L("Apps, files, Sysbar's actions, system commands and tools, from one shortcut.")
-                ) {
-                    RowToggle(isOn: $preferences.commandBarEnabled)
-                }
-            }
-
-            Group {
-                SettingsGroup(
-                    title: L("Shortcut"),
-                    footer: L("Click a shortcut, then press the keys. With ⌘Space, the Command Bar takes Spotlight's shortcut, and gives it back when it is turned off or Sysbar quits. A shortcut another app already uses does not reach Sysbar.")
-                ) {
-                    SettingsRow(title: L("Open the Command Bar")) {
-                        HStack(spacing: 8) {
-                            if preferences.commandBarShortcut != .commandSpace {
-                                Button(L("Use ⌘Space")) { preferences.commandBarShortcut = .commandSpace }
-                            }
-                            ShortcutRecorder(shortcut: $preferences.commandBarShortcut, needsModifier: true)
-                        }
-                        .environment(\.settingsRowTitle, L("Open the Command Bar"))
-                    }
-                }
-
-                modulesGroup
-                quickKeysGroup
-
-                SettingsGroup(title: L("Your lists")) {
-                    SettingsRow(symbol: "link", title: L("Web searches and links"), subtitle: count(preferences.commandBarQuickLinks.count)) {
-                        Button(L("Edit…")) { editing = .links }
-                    }
-                    RowDivider(inset: 12)
-                    SettingsRow(symbol: "text.quote", title: L("Snippets"), subtitle: count(preferences.commandBarSnippets.count)) {
-                        Button(L("Edit…")) { editing = .snippets }
-                    }
-                    RowDivider(inset: 12)
-                    SettingsRow(symbol: "character.cursor.ibeam", title: L("Aliases"), subtitle: count(preferences.commandBarAliases.count)) {
-                        Button(L("Edit…")) { editing = .aliases }
-                    }
-                }
-
-                SettingsGroup(footer: L("Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened.")) {
-                    SettingsRow(symbol: "arrow.counterclockwise", title: L("Forget what I use most")) {
-                        Button(forgotten ? L("Forgotten") : L("Forget")) {
-                            preferences.commandBarUsage = CommandUsage()
-                            forgotten = true
-                        }
-                        .disabled(forgotten)
-                    }
-                }
-            }
-            .disabled(!preferences.commandBarEnabled)
-        }
-        .sheet(item: $editing) { editor in
-            switch editor {
-            case .links: QuickLinksSheet(links: $preferences.commandBarQuickLinks) { editing = nil }
-            case .snippets: SnippetsSheet(snippets: $preferences.commandBarSnippets) { editing = nil }
-            case .aliases: AliasesSheet(aliases: $preferences.commandBarAliases) { editing = nil }
-            }
-        }
-    }
-
-    private func count(_ value: Int) -> String? {
-        value == 0 ? nil : L("%@ items", "\(value)")
-    }
-
-    private var modulesGroup: some View {
-        SettingsGroup(
-            title: L("What it finds"),
-            footer: L("Translate sends the text to Google Translate, and Currency asks frankfurter.dev for the European Central Bank's rates, only when you use them.")
-        ) {
-            ForEach(Array(CommandModule.allCases.enumerated()), id: \.element) { index, module in
-                if index > 0 { RowDivider(inset: 12) }
-                SettingsRow(symbol: module.symbol, title: module.title, subtitle: module.detail) {
-                    RowToggle(isOn: Binding(
-                        get: { !preferences.commandBarOffModules.contains(module) },
-                        set: { on in
-                            if on { preferences.commandBarOffModules.remove(module) } else { preferences.commandBarOffModules.insert(module) }
-                        }
-                    ))
-                }
-            }
-        }
-    }
-
-    private var quickKeysGroup: some View {
-        let modifiers = (preferences.commandBarShortcut ?? .commandSpace).display.replacingOccurrences(of: "Space", with: "")
-        return SettingsGroup(
-            title: L("Quick keys"),
-            footer: L("These hold the Command Bar shortcut's modifiers, and take the place of the characters those keys type. ⌘K on an app in the Command Bar assigns it too.")
-        ) {
-            ForEach(0..<Preferences.appSlotCount, id: \.self) { slot in
-                if slot > 0 { RowDivider(inset: 12) }
-                let path = preferences.commandBarAppSlots[slot]
-                SettingsRow(title: "\(modifiers)\(slot + 1)", subtitle: path.isEmpty ? L("No app") : FileManager.default.displayName(atPath: path)) {
+                SettingsRow(title: L("Open the Command Bar")) {
                     HStack(spacing: 8) {
-                        if !path.isEmpty {
-                            Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable().frame(width: 20, height: 20)
-                            Button(L("Clear")) { setSlot(slot, "") }
+                        if preferences.commandBarShortcut != .commandSpace {
+                            Button(L("Use ⌘Space")) { preferences.commandBarShortcut = .commandSpace }
                         }
-                        Button(L("Choose…")) { choose(slot) }
+                        ShortcutRecorder(shortcut: $preferences.commandBarShortcut, needsModifier: true)
+                    }
+                    .environment(\.settingsRowTitle, L("Open the Command Bar"))
+                }
+                RowDivider()
+                SubpageRow(
+                    title: L("What it finds"),
+                    value: L("%@ of %@ on", "\(CommandModule.allCases.count - preferences.commandBarOffModules.count)", "\(CommandModule.allCases.count)"),
+                    description: L("Choose what the Command Bar looks through.")
+                ) {
+                    CommandModulesList(preferences: preferences)
+                }
+                if preferences.commandBarShortcut != nil {
+                    RowDivider()
+                    SubpageRow(
+                        title: L("Quick keys"),
+                        value: "\(preferences.commandBarAppSlots.filter { !$0.isEmpty }.count)",
+                        description: L("These hold the Command Bar shortcut's modifiers, and take the place of the characters those keys type. ⌘K on an app in the Command Bar assigns it too.")
+                    ) {
+                        QuickKeysList(preferences: preferences)
                     }
                 }
             }
+
+            SettingsGroup(title: L("Your lists")) {
+                SubpageRow(
+                    title: L("Web searches and links"),
+                    value: "\(preferences.commandBarQuickLinks.count)",
+                    description: L("Type the keyword and words to search: put {query} in the address where they go. An address without it opens by name.")
+                ) {
+                    QuickLinksEditor(preferences: preferences)
+                }
+                RowDivider()
+                SubpageRow(
+                    title: L("Snippets"),
+                    value: "\(preferences.commandBarSnippets.count)",
+                    description: L("Find a snippet by its name or keyword, and Return types it where the cursor is. {date}, {time} and {clipboard} are filled in.")
+                ) {
+                    SnippetsEditor(preferences: preferences)
+                }
+                RowDivider()
+                SubpageRow(
+                    title: L("Aliases"),
+                    value: "\(preferences.commandBarAliases.count)",
+                    description: L("A word that runs a command at once. Add one with ⌘K on a row in the Command Bar.")
+                ) {
+                    AliasesEditor(preferences: preferences)
+                }
+            }
+
+            SettingsGroup(footer: L("Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened.")) {
+                SettingsRow(title: L("Forget what I use most")) {
+                    Button(forgotten ? L("Forgotten") : L("Forget")) {
+                        preferences.commandBarUsage = CommandUsage()
+                        forgotten = true
+                    }
+                    .disabled(forgotten)
+                }
+            }
         }
-        .disabled(preferences.commandBarShortcut == nil)
-    }
-
-    private func setSlot(_ slot: Int, _ path: String) {
-        var slots = preferences.commandBarAppSlots
-        for index in slots.indices where !path.isEmpty && slots[index] == path { slots[index] = "" }
-        slots[slot] = path
-        preferences.commandBarAppSlots = slots
-    }
-
-    private func choose(_ slot: Int) {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.application]
-        panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = L("Choose")
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        setSlot(slot, url.path)
     }
 }
 

@@ -1,12 +1,12 @@
 import SwiftUI
 import SysbarCore
 
-/// The mode, and the numbers the chosen mode uses. Shared by the tab and the Settings page.
+/// The mode, and the numbers the chosen mode uses. Lives only in the tab.
 struct KeyboardLightModeControls: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject private var typing = TypingMonitor.shared
     @ObservedObject private var light = KeyboardLightController.shared
-    /// In a wide panel the modes sit in one row; otherwise three to a row.
+    /// In a wide panel the modes sit in one row; otherwise three, then the other two centred under them.
     var isWide = false
 
     private static let idleChoices = [10, 30, 60, 120, 300]
@@ -61,8 +61,7 @@ struct KeyboardLightModeControls: View {
     /// The modes as tiles, like Keep awake's choices: one tap picks one.
     private var modeTiles: some View {
         let modes = KeyboardLightMode.allCases
-        let columns = isWide ? modes.count : 3
-        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: columns), spacing: 6) {
+        return CenteredTileRows(columns: isWide ? modes.count : 3, spacing: 6) {
             ForEach(modes, id: \.self) { mode in
                 ChoiceTile(title: mode.title, symbol: mode.symbol, isSelected: mode == preferences.keyboardLightMode) {
                     preferences.keyboardLightMode = mode
@@ -126,6 +125,46 @@ struct KeyboardLightModeControls: View {
 
     private func note(_ text: String) -> some View {
         Text(text).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// Lays equal-width tiles in rows of `columns`; a shorter last row is centred, so no slot is left empty.
+private struct CenteredTileRows: Layout {
+    let columns: Int
+    let spacing: CGFloat
+
+    private func tileWidth(_ width: CGFloat) -> CGFloat {
+        (width - spacing * CGFloat(columns - 1)) / CGFloat(columns)
+    }
+
+    private func rowHeights(_ subviews: Subviews, tile: CGFloat) -> [CGFloat] {
+        stride(from: 0, to: subviews.count, by: columns).map { start in
+            subviews[start..<min(start + columns, subviews.count)]
+                .map { $0.sizeThatFits(ProposedViewSize(width: tile, height: nil)).height }.max() ?? 0
+        }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 300
+        let heights = rowHeights(subviews, tile: tileWidth(width))
+        return CGSize(width: width, height: heights.reduce(0, +) + spacing * CGFloat(max(heights.count - 1, 0)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let tile = tileWidth(bounds.width)
+        let heights = rowHeights(subviews, tile: tile)
+        var y = bounds.minY
+        for (row, height) in heights.enumerated() {
+            let start = row * columns
+            let count = min(columns, subviews.count - start)
+            let rowWidth = tile * CGFloat(count) + spacing * CGFloat(count - 1)
+            var x = bounds.minX + (bounds.width - rowWidth) / 2
+            for index in start..<(start + count) {
+                subviews[index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(width: tile, height: height))
+                x += tile + spacing
+            }
+            y += height + spacing
+        }
     }
 }
 
