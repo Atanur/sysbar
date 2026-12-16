@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "Kısayolu kaldır";
 
 "Remove from Recent" = "Son Kullanılanlardan Kaldır";
+"Backlight" = "Arka ışık";
+"Keyboard light" = "Klavye ışığı";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "macOS, kapak kapalıyken veya ekran uykudayken arka ışığı kapalı tutar.";
+"Switch the backlight from the Command Bar" = "Arka ışığı Komut Çubuğu'ndan aç ve kapat";
+"Turn Keyboard Light Off" = "Klavye Işığını Kapat";
+"Turn Keyboard Light On" = "Klavye Işığını Aç";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Klavye arka ışığını Komut Çubuğu'ndan açıp kapatır. Son parlaklığı hatırlar ve açınca ona döner.";
+"Turns the keyboard backlight on and off" = "Klavye arka ışığını açıp kapatır";

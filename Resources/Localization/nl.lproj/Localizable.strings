@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "Sneltoets verwijderen";
 
 "Remove from Recent" = "Verwijderen uit recent";
+"Backlight" = "Achtergrondverlichting";
+"Keyboard light" = "Toetsenbordverlichting";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "macOS houdt de verlichting uit zolang het scherm dicht is of het beeldscherm slaapt.";
+"Switch the backlight from the Command Bar" = "Schakel de verlichting via de opdrachtbalk";
+"Turn Keyboard Light Off" = "Toetsenbordverlichting uitzetten";
+"Turn Keyboard Light On" = "Toetsenbordverlichting aanzetten";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Zet de toetsenbordverlichting aan en uit via de opdrachtbalk. Het onthoudt de helderheid en keert ernaar terug.";
+"Turns the keyboard backlight on and off" = "Zet de toetsenbordverlichting aan en uit";

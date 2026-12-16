@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "단축키 제거";
 
 "Remove from Recent" = "최근 항목에서 제거";
+"Backlight" = "백라이트";
+"Keyboard light" = "키보드 조명";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "덮개가 닫혀 있거나 디스플레이가 잠자기 상태이면 macOS가 백라이트를 꺼 둡니다.";
+"Switch the backlight from the Command Bar" = "명령 막대에서 백라이트 전환";
+"Turn Keyboard Light Off" = "키보드 조명 끄기";
+"Turn Keyboard Light On" = "키보드 조명 켜기";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "명령 막대에서 키보드 백라이트를 켜고 끕니다. 이전 밝기를 기억하고 다시 켤 때 그 밝기로 돌아갑니다.";
+"Turns the keyboard backlight on and off" = "키보드 백라이트를 켜고 끕니다";

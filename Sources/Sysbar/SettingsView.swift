@@ -24,6 +24,7 @@ extension SettingsPage {
         case .meetings: L("Meetings")
         case .agentUsage: L("Agent usage")
         case .textRecognition: L("Text from screen")
+        case .keyboardLight: L("Keyboard light")
         case .general: L("General")
         case .extensions: L("All Extensions")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.name ?? id
@@ -49,6 +50,7 @@ extension SettingsPage {
         case .meetings: L("Record calls and write them down on this Mac")
         case .agentUsage: L("How much of your coding tools' limits is used, by kind of limit")
         case .textRecognition: L("Reads the text in a region you draw")
+        case .keyboardLight: L("Turns the keyboard backlight on and off")
         case .general: L("Where Sysbar lives, language, startup, updates and reset")
         case .extensions: L("Every feature, what it uses, and whether it is on")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.description ?? ""
@@ -75,6 +77,7 @@ extension SettingsPage {
         case .meetings: "person.2.wave.2"
         case .agentUsage: "speedometer"
         case .textRecognition: "text.viewfinder"
+        case .keyboardLight: "light.max"
         case .general: "gearshape"
         case .extensions: "puzzlepiece.extension"
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.symbol ?? "puzzlepiece.extension"
@@ -360,6 +363,7 @@ struct SettingsView: View {
         case .meetings: MeetingsSettingsPage(preferences: preferences, store: .shared)
         case .agentUsage: AgentUsageSettingsPage(preferences: preferences) { navigation.selection = .notch }
         case .textRecognition: TextRecognitionSettingsPage(preferences: preferences)
+        case .keyboardLight: KeyboardLightSettingsPage(preferences: preferences)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .extensions: ExtensionsPage(preferences: preferences, helper: helper) { navigation.selection = $0 }
         case .addedExtension(let id): AddedExtensionPage(extensions: .shared, id: id) { navigation.selection = .extensions }

@@ -28,7 +28,7 @@ struct ExtensionsPage: View {
                 title: L("Official"),
                 footer: L("Made and signed by Sysbar, with the access a feature like these needs. Coloured icons are access to what you do, say, see or type; an orange one is a permission macOS hasn't given yet. Point at an icon to see what it is for.")
             ) {
-                ForEach(Array(FeatureID.allCases.filter { !$0.isAlwaysOn }.enumerated()), id: \.element) { index, feature in
+                ForEach(Array(FeatureID.allCases.filter { !$0.isAlwaysOn && $0.isOfferedHere }.enumerated()), id: \.element) { index, feature in
                     if index > 0 { RowDivider(inset: 50) }
                     row(feature)
                 }
@@ -131,6 +131,7 @@ extension Preferences {
         case .meetings: \.meetingsEnabled
         case .agentUsage: \.agentUsageEnabled
         case .textRecognition: \.ocrEnabled
+        case .keyboardLight: \.keyboardLightEnabled
         }
     }
 
@@ -247,6 +248,7 @@ extension FeatureID {
         case .meetings: L("Meetings")
         case .agentUsage: L("Agent usage")
         case .textRecognition: L("Text from screen")
+        case .keyboardLight: L("Keyboard light")
         case .devices: L("Devices")
         }
     }

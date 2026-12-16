@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "ショートカットを削除";
 
 "Remove from Recent" = "最近使った項目から削除";
+"Backlight" = "バックライト";
+"Keyboard light" = "キーボードライト";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "蓋が閉じているときやディスプレイがスリープ中は、macOSがバックライトを消したままにします。";
+"Switch the backlight from the Command Bar" = "コマンドバーからバックライトを切り替える";
+"Turn Keyboard Light Off" = "キーボードライトをオフにする";
+"Turn Keyboard Light On" = "キーボードライトをオンにする";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "コマンドバーからキーボードのバックライトをオン・オフします。以前の明るさを覚えていて、その明るさに戻ります。";
+"Turns the keyboard backlight on and off" = "キーボードのバックライトをオン・オフします";

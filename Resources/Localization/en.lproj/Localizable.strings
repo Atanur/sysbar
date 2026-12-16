@@ -150,6 +150,7 @@
 "Back (Escape)" = "Back (Escape)";
 "Back to automatic when Sysbar quits or the Mac sleeps." = "Back to automatic when Sysbar quits or the Mac sleeps.";
 "Background" = "Background";
+"Backlight" = "Backlight";
 "Balanced" = "Balanced";
 "Bars and values" = "Bars and values";
 "Bars only" = "Bars only";
@@ -480,6 +481,7 @@
 "Keeps what you copy. The newest are on the Clipboard tab; a shortcut opens them all." = "Keeps what you copy. The newest are on the Clipboard tab; a shortcut opens them all.";
 "Key file" = "Key file";
 "Key file must be a full path, starting with / or ~/." = "Key file must be a full path, starting with / or ~/.";
+"Keyboard light" = "Keyboard light";
 "Keyboard shortcuts" = "Keyboard shortcuts";
 "Keyword" = "Keyword";
 "Language" = "Language";
@@ -784,6 +786,7 @@
 "Remove %@?" = "Remove %@?";
 "Remove device" = "Remove device";
 "Remove from %@" = "Remove from %@";
+"Remove from Recent" = "Remove from Recent";
 "Remove from stash" = "Remove from stash";
 "Remove shortcut" = "Remove shortcut";
 "Remove…" = "Remove…";
@@ -933,6 +936,7 @@
 "Suggest a feature" = "Suggest a feature";
 "Swap currencies" = "Swap currencies";
 "Swap languages" = "Swap languages";
+"Switch the backlight from the Command Bar" = "Switch the backlight from the Command Bar";
 "Switcher" = "Switcher";
 "Switcher is off" = "Switcher is off";
 "Sysbar %@ is available" = "Sysbar %@ is available";
@@ -1058,6 +1062,8 @@
 "Trash" = "Trash";
 "Try again" = "Try again";
 "Turbo in a smaller download, nearly as accurate" = "Turbo in a smaller download, nearly as accurate";
+"Turn Keyboard Light Off" = "Turn Keyboard Light Off";
+"Turn Keyboard Light On" = "Turn Keyboard Light On";
 "Turn Off Displays" = "Turn Off Displays";
 "Turn On" = "Turn On";
 "Turn down" = "Turn down";
@@ -1073,6 +1079,8 @@
 "Turning it off also gives the fans back to macOS." = "Turning it off also gives the fans back to macOS.";
 "Turning it off also lets the Mac sleep again." = "Turning it off also lets the Mac sleep again.";
 "Turns off at %@" = "Turns off at %@";
+"Turns the keyboard backlight on and off" = "Turns the keyboard backlight on and off";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it.";
 "Two columns" = "Two columns";
 "Two columns for an even number of cards, one for an odd number" = "Two columns for an even number of cards, one for an odd number";
 "Type" = "Type";
@@ -1205,6 +1213,7 @@
 "health %@" = "health %@";
 "high" = "high";
 "macOS asks once to allow Sysbar on the local network." = "macOS asks once to allow Sysbar on the local network.";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "macOS holds the backlight off while the lid is closed or the display is asleep.";
 "macOS is lowering performance to bring the temperature down." = "macOS is lowering performance to bring the temperature down.";
 "macOS kernel counters" = "macOS kernel counters";
 "macOS needs you to allow Sysbar's helper again in System Settings → General → Login Items." = "macOS needs you to allow Sysbar's helper again in System Settings → General → Login Items.";
@@ -1229,5 +1238,3 @@
 "↓ Download · ↑ Upload" = "↓ Download · ↑ Upload";
 "↓ Read · ↑ Write" = "↓ Read · ↑ Write";
 "⇧Return starts a new line." = "⇧Return starts a new line.";
-
-"Remove from Recent" = "Remove from Recent";

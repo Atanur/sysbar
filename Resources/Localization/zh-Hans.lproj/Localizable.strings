@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "移除快捷键";
 
 "Remove from Recent" = "从最近使用中移除";
+"Backlight" = "背光";
+"Keyboard light" = "键盘灯";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "合盖或显示器休眠时，macOS 会让背光保持关闭。";
+"Switch the backlight from the Command Bar" = "从命令栏切换背光";
+"Turn Keyboard Light Off" = "关闭键盘灯";
+"Turn Keyboard Light On" = "打开键盘灯";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "从命令栏打开和关闭键盘背光。它会记住之前的亮度，并在重新打开时恢复。";
+"Turns the keyboard backlight on and off" = "打开和关闭键盘背光";

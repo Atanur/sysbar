@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "Удалить сочетание клавиш";
 
 "Remove from Recent" = "Убрать из недавних";
+"Backlight" = "Подсветка";
+"Keyboard light" = "Подсветка клавиатуры";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "macOS держит подсветку выключенной, пока крышка закрыта или дисплей спит.";
+"Switch the backlight from the Command Bar" = "Переключать подсветку из командной строки";
+"Turn Keyboard Light Off" = "Выключить подсветку клавиатуры";
+"Turn Keyboard Light On" = "Включить подсветку клавиатуры";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Включает и выключает подсветку клавиатуры из командной строки. Запоминает яркость и возвращается к ней.";
+"Turns the keyboard backlight on and off" = "Включает и выключает подсветку клавиатуры";

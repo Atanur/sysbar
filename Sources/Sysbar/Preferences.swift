@@ -91,6 +91,7 @@ final class Preferences: ObservableObject {
         static let switcherPreviews = "switcherPreviews"
         static let dictationEnabled = "dictationEnabled"
         static let ocrEnabled = "ocrEnabled"
+        static let keyboardLightEnabled = "keyboardLightEnabled"
         static let ocrShortcut = "ocrShortcut"
         static let ocrLanguages = "ocrLanguages"
         static let dictationTrigger = "dictationTrigger"
@@ -401,6 +402,10 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(switcherPreviews, forKey: Key.switcherPreviews) }
     }
 
+    /// Switching the keyboard backlight from Sysbar. Off until the user turns it on.
+    @Published var keyboardLightEnabled: Bool {
+        didSet { defaults.set(keyboardLightEnabled, forKey: Key.keyboardLightEnabled) }
+    }
     /// Reading the text in a region of the screen. Off until the user turns it on.
     @Published var ocrEnabled: Bool {
         didSet { defaults.set(ocrEnabled, forKey: Key.ocrEnabled) }
@@ -667,6 +672,7 @@ final class Preferences: ObservableObject {
         switcherHiddenApps = defaults.stringArray(forKey: Key.switcherHiddenApps) ?? []
         dictationEnabled = defaults.bool(forKey: Key.dictationEnabled)
         ocrEnabled = defaults.bool(forKey: Key.ocrEnabled)
+        keyboardLightEnabled = defaults.bool(forKey: Key.keyboardLightEnabled)
         ocrShortcut = defaults.data(forKey: Key.ocrShortcut).flatMap { try? JSONDecoder().decode(KeyShortcut.self, from: $0) }
         ocrLanguages = defaults.stringArray(forKey: Key.ocrLanguages) ?? []
         dictationTrigger = defaults.data(forKey: Key.dictationTrigger)
@@ -861,6 +867,7 @@ final class Preferences: ObservableObject {
         arrangeRestoresLayouts = false
         switcherHiddenApps = []
         ocrEnabled = false
+        keyboardLightEnabled = false
         ocrShortcut = nil
         ocrLanguages = []
         dictationEnabled = false

@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "Kurzbefehl entfernen";
 
 "Remove from Recent" = "Aus „Zuletzt“ entfernen";
+"Backlight" = "Hintergrundbeleuchtung";
+"Keyboard light" = "Tastaturbeleuchtung";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "macOS hält die Beleuchtung aus, solange der Deckel geschlossen oder das Display im Ruhezustand ist.";
+"Switch the backlight from the Command Bar" = "Beleuchtung über die Befehlsleiste schalten";
+"Turn Keyboard Light Off" = "Tastaturbeleuchtung ausschalten";
+"Turn Keyboard Light On" = "Tastaturbeleuchtung einschalten";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Schaltet die Tastaturbeleuchtung über die Befehlsleiste ein und aus. Sie merkt sich die Helligkeit und kehrt zu ihr zurück.";
+"Turns the keyboard backlight on and off" = "Schaltet die Tastaturbeleuchtung ein und aus";

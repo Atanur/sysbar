@@ -121,7 +121,7 @@ struct WelcomeView: View {
                 .frame(maxWidth: 440)
                 .padding(.top, 14)
             }
-            WelcomeCarousel(features: FeatureID.allCases)
+            WelcomeCarousel(features: FeatureID.allCases.filter(\.isOfferedHere))
                 .padding(.top, 22)
                 .padding(.horizontal, -44)
             Spacer(minLength: 0)
@@ -177,7 +177,7 @@ struct WelcomeView: View {
                     WelcomeRow(symbol: "gauge.with.dots.needle.33percent", title: L("System"), detail: FeatureID.system.summary) {
                         Text(L("Always on")).font(.callout).foregroundStyle(.secondary)
                     }
-                    ForEach(FeatureID.allCases.filter { !$0.isAlwaysOn }, id: \.self) { feature in
+                    ForEach(FeatureID.allCases.filter { !$0.isAlwaysOn && $0.isOfferedHere }, id: \.self) { feature in
                         WelcomeDivider()
                         featureRow(feature)
                     }

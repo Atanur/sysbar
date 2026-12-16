@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "إزالة الاختصار";
 
 "Remove from Recent" = "إزالة من الأخيرة";
+"Backlight" = "الإضاءة الخلفية";
+"Keyboard light" = "إضاءة لوحة المفاتيح";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "يبقي macOS الإضاءة الخلفية مطفأة عندما يكون الغطاء مغلقًا أو الشاشة في وضع السكون.";
+"Switch the backlight from the Command Bar" = "بدّل الإضاءة الخلفية من شريط الأوامر";
+"Turn Keyboard Light Off" = "إيقاف إضاءة لوحة المفاتيح";
+"Turn Keyboard Light On" = "تشغيل إضاءة لوحة المفاتيح";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "يشغّل الإضاءة الخلفية للوحة المفاتيح ويطفئها من شريط الأوامر. يتذكّر السطوع السابق ويعود إليه.";
+"Turns the keyboard backlight on and off" = "يشغّل الإضاءة الخلفية للوحة المفاتيح ويطفئها";

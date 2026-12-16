@@ -1236,3 +1236,11 @@
 "Remove shortcut" = "Remover atalho";
 
 "Remove from Recent" = "Remover dos Recentes";
+"Backlight" = "Retroiluminação";
+"Keyboard light" = "Luz do teclado";
+"macOS holds the backlight off while the lid is closed or the display is asleep." = "O macOS mantém a retroiluminação apagada com a tampa fechada ou a tela em repouso.";
+"Switch the backlight from the Command Bar" = "Alterne a retroiluminação pela barra de comandos";
+"Turn Keyboard Light Off" = "Desligar a luz do teclado";
+"Turn Keyboard Light On" = "Ligar a luz do teclado";
+"Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Liga e desliga a retroiluminação do teclado pela barra de comandos. Ela lembra o brilho que tinha e volta a ele.";
+"Turns the keyboard backlight on and off" = "Liga e desliga a retroiluminação do teclado";
