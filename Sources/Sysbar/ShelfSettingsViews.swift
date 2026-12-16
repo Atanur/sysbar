@@ -167,40 +167,6 @@ struct ModifierRecorder: View {
     }
 }
 
-/// The stash's global shortcuts, each recorded here. The clipboard history's is on its own page.
-struct ShelfShortcutsSheet: View {
-    @ObservedObject var preferences: Preferences
-    let onDone: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(L("Keyboard shortcuts")).font(.headline)
-            Text(L("Click a shortcut, then press the keys. Press Delete to clear it."))
-                .font(.callout).foregroundStyle(.secondary)
-            row(L("New Stash"), key: "new")
-            row(L("Add Clipboard to Stash"), key: "clipboard")
-            HStack {
-                Spacer()
-                Button(L("Done"), action: onDone).keyboardShortcut(.defaultAction)
-            }
-        }
-        .padding(20)
-        .frame(width: 380)
-    }
-
-    private func row(_ title: String, key: String) -> some View {
-        HStack {
-            Text(title)
-            Spacer()
-            ShortcutRecorder(shortcut: Binding(
-                get: { preferences.shelfShortcuts[key] },
-                set: { preferences.shelfShortcuts[key] = $0 }
-            ))
-            .environment(\.settingsRowTitle, title)
-        }
-    }
-}
-
 /// Apps the stash or the clipboard history leaves alone, by bundle identifier.
 struct IgnoredAppsSheet: View {
     @Binding var apps: [String]
@@ -242,8 +208,17 @@ struct IgnoredAppsSheet: View {
         .frame(width: 380)
     }
 
+    private var runningApps: [(identifier: String, name: String)] { IgnoredApps.running(excluding: apps) }
+
+    private static func location(of identifier: String) -> URL? { IgnoredApps.location(of: identifier) }
+
+    private func add() { IgnoredApps.choose(into: &apps) }
+}
+
+/// What both editors of an ignored-apps list share.
+enum IgnoredApps {
     /// The open apps not in the list yet, by name, for adding one without looking for it on disk.
-    private var runningApps: [(identifier: String, name: String)] {
+    static func running(excluding apps: [String]) -> [(identifier: String, name: String)] {
         let own = Bundle.main.bundleIdentifier
         var seen = Set(apps)
         return NSWorkspace.shared.runningApplications
@@ -255,11 +230,13 @@ struct IgnoredAppsSheet: View {
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
-    private static func location(of identifier: String) -> URL? {
+    static func location(of identifier: String) -> URL? {
         NSWorkspace.shared.urlForApplication(withBundleIdentifier: identifier)
     }
 
-    private func add() {
+    /// Asks for applications in an open panel and adds the ones not in the list yet.
+    @MainActor
+    static func choose(into apps: inout [String]) {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.application]
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
@@ -269,6 +246,40 @@ struct IgnoredAppsSheet: View {
             guard let identifier = Bundle(url: url)?.bundleIdentifier,
                   !apps.contains(identifier) else { continue }
             apps.append(identifier)
+        }
+    }
+}
+
+/// The ignored apps as a page of the settings: one row per app with Remove, and a menu to add one.
+struct IgnoredAppsList: View {
+    @Binding var apps: [String]
+
+    var body: some View {
+        SettingsGroup {
+            if apps.isEmpty {
+                SettingsRow(title: L("No applications")) { EmptyView() }
+            }
+            ForEach(Array(apps.enumerated()), id: \.element) { index, identifier in
+                if index > 0 { RowDivider() }
+                let app = IgnoredApps.location(of: identifier)
+                SettingsRow(title: app.map { FileManager.default.displayName(atPath: $0.path) } ?? identifier) {
+                    Button(L("Remove")) { apps.removeAll { $0 == identifier } }
+                }
+            }
+        }
+        SettingsGroup {
+            let running = IgnoredApps.running(excluding: apps)
+            SettingsRow(title: L("Add application…")) {
+                Menu(L("Add application…")) {
+                    ForEach(running, id: \.identifier) { app in
+                        Button(app.name) { apps.append(app.identifier) }
+                    }
+                    if !running.isEmpty { Divider() }
+                    Button(L("Choose…")) { IgnoredApps.choose(into: &apps) }
+                }
+                .labelsHidden()
+                .fixedSize()
+            }
         }
     }
 }

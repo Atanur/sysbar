@@ -1,36 +1,21 @@
 import SysbarCore
 import SwiftUI
 
-/// The temperature button of the System page, its unit, and the helper that sets fan speeds.
+/// Temperature and fans: when to warn about heat, the unit, and the helper that sets fan speeds.
+/// The fan mode and speeds are set in the Fans tab.
 struct FansPage: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var helper: HelperConnection
 
     var body: some View {
-        SettingsPageScaffold(page: .fans) {
-            SettingsGroup(footer: L("Turning it off also gives the fans back to macOS.")) {
-                // The temperature button shows on any Mac that can read its sensors, fans or not.
-                SettingsRow(title: L("Temperature and fans"),
-                    subtitle: L("A button on the System page shows the temperatures and sets the fans.")
-                ) {
-                    RowToggle(isOn: $preferences.showsFanButton)
-                }
-            }
-
-            SettingsGroup(title: L("Units")) {
-                SettingsRow(title: L("Temperature")) {
-                    Picker(L("Temperature"), selection: $preferences.temperatureUnit) {
-                        Text(L("Celsius")).tag(TemperatureUnit.celsius)
-                        Text(L("Fahrenheit")).tag(TemperatureUnit.fahrenheit)
-                    }
-                    .labelsHidden()
-                    .pickerStyle(.menu)
-                    .fixedSize()
-                }
-            }
-
+        ExtensionPageScaffold(feature: .fans, preferences: preferences, animating: AnyHashable(helper.state)) {
+            HelperNotice(helper: helper, texts: HelperNotice.Texts(
+                needsApproval: L("Allow Sysbar in System Settings → General → Login Items to control the fans."),
+                notInstalled: L("Fan control needs a small helper, set up once with your administrator approval."),
+                unavailable: L("Fan control needs a signed copy of Sysbar.")
+            ))
+        } content: {
             SettingsGroup(
-                title: L("Heat warning"),
                 footer: L("The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.")
             ) {
                 SettingsRow(title: L("Warn about heat")) {
@@ -44,98 +29,91 @@ struct FansPage: View {
                     .pickerStyle(.menu)
                     .fixedSize()
                 }
+                RowDivider()
+                SettingsRow(title: L("Temperature")) {
+                    Picker(L("Temperature"), selection: $preferences.temperatureUnit) {
+                        Text(L("Celsius")).tag(TemperatureUnit.celsius)
+                        Text(L("Fahrenheit")).tag(TemperatureUnit.fahrenheit)
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+                    .fixedSize()
+                }
             }
 
-            HelperGroup(helper: helper)
+            HelperSetupGroup(helper: helper)
         }
     }
 }
 
-/// The keep-awake button of the System page, and on a laptop the helper that keeps it awake with the
-/// lid closed.
+/// Keep awake: when it gives up on a low battery, how soon the mouse moves, and on a laptop the
+/// helper that keeps it awake with the lid closed. Starting, stopping and the mouse switch are in the tab.
 struct KeepAwakePage: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var keepAwake: KeepAwakeController
     @ObservedObject var helper: HelperConnection
+    @Environment(\.openPanelTab) private var openPanelTab
+
+    private var helperMissing: Bool { KeepAwakeController.hasLid && helper.isNeeded && helper.state != .ready }
+    private var mouseAccessMissing: Bool { keepAwake.movesMouse && !keepAwake.hasMouseAccess }
 
     var body: some View {
-        SettingsPageScaffold(page: .keepAwake) {
-            SettingsGroup(footer: L("Turning it off also lets the Mac sleep again.")) {
-                SettingsRow(title: KeepAwakeController.title,
-                    subtitle: L("A button on the System page keeps the Mac awake for as long as you choose.")
-                ) {
-                    RowToggle(isOn: $preferences.showsKeepAwakeButton)
+        ExtensionPageScaffold(
+            feature: .keepAwake, preferences: preferences,
+            animating: AnyHashable([helperMissing, mouseAccessMissing])
+        ) {
+            if helperMissing {
+                HelperNotice(helper: helper, texts: HelperNotice.Texts(
+                    needsApproval: L("Allow Sysbar's helper in System Settings → General → Login Items to keep the Mac awake."),
+                    notInstalled: L("Keeping the Mac awake needs a small helper, set up once with your administrator approval."),
+                    unavailable: L("Keeping the Mac awake needs a signed copy of Sysbar.")
+                ))
+            } else if mouseAccessMissing {
+                SettingsNotice(message: L("Moving the mouse needs Sysbar to be allowed in System Settings → Privacy & Security → Accessibility.")) {
+                    Button(L("Open System Settings")) { keepAwake.openMouseAccessSettings() }
+                }
+            }
+        } content: {
+            SettingsGroup(
+                footer: L("On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it.")
+            ) {
+                SettingsRow(title: L("End on low battery")) {
+                    Picker(L("End on low battery"), selection: $preferences.keepAwakeLowBattery) {
+                        ForEach(KeepAwakePolicy.lowBatteryChoices, id: \.self) {
+                            Text(L("At %@ or less", Format.percent(Double($0) / 100))).tag($0)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
                 }
             }
 
-            Group {
-                SettingsGroup(
-                    title: L("Battery"),
-                    footer: L("On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it.")
-                ) {
-                    SettingsRow(title: L("End on low battery")) {
-                        Picker(L("End on low battery"), selection: $preferences.keepAwakeLowBattery) {
-                            ForEach(KeepAwakePolicy.lowBatteryChoices, id: \.self) {
-                                Text(L("At %@ or less", Format.percent(Double($0) / 100))).tag($0)
-                            }
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
-                    }
+            SettingsGroup(
+                title: L("Mouse"),
+                footer: L("While you are away, the cursor moves a little, so apps see you as active.")
+            ) {
+                SettingsRow(title: L("Move the mouse when idle"), subtitle: L("Chosen in the %@ tab", PopoverSection.keepAwake.title)) {
+                    Text(keepAwake.movesMouse ? L("On") : L("Off")).foregroundStyle(.secondary)
+                    Button(L("Open tab")) { openPanelTab(.keepAwake) }
                 }
-
-                SettingsGroup(
-                    title: L("Mouse"),
-                    footer: L("While you are away, the cursor moves a little, so apps see you as active.")
-                ) {
-                    SettingsRow(title: L("Move the mouse when idle")) {
-                        Picker(L("Move the mouse when idle"), selection: mouseIdle) {
-                            Text(L("Off")).tag(Self.mouseOff)
-                            ForEach(MouseWander.idleChoices, id: \.self) { Text(L("After %@", Self.idleTitle($0))).tag($0) }
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
+                RowDivider()
+                SettingsRow(title: L("Wait before moving")) {
+                    Picker(L("Wait before moving"), selection: $preferences.keepAwakeMouseIdle) {
+                        ForEach(MouseWander.idleChoices, id: \.self) { Text(Self.idleTitle($0)).tag($0) }
                     }
-                    if keepAwake.movesMouse, !keepAwake.hasMouseAccess {
-                        RowDivider()
-                        SettingsRow(title: L("Moving the mouse needs Sysbar to be allowed in System Settings → Privacy & Security → Accessibility.")
-                        ) {
-                            Button(L("Open System Settings")) { keepAwake.openMouseAccessSettings() }
-                        }
-                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
                 }
             }
-            .disabled(!preferences.showsKeepAwakeButton)
 
-            if KeepAwakeController.hasLid { HelperGroup(helper: helper) }
+            if KeepAwakeController.hasLid { HelperSetupGroup(helper: helper) }
         }
         .onAppear { keepAwake.refreshMouseAccess() }
     }
 
-    /// The tag of Off in the mouse menu; every other entry is how long the Mac waits, in seconds.
-    private static let mouseOff: Double = 0
-
-    /// Off, or how long the Mac is idle before the mouse moves: one menu for the switch of the Keep
-    /// awake panel and the wait set here.
-    private var mouseIdle: Binding<Double> {
-        Binding(
-            get: { keepAwake.movesMouse ? preferences.keepAwakeMouseIdle : Self.mouseOff },
-            set: { seconds in
-                if seconds == Self.mouseOff {
-                    keepAwake.movesMouse = false
-                } else {
-                    preferences.keepAwakeMouseIdle = seconds
-                    keepAwake.movesMouse = true
-                }
-            }
-        )
-    }
-}
-
-extension KeepAwakePage {
-    fileprivate static func idleTitle(_ seconds: Double) -> String {
+    private static func idleTitle(_ seconds: Double) -> String {
         switch seconds {
         case 30: L("30 seconds")
         case 60: L("1 minute")
@@ -145,115 +123,105 @@ extension KeepAwakePage {
     }
 }
 
-/// The stash: named collections of files and text, and how files are dragged into them.
+/// The stash: its shortcuts, how files are dragged into it, and where it is kept. The stashes
+/// themselves are in the tab.
 struct ShelfPage: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var shelf: ShelfController
-    @State private var editingShortcuts = false
-    @State private var editingIgnored = false
+
+    private var isNotch: Bool { preferences.sysbarPlacement == .notch }
 
     var body: some View {
-        SettingsPageScaffold(page: .shelf) {
-            SettingsGroup(footer: L("Stashes are kept until you delete them, also while this is off. A file in a stash is only remembered by where it is; nothing is copied.")) {
-                SettingsRow(title: Stash.title) {
-                    RowToggle(isOn: $preferences.shelfEnabled)
+        ExtensionPageScaffold(
+            feature: .stash, preferences: preferences,
+            animating: AnyHashable([preferences.shelfShake, preferences.shelfModifierEnabled, isNotch])
+        ) {
+            SettingsGroup(
+                footer: L("The shortcut adds to this stash; files dropped on a stash always go to that one. Deleting never touches the files themselves.")
+            ) {
+                shortcutRow(L("New Stash"), key: "new")
+                RowDivider()
+                shortcutRow(L("Add Clipboard to Stash"), key: "clipboard")
+                RowDivider()
+                SettingsRow(title: L("Add Clipboard to Stash goes to")) {
+                    Picker(L("Add Clipboard to Stash goes to"), selection: defaultStash) {
+                        Text(L("Last used stash")).tag("")
+                        ForEach(shelf.stashes) { Text($0.displayName).tag($0.id.uuidString) }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
+                }
+                RowDivider()
+                SettingsRow(title: L("When a stash is deleted")) {
+                    Picker(L("When a stash is deleted"), selection: $preferences.shelfDeleteMovesItems) {
+                        Text(L("Move its items to Main")).tag(true)
+                        Text(L("Delete its items too")).tag(false)
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
                 }
             }
 
-            Group {
-                SettingsGroup(title: L("While dragging files")) {
-                    SettingsRow(title: L("Activate with shake gesture"), subtitle: L("Shake the cursor while dragging to choose a stash.")) {
-                        RowToggle(isOn: $preferences.shelfShake)
-                    }
+            SettingsGroup(title: L("While dragging files")) {
+                SettingsRow(title: L("Activate with shake gesture"), subtitle: L("Shake the cursor while dragging to choose a stash.")) {
+                    RowToggle(isOn: $preferences.shelfShake)
+                }
+                if preferences.shelfShake {
                     RowDivider()
                     SettingsRow(title: L("Sensitivity")) {
                         choice(L("Sensitivity"), $preferences.shelfSensitivity) { $0.title }
                     }
-                    .padding(.leading, Self.dependentIndent)
-                    .disabled(!preferences.shelfShake)
-                    RowDivider()
-                    SettingsRow(title: L("Activate with modifier key"), subtitle: L("Hold a modifier key while dragging.")) {
-                        RowToggle(isOn: $preferences.shelfModifierEnabled)
-                    }
+                }
+                RowDivider()
+                SettingsRow(title: L("Activate with modifier key"), subtitle: L("Hold a modifier key while dragging.")) {
+                    RowToggle(isOn: $preferences.shelfModifierEnabled)
+                }
+                if preferences.shelfModifierEnabled {
                     RowDivider()
                     SettingsRow(title: L("Modifier key")) {
                         choice(L("Modifier key"), $preferences.shelfModifier) { $0.title }
                     }
-                    .padding(.leading, Self.dependentIndent)
-                    .disabled(!preferences.shelfModifierEnabled)
+                }
+                if isNotch {
                     RowDivider()
-                    SettingsRow(title: L("Drop to notch"),
-                        subtitle: preferences.sysbarPlacement == .notch
-                            ? L("Drag files to the notch, then drop them on a stash.")
-                            : L("Needs Sysbar at the top of the screen.")
-                    ) {
+                    SettingsRow(title: L("Drop to notch"), subtitle: L("Drag files to the notch, then drop them on a stash.")) {
                         RowToggle(isOn: $preferences.shelfNotchEnabled)
                     }
-                    .disabled(preferences.sysbarPlacement != .notch)
-                    RowDivider()
-                    SettingsRow(title: L("Ignored applications"),
-                        subtitle: L("Dragging files from these apps does not bring up a stash.")
-                    ) {
-                        Button(L("Edit…")) { editingIgnored = true }
-                    }
                 }
-
-                SettingsGroup(
-                    title: L("Stashes"),
-                    footer: L("The shortcut adds to this stash; files dropped on a stash always go to that one. Deleting never touches the files themselves.")
+                RowDivider()
+                SubpageRow(
+                    title: L("Ignored applications"),
+                    value: preferences.shelfIgnoredApps.isEmpty ? L("None") : "\(preferences.shelfIgnoredApps.count)",
+                    description: L("Dragging files from these apps does not bring up a stash.")
                 ) {
-                    SettingsRow(title: L("Keyboard shortcuts")) {
-                        Button(L("Edit…")) { editingShortcuts = true }
-                    }
-                    RowDivider()
-                    SettingsRow(title: L("Add Clipboard to Stash goes to")) {
-                        Picker(L("Add Clipboard to Stash goes to"), selection: defaultStash) {
-                            Text(L("Last used stash")).tag("")
-                            ForEach(shelf.stashes) { Text($0.displayName).tag($0.id.uuidString) }
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
-                    }
-                    RowDivider()
-                    SettingsRow(title: L("When a stash is deleted")) {
-                        Picker(L("When a stash is deleted"), selection: $preferences.shelfDeleteMovesItems) {
-                            Text(L("Move its items to Main")).tag(true)
-                            Text(L("Delete its items too")).tag(false)
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
-                    }
-                }
-
-                SettingsGroup(
-                    title: L("Storage"),
-                    footer: L("Moving the folder moves the stashes with it. It is kept in a folder only your account can read.")
-                ) {
-                    StorageLocationRow(
-                        noun: L("the stashes"), directory: shelf.directory,
-                        isDefault: preferences.shelfLocation.isEmpty,
-                        isAvailable: FileManager.default.fileExists(atPath: shelf.directory.deletingLastPathComponent().path),
-                        onChoose: chooseFolder, onReset: { change(to: StorageLocation.defaultParent) }
-                    )
+                    IgnoredAppsList(apps: $preferences.shelfIgnoredApps)
                 }
             }
-            .disabled(!preferences.shelfEnabled)
-        }
-        .sheet(isPresented: $editingShortcuts) {
-            ShelfShortcutsSheet(preferences: preferences) { editingShortcuts = false }
-        }
-        .sheet(isPresented: $editingIgnored) {
-            IgnoredAppsSheet(
-                apps: $preferences.shelfIgnoredApps,
-                message: L("Dragging files from these apps does not bring up a stash.")
-            ) { editingIgnored = false }
+
+            SettingsGroup(
+                title: L("Storage"),
+                footer: L("Moving the folder moves the stashes with it. It is kept in a folder only your account can read.")
+            ) {
+                StorageLocationRow(
+                    noun: L("the stashes"), directory: shelf.directory,
+                    isDefault: preferences.shelfLocation.isEmpty,
+                    isAvailable: FileManager.default.fileExists(atPath: shelf.directory.deletingLastPathComponent().path),
+                    onChoose: chooseFolder, onReset: { change(to: StorageLocation.defaultParent) }
+                )
+            }
         }
     }
 
-    /// Lines up the title of a row that depends on the switch above it with that switch's title.
-    private static let dependentIndent: CGFloat = 34
+    private func shortcutRow(_ title: String, key: String) -> some View {
+        SettingsRow(title: title) {
+            ShortcutRecorder(shortcut: Binding(
+                get: { preferences.shelfShortcuts[key] },
+                set: { preferences.shelfShortcuts[key] = $0 }
+            ))
+        }
+    }
 
     /// The stash id the shortcut uses, or empty for the last used; a stash that is gone shows as the last used.
     private var defaultStash: Binding<String> {
@@ -292,44 +260,52 @@ struct ShelfPage: View {
     }
 }
 
-/// Setting up, approving or removing Sysbar's helper, on the pages of the tools that use it.
-struct HelperGroup: View {
+/// The notice of a page whose tool needs Sysbar's helper: shown only while it is not set up, with
+/// the button that sets it up.
+struct HelperNotice: View {
+    struct Texts {
+        let needsApproval: String
+        let notInstalled: String
+        let unavailable: String
+    }
+
     @ObservedObject var helper: HelperConnection
+    let texts: Texts
 
     var body: some View {
         if helper.isNeeded {
-            SettingsGroup(title: L("Helper"), footer: helper.setupError ?? footer) {
-                SettingsRow(title: L("Sysbar's helper"), subtitle: status) {
-                    action
+            switch helper.state {
+            case .ready: EmptyView()
+            case .needsApproval:
+                SettingsNotice(message: helper.setupError ?? texts.needsApproval) {
+                    Button(L("Open System Settings")) { helper.openApprovalSettings() }
+                }
+            case .notInstalled:
+                SettingsNotice(message: helper.setupError ?? texts.notInstalled) {
+                    Button(L("Set up…")) { helper.install() }
+                }
+            case .unavailable:
+                SettingsNotice(message: texts.unavailable) { EmptyView() }
+            }
+        }
+    }
+}
+
+/// Once Sysbar's helper is set up: setting it up again if it stopped answering, or removing it.
+struct HelperSetupGroup: View {
+    @ObservedObject var helper: HelperConnection
+
+    var body: some View {
+        if helper.isNeeded, helper.state == .ready {
+            SettingsGroup(
+                title: L("Setup"),
+                footer: helper.setupError ?? L("The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes.")
+            ) {
+                SettingsRow(title: L("Sysbar's helper"), subtitle: L("Set up; used from the System page")) {
+                    if helper.isUnresponsive { Button(L("Set up again")) { Task { await helper.reinstall() } } }
+                    Button(L("Remove")) { Task { await helper.uninstall() } }
                 }
             }
-        }
-    }
-
-    private var status: String {
-        switch helper.state {
-        case .ready: L("Set up; used from the System page")
-        case .needsApproval: L("Waiting for approval in System Settings")
-        case .notInstalled: L("Not set up")
-        case .unavailable: L("Needs a signed copy of Sysbar")
-        }
-    }
-
-    private var footer: String {
-        L("The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes.")
-    }
-
-    @ViewBuilder
-    private var action: some View {
-        switch helper.state {
-        case .ready:
-            HStack {
-                if helper.isUnresponsive { Button(L("Set up again")) { Task { await helper.reinstall() } } }
-                Button(L("Remove")) { Task { await helper.uninstall() } }
-            }
-        case .needsApproval: Button(L("Open System Settings")) { helper.openApprovalSettings() }
-        case .notInstalled: Button(L("Set up…")) { helper.install() }
-        case .unavailable: EmptyView()
         }
     }
 }
