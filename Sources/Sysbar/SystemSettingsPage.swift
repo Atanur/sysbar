@@ -9,7 +9,15 @@ struct SystemSettingsPage: View {
 
     var body: some View {
         ExtensionPageScaffold(feature: .system, preferences: preferences, animating: AnyHashable(preferences.showsApps)) {
-            ReadoutGroups(preferences: preferences)
+            SettingsGroup {
+                SubpageRow(
+                    title: L("Readouts"),
+                    value: L("%@ of %@", "\(preferences.menuBarMetrics.count)", "\(MenuBarMetric.allCases.count)"),
+                    description: L("What the menu bar or the notch shows, in this order.")
+                ) {
+                    ReadoutGroups(preferences: preferences)
+                }
+            }
             PanelGroups(preferences: preferences)
             SettingsGroup(
                 title: L("Speed"),

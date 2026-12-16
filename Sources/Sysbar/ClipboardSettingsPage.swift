@@ -61,7 +61,7 @@ struct ClipboardSettingsPage: View {
                     title: L("Ignored applications"), value: ignoredSummary,
                     description: L("What you copy in these apps is not kept in the clipboard history.")
                 ) {
-                    ClipboardIgnoredAppsList(apps: $preferences.clipboardIgnoredApps)
+                    IgnoredAppsList(apps: $preferences.clipboardIgnoredApps)
                 }
             }
 
@@ -139,60 +139,6 @@ struct ClipboardSettingsPage: View {
         Task {
             if let failure = await clipboard.relocate(toParent: parent, how: how) { StorageDialogs.showFailure(failure) }
             diskSize = await clipboard.diskSize()
-        }
-    }
-}
-
-/// The apps whose copies are not kept, with a way to add and remove them.
-private struct ClipboardIgnoredAppsList: View {
-    @Binding var apps: [String]
-
-    var body: some View {
-        SettingsGroup {
-            ForEach(Array(apps.enumerated()), id: \.element) { index, identifier in
-                if index > 0 { RowDivider(inset: 12) }
-                let location = NSWorkspace.shared.urlForApplication(withBundleIdentifier: identifier)
-                SettingsRow(title: location.map { FileManager.default.displayName(atPath: $0.path) } ?? identifier) {
-                    Button(L("Remove")) { apps.removeAll { $0 == identifier } }
-                }
-            }
-            if !apps.isEmpty { RowDivider(inset: 12) }
-            SettingsRow(title: L("Add application…")) {
-                Menu(L("Add application…")) {
-                    ForEach(runningApps, id: \.identifier) { app in
-                        Button(app.name) { apps.append(app.identifier) }
-                    }
-                    if !runningApps.isEmpty { Divider() }
-                    Button(L("Choose…"), action: chooseApplications)
-                }
-                .labelsHidden()
-                .fixedSize()
-            }
-        }
-    }
-
-    /// The open apps not in the list yet, by name.
-    private var runningApps: [(identifier: String, name: String)] {
-        let own = Bundle.main.bundleIdentifier
-        var seen = Set(apps)
-        return NSWorkspace.shared.runningApplications
-            .filter { $0.activationPolicy == .regular }
-            .compactMap { app -> (identifier: String, name: String)? in
-                guard let identifier = app.bundleIdentifier, identifier != own, seen.insert(identifier).inserted else { return nil }
-                return (identifier, app.localizedName ?? identifier)
-            }
-            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-    }
-
-    private func chooseApplications() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.application]
-        panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.allowsMultipleSelection = true
-        guard panel.runModal() == .OK else { return }
-        for url in panel.urls {
-            guard let identifier = Bundle(url: url)?.bundleIdentifier, !apps.contains(identifier) else { continue }
-            apps.append(identifier)
         }
     }
 }

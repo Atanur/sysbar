@@ -40,11 +40,11 @@ extension SettingsPage {
         case .devices: L("This Mac and the machines Sysbar watches over SSH")
         case .system: L("What the readouts show and how they look, in the menu bar, beside the notch and in the panel")
         case .notch: SysbarPlace.current.subtitle
-        case .fans: L("Temperature readings and fan control, in their own tab")
-        case .keepAwake: L("Keeps the Mac from sleeping, in its own tab")
+        case .fans: L("Temperature readings and fan control")
+        case .keepAwake: L("Keeps the Mac from sleeping")
         case .shelf: L("Keeps files and copies close at hand")
         case .clipboard: L("Keeps what you copy, on this Mac only")
-        case .timer: L("Focus rounds, countdowns and a stopwatch, in their own tab")
+        case .timer: L("Focus rounds, countdowns and a stopwatch")
         case .switcher: L("Every open window under the notch, with a shortcut")
         case .commandBar: L("Apps, files, tools and Sysbar's actions, from one shortcut")
         case .arrange: L("Moves and sizes the front window with shortcuts")
@@ -52,7 +52,7 @@ extension SettingsPage {
         case .meetings: L("Record calls and write them down on this Mac")
         case .agentUsage: L("How much of your coding tools' limits is used, by kind of limit")
         case .textRecognition: L("Reads the text in a region you draw")
-        case .keyboardLight: L("Turns the keyboard backlight on and off")
+        case .keyboardLight: L("Makes the keyboard backlight react to what you do")
         case .general: L("Language, startup, updates and reset")
         case .extensions: L("Every feature, and whether it is on")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.description ?? ""
@@ -103,8 +103,10 @@ enum SysbarPlace {
 
     static var hasNotch: Bool { NSScreen.screens.contains { $0.safeAreaInsets.top > 0 } }
 
-    /// Set by the settings window from the preferences, so page titles follow the choice at once.
-    static var current = SysbarPlace.notch
+    /// Where Sysbar lives now, read from the saved choice wherever a title needs it.
+    static var current: SysbarPlace {
+        of(SysbarPlacement(rawValue: UserDefaults.standard.string(forKey: Preferences.placementKey) ?? "") ?? .menuBar)
+    }
 
     static func of(_ placement: SysbarPlacement) -> SysbarPlace {
         switch placement {
@@ -175,7 +177,6 @@ struct SettingsView: View {
         self.clipboard = clipboard
         self.navigation = navigation
         _permissions = StateObject(wrappedValue: PermissionWatch(preferences: preferences, helper: helper))
-        SysbarPlace.current = SysbarPlace.of(preferences.sysbarPlacement)
     }
 
     private var deviceIDs: [UUID] { preferences.devices.map(\.id) }
@@ -222,7 +223,6 @@ struct SettingsView: View {
         .environment(\.openPanelTab) { navigation.openTab($0) }
         .environmentObject(permissions)
         .onAppear { permissions.start() }
-        .onChange(of: preferences.sysbarPlacement) { _, placement in SysbarPlace.current = SysbarPlace.of(placement) }
         .onDisappear { permissions.stop() }
         // A removed device's page gives way to the Devices list.
         .onChange(of: deviceIDs) { _, ids in navigation.selection = navigation.selection.resolved(deviceIDs: ids) }
@@ -311,7 +311,7 @@ struct SettingsView: View {
         case .keyboardLight: KeyboardLightSettingsPage(preferences: preferences)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .extensions: ExtensionsPage(preferences: preferences, helper: helper)
-        case .addedExtension(let id): AddedExtensionPage(extensions: .shared, id: id) { navigation.selection = .extensions }
+        case .addedExtension(let id): AddedExtensionPage(extensions: .shared, preferences: preferences, id: id) { navigation.selection = .extensions }
         case .about: AboutPage(updater: updater, preferences: preferences)
         }
     }

@@ -3,7 +3,7 @@ import SysbarCore
 
 /// Agent usage: whether it is on, how often the limits are read, which tools are shown, whether the
 /// numbers say used or left, and OpenCode's Go limits. Where and when the icons show on the island is
-/// set in Settings › Notch, as for every other extension.
+/// set on the page of the place Sysbar lives in, as for every other extension.
 struct AgentUsageSettingsPage: View {
     @ObservedObject var preferences: Preferences
     /// The tools found on this Mac, as of when the page was opened.
@@ -34,7 +34,7 @@ struct AgentUsageSettingsPage: View {
 
             SettingsGroup(
                 title: L("Tools"),
-                footer: L("Only tools found on this Mac are listed. Gemini is Google's Antigravity CLI. Codex is read from its session files and has not been checked on a real install yet.")
+                footer: L("Only tools found on this Mac are listed.")
             ) {
                 if found.isEmpty {
                     SettingsRow(title: L("No coding tools found on this Mac yet.")) { EmptyView() }
@@ -56,7 +56,7 @@ struct AgentUsageSettingsPage: View {
 
             SettingsGroup(
                 title: L("On the island"),
-                footer: L("Which tools get an icon is chosen here. Where and when the icons show is set in Settings › Notch.")
+                footer: L("Which tools get an icon is chosen here. Where the icons sit is set on the Notch page.")
             ) {
                 if !iconAgents.isEmpty {
                     SettingsRow(title: L("Icons for")) {

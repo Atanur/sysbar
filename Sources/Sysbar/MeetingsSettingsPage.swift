@@ -33,6 +33,16 @@ struct MeetingsSettingsPage: View {
                     }
                 }
                 RowDivider()
+                SettingsRow(title: L("Others on the call"),
+                    subtitle: L("Their voices need System Audio Recording. macOS asks the first time.")
+                ) {
+                    Button(L("Open System Settings")) {
+                        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AudioCapture") {
+                            NSWorkspace.shared.open(url)
+                        }
+                    }
+                }
+                RowDivider()
                 callsRow
             }
         } whenOff: {

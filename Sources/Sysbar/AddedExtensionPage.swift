@@ -5,10 +5,12 @@ import SysbarCore
 /// Sysbar, where it comes from, and its log, reload and remove.
 struct AddedExtensionPage: View {
     @ObservedObject var extensions: ExtensionManager
+    @ObservedObject var preferences: Preferences
     let id: String
     /// After it is removed, the page goes back to the list of them all.
     let onRemoved: () -> Void
     @State private var showsLog = false
+    @Environment(\.openSettingsPage) private var openPage
 
     private var entry: ExtensionManager.Entry? { extensions.entries.first { $0.id == id } }
 
@@ -73,7 +75,11 @@ struct AddedExtensionPage: View {
             SettingsRow(
                 title: L("Command Bar"),
                 subtitle: commands.isEmpty ? L("No commands") : commands.map(\.title).joined(separator: ", ")
-            ) { EmptyView() }
+            ) {
+                if !commands.isEmpty, !preferences.commandBarEnabled {
+                    Button(L("Turn on the Command Bar")) { openPage(.commandBar) }
+                }
+            }
             RowDivider()
             SettingsRow(
                 title: L("Beside the notch"),

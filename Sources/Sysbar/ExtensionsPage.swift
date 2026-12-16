@@ -13,6 +13,10 @@ struct ExtensionsPage: View {
     @EnvironmentObject private var permissions: PermissionWatch
     @Environment(\.openSettingsPage) private var openPage
     @State private var search = ""
+    /// The added extension whose log is open.
+    @State private var logsFor: String?
+
+    private struct LogTarget: Identifiable { let id: String }
 
     /// One row of the list: one of Sysbar's features, or an added extension.
     private enum Item: Identifiable {
@@ -54,6 +58,9 @@ struct ExtensionsPage: View {
                     row(item)
                 }
             }
+        }
+        .sheet(item: Binding(get: { logsFor.map(LogTarget.init) }, set: { logsFor = $0?.id })) { target in
+            ExtensionLogView(extensions: extensions, id: target.id)
         }
     }
 
@@ -111,30 +118,51 @@ struct ExtensionsPage: View {
         }
     }
 
+    /// A row: its name opens its page; the switch beside it turns it on or off. An added extension
+    /// Sysbar could not read has no page, so its row keeps the menu to read its log, reload or remove it.
     private func row(_ item: Item) -> some View {
         let page = page(item)
         return HStack(spacing: 10) {
-            IconTile(symbol: symbol(item), size: 24)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(name(item))
-                Text(summary(item)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            Button {
+                if let page { openPage(page) }
+            } label: {
+                HStack(spacing: 10) {
+                    IconTile(symbol: symbol(item), size: 24)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(name(item))
+                        Text(summary(item)).font(.caption).foregroundStyle(isBroken(item) ? Color.orange : .secondary)
+                            .lineLimit(isBroken(item) ? 3 : 1)
+                    }
+                    Spacer(minLength: 12)
+                }
+                .contentShape(Rectangle())
             }
-            Spacer(minLength: 12)
+            .buttonStyle(.plain)
+            .disabled(page == nil)
+            .accessibilityHint(page == nil ? "" : L("Opens its page"))
             if needsAttention(item) { NeedsPermissionMark() }
             control(item)
-            Image(systemName: "chevron.right")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .opacity(page == nil ? 0 : 1)
+            if page != nil {
+                Button { if let page { openPage(page) } } label: {
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .frame(width: 16, height: 24)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
                 .accessibilityHidden(true)
+            }
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .frame(minHeight: 44)
-        .contentShape(Rectangle())
-        .onTapGesture { if let page { openPage(page) } }
         .accessibilityElement(children: .contain)
-        .accessibilityAction(named: L("Open")) { if let page { openPage(page) } }
+    }
+
+    private func isBroken(_ item: Item) -> Bool {
+        if case .added(let entry) = item { return entry.manifest == nil }
+        return false
     }
 
     @ViewBuilder
@@ -151,6 +179,20 @@ struct ExtensionsPage: View {
             if entry.manifest != nil, entry.problem == nil {
                 RowToggle(isOn: Binding(get: { extensions.isOn(entry) }, set: { extensions.setOn($0, for: entry) }))
                     .environment(\.settingsRowTitle, entry.manifest?.name ?? "")
+            } else if entry.manifest == nil {
+                Menu {
+                    Button(L("Show Log")) { logsFor = entry.id }
+                    Button(L("Reload")) { extensions.reload(entry) }
+                    Button(L("Show in Finder")) { extensions.reveal(entry) }
+                    Divider()
+                    Button(L("Remove…")) { extensions.remove(entry) }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .accessibilityLabel(L("More"))
             }
         }
     }
@@ -278,7 +320,7 @@ extension FeatureID {
     var title: String {
         switch self {
         case .system: L("System")
-        case .fans: L("Fans")
+        case .fans: L("Temperature and fans")
         case .keepAwake: L("Keep awake")
         case .stash: Stash.title
         case .clipboard: L("Clipboard")

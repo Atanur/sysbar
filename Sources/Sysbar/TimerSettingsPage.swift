@@ -27,7 +27,7 @@ struct TimerSettingsPage: View {
 
     @ViewBuilder
     private var content: some View {
-        SettingsGroup(footer: L("Off: each break and each round starts with a click.")) {
+        SettingsGroup {
             SettingsRow(title: L("Focus")) { minutes(L("Focus"), \.focus, FocusPlan.focusMinutes) }
             RowDivider(inset: 12)
             SettingsRow(title: L("Short break")) { minutes(L("Short break"), \.shortBreak, FocusPlan.shortBreakMinutes) }
@@ -38,14 +38,14 @@ struct TimerSettingsPage: View {
                 menu(L("Long break after"), plan(\.rounds), FocusPlan.roundChoices) { L("%@ rounds", "\($0)") }
             }
             RowDivider(inset: 12)
-            SettingsRow(title: L("Start the next part by itself")) {
+            SettingsRow(title: L("Start the next part by itself"), subtitle: L("Off: each break and each round starts with a click.")) {
                 RowToggle(isOn: $preferences.timerAutoAdvance)
             }
         }
 
         SettingsGroup(
             title: L("When you step away"),
-            footer: L("Focus and the stopwatch stop where they were when you left; breaks and countdowns go on. The cursor that keep awake moves does not count as you.")
+            footer: L("Focus and the stopwatch stop where they were when you left; breaks and countdowns go on. The cursor moved by Keep awake does not count as you.")
         ) {
             SettingsRow(title: L("Pause when away")) {
                 RowToggle(isOn: $preferences.timerPausesWhenAway)

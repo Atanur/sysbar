@@ -39,6 +39,11 @@ struct NotchSettingsPage: View {
                 notchGroups
             } else {
                 ReadoutStyleGroup(preferences: preferences)
+                SettingsGroup(title: L("Popups"), footer: L("The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen.")) {
+                    SettingsRow(title: L("Background")) {
+                        segmented(L("Background"), $preferences.notchBackground) { $0.title }
+                    }
+                }
             }
         }
     }

@@ -6,7 +6,6 @@ import SysbarCore
 /// A missing permission shows as one notice at the top.
 struct SwitcherSettingsPage: View {
     @ObservedObject var preferences: Preferences
-    @State private var editingHidden = false
     @State private var canCapture = WindowPreviews.isAllowed
     @State private var isTrusted = AccessibilityAccess.isGranted
 
@@ -36,18 +35,15 @@ struct SwitcherSettingsPage: View {
                     RowToggle(isOn: $preferences.switcherPreviews)
                 }
                 RowDivider()
-                SettingsRow(title: L("Hidden apps"),
-                    subtitle: preferences.switcherHiddenApps.isEmpty ? nil : hiddenSummary
+                SubpageRow(
+                    title: L("Hidden apps"),
+                    subtitle: preferences.switcherHiddenApps.isEmpty ? nil : hiddenSummary,
+                    value: preferences.switcherHiddenApps.isEmpty ? L("None") : "\(preferences.switcherHiddenApps.count)",
+                    description: L("These apps and their windows are left out of the Switcher.")
                 ) {
-                    Button(L("Edit…")) { editingHidden = true }
+                    IgnoredAppsList(apps: $preferences.switcherHiddenApps)
                 }
             }
-        }
-        .sheet(isPresented: $editingHidden) {
-            IgnoredAppsSheet(
-                apps: $preferences.switcherHiddenApps,
-                message: L("These apps and their windows are left out of the Switcher.")
-            ) { editingHidden = false }
         }
         .task {
             while !Task.isCancelled {
@@ -99,35 +95,6 @@ enum AccessibilityAccess {
         if !AXIsProcessTrustedWithOptions(options),
            let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)
-        }
-    }
-}
-
-/// A group with a button to allow Accessibility, for pages that still ask in a group. Checked again
-/// every second while the page is open.
-struct AccessibilityPermissionGroup: View {
-    var title: String? = L("Permission")
-    let footer: String
-    @State private var isTrusted = AccessibilityAccess.isGranted
-
-    var body: some View {
-        SettingsGroup(title: title, footer: footer) {
-            SettingsRow(title: L("Accessibility"),
-                subtitle: L("Lets Sysbar see other apps' windows and move them.")
-            ) {
-                if isTrusted {
-                    Label(L("Allowed"), systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.secondary)
-                } else {
-                    Button(L("Allow…"), action: AccessibilityAccess.ask)
-                }
-            }
-        }
-        .task {
-            while !Task.isCancelled {
-                isTrusted = AccessibilityAccess.isGranted
-                try? await Task.sleep(for: .seconds(1))
-            }
         }
     }
 }

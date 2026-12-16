@@ -41,7 +41,7 @@ struct DictationSettingsPage: View {
 
     private var mainGroup: some View {
         SettingsGroup(
-            footer: L("Hold, to record while the keys are down. Press, to start with one press and stop with the next. Escape throws a recording away.")
+            footer: L("Hold records while the keys are down; Press starts and stops with a press. Escape throws a recording away.")
         ) {
             SettingsRow(title: L("Start dictating")) {
                 DictationTriggerRecorder(trigger: $preferences.dictationTrigger)

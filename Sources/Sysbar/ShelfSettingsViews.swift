@@ -167,55 +167,7 @@ struct ModifierRecorder: View {
     }
 }
 
-/// Apps the stash or the clipboard history leaves alone, by bundle identifier.
-struct IgnoredAppsSheet: View {
-    @Binding var apps: [String]
-    let message: String
-    let onDone: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(L("Ignored applications")).font(.headline)
-            Text(message)
-                .font(.callout).foregroundStyle(.secondary)
-            List {
-                ForEach(apps, id: \.self) { identifier in
-                    HStack {
-                        let app = Self.location(of: identifier)
-                        Image(nsImage: app.map { NSWorkspace.shared.icon(forFile: $0.path) } ?? NSImage())
-                            .resizable().frame(width: 20, height: 20)
-                        Text(app.map { FileManager.default.displayName(atPath: $0.path) } ?? identifier)
-                        Spacer()
-                        Button(L("Remove")) { apps.removeAll { $0 == identifier } }
-                    }
-                }
-            }
-            .frame(height: 160)
-            HStack {
-                Menu(L("Add application…")) {
-                    ForEach(runningApps, id: \.identifier) { app in
-                        Button(app.name) { apps.append(app.identifier) }
-                    }
-                    if !runningApps.isEmpty { Divider() }
-                    Button(L("Choose…"), action: add)
-                }
-                .fixedSize()
-                Spacer()
-                Button(L("Done"), action: onDone).keyboardShortcut(.defaultAction)
-            }
-        }
-        .padding(20)
-        .frame(width: 380)
-    }
-
-    private var runningApps: [(identifier: String, name: String)] { IgnoredApps.running(excluding: apps) }
-
-    private static func location(of identifier: String) -> URL? { IgnoredApps.location(of: identifier) }
-
-    private func add() { IgnoredApps.choose(into: &apps) }
-}
-
-/// What both editors of an ignored-apps list share.
+/// What the ignored-apps lists share: the apps that can be added, and their names.
 enum IgnoredApps {
     /// The open apps not in the list yet, by name, for adding one without looking for it on disk.
     static func running(excluding apps: [String]) -> [(identifier: String, name: String)] {

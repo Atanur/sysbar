@@ -301,7 +301,7 @@ struct HelperSetupGroup: View {
                 title: L("Setup"),
                 footer: helper.setupError ?? L("The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes.")
             ) {
-                SettingsRow(title: L("Sysbar's helper"), subtitle: L("Set up; used from the System page")) {
+                SettingsRow(title: L("Sysbar's helper"), subtitle: L("Set up; used by the fans and Keep awake")) {
                     if helper.isUnresponsive { Button(L("Set up again")) { Task { await helper.reinstall() } } }
                     Button(L("Remove")) { Task { await helper.uninstall() } }
                 }
