@@ -30,16 +30,22 @@ final class KeyboardLightController: ObservableObject {
     }
 
     /// Runs the mode the settings name, or ends it.
-    func configureMode(_ mode: KeyboardLightMode, idleSeconds: Int, restingPercent: Int, typingPercent: Int) {
-        driver.configure(mode: mode, idleSeconds: idleSeconds, restingPercent: restingPercent, typingPercent: typingPercent)
+    func configureMode(_ mode: KeyboardLightMode, settings: KeyboardLightModeSettings) {
+        driver.configure(mode: mode, settings: settings)
         refresh()
     }
 
-    /// Ends the mode and puts the light back, as the extension is turned off or Sysbar quits.
+    /// Ends the mode and every signal and puts the light back, as the extension is turned off or Sysbar quits.
     func stopMode() {
         driver.stop()
         refresh()
     }
+
+    /// Blinks the light for something that just happened, such as a timer ending.
+    func flash(count: Int) { driver.flash(count: count) }
+
+    /// Shows, or stops showing, something that lasts: the Mac running hot, or a recording.
+    func setSignal(_ signal: KeyboardLightSignal, active: Bool) { driver.setSignal(signal, active: active) }
 
     /// Reads the light again, for a change made with the brightness keys or the lid.
     func refresh() {

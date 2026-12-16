@@ -8,6 +8,43 @@ public enum KeyboardLightMode: String, CaseIterable, Sendable {
     case offWhenIdle
     /// Rests dim, brightens while typing, fades back when typing stops.
     case typingGlow
+    /// Slowly rises and falls.
+    case breathing
+    /// The faster the typing, the brighter.
+    case typingSpeed
+
+    /// The mode decides the brightness all the time, so there is nothing to set by hand while it runs.
+    public var setsBrightnessItself: Bool { self == .typingGlow || self == .breathing || self == .typingSpeed }
+}
+
+/// The numbers the modes take from the settings.
+public struct KeyboardLightModeSettings: Equatable, Sendable {
+    public var idleSeconds: Int
+    public var restingPercent: Int
+    public var typingPercent: Int
+    public var breathLowPercent: Int
+    public var breathHighPercent: Int
+    public var breathSeconds: Int
+
+    public init(idleSeconds: Int, restingPercent: Int, typingPercent: Int, breathLowPercent: Int, breathHighPercent: Int, breathSeconds: Int) {
+        self.idleSeconds = idleSeconds
+        self.restingPercent = restingPercent
+        self.typingPercent = typingPercent
+        self.breathLowPercent = breathLowPercent
+        self.breathHighPercent = breathHighPercent
+        self.breathSeconds = breathSeconds
+    }
+}
+
+/// What the keyboard is doing at one moment: whether a key is down, and how many went down since last asked.
+public struct KeyActivity: Equatable, Sendable {
+    public var anyKeyDown: Bool
+    public var presses: Int
+
+    public init(anyKeyDown: Bool, presses: Int) {
+        self.anyKeyDown = anyKeyDown
+        self.presses = presses
+    }
 }
 
 /// The numbers the modes use, each kept in its range.
@@ -19,6 +56,10 @@ public enum KeyboardLightSettings {
     public static let defaultResting = 10
     public static let typingRange = 20...100
     public static let defaultTyping = 80
+    public static let breathSecondsChoices = [2, 4, 6]
+    public static let defaultBreathSeconds = 4
+    public static let defaultBreathLow = 5
+    public static let defaultBreathHigh = 80
 
     public static func idleSeconds(_ value: Int) -> Int { min(max(value, idleSecondsRange.lowerBound), idleSecondsRange.upperBound) }
 
@@ -91,4 +132,84 @@ public enum TypingKeys {
     public static let all: Range<UInt16> = 0..<128
     /// Command, Shift, Caps Lock, Option, Control and fn, either side: held alone they are not typing.
     public static func isModifier(_ keyCode: UInt16) -> Bool { (54...63).contains(keyCode) }
+}
+
+/// The light rising and falling: it is told its high level, then its low one, and takes half the
+/// period to reach each, so the keyboard does the fading.
+public struct Breathing: Equatable, Sendable {
+    public var low: Float
+    public var high: Float
+    public var periodSeconds: Double
+
+    public init(lowPercent: Int, highPercent: Int, seconds: Int) {
+        let range = KeyboardLightSettings.glowRange(resting: lowPercent, typing: highPercent)
+        low = Float(range.resting) / 100
+        high = Float(range.typing) / 100
+        periodSeconds = Double(min(max(seconds, 1), 30))
+    }
+
+    /// Which half of which breath `now` is in.
+    public func step(at now: Double) -> Int { Int((now / (periodSeconds / 2)).rounded(.down)) }
+    public func level(step: Int) -> Float { step % 2 == 0 ? high : low }
+    public var fadeMilliseconds: Int { Int(periodSeconds / 2 * 1000) }
+}
+
+/// How fast the typing is, in keys a second, smoothed so one key is a nudge and a pause lets it fall.
+public struct TypingSpeedMeter: Sendable {
+    /// How quickly the speed forgets: after this long without a key it is down to about a third.
+    public static let memorySeconds = 0.6
+    private var energy = 0.0
+    private var last: Double?
+
+    public init() {}
+
+    public mutating func keysPerSecond(presses: Int, now: Double) -> Double {
+        if let last { energy *= exp(-max(now - last, 0) / Self.memorySeconds) }
+        last = now
+        energy += Double(presses)
+        return energy / Self.memorySeconds
+    }
+}
+
+/// The light's level for a typing speed: resting when still, the typing level at full speed.
+public struct TypingSpeed: Equatable, Sendable {
+    /// About 85 words a minute: typing this fast, or faster, is full brightness.
+    public static let fullKeysPerSecond = 7.0
+    /// Levels move in steps this size, and no more often than this, so the keyboard is not flooded.
+    public static let step: Float = 0.05
+    public static let minimumSecondsBetweenLevels = 0.08
+    public static let fadeMilliseconds = 150
+
+    public var resting: Float
+    public var typing: Float
+
+    public init(restingPercent: Int, typingPercent: Int) {
+        let range = KeyboardLightSettings.glowRange(resting: restingPercent, typing: typingPercent)
+        resting = Float(range.resting) / 100
+        typing = Float(range.typing) / 100
+    }
+
+    public func level(keysPerSecond: Double) -> Float {
+        let share = Float(min(max(keysPerSecond / Self.fullKeysPerSecond, 0), 1))
+        let steps = ((typing - resting) * share / Self.step).rounded()
+        return min(resting + steps * Self.step, typing)
+    }
+}
+
+/// Things Sysbar's other features say with the keyboard light, whatever mode it is in.
+public enum KeyboardLightSignal: Hashable, Sendable {
+    /// The Mac is hot: a slow pulse while it lasts.
+    case heat
+    /// Dictation or a call is being recorded: a steady dim light while it lasts.
+    case recording
+}
+
+public enum KeyboardLightSignals {
+    public static let flashStepSeconds = 0.2
+    public static let flashFadeMilliseconds = 40
+    public static let heatPulseSeconds = 1.2
+    public static let heatLow: Float = 0.15
+    public static let heatHigh: Float = 1
+    public static let recordingLevel: Float = 0.2
+    public static let recordingFadeMilliseconds = 300
 }

@@ -96,6 +96,12 @@ final class Preferences: ObservableObject {
         static let keyboardLightIdleSeconds = "keyboardLightIdleSeconds"
         static let keyboardLightResting = "keyboardLightResting"
         static let keyboardLightTyping = "keyboardLightTyping"
+        static let keyboardLightBreathLow = "keyboardLightBreathLow"
+        static let keyboardLightBreathHigh = "keyboardLightBreathHigh"
+        static let keyboardLightBreathSeconds = "keyboardLightBreathSeconds"
+        static let keyboardLightFlashesForTimers = "keyboardLightFlashesForTimers"
+        static let keyboardLightPulsesForHeat = "keyboardLightPulsesForHeat"
+        static let keyboardLightDimsForRecording = "keyboardLightDimsForRecording"
         static let ocrShortcut = "ocrShortcut"
         static let ocrLanguages = "ocrLanguages"
         static let dictationTrigger = "dictationTrigger"
@@ -425,6 +431,26 @@ final class Preferences: ObservableObject {
     @Published var keyboardLightTyping: Int {
         didSet { defaults.set(keyboardLightTyping, forKey: Key.keyboardLightTyping) }
     }
+    /// "Breathing": the light's lowest and highest brightness, in percent, and how long one breath takes.
+    @Published var keyboardLightBreathLow: Int {
+        didSet { defaults.set(keyboardLightBreathLow, forKey: Key.keyboardLightBreathLow) }
+    }
+    @Published var keyboardLightBreathHigh: Int {
+        didSet { defaults.set(keyboardLightBreathHigh, forKey: Key.keyboardLightBreathHigh) }
+    }
+    @Published var keyboardLightBreathSeconds: Int {
+        didSet { defaults.set(keyboardLightBreathSeconds, forKey: Key.keyboardLightBreathSeconds) }
+    }
+    /// What the keyboard light says for Sysbar's other features, in any mode.
+    @Published var keyboardLightFlashesForTimers: Bool {
+        didSet { defaults.set(keyboardLightFlashesForTimers, forKey: Key.keyboardLightFlashesForTimers) }
+    }
+    @Published var keyboardLightPulsesForHeat: Bool {
+        didSet { defaults.set(keyboardLightPulsesForHeat, forKey: Key.keyboardLightPulsesForHeat) }
+    }
+    @Published var keyboardLightDimsForRecording: Bool {
+        didSet { defaults.set(keyboardLightDimsForRecording, forKey: Key.keyboardLightDimsForRecording) }
+    }
     /// Reading the text in a region of the screen. Off until the user turns it on.
     @Published var ocrEnabled: Bool {
         didSet { defaults.set(ocrEnabled, forKey: Key.ocrEnabled) }
@@ -697,6 +723,12 @@ final class Preferences: ObservableObject {
             defaults.object(forKey: Key.keyboardLightIdleSeconds) as? Int ?? KeyboardLightSettings.defaultIdleSeconds)
         keyboardLightResting = defaults.object(forKey: Key.keyboardLightResting) as? Int ?? KeyboardLightSettings.defaultResting
         keyboardLightTyping = defaults.object(forKey: Key.keyboardLightTyping) as? Int ?? KeyboardLightSettings.defaultTyping
+        keyboardLightBreathLow = defaults.object(forKey: Key.keyboardLightBreathLow) as? Int ?? KeyboardLightSettings.defaultBreathLow
+        keyboardLightBreathHigh = defaults.object(forKey: Key.keyboardLightBreathHigh) as? Int ?? KeyboardLightSettings.defaultBreathHigh
+        keyboardLightBreathSeconds = defaults.object(forKey: Key.keyboardLightBreathSeconds) as? Int ?? KeyboardLightSettings.defaultBreathSeconds
+        keyboardLightFlashesForTimers = defaults.object(forKey: Key.keyboardLightFlashesForTimers) as? Bool ?? true
+        keyboardLightPulsesForHeat = defaults.object(forKey: Key.keyboardLightPulsesForHeat) as? Bool ?? true
+        keyboardLightDimsForRecording = defaults.object(forKey: Key.keyboardLightDimsForRecording) as? Bool ?? true
         ocrShortcut = defaults.data(forKey: Key.ocrShortcut).flatMap { try? JSONDecoder().decode(KeyShortcut.self, from: $0) }
         ocrLanguages = defaults.stringArray(forKey: Key.ocrLanguages) ?? []
         dictationTrigger = defaults.data(forKey: Key.dictationTrigger)
@@ -896,6 +928,12 @@ final class Preferences: ObservableObject {
         keyboardLightIdleSeconds = KeyboardLightSettings.defaultIdleSeconds
         keyboardLightResting = KeyboardLightSettings.defaultResting
         keyboardLightTyping = KeyboardLightSettings.defaultTyping
+        keyboardLightBreathLow = KeyboardLightSettings.defaultBreathLow
+        keyboardLightBreathHigh = KeyboardLightSettings.defaultBreathHigh
+        keyboardLightBreathSeconds = KeyboardLightSettings.defaultBreathSeconds
+        keyboardLightFlashesForTimers = true
+        keyboardLightPulsesForHeat = true
+        keyboardLightDimsForRecording = true
         ocrShortcut = nil
         ocrLanguages = []
         dictationEnabled = false

@@ -3,13 +3,11 @@ import Foundation
 import SysbarCore
 
 /// Ticks the keyboard light's modes and feeds them what they need from the system. "Off when idle"
-/// reads how long ago the keyboard and mouse were last used; "Typing glow" asks `TypingMonitor` only
-/// whether any key is down right now. Neither keeps which keys were pressed. The modes themselves are in
+/// reads how long ago the keyboard and mouse were last used; "Typing glow" and "Typing speed" ask
+/// `TypingMonitor` only whether a key is down and how many went down. None keeps which keys were pressed. The modes themselves are in
 /// `KeyboardLightModeEngine`.
 @MainActor
 final class KeyboardLightDriver {
-    private static let idleTick: TimeInterval = 1
-    private static let glowTick: TimeInterval = 1.0 / 60
     /// How often a level that could not be put back (the lid was closed) is tried again.
     private static let restoreRetry: TimeInterval = 2
     /// Any kind of input: the all-ones event type CoreGraphics counts every event under.
@@ -29,6 +27,7 @@ final class KeyboardLightDriver {
 
     private let engine: KeyboardLightModeEngine
     private var timer: Timer?
+    private var timerInterval: Double?
     private var restoreTimer: Timer?
     /// Called after the light changed, so the UI reads it again.
     var onChange: (() -> Void)?
@@ -42,16 +41,44 @@ final class KeyboardLightDriver {
     var mode: KeyboardLightMode { engine.mode }
 
     /// Starts, changes or stops the mode. Called whenever a setting changes.
-    func configure(mode newMode: KeyboardLightMode, idleSeconds: Int, restingPercent: Int, typingPercent: Int) {
-        let oldMode = engine.mode
-        engine.configure(mode: newMode, idleSeconds: idleSeconds, restingPercent: restingPercent, typingPercent: typingPercent)
-        guard engine.mode != oldMode else { return }
+    func configure(mode: KeyboardLightMode, settings: KeyboardLightModeSettings) {
+        engine.configure(mode: mode, settings: settings)
+        let listens = engine.mode == .typingGlow || engine.mode == .typingSpeed
+        if listens { TypingMonitor.shared.start() } else { TypingMonitor.shared.stop() }
+        updateTimer()
+    }
+
+    /// Ends the mode and every signal, and puts the light back as the user had it.
+    func stop() {
+        TypingMonitor.shared.stop()
+        engine.clearSignals()
+        engine.stop()
+        updateTimer()
+    }
+
+    /// The user set the light by hand, from Sysbar.
+    func userChangedLevel() { engine.userChangedLevel() }
+
+    /// Blinks the light, then gives it back to the mode.
+    func flash(count: Int) {
+        engine.flash(count: count, now: ProcessInfo.processInfo.systemUptime)
+        updateTimer()
+    }
+
+    func setSignal(_ signal: KeyboardLightSignal, active: Bool) {
+        engine.setSignal(signal, active: active)
+        updateTimer()
+    }
+
+    /// Runs the timer as often as the engine needs now, or not at all.
+    private func updateTimer() {
+        let interval = engine.tickInterval
+        guard interval != timerInterval else { return }
         timer?.invalidate()
         timer = nil
+        timerInterval = interval
         finishRestore()
-        if engine.mode == .typingGlow { TypingMonitor.shared.start() } else { TypingMonitor.shared.stop() }
-        guard engine.mode != .manual else { return }
-        let interval = engine.mode == .typingGlow ? Self.glowTick : Self.idleTick
+        guard let interval else { return }
         let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }
@@ -60,18 +87,6 @@ final class KeyboardLightDriver {
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
     }
-
-    /// Ends the mode and puts the light back as the user had it.
-    func stop() {
-        timer?.invalidate()
-        timer = nil
-        TypingMonitor.shared.stop()
-        engine.stop()
-        finishRestore()
-    }
-
-    /// The user set the light by hand, from Sysbar.
-    func userChangedLevel() { engine.userChangedLevel() }
 
     /// Keeps trying to put the user's level back while the lid is closed, and tells the UI when it is.
     private func finishRestore() {
@@ -89,10 +104,11 @@ final class KeyboardLightDriver {
     private func tick() {
         let changed = engine.tick(
             secondsSinceInput: { CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: Self.anyInput) },
-            anyKeyDown: { TypingMonitor.shared.anyKeyDown() },
+            keys: { TypingMonitor.shared.activity() },
             now: ProcessInfo.processInfo.systemUptime
         )
-        // Typing glow changes the light with every burst of typing; the UI shows the mode, not each flip.
-        if changed, engine.mode == .offWhenIdle { onChange?() }
+        // The modes that set the brightness themselves change it all the time; the UI shows the mode, not each change.
+        if changed, !engine.mode.setsBrightnessItself { onChange?() }
+        updateTimer()
     }
 }

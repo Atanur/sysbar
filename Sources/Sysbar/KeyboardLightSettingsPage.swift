@@ -27,9 +27,26 @@ struct KeyboardLightSettingsPage: View {
                     }
                 }
             }
-            .disabled(!preferences.keyboardLightEnabled || !light.canSwitch || preferences.keyboardLightMode == .typingGlow)
-            SettingsGroup(footer: L("Typing glow sets the brightness itself; choose Manual to set it by hand.")) {
+            .disabled(!preferences.keyboardLightEnabled || !light.canSwitch || preferences.keyboardLightMode.setsBrightnessItself)
+            SettingsGroup(footer: L("Some modes set the brightness themselves; choose Manual to set it by hand.")) {
                 KeyboardLightModeControls(preferences: preferences).padding(.vertical, 6)
+            }
+            .disabled(!preferences.keyboardLightEnabled)
+            SettingsGroup(
+                title: L("Signals"),
+                footer: L("What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards.")
+            ) {
+                SettingsRow(symbol: "timer", title: L("Flash when a timer ends")) {
+                    RowToggle(isOn: $preferences.keyboardLightFlashesForTimers)
+                }
+                RowDivider()
+                SettingsRow(symbol: "thermometer.high", title: L("Pulse while the Mac is hot")) {
+                    RowToggle(isOn: $preferences.keyboardLightPulsesForHeat)
+                }
+                RowDivider()
+                SettingsRow(symbol: "mic", title: L("Stay dim while recording"), subtitle: L("Dictation and calls")) {
+                    RowToggle(isOn: $preferences.keyboardLightDimsForRecording)
+                }
             }
             .disabled(!preferences.keyboardLightEnabled)
         }

@@ -11,12 +11,8 @@ struct KeyboardLightModeControls: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Picker(L("Mode"), selection: $preferences.keyboardLightMode) {
-                Text(L("Manual")).tag(KeyboardLightMode.manual)
-                Text(L("Off when idle")).tag(KeyboardLightMode.offWhenIdle)
-                Text(L("Typing glow")).tag(KeyboardLightMode.typingGlow)
+                ForEach(KeyboardLightMode.allCases, id: \.self) { Text($0.title).tag($0) }
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
             switch preferences.keyboardLightMode {
             case .manual:
                 EmptyView()
@@ -31,16 +27,50 @@ struct KeyboardLightModeControls: View {
                 percentSlider(L("Resting brightness"), value: glowBinding(\.resting), range: KeyboardLightSettings.restingRange)
                 percentSlider(L("Typing brightness"), value: glowBinding(\.typing), range: KeyboardLightSettings.typingRange)
                 note(L("The light rests dim and brightens while you type, then fades back."))
-                if !typing.hasAccess {
-                    HStack(alignment: .firstTextBaseline) {
-                        Label(L("Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete."), systemImage: "exclamationmark.triangle")
-                            .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                        Spacer()
-                        Button(L("Allow…")) { typing.requestAccess() }
+                accessNote
+            case .typingSpeed:
+                percentSlider(L("Resting brightness"), value: glowBinding(\.resting), range: KeyboardLightSettings.restingRange)
+                percentSlider(L("Typing brightness"), value: glowBinding(\.typing), range: KeyboardLightSettings.typingRange)
+                note(L("The faster you type, the brighter the light; it falls back when you slow down."))
+                accessNote
+            case .breathing:
+                percentSlider(L("Lowest brightness"), value: breathBinding(\.resting), range: KeyboardLightSettings.restingRange)
+                percentSlider(L("Highest brightness"), value: breathBinding(\.typing), range: KeyboardLightSettings.typingRange)
+                Picker(L("One breath takes"), selection: $preferences.keyboardLightBreathSeconds) {
+                    ForEach(Set(KeyboardLightSettings.breathSecondsChoices + [preferences.keyboardLightBreathSeconds]).sorted(), id: \.self) {
+                        Text("\($0) \(L("seconds"))").tag($0)
                     }
                 }
+                note(L("The light slowly rises and falls."))
             }
         }
+    }
+
+    /// Shown while Sysbar may not see typing in other apps.
+    @ViewBuilder
+    private var accessNote: some View {
+        if !typing.hasAccess {
+            HStack(alignment: .firstTextBaseline) {
+                Label(L("Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete."), systemImage: "exclamationmark.triangle")
+                    .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                Spacer()
+                Button(L("Allow…")) { typing.requestAccess() }
+            }
+        }
+    }
+
+    /// Breathing's two levels, kept as the pair the light really uses, like the glow's.
+    private func breathBinding(_ part: WritableKeyPath<(resting: Int, typing: Int), Int>) -> Binding<Int> {
+        Binding(
+            get: { KeyboardLightSettings.glowRange(resting: preferences.keyboardLightBreathLow, typing: preferences.keyboardLightBreathHigh)[keyPath: part] },
+            set: { value in
+                var pair = (resting: preferences.keyboardLightBreathLow, typing: preferences.keyboardLightBreathHigh)
+                pair[keyPath: part] = value
+                let used = KeyboardLightSettings.glowRange(resting: pair.resting, typing: pair.typing)
+                preferences.keyboardLightBreathLow = used.resting
+                preferences.keyboardLightBreathHigh = used.typing
+            }
+        )
     }
 
     /// One of the two glow levels. Both are stored as the pair the light really uses, so the typing
@@ -78,15 +108,15 @@ struct KeyboardLightTabPage: View {
     @ObservedObject private var light = KeyboardLightController.shared
     let isWide: Bool
 
-    /// Typing glow sets the brightness itself.
-    private var isManualControl: Bool { preferences.keyboardLightMode != .typingGlow }
+    /// Some modes set the brightness themselves.
+    private var isManualControl: Bool { !preferences.keyboardLightMode.setsBrightnessItself }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             hero
             brightness
             KeyboardLightModeControls(preferences: preferences).tabCard()
-            if !isManualControl { note(L("Typing glow sets the brightness itself; choose Manual to set it by hand.")) }
+            if !isManualControl { note(L("This mode sets the brightness itself; choose Manual to set it by hand.")) }
             if !light.canSwitch { note(L("macOS holds the backlight off while the lid is closed or the display is asleep.")) }
         }
         .onAppear { light.refresh() }
@@ -100,7 +130,7 @@ struct KeyboardLightTabPage: View {
                 .frame(width: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Keyboard light")).font(.headline)
-                Text(isManualControl ? (light.isOn ? L("On") : L("Off")) : L("Typing glow")).foregroundStyle(.secondary)
+                Text(isManualControl ? (light.isOn ? L("On") : L("Off")) : preferences.keyboardLightMode.title).foregroundStyle(.secondary)
             }
             Spacer()
             Toggle("", isOn: Binding(get: { light.isOn }, set: { light.setOn($0) }))

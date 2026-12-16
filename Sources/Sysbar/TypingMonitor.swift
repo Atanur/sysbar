@@ -27,8 +27,10 @@ final class TypingMonitor: ObservableObject {
     private var localMonitor: Any?
     private var pressed = Set<UInt16>()
     private var lastEvent = 0.0
-    /// A key went down since `anyKeyDown` was last asked: a tap shorter than the time between two asks.
-    private var sawKeyDown = false
+    /// How many keys went down since `activity` was last asked: a tap can be shorter than the time between two asks.
+    private var keyDowns = 0
+    /// Whether a key was down at the last ask, for counting presses without the permission.
+    private var wasDownWhenPolled = false
     private var accessWatch: Task<Void, Never>?
     private var hasLoggedAnEvent = false
     private var lastAccessCheck = 0.0
@@ -56,23 +58,24 @@ final class TypingMonitor: ObservableObject {
         globalMonitor = nil
         localMonitor = nil
         pressed.removeAll()
-        sawKeyDown = false
+        keyDowns = 0
     }
 
-    /// Whether a key other than a modifier is down, or went down since this was last asked.
-    func anyKeyDown() -> Bool {
+    /// Whether a key other than a modifier is down, and how many went down since this was last asked.
+    func activity() -> KeyActivity {
         let now = ProcessInfo.processInfo.systemUptime
         if globalMonitor == nil, now - lastAccessCheck > Self.accessCheckSeconds {
             lastAccessCheck = now
             if AXIsProcessTrusted() { start() }
         }
-        let tapped = sawKeyDown
-        sawKeyDown = false
+        var presses = keyDowns
+        keyDowns = 0
         if !pressed.isEmpty, now - lastEvent > Self.staleSeconds { pressed.removeAll() }
         // Without the permission this still sees the keys that type no text.
-        return tapped || !pressed.isEmpty || TypingKeys.all.contains {
-            !TypingKeys.isModifier($0) && CGEventSource.keyState(.hidSystemState, key: $0)
-        }
+        let polledDown = TypingKeys.all.contains { !TypingKeys.isModifier($0) && CGEventSource.keyState(.hidSystemState, key: $0) }
+        if globalMonitor == nil, polledDown, !wasDownWhenPolled { presses += 1 }
+        wasDownWhenPolled = polledDown
+        return KeyActivity(anyKeyDown: !pressed.isEmpty || polledDown, presses: presses)
     }
 
     /// Asks macOS for the permission; it shows its own prompt the first time only, so the settings open too.
@@ -101,7 +104,7 @@ final class TypingMonitor: ObservableObject {
         }
         if event.type == .keyDown {
             pressed.insert(event.keyCode)
-            sawKeyDown = true
+            if !event.isARepeat { keyDowns += 1 }
         } else {
             pressed.remove(event.keyCode)
         }

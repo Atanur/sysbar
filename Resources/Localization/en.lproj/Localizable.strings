@@ -169,6 +169,7 @@
 "Bottom Right" = "Bottom Right";
 "Break" = "Break";
 "Break is over" = "Break is over";
+"Breathing" = "Breathing";
 "Brightness" = "Brightness";
 "Bring All to Front" = "Bring All to Front";
 "Built in" = "Built in";
@@ -294,6 +295,7 @@
 "Device" = "Device";
 "Devices" = "Devices";
 "Dictation" = "Dictation";
+"Dictation and calls" = "Dictation and calls";
 "Dictation is off" = "Dictation is off";
 "Disk" = "Disk";
 "Display" = "Display";
@@ -376,6 +378,7 @@
 "First Two Thirds" = "First Two Thirds";
 "Fix this with Edit; until then changes on this page are not saved." = "Fix this with Edit; until then changes on this page are not saved.";
 "Fixes" = "Fixes";
+"Flash when a timer ends" = "Flash when a timer ends";
 "Focus" = "Focus";
 "Focus and the stopwatch stop where they were when you left; breaks and countdowns go on. The cursor that keep awake moves does not count as you." = "Focus and the stopwatch stop where they were when you left; breaks and countdowns go on. The cursor that keep awake moves does not count as you.";
 "Focus is over" = "Focus is over";
@@ -417,6 +420,7 @@
 "Hide Others" = "Hide Others";
 "Hide Sysbar" = "Hide Sysbar";
 "High" = "High";
+"Highest brightness" = "Highest brightness";
 "History size" = "History size";
 "Hold" = "Hold";
 "Hold a modifier key while dragging." = "Hold a modifier key while dragging.";
@@ -536,6 +540,7 @@
 "Looking for coding tools…" = "Looking for coding tools…";
 "Looking…" = "Looking…";
 "Low" = "Low";
+"Lowest brightness" = "Lowest brightness";
 "MIT License" = "MIT License";
 "Mac kept awake" = "Mac kept awake";
 "Mac may sleep" = "Mac may sleep";
@@ -662,6 +667,7 @@
 "On this Mac: make an ssh key" = "On this Mac: make an ssh key";
 "On this macOS version it cannot be read without privileges, so it is not shown" = "On this macOS version it cannot be read without privileges, so it is not shown";
 "Once a day" = "Once a day";
+"One breath takes" = "One breath takes";
 "One column" = "One column";
 "Only Sysbar forgets it; nothing changes on the device" = "Only Sysbar forgets it; nothing changes on the device";
 "Only if you turn it on: reads the OpenCode Go key from OpenCode's own file and sends it to opencode.ai alone, to ask how much of your Go limits is used" = "Only if you turn it on: reads the OpenCode Go key from OpenCode's own file and sends it to opencode.ai alone, to ask how much of your Go limits is used";
@@ -732,6 +738,7 @@
 "Processes" = "Processes";
 "Processor (CPU)" = "Processor (CPU)";
 "Processor work" = "Processor work";
+"Pulse while the Mac is hot" = "Pulse while the Mac is hot";
 "Purple" = "Purple";
 "Put what step 2 printed in place of USER@ADDRESS. Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it." = "Put what step 2 printed in place of USER@ADDRESS. Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it.";
 "Puts the windows back where they were saved when the same displays are connected." = "Puts the windows back where they were saved when the same displays are connected.";
@@ -890,6 +897,7 @@
 "Shows while the keyboard light is on" = "Shows while the keyboard light is on";
 "Shows while you dictate" = "Shows while you dictate";
 "Shut Down" = "Shut Down";
+"Signals" = "Signals";
 "Size and position" = "Size and position";
 "Skip break" = "Skip break";
 "Skip this version" = "Skip this version";
@@ -901,6 +909,7 @@
 "Snippet · %@" = "Snippet · %@";
 "Snippets" = "Snippets";
 "So music does not talk over you, and the microphone does not hear the speakers." = "So music does not talk over you, and the microphone does not hear the speakers.";
+"Some modes set the brightness themselves; choose Manual to set it by hand." = "Some modes set the brightness themselves; choose Manual to set it by hand.";
 "Sort by %@ column" = "Sort by %@ column";
 "Sound" = "Sound";
 "Sounds" = "Sounds";
@@ -929,6 +938,7 @@
 "Stashes are kept until you delete them, also while this is off. A file in a stash is only remembered by where it is; nothing is copied." = "Stashes are kept until you delete them, also while this is off. A file in a stash is only remembered by where it is; nothing is copied.";
 "Statistics from the graphics driver" = "Statistics from the graphics driver";
 "Status" = "Status";
+"Stay dim while recording" = "Stay dim while recording";
 "Step %1$@ of %2$@" = "Step %1$@ of %2$@";
 "Stop" = "Stop";
 "Stop Focus" = "Stop Focus";
@@ -997,6 +1007,7 @@
 "The download was damaged. Try again." = "The download was damaged. Try again.";
 "The extension isn't running." = "The extension isn't running.";
 "The fans are working hard but the heat is not going away. Check that the vents are free and the Mac is on a hard surface." = "The fans are working hard but the heat is not going away. Check that the vents are free and the Mac is on a hard surface.";
+"The faster you type, the brighter the light; it falls back when you slow down." = "The faster you type, the brighter the light; it falls back when you slow down.";
 "The fastest and the smallest, with more mistakes" = "The fastest and the smallest, with more mistakes";
 "The folder could not be changed" = "The folder could not be changed";
 "The four corners" = "The four corners";
@@ -1007,6 +1018,7 @@
 "The host name could not be resolved. Check the name." = "The host name could not be resolved. Check the name.";
 "The island at the top of the screen: displays, background, ears and icons" = "The island at the top of the screen: displays, background, ears and icons";
 "The light rests dim and brightens while you type, then fades back." = "The light rests dim and brightens while you type, then fades back.";
+"The light slowly rises and falls." = "The light slowly rises and falls.";
 "The load has dropped and the temperature is falling." = "The load has dropped and the temperature is falling.";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.";
 "The microphone records what you say; Accessibility lets Sysbar type it into other apps." = "The microphone records what you say; Accessibility lets Sysbar type it into other apps.";
@@ -1039,6 +1051,7 @@
 "This Mac's temperature sensors cannot be read." = "This Mac's temperature sensors cannot be read.";
 "This folder has no manifest.json." = "This folder has no manifest.json.";
 "This key is not one OpenCode Go covers, so it has no Go limits." = "This key is not one OpenCode Go covers, so it has no Go limits.";
+"This mode sets the brightness itself; choose Manual to set it by hand." = "This mode sets the brightness itself; choose Manual to set it by hand.";
 "This prints both. Over a VPN such as Tailscale, use the address the VPN shows instead." = "This prints both. Over a VPN such as Tailscale, use the address the VPN shows instead.";
 "This prints both. The .local name works on the same network; over a VPN such as Tailscale, use the address the VPN shows instead." = "This prints both. The .local name works on the same network; over a VPN such as Tailscale, use the address the VPN shows instead.";
 "This system is not supported. Only Linux and macOS can be monitored." = "This system is not supported. Only Linux and macOS can be monitored.";
@@ -1103,8 +1116,8 @@
 "Types the words where you are" = "Types the words where you are";
 "Typing brightness" = "Typing brightness";
 "Typing glow" = "Typing glow";
-"Typing glow sets the brightness itself; choose Manual to set it by hand." = "Typing glow sets the brightness itself; choose Manual to set it by hand.";
 "Typing glow: sees that a key was pressed in any app, never which one" = "Typing glow: sees that a key was pressed in any app, never which one";
+"Typing speed" = "Typing speed";
 "Typing this word runs %@ first." = "Typing this word runs %@ first.";
 "Undo" = "Undo";
 "Unit conversion" = "Unit conversion";
@@ -1152,6 +1165,7 @@
 "What it adds" = "What it adds";
 "What it asks for" = "What it asks for";
 "What it finds" = "What it finds";
+"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards." = "What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards.";
 "What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "What the readouts show and how they look, in the menu bar, beside the notch and in the panel";
 "What to keep" = "What to keep";
 "What you copy in these apps is not kept in the clipboard history." = "What you copy in these apps is not kept in the clipboard history.";
