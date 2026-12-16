@@ -483,6 +483,7 @@
 "Key file" = "Key file";
 "Key file must be a full path, starting with / or ~/." = "Key file must be a full path, starting with / or ~/.";
 "Keyboard light" = "Keyboard light";
+"Keyboard light is off" = "Keyboard light is off";
 "Keyboard shortcuts" = "Keyboard shortcuts";
 "Keyword" = "Keyword";
 "Language" = "Language";
@@ -645,6 +646,7 @@
 "Numbers" = "Numbers";
 "OK" = "OK";
 "Off" = "Off";
+"Off when idle" = "Off when idle";
 "Off: copying the same thing again moves it to the top." = "Off: copying the same thing again moves it to the top.";
 "Off: each break and each round starts with a click." = "Off: each break and each round starts with a click.";
 "Off: the timers carry on where they stopped." = "Off: the timers carry on where they stopped.";
@@ -805,6 +807,7 @@
 "Reset…" = "Reset…";
 "Restart" = "Restart";
 "Restart Sysbar to use the new language" = "Restart Sysbar to use the new language";
+"Resting brightness" = "Resting brightness";
 "Restore" = "Restore";
 "Restore Layout" = "Restore Layout";
 "Restore when displays change" = "Restore when displays change";
@@ -884,6 +887,7 @@
 "Shows while a call is recorded or written down" = "Shows while a call is recorded or written down";
 "Shows while the Mac is hot or the fans are set by hand" = "Shows while the Mac is hot or the fans are set by hand";
 "Shows while the Mac is kept awake" = "Shows while the Mac is kept awake";
+"Shows while the keyboard light is on" = "Shows while the keyboard light is on";
 "Shows while you dictate" = "Shows while you dictate";
 "Shut Down" = "Shut Down";
 "Size and position" = "Size and position";
@@ -1002,6 +1006,7 @@
 "The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes." = "The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes.";
 "The host name could not be resolved. Check the name." = "The host name could not be resolved. Check the name.";
 "The island at the top of the screen: displays, background, ears and icons" = "The island at the top of the screen: displays, background, ears and icons";
+"The light rests dim and brightens while you type, then fades back." = "The light rests dim and brightens while you type, then fades back.";
 "The load has dropped and the temperature is falling." = "The load has dropped and the temperature is falling.";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.";
 "The microphone records what you say; Accessibility lets Sysbar type it into other apps." = "The microphone records what you say; Accessibility lets Sysbar type it into other apps.";
@@ -1069,6 +1074,7 @@
 "Turn On" = "Turn On";
 "Turn down" = "Turn down";
 "Turn off" = "Turn off";
+"Turn off after" = "Turn off after";
 "Turn on %@?" = "Turn on %@?";
 "Turn on a Focus during focus rounds" = "Turn on a Focus during focus rounds";
 "Turn on the Command Bar" = "Turn on the Command Bar";
@@ -1082,6 +1088,7 @@
 "Turns off at %@" = "Turns off at %@";
 "Turns the keyboard backlight on and off" = "Turns the keyboard backlight on and off";
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it.";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "Turns the light off when you stop using the keyboard and mouse, and back on when you start again.";
 "Two columns" = "Two columns";
 "Two columns for an even number of cards, one for an odd number" = "Two columns for an even number of cards, one for an odd number";
 "Type" = "Type";
@@ -1094,6 +1101,9 @@
 "Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it." = "Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it.";
 "Types snippets, emoji and translations where you are" = "Types snippets, emoji and translations where you are";
 "Types the words where you are" = "Types the words where you are";
+"Typing brightness" = "Typing brightness";
+"Typing glow" = "Typing glow";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "Typing glow sets the brightness itself; choose Manual to set it by hand.";
 "Typing this word runs %@ first." = "Typing this word runs %@ first.";
 "Undo" = "Undo";
 "Unit conversion" = "Unit conversion";
@@ -1223,6 +1233,7 @@
 "on power" = "on power";
 "optional" = "optional";
 "read %1$@, write %2$@" = "read %1$@, write %2$@";
+"seconds" = "seconds";
 "ssh-agent or the default key" = "ssh-agent or the default key";
 "the clipboard history" = "the clipboard history";
 "the stashes" = "the stashes";

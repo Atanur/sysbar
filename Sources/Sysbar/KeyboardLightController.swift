@@ -14,6 +14,7 @@ final class KeyboardLightController: ObservableObject {
     @Published private(set) var level: Float = 0
     @Published private(set) var canSwitch = false
     private let keyboard: KeyboardLightSwitch
+    private let driver: KeyboardLightDriver
 
     /// Whether this Mac has a keyboard backlight at all; the feature is only offered where it does.
     static var isAvailableHere: Bool { KeyboardBacklightClient.shared.isPresent }
@@ -23,6 +24,20 @@ final class KeyboardLightController: ObservableObject {
         keyboard = KeyboardLightSwitch(
             backlight: KeyboardBacklightClient.shared, lastOnLevel: saved ?? KeyboardLightSwitch.defaultLevel
         )
+        driver = KeyboardLightDriver(backlight: KeyboardBacklightClient.shared, keyboard: keyboard)
+        driver.onChange = { [weak self] in self?.refresh() }
+        refresh()
+    }
+
+    /// Runs the mode the settings name, or ends it.
+    func configureMode(_ mode: KeyboardLightMode, idleSeconds: Int, restingPercent: Int, typingPercent: Int) {
+        driver.configure(mode: mode, idleSeconds: idleSeconds, restingPercent: restingPercent, typingPercent: typingPercent)
+        refresh()
+    }
+
+    /// Ends the mode and puts the light back, as the extension is turned off or Sysbar quits.
+    func stopMode() {
+        driver.stop()
         refresh()
     }
 

@@ -1245,3 +1245,14 @@
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Enciende y apaga la retroiluminación del teclado desde la barra de comandos. Recuerda el brillo que tenía y vuelve a él.";
 "Turns the keyboard backlight on and off" = "Enciende y apaga la retroiluminación del teclado";
 "Brightness" = "Brillo";
+"Keyboard light is off" = "La luz del teclado está apagada";
+"Off when idle" = "Apagar al estar inactivo";
+"Resting brightness" = "Brillo en reposo";
+"Shows while the keyboard light is on" = "Se muestra mientras la luz del teclado está encendida";
+"The light rests dim and brightens while you type, then fades back." = "La luz queda tenue, se intensifica mientras escribes y luego se atenúa.";
+"Turn off after" = "Apagar después de";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "Apaga la luz cuando dejas de usar el teclado y el ratón, y la enciende al volver a usarlos.";
+"Typing brightness" = "Brillo al escribir";
+"Typing glow" = "Brillo al escribir";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "Con el brillo al escribir, el modo ajusta el brillo; elige Manual para ajustarlo a mano.";
+"seconds" = "segundos";

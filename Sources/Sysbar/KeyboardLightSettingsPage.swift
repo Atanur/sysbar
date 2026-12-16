@@ -27,7 +27,11 @@ struct KeyboardLightSettingsPage: View {
                     }
                 }
             }
-            .disabled(!preferences.keyboardLightEnabled || !light.canSwitch)
+            .disabled(!preferences.keyboardLightEnabled || !light.canSwitch || preferences.keyboardLightMode == .typingGlow)
+            SettingsGroup(footer: L("Typing glow sets the brightness itself; choose Manual to set it by hand.")) {
+                KeyboardLightModeControls(preferences: preferences).padding(.vertical, 6)
+            }
+            .disabled(!preferences.keyboardLightEnabled)
         }
         .onAppear { light.refresh() }
     }

@@ -92,6 +92,10 @@ final class Preferences: ObservableObject {
         static let dictationEnabled = "dictationEnabled"
         static let ocrEnabled = "ocrEnabled"
         static let keyboardLightEnabled = "keyboardLightEnabled"
+        static let keyboardLightMode = "keyboardLightMode"
+        static let keyboardLightIdleSeconds = "keyboardLightIdleSeconds"
+        static let keyboardLightResting = "keyboardLightResting"
+        static let keyboardLightTyping = "keyboardLightTyping"
         static let ocrShortcut = "ocrShortcut"
         static let ocrLanguages = "ocrLanguages"
         static let dictationTrigger = "dictationTrigger"
@@ -406,6 +410,21 @@ final class Preferences: ObservableObject {
     @Published var keyboardLightEnabled: Bool {
         didSet { defaults.set(keyboardLightEnabled, forKey: Key.keyboardLightEnabled) }
     }
+    /// What drives the keyboard light: the user, or a mode.
+    @Published var keyboardLightMode: KeyboardLightMode {
+        didSet { defaults.set(keyboardLightMode.rawValue, forKey: Key.keyboardLightMode) }
+    }
+    /// Seconds without input before "Off when idle" puts the light out.
+    @Published var keyboardLightIdleSeconds: Int {
+        didSet { defaults.set(keyboardLightIdleSeconds, forKey: Key.keyboardLightIdleSeconds) }
+    }
+    /// "Typing glow": the light's brightness at rest and while typing, in percent.
+    @Published var keyboardLightResting: Int {
+        didSet { defaults.set(keyboardLightResting, forKey: Key.keyboardLightResting) }
+    }
+    @Published var keyboardLightTyping: Int {
+        didSet { defaults.set(keyboardLightTyping, forKey: Key.keyboardLightTyping) }
+    }
     /// Reading the text in a region of the screen. Off until the user turns it on.
     @Published var ocrEnabled: Bool {
         didSet { defaults.set(ocrEnabled, forKey: Key.ocrEnabled) }
@@ -673,6 +692,11 @@ final class Preferences: ObservableObject {
         dictationEnabled = defaults.bool(forKey: Key.dictationEnabled)
         ocrEnabled = defaults.bool(forKey: Key.ocrEnabled)
         keyboardLightEnabled = defaults.bool(forKey: Key.keyboardLightEnabled)
+        keyboardLightMode = defaults.string(forKey: Key.keyboardLightMode).flatMap(KeyboardLightMode.init(rawValue:)) ?? .manual
+        keyboardLightIdleSeconds = KeyboardLightSettings.idleSeconds(
+            defaults.object(forKey: Key.keyboardLightIdleSeconds) as? Int ?? KeyboardLightSettings.defaultIdleSeconds)
+        keyboardLightResting = defaults.object(forKey: Key.keyboardLightResting) as? Int ?? KeyboardLightSettings.defaultResting
+        keyboardLightTyping = defaults.object(forKey: Key.keyboardLightTyping) as? Int ?? KeyboardLightSettings.defaultTyping
         ocrShortcut = defaults.data(forKey: Key.ocrShortcut).flatMap { try? JSONDecoder().decode(KeyShortcut.self, from: $0) }
         ocrLanguages = defaults.stringArray(forKey: Key.ocrLanguages) ?? []
         dictationTrigger = defaults.data(forKey: Key.dictationTrigger)
@@ -868,6 +892,10 @@ final class Preferences: ObservableObject {
         switcherHiddenApps = []
         ocrEnabled = false
         keyboardLightEnabled = false
+        keyboardLightMode = .manual
+        keyboardLightIdleSeconds = KeyboardLightSettings.defaultIdleSeconds
+        keyboardLightResting = KeyboardLightSettings.defaultResting
+        keyboardLightTyping = KeyboardLightSettings.defaultTyping
         ocrShortcut = nil
         ocrLanguages = []
         dictationEnabled = false

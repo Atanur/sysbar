@@ -1245,3 +1245,14 @@
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "コマンドバーからキーボードのバックライトをオン・オフします。以前の明るさを覚えていて、その明るさに戻ります。";
 "Turns the keyboard backlight on and off" = "キーボードのバックライトをオン・オフします";
 "Brightness" = "明るさ";
+"Keyboard light is off" = "キーボードライトはオフです";
+"Off when idle" = "操作がないときはオフ";
+"Resting brightness" = "待機時の明るさ";
+"Shows while the keyboard light is on" = "キーボードライトがオンの間に表示されます";
+"The light rests dim and brightens while you type, then fades back." = "ライトは暗めで待機し、入力中は明るくなり、その後ゆっくり戻ります。";
+"Turn off after" = "オフにするまでの時間";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "キーボードとマウスを使わなくなるとライトを消し、使い始めると再び点灯します。";
+"Typing brightness" = "入力中の明るさ";
+"Typing glow" = "入力時に光る";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "「入力時に光る」では明るさはモードが調整します。手動で調整するには「手動」を選んでください。";
+"seconds" = "秒";

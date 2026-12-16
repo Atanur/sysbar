@@ -5,7 +5,8 @@ Settings › About, and the website and GitHub releases show the same text.
 
 ## 0.17.0 — 2026-12-16
 
-- **Keyboard light**: a new extension, off until you turn it on, for MacBooks with a backlit keyboard. Turn the keyboard backlight on or off from the Command Bar, or from the switch in Settings › Extensions › Keyboard light. It remembers the brightness the light had and comes back to it. macOS ignores the light while the lid is closed, so the switch is unavailable until you open it. It is not offered on a Mac without a keyboard backlight.
+- **Keyboard light**: a new extension, off until you turn it on, for MacBooks with a backlit keyboard. Turn the keyboard backlight on or off, and set its brightness in percent, from its own tab on the island and in the menu bar's panel, from Settings › Extensions › Keyboard light, or from the Command Bar. It remembers the brightness the light had and comes back to it. macOS ignores the light while the lid is closed, so the controls are unavailable until you open it. It is not offered on a Mac without a keyboard backlight.
+- Two modes for it. **Off when idle** puts the light out when you have not used the keyboard or mouse for a while (10 seconds to 5 minutes) and brings it back when you do. **Typing glow** keeps the light dim and brightens it within about a tenth of a second while you type, then fades it back. Both only read how long ago you last used the keyboard or mouse: no permission is asked and Sysbar never sees which keys you press. Your own brightness is put back when you leave the mode or quit Sysbar.
 
 ## 0.16.3 — 2026-12-14
 

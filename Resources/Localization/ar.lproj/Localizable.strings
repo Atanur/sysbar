@@ -1245,3 +1245,14 @@
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "يشغّل الإضاءة الخلفية للوحة المفاتيح ويطفئها من شريط الأوامر. يتذكّر السطوع السابق ويعود إليه.";
 "Turns the keyboard backlight on and off" = "يشغّل الإضاءة الخلفية للوحة المفاتيح ويطفئها";
 "Brightness" = "السطوع";
+"Keyboard light is off" = "إضاءة لوحة المفاتيح مطفأة";
+"Off when idle" = "إيقاف عند الخمول";
+"Resting brightness" = "سطوع الراحة";
+"Shows while the keyboard light is on" = "يظهر ما دامت إضاءة لوحة المفاتيح مشغّلة";
+"The light rests dim and brightens while you type, then fades back." = "تبقى الإضاءة خافتة وتسطع أثناء الكتابة ثم تعود تدريجيًا.";
+"Turn off after" = "إيقاف بعد";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "يطفئ الإضاءة عندما تتوقف عن استخدام لوحة المفاتيح والفأرة، ويشغّلها عند عودتك.";
+"Typing brightness" = "سطوع الكتابة";
+"Typing glow" = "توهج الكتابة";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "في وضع توهج الكتابة يضبط الوضع السطوع بنفسه؛ اختر يدوي لضبطه بنفسك.";
+"seconds" = "ثانية";

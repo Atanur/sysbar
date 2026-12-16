@@ -1245,3 +1245,14 @@
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Schaltet die Tastaturbeleuchtung über die Befehlsleiste ein und aus. Sie merkt sich die Helligkeit und kehrt zu ihr zurück.";
 "Turns the keyboard backlight on and off" = "Schaltet die Tastaturbeleuchtung ein und aus";
 "Brightness" = "Helligkeit";
+"Keyboard light is off" = "Tastaturbeleuchtung ist aus";
+"Off when idle" = "Bei Inaktivität aus";
+"Resting brightness" = "Ruhehelligkeit";
+"Shows while the keyboard light is on" = "Erscheint, solange die Tastaturbeleuchtung an ist";
+"The light rests dim and brightens while you type, then fades back." = "Die Beleuchtung bleibt gedimmt, wird beim Tippen heller und blendet dann wieder ab.";
+"Turn off after" = "Ausschalten nach";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "Schaltet die Beleuchtung aus, wenn du Tastatur und Maus nicht mehr benutzt, und wieder ein, sobald du weitermachst.";
+"Typing brightness" = "Helligkeit beim Tippen";
+"Typing glow" = "Tipp-Leuchten";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "Beim Tipp-Leuchten stellt der Modus die Helligkeit selbst ein; wähle Manuell, um sie von Hand einzustellen.";
+"seconds" = "Sekunden";

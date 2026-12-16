@@ -1245,3 +1245,14 @@
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Klavye arka ışığını Komut Çubuğu'ndan açıp kapatır. Son parlaklığı hatırlar ve açınca ona döner.";
 "Turns the keyboard backlight on and off" = "Klavye arka ışığını açıp kapatır";
 "Brightness" = "Parlaklık";
+"Keyboard light is off" = "Klavye ışığı kapalı";
+"Off when idle" = "Boştayken kapat";
+"Resting brightness" = "Dinlenme parlaklığı";
+"Shows while the keyboard light is on" = "Klavye ışığı yanıkken görünür";
+"The light rests dim and brightens while you type, then fades back." = "Işık loş bekler, yazarken parlar, sonra yavaşça söner.";
+"Turn off after" = "Şu süreden sonra kapat";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "Klavyeyi ve fareyi kullanmayı bırakınca ışığı kapatır, tekrar kullanınca açar.";
+"Typing brightness" = "Yazma parlaklığı";
+"Typing glow" = "Yazarken parla";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "Yazarken parla modunda parlaklığı mod ayarlar; elle ayarlamak için Elle'yi seç.";
+"seconds" = "saniye";

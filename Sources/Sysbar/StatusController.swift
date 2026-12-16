@@ -147,6 +147,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         featureSubscription = Publishers.MergeMany(
             fans.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             keepAwake.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
+            KeyboardLightController.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             shelf.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             ExtensionManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher()
         ).sink { [weak self] in

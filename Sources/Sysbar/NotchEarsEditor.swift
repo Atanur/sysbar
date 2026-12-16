@@ -18,6 +18,7 @@ extension Preferences {
         case .commandBar: commandBarEnabled
         case .arrange: arrangeEnabled
         case .agentUsage: agentUsageEnabled
+        case .keyboardLight: keyboardLightEnabled && KeyboardLightController.isAvailableHere
         case .extensions: ExtensionManager.shared.hasSurface
         }
     }
@@ -42,6 +43,7 @@ extension NotchItem {
         case .commandBar: L("Command Bar is off")
         case .arrange: L("Arrange is off")
         case .agentUsage: L("Agent usage is off")
+        case .keyboardLight: L("Keyboard light is off")
         case .extensions: L("No extension shows anything here yet")
         }
     }
@@ -58,6 +60,7 @@ extension NotchItem {
         case .commandBar: L("Opens the Command Bar")
         case .arrange: L("Arranges the front window")
         case .agentUsage: L("An icon for each coding tool, with a ring for its most used limit")
+        case .keyboardLight: L("Shows while the keyboard light is on")
         case .extensions: L("Where your extensions sit; each one's page in Settings says when it shows")
         }
     }

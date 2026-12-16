@@ -1245,3 +1245,14 @@
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "从命令栏打开和关闭键盘背光。它会记住之前的亮度，并在重新打开时恢复。";
 "Turns the keyboard backlight on and off" = "打开和关闭键盘背光";
 "Brightness" = "亮度";
+"Keyboard light is off" = "键盘灯已关闭";
+"Off when idle" = "闲置时关闭";
+"Resting brightness" = "待机亮度";
+"Shows while the keyboard light is on" = "键盘灯开启时显示";
+"The light rests dim and brightens while you type, then fades back." = "灯光平时保持较暗，打字时变亮，随后逐渐恢复。";
+"Turn off after" = "多久后关闭";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "停止使用键盘和鼠标时关闭灯光，重新使用时再打开。";
+"Typing brightness" = "打字亮度";
+"Typing glow" = "打字发光";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "打字发光模式会自行调节亮度；选择手动可自行设置。";
+"seconds" = "秒";

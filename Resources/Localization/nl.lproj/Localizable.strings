@@ -1245,3 +1245,14 @@
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Zet de toetsenbordverlichting aan en uit via de opdrachtbalk. Het onthoudt de helderheid en keert ernaar terug.";
 "Turns the keyboard backlight on and off" = "Zet de toetsenbordverlichting aan en uit";
 "Brightness" = "Helderheid";
+"Keyboard light is off" = "Toetsenbordverlichting staat uit";
+"Off when idle" = "Uit bij inactiviteit";
+"Resting brightness" = "Rusthelderheid";
+"Shows while the keyboard light is on" = "Zichtbaar zolang de toetsenbordverlichting aan is";
+"The light rests dim and brightens while you type, then fades back." = "De verlichting blijft gedimd, wordt helderder terwijl je typt en dooft daarna weer.";
+"Turn off after" = "Uitschakelen na";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "Zet de verlichting uit als je toetsenbord en muis niet gebruikt, en weer aan zodra je verdergaat.";
+"Typing brightness" = "Helderheid tijdens typen";
+"Typing glow" = "Typgloed";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "Bij typgloed stelt de modus de helderheid zelf in; kies Handmatig om haar zelf in te stellen.";
+"seconds" = "seconden";

@@ -12,6 +12,7 @@ struct NotchFeature: Equatable {
         /// What the fans do and how hard, and the heat warning's level while it warns.
         case fans(state: FanState, load: Double, heat: LoadLevel?)
         case keepAwake(isActive: Bool)
+        case keyboardLight(isOn: Bool)
         /// The coding tools with limits, each with the ring of its most used one; none while nothing is read.
         case agentUsage(icons: [AgentIslandIcon])
         /// What one extension shows beside the notch; nil while it shows nothing there.
@@ -30,6 +31,7 @@ struct NotchFeature: Equatable {
         switch kind {
         case let .fans(state, _, heat): heat != nil || state == .manual
         case .keepAwake(let isActive): isActive
+        case .keyboardLight(let isOn): isOn
         case .agentUsage(let icons): icons.contains { $0.level != .normal }
         case .extensionValue(let value): value != nil
         case .stash, .clipboard, .timer: false
@@ -44,6 +46,7 @@ extension PopoverSection {
         case .system: .system
         case .fans: .temperature
         case .keepAwake: .keepAwake
+        case .keyboardLight: .keyboardLight
         case .stash: .stash
         case .clipboard: .clipboard
         case .timer: .timer
@@ -60,6 +63,7 @@ extension NotchItem {
         case .system: .system
         case .temperature: .fans
         case .keepAwake: .keepAwake
+        case .keyboardLight: .keyboardLight
         case .stash: .stash
         case .clipboard: .clipboard
         case .timer: .timer
@@ -75,6 +79,7 @@ extension NotchItem {
         case .temperature: .fans
         case .keepAwake: .keepAwake
         case .agentUsage: .agentUsage
+        case .keyboardLight: .keyboardLight
         case .dictation: .dictation
         case .meetings: .meetings
         case .switcher: .switcher
@@ -330,6 +335,10 @@ struct NotchItemView: View {
         case .keepAwake(let isActive)?:
             KeepAwakeIcon(isKeptAwake: isActive, size: 13)
                 .foregroundStyle(isActive && !style.monochrome ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                .scaleEffect(style.scale)
+        case .keyboardLight(let isOn)?:
+            Image(systemName: isOn ? "light.max" : "light.min").font(.callout)
+                .foregroundStyle(isOn && !style.monochrome ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
                 .scaleEffect(style.scale)
         default:
             Image(systemName: section.symbol).font(.callout).foregroundStyle(.primary)

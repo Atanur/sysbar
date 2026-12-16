@@ -1245,3 +1245,14 @@
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Включает и выключает подсветку клавиатуры из командной строки. Запоминает яркость и возвращается к ней.";
 "Turns the keyboard backlight on and off" = "Включает и выключает подсветку клавиатуры";
 "Brightness" = "Яркость";
+"Keyboard light is off" = "Подсветка клавиатуры выключена";
+"Off when idle" = "Выключать при простое";
+"Resting brightness" = "Яркость в покое";
+"Shows while the keyboard light is on" = "Показывается, пока подсветка клавиатуры включена";
+"The light rests dim and brightens while you type, then fades back." = "Подсветка остаётся приглушённой, ярче во время набора, затем плавно гаснет.";
+"Turn off after" = "Выключать через";
+"Turns the light off when you stop using the keyboard and mouse, and back on when you start again." = "Выключает подсветку, когда вы не пользуетесь клавиатурой и мышью, и включает снова, когда вы возвращаетесь.";
+"Typing brightness" = "Яркость при наборе";
+"Typing glow" = "Подсветка при наборе";
+"Typing glow sets the brightness itself; choose Manual to set it by hand." = "В режиме «Подсветка при наборе» яркость задаётся автоматически; выберите «Вручную», чтобы задать её самому.";
+"seconds" = "секунд";

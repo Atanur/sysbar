@@ -29,12 +29,12 @@ final class PopoverViewModel: ObservableObject {
 /// the System page shows.
 @MainActor
 enum PopoverSection: Hashable {
-    case system, fans, keepAwake, stash, clipboard, timer, agentUsage
+    case system, fans, keepAwake, stash, clipboard, timer, agentUsage, keyboardLight
     /// An extension's own tab, by its id.
     case extensionTab(String)
 
     /// Sysbar's own tabs, in order; the extensions' come after them.
-    static let builtIn: [PopoverSection] = [.system, .fans, .keepAwake, .stash, .clipboard, .timer, .agentUsage]
+    static let builtIn: [PopoverSection] = [.system, .fans, .keepAwake, .stash, .clipboard, .timer, .agentUsage, .keyboardLight]
 
     var title: String {
         switch self {
@@ -45,6 +45,7 @@ enum PopoverSection: Hashable {
         case .clipboard: L("Clipboard")
         case .timer: L("Timers")
         case .agentUsage: L("Agent usage")
+        case .keyboardLight: L("Keyboard light")
         case .extensionTab(let id): ExtensionManager.shared.manifest(for: id)?.name ?? id
         }
     }
@@ -58,6 +59,7 @@ enum PopoverSection: Hashable {
         case .clipboard: "doc.on.clipboard"
         case .timer: "timer"
         case .agentUsage: "speedometer"
+        case .keyboardLight: "light.max"
         case .extensionTab(let id): ExtensionManager.shared.manifest(for: id)?.symbol ?? "puzzlepiece.extension"
         }
     }
@@ -175,6 +177,7 @@ struct PopoverView: View {
         case .clipboard: ClipboardPage(clipboard: clipboard, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
         case .timer: TimerPage(timers: timers, preferences: preferences, isWide: isWide)
         case .agentUsage: AgentUsagePage(usage: agentUsage, preferences: preferences, isWide: isWide)
+        case .keyboardLight: KeyboardLightTabPage(preferences: preferences, isWide: isWide)
         case .extensionTab(let id): ExtensionTabPage(extensions: .shared, id: id, isWide: isWide, maxHeight: pageLimit)
         }
     }
@@ -204,6 +207,7 @@ struct PopoverView: View {
         if preferences.clipboardHistoryEnabled { sections.append(.clipboard) }
         if preferences.timerEnabled { sections.append(.timer) }
         if preferences.agentUsageEnabled { sections.append(.agentUsage) }
+        if preferences.keyboardLightEnabled, KeyboardLightController.isAvailableHere { sections.append(.keyboardLight) }
         sections += extensions.tabIDs.map(PopoverSection.extensionTab)
         return sections
     }
@@ -317,6 +321,7 @@ struct PopoverView: View {
         case .clipboard: return .clipboard
         case .timer: return .timer
         case .agentUsage: return .agentUsage
+        case .keyboardLight: return .keyboardLight
         case .extensionTab: return .extensions
         }
     }

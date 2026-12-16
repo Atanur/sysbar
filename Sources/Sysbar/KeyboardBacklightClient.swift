@@ -55,10 +55,14 @@ final class KeyboardBacklightClient: KeyboardBacklight {
     private static let settlePollMicroseconds: UInt32 = 5_000
 
     /// Sets the level and returns once macOS reports it (or after a short wait if it never does).
-    func setLevel(_ level: Float) {
+    func writeLevel(_ level: Float) {
         guard let client, let keyboardID, let call: SetCall = call(client, "setBrightness:forKeyboard:") else { return }
+        _ = call(client, Selector(("setBrightness:forKeyboard:")), min(max(level, 0), 1), keyboardID)
+    }
+
+    func setLevel(_ level: Float) {
         let target = min(max(level, 0), 1)
-        _ = call(client, Selector(("setBrightness:forKeyboard:")), target, keyboardID)
+        writeLevel(target)
         let deadline = Date().addingTimeInterval(Self.settleTimeout)
         while abs(self.level - target) > Self.settledTolerance, Date() < deadline {
             usleep(Self.settlePollMicroseconds)

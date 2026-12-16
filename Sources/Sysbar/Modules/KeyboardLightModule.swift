@@ -14,7 +14,28 @@ final class KeyboardLightModule: SysbarModule {
 
     func panelWillOpen() { controller.refresh() }
 
-    func uninstall() { controller.forgetSavedLevel() }
+    /// Runs the chosen mode while the extension is on, and ends it, putting the light back, when it is off.
+    func sync() {
+        let prefs = host.preferences
+        guard isOn, KeyboardLightController.isAvailableHere else { return controller.stopMode() }
+        controller.configureMode(
+            prefs.keyboardLightMode, idleSeconds: prefs.keyboardLightIdleSeconds,
+            restingPercent: prefs.keyboardLightResting, typingPercent: prefs.keyboardLightTyping
+        )
+    }
+
+    func appWillTerminate() { controller.stopMode() }
+
+    func notchFeature(_ snapshot: Snapshot) -> NotchFeature? {
+        guard isOn, KeyboardLightController.isAvailableHere else { return nil }
+        let value = controller.isOn ? L("On") : L("Off")
+        return NotchFeature(section: .keyboardLight, kind: .keyboardLight(isOn: controller.isOn), value: value)
+    }
+
+    func uninstall() {
+        controller.stopMode()
+        controller.forgetSavedLevel()
+    }
 
     func commandItems() -> [CommandItem] {
         guard isOn, KeyboardLightController.isAvailableHere else { return [] }
