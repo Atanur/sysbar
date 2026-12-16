@@ -41,15 +41,28 @@ import Testing
         let frame = 1.0 / 60
         let first = TypingGlow.step(current: 0.1, target: 0.8, dt: frame)
         #expect(first > 0.1 && first < 0.8)
-        #expect(abs(first - (0.1 + Float(frame) * 8)) < 0.0001)
+        #expect(abs(first - (0.1 + Float(frame) * 25)) < 0.0001)
         #expect(TypingGlow.step(current: 0.79, target: 0.8, dt: frame) == 0.8)
         #expect(TypingGlow.step(current: 0.8, target: 0.1, dt: 0.5) == 0.1)
     }
 
-    @Test func aFullRiseTakesAboutAHundredMilliseconds() {
+    @Test func aFullRiseTakesAboutThirtyMilliseconds() {
         var level: Float = 0.1
         var frames = 0
         while level < 0.8, frames < 100 { level = TypingGlow.step(current: level, target: 0.8, dt: 1.0 / 60); frames += 1 }
-        #expect(frames <= 8)
+        #expect(frames <= 3)
+    }
+
+    @Test func holdsLongerThanTheGapBetweenKeysOfAnAverageTypist() {
+        // 60 words a minute is about 5 keys a second, 200 ms apart; the light must not dip between them.
+        let glow = TypingGlow(restingPercent: 10, typingPercent: 80)
+        #expect(glow.holdSeconds >= 0.3)
+        #expect(glow.target(secondsSinceKey: 0.2) == 0.8)
+    }
+
+    @Test func dimsWithinAQuarterSecondOnceTheHoldIsOver() {
+        let glow = TypingGlow(restingPercent: 10, typingPercent: 80)
+        #expect(glow.holdSeconds + glow.fallSeconds <= 0.7)
+        #expect(glow.target(secondsSinceKey: glow.holdSeconds + glow.fallSeconds) == 0.1)
     }
 }

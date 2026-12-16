@@ -51,10 +51,11 @@ public enum KeyboardLightIdle {
 public struct TypingGlow: Equatable, Sendable {
     public var resting: Float
     public var typing: Float
-    /// How long it stays at the typing level after the last key.
-    public var holdSeconds: Double = 0.8
-    /// How long the fade back to resting takes.
-    public var fallSeconds: Double = 1.2
+    /// How long it stays at the typing level after the last key: longer than the gap between keys of an
+    /// average typist (about 200 ms at 60 words a minute), so the light does not dip between letters.
+    public var holdSeconds: Double = 0.4
+    /// How long the fade back to resting takes once the typist has stopped.
+    public var fallSeconds: Double = 0.25
 
     public init(restingPercent: Int, typingPercent: Int) {
         let range = KeyboardLightSettings.glowRange(resting: restingPercent, typing: typingPercent)
@@ -73,7 +74,7 @@ public struct TypingGlow: Equatable, Sendable {
     /// One step of a frame, `dt` seconds long, from `current` toward `target`: it may rise or fall by
     /// no more than the rate allows, so a key press brightens the light over a few milliseconds
     /// instead of snapping.
-    public static func step(current: Float, target: Float, dt: Double, risePerSecond: Float = 8, fallPerSecond: Float = 10) -> Float {
+    public static func step(current: Float, target: Float, dt: Double, risePerSecond: Float = 25, fallPerSecond: Float = 10) -> Float {
         let delta = target - current
         let limit = Float(dt) * (delta > 0 ? risePerSecond : fallPerSecond)
         return abs(delta) <= limit ? target : current + (delta > 0 ? limit : -limit)
