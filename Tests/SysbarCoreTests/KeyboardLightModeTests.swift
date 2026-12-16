@@ -70,9 +70,29 @@ import Testing
         #expect(!dropped)
     }
 
-    @Test func modifiersAloneAreNotTyping() {
-        for code in [54, 55, 56, 57, 58, 59, 60, 61, 62, 63] { #expect(TypingKeys.isModifier(UInt16(code))) }
-        for code in [0, 36, 49, 51, 123] { #expect(!TypingKeys.isModifier(UInt16(code))) }
+    @Test func modifierKeysCountAsKeysAndOnlyCapsLockIsNotAskedAbout() {
+        // Command, Shift, Option, Control and fn, either side, are keys like any other.
+        for code in [54, 55, 56, 58, 59, 60, 61, 62, 63, 0, 36, 49, 51, 123] { #expect(TypingKeys.isPolled(UInt16(code))) }
+        // Caps Lock latches, so "is it down" would stay true.
+        #expect(!TypingKeys.isPolled(TypingKeys.capsLock))
+    }
+
+    @Test func aSystemKeyEventSaysWhichKeyAndWhetherItWentDown() {
+        // Volume up is key 0, volume down 1, mute 7; state 0xA is down and 0xB up, bit 0 marks a repeat.
+        let down = SystemKeyEvent(data1: (0 << 16) | (0xA << 8))
+        #expect(down.key == 0 && down.isDown && !down.isRepeat)
+        let up = SystemKeyEvent(data1: (0 << 16) | (0xB << 8))
+        #expect(up.key == 0 && !up.isDown)
+        let heldMute = SystemKeyEvent(data1: (7 << 16) | (0xA << 8) | 1)
+        #expect(heldMute.key == 7 && heldMute.isDown && heldMute.isRepeat)
+    }
+
+    @Test func aModifierGoingDownIsAPressAndComingUpIsNot() {
+        #expect(ModifierChange.isPress(heldBefore: 0, heldNow: 1, capsLockToggled: false))
+        #expect(ModifierChange.isPress(heldBefore: 1, heldNow: 2, capsLockToggled: false))
+        #expect(!ModifierChange.isPress(heldBefore: 2, heldNow: 1, capsLockToggled: false))
+        #expect(!ModifierChange.isPress(heldBefore: 1, heldNow: 0, capsLockToggled: false))
+        #expect(ModifierChange.isPress(heldBefore: 0, heldNow: 0, capsLockToggled: true))
     }
 
     @Test func givesExactlyTheTwoLevelsAndNothingBetween() {

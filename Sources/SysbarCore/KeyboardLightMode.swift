@@ -126,12 +126,38 @@ public struct TypingTracker: Sendable {
     }
 }
 
-/// Which keys count as typing.
+/// Which keys count as typing: every one, the modifiers and the volume, brightness and media keys too.
 public enum TypingKeys {
     /// Every key code a keyboard has.
     public static let all: Range<UInt16> = 0..<128
-    /// Command, Shift, Caps Lock, Option, Control and fn, either side: held alone they are not typing.
-    public static func isModifier(_ keyCode: UInt16) -> Bool { (54...63).contains(keyCode) }
+    /// Caps Lock latches, so asking whether it is down would say yes for as long as it is on.
+    public static let capsLock: UInt16 = 57
+    /// Whether "is this key down" is worth asking for the key.
+    public static func isPolled(_ keyCode: UInt16) -> Bool { keyCode != capsLock }
+}
+
+/// A press of one of the keys macOS handles itself: volume, mute, brightness, play and the like. They
+/// come as "system defined" events of this subtype, with the key and its state packed into one number.
+public struct SystemKeyEvent: Equatable, Sendable {
+    public static let subtype = 8
+    private static let downState = 0xA
+
+    public let key: Int
+    public let isDown: Bool
+    public let isRepeat: Bool
+
+    public init(data1: Int) {
+        key = (data1 & 0xFFFF_0000) >> 16
+        isDown = (data1 & 0xFF00) >> 8 == Self.downState
+        isRepeat = data1 & 1 == 1
+    }
+}
+
+/// Whether a change of the modifier keys was one going down. macOS says only which are held now.
+public enum ModifierChange {
+    public static func isPress(heldBefore: Int, heldNow: Int, capsLockToggled: Bool) -> Bool {
+        heldNow > heldBefore || capsLockToggled
+    }
 }
 
 /// The light rising and falling: it is told its high level, then its low one, and takes half the
