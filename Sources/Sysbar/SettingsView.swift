@@ -179,6 +179,9 @@ struct SettingsView: View {
         _permissions = StateObject(wrappedValue: PermissionWatch(preferences: preferences, helper: helper))
     }
 
+    /// Space between the window's buttons and the first sidebar row.
+    private static let sidebarTopInset: CGFloat = 12
+
     private var deviceIDs: [UUID] { preferences.devices.map(\.id) }
 
     /// The selection, with a removed device's or extension's page replaced by its list.
@@ -206,6 +209,8 @@ struct SettingsView: View {
                 }
                 .listStyle(.sidebar)
                 .scrollContentBackground(.hidden)
+                // Room under the window's buttons, so the first row does not sit right against them.
+                .padding(.top, Self.sidebarTopInset)
                 sidebarFooter
             }
             .background(SidebarMaterial().ignoresSafeArea())
