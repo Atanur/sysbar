@@ -910,7 +910,6 @@
 "Snippet · %@" = "Snippet · %@";
 "Snippets" = "Snippets";
 "So music does not talk over you, and the microphone does not hear the speakers." = "So music does not talk over you, and the microphone does not hear the speakers.";
-"Some modes set the brightness themselves; choose Manual to set it by hand." = "Some modes set the brightness themselves; choose Manual to set it by hand.";
 "Sort by %@ column" = "Sort by %@ column";
 "Sound" = "Sound";
 "Sounds" = "Sounds";
@@ -1051,7 +1050,6 @@
 "This Mac's temperature sensors cannot be read." = "This Mac's temperature sensors cannot be read.";
 "This folder has no manifest.json." = "This folder has no manifest.json.";
 "This key is not one OpenCode Go covers, so it has no Go limits." = "This key is not one OpenCode Go covers, so it has no Go limits.";
-"This mode sets the brightness itself; choose Manual to set it by hand." = "This mode sets the brightness itself; choose Manual to set it by hand.";
 "This prints both. Over a VPN such as Tailscale, use the address the VPN shows instead." = "This prints both. Over a VPN such as Tailscale, use the address the VPN shows instead.";
 "This prints both. The .local name works on the same network; over a VPN such as Tailscale, use the address the VPN shows instead." = "This prints both. The .local name works on the same network; over a VPN such as Tailscale, use the address the VPN shows instead.";
 "This system is not supported. Only Linux and macOS can be monitored." = "This system is not supported. Only Linux and macOS can be monitored.";

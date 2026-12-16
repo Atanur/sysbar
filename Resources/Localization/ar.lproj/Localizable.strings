@@ -1264,10 +1264,8 @@
 "Lowest brightness" = "أدنى سطوع";
 "One breath takes" = "مدة النفَس الواحد";
 "Signals" = "إشارات";
-"Some modes set the brightness themselves; choose Manual to set it by hand." = "بعض الأوضاع تضبط السطوع بنفسها؛ اختر يدوي لضبطه بنفسك.";
 "The faster you type, the brighter the light; it falls back when you slow down." = "كلما كتبت أسرع ازدادت الإضاءة سطوعًا، وتنخفض عندما تبطئ.";
 "The light slowly rises and falls." = "ترتفع الإضاءة وتنخفض ببطء.";
-"This mode sets the brightness itself; choose Manual to set it by hand." = "هذا الوضع يضبط السطوع بنفسه؛ اختر يدوي لضبطه بنفسك.";
 "Typing speed" = "سرعة الكتابة";
 "Pulse when the Mac gets hot" = "النبض عندما يسخن الـ Mac";
 "Dim while recording" = "التعتيم أثناء التسجيل";

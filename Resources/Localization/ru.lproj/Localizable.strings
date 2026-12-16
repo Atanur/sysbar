@@ -1264,10 +1264,8 @@
 "Lowest brightness" = "Наименьшая яркость";
 "One breath takes" = "Один вдох длится";
 "Signals" = "Сигналы";
-"Some modes set the brightness themselves; choose Manual to set it by hand." = "Некоторые режимы сами задают яркость; выберите «Вручную», чтобы задать её самому.";
 "The faster you type, the brighter the light; it falls back when you slow down." = "Чем быстрее вы печатаете, тем ярче подсветка; при замедлении она снижается.";
 "The light slowly rises and falls." = "Подсветка медленно нарастает и убывает.";
-"This mode sets the brightness itself; choose Manual to set it by hand." = "Этот режим сам задаёт яркость; выберите «Вручную», чтобы задать её самому.";
 "Typing speed" = "Скорость набора";
 "Pulse when the Mac gets hot" = "Пульсировать, когда Mac нагревается";
 "Dim while recording" = "Приглушать во время записи";

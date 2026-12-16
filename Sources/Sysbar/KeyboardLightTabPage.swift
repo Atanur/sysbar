@@ -5,6 +5,7 @@ import SysbarCore
 struct KeyboardLightModeControls: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject private var typing = TypingMonitor.shared
+    @ObservedObject private var light = KeyboardLightController.shared
     /// In a wide panel the modes sit in one row; otherwise three to a row.
     var isWide = false
 
@@ -15,8 +16,9 @@ struct KeyboardLightModeControls: View {
             modeTiles
             switch preferences.keyboardLightMode {
             case .manual:
-                EmptyView()
+                brightness
             case .offWhenIdle:
+                brightness
                 Picker(L("Turn off after"), selection: $preferences.keyboardLightIdleSeconds) {
                     ForEach(Set(Self.idleChoices + [preferences.keyboardLightIdleSeconds]).sorted(), id: \.self) {
                         Text("\($0) \(L("seconds"))").tag($0)
@@ -44,6 +46,16 @@ struct KeyboardLightModeControls: View {
                 note(L("The light slowly rises and falls."))
             }
         }
+    }
+
+    /// The light's own brightness, for the modes that leave it to the user.
+    private var brightness: some View {
+        percentSlider(
+            L("Brightness"),
+            value: Binding(get: { Int((light.level * 100).rounded()) }, set: { light.setLevel(Float($0) / 100) }),
+            range: 0...100
+        )
+        .disabled(!light.canSwitch)
     }
 
     /// The modes as tiles, like Keep awake's choices: one tap picks one.
@@ -129,9 +141,7 @@ struct KeyboardLightTabPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             hero
-            brightness
             KeyboardLightModeControls(preferences: preferences, isWide: isWide).tabCard()
-            if !isManualControl { note(L("This mode sets the brightness itself; choose Manual to set it by hand.")) }
             if !light.canSwitch { note(L("macOS holds the backlight off while the lid is closed or the display is asleep.")) }
         }
         .onAppear { light.refresh() }
@@ -148,21 +158,13 @@ struct KeyboardLightTabPage: View {
                 Text(isManualControl ? (light.isOn ? L("On") : L("Off")) : preferences.keyboardLightMode.title).foregroundStyle(.secondary)
             }
             Spacer()
-            Toggle("", isOn: Binding(get: { light.isOn }, set: { light.setOn($0) }))
-                .labelsHidden().toggleStyle(.switch)
-                .disabled(!light.canSwitch || !isManualControl)
+            // A mode that sets the brightness itself leaves nothing to switch by hand.
+            if isManualControl {
+                Toggle("", isOn: Binding(get: { light.isOn }, set: { light.setOn($0) }))
+                    .labelsHidden().toggleStyle(.switch)
+                    .disabled(!light.canSwitch)
+            }
         }
-        .tabCard()
-    }
-
-    private var brightness: some View {
-        HStack {
-            Text(L("Brightness"))
-            Slider(value: Binding(get: { Double(light.level) }, set: { light.setLevel(Float($0)) }), in: 0...1)
-            Text("\(Int((light.level * 100).rounded()))%").monospacedDigit().foregroundStyle(.secondary)
-                .frame(width: 40, alignment: .trailing)
-        }
-        .disabled(!light.canSwitch || !isManualControl)
         .tabCard()
     }
 

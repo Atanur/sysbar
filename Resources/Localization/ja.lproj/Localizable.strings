@@ -1264,10 +1264,8 @@
 "Lowest brightness" = "最低の明るさ";
 "One breath takes" = "1回の呼吸の長さ";
 "Signals" = "シグナル";
-"Some modes set the brightness themselves; choose Manual to set it by hand." = "一部のモードは明るさを自動で調整します。手動で調整するには「手動」を選んでください。";
 "The faster you type, the brighter the light; it falls back when you slow down." = "速く入力するほどライトが明るくなり、遅くなると戻ります。";
 "The light slowly rises and falls." = "ライトがゆっくり明るくなったり暗くなったりします。";
-"This mode sets the brightness itself; choose Manual to set it by hand." = "このモードは明るさを自動で調整します。手動で調整するには「手動」を選んでください。";
 "Typing speed" = "入力速度";
 "Pulse when the Mac gets hot" = "Macが熱くなったら明滅";
 "Dim while recording" = "録音中は暗くする";

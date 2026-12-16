@@ -1264,10 +1264,8 @@
 "Lowest brightness" = "最低亮度";
 "One breath takes" = "一次呼吸时长";
 "Signals" = "信号";
-"Some modes set the brightness themselves; choose Manual to set it by hand." = "有些模式会自行调节亮度；选择手动可自行设置。";
 "The faster you type, the brighter the light; it falls back when you slow down." = "打字越快，灯光越亮；慢下来时会回落。";
 "The light slowly rises and falls." = "灯光缓慢地变亮和变暗。";
-"This mode sets the brightness itself; choose Manual to set it by hand." = "此模式会自行调节亮度；选择手动可自行设置。";
 "Typing speed" = "打字速度";
 "Pulse when the Mac gets hot" = "Mac 变热时脉动";
 "Dim while recording" = "录制时调暗";

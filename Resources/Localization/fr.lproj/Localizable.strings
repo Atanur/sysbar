@@ -1264,10 +1264,8 @@
 "Lowest brightness" = "Luminosité minimale";
 "One breath takes" = "Une respiration dure";
 "Signals" = "Signaux";
-"Some modes set the brightness themselves; choose Manual to set it by hand." = "Certains modes règlent eux-mêmes la luminosité ; choisissez Manuel pour la régler à la main.";
 "The faster you type, the brighter the light; it falls back when you slow down." = "Plus vous tapez vite, plus la lumière est vive ; elle retombe quand vous ralentissez.";
 "The light slowly rises and falls." = "La lumière monte et descend lentement.";
-"This mode sets the brightness itself; choose Manual to set it by hand." = "Ce mode règle lui-même la luminosité ; choisissez Manuel pour la régler à la main.";
 "Typing speed" = "Vitesse de frappe";
 "Pulse when the Mac gets hot" = "Pulser quand le Mac chauffe";
 "Dim while recording" = "Atténuer pendant l'enregistrement";

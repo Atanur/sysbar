@@ -1264,10 +1264,8 @@
 "Lowest brightness" = "En düşük parlaklık";
 "One breath takes" = "Bir nefesin süresi";
 "Signals" = "Sinyaller";
-"Some modes set the brightness themselves; choose Manual to set it by hand." = "Bazı modlar parlaklığı kendisi ayarlar; elle ayarlamak için Elle'yi seç.";
 "The faster you type, the brighter the light; it falls back when you slow down." = "Ne kadar hızlı yazarsan ışık o kadar parlar; yavaşlayınca geri düşer.";
 "The light slowly rises and falls." = "Işık yavaşça yükselip alçalır.";
-"This mode sets the brightness itself; choose Manual to set it by hand." = "Bu mod parlaklığı kendisi ayarlar; elle ayarlamak için Elle'yi seç.";
 "Typing speed" = "Yazma hızı";
 "Pulse when the Mac gets hot" = "Mac ısınınca birkaç kez nabız gibi at";
 "Dim while recording" = "Kayıt sırasında kıs";

@@ -1264,10 +1264,8 @@
 "Lowest brightness" = "최저 밝기";
 "One breath takes" = "한 번의 호흡 시간";
 "Signals" = "신호";
-"Some modes set the brightness themselves; choose Manual to set it by hand." = "일부 모드는 밝기를 직접 조절합니다. 직접 조절하려면 수동을 선택하세요.";
 "The faster you type, the brighter the light; it falls back when you slow down." = "빨리 입력할수록 조명이 밝아지고, 느려지면 다시 어두워집니다.";
 "The light slowly rises and falls." = "조명이 천천히 밝아졌다 어두워집니다.";
-"This mode sets the brightness itself; choose Manual to set it by hand." = "이 모드는 밝기를 직접 조절합니다. 직접 조절하려면 수동을 선택하세요.";
 "Typing speed" = "입력 속도";
 "Pulse when the Mac gets hot" = "Mac이 뜨거워지면 깜박이기";
 "Dim while recording" = "녹음 중에는 어둡게";

@@ -13,22 +13,16 @@ struct KeyboardLightSettingsPage: View {
                     RowToggle(isOn: $preferences.keyboardLightEnabled)
                 }
             }
-            SettingsGroup(footer: light.canSwitch ? "" : L("macOS holds the backlight off while the lid is closed or the display is asleep.")) {
-                SettingsRow(symbol: "keyboard", title: L("Backlight")) {
-                    RowToggle(isOn: Binding(get: { light.isOn }, set: { light.setOn($0) }))
-                }
-                RowDivider()
-                SettingsRow(symbol: "sun.max", title: L("Brightness")) {
-                    HStack(spacing: 10) {
-                        Slider(value: Binding(get: { Double(light.level) }, set: { light.setLevel(Float($0)) }), in: 0...1)
-                            .frame(width: 160)
-                        Text("\(Int((light.level * 100).rounded()))%")
-                            .monospacedDigit().foregroundStyle(.secondary).frame(width: 40, alignment: .trailing)
+            // A mode that sets the brightness itself leaves nothing to switch by hand.
+            if !preferences.keyboardLightMode.setsBrightnessItself {
+                SettingsGroup(footer: light.canSwitch ? "" : L("macOS holds the backlight off while the lid is closed or the display is asleep.")) {
+                    SettingsRow(symbol: "keyboard", title: L("Backlight")) {
+                        RowToggle(isOn: Binding(get: { light.isOn }, set: { light.setOn($0) }))
                     }
                 }
+                .disabled(!preferences.keyboardLightEnabled || !light.canSwitch)
             }
-            .disabled(!preferences.keyboardLightEnabled || !light.canSwitch || preferences.keyboardLightMode.setsBrightnessItself)
-            SettingsGroup(footer: L("Some modes set the brightness themselves; choose Manual to set it by hand.")) {
+            SettingsGroup(footer: "") {
                 KeyboardLightModeControls(preferences: preferences).padding(.vertical, 6)
             }
             .disabled(!preferences.keyboardLightEnabled)
