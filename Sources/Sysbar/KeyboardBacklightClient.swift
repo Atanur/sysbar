@@ -13,6 +13,7 @@ final class KeyboardBacklightClient: KeyboardBacklight {
     private typealias LevelCall = @convention(c) (AnyObject, Selector, UInt64) -> Float
     private typealias FlagCall = @convention(c) (AnyObject, Selector, UInt64) -> Bool
     private typealias SetCall = @convention(c) (AnyObject, Selector, Float, UInt64) -> Bool
+    private typealias FadeCall = @convention(c) (AnyObject, Selector, Float, Int32, Bool, UInt64) -> Bool
 
     private let client: NSObject?
     /// The built-in keyboard's id, looked up once; nil when there is no built-in backlight.
@@ -54,15 +55,22 @@ final class KeyboardBacklightClient: KeyboardBacklight {
     private static let settleTimeout: TimeInterval = 0.3
     private static let settlePollMicroseconds: UInt32 = 5_000
 
-    /// Sets the level and returns once macOS reports it (or after a short wait if it never does).
-    func writeLevel(_ level: Float) {
-        guard let client, let keyboardID, let call: SetCall = call(client, "setBrightness:forKeyboard:") else { return }
-        _ = call(client, Selector(("setBrightness:forKeyboard:")), min(max(level, 0), 1), keyboardID)
+    /// The plain setter always fades over 350 ms up and 500 ms down; this one takes the fade's length.
+    func writeLevel(_ level: Float, fadeMilliseconds: Int) {
+        guard let client, let keyboardID else { return }
+        let target = min(max(level, 0), 1)
+        let fading = "setBrightness:fadeSpeed:commit:forKeyboard:"
+        if let call: FadeCall = call(client, fading) {
+            _ = call(client, Selector((fading)), target, Int32(max(fadeMilliseconds, 0)), true, keyboardID)
+        } else if let call: SetCall = call(client, "setBrightness:forKeyboard:") {
+            _ = call(client, Selector(("setBrightness:forKeyboard:")), target, keyboardID)
+        }
     }
 
+    /// Sets the level at once and returns when macOS reports it (or after a short wait if it never does).
     func setLevel(_ level: Float) {
         let target = min(max(level, 0), 1)
-        writeLevel(target)
+        writeLevel(target, fadeMilliseconds: 0)
         let deadline = Date().addingTimeInterval(Self.settleTimeout)
         while abs(self.level - target) > Self.settledTolerance, Date() < deadline {
             usleep(Self.settlePollMicroseconds)

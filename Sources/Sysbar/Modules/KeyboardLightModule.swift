@@ -38,7 +38,8 @@ final class KeyboardLightModule: SysbarModule {
     }
 
     func commandItems() -> [CommandItem] {
-        guard isOn, KeyboardLightController.isAvailableHere else { return [] }
+        // Typing glow sets the light itself, so there is nothing to switch by hand.
+        guard isOn, KeyboardLightController.isAvailableHere, host.preferences.keyboardLightMode != .typingGlow else { return [] }
         controller.refresh()
         let words = ["keyboard", "backlight", "light", "keyboard light", L("Keyboard light")]
         let titleOn = L("Turn Keyboard Light On"), titleOff = L("Turn Keyboard Light Off")

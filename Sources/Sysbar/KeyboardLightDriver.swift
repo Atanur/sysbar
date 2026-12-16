@@ -2,8 +2,8 @@ import CoreGraphics
 import Foundation
 import SysbarCore
 
-/// Runs the keyboard light's modes. It only reads how long ago the keyboard and mouse were last used,
-/// which needs no permission and says nothing about which keys were pressed.
+/// Runs the keyboard light's modes. "Off when idle" reads how long ago the keyboard and mouse were last
+/// used; "Typing glow" asks only whether any key is down right now. Neither keeps which keys were pressed.
 ///
 /// While a mode runs it changes the light, so the level the user had is saved first and put back when
 /// the mode ends, when Sysbar quits and, if Sysbar was killed, at the next launch.
@@ -24,27 +24,31 @@ final class KeyboardLightDriver {
     private var glow = TypingGlow(restingPercent: KeyboardLightSettings.defaultResting, typingPercent: KeyboardLightSettings.defaultTyping)
     /// What the light was last told: nil before the mode starts, so the first tick sets it.
     private var isGlowing: Bool?
+    private var typing = TypingTracker()
     private var idleThreshold = KeyboardLightSettings.defaultIdleSeconds
     /// Called after the light changed, so the UI reads it again.
     var onChange: (() -> Void)?
-    /// Seconds since the last input of any kind, and since the last key press; read from the system,
-    /// and replaced in tests.
+    /// Seconds since the last input of any kind, whether a key other than a modifier is down, and a
+    /// clock that only moves forward; read from the system, and replaced in tests.
     private let secondsSinceInput: () -> Double
-    private let secondsSinceKey: () -> Double
+    private let anyKeyDown: () -> Bool
+    private let clock: () -> Double
 
     init(
         backlight: KeyboardBacklight, keyboard: KeyboardLightSwitch,
         secondsSinceInput: @escaping () -> Double = {
             CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: KeyboardLightDriver.anyInput)
         },
-        secondsSinceKey: @escaping () -> Double = {
-            CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown)
-        }
+        anyKeyDown: @escaping () -> Bool = {
+            TypingKeys.all.contains { !TypingKeys.isModifier($0) && CGEventSource.keyState(.hidSystemState, key: $0) }
+        },
+        clock: @escaping () -> Double = { ProcessInfo.processInfo.systemUptime }
     ) {
         self.backlight = backlight
         self.keyboard = keyboard
         self.secondsSinceInput = secondsSinceInput
-        self.secondsSinceKey = secondsSinceKey
+        self.anyKeyDown = anyKeyDown
+        self.clock = clock
         recoverAfterCrash()
     }
 
@@ -52,17 +56,24 @@ final class KeyboardLightDriver {
     /// only updates its numbers.
     func configure(mode newMode: KeyboardLightMode, idleSeconds: Int, restingPercent: Int, typingPercent: Int) {
         idleThreshold = KeyboardLightSettings.idleSeconds(idleSeconds)
-        glow = TypingGlow(restingPercent: restingPercent, typingPercent: typingPercent)
+        let newGlow = TypingGlow(restingPercent: restingPercent, typingPercent: typingPercent)
+        // Changed levels are sent at the next tick, as if the mode had just started.
+        if newGlow != glow { isGlowing = nil }
+        glow = newGlow
         guard newMode != mode else { return }
         stop()
         mode = newMode
         guard newMode != .manual, backlight.isPresent else { return }
         UserDefaults.standard.set(backlight.level, forKey: Self.baseKey)
         isGlowing = nil
+        typing = TypingTracker()
         let interval = newMode == .typingGlow ? Self.glowTick : Self.idleTick
-        timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
+        let timer = Timer(timeInterval: interval, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }
+        // Common modes, so it keeps running while one of Sysbar's own sliders or menus is tracked.
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
     }
 
     /// Ends the mode and puts the light back as the user had it.
@@ -76,8 +87,10 @@ final class KeyboardLightDriver {
 
     private func restoreBase() {
         guard let base = UserDefaults.standard.object(forKey: Self.baseKey) as? Float else { return }
+        // With the lid closed macOS ignores the level, so it stays saved for the next launch.
+        guard keyboard.canSwitch else { return }
+        backlight.setLevel(base)
         UserDefaults.standard.removeObject(forKey: Self.baseKey)
-        if keyboard.canSwitch { backlight.setLevel(base) }
         onChange?()
     }
 
@@ -110,11 +123,12 @@ final class KeyboardLightDriver {
         onChange?()
     }
 
-    /// Tells the light only when the typist starts or stops, and leaves the fade to the keyboard.
+    /// Tells the light only when the typist starts or stops, with how long the keyboard is to take
+    /// getting there. A key pressed while it falls starts the rise from where the light is.
     private func tickGlow() {
-        let glowing = glow.isGlowing(secondsSinceKey: secondsSinceKey())
+        let glowing = typing.isTyping(anyKeyDown: anyKeyDown(), now: clock(), hold: glow.holdSeconds)
         guard glowing != isGlowing else { return }
         isGlowing = glowing
-        backlight.writeLevel(glow.level(isGlowing: glowing))
+        backlight.writeLevel(glow.level(isGlowing: glowing), fadeMilliseconds: glow.fadeMilliseconds(isGlowing: glowing))
     }
 }

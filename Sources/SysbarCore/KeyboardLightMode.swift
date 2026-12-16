@@ -48,13 +48,16 @@ public enum KeyboardLightIdle {
 
 /// The two levels the light has while typing: its typing level while keys are pressed and for a
 /// moment after, then its resting level. Nothing in between is commanded: the keyboard fades between
-/// them itself, and a stream of small steps on top of that fade would only keep it from arriving.
+/// them itself, over the time it is given with each level.
 public struct TypingGlow: Equatable, Sendable {
     public var resting: Float
     public var typing: Float
     /// How long after the last key the typist still counts as typing: longer than the gap between keys
     /// of an average typist (about 200 ms at 60 words a minute), so the light does not dip between letters.
     public var holdSeconds: Double = 0.4
+    /// How long the keyboard takes to reach the typing level, and to fall back to the resting one.
+    public var riseMilliseconds = 30
+    public var fallMilliseconds = 250
 
     public init(restingPercent: Int, typingPercent: Int) {
         let range = KeyboardLightSettings.glowRange(resting: restingPercent, typing: typingPercent)
@@ -62,8 +65,30 @@ public struct TypingGlow: Equatable, Sendable {
         typing = Float(range.typing) / 100
     }
 
-    /// Whether the typist is still typing, `secondsSinceKey` after the last key.
-    public func isGlowing(secondsSinceKey age: Double) -> Bool { age < holdSeconds }
-
     public func level(isGlowing: Bool) -> Float { isGlowing ? typing : resting }
+    public func fadeMilliseconds(isGlowing: Bool) -> Int { isGlowing ? riseMilliseconds : fallMilliseconds }
+}
+
+/// Whether the user is typing, from whether a key is down right now. It keeps its own clock: macOS's
+/// "seconds since the last key" only moves in half-second steps, too coarse to follow typing.
+public struct TypingTracker: Sendable {
+    private var lastKeyAt: Double?
+
+    public init() {}
+
+    /// Typing while a key is down, and for `hold` seconds after the last one was. `now` is any clock
+    /// that only moves forward, in seconds.
+    public mutating func isTyping(anyKeyDown: Bool, now: Double, hold: Double) -> Bool {
+        if anyKeyDown { lastKeyAt = now }
+        guard let lastKeyAt else { return false }
+        return now - lastKeyAt < hold
+    }
+}
+
+/// Which keys count as typing.
+public enum TypingKeys {
+    /// Every key code a keyboard has.
+    public static let all: Range<UInt16> = 0..<128
+    /// Command, Shift, Caps Lock, Option, Control and fn, either side: held alone they are not typing.
+    public static func isModifier(_ keyCode: UInt16) -> Bool { (54...63).contains(keyCode) }
 }

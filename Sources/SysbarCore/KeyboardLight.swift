@@ -9,12 +9,13 @@ public protocol KeyboardBacklight: AnyObject {
     /// macOS ignores a level set now, because the lid is closed. The light merely being off is not this.
     var isSuppressed: Bool { get }
     func setLevel(_ level: Float)
-    /// Sets the level without waiting for macOS to report it: for a fade, which sets it many times a second.
-    func writeLevel(_ level: Float)
+    /// Tells the keyboard to go to the level over `fadeMilliseconds`, and returns at once. A level
+    /// sent while it fades starts a new fade from where the light is.
+    func writeLevel(_ level: Float, fadeMilliseconds: Int)
 }
 
 public extension KeyboardBacklight {
-    func writeLevel(_ level: Float) { setLevel(level) }
+    func writeLevel(_ level: Float, fadeMilliseconds: Int) { setLevel(level) }
 }
 
 /// Turns a keyboard backlight on and off, and on again at the level it had.
