@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sysbar.atanur.dev/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/system-monitor/</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/notch/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/keep-awake/</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/stash/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/timers/</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/extensions/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/agent-usage/</loc>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/changelog/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/ar/</loc>
@@ -98,11 +98,11 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/de/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/es/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/fr/</loc>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/tr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/zh-hans/</loc>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/de/notch/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/ja/notch/</loc>
@@ -166,7 +166,7 @@
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/tr/notch/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://sysbar.atanur.dev/zh-hans/notch/</loc>

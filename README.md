@@ -66,7 +66,7 @@ Sysbar is in 13 languages and follows your system language. Every feature is exp
 ## Write an extension
 
 An extension is a folder with a `manifest.json` and a `main.js`. Copy [Extensions/Template](Extensions/Template),
-load it in **Settings › Extensions › Load Folder…**, and it reloads every time you save. It can only do what its
+load it in **Settings › Extensions › Add › Load Folder…**, and it reloads every time you save. It can only do what its
 manifest asks for and you allow: requests to the hosts it lists, notifications, the clipboard. The
 [guide](Extensions/README.md) has the API, and [sysbar.d.ts](Extensions/sysbar.d.ts) its types.
 

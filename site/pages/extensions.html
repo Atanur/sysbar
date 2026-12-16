@@ -39,7 +39,7 @@ order: 32
         <li><strong>A small item beside the notch.</strong> An icon and up to 16 characters.</li>
         <li><strong>A tab of its own</strong> in the panel and the island, with sections of rows that can show values and progress bars.</li>
       </ul>
-      <p>Load a folder with <strong>Settings › Extensions › Load Folder…</strong>. Sysbar reloads it each time you save a file in it, and a log in the row's menu shows what it wrote and where it failed. Extensions you load are listed under <strong>Community</strong> and get a page in the Settings sidebar while they are on.</p>
+      <p>Load a folder with <strong>Settings › Extensions › Add › Load Folder…</strong>. Sysbar reloads it each time you save a file in it, and <strong>Show Log</strong> on its page shows what it wrote and where it failed. Extensions you load are listed with every other extension, and each opens its own page from the list.</p>
     </section>
 
     <section>
@@ -59,7 +59,7 @@ order: 32
       <ol>
         <li>Download the <a href="https://github.com/Atanur/sysbar/tree/main/Extensions">Extensions folder</a> from GitHub, or only <code>Examples/hello</code>. For a clean start, copy the <a href="https://github.com/Atanur/sysbar/tree/main/Extensions/Template">Template</a> folder instead.</li>
         <li>Turn on the Command Bar in <strong>Settings › Extensions</strong>.</li>
-        <li>Open <strong>Settings › Extensions</strong> and click <strong>Load Folder…</strong>, then choose the folder.</li>
+        <li>Open <strong>Settings › Extensions</strong> and click <strong>Add</strong>, then <strong>Load Folder…</strong>, then choose the folder.</li>
         <li>Turn it on. Sysbar lists what it asks for and asks first.</li>
         <li>Open the Command Bar with <kbd>⌘</kbd><kbd>Space</kbd> and type <code>count</code> or <code>hello</code>.</li>
       </ol>
@@ -233,7 +233,7 @@ setInterval(check, 15 * 60 * 1000);</code></pre>
 
     <section>
       <h2>Installing an extension</h2>
-      <p>Copy its folder into <code>~/Library/Application Support/Sysbar/Extensions/</code>. <strong>Open Extensions Folder</strong> in Settings › Extensions opens it. Extensions there are installed for good; folders loaded with Load Folder… are for development, and removing one only makes Sysbar stop loading it, without touching the folder. A place to publish extensions, so that others can install them from inside Sysbar, is planned and not available yet.</p>
+      <p>Copy its folder into <code>~/Library/Application Support/Sysbar/Extensions/</code>. <strong>Open Extensions Folder</strong>, in the Add menu of Settings › Extensions, opens it. Extensions there are installed for good; folders loaded with Load Folder… are for development, and removing one only makes Sysbar stop loading it, without touching the folder. A place to publish extensions, so that others can install them from inside Sysbar, is planned and not available yet.</p>
       <p>The author guide, the types and the examples are on GitHub:</p>
       <ul>
         <li><a href="https://github.com/Atanur/sysbar/blob/main/Extensions/README.md">Extensions/README.md</a>, the author guide;</li>

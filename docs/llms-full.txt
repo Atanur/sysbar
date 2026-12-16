@@ -223,7 +223,7 @@ While a full-screen app, such as a video or a game, is on a display, that displa
 
 ### Switch between the notch and the menu bar
 
-The first-run welcome asks where Sysbar lives, in the menu bar or around the notch. To change it later, open Settings › General › Location and choose Notch. On a Mac without a notch the choice reads Top of screen. Sysbar then leaves the menu bar. Choose Menu bar to put it back whenever you like.
+The first-run welcome asks where Sysbar lives, in the menu bar or around the notch. To change it later, open Settings › Menu bar and choose Notch under Show Sysbar in; the page then takes the name Notch. On a Mac without a notch the choice reads Top of screen. Sysbar then leaves the menu bar. Choose Menu bar to put it back whenever you like.
 
 ### Questions
 
@@ -245,7 +245,7 @@ It stays out of the way. While a full-screen app is on a display, that display's
 
 **How do I move Sysbar back to the menu bar?**
 
-Open Settings › General › Location and choose Menu bar. The readings go back to the menu bar, and the island at the top of the screen goes away.
+Open Settings › Notch and choose Menu bar under Show Sysbar in. The readings go back to the menu bar, and the island at the top of the screen goes away.
 
 ---
 
@@ -510,7 +510,7 @@ Yes. Sysbar's Stash is free and open source under the MIT license. It needs macO
 
 **How do I drag files to the notch on a Mac?**
 
-Turn on Stash, and put Sysbar around the notch in Settings › General › Location. Then drag files toward the notch. It opens downward into a picker with one tile per stash, and you drop the files on the one you want.
+Turn on Stash, and put Sysbar around the notch in Settings › Menu bar, under Show Sysbar in. Then drag files toward the notch. It opens downward into a picker with one tile per stash, and you drop the files on the one you want.
 
 **Does a stash copy or move my files?**
 
@@ -1042,7 +1042,7 @@ An extension is a folder with two files: manifest.json, which says who it is and
 - A small item beside the notch. An icon and up to 16 characters.
 - A tab of its own in the panel and the island, with sections of rows that can show values and progress bars.
 
-Load a folder with Settings › Extensions › Load Folder…. Sysbar reloads it each time you save a file in it, and a log in the row's menu shows what it wrote and where it failed. Extensions you load are listed under Community and get a page in the Settings sidebar while they are on.
+Load a folder with Settings › Extensions › Add › Load Folder…. Sysbar reloads it each time you save a file in it, and Show Log on its page shows what it wrote and where it failed. Extensions you load are listed with every other extension, and each opens its own page from the list.
 
 ### What an extension can and cannot do
 
@@ -1058,7 +1058,7 @@ All extensions share one JavaScript engine, so each extra one costs about 0.1 to
 ### Try one in a minute
 - Download the Extensions folder from GitHub, or only Examples/hello. For a clean start, copy the Template folder instead.
 - Turn on the Command Bar in Settings › Extensions.
-- Open Settings › Extensions and click Load Folder…, then choose the folder.
+- Open Settings › Extensions and click Add, then Load Folder…, then choose the folder.
 - Turn it on. Sysbar lists what it asks for and asks first.
 - Open the Command Bar with ⌘Space and type count or hello.
 
@@ -1232,7 +1232,7 @@ Show Log in the extension's row menu shows what it wrote with console.log, and i
 
 ### Installing an extension
 
-Copy its folder into ~/Library/Application Support/Sysbar/Extensions/. Open Extensions Folder in Settings › Extensions opens it. Extensions there are installed for good; folders loaded with Load Folder… are for development, and removing one only makes Sysbar stop loading it, without touching the folder. A place to publish extensions, so that others can install them from inside Sysbar, is planned and not available yet.
+Copy its folder into ~/Library/Application Support/Sysbar/Extensions/. Open Extensions Folder, in the Add menu of Settings › Extensions, opens it. Extensions there are installed for good; folders loaded with Load Folder… are for development, and removing one only makes Sysbar stop loading it, without touching the folder. A place to publish extensions, so that others can install them from inside Sysbar, is planned and not available yet.
 
 The author guide, the types and the examples are on GitHub:
 - Extensions/README.md, the author guide;
