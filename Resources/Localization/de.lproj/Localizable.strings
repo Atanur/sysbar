@@ -1256,3 +1256,5 @@
 "Typing glow" = "Tipp-Leuchten";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "Beim Tipp-Leuchten stellt der Modus die Helligkeit selbst ein; wähle Manuell, um sie von Hand einzustellen.";
 "seconds" = "Sekunden";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "Ohne Bedienungshilfen verbirgt macOS die getippten Buchstaben vor Sysbar, sodass die Beleuchtung nur Tasten wie den Pfeiltasten und Löschen folgt.";
+"Typing glow: sees that a key was pressed in any app, never which one" = "Tipp-Leuchten: sieht, dass in einer App eine Taste gedrückt wurde, nie welche";

@@ -1256,3 +1256,5 @@
 "Typing glow" = "打字发光";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "打字发光模式会自行调节亮度；选择手动可自行设置。";
 "seconds" = "秒";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "没有辅助功能权限时，macOS 会对 Sysbar 隐藏你输入的字母，灯光只会跟随方向键和删除键等按键。";
+"Typing glow: sees that a key was pressed in any app, never which one" = "打字发光：只知道任意应用中有按键被按下，从不知道是哪个键";

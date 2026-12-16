@@ -1256,3 +1256,5 @@
 "Typing glow" = "Éclat à la frappe";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "Avec l'éclat à la frappe, le mode règle la luminosité ; choisissez Manuel pour la régler à la main.";
 "seconds" = "secondes";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "Sans Accessibilité, macOS cache à Sysbar les lettres que vous tapez ; la lumière ne suit que des touches comme les flèches et Supprimer.";
+"Typing glow: sees that a key was pressed in any app, never which one" = "Éclat à la frappe : voit qu'une touche a été pressée dans une app, jamais laquelle";

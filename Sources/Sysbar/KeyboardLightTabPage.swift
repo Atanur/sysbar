@@ -4,6 +4,7 @@ import SysbarCore
 /// The mode, and the numbers the chosen mode uses. Shared by the tab and the Settings page.
 struct KeyboardLightModeControls: View {
     @ObservedObject var preferences: Preferences
+    @ObservedObject private var typing = TypingMonitor.shared
 
     private static let idleChoices = [10, 30, 60, 120, 300]
 
@@ -27,11 +28,34 @@ struct KeyboardLightModeControls: View {
                 }
                 note(L("Turns the light off when you stop using the keyboard and mouse, and back on when you start again."))
             case .typingGlow:
-                percentSlider(L("Resting brightness"), value: $preferences.keyboardLightResting, range: KeyboardLightSettings.restingRange)
-                percentSlider(L("Typing brightness"), value: $preferences.keyboardLightTyping, range: KeyboardLightSettings.typingRange)
+                percentSlider(L("Resting brightness"), value: glowBinding(\.resting), range: KeyboardLightSettings.restingRange)
+                percentSlider(L("Typing brightness"), value: glowBinding(\.typing), range: KeyboardLightSettings.typingRange)
                 note(L("The light rests dim and brightens while you type, then fades back."))
+                if !typing.hasAccess {
+                    HStack(alignment: .firstTextBaseline) {
+                        Label(L("Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete."), systemImage: "exclamationmark.triangle")
+                            .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                        Spacer()
+                        Button(L("Allow…")) { typing.requestAccess() }
+                    }
+                }
             }
         }
+    }
+
+    /// One of the two glow levels. Both are stored as the pair the light really uses, so the typing
+    /// level a slider shows is never below what the light does.
+    private func glowBinding(_ part: WritableKeyPath<(resting: Int, typing: Int), Int>) -> Binding<Int> {
+        Binding(
+            get: { KeyboardLightSettings.glowRange(resting: preferences.keyboardLightResting, typing: preferences.keyboardLightTyping)[keyPath: part] },
+            set: { value in
+                var pair = (resting: preferences.keyboardLightResting, typing: preferences.keyboardLightTyping)
+                pair[keyPath: part] = value
+                let used = KeyboardLightSettings.glowRange(resting: pair.resting, typing: pair.typing)
+                preferences.keyboardLightResting = used.resting
+                preferences.keyboardLightTyping = used.typing
+            }
+        )
     }
 
     private func percentSlider(_ title: String, value: Binding<Int>, range: ClosedRange<Int>) -> some View {
@@ -76,7 +100,7 @@ struct KeyboardLightTabPage: View {
                 .frame(width: 36)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("Keyboard light")).font(.headline)
-                Text(light.isOn ? L("On") : L("Off")).foregroundStyle(.secondary)
+                Text(isManualControl ? (light.isOn ? L("On") : L("Off")) : L("Typing glow")).foregroundStyle(.secondary)
             }
             Spacer()
             Toggle("", isOn: Binding(get: { light.isOn }, set: { light.setOn($0) }))

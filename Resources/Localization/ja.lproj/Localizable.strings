@@ -1256,3 +1256,5 @@
 "Typing glow" = "入力時に光る";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "「入力時に光る」では明るさはモードが調整します。手動で調整するには「手動」を選んでください。";
 "seconds" = "秒";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "アクセシビリティの許可がないと、macOSは入力した文字をSysbarから隠すため、ライトは矢印キーやDeleteなどのキーにしか反応しません。";
+"Typing glow: sees that a key was pressed in any app, never which one" = "入力時に光る：いずれかのアプリでキーが押されたことだけを検知し、どのキーかは見ません";

@@ -1256,3 +1256,5 @@
 "Typing glow" = "Подсветка при наборе";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "В режиме «Подсветка при наборе» яркость задаётся автоматически; выберите «Вручную», чтобы задать её самому.";
 "seconds" = "секунд";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "Без доступа «Универсальный доступ» macOS скрывает от Sysbar набираемые буквы, поэтому подсветка реагирует только на клавиши вроде стрелок и Delete.";
+"Typing glow: sees that a key was pressed in any app, never which one" = "Подсветка при наборе: видит, что в любом приложении нажата клавиша, но не какая именно";

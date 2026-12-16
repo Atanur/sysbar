@@ -1256,3 +1256,5 @@
 "Typing glow" = "Typgloed";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "Bij typgloed stelt de modus de helderheid zelf in; kies Handmatig om haar zelf in te stellen.";
 "seconds" = "seconden";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "Zonder Toegankelijkheid verbergt macOS de letters die je typt voor Sysbar, dus de verlichting volgt alleen toetsen zoals de pijlen en Delete.";
+"Typing glow: sees that a key was pressed in any app, never which one" = "Typgloed: ziet dat er in een app een toets is ingedrukt, nooit welke";

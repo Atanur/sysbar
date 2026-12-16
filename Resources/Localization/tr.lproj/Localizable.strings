@@ -1256,3 +1256,5 @@
 "Typing glow" = "Yazarken parla";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "Yazarken parla modunda parlaklığı mod ayarlar; elle ayarlamak için Elle'yi seç.";
 "seconds" = "saniye";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "Erişilebilirlik izni olmadan macOS yazdığın harfleri Sysbar'dan gizler; ışık yalnızca ok tuşları ve Sil gibi tuşları izler.";
+"Typing glow: sees that a key was pressed in any app, never which one" = "Yazarken parla: herhangi bir uygulamada bir tuşa basıldığını görür, hangisi olduğunu asla";

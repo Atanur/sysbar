@@ -51,6 +51,7 @@ final class KeyboardLightController: ObservableObject {
     @discardableResult
     func setOn(_ on: Bool) -> Bool {
         let done = keyboard.setOn(on)
+        driver.userChangedLevel()
         UserDefaults.standard.set(keyboard.lastOnLevel, forKey: Self.lastLevelKey)
         refresh()
         return done
@@ -59,6 +60,7 @@ final class KeyboardLightController: ObservableObject {
     @discardableResult
     func setLevel(_ level: Float) -> Bool {
         let done = keyboard.setLevel(level)
+        driver.userChangedLevel()
         UserDefaults.standard.set(keyboard.lastOnLevel, forKey: Self.lastLevelKey)
         refresh()
         return done

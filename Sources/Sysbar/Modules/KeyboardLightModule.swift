@@ -28,8 +28,10 @@ final class KeyboardLightModule: SysbarModule {
 
     func notchFeature(_ snapshot: Snapshot) -> NotchFeature? {
         guard isOn, KeyboardLightController.isAvailableHere else { return nil }
-        let value = controller.isOn ? L("On") : L("Off")
-        return NotchFeature(section: .keyboardLight, kind: .keyboardLight(isOn: controller.isOn), value: value)
+        // Typing glow turns the light on and off with every burst of typing: the icon shows the mode instead.
+        let glows = host.preferences.keyboardLightMode == .typingGlow
+        let value = glows ? L("Typing glow") : controller.isOn ? L("On") : L("Off")
+        return NotchFeature(section: .keyboardLight, kind: .keyboardLight(isOn: glows || controller.isOn), value: value)
     }
 
     func uninstall() {

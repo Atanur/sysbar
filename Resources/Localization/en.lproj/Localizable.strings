@@ -1104,6 +1104,7 @@
 "Typing brightness" = "Typing brightness";
 "Typing glow" = "Typing glow";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "Typing glow sets the brightness itself; choose Manual to set it by hand.";
+"Typing glow: sees that a key was pressed in any app, never which one" = "Typing glow: sees that a key was pressed in any app, never which one";
 "Typing this word runs %@ first." = "Typing this word runs %@ first.";
 "Undo" = "Undo";
 "Unit conversion" = "Unit conversion";
@@ -1190,6 +1191,7 @@
 "Windows in Rows" = "Windows in Rows";
 "With ⌘Space it takes Spotlight's shortcut, and gives it back when turned off." = "With ⌘Space it takes Spotlight's shortcut, and gives it back when turned off.";
 "With ⌘⇥, the Switcher takes the place of the app switcher macOS has, and gives it back when it is turned off or Sysbar quits." = "With ⌘⇥, the Switcher takes the place of the app switcher macOS has, and gives it back when it is turned off or Sysbar quits.";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete.";
 "Without it OpenCode shows what you used, from its own statistics. With it, the 5-hour, weekly and monthly limits of your OpenCode Go plan show too. The key is read each time, kept nowhere and never logged, and no other address is asked." = "Without it OpenCode shows what you used, from its own statistics. With it, the 5-hour, weekly and monthly limits of your OpenCode Go plan show too. The key is read each time, kept nowhere and never logged, and no other address is asked.";
 "Without it, Arrange cannot move windows." = "Without it, Arrange cannot move windows.";
 "Without it, the Switcher lists apps only, as ⌘⇥ does." = "Without it, the Switcher lists apps only, as ⌘⇥ does.";

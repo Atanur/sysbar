@@ -1256,3 +1256,5 @@
 "Typing glow" = "توهج الكتابة";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "في وضع توهج الكتابة يضبط الوضع السطوع بنفسه؛ اختر يدوي لضبطه بنفسك.";
 "seconds" = "ثانية";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "بدون إذن إمكانية الوصول يخفي macOS الأحرف التي تكتبها عن Sysbar، فتتبع الإضاءة مفاتيح مثل الأسهم والحذف فقط.";
+"Typing glow: sees that a key was pressed in any app, never which one" = "توهج الكتابة: يرى أن مفتاحًا ضُغط في أي تطبيق، ولا يرى أي مفتاح";

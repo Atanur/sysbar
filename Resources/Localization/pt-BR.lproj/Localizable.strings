@@ -1256,3 +1256,5 @@
 "Typing glow" = "Brilho ao digitar";
 "Typing glow sets the brightness itself; choose Manual to set it by hand." = "No brilho ao digitar, o modo ajusta o brilho; escolha Manual para ajustá-lo à mão.";
 "seconds" = "segundos";
+"Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete." = "Sem Acessibilidade, o macOS esconde do Sysbar as letras que você digita, então a luz só acompanha teclas como as setas e Apagar.";
+"Typing glow: sees that a key was pressed in any app, never which one" = "Brilho ao digitar: vê que uma tecla foi pressionada em qualquer app, nunca qual";

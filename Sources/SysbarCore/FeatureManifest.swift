@@ -8,8 +8,10 @@ public enum FeatureID: String, CaseIterable, Sendable {
     /// What the feature uses beyond Sysbar itself, in the order the list shows it.
     public var uses: [FeatureUse] {
         switch self {
-        case .system, .timers, .keyboardLight:
+        case .system, .timers:
             []
+        case .keyboardLight:
+            [FeatureUse(.accessibility, L("Typing glow: sees that a key was pressed in any app, never which one"), isOptional: true)]
         case .fans:
             [FeatureUse(.privilegedHelper, L("Sets the fans' speeds, through a helper that runs as administrator"))]
         case .keepAwake:
