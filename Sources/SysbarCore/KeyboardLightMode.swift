@@ -46,16 +46,15 @@ public enum KeyboardLightIdle {
     }
 }
 
-/// How bright the light is while typing: at its typing level while keys are pressed and a moment
-/// after, then back to its resting level over a short fade.
+/// The two levels the light has while typing: its typing level while keys are pressed and for a
+/// moment after, then its resting level. Nothing in between is commanded: the keyboard fades between
+/// them itself, and a stream of small steps on top of that fade would only keep it from arriving.
 public struct TypingGlow: Equatable, Sendable {
     public var resting: Float
     public var typing: Float
-    /// How long it stays at the typing level after the last key: longer than the gap between keys of an
-    /// average typist (about 200 ms at 60 words a minute), so the light does not dip between letters.
+    /// How long after the last key the typist still counts as typing: longer than the gap between keys
+    /// of an average typist (about 200 ms at 60 words a minute), so the light does not dip between letters.
     public var holdSeconds: Double = 0.4
-    /// How long the fade back to resting takes once the typist has stopped.
-    public var fallSeconds: Double = 0.25
 
     public init(restingPercent: Int, typingPercent: Int) {
         let range = KeyboardLightSettings.glowRange(resting: restingPercent, typing: typingPercent)
@@ -63,20 +62,8 @@ public struct TypingGlow: Equatable, Sendable {
         typing = Float(range.typing) / 100
     }
 
-    /// Where the light should be, `secondsSinceKey` after the last key.
-    public func target(secondsSinceKey age: Double) -> Float {
-        guard age > holdSeconds else { return typing }
-        guard age < holdSeconds + fallSeconds else { return resting }
-        let fade = Float((age - holdSeconds) / fallSeconds)
-        return typing - (typing - resting) * fade
-    }
+    /// Whether the typist is still typing, `secondsSinceKey` after the last key.
+    public func isGlowing(secondsSinceKey age: Double) -> Bool { age < holdSeconds }
 
-    /// One step of a frame, `dt` seconds long, from `current` toward `target`: it may rise or fall by
-    /// no more than the rate allows, so a key press brightens the light over a few milliseconds
-    /// instead of snapping.
-    public static func step(current: Float, target: Float, dt: Double, risePerSecond: Float = 25, fallPerSecond: Float = 10) -> Float {
-        let delta = target - current
-        let limit = Float(dt) * (delta > 0 ? risePerSecond : fallPerSecond)
-        return abs(delta) <= limit ? target : current + (delta > 0 ? limit : -limit)
-    }
+    public func level(isGlowing: Bool) -> Float { isGlowing ? typing : resting }
 }

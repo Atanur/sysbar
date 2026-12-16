@@ -12,8 +12,6 @@ final class KeyboardLightDriver {
     private static let baseKey = "keyboardLightBaseLevel"
     private static let idleTick: TimeInterval = 1
     private static let glowTick: TimeInterval = 1.0 / 60
-    /// A write is only worth making when the level moved by at least this much.
-    private static let writeStep: Float = 0.01
     /// Any kind of input: the all-ones event type CoreGraphics counts every event under.
     fileprivate static let anyInput = CGEventType(rawValue: ~0)!
 
@@ -24,8 +22,8 @@ final class KeyboardLightDriver {
     /// Set while the idle mode has put the light out: the level to bring back.
     private var levelBeforeIdle: Float?
     private var glow = TypingGlow(restingPercent: KeyboardLightSettings.defaultResting, typingPercent: KeyboardLightSettings.defaultTyping)
-    private var glowLevel: Float = 0
-    private var lastTick = Date()
+    /// What the light was last told: nil before the mode starts, so the first tick sets it.
+    private var isGlowing: Bool?
     private var idleThreshold = KeyboardLightSettings.defaultIdleSeconds
     /// Called after the light changed, so the UI reads it again.
     var onChange: (() -> Void)?
@@ -60,8 +58,7 @@ final class KeyboardLightDriver {
         mode = newMode
         guard newMode != .manual, backlight.isPresent else { return }
         UserDefaults.standard.set(backlight.level, forKey: Self.baseKey)
-        glowLevel = backlight.level
-        lastTick = Date()
+        isGlowing = nil
         let interval = newMode == .typingGlow ? Self.glowTick : Self.idleTick
         timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
@@ -113,15 +110,11 @@ final class KeyboardLightDriver {
         onChange?()
     }
 
+    /// Tells the light only when the typist starts or stops, and leaves the fade to the keyboard.
     private func tickGlow() {
-        let now = Date()
-        let dt = now.timeIntervalSince(lastTick)
-        lastTick = now
-        let age = secondsSinceKey()
-        let next = TypingGlow.step(current: glowLevel, target: glow.target(secondsSinceKey: age), dt: dt)
-        let reachedTarget = next == glow.resting || next == glow.typing
-        guard next != glowLevel, abs(next - glowLevel) >= Self.writeStep || reachedTarget else { return }
-        glowLevel = next
-        backlight.writeLevel(next)
+        let glowing = glow.isGlowing(secondsSinceKey: secondsSinceKey())
+        guard glowing != isGlowing else { return }
+        isGlowing = glowing
+        backlight.writeLevel(glow.level(isGlowing: glowing))
     }
 }
