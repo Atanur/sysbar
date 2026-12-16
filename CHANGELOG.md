@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.17.1 — 2026-12-16
+
+- **Keyboard light**: Typing glow and Typing speed now also follow Command, Option, Control, Shift, fn and Caps Lock, and the volume, mute, brightness and media keys. Before, only the keys that are not modifiers counted, so the light stayed dark while you changed the volume or held a shortcut.
+
 ## 0.17.0 — 2026-12-16
 
 - **Keyboard light**: a new extension, off until you turn it on, for MacBooks with a backlit keyboard. Turn the keyboard backlight on or off, and set its brightness in percent, from its own tab on the island and in the menu bar's panel, from Settings › Extensions › Keyboard light, or from the Command Bar. It remembers the brightness the light had and comes back to it. macOS ignores the light while the lid is closed, so the controls are unavailable until you open it. It is not offered on a Mac without a keyboard backlight.
