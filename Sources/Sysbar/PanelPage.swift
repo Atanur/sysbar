@@ -5,54 +5,40 @@ import SwiftUI
 /// Which cards appear is chosen per device, on its page.
 struct PanelGroups: View {
     @ObservedObject var preferences: Preferences
-    /// Opens this Mac's page, where its cards are chosen.
-    let showThisMac: () -> Void
 
     var body: some View {
-        Group {
-            SettingsGroup(
-                title: L("Cards"),
-                footer: L("Each device's page, under Devices, sets which cards its tab shows and in what order.")
-            ) {
-                SettingsRow(title: L("Card layout"), subtitle: layoutDetail) {
-                    Picker(L("Card layout"), selection: $preferences.cardLayout) {
-                        ForEach(CardLayoutMode.allCases, id: \.self) { Text($0.title).tag($0) }
-                    }
-                    .labelsHidden()
-                    .pickerStyle(.menu)
-                    .fixedSize()
+        SettingsGroup(
+            title: L("In the panel"),
+            footer: L("Each device's page, under Devices, sets which cards its tab shows and in what order.")
+        ) {
+            SettingsRow(title: L("Card layout"), subtitle: layoutDetail) {
+                Picker(L("Card layout"), selection: $preferences.cardLayout) {
+                    ForEach(CardLayoutMode.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
-                RowDivider()
-                SettingsRow(title: L("Cards"), subtitle: L("Chosen for each device")) {
-                    Button(L("Show this Mac's cards"), action: showThisMac)
-                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .fixedSize()
             }
-
-            SettingsGroup(title: L("Top apps")) {
-                SettingsRow(title: L("Show table")) {
-                    RowToggle(isOn: $preferences.showsApps)
-                }
+            RowDivider()
+            SettingsRow(title: L("Show table")) {
+                RowToggle(isOn: $preferences.showsApps)
+            }
+            if preferences.showsApps {
                 RowDivider()
                 SettingsRow(title: L("Row count")) {
                     Stepper(value: $preferences.appRows, in: Preferences.appRowRange) {
                         Text("\(preferences.appRows)").monospacedDigit().frame(minWidth: 20, alignment: .trailing)
                     }
-                    .disabled(!preferences.showsApps)
                     .accessibilityLabel(L("Row count"))
                     .accessibilityValue("\(preferences.appRows)")
                 }
-            }
-
-            SettingsGroup(title: L("Table columns"), footer: L("At least one column must stay visible.")) {
-                ForEach(Array(AppSortKey.allCases.enumerated()), id: \.element) { index, column in
-                    if index > 0 { RowDivider() }
-                    SettingsRow(title: column.columnTitle) {
-                        RowToggle(isOn: Binding(
-                            get: { preferences.isColumnVisible(column) },
-                            set: { _ in preferences.toggleColumn(column) }
-                        ))
-                        .disabled(!preferences.showsApps || preferences.isColumnLocked(column))
-                    }
+                RowDivider()
+                SubpageRow(
+                    title: L("Table columns"),
+                    value: L("%@ of %@", "\(preferences.appColumns.count)", "\(AppSortKey.allCases.count)"),
+                    description: L("At least one column must stay visible.")
+                ) {
+                    TableColumnRows(preferences: preferences)
                 }
             }
         }
@@ -63,6 +49,26 @@ struct PanelGroups: View {
         case .automatic: L("Two columns for an even number of cards, one for an odd number")
         case .oneColumn: L("Cards stack in a single list")
         case .twoColumns: L("Always side by side")
+        }
+    }
+}
+
+/// The apps table's columns, one switch each; the page for the "Table columns" row.
+struct TableColumnRows: View {
+    @ObservedObject var preferences: Preferences
+
+    var body: some View {
+        SettingsGroup {
+            ForEach(Array(AppSortKey.allCases.enumerated()), id: \.element) { index, column in
+                if index > 0 { RowDivider() }
+                SettingsRow(title: column.columnTitle) {
+                    RowToggle(isOn: Binding(
+                        get: { preferences.isColumnVisible(column) },
+                        set: { _ in preferences.toggleColumn(column) }
+                    ))
+                    .disabled(preferences.isColumnLocked(column))
+                }
+            }
         }
     }
 }

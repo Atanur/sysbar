@@ -2,47 +2,84 @@ import AppKit
 import SysbarCore
 import SwiftUI
 
-/// Which metrics the readouts show, in what order, and when the battery joins them: the same in the
-/// menu bar, beside the notch and in the panel.
+/// Which metrics the readouts show and in what order: the same in the menu bar, beside the notch and
+/// in the panel.
 struct ReadoutGroups: View {
     @ObservedObject var preferences: Preferences
 
     var body: some View {
-        Group {
-            SettingsGroup(title: L("Preview")) { MenuBarPreview(preferences: preferences) }
+        SettingsGroup(
+            title: L("Readouts"),
+            footer: L("At least one readout must stay selected. Drag a row to change the order.")
+        ) {
+            ArrangedRows(
+                order: preferences.menuBarArrangement.order,
+                move: preferences.movePin(_:to:), step: preferences.movePin(_:by:)
+            ) { metric in
+                RowToggle(isOn: Binding(
+                    get: { preferences.isPinned(metric) },
+                    set: { _ in preferences.togglePin(metric) }
+                ))
+                .disabled(preferences.isPinLocked(metric))
+            }
+        }
+    }
+}
 
-            SettingsGroup(
-                title: L("Shown readouts"),
-                footer: L("At least one readout must stay selected. Drag a row to change the order.")
+/// How the readouts are drawn where Sysbar lives: bars, values or both, the load's colours, and when
+/// the battery joins them. Beside the notch it also says how many readouts the ear shows.
+struct ReadoutStyleGroup: View {
+    @ObservedObject var preferences: Preferences
+    /// Whether the group also has the number of readouts beside the notch.
+    var showsCount = false
+
+    var body: some View {
+        SettingsGroup(title: L("Readouts"), footer: batteryFooter) {
+            SettingsRow(title: L("Style")) {
+                Picker(L("Style"), selection: $preferences.menuBarStyle) {
+                    ForEach(MenuBarStyle.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .fixedSize()
+            }
+            RowDivider()
+            SettingsRow(title: L("Colored bars"),
+                subtitle: L("Bars start neutral and turn amber, orange and red as load rises")
             ) {
-                ArrangedRows(
-                    order: preferences.menuBarArrangement.order,
-                    move: preferences.movePin(_:to:), step: preferences.movePin(_:by:)
-                ) { metric in
-                    RowToggle(isOn: Binding(
-                        get: { preferences.isPinned(metric) },
-                        set: { _ in preferences.togglePin(metric) }
-                    ))
-                    .disabled(preferences.isPinLocked(metric))
+                RowToggle(isOn: $preferences.coloredMenuBar)
+            }
+            if MenuBarPreview.hasBattery {
+                RowDivider()
+                SettingsRow(title: L("Battery charge")) {
+                    Picker(L("Battery charge"), selection: $preferences.batteryMenuBarThreshold) {
+                        ForEach(BatteryMenuBar.thresholds, id: \.self) { Text(Self.thresholdTitle($0)).tag($0) }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
                 }
             }
-
-            if MenuBarPreview.hasBattery {
-                SettingsGroup(
-                    title: L("Battery"),
-                    footer: L("Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low.")
-                ) {
-                    SettingsRow(title: L("Battery charge")) {
-                        Picker(L("Battery charge"), selection: $preferences.batteryMenuBarThreshold) {
-                            ForEach(BatteryMenuBar.thresholds, id: \.self) { Text(Self.thresholdTitle($0)).tag($0) }
+            if showsCount {
+                RowDivider()
+                SettingsRow(title: L("Readouts shown"), subtitle: L("The rest are in the open panel")) {
+                    Picker(L("Readouts shown"), selection: $preferences.notchLeftCount) {
+                        ForEach(Preferences.earCountRange, id: \.self) {
+                            Text($0 == 0 ? L("None") : "\($0)").tag($0)
                         }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
                     }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
                 }
             }
         }
+    }
+
+    private var batteryFooter: String? {
+        MenuBarPreview.hasBattery
+            ? L("Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low.")
+            : nil
     }
 
     private static func thresholdTitle(_ threshold: Int) -> String {
@@ -50,32 +87,6 @@ struct ReadoutGroups: View {
         case BatteryMenuBar.off: L("Off")
         case 100: L("Always on battery")
         default: L("At %@ or less", Format.percent(Double(threshold) / 100))
-        }
-    }
-}
-
-/// How the readouts are drawn: bars, values or both, and whether the bars take the load's colours.
-struct ReadoutStyleGroup: View {
-    @ObservedObject var preferences: Preferences
-
-    var body: some View {
-        Group {
-            SettingsGroup(title: L("Look")) {
-                SettingsRow(title: L("Style")) {
-                    Picker(L("Style"), selection: $preferences.menuBarStyle) {
-                        ForEach(MenuBarStyle.allCases, id: \.self) { Text($0.title).tag($0) }
-                    }
-                    .labelsHidden()
-                    .pickerStyle(.menu)
-                    .fixedSize()
-                }
-                RowDivider()
-                SettingsRow(title: L("Colored bars"),
-                    subtitle: L("Bars start neutral and turn amber, orange and red as load rises")
-                ) {
-                    RowToggle(isOn: $preferences.coloredMenuBar)
-                }
-            }
         }
     }
 }

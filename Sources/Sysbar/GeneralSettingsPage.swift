@@ -16,19 +16,7 @@ struct GeneralSettingsPage: View {
 
     var body: some View {
         SettingsPageScaffold(page: .general) {
-            SettingsGroup(title: L("Location"), footer: Self.placementFooter) {
-                SettingsRow(title: L("Show Sysbar in")) {
-                    Picker(L("Show Sysbar in"), selection: $preferences.sysbarPlacement) {
-                        Text(L("Menu bar")).tag(SysbarPlacement.menuBar)
-                        Text(Self.hasNotch ? L("Notch") : L("Top of screen")).tag(SysbarPlacement.notch)
-                    }
-                    .labelsHidden()
-                    .pickerStyle(.segmented)
-                    .fixedSize()
-                }
-            }
-
-            SettingsGroup(title: L("Language")) {
+            SettingsGroup(title: L("Sysbar")) {
                 SettingsRow(title: L("Language")) {
                     Picker(L("Language"), selection: Binding(get: { language }, set: { language = $0; AppLanguage.select($0) })) {
                         ForEach(AppLanguage.allCases) { Text($0.nativeName).tag($0) }
@@ -43,10 +31,8 @@ struct GeneralSettingsPage: View {
                         Button(L("Restart")) { AppLanguage.relaunch() }
                     }
                 }
-            }
-
-            SettingsGroup(title: L("Startup"), footer: launchError) {
-                SettingsRow(title: L("Launch at login")) {
+                RowDivider()
+                SettingsRow(title: L("Open at login"), subtitle: launchError) {
                     RowToggle(isOn: Binding(get: { launchAtLogin }, set: setLaunchAtLogin))
                 }
             }
@@ -68,14 +54,6 @@ struct GeneralSettingsPage: View {
                 Text(L("Menu bar, notch, panel, sampling and update settings go back to their defaults."))
             }
         }
-    }
-
-    private static var hasNotch: Bool { NSScreen.screens.contains { $0.safeAreaInsets.top > 0 } }
-
-    private static var placementFooter: String {
-        hasNotch
-            ? L("Around the notch, the readouts sit either side of it and the panel opens when the pointer rests there. Sysbar then leaves the menu bar. On a display without a notch it shows as a small capsule at the top.")
-            : L("At the top of the screen, Sysbar is a small capsule in the middle of the menu bar that opens when the pointer rests on it. Sysbar then leaves the menu bar.")
     }
 
     private func reset(keepingDevices: Bool) {
