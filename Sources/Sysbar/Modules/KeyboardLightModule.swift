@@ -118,4 +118,14 @@ extension KeyboardLightMode {
         case .typingSpeed: L("Typing speed")
         }
     }
+
+    var symbol: String {
+        switch self {
+        case .manual: "hand.point.up.left"
+        case .offWhenIdle: "moon.zzz"
+        case .typingGlow: "keyboard"
+        case .breathing: "wind"
+        case .typingSpeed: "speedometer"
+        }
+    }
 }

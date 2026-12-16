@@ -5,14 +5,14 @@ import SysbarCore
 struct KeyboardLightModeControls: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject private var typing = TypingMonitor.shared
+    /// In a wide panel the modes sit in one row; otherwise three to a row.
+    var isWide = false
 
     private static let idleChoices = [10, 30, 60, 120, 300]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Picker(L("Mode"), selection: $preferences.keyboardLightMode) {
-                ForEach(KeyboardLightMode.allCases, id: \.self) { Text($0.title).tag($0) }
-            }
+            modeTiles
             switch preferences.keyboardLightMode {
             case .manual:
                 EmptyView()
@@ -44,6 +44,21 @@ struct KeyboardLightModeControls: View {
                 note(L("The light slowly rises and falls."))
             }
         }
+    }
+
+    /// The modes as tiles, like Keep awake's choices: one tap picks one.
+    private var modeTiles: some View {
+        let modes = KeyboardLightMode.allCases
+        let columns = isWide ? modes.count : 3
+        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: columns), spacing: 6) {
+            ForEach(modes, id: \.self) { mode in
+                ChoiceTile(title: mode.title, symbol: mode.symbol, isSelected: mode == preferences.keyboardLightMode) {
+                    preferences.keyboardLightMode = mode
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(L("Mode"))
     }
 
     /// Shown while Sysbar may not see typing in other apps.
@@ -115,7 +130,7 @@ struct KeyboardLightTabPage: View {
         VStack(alignment: .leading, spacing: 10) {
             hero
             brightness
-            KeyboardLightModeControls(preferences: preferences).tabCard()
+            KeyboardLightModeControls(preferences: preferences, isWide: isWide).tabCard()
             if !isManualControl { note(L("This mode sets the brightness itself; choose Manual to set it by hand.")) }
             if !light.canSwitch { note(L("macOS holds the backlight off while the lid is closed or the display is asleep.")) }
         }

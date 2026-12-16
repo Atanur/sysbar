@@ -164,28 +164,7 @@ struct KeepAwakeTabPage: View {
     }
 
     private func tile(_ title: String, symbol: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(spacing: 6) {
-                Image(systemName: symbol).font(.system(size: 17, weight: .medium))
-                    .frame(height: 20)
-                Text(title).font(.caption.weight(isSelected ? .semibold : .regular))
-                    .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.85)
-            }
-            .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
-            .frame(maxWidth: .infinity, minHeight: 64)
-            .padding(.horizontal, 4)
-            .background(
-                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .fill(isSelected ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.06))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .strokeBorder(Color.accentColor.opacity(isSelected ? 0.6 : 0), lineWidth: 1)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
-        }
-        .buttonStyle(PressScaleButtonStyle(scale: 0.96))
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        ChoiceTile(title: title, symbol: symbol, isSelected: isSelected, action: action)
     }
 
     /// A tile starts keeping awake for it; while on, another replaces the plan and starts its
