@@ -1,4 +1,5 @@
 import Foundation
+import IOKit
 import ObjectiveC
 import SysbarCore
 
@@ -37,14 +38,31 @@ final class KeyboardBacklightClient: KeyboardBacklight {
         return call(client, Selector(("brightnessForKeyboard:")), keyboardID)
     }
 
+    /// The lid is closed, which is when macOS ignores a level set. Not `isBacklightSuppressedOnKeyboard:`:
+    /// that is also true whenever the light is simply off, so it would stop the light being turned back on.
     var isSuppressed: Bool {
-        guard let client, let keyboardID, let call: FlagCall = call(client, "isBacklightSuppressedOnKeyboard:") else { return true }
-        return call(client, Selector(("isBacklightSuppressedOnKeyboard:")), keyboardID)
+        let root = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
+        guard root != 0 else { return false }
+        defer { IOObjectRelease(root) }
+        let state = IORegistryEntryCreateCFProperty(root, "AppleClamshellState" as CFString, kCFAllocatorDefault, 0)
+        return (state?.takeRetainedValue() as? Bool) ?? false
     }
 
+    /// How close a read-back must be to the level asked for, and how long to wait for it: macOS applies
+    /// a level a few milliseconds after the call returns, so reading at once still gives the old one.
+    private static let settledTolerance: Float = 0.02
+    private static let settleTimeout: TimeInterval = 0.3
+    private static let settlePollMicroseconds: UInt32 = 5_000
+
+    /// Sets the level and returns once macOS reports it (or after a short wait if it never does).
     func setLevel(_ level: Float) {
         guard let client, let keyboardID, let call: SetCall = call(client, "setBrightness:forKeyboard:") else { return }
-        _ = call(client, Selector(("setBrightness:forKeyboard:")), min(max(level, 0), 1), keyboardID)
+        let target = min(max(level, 0), 1)
+        _ = call(client, Selector(("setBrightness:forKeyboard:")), target, keyboardID)
+        let deadline = Date().addingTimeInterval(Self.settleTimeout)
+        while abs(self.level - target) > Self.settledTolerance, Date() < deadline {
+            usleep(Self.settlePollMicroseconds)
+        }
     }
 
     private func call<T>(_ client: NSObject, _ name: String) -> T? {

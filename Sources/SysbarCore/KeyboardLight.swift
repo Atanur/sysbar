@@ -6,7 +6,7 @@ public protocol KeyboardBacklight: AnyObject {
     var isPresent: Bool { get }
     /// 0 is off, 1 is full.
     var level: Float { get }
-    /// macOS is holding the light off (the lid is closed, or the display is asleep): a level set now has no effect.
+    /// macOS ignores a level set now, because the lid is closed. The light merely being off is not this.
     var isSuppressed: Bool { get }
     func setLevel(_ level: Float)
 }

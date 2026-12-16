@@ -5,7 +5,7 @@ Settings › About, and the website and GitHub releases show the same text.
 
 ## 0.17.0 — 2026-12-16
 
-- **Keyboard light**: a new extension, off until you turn it on, for MacBooks with a backlit keyboard. Turn the keyboard backlight on or off from the Command Bar, or from the switch in Settings › Extensions › Keyboard light. It remembers the brightness the light had and comes back to it. macOS keeps the backlight off while the lid is closed or the display is asleep, so the switch waits until then. It is not offered on a Mac without a keyboard backlight.
+- **Keyboard light**: a new extension, off until you turn it on, for MacBooks with a backlit keyboard. Turn the keyboard backlight on or off from the Command Bar, or from the switch in Settings › Extensions › Keyboard light. It remembers the brightness the light had and comes back to it. macOS ignores the light while the lid is closed, so the switch is unavailable until you open it. It is not offered on a Mac without a keyboard backlight.
 
 ## 0.16.3 — 2026-12-14
 
