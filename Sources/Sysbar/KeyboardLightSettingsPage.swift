@@ -1,34 +1,39 @@
 import SwiftUI
 import SysbarCore
 
-/// Keyboard light: whether it is on, and the light itself.
+/// Keyboard light in Settings: where the mode is chosen, and what the light says for other features.
+/// The mode and the brightness are used while you work, so they live in the tab.
 struct KeyboardLightSettingsPage: View {
     @ObservedObject var preferences: Preferences
-    @ObservedObject private var light = KeyboardLightController.shared
+    @ObservedObject private var typing = TypingMonitor.shared
+    @Environment(\.openPanelTab) private var openPanelTab
+
+    private var mode: KeyboardLightMode { preferences.keyboardLightMode }
+
+    /// Typing glow and Typing speed read keys, which macOS only shows Sysbar with Accessibility.
+    private var needsAccess: Bool {
+        (mode == .typingGlow || mode == .typingSpeed) && !typing.hasAccess
+    }
 
     var body: some View {
-        SettingsPageScaffold(page: .keyboardLight) {
-            SettingsGroup(footer: L("Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it.")) {
-                SettingsRow(title: L("Keyboard light"), subtitle: L("Switch the backlight from the Command Bar")) {
-                    RowToggle(isOn: $preferences.keyboardLightEnabled)
+        ExtensionPageScaffold(feature: .keyboardLight, preferences: preferences, animating: AnyHashable(needsAccess)) {
+            if needsAccess {
+                SettingsNotice(message: L("Without Accessibility, macOS hides the letters you type from Sysbar, so the light only follows keys such as the arrows and Delete.")) {
+                    Button(L("Allow…")) { typing.requestAccess() }
                 }
             }
-            // A mode that sets the brightness itself leaves nothing to switch by hand.
-            if !preferences.keyboardLightMode.setsBrightnessItself {
-                SettingsGroup(footer: light.canSwitch ? "" : L("macOS holds the backlight off while the lid is closed or the display is asleep.")) {
-                    SettingsRow(title: L("Backlight")) {
-                        RowToggle(isOn: Binding(get: { light.isOn }, set: { light.setOn($0) }))
+        } content: {
+            SettingsGroup {
+                SettingsRow(title: L("Mode"), subtitle: L("Chosen in the %@ tab", PopoverSection.keyboardLight.title)) {
+                    HStack(spacing: 10) {
+                        Text(mode.title).foregroundStyle(.secondary)
+                        Button(L("Open tab")) { openPanelTab(.keyboardLight) }
                     }
                 }
-                .disabled(!preferences.keyboardLightEnabled || !light.canSwitch)
             }
-            SettingsGroup(footer: "") {
-                KeyboardLightModeControls(preferences: preferences).padding(.vertical, 6)
-            }
-            .disabled(!preferences.keyboardLightEnabled)
             SettingsGroup(
                 title: L("Signals"),
-                footer: L("What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards. A keyboard you turned off only flashes for a timer.")
+                footer: L("What the light says for Sysbar's other features, in any mode. A keyboard you turned off only flashes for a timer.")
             ) {
                 SettingsRow(title: L("Flash when a timer ends")) {
                     RowToggle(isOn: $preferences.keyboardLightFlashesForTimers)
@@ -42,8 +47,6 @@ struct KeyboardLightSettingsPage: View {
                     RowToggle(isOn: $preferences.keyboardLightDimsForRecording)
                 }
             }
-            .disabled(!preferences.keyboardLightEnabled)
         }
-        .onAppear { light.refresh() }
     }
 }
