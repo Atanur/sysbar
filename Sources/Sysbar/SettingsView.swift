@@ -294,7 +294,7 @@ struct SettingsView: View {
                 RemoteDevicePage(device: device, preferences: preferences, statuses: statuses)
             }
         case .findDevices: FindDevicesPage(preferences: preferences) { adding = $0 }
-        case .system: SystemSettingsPage(preferences: preferences) { navigation.selection = .thisMac }
+        case .system: SystemSettingsPage(preferences: preferences)
         case .notch: NotchSettingsPage(preferences: preferences)
         case .fans: FansPage(preferences: preferences, helper: helper)
         case .keepAwake: KeepAwakePage(preferences: preferences, keepAwake: keepAwake, helper: helper)
@@ -306,7 +306,7 @@ struct SettingsView: View {
         case .arrange: ArrangeSettingsPage(preferences: preferences)
         case .dictation: DictationSettingsPage(preferences: preferences, models: .shared)
         case .meetings: MeetingsSettingsPage(preferences: preferences, store: .shared)
-        case .agentUsage: AgentUsageSettingsPage(preferences: preferences) { navigation.selection = .notch }
+        case .agentUsage: AgentUsageSettingsPage(preferences: preferences)
         case .textRecognition: TextRecognitionSettingsPage(preferences: preferences)
         case .keyboardLight: KeyboardLightSettingsPage(preferences: preferences)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)

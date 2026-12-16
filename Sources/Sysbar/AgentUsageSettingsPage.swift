@@ -8,7 +8,6 @@ struct AgentUsageSettingsPage: View {
     @ObservedObject var preferences: Preferences
     /// The tools found on this Mac, as of when the page was opened.
     @State private var found: [AgentID] = []
-    let openNotch: () -> Void
 
     var body: some View {
         ExtensionPageScaffold(feature: .agentUsage, preferences: preferences, animating: found.count) {

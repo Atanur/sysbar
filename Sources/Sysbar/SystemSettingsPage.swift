@@ -6,8 +6,6 @@ import SysbarCore
 /// on the page of the place Sysbar lives in.
 struct SystemSettingsPage: View {
     @ObservedObject var preferences: Preferences
-    /// Opens this Mac's page. The cards are chosen there, per device, and no longer linked from here.
-    let showThisMac: () -> Void
 
     var body: some View {
         ExtensionPageScaffold(feature: .system, preferences: preferences, animating: AnyHashable(preferences.showsApps)) {
