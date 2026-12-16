@@ -288,4 +288,120 @@ private struct Rig {
     @Test func theModesThatSetTheBrightnessThemselvesAreMarked() {
         #expect(KeyboardLightMode.allCases.filter(\.setsBrightnessItself) == [.typingGlow, .breathing, .typingSpeed])
     }
+
+    // MARK: Signals respect what the user chose
+
+    @Test func heatPulsesAFewTimesThenGivesTheLightBackEvenIfTheMacStaysHot() {
+        let rig = Rig()
+        rig.engine.setSignal(.heat, active: true)
+        for now in stride(from: 0.0, to: 20.0, by: 0.05) { rig.tick(now: now) }
+        #expect(rig.light.fades.count == KeyboardLightSignals.heatPulses * 2)
+        #expect(rig.light.level == 0.7)
+        #expect(rig.store.baseLevel == nil)
+        #expect(rig.engine.tickInterval == nil)
+    }
+
+    @Test func heatPulsesAgainOnlyAfterTheMacHasCooledAndHeatedAgain() {
+        let rig = Rig()
+        rig.engine.setSignal(.heat, active: true)
+        for now in stride(from: 0.0, to: 10.0, by: 0.05) { rig.tick(now: now) }
+        let first = rig.light.fades.count
+        rig.engine.setSignal(.heat, active: false)
+        rig.engine.setSignal(.heat, active: true)
+        for now in stride(from: 10.0, to: 20.0, by: 0.05) { rig.tick(now: now) }
+        #expect(rig.light.fades.count == first * 2)
+    }
+
+    @Test func heatAndRecordingLeaveAKeyboardTheUserTurnedOffDark() {
+        let rig = Rig()
+        rig.light.level = 0
+        rig.engine.setSignal(.heat, active: true)
+        rig.engine.setSignal(.recording, active: true)
+        for now in stride(from: 0.0, to: 3.0, by: 0.05) { rig.tick(now: now) }
+        #expect(rig.light.fades.isEmpty)
+        #expect(rig.light.level == 0)
+    }
+
+    @Test func recordingNeverMakesTheLightBrighter() {
+        let rig = Rig()
+        rig.light.level = 0.1
+        rig.engine.setSignal(.recording, active: true)
+        rig.tick(now: 0)
+        #expect(rig.light.fades.isEmpty)
+        #expect(rig.light.level == 0.1)
+    }
+
+    @Test func recordingDoesNotTakeTheLightFromAModeThatFollowsTyping() {
+        let rig = Rig()
+        rig.glow(resting: 0)
+        rig.tick(now: 0)
+        rig.engine.setSignal(.recording, active: true)
+        rig.tick(key: true, now: 1)
+        #expect(rig.light.level == 1)
+    }
+
+    @Test func aFlashStillShowsOnADarkKeyboardAndLeavesItDark() {
+        let rig = Rig()
+        rig.light.level = 0
+        rig.engine.flash(count: 1, now: 0)
+        for now in stride(from: 0.0, to: 1.0, by: 1.0 / 60) { rig.tick(now: now) }
+        #expect(rig.light.fades.map(\.level) == [1, 0])
+        #expect(rig.light.level == 0)
+    }
+
+    @Test func aLevelTheUserSetsDuringASignalIsTheOneThatComesBack() {
+        let rig = Rig()
+        rig.engine.setSignal(.recording, active: true)
+        rig.tick(now: 0)
+        rig.light.level = 0.9
+        rig.engine.userChangedLevel()
+        rig.engine.setSignal(.recording, active: false)
+        rig.tick(now: 1)
+        #expect(rig.light.level == 0.9)
+    }
+
+    @Test func aHandChangeThatTheClosedLidSwallowedDoesNotForgetTheSavedLevel() {
+        let rig = Rig()
+        rig.glow()
+        rig.tick()
+        rig.light.isSuppressed = true
+        rig.engine.stop()
+        rig.engine.userChangedLevel()
+        rig.light.isSuppressed = false
+        #expect(rig.engine.restoreBase())
+        #expect(rig.light.level == 0.7)
+    }
+
+    @Test func keysTypedWhileASignalHasTheLightDoNotBurstOutAfterwards() {
+        let rig = Rig()
+        rig.engine.configure(mode: .typingSpeed, settings: rig.settings(resting: 0, typing: 100))
+        rig.tick(now: 0)
+        rig.engine.flash(count: 3, now: 0.1)
+        var now = 0.1
+        // Typing all through the flash, which ends at 1.3 s, and not after it.
+        while now < 1.25 { rig.tick(presses: 1, now: now); now += 1.0 / 60 }
+        for _ in 0..<30 { rig.tick(now: now); now += 1.0 / 60 }
+        #expect(rig.light.level < 0.3)
+    }
+
+    @Test func idleBringsBackTheUsersLevelNotAnEarlierModesAfterAClosedLid() {
+        let rig = Rig()
+        rig.glow(resting: 10)
+        rig.tick()
+        rig.light.isSuppressed = true
+        rig.idle(seconds: 30)
+        rig.light.isSuppressed = false
+        rig.tick(idleFor: 60)
+        rig.tick(idleFor: 0.1)
+        #expect(rig.light.level == 0.7)
+    }
+
+    @Test func idleComingBackFromASignalDoesNotGoDarkWhenTheUserIsThere() {
+        let rig = Rig()
+        rig.idle(seconds: 30)
+        rig.tick(idleFor: 60)
+        rig.engine.flash(count: 1, now: 100)
+        for now in stride(from: 100.0, to: 101.0, by: 1.0 / 60) { rig.tick(idleFor: 0.5, now: now) }
+        #expect(rig.light.level == 0.7)
+    }
 }

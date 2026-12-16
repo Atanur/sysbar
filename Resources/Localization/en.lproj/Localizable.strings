@@ -297,6 +297,7 @@
 "Dictation" = "Dictation";
 "Dictation and calls" = "Dictation and calls";
 "Dictation is off" = "Dictation is off";
+"Dim while recording" = "Dim while recording";
 "Disk" = "Disk";
 "Display" = "Display";
 "Display with the active menu bar" = "Display with the active menu bar";
@@ -738,7 +739,7 @@
 "Processes" = "Processes";
 "Processor (CPU)" = "Processor (CPU)";
 "Processor work" = "Processor work";
-"Pulse while the Mac is hot" = "Pulse while the Mac is hot";
+"Pulse when the Mac gets hot" = "Pulse when the Mac gets hot";
 "Purple" = "Purple";
 "Put what step 2 printed in place of USER@ADDRESS. Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it." = "Put what step 2 printed in place of USER@ADDRESS. Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it.";
 "Puts the windows back where they were saved when the same displays are connected." = "Puts the windows back where they were saved when the same displays are connected.";
@@ -938,7 +939,6 @@
 "Stashes are kept until you delete them, also while this is off. A file in a stash is only remembered by where it is; nothing is copied." = "Stashes are kept until you delete them, also while this is off. A file in a stash is only remembered by where it is; nothing is copied.";
 "Statistics from the graphics driver" = "Statistics from the graphics driver";
 "Status" = "Status";
-"Stay dim while recording" = "Stay dim while recording";
 "Step %1$@ of %2$@" = "Step %1$@ of %2$@";
 "Stop" = "Stop";
 "Stop Focus" = "Stop Focus";
@@ -1165,7 +1165,7 @@
 "What it adds" = "What it adds";
 "What it asks for" = "What it asks for";
 "What it finds" = "What it finds";
-"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards." = "What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards.";
+"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards. A keyboard you turned off only flashes for a timer." = "What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards. A keyboard you turned off only flashes for a timer.";
 "What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "What the readouts show and how they look, in the menu bar, beside the notch and in the panel";
 "What to keep" = "What to keep";
 "What you copy in these apps is not kept in the clipboard history." = "What you copy in these apps is not kept in the clipboard history.";

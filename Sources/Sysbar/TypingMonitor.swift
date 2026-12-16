@@ -54,6 +54,10 @@ final class TypingMonitor: ObservableObject {
 
     func stop() {
         accessWatch?.cancel()
+        removeMonitors()
+    }
+
+    private func removeMonitors() {
         for monitor in [globalMonitor, localMonitor].compactMap({ $0 }) { NSEvent.removeMonitor(monitor) }
         globalMonitor = nil
         localMonitor = nil
@@ -64,9 +68,16 @@ final class TypingMonitor: ObservableObject {
     /// Whether a key other than a modifier is down, and how many went down since this was last asked.
     func activity() -> KeyActivity {
         let now = ProcessInfo.processInfo.systemUptime
-        if globalMonitor == nil, now - lastAccessCheck > Self.accessCheckSeconds {
+        if now - lastAccessCheck > Self.accessCheckSeconds {
             lastAccessCheck = now
-            if AXIsProcessTrusted() { start() }
+            let trusted = AXIsProcessTrusted()
+            if trusted, globalMonitor == nil {
+                start()
+            } else if !trusted, globalMonitor != nil {
+                // The permission was taken away: macOS sends nothing more, so fall back to asking.
+                removeMonitors()
+                hasAccess = false
+            }
         }
         var presses = keyDowns
         keyDowns = 0

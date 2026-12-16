@@ -1263,12 +1263,12 @@
 "Highest brightness" = "Brilho máximo";
 "Lowest brightness" = "Brilho mínimo";
 "One breath takes" = "Uma respiração dura";
-"Pulse while the Mac is hot" = "Pulsar enquanto o Mac estiver quente";
 "Signals" = "Sinais";
 "Some modes set the brightness themselves; choose Manual to set it by hand." = "Alguns modos ajustam o brilho sozinhos; escolha Manual para ajustá-lo à mão.";
-"Stay dim while recording" = "Ficar fraca durante a gravação";
 "The faster you type, the brighter the light; it falls back when you slow down." = "Quanto mais rápido você digita, mais forte a luz; ela cai quando você desacelera.";
 "The light slowly rises and falls." = "A luz sobe e desce lentamente.";
 "This mode sets the brightness itself; choose Manual to set it by hand." = "Este modo ajusta o brilho sozinho; escolha Manual para ajustá-lo à mão.";
 "Typing speed" = "Velocidade de digitação";
-"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards." = "O que a luz indica para os outros recursos do Sysbar, em qualquer modo. Depois ela volta ao que estava fazendo.";
+"Pulse when the Mac gets hot" = "Pulsar quando o Mac esquentar";
+"Dim while recording" = "Reduzir durante a gravação";
+"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards. A keyboard you turned off only flashes for a timer." = "O que a luz indica para os outros recursos do Sysbar, em qualquer modo. Depois ela volta ao que estava fazendo. Um teclado que você desligou só pisca para um timer.";

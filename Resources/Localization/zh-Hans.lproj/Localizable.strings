@@ -1263,12 +1263,12 @@
 "Highest brightness" = "最高亮度";
 "Lowest brightness" = "最低亮度";
 "One breath takes" = "一次呼吸时长";
-"Pulse while the Mac is hot" = "Mac 发热时脉动";
 "Signals" = "信号";
 "Some modes set the brightness themselves; choose Manual to set it by hand." = "有些模式会自行调节亮度；选择手动可自行设置。";
-"Stay dim while recording" = "录制时保持较暗";
 "The faster you type, the brighter the light; it falls back when you slow down." = "打字越快，灯光越亮；慢下来时会回落。";
 "The light slowly rises and falls." = "灯光缓慢地变亮和变暗。";
 "This mode sets the brightness itself; choose Manual to set it by hand." = "此模式会自行调节亮度；选择手动可自行设置。";
 "Typing speed" = "打字速度";
-"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards." = "无论处于哪种模式，灯光为 Sysbar 其他功能给出的提示。之后会恢复原来的状态。";
+"Pulse when the Mac gets hot" = "Mac 变热时脉动";
+"Dim while recording" = "录制时调暗";
+"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards. A keyboard you turned off only flashes for a timer." = "无论处于哪种模式，灯光为 Sysbar 其他功能给出的提示。之后会恢复原来的状态。已关闭的键盘只会在计时结束时闪烁。";

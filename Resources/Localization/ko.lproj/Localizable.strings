@@ -1263,12 +1263,12 @@
 "Highest brightness" = "최고 밝기";
 "Lowest brightness" = "최저 밝기";
 "One breath takes" = "한 번의 호흡 시간";
-"Pulse while the Mac is hot" = "Mac이 뜨거운 동안 깜박이기";
 "Signals" = "신호";
 "Some modes set the brightness themselves; choose Manual to set it by hand." = "일부 모드는 밝기를 직접 조절합니다. 직접 조절하려면 수동을 선택하세요.";
-"Stay dim while recording" = "녹음 중에는 어둡게 유지";
 "The faster you type, the brighter the light; it falls back when you slow down." = "빨리 입력할수록 조명이 밝아지고, 느려지면 다시 어두워집니다.";
 "The light slowly rises and falls." = "조명이 천천히 밝아졌다 어두워집니다.";
 "This mode sets the brightness itself; choose Manual to set it by hand." = "이 모드는 밝기를 직접 조절합니다. 직접 조절하려면 수동을 선택하세요.";
 "Typing speed" = "입력 속도";
-"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards." = "어떤 모드에서든 Sysbar의 다른 기능을 위해 조명이 알려 주는 내용입니다. 끝나면 하던 동작으로 돌아갑니다.";
+"Pulse when the Mac gets hot" = "Mac이 뜨거워지면 깜박이기";
+"Dim while recording" = "녹음 중에는 어둡게";
+"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards. A keyboard you turned off only flashes for a timer." = "어떤 모드에서든 Sysbar의 다른 기능을 위해 조명이 알려 주는 내용입니다. 끝나면 하던 동작으로 돌아갑니다. 꺼 둔 키보드는 타이머에만 깜박입니다.";

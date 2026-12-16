@@ -107,8 +107,9 @@ final class KeyboardLightDriver {
             keys: { TypingMonitor.shared.activity() },
             now: ProcessInfo.processInfo.systemUptime
         )
-        // The modes that set the brightness themselves change it all the time; the UI shows the mode, not each change.
-        if changed, !engine.mode.setsBrightnessItself { onChange?() }
+        // The modes that set the brightness themselves change it all the time, and so does a signal: the
+        // UI shows the mode and the user's own level, not each change.
+        if changed, !engine.mode.setsBrightnessItself, !engine.isShowingSignal { onChange?() }
         updateTimer()
     }
 }

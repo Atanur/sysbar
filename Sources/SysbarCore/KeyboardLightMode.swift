@@ -208,6 +208,8 @@ public enum KeyboardLightSignals {
     public static let flashStepSeconds = 0.2
     public static let flashFadeMilliseconds = 40
     public static let heatPulseSeconds = 1.2
+    /// How many times it pulses each time the Mac gets hot; it does not go on for as long as the heat does.
+    public static let heatPulses = 5
     public static let heatLow: Float = 0.15
     public static let heatHigh: Float = 1
     public static let recordingLevel: Float = 0.2

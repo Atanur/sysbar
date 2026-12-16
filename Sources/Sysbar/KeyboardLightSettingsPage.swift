@@ -34,17 +34,17 @@ struct KeyboardLightSettingsPage: View {
             .disabled(!preferences.keyboardLightEnabled)
             SettingsGroup(
                 title: L("Signals"),
-                footer: L("What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards.")
+                footer: L("What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards. A keyboard you turned off only flashes for a timer.")
             ) {
                 SettingsRow(symbol: "timer", title: L("Flash when a timer ends")) {
                     RowToggle(isOn: $preferences.keyboardLightFlashesForTimers)
                 }
                 RowDivider()
-                SettingsRow(symbol: "thermometer.high", title: L("Pulse while the Mac is hot")) {
+                SettingsRow(symbol: "thermometer.high", title: L("Pulse when the Mac gets hot")) {
                     RowToggle(isOn: $preferences.keyboardLightPulsesForHeat)
                 }
                 RowDivider()
-                SettingsRow(symbol: "mic", title: L("Stay dim while recording"), subtitle: L("Dictation and calls")) {
+                SettingsRow(symbol: "mic", title: L("Dim while recording"), subtitle: L("Dictation and calls")) {
                     RowToggle(isOn: $preferences.keyboardLightDimsForRecording)
                 }
             }

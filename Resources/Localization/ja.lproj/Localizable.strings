@@ -1263,12 +1263,12 @@
 "Highest brightness" = "最高の明るさ";
 "Lowest brightness" = "最低の明るさ";
 "One breath takes" = "1回の呼吸の長さ";
-"Pulse while the Mac is hot" = "Macが熱い間は明滅";
 "Signals" = "シグナル";
 "Some modes set the brightness themselves; choose Manual to set it by hand." = "一部のモードは明るさを自動で調整します。手動で調整するには「手動」を選んでください。";
-"Stay dim while recording" = "録音中は暗めに保つ";
 "The faster you type, the brighter the light; it falls back when you slow down." = "速く入力するほどライトが明るくなり、遅くなると戻ります。";
 "The light slowly rises and falls." = "ライトがゆっくり明るくなったり暗くなったりします。";
 "This mode sets the brightness itself; choose Manual to set it by hand." = "このモードは明るさを自動で調整します。手動で調整するには「手動」を選んでください。";
 "Typing speed" = "入力速度";
-"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards." = "どのモードでも、Sysbarの他の機能のためにライトが知らせる内容です。終わると元の動作に戻ります。";
+"Pulse when the Mac gets hot" = "Macが熱くなったら明滅";
+"Dim while recording" = "録音中は暗くする";
+"What the light says for Sysbar's other features, in any mode. It goes back to what it was doing afterwards. A keyboard you turned off only flashes for a timer." = "どのモードでも、Sysbarの他の機能のためにライトが知らせる内容です。終わると元の動作に戻ります。オフにしたキーボードはタイマーのときだけ点滅します。";

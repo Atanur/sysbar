@@ -45,6 +45,11 @@ public final class KeyboardLightModeEngine {
     /// What a signal last told the light, and whether one has the light now.
     private var signalStep: String?
     private var signalHasLight = false
+    /// When this spell of heat began pulsing, and whether it is over with for this spell.
+    private var heatStart: Double?
+    private var heatIsDone = false
+    /// The recording going on is not shown: the light was off or dim already, or a mode follows typing.
+    private var recordingIsSkipped = false
 
     public init(backlight: KeyboardBacklight, keyboard: KeyboardLightSwitch, store: KeyboardLightBaseStore) {
         self.backlight = backlight
@@ -53,14 +58,21 @@ public final class KeyboardLightModeEngine {
     }
 
     /// Nothing runs, but the user's level could not be put back yet (the lid is closed).
-    public var hasPendingRestore: Bool { mode == .manual && !isSignalling && !signalHasLight && store.baseLevel != nil }
+    public var hasPendingRestore: Bool { mode == .manual && !ownsLight && !hasSignalToShow && store.baseLevel != nil }
 
-    private var isSignalling: Bool { flash != nil || !signals.isEmpty }
+    /// A flash or a signal has the light now: what the light shows is not the user's level.
+    public var isShowingSignal: Bool { ownsLight }
+    private var ownsLight: Bool { flash != nil || signalHasLight }
+    /// A signal that lasts is on and has not been shown, or skipped, yet.
+    private var hasSignalToShow: Bool {
+        (signals.contains(.heat) && !heatIsDone) || (signals.contains(.recording) && !recordingIsSkipped)
+    }
+    private var followsTyping: Bool { mode == .typingGlow || mode == .typingSpeed }
 
     /// How often it wants a tick now; nil when it has nothing to do.
     public var tickInterval: Double? {
-        if flash != nil || mode == .typingGlow || mode == .typingSpeed { return Self.fastTick }
-        if !signals.isEmpty || signalHasLight || mode == .breathing { return Self.slowTick }
+        if flash != nil || followsTyping { return Self.fastTick }
+        if hasSignalToShow || signalHasLight || mode == .breathing { return Self.slowTick }
         return mode == .offWhenIdle ? Self.idleTick : nil
     }
 
@@ -82,7 +94,7 @@ public final class KeyboardLightModeEngine {
         levelBeforeIdle = nil
         tellAgain()
         mode = .manual
-        if !isSignalling { restoreBase() }
+        if !ownsLight { restoreBase() }
     }
 
     /// Puts the saved level back. False while the lid is closed: it stays saved, to try again.
@@ -97,9 +109,11 @@ public final class KeyboardLightModeEngine {
 
     /// The user set the light by hand: that is now the level to keep, whatever was saved before.
     public func userChangedLevel() {
-        guard !mode.setsBrightnessItself, !isSignalling else { return }
+        // With the lid closed nothing was changed, and a level waiting to be put back still is.
+        guard !mode.setsBrightnessItself, keyboard.canSwitch else { return }
         levelBeforeIdle = nil
-        store.baseLevel = nil
+        // While a signal has the light, what the user set is what comes back after it.
+        store.baseLevel = ownsLight ? backlight.level : nil
     }
 
     // MARK: Signals
@@ -113,13 +127,25 @@ public final class KeyboardLightModeEngine {
     public func setSignal(_ signal: KeyboardLightSignal, active: Bool) {
         guard backlight.isPresent else { return }
         if active { signals.insert(signal) } else { signals.remove(signal) }
+        guard !active else { return }
+        // The next spell of heat, or the next recording, is looked at afresh.
+        switch signal {
+        case .heat:
+            heatStart = nil
+            heatIsDone = false
+        case .recording:
+            recordingIsSkipped = false
+        }
     }
 
     /// Ends every signal at once, as the extension is turned off.
     public func clearSignals() {
         flash = nil
         signals.removeAll()
-        if signalHasLight { handBack() }
+        heatStart = nil
+        heatIsDone = false
+        recordingIsSkipped = false
+        if signalHasLight { handBack(isIdle: true) }
     }
 
     // MARK: Ticks
@@ -127,7 +153,9 @@ public final class KeyboardLightModeEngine {
     /// One step of whatever runs. Returns whether it changed the light.
     @discardableResult
     public func tick(secondsSinceInput: () -> Double, keys: () -> KeyActivity, now: Double) -> Bool {
-        guard mode != .manual || isSignalling || signalHasLight else { return false }
+        guard mode != .manual || ownsLight || hasSignalToShow else { return false }
+        // Read every tick, so keys typed while the mode does not have the light are not counted later.
+        let activity = followsTyping ? keys() : KeyActivity(anyKeyDown: false, presses: 0)
         let canSwitch = keyboard.canSwitch
         defer { couldSwitch = canSwitch }
         guard canSwitch else { return false }
@@ -135,37 +163,62 @@ public final class KeyboardLightModeEngine {
         if !couldSwitch {
             tellAgain()
             signalStep = nil
+            typing = TypingTracker()
+            speed = TypingSpeedMeter()
         }
-        if let changed = tickSignal(now: now) { return changed }
+        let isIdle = { secondsSinceInput() >= Double(KeyboardLightSettings.idleSeconds(self.settings.idleSeconds)) }
+        if let changed = tickSignal(now: now, isIdle: isIdle) { return changed }
         switch mode {
         case .manual: return false
         case .offWhenIdle: return tickIdle(secondsSinceInput())
-        case .typingGlow: return tickGlow(keys(), now: now)
+        case .typingGlow: return tickGlow(activity, now: now)
         case .breathing: return tickBreathing(now: now)
-        case .typingSpeed: return tickSpeed(keys(), now: now)
+        case .typingSpeed: return tickSpeed(activity, now: now)
         }
     }
 
+    /// The level the user has, whatever a signal is showing: off counts as their choice too.
+    private var usersLevel: Float {
+        if signalHasLight { return store.baseLevel ?? backlight.level }
+        return levelBeforeIdle != nil ? 0 : backlight.level
+    }
+
     /// Drives the signal that has the light, most urgent first. Nil when none does, so the mode runs.
-    private func tickSignal(now: Double) -> Bool? {
+    ///
+    /// A flash always shows: it says something just happened. Heat and a recording last, so they leave
+    /// alone a keyboard the user has turned off, heat stops after a few pulses, and a recording only
+    /// ever dims the light and never takes it from a mode that follows typing.
+    private func tickSignal(now: Double, isIdle: () -> Bool) -> Bool? {
         if let running = flash {
-            let step = Int(((now - running.start) / KeyboardLightSignals.flashStepSeconds).rounded(.down))
+            let step = Int((max(now - running.start, 0) / KeyboardLightSignals.flashStepSeconds).rounded(.down))
             if step < running.count * 2 {
                 return signal("flash:\(step)", level: step % 2 == 0 ? 1 : 0, fade: KeyboardLightSignals.flashFadeMilliseconds)
             }
             flash = nil
         }
-        if signals.contains(.heat) {
+        if signals.contains(.heat), !heatIsDone {
+            if heatStart == nil {
+                if mode.setsBrightnessItself || usersLevel > KeyboardLightSwitch.offThreshold { heatStart = now } else { heatIsDone = true }
+            }
             let half = KeyboardLightSignals.heatPulseSeconds / 2
-            let step = Int((now / half).rounded(.down))
-            let level = step % 2 == 0 ? KeyboardLightSignals.heatHigh : KeyboardLightSignals.heatLow
-            return signal("heat:\(step)", level: level, fade: Int(half * 1000))
+            if let start = heatStart {
+                let step = Int((max(now - start, 0) / half).rounded(.down))
+                if step < KeyboardLightSignals.heatPulses * 2 {
+                    let level = step % 2 == 0 ? KeyboardLightSignals.heatHigh : KeyboardLightSignals.heatLow
+                    return signal("heat:\(step)", level: level, fade: Int(half * 1000))
+                }
+                heatIsDone = true
+            }
         }
-        if signals.contains(.recording) {
-            return signal("recording", level: KeyboardLightSignals.recordingLevel, fade: KeyboardLightSignals.recordingFadeMilliseconds)
+        if signals.contains(.recording), !recordingIsSkipped {
+            if signalStep != "recording", followsTyping || usersLevel <= KeyboardLightSignals.recordingLevel {
+                recordingIsSkipped = true
+            } else {
+                return signal("recording", level: KeyboardLightSignals.recordingLevel, fade: KeyboardLightSignals.recordingFadeMilliseconds)
+            }
         }
         guard signalHasLight else { return nil }
-        handBack()
+        handBack(isIdle: isIdle())
         return true
     }
 
@@ -179,15 +232,24 @@ public final class KeyboardLightModeEngine {
     }
 
     /// The last signal ended: the mode tells the light its level again, or the user's level comes back.
-    private func handBack() {
+    private func handBack(isIdle: Bool) {
         signalStep = nil
         signalHasLight = false
         tellAgain()
+        // What was typed while the signal had the light is not typing now.
+        typing = TypingTracker()
+        speed = TypingSpeedMeter()
         switch mode {
         case .manual:
             restoreBase()
         case .offWhenIdle:
-            if levelBeforeIdle != nil { backlight.setLevel(0) } else { restoreBase() }
+            // Still left alone: dark again. The user is there: their level, and nothing is dimmed any more.
+            if levelBeforeIdle != nil, isIdle {
+                backlight.setLevel(0)
+            } else {
+                levelBeforeIdle = nil
+                restoreBase()
+            }
         case .typingGlow, .breathing, .typingSpeed:
             break
         }
@@ -207,7 +269,8 @@ public final class KeyboardLightModeEngine {
         )
         switch action {
         case .dim:
-            let level = backlight.level
+            // A level still waiting to be put back is the user's; the light may be where an earlier mode left it.
+            let level = store.baseLevel ?? backlight.level
             levelBeforeIdle = level
             saveBase(level)
             backlight.setLevel(0)
