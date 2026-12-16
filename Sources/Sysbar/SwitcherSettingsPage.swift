@@ -2,71 +2,46 @@ import ApplicationServices
 import SwiftUI
 import SysbarCore
 
-/// The window switcher: whether it is on, its shortcut, and the permission it needs to see windows.
+/// The window switcher: its shortcut, whether it shows pictures of windows, and the apps it leaves out.
+/// A missing permission shows as one notice at the top.
 struct SwitcherSettingsPage: View {
     @ObservedObject var preferences: Preferences
     @State private var editingHidden = false
     @State private var canCapture = WindowPreviews.isAllowed
+    @State private var isTrusted = AccessibilityAccess.isGranted
 
     var body: some View {
-        SettingsPageScaffold(page: .switcher) {
+        ExtensionPageScaffold(
+            feature: .switcher, preferences: preferences,
+            animating: PageState(previews: preferences.switcherPreviews, canCapture: canCapture, isTrusted: isTrusted)
+        ) {
+            notice
+        } content: {
             SettingsGroup(
-                footer: L("Hold the shortcut's modifier and press its key to go down the list; let go to switch. ⇧ goes back up. 1 to 9 and 0 switch to that window; Q, W, M and H quit, close, minimize and hide; other letters search; Escape cancels.")
+                footer: L("With ⌘⇥, the Switcher takes the place of the app switcher macOS has, and gives it back when it is turned off or Sysbar quits. While it is open, 1 to 9 and 0 pick a window; Q, W, M and H quit, close, minimize and hide.")
             ) {
-                SettingsRow(title: L("Switcher"),
-                    subtitle: L("Every open window, on every desktop, in a list under the notch.")
+                SettingsRow(title: L("Open the Switcher")) {
+                    HStack(spacing: 8) {
+                        if preferences.switcherShortcut != .commandTab {
+                            Button(L("Use ⌘⇥")) { preferences.switcherShortcut = .commandTab }
+                        }
+                        ShortcutRecorder(shortcut: $preferences.switcherShortcut, needsModifier: true)
+                    }
+                    .environment(\.settingsRowTitle, L("Open the Switcher"))
+                }
+                RowDivider()
+                SettingsRow(title: L("Window previews"),
+                    subtitle: L("Show a picture of each window instead of only its app's icon.")
                 ) {
-                    RowToggle(isOn: $preferences.switcherEnabled)
+                    RowToggle(isOn: $preferences.switcherPreviews)
+                }
+                RowDivider()
+                SettingsRow(title: L("Hidden apps"),
+                    subtitle: preferences.switcherHiddenApps.isEmpty ? nil : hiddenSummary
+                ) {
+                    Button(L("Edit…")) { editingHidden = true }
                 }
             }
-
-            Group {
-                SettingsGroup(
-                    title: L("Shortcut"),
-                    footer: L("With ⌘⇥, the Switcher takes the place of the app switcher macOS has, and gives it back when it is turned off or Sysbar quits.")
-                ) {
-                    SettingsRow(title: L("Open the Switcher")) {
-                        HStack(spacing: 8) {
-                            if preferences.switcherShortcut != .commandTab {
-                                Button(L("Use ⌘⇥")) { preferences.switcherShortcut = .commandTab }
-                            }
-                            ShortcutRecorder(shortcut: $preferences.switcherShortcut, needsModifier: true)
-                        }
-                        .environment(\.settingsRowTitle, L("Open the Switcher"))
-                    }
-                }
-
-                SettingsGroup(
-                    title: L("Windows"),
-                    footer: L("Pictures of the windows need the Screen Recording permission; they are taken when the Switcher opens and never leave this Mac.")
-                ) {
-                    SettingsRow(title: L("Window previews"),
-                        subtitle: L("Show a picture of each window instead of only its app's icon.")
-                    ) {
-                        RowToggle(isOn: $preferences.switcherPreviews)
-                    }
-                    if preferences.switcherPreviews {
-                        RowDivider(inset: 12)
-                        SettingsRow(title: L("Screen Recording")) {
-                            if canCapture {
-                                Label(L("Allowed"), systemImage: "checkmark.circle.fill")
-                                    .foregroundStyle(.secondary)
-                            } else {
-                                Button(L("Allow…")) { WindowPreviews.askForAccess() }
-                            }
-                        }
-                    }
-                    RowDivider(inset: 12)
-                    SettingsRow(title: L("Hidden apps"),
-                        subtitle: preferences.switcherHiddenApps.isEmpty ? nil : hiddenSummary
-                    ) {
-                        Button(L("Edit…")) { editingHidden = true }
-                    }
-                }
-
-                AccessibilityPermissionGroup(footer: L("Without it, the Switcher lists apps only, as ⌘⇥ does."))
-            }
-            .disabled(!preferences.switcherEnabled)
         }
         .sheet(isPresented: $editingHidden) {
             IgnoredAppsSheet(
@@ -77,7 +52,28 @@ struct SwitcherSettingsPage: View {
         .task {
             while !Task.isCancelled {
                 canCapture = WindowPreviews.isAllowed
+                isTrusted = AccessibilityAccess.isGranted
                 try? await Task.sleep(for: .seconds(1))
+            }
+        }
+    }
+
+    private struct PageState: Hashable {
+        let previews: Bool
+        let canCapture: Bool
+        let isTrusted: Bool
+    }
+
+    /// Accessibility first; Screen Recording only while pictures of windows are on.
+    @ViewBuilder
+    private var notice: some View {
+        if !isTrusted {
+            SettingsNotice(message: L("Without Accessibility, the Switcher lists apps only, as ⌘⇥ does.")) {
+                Button(L("Allow…")) { AccessibilityAccess.ask() }
+            }
+        } else if preferences.switcherPreviews && !canCapture {
+            SettingsNotice(message: L("Window previews need Screen Recording. The pictures never leave this Mac.")) {
+                Button(L("Allow…")) { WindowPreviews.askForAccess() }
             }
         }
     }
@@ -93,12 +89,26 @@ struct SwitcherSettingsPage: View {
     }
 }
 
-/// Whether Sysbar may read and move other apps' windows, with a button to allow it; the Switcher and
-/// Arrange both need it. Checked again every second while the page is open.
+/// Whether Sysbar may read and move other apps' windows, and the request for it. Switcher and Arrange
+/// show a notice built from it while it is missing.
+enum AccessibilityAccess {
+    static var isGranted: Bool { AXIsProcessTrusted() }
+
+    static func ask() {
+        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
+        if !AXIsProcessTrustedWithOptions(options),
+           let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+}
+
+/// A group with a button to allow Accessibility, for pages that still ask in a group. Checked again
+/// every second while the page is open.
 struct AccessibilityPermissionGroup: View {
     var title: String? = L("Permission")
     let footer: String
-    @State private var isTrusted = AXIsProcessTrusted()
+    @State private var isTrusted = AccessibilityAccess.isGranted
 
     var body: some View {
         SettingsGroup(title: title, footer: footer) {
@@ -109,23 +119,15 @@ struct AccessibilityPermissionGroup: View {
                     Label(L("Allowed"), systemImage: "checkmark.circle.fill")
                         .foregroundStyle(.secondary)
                 } else {
-                    Button(L("Allow…"), action: askForAccess)
+                    Button(L("Allow…"), action: AccessibilityAccess.ask)
                 }
             }
         }
         .task {
             while !Task.isCancelled {
-                isTrusted = AXIsProcessTrusted()
+                isTrusted = AccessibilityAccess.isGranted
                 try? await Task.sleep(for: .seconds(1))
             }
-        }
-    }
-
-    private func askForAccess() {
-        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
-        if !AXIsProcessTrustedWithOptions(options),
-           let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-            NSWorkspace.shared.open(url)
         }
     }
 }

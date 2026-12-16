@@ -1,66 +1,146 @@
+import AppKit
 import SwiftUI
 import SysbarCore
 
-/// The sheet the command bar's lists are edited in: a title, a line on what it is, the rows, a way to
-/// add one, and Done.
-private struct EditorSheet<Rows: View, Adder: View>: View {
-    let title: String
-    let message: String
-    @ViewBuilder let rows: Rows
-    @ViewBuilder let adder: Adder
-    let onDone: () -> Void
+// The Command Bar's long lists, each the content of a subpage of its settings page. They observe the
+// preferences themselves, so they stay current while the subpage is open.
+
+/// Which parts of the Command Bar are on, one switch each.
+struct CommandModulesList: View {
+    @ObservedObject var preferences: Preferences
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.headline)
-            Text(message).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            List { rows }.frame(height: 200)
-            adder
-            HStack {
-                Spacer()
-                Button(L("Done"), action: onDone).keyboardShortcut(.defaultAction)
+        SettingsGroup(
+            footer: L("Translate sends the text to Google Translate, and Currency asks frankfurter.dev for the European Central Bank's rates, only when you use them.")
+        ) {
+            ForEach(Array(CommandModule.allCases.enumerated()), id: \.element) { index, module in
+                if index > 0 { RowDivider() }
+                SettingsRow(title: module.title, subtitle: module.detail) {
+                    RowToggle(isOn: Binding(
+                        get: { !preferences.commandBarOffModules.contains(module) },
+                        set: { on in
+                            if on { preferences.commandBarOffModules.remove(module) } else { preferences.commandBarOffModules.insert(module) }
+                        }
+                    ))
+                }
             }
         }
-        .padding(20)
-        .frame(width: 480)
     }
 }
 
-struct QuickLinksSheet: View {
-    @Binding var links: [QuickLink]
-    let onDone: () -> Void
+/// The apps on the quick keys: the Command Bar shortcut's modifiers with 1 to 5.
+struct QuickKeysList: View {
+    @ObservedObject var preferences: Preferences
+
+    var body: some View {
+        let modifiers = (preferences.commandBarShortcut ?? .commandSpace).display.replacingOccurrences(of: "Space", with: "")
+        SettingsGroup {
+            ForEach(0..<Preferences.appSlotCount, id: \.self) { slot in
+                if slot > 0 { RowDivider() }
+                let path = preferences.commandBarAppSlots[slot]
+                SettingsRow(title: "\(modifiers)\(slot + 1)", subtitle: path.isEmpty ? L("No app") : FileManager.default.displayName(atPath: path)) {
+                    HStack(spacing: 8) {
+                        if !path.isEmpty {
+                            Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable().frame(width: 20, height: 20)
+                            Button(L("Clear")) { setSlot(slot, "") }
+                        }
+                        Button(L("Choose…")) { choose(slot) }
+                    }
+                }
+            }
+        }
+    }
+
+    private func setSlot(_ slot: Int, _ path: String) {
+        var slots = preferences.commandBarAppSlots
+        for index in slots.indices where !path.isEmpty && slots[index] == path { slots[index] = "" }
+        slots[slot] = path
+        preferences.commandBarAppSlots = slots
+    }
+
+    private func choose(_ slot: Int) {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.application]
+        panel.directoryURL = URL(fileURLWithPath: "/Applications")
+        panel.prompt = L("Choose")
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        setSlot(slot, url.path)
+    }
+}
+
+/// A one-line row of a list the user keeps, with its remove button.
+private struct ListEntryRow<Detail: View>: View {
+    let keyword: String
+    var keywordWidth: CGFloat = 70
+    @ViewBuilder let detail: Detail
+    var onRemove: (() -> Void)?
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Text(keyword).monospaced().frame(width: keywordWidth, alignment: .leading)
+            detail
+            Spacer(minLength: 12)
+            if let onRemove {
+                Button(L("Remove"), action: onRemove)
+            } else {
+                Text(L("Built in")).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .frame(minHeight: 40)
+    }
+}
+
+/// The fields for adding one entry, in a card of their own.
+private struct AdderGroup<Fields: View>: View {
+    let addTitle: String
+    let canAdd: Bool
+    let add: () -> Void
+    @ViewBuilder let fields: Fields
+
+    var body: some View {
+        SettingsGroup(title: L("Add one")) {
+            VStack(spacing: 6) {
+                fields
+                HStack {
+                    Spacer()
+                    Button(addTitle, action: add).disabled(!canAdd)
+                }
+            }
+            .textFieldStyle(.roundedBorder)
+            .padding(12)
+        }
+    }
+}
+
+/// Web searches and links: those that come with Sysbar, and the user's own.
+struct QuickLinksEditor: View {
+    @ObservedObject var preferences: Preferences
     @State private var name = ""
     @State private var keyword = ""
     @State private var address = ""
 
     var body: some View {
-        EditorSheet(
-            title: L("Web searches and links"),
-            message: L("Type the keyword and words to search: put {query} in the address where they go. An address without it opens by name.")
-        ) {
-            ForEach(QuickLink.builtIn) { link in row(link, removable: false) }
-            ForEach(links) { link in row(link, removable: true) }
-        } adder: {
-            HStack(spacing: 6) {
-                TextField(L("Name"), text: $name).frame(width: 90)
-                TextField(L("Keyword"), text: $keyword).frame(width: 70)
-                TextField("https://example.com/search?q={query}", text: $address)
-                Button(L("Add"), action: add).disabled(!canAdd)
+        SettingsGroup {
+            let builtIn = QuickLink.builtIn
+            ForEach(Array(builtIn.enumerated()), id: \.element.id) { index, link in
+                if index > 0 { RowDivider() }
+                ListEntryRow(keyword: link.keyword) { Text(link.name) }
             }
-            .textFieldStyle(.roundedBorder)
-        } onDone: { onDone() }
-    }
-
-    private func row(_ link: QuickLink, removable: Bool) -> some View {
-        HStack {
-            Text(link.keyword).monospaced().frame(width: 50, alignment: .leading)
-            Text(link.name)
-            Spacer()
-            if removable {
-                Button(L("Remove")) { links.removeAll { $0.id == link.id } }
-            } else {
-                Text(L("Built in")).font(.caption).foregroundStyle(.secondary)
+            ForEach(preferences.commandBarQuickLinks) { link in
+                RowDivider()
+                ListEntryRow(keyword: link.keyword) {
+                    Text(link.name)
+                } onRemove: {
+                    preferences.commandBarQuickLinks.removeAll { $0.id == link.id }
+                }
             }
+        }
+        AdderGroup(addTitle: L("Add"), canAdd: canAdd, add: add) {
+            TextField(L("Name"), text: $name)
+            TextField(L("Keyword"), text: $keyword)
+            TextField("https://example.com/search?q={query}", text: $address)
         }
     }
 
@@ -71,7 +151,7 @@ struct QuickLinksSheet: View {
     }
 
     private func add() {
-        links.append(QuickLink(
+        preferences.commandBarQuickLinks.append(QuickLink(
             name: name.trimmingCharacters(in: .whitespaces), keyword: keyword.trimmingCharacters(in: .whitespaces),
             template: address.trimmingCharacters(in: .whitespaces)
         ))
@@ -81,46 +161,38 @@ struct QuickLinksSheet: View {
     }
 }
 
-struct SnippetsSheet: View {
-    @Binding var snippets: [CommandSnippet]
-    let onDone: () -> Void
+/// Text the user keeps, typed where the cursor is.
+struct SnippetsEditor: View {
+    @ObservedObject var preferences: Preferences
     @State private var name = ""
     @State private var keyword = ""
     @State private var text = ""
 
     var body: some View {
-        EditorSheet(
-            title: L("Snippets"),
-            message: L("Find a snippet by its name or keyword, and Return types it where the cursor is. {date}, {time} and {clipboard} are filled in.")
-        ) {
-            ForEach(snippets) { snippet in
-                HStack {
-                    Text(snippet.keyword).monospaced().frame(width: 60, alignment: .leading)
-                    VStack(alignment: .leading) {
-                        Text(snippet.name)
-                        Text(snippet.text).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+        if !preferences.commandBarSnippets.isEmpty {
+            SettingsGroup {
+                ForEach(Array(preferences.commandBarSnippets.enumerated()), id: \.element.id) { index, snippet in
+                    if index > 0 { RowDivider() }
+                    ListEntryRow(keyword: snippet.keyword, keywordWidth: 60) {
+                        VStack(alignment: .leading) {
+                            Text(snippet.name)
+                            Text(snippet.text).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                    } onRemove: {
+                        preferences.commandBarSnippets.removeAll { $0.id == snippet.id }
                     }
-                    Spacer()
-                    Button(L("Remove")) { snippets.removeAll { $0.id == snippet.id } }
                 }
             }
-        } adder: {
-            VStack(spacing: 6) {
-                HStack(spacing: 6) {
-                    TextField(L("Name"), text: $name)
-                    TextField(L("Keyword"), text: $keyword).frame(width: 90)
-                }
-                HStack(spacing: 6) {
-                    TextField(L("Text"), text: $text, axis: .vertical).lineLimit(1...4)
-                    Button(L("Add"), action: add).disabled(text.isEmpty || (name.isEmpty && keyword.isEmpty))
-                }
-            }
-            .textFieldStyle(.roundedBorder)
-        } onDone: { onDone() }
+        }
+        AdderGroup(addTitle: L("Add"), canAdd: !text.isEmpty && !(name.isEmpty && keyword.isEmpty), add: add) {
+            TextField(L("Name"), text: $name)
+            TextField(L("Keyword"), text: $keyword)
+            TextField(L("Text"), text: $text, axis: .vertical).lineLimit(1...4)
+        }
     }
 
     private func add() {
-        snippets.append(CommandSnippet(
+        preferences.commandBarSnippets.append(CommandSnippet(
             name: name.trimmingCharacters(in: .whitespaces), keyword: keyword.trimmingCharacters(in: .whitespaces), text: text
         ))
         name = ""
@@ -129,26 +201,24 @@ struct SnippetsSheet: View {
     }
 }
 
-struct AliasesSheet: View {
-    @Binding var aliases: [String: String]
-    let onDone: () -> Void
+/// The words that run a command at once. They are added from the Command Bar, so this only removes.
+struct AliasesEditor: View {
+    @ObservedObject var preferences: Preferences
 
     var body: some View {
-        EditorSheet(
-            title: L("Aliases"),
-            message: L("A word that runs a command at once. Add one with ⌘K on a row in the Command Bar.")
-        ) {
-            ForEach(aliases.keys.sorted(), id: \.self) { alias in
-                HStack {
-                    Text(alias).monospaced().frame(width: 90, alignment: .leading)
-                    Text(Self.describe(aliases[alias] ?? "")).foregroundStyle(.secondary).lineLimit(1)
-                    Spacer()
-                    Button(L("Remove")) { aliases[alias] = nil }
+        let aliases = preferences.commandBarAliases
+        if !aliases.isEmpty {
+            SettingsGroup {
+                ForEach(Array(aliases.keys.sorted().enumerated()), id: \.element) { index, alias in
+                    if index > 0 { RowDivider() }
+                    ListEntryRow(keyword: alias, keywordWidth: 90) {
+                        Text(Self.describe(aliases[alias] ?? "")).foregroundStyle(.secondary).lineLimit(1)
+                    } onRemove: {
+                        preferences.commandBarAliases[alias] = nil
+                    }
                 }
             }
-        } adder: {
-            EmptyView()
-        } onDone: { onDone() }
+        }
     }
 
     /// A readable name for a command id: an app's name, else the id's last part.
