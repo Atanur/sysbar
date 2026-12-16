@@ -69,7 +69,14 @@ final class TimerController: ObservableObject {
         board = (stored ?? TimerBoard()).restored(at: Date())
     }
 
-    var plan: FocusPlan { preferences.timerPlan }
+    /// The lengths of a round the Timers tab started with a choice of its own; Settings' plan is not
+    /// changed by it. It is forgotten when the round ends or Sysbar restarts.
+    @Published private var oneOffPlan: FocusPlan?
+
+    /// The plan the round under way follows: its one-off lengths, else the one saved in Settings.
+    var plan: FocusPlan {
+        board.focus == nil ? preferences.timerPlan : oneOffPlan ?? preferences.timerPlan
+    }
 
     /// Starts or stops the clock and what hangs on it, to match Settings and the board.
     func sync() {
@@ -217,7 +224,9 @@ final class TimerController: ObservableObject {
         return focus.phase == .focus && !focus.finished
     }
 
-    func startFocus(label: String) {
+    /// Starts a round. With `plan`, this round follows it and the saved plan stays as it was.
+    func startFocus(label: String, plan: FocusPlan? = nil) {
+        oneOffPlan = plan
         let date = Date()
         let session = FocusSession.starting(at: date, label: label.trimmingCharacters(in: .whitespacesAndNewlines))
         change { back($0, at: date).with(focus: .some(session)) }
