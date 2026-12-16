@@ -2,78 +2,88 @@ import AppKit
 import SwiftUI
 import SysbarCore
 
-/// Meetings: whether Sysbar offers to record calls, whether it keeps the audio, the permissions it
-/// needs, and the calls it has written down.
+/// Meetings: whether it keeps the audio, where it is, and the calls it has written down, which stay
+/// reachable while it is off.
 struct MeetingsSettingsPage: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var store: MeetingStore
     @State private var microphoneAllowed = DictationRecorder.isAllowed
 
     var body: some View {
-        SettingsPageScaffold(page: .meetings) {
+        ExtensionPageScaffold(feature: .meetings, preferences: preferences, animating: microphoneAllowed) {
+            if !microphoneAllowed {
+                SettingsNotice(message: L("Meetings need the microphone to record your side of a call.")) {
+                    Button(L("Allow…"), action: askForMicrophone)
+                }
+            }
+        } content: {
             SettingsGroup(
                 footer: L("Recording a call may need everyone's consent where you live. Tell the others before you start.")
             ) {
-                SettingsRow(title: L("Meetings"),
-                    subtitle: L("When a call starts in Zoom, Teams, Meet or another app, Sysbar asks whether to record it, and writes it down on this Mac when it ends.")
+                SettingsRow(title: L("Keep the audio"),
+                    subtitle: L("Otherwise the recording is deleted once the call is written down.")
                 ) {
-                    RowToggle(isOn: $preferences.meetingsEnabled)
+                    RowToggle(isOn: $preferences.meetingsKeepAudio)
                 }
+                RowDivider()
+                SettingsRow(title: L("Folder")) {
+                    Button(L("Show in Finder")) {
+                        try? FileManager.default.createDirectory(at: MeetingStore.directory, withIntermediateDirectories: true)
+                        NSWorkspace.shared.open(MeetingStore.directory)
+                    }
+                }
+                RowDivider()
+                callsRow
             }
-
-            Group {
-                SettingsGroup(
-                    title: L("Recordings"),
-                    footer: L("Calls are written down with the model chosen in Dictation, in its language. Your side and the others' are recorded apart, so the transcript says who spoke.")
-                ) {
-                    SettingsRow(title: L("Keep the audio"),
-                        subtitle: L("Otherwise the recording is deleted once the call is written down.")
-                    ) {
-                        RowToggle(isOn: $preferences.meetingsKeepAudio)
-                    }
-                    RowDivider(inset: 12)
-                    SettingsRow(title: L("Folder")) {
-                        Button(L("Show in Finder")) {
-                            try? FileManager.default.createDirectory(at: MeetingStore.directory, withIntermediateDirectories: true)
-                            NSWorkspace.shared.open(MeetingStore.directory)
-                        }
-                    }
-                }
-
-                SettingsGroup(title: L("Calls"), footer: store.meetings.isEmpty ? L("Calls you record show here.") : nil) {
-                    if store.meetings.isEmpty {
-                        SettingsRow(title: L("No calls yet")) { EmptyView() }
-                    }
-                    ForEach(Array(store.meetings.enumerated()), id: \.element.id) { index, meeting in
-                        if index > 0 { RowDivider(inset: 12) }
-                        MeetingRow(meeting: meeting, store: store, progress: store.progress[meeting.id])
-                    }
-                }
-
-                SettingsGroup(
-                    title: L("Permission"),
-                    footer: L("The microphone records your side. System Audio Recording, which macOS asks for the first time you record, lets Sysbar hear the others.")
-                ) {
-                    SettingsRow(title: L("Microphone")) {
-                        if microphoneAllowed {
-                            Label(L("Allowed"), systemImage: "checkmark.circle.fill").foregroundStyle(.secondary)
-                        } else {
-                            Button(L("Allow…")) { Task { microphoneAllowed = await DictationRecorder.requestAccess() } }
-                        }
-                    }
-                    RowDivider(inset: 12)
-                    SettingsRow(title: L("System Audio Recording")) {
-                        Button(L("Open Settings…")) {
-                            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AudioCapture") {
-                                NSWorkspace.shared.open(url)
-                            }
-                        }
-                    }
-                }
+        } whenOff: {
+            if !store.meetings.isEmpty {
+                SettingsGroup { callsRow }
             }
-            .disabled(!preferences.meetingsEnabled)
         }
-        .task { store.reload() }
+        .task {
+            store.reload()
+            while !Task.isCancelled {
+                microphoneAllowed = DictationRecorder.isAllowed
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
+    }
+
+    private var callsRow: some View {
+        SubpageRow(title: L("Calls"), value: "\(store.meetings.count)") {
+            MeetingCallsList(store: store)
+        }
+    }
+
+    private func askForMicrophone() {
+        Task {
+            if await DictationRecorder.requestAccess() == false,
+               let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") {
+                NSWorkspace.shared.open(url)
+            }
+            microphoneAllowed = DictationRecorder.isAllowed
+        }
+    }
+}
+
+/// The calls Sysbar has recorded, newest first, each with what can be done with it.
+private struct MeetingCallsList: View {
+    @ObservedObject var store: MeetingStore
+
+    var body: some View {
+        SettingsGroup(
+            footer: store.meetings.isEmpty
+                ? L("Calls you record show here.")
+                : L("Calls are written down with the model chosen in Dictation, in its language. Your side and the others' are recorded apart, so the transcript says who spoke.")
+        ) {
+            if store.meetings.isEmpty {
+                SettingsRow(title: L("No calls yet")) { EmptyView() }
+            }
+            ForEach(Array(store.meetings.enumerated()), id: \.element.id) { index, meeting in
+                if index > 0 { RowDivider() }
+                MeetingRow(meeting: meeting, store: store, progress: store.progress[meeting.id])
+            }
+        }
     }
 }
 
@@ -86,10 +96,6 @@ private struct MeetingRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(.system(size: 15))
-                .foregroundStyle(meeting.status == .failed ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
-                .frame(width: 24)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("%@ call", meeting.app))
                 Text(subtitle).font(.caption).foregroundStyle(.secondary)
@@ -120,15 +126,6 @@ private struct MeetingRow: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 9)
-    }
-
-    private var symbol: String {
-        switch meeting.status {
-        case .recording: "record.circle"
-        case .transcribing: "waveform"
-        case .done: "doc.text"
-        case .failed: "exclamationmark.triangle"
-        }
     }
 
     private var subtitle: String {
