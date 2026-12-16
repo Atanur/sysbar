@@ -13,18 +13,17 @@ struct RemoteDevicePage: View {
     var body: some View {
         SettingsPageScaffold(
             symbol: device.icon.symbol, title: device.name, subtitle: device.address,
-            animating: AnyHashable(statuses.status(of: device.id))
+            back: .devices, animating: AnyHashable(statuses.status(of: device.id))
         ) {
             Button { editing = true } label: {
                 Label(L("Edit"), systemImage: "pencil")
             }
             .help(L("Change its name and how it is reached"))
         } content: {
-            if !device.problems.isEmpty { problemsGroup }
+            if !device.problems.isEmpty { problemsNotice }
             statusGroup
             connectionGroup
-            cardsGroup
-            samplingGroup
+            monitoringGroup
             removeGroup
         }
         .onAppear { statuses.check(device) }
@@ -55,89 +54,65 @@ struct RemoteDevicePage: View {
 
     /// Stored settings that no longer pass validation cannot be saved, so changes here would not
     /// stick until the connection is fixed in the editor.
-    private var problemsGroup: some View {
-        SettingsGroup(footer: L("Fix this with Edit; until then changes on this page are not saved.")) {
-            ForEach(device.problems, id: \.self) { problem in
-                SettingsRow(title: DeviceEditor.message(for: problem)) {}
-            }
+    private var problemsNotice: some View {
+        SettingsNotice(
+            message: (device.problems.map { DeviceEditor.message(for: $0) }
+                + [L("Fix this with Edit; until then changes on this page are not saved.")]).joined(separator: " ")
+        ) {
+            Button(L("Edit")) { editing = true }
         }
     }
 
     private var statusGroup: some View {
-        SettingsGroup(title: L("Status")) {
+        SettingsGroup {
             switch statuses.status(of: device.id) ?? .checking {
             case .checking:
                 SettingsRow(title: L("Checking…")) {
                     ProgressView().controlSize(.small)
                 }
             case .connected(let text):
-                statusRow(symbol: "checkmark.circle", text: text, color: Color(nsColor: .systemGreen))
+                statusRow(text: text, color: Color(nsColor: .systemGreen))
             case .failed(let text):
-                statusRow(symbol: "exclamationmark.triangle", text: text, color: Color(nsColor: .systemRed))
+                statusRow(text: text, color: Color(nsColor: .systemRed))
             }
         }
     }
 
-    private func statusRow(symbol: String, text: String, color: Color) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: symbol)
-                .font(.system(size: 16))
-                .foregroundStyle(color)
-                .frame(width: 24)
-            Text(text)
-                .fixedSize(horizontal: false, vertical: true)
-                .textSelection(.enabled)
-            Spacer(minLength: 12)
+    private func statusRow(text: String, color: Color) -> some View {
+        SettingsRow(title: text) {
             Button(L("Check again")) { statuses.check(device) }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
-        .frame(minHeight: 42)
+        .foregroundStyle(color)
+        .textSelection(.enabled)
     }
 
     private var connectionGroup: some View {
         SettingsGroup(
             title: L("Connection"),
-            footer: L("Authentication uses an ssh key or ssh-agent; passwords are not supported. You must have connected to the server from Terminal at least once.")
+            footer: L("It uses an ssh key or ssh-agent, never a password. Connect once from Terminal first.")
         ) {
-            infoRow("server.rack", L("Server"), device.host)
+            infoRow(L("Server"), device.host)
             RowDivider()
-            infoRow("person", L("User"), device.user.isEmpty ? L("Same as on this Mac") : device.user)
+            infoRow(L("User"), device.user.isEmpty ? L("Same as on this Mac") : device.user)
             RowDivider()
-            infoRow("number", L("Port"), device.port.map(String.init) ?? "22")
+            infoRow(L("Port"), device.port.map(String.init) ?? "22")
             RowDivider()
-            infoRow("key", L("Key file"), device.identityFile.isEmpty ? L("ssh-agent or the default key") : device.identityFile)
+            infoRow(L("Key file"), device.identityFile.isEmpty ? L("ssh-agent or the default key") : device.identityFile)
         }
     }
 
-    private var cardsGroup: some View {
+    private var monitoringGroup: some View {
         SettingsGroup(
-            title: L("Cards"),
-            footer: L("Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown.")
+            title: L("Monitoring"),
+            footer: L("Sampled while its tab is shown, and for the keep-monitoring time after the panel closes.")
         ) {
-            ArrangedRows(
-                order: device.cardArrangement.order,
-                move: { save(cards: arrangement.moving($0, to: $1)) },
-                step: { save(cards: arrangement.moving($0, by: $1)) }
-            ) { card in
-                RowToggle(isOn: Binding(
-                    get: { device.cardArrangement.contains(card) },
-                    set: { _ in save(cards: arrangement.toggling(card, minimum: 0)) }
-                ))
+            SubpageRow(
+                title: L("Cards"), value: "\(device.cardArrangement.selected.count)",
+                description: L("Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown.")
+            ) {
+                RemoteCardsList(deviceID: device.id, preferences: preferences)
             }
-        }
-    }
-
-    /// The stored arrangement, so a quick second change builds on the first.
-    private var arrangement: Arrangement<RemoteCard> {
-        preferences.device(id: device.id)?.cardArrangement ?? device.cardArrangement
-    }
-
-    private var samplingGroup: some View {
-        SettingsGroup(
-            title: L("Sampling"),
-            footer: L("A device is sampled while its tab is shown, and for its keep-monitoring time after the popover closes.")
-        ) {
+            RowDivider()
             SettingsRow(title: L("Refresh rate")) {
                 IntervalSlider(
                     value: Binding(get: { device.interval }, set: { save(interval: $0) }),
@@ -178,7 +153,7 @@ struct RemoteDevicePage: View {
         }
     }
 
-    private func infoRow(_ symbol: String, _ title: String, _ value: String) -> some View {
+    private func infoRow(_ title: String, _ value: String) -> some View {
         SettingsRow(title: title) {
             Text(value)
                 .foregroundStyle(.secondary)
@@ -194,10 +169,10 @@ struct RemoteDevicePage: View {
     /// Starts from the stored device, not the one this view was drawn with, so a late write (the
     /// slider's, after its pause) does not undo a change made in the meantime.
     private func save(
-        cards: Arrangement<RemoteCard>? = nil, interval: TimeInterval? = nil, keepMonitoring: KeepMonitoring? = nil
+        interval: TimeInterval? = nil, keepMonitoring: KeepMonitoring? = nil
     ) {
         guard let current = preferences.device(id: device.id) else { return }
-        let arrangement = cards ?? current.cardArrangement
+        let arrangement = current.cardArrangement
         preferences.saveDevice(RemoteDevice(
             id: current.id, name: current.name, host: current.host, user: current.user, port: current.port,
             identityFile: current.identityFile, cards: arrangement.selected, cardOrder: arrangement.order,
@@ -240,5 +215,40 @@ extension RemoteCard {
         case .gpu: "display"
         case .power: "bolt"
         }
+    }
+}
+
+/// A remote device's cards, each with a switch, in the order its tab shows them. A page of its own
+/// that reads the stored device, so a quick second change builds on the first.
+private struct RemoteCardsList: View {
+    let deviceID: UUID
+    @ObservedObject var preferences: Preferences
+
+    private var arrangement: Arrangement<RemoteCard> {
+        preferences.device(id: deviceID)?.cardArrangement ?? Arrangement<RemoteCard>(order: [], selected: [])
+    }
+
+    var body: some View {
+        SettingsGroup {
+            ArrangedRows(
+                order: arrangement.order,
+                move: { save(arrangement.moving($0, to: $1)) },
+                step: { save(arrangement.moving($0, by: $1)) }
+            ) { card in
+                RowToggle(isOn: Binding(
+                    get: { arrangement.contains(card) },
+                    set: { _ in save(arrangement.toggling(card, minimum: 0)) }
+                ))
+            }
+        }
+    }
+
+    private func save(_ cards: Arrangement<RemoteCard>) {
+        guard let current = preferences.device(id: deviceID) else { return }
+        preferences.saveDevice(RemoteDevice(
+            id: current.id, name: current.name, host: current.host, user: current.user, port: current.port,
+            identityFile: current.identityFile, cards: cards.selected, cardOrder: cards.order,
+            interval: current.interval, keepMonitoring: current.keepMonitoring, icon: current.icon
+        ))
     }
 }

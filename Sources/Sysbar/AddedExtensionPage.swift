@@ -22,79 +22,108 @@ struct AddedExtensionPage: View {
         let isOn = extensions.isOn(entry)
         return SettingsPageScaffold(
             symbol: manifest.symbol ?? "puzzlepiece.extension", title: manifest.name, subtitle: manifest.description,
+            back: .extensions, animating: AnyHashable(isOn),
             accessory: {
                 RowToggle(isOn: Binding(get: { isOn }, set: { extensions.setOn($0, for: entry) }))
                     .environment(\.settingsRowTitle, manifest.name)
             }
         ) {
-            SettingsGroup(title: L("What it asks for")) {
-                let asked = manifest.askedPermissions
-                if asked.isEmpty {
-                    SettingsRow(title: L("Needs no special access")) { EmptyView() }
-                }
-                ForEach(Array(asked.enumerated()), id: \.element) { index, permission in
-                    if index > 0 { RowDivider() }
-                    SettingsRow(title: permission.title, subtitle: reason(permission, manifest)) {
-                        if isOn { Text(L("Allowed")).font(.caption).foregroundStyle(.secondary) }
-                    }
-                }
-            }
-
-            SettingsGroup(title: L("What it adds")) {
-                let commands = extensions.commands[id] ?? []
-                SettingsRow(title: L("Command Bar"),
-                    subtitle: commands.isEmpty ? L("No commands") : commands.map(\.title).joined(separator: ", ")
-                ) { EmptyView() }
-                RowDivider()
-                SettingsRow(title: L("Beside the notch"),
-                    subtitle: extensions.islands[id].map { [$0.text].filter { !$0.isEmpty }.joined() } ?? L("Nothing now")
-                ) {
-                    Picker(L("Beside the notch"), selection: Binding(
-                        get: { extensions.islandVisibility(for: id) },
-                        set: { extensions.setIslandVisibility($0, for: id) }
-                    )) {
-                        ForEach(ExtensionManager.islandChoices, id: \.self) { Text($0.extensionTitle).tag($0) }
-                    }
-                    .labelsHidden()
-                    .fixedSize()
-                }
-                RowDivider()
-                SettingsRow(title: L("A tab of its own"),
-                    subtitle: extensions.panelIDs.contains(id) ? L("In the panel and the island") : L("None")
-                ) { EmptyView() }
-            }
-
-            SettingsGroup(title: L("Details")) {
-                SettingsRow(title: L("Version")) {
-                    Text(manifest.version).foregroundStyle(.secondary)
-                }
-                if !manifest.author.isEmpty {
-                    RowDivider()
-                    SettingsRow(title: L("Author")) {
-                        Text(manifest.author).foregroundStyle(.secondary)
-                    }
-                }
-                RowDivider()
-                SettingsRow(title: entry.isDeveloper ? L("Loaded from a folder for development") : L("Installed"),
-                    subtitle: entry.folder.path
-                ) {
-                    Button(L("Show in Finder")) { extensions.reveal(entry) }
-                }
-            }
-
-            HStack(spacing: 8) {
-                Button(L("Show Log")) { showsLog = true }
-                Button(L("Reload")) { extensions.reload(entry) }
-                Spacer(minLength: 0)
-                Button(L("Remove…")) {
-                    extensions.remove(entry)
-                    if extensions.manifest(for: id) == nil { onRemoved() }
-                }
-            }
+            notice(entry)
+            permissionsGroup(manifest, isOn: isOn)
+            addsGroup(manifest)
+            aboutGroup(entry, manifest)
         }
         .sheet(isPresented: $showsLog) {
             ExtensionLogView(extensions: extensions, id: id)
         }
+    }
+
+    /// Only while it has a problem, or asks for more than it was allowed.
+    @ViewBuilder
+    private func notice(_ entry: ExtensionManager.Entry) -> some View {
+        if let problem = entry.problem {
+            SettingsNotice(message: problem) {
+                Button(L("Show Log")) { showsLog = true }
+            }
+        } else if extensions.needsApproval(entry) {
+            SettingsNotice(message: L("It asks for more than you allowed.")) {
+                Button(L("Allow…")) { extensions.setOn(true, for: entry) }
+            }
+        }
+    }
+
+    private func permissionsGroup(_ manifest: ExtensionManifest, isOn: Bool) -> some View {
+        SettingsGroup(title: L("What it asks for")) {
+            let asked = manifest.askedPermissions
+            if asked.isEmpty {
+                SettingsRow(title: L("Needs no special access")) { EmptyView() }
+            }
+            ForEach(Array(asked.enumerated()), id: \.element) { index, permission in
+                if index > 0 { RowDivider() }
+                SettingsRow(title: permission.title, subtitle: reason(permission, manifest)) {
+                    if isOn { Text(L("Allowed")).font(.caption).foregroundStyle(.secondary) }
+                }
+            }
+        }
+    }
+
+    private func addsGroup(_ manifest: ExtensionManifest) -> some View {
+        SettingsGroup(title: L("What it adds")) {
+            let commands = extensions.commands[id] ?? []
+            SettingsRow(
+                title: L("Command Bar"),
+                subtitle: commands.isEmpty ? L("No commands") : commands.map(\.title).joined(separator: ", ")
+            ) { EmptyView() }
+            RowDivider()
+            SettingsRow(
+                title: L("Beside the notch"),
+                subtitle: extensions.islands[id].map { [$0.text].filter { !$0.isEmpty }.joined() } ?? L("Nothing now")
+            ) {
+                Picker(L("Beside the notch"), selection: Binding(
+                    get: { extensions.islandVisibility(for: id) },
+                    set: { extensions.setIslandVisibility($0, for: id) }
+                )) {
+                    ForEach(ExtensionManager.islandChoices, id: \.self) { Text($0.extensionTitle).tag($0) }
+                }
+                .labelsHidden()
+                .fixedSize()
+            }
+            RowDivider()
+            SettingsRow(
+                title: L("A tab of its own"),
+                subtitle: extensions.panelIDs.contains(id) ? L("In the panel and the island") : L("None")
+            ) { EmptyView() }
+        }
+    }
+
+    private func aboutGroup(_ entry: ExtensionManager.Entry, _ manifest: ExtensionManifest) -> some View {
+        SettingsGroup(title: L("About this extension")) {
+            SettingsRow(title: L("Made by")) {
+                Text(manifest.author.isEmpty ? L("Unknown") : manifest.author).foregroundStyle(.secondary)
+            }
+            RowDivider()
+            SettingsRow(title: L("Version")) { Text(manifest.version).foregroundStyle(.secondary) }
+            RowDivider()
+            actionRow(L("Show Log")) { showsLog = true }
+            RowDivider()
+            actionRow(L("Reload")) { extensions.reload(entry) }
+            RowDivider()
+            actionRow(L("Show in Finder")) { extensions.reveal(entry) }
+            RowDivider()
+            actionRow(L("Remove…"), isDestructive: true) {
+                extensions.remove(entry)
+                if extensions.manifest(for: id) == nil { onRemoved() }
+            }
+        }
+    }
+
+    private func actionRow(_ title: String, isDestructive: Bool = false, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            SettingsRow(title: title) { EmptyView() }
+                .foregroundStyle(isDestructive ? Color.red : Color.primary)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func reason(_ permission: ExtensionPermission, _ manifest: ExtensionManifest) -> String {

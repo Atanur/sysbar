@@ -23,20 +23,21 @@ struct AboutPage: View {
             }
 
             SettingsGroup(title: L("Help and feedback")) {
-                linkRow("globe", L("Website"), "sysbar.atanur.dev", ProjectLinks.website)
+                linkRow(L("Website"), nil, ProjectLinks.website)
                 RowDivider()
-                linkRow("chevron.left.forwardslash.chevron.right", L("Source code"), "GitHub", ProjectLinks.repository)
+                linkRow(L("Source code"), nil, ProjectLinks.repository)
                 RowDivider()
                 linkRow(
-                    "ladybug", L("Report a problem"), L("Opens a form on GitHub with your version and Mac filled in"),
+                    L("Report a problem"), L("Opens a form on GitHub with your version and Mac filled in"),
                     ProjectLinks.bugReport(version: AppIdentity.versionText, system: info.osVersion, mac: macText)
                 )
                 RowDivider()
-                linkRow("lightbulb", L("Suggest a feature"), L("Opens a form on GitHub"), ProjectLinks.featureRequest())
+                linkRow(L("Suggest a feature"), L("Opens a form on GitHub"), ProjectLinks.featureRequest())
                 RowDivider()
-                linkRow("doc.text", L("Release notes"), L("Every release, on the website"), ProjectLinks.changelog)
+                linkRow(L("Release notes"), nil, ProjectLinks.changelog)
                 RowDivider()
-                SettingsRow(title: L("Copy diagnostic info"),
+                SettingsRow(
+                    title: L("Copy diagnostic info"),
                     subtitle: L("Version, Mac and settings for a problem report; no device addresses")
                 ) {
                     Button(copiedDiagnostics ? L("Copied") : L("Copy"), action: copyDiagnostics)
@@ -44,32 +45,19 @@ struct AboutPage: View {
             }
 
             SettingsGroup(title: L("Privacy")) {
-                infoRow("hand.raised", L("No analytics, no account"),
+                infoRow(L("No analytics, no account"),
                         L("The only connections are the daily update check on GitHub and the SSH sessions you add"))
             }
 
-            SettingsGroup(title: L("Data sources")) {
-                infoRow("cpu", L("CPU, memory, disk and network"), L("macOS kernel counters"))
+            SettingsGroup {
+                SubpageRow(title: L("Data sources"), value: "5") { dataSources }
                 RowDivider()
-                infoRow("display", L("GPU usage"), L("Statistics from the graphics driver"))
-                RowDivider()
-                infoRow("bolt.fill", L("Power"), L("Total SMC power, energy counters and battery log"))
-                RowDivider()
-                infoRow("list.bullet", L("Per-app values"), L("Only processes from your own account"))
-                RowDivider()
-                infoRow("server.rack", L("Remote devices"), L("Using ssh, a key or ssh-agent on your system"))
-            }
-
-            SettingsGroup(title: L("Limits")) {
-                infoRow("exclamationmark.triangle.fill", L("CPU and RAM power"),
-                        L("On this macOS version it cannot be read without privileges, so it is not shown"))
-                RowDivider()
-                infoRow("exclamationmark.triangle.fill", L("Power per app"),
-                        L("An estimate from the system, lower than the total"))
+                SubpageRow(title: L("Limits"), value: "2") { limits }
             }
 
             HStack(spacing: 4) {
-                Text("© 2026 Atanur ·")
+                Text(L("© 2026 Atanur"))
+                Text("·")
                 Link(L("MIT License"), destination: ProjectLinks.license)
             }
             .font(.caption)
@@ -78,23 +66,46 @@ struct AboutPage: View {
         }
     }
 
+    private var dataSources: some View {
+        SettingsGroup {
+            infoRow(L("CPU, memory, disk and network"), L("macOS kernel counters"))
+            RowDivider()
+            infoRow(L("GPU usage"), L("Statistics from the graphics driver"))
+            RowDivider()
+            infoRow(L("Power"), L("Total SMC power, energy counters and battery log"))
+            RowDivider()
+            infoRow(L("Per-app values"), L("Only processes from your own account"))
+            RowDivider()
+            infoRow(L("Remote devices"), L("Using ssh, a key or ssh-agent on your system"))
+        }
+    }
+
+    private var limits: some View {
+        SettingsGroup {
+            infoRow(L("CPU and RAM power"),
+                    L("On this macOS version it cannot be read without privileges, so it is not shown"))
+            RowDivider()
+            infoRow(L("Power per app"), L("An estimate from the system, lower than the total"))
+        }
+    }
+
     private var header: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 6) {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
-                .frame(width: 88, height: 88)
+                .frame(width: 72, height: 72)
                 .accessibilityHidden(true)
-            Text("Sysbar").font(.title.weight(.semibold))
+            Text("Sysbar").font(.title2.weight(.semibold))
             Button { copy("Sysbar \(AppIdentity.versionText)") } label: {
                 Text(AppIdentity.versionLine).foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
             .help(L("Click to copy the version"))
-            Text(L("A lightweight system monitor for the menu bar.")).padding(.top, 2)
+            Text(L("A system monitor that lives around the notch or in the menu bar."))
+                .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 22)
-        .settingsCard()
+        .padding(.vertical, 8)
     }
 
     private var macText: String {
@@ -116,18 +127,15 @@ struct AboutPage: View {
         NSPasteboard.general.setString(text, forType: .string)
     }
 
-    private func linkRow(_ symbol: String, _ title: String, _ subtitle: String, _ url: URL) -> some View {
+    private func linkRow(_ title: String, _ subtitle: String?, _ url: URL) -> some View {
         SettingsRow(title: title, subtitle: subtitle) {
-            Button { NSWorkspace.shared.open(url) } label: {
-                Image(systemName: "arrow.up.right.square")
-            }
-            .buttonStyle(.borderless)
-            .help(url.absoluteString)
-            .accessibilityLabel(L("Open %@", title))
+            Button(L("Open")) { NSWorkspace.shared.open(url) }
+                .help(url.absoluteString)
+                .accessibilityLabel(L("Open %@", title))
         }
     }
 
-    private func infoRow(_ symbol: String, _ title: String, _ subtitle: String) -> some View {
+    private func infoRow(_ title: String, _ subtitle: String) -> some View {
         SettingsRow(title: title, subtitle: subtitle) { EmptyView() }
     }
 }

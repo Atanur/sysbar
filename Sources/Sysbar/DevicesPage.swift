@@ -12,11 +12,11 @@ struct DevicesPage: View {
     var body: some View {
         SettingsPageScaffold(page: .devices) {
             SettingsGroup(footer: L("A machine you add is watched over SSH, with a key or the ssh-agent on this Mac. Its tab appears beside this Mac's in the panel.")) {
-                row(title: preferences.thisMacTitle, subtitle: L("This Mac"), symbol: SettingsPage.thisMac.symbol, page: .thisMac, status: nil)
+                row(title: preferences.thisMacTitle, subtitle: L("This Mac"), page: .thisMac, status: nil)
                 ForEach(preferences.devices) { device in
-                    RowDivider(inset: 46)
+                    RowDivider()
                     row(
-                        title: device.name, subtitle: device.host, symbol: device.icon.symbol,
+                        title: device.name, subtitle: device.host,
                         page: .device(device.id), status: statuses.status(of: device.id)
                     )
                 }
@@ -29,9 +29,8 @@ struct DevicesPage: View {
         }
     }
 
-    private func row(title: String, subtitle: String, symbol: String, page: SettingsPage, status: DeviceStatus?) -> some View {
+    private func row(title: String, subtitle: String, page: SettingsPage, status: DeviceStatus?) -> some View {
         HStack(spacing: 10) {
-            IconTile(symbol: symbol, size: 24)
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).lineLimit(1)
                 Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
@@ -45,7 +44,7 @@ struct DevicesPage: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .frame(minHeight: 44)
+        .frame(minHeight: 40)
         .contentShape(Rectangle())
         .onTapGesture { openPage(page) }
         .accessibilityElement(children: .combine)
