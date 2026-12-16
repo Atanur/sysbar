@@ -17,6 +17,15 @@ struct KeyboardLightSettingsPage: View {
                 SettingsRow(symbol: "keyboard", title: L("Backlight")) {
                     RowToggle(isOn: Binding(get: { light.isOn }, set: { light.setOn($0) }))
                 }
+                RowDivider()
+                SettingsRow(symbol: "sun.max", title: L("Brightness")) {
+                    HStack(spacing: 10) {
+                        Slider(value: Binding(get: { Double(light.level) }, set: { light.setLevel(Float($0)) }), in: 0...1)
+                            .frame(width: 160)
+                        Text("\(Int((light.level * 100).rounded()))%")
+                            .monospacedDigit().foregroundStyle(.secondary).frame(width: 40, alignment: .trailing)
+                    }
+                }
             }
             .disabled(!preferences.keyboardLightEnabled || !light.canSwitch)
         }

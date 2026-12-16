@@ -1244,3 +1244,4 @@
 "Turn Keyboard Light On" = "Klavye Işığını Aç";
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Klavye arka ışığını Komut Çubuğu'ndan açıp kapatır. Son parlaklığı hatırlar ve açınca ona döner.";
 "Turns the keyboard backlight on and off" = "Klavye arka ışığını açıp kapatır";
+"Brightness" = "Parlaklık";

@@ -1244,3 +1244,4 @@
 "Turn Keyboard Light On" = "키보드 조명 켜기";
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "명령 막대에서 키보드 백라이트를 켜고 끕니다. 이전 밝기를 기억하고 다시 켤 때 그 밝기로 돌아갑니다.";
 "Turns the keyboard backlight on and off" = "키보드 백라이트를 켜고 끕니다";
+"Brightness" = "밝기";

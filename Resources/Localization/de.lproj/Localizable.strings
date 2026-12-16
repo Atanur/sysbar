@@ -1244,3 +1244,4 @@
 "Turn Keyboard Light On" = "Tastaturbeleuchtung einschalten";
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Schaltet die Tastaturbeleuchtung über die Befehlsleiste ein und aus. Sie merkt sich die Helligkeit und kehrt zu ihr zurück.";
 "Turns the keyboard backlight on and off" = "Schaltet die Tastaturbeleuchtung ein und aus";
+"Brightness" = "Helligkeit";

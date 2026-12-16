@@ -47,6 +47,23 @@ public final class KeyboardLightSwitch {
     @discardableResult
     public func toggle() -> Bool { setOn(!isOn) }
 
+    /// 0 is off, 1 is full.
+    public var level: Float { backlight.level }
+
+    /// How close the read-back must be to the level asked for.
+    public static let levelTolerance: Float = 0.02
+
+    /// Sets the brightness, 0 to 1. A level above off becomes the one "on" returns to. Returns whether
+    /// the light ended up there, read back from macOS.
+    @discardableResult
+    public func setLevel(_ requested: Float) -> Bool {
+        guard canSwitch else { return false }
+        let target = min(max(requested, 0), 1)
+        if target > Self.offThreshold { lastOnLevel = target }
+        backlight.setLevel(target)
+        return abs(backlight.level - target) <= Self.levelTolerance
+    }
+
     /// A level worth returning to: never off, never past full.
     private static func usable(_ level: Float) -> Float {
         level > offThreshold ? min(level, 1) : defaultLevel

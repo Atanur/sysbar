@@ -79,6 +79,42 @@ private final class FakeBacklight: KeyboardBacklight {
         #expect(light.writes == [KeyboardLightSwitch.defaultLevel])
     }
 
+    @Test func setsAnExactLevelAndReturnsToItAfterOff() {
+        let light = FakeBacklight()
+        let keyboard = KeyboardLightSwitch(backlight: light)
+        #expect(keyboard.setLevel(0.4))
+        #expect(light.level == 0.4)
+        #expect(keyboard.setOn(false))
+        #expect(keyboard.setOn(true))
+        #expect(light.level == 0.4)
+    }
+
+    @Test func clampsALevelOutsideZeroToOne() {
+        let light = FakeBacklight()
+        let keyboard = KeyboardLightSwitch(backlight: light)
+        #expect(keyboard.setLevel(3))
+        #expect(light.level == 1)
+        #expect(keyboard.setLevel(-2))
+        #expect(light.level == 0)
+    }
+
+    @Test func settingZeroKeepsThePreviousLevelForTurningOn() {
+        let light = FakeBacklight()
+        let keyboard = KeyboardLightSwitch(backlight: light)
+        _ = keyboard.setLevel(0.7)
+        _ = keyboard.setLevel(0)
+        #expect(!keyboard.isOn)
+        #expect(keyboard.lastOnLevel == 0.7)
+    }
+
+    @Test func settingALevelReportsFailureWhenTheLidIsClosed() {
+        let light = FakeBacklight()
+        light.isSuppressed = true
+        let keyboard = KeyboardLightSwitch(backlight: light)
+        #expect(!keyboard.setLevel(0.5))
+        #expect(light.writes.isEmpty)
+    }
+
     @Test func remembersTheLevelAcrossAnExternalChange() {
         let light = FakeBacklight()
         light.level = 0.9

@@ -1244,3 +1244,4 @@
 "Turn Keyboard Light On" = "Allumer la lumière du clavier";
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "Allume et éteint le rétroéclairage du clavier depuis la barre de commandes. Il retient la luminosité qu'il avait et y revient.";
 "Turns the keyboard backlight on and off" = "Allume et éteint le rétroéclairage du clavier";
+"Brightness" = "Luminosité";

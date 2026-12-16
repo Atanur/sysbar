@@ -1244,3 +1244,4 @@
 "Turn Keyboard Light On" = "打开键盘灯";
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "从命令栏打开和关闭键盘背光。它会记住之前的亮度，并在重新打开时恢复。";
 "Turns the keyboard backlight on and off" = "打开和关闭键盘背光";
+"Brightness" = "亮度";

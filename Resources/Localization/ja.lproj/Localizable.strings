@@ -1244,3 +1244,4 @@
 "Turn Keyboard Light On" = "キーボードライトをオンにする";
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "コマンドバーからキーボードのバックライトをオン・オフします。以前の明るさを覚えていて、その明るさに戻ります。";
 "Turns the keyboard backlight on and off" = "キーボードのバックライトをオン・オフします";
+"Brightness" = "明るさ";

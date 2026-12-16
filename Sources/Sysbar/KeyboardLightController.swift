@@ -10,6 +10,8 @@ final class KeyboardLightController: ObservableObject {
     private static let lastLevelKey = "keyboardLightLastLevel"
 
     @Published private(set) var isOn = false
+    /// 0 to 1, as the light is now.
+    @Published private(set) var level: Float = 0
     @Published private(set) var canSwitch = false
     private let keyboard: KeyboardLightSwitch
 
@@ -27,12 +29,21 @@ final class KeyboardLightController: ObservableObject {
     /// Reads the light again, for a change made with the brightness keys or the lid.
     func refresh() {
         isOn = keyboard.isOn
+        level = keyboard.level
         canSwitch = keyboard.canSwitch
     }
 
     @discardableResult
     func setOn(_ on: Bool) -> Bool {
         let done = keyboard.setOn(on)
+        UserDefaults.standard.set(keyboard.lastOnLevel, forKey: Self.lastLevelKey)
+        refresh()
+        return done
+    }
+
+    @discardableResult
+    func setLevel(_ level: Float) -> Bool {
+        let done = keyboard.setLevel(level)
         UserDefaults.standard.set(keyboard.lastOnLevel, forKey: Self.lastLevelKey)
         refresh()
         return done

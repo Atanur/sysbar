@@ -1244,3 +1244,4 @@
 "Turn Keyboard Light On" = "تشغيل إضاءة لوحة المفاتيح";
 "Turns the keyboard backlight on and off from the Command Bar. It remembers the brightness it had, and comes back to it." = "يشغّل الإضاءة الخلفية للوحة المفاتيح ويطفئها من شريط الأوامر. يتذكّر السطوع السابق ويعود إليه.";
 "Turns the keyboard backlight on and off" = "يشغّل الإضاءة الخلفية للوحة المفاتيح ويطفئها";
+"Brightness" = "السطوع";
