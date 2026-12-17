@@ -2,7 +2,8 @@ import AppKit
 import SysbarCore
 import SwiftUI
 
-/// This Mac's page, opened from the Devices list: which cards its tab shows, then what the Mac is.
+/// This Mac's page, opened from the Devices list: what the Mac is. Its cards are chosen under
+/// Extensions › System.
 /// It can be renamed but not removed.
 struct ThisMacPage: View {
     @ObservedObject var preferences: Preferences
@@ -24,7 +25,6 @@ struct ThisMacPage: View {
             }
             .help(L("Its name is shown on its tab in the popover."))
         } content: {
-            cardsGroup
             aboutGroups
         }
         .sheet(isPresented: $renaming) {
@@ -84,17 +84,6 @@ struct ThisMacPage: View {
         }
     }
 
-    private var cardsGroup: some View {
-        SettingsGroup {
-            SubpageRow(
-                title: L("Cards"), value: "\(preferences.cardArrangement.selected.count)",
-                description: L("Drag a row to change the order. Clicking a card opens Activity Monitor, or Battery settings for power.")
-            ) {
-                ThisMacCardsList(preferences: preferences)
-            }
-        }
-    }
-
     private func copySummary() {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(summary, forType: .string)
@@ -142,7 +131,6 @@ struct ThisMacPage: View {
                 .textSelection(.enabled)
         }
     }
-
 }
 
 /// What the page shows about this Mac, read once when the page opens rather than each time a
@@ -151,24 +139,4 @@ struct ThisMacPage: View {
 private final class ThisMacDetails: ObservableObject {
     let info = SystemInfoProbe.read()
     let battery = BatteryProbe.read()
-}
-
-/// The cards of this Mac's tab, each with a switch, in the order they show. A page of its own, so
-/// it follows the preferences as the rows are switched and dragged.
-private struct ThisMacCardsList: View {
-    @ObservedObject var preferences: Preferences
-
-    var body: some View {
-        SettingsGroup {
-            ArrangedRows(
-                order: preferences.cardArrangement.order,
-                move: preferences.moveCard(_:to:), step: preferences.moveCard(_:by:)
-            ) { metric in
-                RowToggle(isOn: Binding(
-                    get: { preferences.isCardVisible(metric) },
-                    set: { _ in preferences.toggleCard(metric) }
-                ))
-            }
-        }
-    }
 }

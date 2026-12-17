@@ -52,7 +52,9 @@ struct ExtensionPageScaffold<Notice: View, Content: View, OffContent: View>: Vie
             RowToggle(isOn: Binding(get: { preferences.isOn(feature) }, set: { preferences.setOn(feature, $0) }))
                 .environment(\.settingsRowTitle, feature.title)
         } else {
-            Text(L("Always on")).font(.callout).foregroundStyle(.secondary)
+            RowToggle(isOn: .constant(true))
+                .disabled(true)
+                .environment(\.settingsRowTitle, feature.title)
         }
     }
 

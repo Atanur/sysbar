@@ -23,6 +23,21 @@ import Testing
         #expect(noCards.selected.isEmpty)
     }
 
+    @Test func readoutsAndPanelCardsAreSeparateLists() {
+        // Switching network off among the readouts says nothing about the panel: with no card choice
+        // stored, every card shows, which is why the cards have their own switches in Settings.
+        let readouts = Metrics(
+            storedOrder: nil, storedSelection: ["cpu", "gpu", "memory", "power"],
+            defaultSelection: MenuBarMetric.defaults, emptyMeansDefault: true
+        )
+        let cards = Metrics(
+            storedOrder: nil, storedSelection: nil, defaultSelection: MenuBarMetric.allCases, emptyMeansDefault: false
+        )
+        #expect(!readouts.contains(.network))
+        #expect(cards.contains(.network))
+        #expect(cards.toggling(.network, minimum: 0).selected == [.cpu, .gpu, .memory, .power, .disk])
+    }
+
     @Test func togglingKeepsTheUserOrderAndTheMinimum() {
         let arrangement = Metrics(order: [.network, .cpu], selected: [.cpu])
         #expect(arrangement.toggling(.network, minimum: 1).selected == [.network, .cpu])

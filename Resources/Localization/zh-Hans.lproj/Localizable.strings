@@ -348,7 +348,6 @@
 "Connected" = "已连接";
 "Connection" = "连接";
 "Device" = "设备";
-"Each device's page, under Devices, sets which cards its tab shows and in what order." = "在“设备”下每个设备的页面中，可以设置其标签页显示哪些卡片以及顺序。";
 "Find devices" = "查找设备";
 "Find on this network…" = "在此网络中查找…";
 "Graphs show %@" = "图表显示 %@";

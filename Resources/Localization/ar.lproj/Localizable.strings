@@ -348,7 +348,6 @@
 "Connected" = "متصل";
 "Connection" = "الاتصال";
 "Device" = "جهاز";
-"Each device's page, under Devices, sets which cards its tab shows and in what order." = "تحدد صفحة كل جهاز، ضمن الأجهزة، البطاقات التي تعرضها علامة تبويبه وترتيبها.";
 "Find devices" = "البحث عن أجهزة";
 "Find on this network…" = "البحث في هذه الشبكة…";
 "Graphs show %@" = "تعرض الرسوم البيانية %@";

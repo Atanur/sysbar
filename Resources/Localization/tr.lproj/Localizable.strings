@@ -348,7 +348,6 @@
 "Connected" = "Bağlı";
 "Connection" = "Bağlantı";
 "Device" = "Cihaz";
-"Each device's page, under Devices, sets which cards its tab shows and in what order." = "Hangi kartların hangi sırayla gösterileceği, Cihazlar altındaki her cihazın kendi sayfasında seçilir.";
 "Find devices" = "Cihaz bul";
 "Find on this network…" = "Bu ağda bul…";
 "Graphs show %@" = "Grafikler %@ gösterir";

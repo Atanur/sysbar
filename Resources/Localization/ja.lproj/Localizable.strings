@@ -348,7 +348,6 @@
 "Connected" = "接続済み";
 "Connection" = "接続";
 "Device" = "デバイス";
-"Each device's page, under Devices, sets which cards its tab shows and in what order." = "タブに表示するカードとその順序は、「デバイス」の下の各デバイスのページで選びます。";
 "Find devices" = "デバイスを探す";
 "Find on this network…" = "このネットワークで探す…";
 "Graphs show %@" = "グラフは %@ を表示";
