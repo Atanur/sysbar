@@ -22,7 +22,8 @@
 "At least one column must stay visible." = "至少须保留一列可见。";
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "身份验证失败。不支持密码，请使用 ssh 密钥或 ssh-agent。";
 "Behavior" = "行为";
-"Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "拖移某一行即可更改顺序。只有服务器报告了相应数据时，才会显示磁盘和 GPU 卡片。进程表始终显示。";
+"Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "拖移某一行即可更改顺序。服务器无法报告的卡片会显示“无数据”。进程表始终显示。";
+"No data" = "无数据";
 "In use" = "使用中";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "菜单栏、刘海、面板、采样和更新设置将恢复为默认值。";
 "Monitoring is off" = "监视已关闭";

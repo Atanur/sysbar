@@ -22,7 +22,8 @@
 "At least one column must stay visible." = "少なくとも 1 つの列を表示しておく必要があります。";
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "認証に失敗しました。パスワードはサポートされていません。ssh 鍵または ssh-agent を使用してください。";
 "Behavior" = "動作";
-"Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "行をドラッグして順序を変更できます。ディスクと GPU のカードは、サーバーがそのデータを報告している場合にのみ表示されます。プロセス一覧は常に表示されます。";
+"Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "行をドラッグして順序を変更できます。サーバーが報告できないカードには「データなし」と表示されます。プロセス一覧は常に表示されます。";
+"No data" = "データなし";
 "In use" = "使用中";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "メニューバー、ノッチ、パネル、サンプリング、アップデートの設定が初期値に戻ります。";
 "Monitoring is off" = "モニタリングはオフです";

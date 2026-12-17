@@ -20,7 +20,9 @@ struct RemoteView: View {
         VStack(alignment: .leading, spacing: 12) {
             statusRow(latest: samples.last)
             if let latest = samples.last {
-                let visible = RemoteCard.visible(chosen: cards, available: RemoteCard.available(in: samples))
+                // Every chosen card is drawn; one this machine cannot report says so instead of vanishing.
+                let available = RemoteCard.available(in: samples)
+                let visible = cards
 
                 if !visible.isEmpty {
                     LazyVGrid(
@@ -30,7 +32,13 @@ struct RemoteView: View {
                         ),
                         spacing: 8
                     ) {
-                        ForEach(visible, id: \.self) { card(for: $0, samples, latest) }
+                        ForEach(visible, id: \.self) { chosen in
+                            if available.contains(chosen) {
+                                card(for: chosen, samples, latest)
+                            } else {
+                                NoDataCard(title: chosen.panelTitle, symbol: chosen.panelSymbol)
+                            }
+                        }
                     }
                 }
                 AppsTable(

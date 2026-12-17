@@ -296,8 +296,8 @@
 "Download a speech model on the Dictation page in Settings › Extensions, then try again." = "Download a speech model on the Dictation page in Settings › Extensions, then try again.";
 "Downloads the speech model once; calls stay on this Mac" = "Downloads the speech model once; calls stay on this Mac";
 "Downloads the speech model once; listening stays on this Mac" = "Downloads the speech model once; listening stays on this Mac";
+"Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown.";
 "Drag a row to change the order. Clicking a card opens Activity Monitor, or Battery settings for power." = "Drag a row to change the order. Clicking a card opens Activity Monitor, or Battery settings for power.";
-"Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown.";
 "Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens.";
 "Drag an item here, or use an item's menu." = "Drag an item here, or use an item's menu.";
 "Drag files to the notch, then drop them on a stash." = "Drag files to the notch, then drop them on a stash.";
@@ -598,6 +598,7 @@
 "No coding tools found on this Mac yet." = "No coding tools found on this Mac yet.";
 "No coding tools found on this Mac yet. Sysbar looks for Claude Code, Codex, OpenCode, GitHub Copilot and Gemini." = "No coding tools found on this Mac yet. Sysbar looks for Claude Code, Codex, OpenCode, GitHub Copilot and Gemini.";
 "No commands" = "No commands";
+"No data" = "No data";
 "No extension matches “%@”" = "No extension matches “%@”";
 "No extension shows anything here yet" = "No extension shows anything here yet";
 "No limits to show. Plans with a limit report it here; an API key has none." = "No limits to show. Plans with a limit report it here; an API key has none.";

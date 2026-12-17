@@ -108,7 +108,7 @@ struct RemoteDevicePage: View {
         ) {
             SubpageRow(
                 title: L("Cards"), value: "\(device.cardArrangement.selected.count)",
-                description: L("Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown.")
+                description: L("Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown.")
             ) {
                 RemoteCardsList(deviceID: device.id, preferences: preferences)
             }

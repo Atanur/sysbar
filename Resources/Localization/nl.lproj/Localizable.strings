@@ -22,7 +22,8 @@
 "At least one column must stay visible." = "Ten minste één kolom moet zichtbaar blijven.";
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "Authenticatie mislukt. Wachtwoorden worden niet ondersteund; gebruik een ssh-sleutel of ssh-agent.";
 "Behavior" = "Gedrag";
-"Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Sleep een rij om de volgorde te wijzigen. Schijf- en GPU-kaarten verschijnen alleen als de server die gegevens meldt. De proceslijst wordt altijd getoond.";
+"Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "Sleep een rij om de volgorde te wijzigen. Een kaart die de server niet kan melden, toont ‘Geen gegevens’. De processentabel wordt altijd getoond.";
+"No data" = "Geen gegevens";
 "In use" = "In gebruik";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Instellingen voor menubalk, notch, paneel, metingen en updates gaan terug naar de standaard.";
 "Monitoring is off" = "Bewaking staat uit";
