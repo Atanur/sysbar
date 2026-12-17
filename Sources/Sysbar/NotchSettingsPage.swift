@@ -15,14 +15,6 @@ struct NotchSettingsPage: View {
             symbol: place.symbol, title: place.title, subtitle: place.subtitle,
             animating: AnyHashable(preferences.sysbarPlacement), accessory: { EmptyView() }
         ) {
-            SettingsGroup {
-                if preferences.sysbarPlacement == .notch {
-                    NotchPreview(preferences: preferences)
-                } else {
-                    MenuBarPreview(preferences: preferences)
-                }
-            }
-
             SettingsGroup(footer: placeFooter) {
                 SettingsRow(title: L("Show Sysbar in")) {
                     Picker(L("Show Sysbar in"), selection: $preferences.sysbarPlacement) {
@@ -38,7 +30,6 @@ struct NotchSettingsPage: View {
             if preferences.sysbarPlacement == .notch {
                 notchGroups
             } else {
-                ReadoutStyleGroup(preferences: preferences)
                 SettingsGroup(title: L("Popups"), footer: L("The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen.")) {
                     SettingsRow(title: L("Background")) {
                         segmented(L("Background"), $preferences.notchBackground) { $0.title }
@@ -50,13 +41,11 @@ struct NotchSettingsPage: View {
 
     @ViewBuilder
     private var notchGroups: some View {
-        SettingsGroup(title: L("Beside the notch")) {
-            earRow(.left, footer: L("Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens."))
-            RowDivider()
-            earRow(.right, footer: L("Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere."))
+        VStack(alignment: .leading, spacing: 6) {
+            Text(L("Beside the notch")).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                .padding(.leading, 4).accessibilityAddTraits(.isHeader)
+            NotchEarColumns(preferences: preferences)
         }
-
-        ReadoutStyleGroup(preferences: preferences, showsCount: true)
 
         SettingsGroup(
             title: L("Behavior"),
@@ -95,18 +84,6 @@ struct NotchSettingsPage: View {
             SettingsRow(title: L("Show on")) {
                 menu(L("Show on"), $preferences.notchDisplays) { $0.title }
             }
-        }
-    }
-
-    /// One ear: how many items it holds and which, opening the editor for it.
-    private func earRow(_ ear: NotchEar, footer: String) -> some View {
-        let items = preferences.notchEars.items(on: ear)
-        return SubpageRow(
-            title: ear.title,
-            subtitle: items.isEmpty ? nil : items.map(\.title).joined(separator: ", "),
-            value: "\(items.count)"
-        ) {
-            SettingsGroup(footer: footer) { NotchEarRows(preferences: preferences, ear: ear) }
         }
     }
 

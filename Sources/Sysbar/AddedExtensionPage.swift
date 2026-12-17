@@ -80,24 +80,28 @@ struct AddedExtensionPage: View {
                     Button(L("Turn on the Command Bar")) { openPage(.commandBar) }
                 }
             }
-            RowDivider()
-            SettingsRow(
-                title: L("Beside the notch"),
-                subtitle: extensions.islands[id].map { [$0.text].filter { !$0.isEmpty }.joined() } ?? L("Nothing now")
-            ) {
-                Picker(L("Beside the notch"), selection: Binding(
-                    get: { extensions.islandVisibility(for: id) },
-                    set: { extensions.setIslandVisibility($0, for: id) }
-                )) {
-                    ForEach(ExtensionManager.islandChoices, id: \.self) { Text($0.extensionTitle).tag($0) }
+            if preferences.sysbarPlacement == .notch {
+                RowDivider()
+                SettingsRow(
+                    title: L("Beside the notch"),
+                    subtitle: extensions.islands[id].map { [$0.text].filter { !$0.isEmpty }.joined() } ?? L("Nothing now")
+                ) {
+                    Picker(L("Beside the notch"), selection: Binding(
+                        get: { extensions.islandVisibility(for: id) },
+                        set: { extensions.setIslandVisibility($0, for: id) }
+                    )) {
+                        ForEach(ExtensionManager.islandChoices, id: \.self) { Text($0.extensionTitle).tag($0) }
+                    }
+                    .labelsHidden()
+                    .fixedSize()
                 }
-                .labelsHidden()
-                .fixedSize()
             }
             RowDivider()
             SettingsRow(
                 title: L("A tab of its own"),
-                subtitle: extensions.panelIDs.contains(id) ? L("In the panel and the island") : L("None")
+                subtitle: extensions.panelIDs.contains(id)
+                    ? (preferences.sysbarPlacement == .notch ? L("In the panel and the island") : L("In the panel"))
+                    : L("None")
             ) { EmptyView() }
         }
     }

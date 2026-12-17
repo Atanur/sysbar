@@ -69,7 +69,6 @@
 "Measuring…" = "Измерение…";
 "Memory" = "Память";
 "Memory (RAM)" = "Память (RAM)";
-"Menu bar preview" = "Предпросмотр строки меню";
 "Model" = "Модель";
 "Moderate" = "Средняя";
 "Name" = "Имя";
@@ -86,7 +85,6 @@
 "Port must be a number between 1 and 65535." = "Порт должен быть числом от 1 до 65535.";
 "Power" = "Энергопотребление";
 "Power per app" = "Энергопотребление по приложениям";
-"Preview" = "Предпросмотр";
 "Processor (CPU)" = "Процессор (CPU)";
 "Quit" = "Завершить";
 "Quit Sysbar" = "Завершить Sysbar";
@@ -469,7 +467,6 @@
 "Monochrome" = "Одноцветные";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "«Одноцветные» рисует показатели и значки одним цветом; предупреждение о нагреве сохраняет свой. На дисплее без выреза крупный размер ограничен высотой строки меню.";
 "None" = "Нет";
-"Notch preview" = "Предпросмотр выреза";
 "Readouts shown" = "Показываемые показатели";
 "Show on" = "Показывать на";
 "Small" = "Мелкий";
@@ -533,7 +530,6 @@
 "the stashes" = "заначек";
 "Arrange %@" = "Расположить: %@";
 "Clipboard history is off" = "История буфера обмена отключена";
-"Closed" = "Закрыт";
 "Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "Перетащите строку на другое место или на другую сторону либо воспользуйтесь её меню. Элемент «Только когда открыт» не виден на закрытом острове и появляется на своём месте, когда остров открывается.";
 "Drag an item here, or use an item's menu." = "Перетащите сюда элемент или воспользуйтесь его меню.";
 "Left of the notch" = "Слева от выреза";
@@ -601,7 +597,6 @@
 "Timers" = "Таймеры";
 "Timers are off" = "Таймеры отключены";
 "Turn on a Focus during focus rounds" = "Включать фокусирование во время раундов";
-"When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar." = "Когда таймер заканчивается, остров или панель строки меню открывается на вкладке «Таймеры». Элемент строки меню используется, пока Sysbar находится в строке меню.";
 "When the pointer rests on it" = "При наведении указателя";
 "When you step away" = "Когда вы отходите";
 "While a timer runs" = "Пока идёт таймер";
@@ -1231,7 +1226,6 @@
 "What is kept" = "Что сохраняется";
 "What it uses" = "Что используется";
 "What the light says for Sysbar's other features, in any mode. A keyboard you turned off only flashes for a timer." = "Что подсветка сообщает о других функциях Sysbar в любом режиме. Выключенная клавиатура мигает только для таймера.";
-"What the menu bar or the notch shows, in this order." = "Что показывают строка меню или вырез, в таком порядке.";
 "Where Sysbar lives, and how its readouts look there" = "Где живёт Sysbar и как там выглядят его показатели";
 "Where Sysbar lives, and what sits beside the notch" = "Где живёт Sysbar и что находится рядом с вырезом";
 "Where Sysbar lives, and what sits in its capsule" = "Где живёт Sysbar и что находится в его капсуле";
@@ -1242,3 +1236,8 @@
 "Without Accessibility, Arrange cannot move windows." = "Без Универсального доступа «Расстановка» не может перемещать окна.";
 "Without Accessibility, the Switcher lists apps only, as ⌘⇥ does." = "Без Универсального доступа Переключатель показывает только приложения, как ⌘⇥.";
 "© 2026 Atanur" = "© 2026 Atanur";
+"What the menu bar shows, in this order." = "Что показывает строка меню, в таком порядке.";
+"What the island shows, in this order." = "Что показывает остров, в таком порядке.";
+"When a timer ends, the menu bar's panel opens on the Timers tab." = "Когда таймер заканчивается, панель строки меню открывается на вкладке «Таймеры».";
+"When a timer ends, the island opens on the Timers tab." = "Когда таймер заканчивается, остров открывается на вкладке «Таймеры».";
+"The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "Остров отмечает необычный нагрев, и на нём открывается панель кнопки вентиляторов. «Раньше» предупреждает раньше, «Позже» позже; замедление Mac со стороны macOS учитывается при любой настройке, кроме «Выкл.».";

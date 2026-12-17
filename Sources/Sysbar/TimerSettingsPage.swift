@@ -81,7 +81,9 @@ struct TimerSettingsPage: View {
 
         SettingsGroup(
             title: L("Alerts"),
-            footer: L("When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar.")
+            footer: preferences.sysbarPlacement == .menuBar
+                ? L("When a timer ends, the menu bar's panel opens on the Timers tab.")
+                : L("When a timer ends, the island opens on the Timers tab.")
         ) {
             SettingsRow(title: L("Sound")) {
                 Picker(L("Sound"), selection: soundBinding) {
@@ -92,9 +94,11 @@ struct TimerSettingsPage: View {
                 .pickerStyle(.menu)
                 .fixedSize()
             }
-            RowDivider(inset: 12)
-            SettingsRow(title: L("Menu bar item")) {
-                menu(L("Menu bar item"), $preferences.timerMenuBar, TimerMenuBarItem.allCases) { $0.title }
+            if preferences.sysbarPlacement == .menuBar {
+                RowDivider(inset: 12)
+                SettingsRow(title: L("Menu bar item")) {
+                    menu(L("Menu bar item"), $preferences.timerMenuBar, TimerMenuBarItem.allCases) { $0.title }
+                }
             }
             RowDivider(inset: 12)
             SettingsRow(title: L("Keep the Mac awake while a timer runs")) {
