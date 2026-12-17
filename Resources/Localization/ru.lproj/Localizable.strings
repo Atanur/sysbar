@@ -22,7 +22,8 @@
 "At least one column must stay visible." = "Хотя бы один столбец должен оставаться видимым.";
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "Ошибка аутентификации. Пароли не поддерживаются; используйте ключ ssh или ssh-agent.";
 "Behavior" = "Поведение";
-"Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Перетащите строку, чтобы изменить порядок. Карточки диска и GPU появляются, только если сервер передаёт эти данные. Таблица процессов показывается всегда.";
+"Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "Перетащите строку, чтобы изменить порядок. Карточка, данные для которой сервер не передаёт, показывает «Нет данных». Таблица процессов отображается всегда.";
+"No data" = "Нет данных";
 "In use" = "Используется";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Настройки строки меню, выреза, панели, частоты опроса и обновлений вернутся к значениям по умолчанию.";
 "Monitoring is off" = "Мониторинг отключён";

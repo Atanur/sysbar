@@ -22,7 +22,8 @@
 "At least one column must stay visible." = "En az bir sütun görünür kalmalıdır.";
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "Kimlik doğrulama başarısız. Parolalar desteklenmez; bir ssh anahtarı veya ssh-agent kullanın.";
 "Behavior" = "Davranış";
-"Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Sırayı değiştirmek için bir satırı sürükleyin. Disk ve GPU kartları yalnızca sunucu bu verileri bildirirse görünür. Süreç tablosu her zaman gösterilir.";
+"Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "Sırayı değiştirmek için bir satırı sürükleyin. Sunucunun bildiremediği bir kart “Veri yok” gösterir. İşlem tablosu her zaman gösterilir.";
+"No data" = "Veri yok";
 "In use" = "Kullanımda";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Menü çubuğu, çentik, panel, örnekleme ve güncelleme ayarları varsayılanlarına döner.";
 "Monitoring is off" = "İzleme kapalı";

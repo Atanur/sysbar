@@ -417,3 +417,45 @@ proc=1.0 3000 ps
         #expect(!restyled.connectsDifferently(from: device))
     }
 }
+
+@Test func aRemoteMacScriptReadsDiskAndGPUWithoutRoot() {
+    let source = RemoteScript.source
+    #expect(source.contains("IOBlockStorageDriver"))
+    #expect(source.contains("IOAccelerator"))
+}
+
+@Test func aRemoteMacReportsDiskAndGPUWhenTheScriptPrintsThem() {
+    let sample = RemoteMetricsParser.parse("os=Darwin\ncores=8\ndisk=5000 900\ngpu=13\n")
+    #expect(sample?.disk == ByteCounters(received: 5000, sent: 900))
+    #expect(sample?.gpuUsage == 0.13)
+}
+
+@Test func theWidePanelPutsRemoteCardsInRowsOfThree() {
+    #expect(CardLayout.columns(forCount: 7, mode: .automatic, isWide: true) == 3)
+    #expect(CardLayout.columns(forCount: 7, mode: .automatic, isWide: false) == 1)
+    #expect(CardLayout.columns(forCount: 7, mode: .twoColumns, isWide: false) == 2)
+}
+
+@Test func aDeviceKeepsItsOwnCardLayoutAcrossSaving() throws {
+    var device = RemoteDevice(name: "nas", host: "nas.local", user: "me", port: nil, identityFile: "")
+    #expect(device.cardLayout == nil)
+    device.cardLayout = .twoColumns
+    let decoded = try JSONDecoder().decode(RemoteDevice.self, from: JSONEncoder().encode(device))
+    #expect(decoded.cardLayout == .twoColumns)
+}
+
+@Test func aCardWaitsForItsSecondSampleThenSaysNoData() {
+    var tracker = RemoteTracker()
+    let first = tracker.ingestOnce(RemoteMetricsParser.parse("os=Linux\ncores=2\nnet=10 10\ndisk=1 1\n")!)
+    #expect(RemoteCard.network.readiness(of: first, sampleCount: 1) == .loading)
+    #expect(RemoteCard.network.readiness(of: first, sampleCount: 2) == .noData)
+    #expect(RemoteCard.disk.readiness(of: first, sampleCount: 1) == .loading)
+    #expect(RemoteCard.gpu.readiness(of: first, sampleCount: 1) == .noData)
+    #expect(RemoteCard.power.readiness(of: first, sampleCount: 1) == .noData)
+}
+
+private extension RemoteTracker {
+    mutating func ingestOnce(_ raw: RemoteRawSample) -> RemoteSnapshot {
+        ingest(raw, atNanos: 1_000_000_000, date: Date())
+    }
+}

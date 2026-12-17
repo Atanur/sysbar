@@ -1,36 +1,45 @@
 import SysbarCore
 import SwiftUI
 
+/// One card waiting for its first reading: titled, with its figure and graph still blank.
+struct SkeletonCard: View {
+    let title: String
+    let symbol: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            CardHeader(title: title, icon: { Image(systemName: symbol) }) { EmptyView() }
+            Placeholder(width: 64, height: 18).padding(.vertical, 4)
+            Placeholder(height: 32)
+        }
+        .cardChrome(fillsHeight: true)
+    }
+}
+
 /// A remote device's page while its first sample is on its way: the cards it will show, titled but
 /// with their values and graphs still blank, and the process table's rows, so the panel already has
-/// its final shape and nothing jumps when the numbers arrive. Only the cards every machine reports
-/// are drawn; disk, GPU and power join once the machine turns out to have them.
+/// its final shape and nothing jumps when the numbers arrive. Every chosen card is drawn;
+/// one the machine turns out not to report becomes a No data card once its first sample arrives.
 struct RemoteSkeleton: View {
     let cards: [RemoteCard]
     let layout: CardLayoutMode
+    var isWide = false
     let rowLimit: Int
 
     private static let rows = 3
 
     var body: some View {
-        let shown = cards.filter(RemoteCard.alwaysReported.contains)
+        let shown = cards
         VStack(alignment: .leading, spacing: 12) {
             if !shown.isEmpty {
                 LazyVGrid(
                     columns: Array(
                         repeating: GridItem(.flexible(), spacing: 8),
-                        count: CardLayout.columns(forCount: shown.count, mode: layout)
+                        count: CardLayout.columns(forCount: shown.count, mode: layout, isWide: isWide)
                     ),
                     spacing: 8
                 ) {
-                    ForEach(shown, id: \.self) { card in
-                        VStack(alignment: .leading, spacing: 4) {
-                            CardHeader(title: card.panelTitle, icon: { Image(systemName: card.panelSymbol) }) { EmptyView() }
-                            Placeholder(width: 64, height: 18).padding(.vertical, 4)
-                            Placeholder(height: 32)
-                        }
-                        .cardChrome()
-                    }
+                    ForEach(shown, id: \.self) { SkeletonCard(title: $0.panelTitle, symbol: $0.panelSymbol) }
                 }
             }
             VStack(alignment: .leading, spacing: 8) {

@@ -26,6 +26,11 @@ public enum RemoteScript {
       if command -v nvidia-smi >/dev/null 2>&1; then
         nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits </dev/null 2>/dev/null | head -n 1 | awk '{print "gpu=" $1}'
       fi
+      if ! command -v nvidia-smi >/dev/null 2>&1; then
+        for d in /sys/class/drm/card*/device/gpu_busy_percent; do
+          if [ -r "$d" ]; then echo "gpu=$(cat "$d" 2>/dev/null)"; break; fi
+        done
+      fi
       groups=$(ps -eo pcpu=,rss=,comm= </dev/null 2>/dev/null | awk '
         { c = $1; m = $2; sub(/^[ ]*[^ ]+[ ]+[^ ]+[ ]+/, ""); cpu[$0] += c; mem[$0] += m }
         END { for (n in cpu) if (cpu[n] > 0 || mem[n] > 0) printf "%.1f %.0f %s\n", cpu[n], mem[n], n }')
@@ -60,6 +65,9 @@ public enum RemoteScript {
       # The battery's registry entry as a base64 property list; absent on a Mac without a battery.
       bat=$(ioreg -arn AppleSmartBattery </dev/null 2>/dev/null | base64 | tr -d '\n')
       if [ -n "$bat" ]; then echo "battery=$bat"; fi
+      # Disk bytes read and written, summed over the storage drivers; GPU load from the accelerator. Neither needs root.
+      ioreg -rd1 -c IOBlockStorageDriver -w0 </dev/null 2>/dev/null | grep -o '"Bytes (Read)"=[0-9]*\|"Bytes (Write)"=[0-9]*' | awk -F= '/Read/ {r+=$2} /Write/ {w+=$2} END {printf "disk=%.0f %.0f\n", r, w}'
+      ioreg -r -d1 -c IOAccelerator -w0 </dev/null 2>/dev/null | grep -o '"Device Utilization %"=[0-9]*' | head -n 1 | awk -F= '{print "gpu=" $2}'
       netstat -ibn </dev/null | awk '$1 ~ /^en[0-9]+$/ && $3 ~ /^<Link/ {rx+=$(NF-4); tx+=$(NF-1)} END {printf "net=%.0f %.0f\n", rx, tx}'
       groups=$({ ps -Ao pid=,comm= </dev/null 2>/dev/null; echo '--'; printf '%s\n' "$t" | awk '/^PID/ {n++; next} n == 2'; } | awk '
         $0 == "--" { s = 1; next }

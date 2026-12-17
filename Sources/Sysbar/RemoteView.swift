@@ -7,6 +7,7 @@ struct RemoteView: View {
     /// The cards this device is set to show; the ones its machine cannot report are skipped.
     let cards: [RemoteCard]
     let layout: CardLayoutMode
+    var isWide = false
     let temperatureUnit: TemperatureUnit
     let rowLimit: Int
     let onRetry: () -> Void
@@ -19,17 +20,24 @@ struct RemoteView: View {
         VStack(alignment: .leading, spacing: 12) {
             statusRow(latest: samples.last)
             if let latest = samples.last {
-                let visible = RemoteCard.visible(chosen: cards, available: RemoteCard.available(in: samples))
+                // Every chosen card is drawn; one this machine cannot report says so instead of vanishing.
+                let visible = cards
 
                 if !visible.isEmpty {
                     LazyVGrid(
                         columns: Array(
                             repeating: GridItem(.flexible(), spacing: 8),
-                            count: CardLayout.columns(forCount: visible.count, mode: layout)
+                            count: CardLayout.columns(forCount: visible.count, mode: layout, isWide: isWide)
                         ),
                         spacing: 8
                     ) {
-                        ForEach(visible, id: \.self) { card(for: $0, samples, latest) }
+                        ForEach(visible, id: \.self) { chosen in
+                            switch chosen.readiness(of: latest, sampleCount: samples.count) {
+                            case .ready: card(for: chosen, samples, latest)
+                            case .loading: SkeletonCard(title: chosen.panelTitle, symbol: chosen.panelSymbol)
+                            case .noData: NoDataCard(title: chosen.panelTitle, symbol: chosen.panelSymbol)
+                            }
+                        }
                     }
                 }
                 AppsTable(
@@ -38,7 +46,7 @@ struct RemoteView: View {
                     columns: [.cpu, .memory], rowLimit: rowLimit, sort: sort, onSort: { sort = $0 }
                 )
             } else if case .connecting = monitor.state {
-                RemoteSkeleton(cards: cards, layout: layout, rowLimit: rowLimit)
+                RemoteSkeleton(cards: cards, layout: layout, isWide: isWide, rowLimit: rowLimit)
             }
         }
     }

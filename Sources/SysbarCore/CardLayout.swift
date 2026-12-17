@@ -18,6 +18,11 @@ public enum CardLayout {
         }
     }
 
+    /// Columns for a panel: the wide one under the notch uses `wideColumns`, the popover follows `mode`.
+    public static func columns(forCount count: Int, mode: CardLayoutMode, isWide: Bool) -> Int {
+        isWide ? wideColumns(forCount: count) : columns(forCount: count, mode: mode)
+    }
+
     /// The wide panel under the notch: up to three cards side by side, four in two rows of two, more in
     /// rows of three, so no card gets too narrow for its figures.
     public static func wideColumns(forCount count: Int) -> Int {

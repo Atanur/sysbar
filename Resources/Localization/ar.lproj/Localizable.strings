@@ -22,7 +22,8 @@
 "At least one column must stay visible." = "يجب أن يبقى عمود واحد على الأقل ظاهراً.";
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "فشلت المصادقة. كلمات المرور غير مدعومة؛ استخدم مفتاح ssh أو ssh-agent.";
 "Behavior" = "السلوك";
-"Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "اسحب صفًا لتغيير الترتيب. تظهر بطاقات القرص وGPU فقط إذا أبلغ الخادم عن هذه البيانات. يُعرض جدول العمليات دائماً.";
+"Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "اسحب صفًا لتغيير الترتيب. تعرض البطاقة التي لا يستطيع الخادم الإبلاغ عنها «لا توجد بيانات». يظهر جدول العمليات دائمًا.";
+"No data" = "لا توجد بيانات";
 "In use" = "قيد الاستخدام";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "تعود إعدادات شريط القوائم والشق واللوحة وأخذ العينات والتحديثات إلى قيمها الافتراضية.";
 "Monitoring is off" = "المراقبة متوقف";

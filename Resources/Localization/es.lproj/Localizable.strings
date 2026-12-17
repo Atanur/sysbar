@@ -22,7 +22,8 @@
 "At least one column must stay visible." = "Debe quedar visible al menos una columna.";
 "Authentication failed. Passwords are not supported; use an ssh key or ssh-agent." = "La autenticación ha fallado. No se admiten contraseñas; usa una clave ssh o ssh-agent.";
 "Behavior" = "Comportamiento";
-"Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Arrastra una fila para cambiar el orden. Las tarjetas de disco y GPU solo aparecen si el servidor envía esos datos. La tabla de procesos siempre se muestra.";
+"Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "Arrastra una fila para cambiar el orden. Una tarjeta que el servidor no puede informar muestra «Sin datos». La tabla de procesos siempre se muestra.";
+"No data" = "Sin datos";
 "In use" = "En uso";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Los ajustes de barra de menús, notch, panel, muestreo y actualizaciones vuelven a sus valores por omisión.";
 "Monitoring is off" = "Supervisión desactivada";
