@@ -39,8 +39,9 @@ let image = NSImage(size: NSSize(width: canvas, height: canvas), flipped: false)
     NSGraphicsContext.restoreGraphicsState()
 
     // Graphite body with a gentle top-to-bottom gradient and a hairline highlight.
+    let beta = ProcessInfo.processInfo.environment["BETA_ICON"]?.isEmpty == false
     NSGradient(
-        starting: NSColor(srgbRed: 0.20, green: 0.22, blue: 0.25, alpha: 1),
+        starting: beta ? .systemPurple : NSColor(srgbRed: 0.20, green: 0.22, blue: 0.25, alpha: 1),
         ending: NSColor(srgbRed: 0.11, green: 0.12, blue: 0.14, alpha: 1)
     )?.draw(in: bodyPath, angle: -90)
     NSColor.white.withAlphaComponent(0.08).setStroke()

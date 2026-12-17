@@ -25,6 +25,33 @@ swift test                   # unit tests
 ./scripts/strings.py check   # verify every translation is complete
 ```
 
+### Development signing and relaunching Sysbar Beta
+
+Quit the running edition first. Use the same Apple Development identity on each rebuild,
+then relaunch the purple Sysbar Beta icon from this worktree.
+
+```bash
+DEV_SIGN_IDENTITY="Apple Development: Your Name (TEAMID)" ./scripts/bundle.sh
+open "build/Sysbar Beta.app"
+```
+
+Beta uses `com.atanur.sysbar.beta`. Grant Accessibility, Screen Recording and Microphone
+separately as needed. It starts with clean settings. To copy release preferences once,
+quit both apps and run this before first launch (it replaces Beta preferences).
+
+```bash
+defaults export com.atanur.sysbar - | defaults import com.atanur.sysbar.beta -
+```
+
+Beta skips release updates and cannot use fan control or closed-lid keep awake.
+Without a development identity, the ad hoc build remains `build/Sysbar.app`.
+Release scripts ignore the development identity.
+
+To verify Accessibility after a rebuild or release, quit both apps and run
+`open "build/Sysbar Beta.app" --args --switcher-list "$TMPDIR/sysbar-beta-windows.txt"`.
+The first line of the report should read `trusted: true` from the app's
+`AXIsProcessTrusted()` check. The report also contains window information.
+
 ### Diagnostic flags
 
 Pass these to the app's binary when checking sensors, fans or a remote server:

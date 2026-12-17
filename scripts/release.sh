@@ -32,7 +32,7 @@ BUILD="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
 plutil -replace CFBundleShortVersionString -string "$VERSION" Resources/Info.plist
 plutil -replace CFBundleVersion -string "$BUILD" Resources/Info.plist
 
-./scripts/bundle.sh
+DEV_SIGN_IDENTITY= ./scripts/bundle.sh
 APP="build/Sysbar.app"
 
 if [[ -n "${SIGN_IDENTITY:-}" ]]; then

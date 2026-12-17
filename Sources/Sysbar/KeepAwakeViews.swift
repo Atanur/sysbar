@@ -310,7 +310,10 @@ struct KeepAwakeTabPage: View {
                 Button(L("Set up…")) { helper.install() }
             }
         case .unavailable:
-            HelperNote(text: L("Keeping the Mac awake needs a signed copy of Sysbar.")) { EmptyView() }
+            let message = AppIdentity.isBeta
+                ? "Sysbar Beta · \(L("Keep awake with the lid closed")) · \(L("Not available"))"
+                : L("Keeping the Mac awake needs a signed copy of Sysbar.")
+            HelperNote(text: message) { EmptyView() }
         }
     }
 }

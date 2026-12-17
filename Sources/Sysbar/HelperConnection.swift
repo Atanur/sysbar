@@ -42,7 +42,7 @@ final class HelperConnection: ObservableObject {
     let connectionEnded = PassthroughSubject<Void, Never>()
 
     private let service = SMAppService.daemon(plistName: FanControlLimits.helperPlist)
-    private let team = FanControlLimits.signingTeam()
+    private let team = AppIdentity.isBeta ? nil : FanControlLimits.signingTeam()
     private var connection: NSXPCConnection?
 
     init() {
@@ -67,6 +67,7 @@ final class HelperConnection: ObservableObject {
 
     /// Registers the helper; macOS then asks for approval in System Settings, which is opened.
     func install() {
+        guard team != nil else { return }
         setupError = nil
         do {
             try service.register()
@@ -109,6 +110,7 @@ final class HelperConnection: ObservableObject {
 
     /// Removes and registers the helper again, for when macOS lists it but will not start it.
     func reinstall() async {
+        guard team != nil else { return }
         connection?.invalidate()
         connection = nil
         try? await service.unregister()
@@ -122,6 +124,7 @@ final class HelperConnection: ObservableObject {
 
     /// Ending the connection makes the helper hand back the fans and the Mac's sleep.
     func uninstall() async {
+        guard team != nil else { return }
         connection?.invalidate()
         connection = nil
         do {
