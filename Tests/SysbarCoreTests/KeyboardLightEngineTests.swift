@@ -177,14 +177,25 @@ private struct Rig {
 
     // MARK: Breathing
 
-    @Test func breathingAlternatesBetweenItsTwoLevelsOverHalfThePeriodEach() {
+    @Test func breathingFollowsASmoothCurveBetweenItsTwoLevels() {
         let rig = Rig()
         rig.engine.configure(mode: .breathing, settings: rig.settings(low: 10, high: 80, breath: 4))
-        for now in stride(from: 0.0, to: 8.0, by: 0.1) { rig.tick(now: now) }
-        #expect(rig.light.fades.map(\.level) == [0.8, 0.1, 0.8, 0.1])
-        #expect(rig.light.fades.allSatisfy { $0.ms == 2000 })
+        for now in stride(from: 0.0, to: 4.0, by: 0.05) { rig.tick(now: now) }
+        let levels = rig.light.fades.map(\.level)
+        #expect(levels.first == 0.8)
+        #expect(levels.contains { abs($0 - 0.1) < 0.02 })
+        #expect(levels.allSatisfy { $0 >= 0.1 - 0.001 && $0 <= 0.8 + 0.001 })
+        #expect(rig.light.fades.allSatisfy { $0.ms == Breathing.stepFadeMilliseconds })
+        // Smooth: no step jumps more than a fifth of the range.
+        for (a, b) in zip(levels, levels.dropFirst()) { #expect(abs(a - b) < 0.15) }
         rig.engine.stop()
         #expect(rig.light.level == 0.7)
+    }
+
+    @Test func breathingFallsAndRisesInTheSameTime() {
+        let breath = Breathing(lowPercent: 10, highPercent: 80, seconds: 4)
+        #expect(abs(breath.level(at: 1) - breath.level(at: 3)) < 0.001)
+        #expect(abs(breath.level(at: 0) - breath.level(at: 4)) < 0.001)
     }
 
     // MARK: Typing speed
