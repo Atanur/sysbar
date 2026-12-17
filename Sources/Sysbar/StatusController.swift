@@ -693,6 +693,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             (L("Check for updates"), "", #selector(checkForUpdatesFromMenu)),
             (L("About"), "", #selector(openAboutFromMenu)),
         ] {
+            if AppIdentity.isBeta && action == #selector(checkForUpdatesFromMenu) { continue }
             let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
             item.target = self
             menu.addItem(item)

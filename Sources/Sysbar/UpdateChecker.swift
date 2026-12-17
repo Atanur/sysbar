@@ -68,6 +68,7 @@ final class UpdateChecker: ObservableObject {
     // MARK: Checking
 
     private func schedule() {
+        guard !AppIdentity.isBeta else { return }
         timer?.invalidate()
         timer = nil
         guard isAutomatic else { return }
@@ -92,6 +93,7 @@ final class UpdateChecker: ObservableObject {
     /// An automatic check respects a skipped version and stays quiet on failure; "Check now"
     /// shows every result.
     func check(userInitiated: Bool) async {
+        guard !AppIdentity.isBeta else { return }
         guard state != .checking, state != .installing else { return }
         let previous = state
         state = .checking
@@ -134,6 +136,7 @@ final class UpdateChecker: ObservableObject {
     // MARK: Installing
 
     func install(_ release: ReleaseInfo) async {
+        guard !AppIdentity.isBeta else { return }
         guard state != .installing, state != .checking else { return }
         guard let archive = release.downloadURL, Self.canReplaceRunningApp else {
             openReleasePage(release)

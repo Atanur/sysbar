@@ -95,8 +95,8 @@ struct AboutPage: View {
                 .resizable()
                 .frame(width: 72, height: 72)
                 .accessibilityHidden(true)
-            Text("Sysbar").font(.title2.weight(.semibold))
-            Button { copy("Sysbar \(AppIdentity.versionText)") } label: {
+            Text(AppIdentity.name).font(.title2.weight(.semibold))
+            Button { copy("\(AppIdentity.name) \(AppIdentity.versionText)") } label: {
                 Text(AppIdentity.versionLine).foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
@@ -142,6 +142,11 @@ struct AboutPage: View {
 
 /// What the running copy of Sysbar is and where it came from.
 enum AppIdentity {
+    static let betaIdentifier = "com.atanur.sysbar.beta"
+    static let isBeta = Bundle.main.bundleIdentifier == betaIdentifier
+
+    static let name = isBeta ? "Sysbar Beta" : "Sysbar"
+
     private static let caskrooms = ["/opt/homebrew/Caskroom/sysbar", "/usr/local/Caskroom/sysbar"]
 
     static var shortVersion: String {
@@ -174,7 +179,7 @@ enum DiagnosticInfo {
         let battery = preferences.batteryMenuBarThreshold == BatteryMenuBar.off
             ? "off" : "\(preferences.batteryMenuBarThreshold)%"
         let lines = [
-            "Sysbar \(AppIdentity.versionText)\(AppIdentity.isHomebrewInstall ? " · Homebrew" : "")",
+            "\(AppIdentity.name) \(AppIdentity.versionText)\(AppIdentity.isHomebrewInstall ? " · Homebrew" : "")",
             "macOS: \(info.osVersion)",
             "Mac: \(info.modelName ?? info.modelIdentifier) (\(info.modelIdentifier)) · \(info.chip)",
             "Memory: \(Format.gigabytes(info.memoryBytes)) · cores: \(info.performanceCores)P + \(info.efficiencyCores)E",

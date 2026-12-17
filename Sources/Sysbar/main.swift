@@ -254,6 +254,12 @@ if let flag = CommandLine.arguments.first(where: { $0.hasPrefix("--probe") }) {
 }
 
 MainActor.assumeIsolated {
+    // Both editions own the same global shortcuts and notch. Leave the running one in place.
+    let otherID = AppIdentity.isBeta ? "com.atanur.sysbar" : AppIdentity.betaIdentifier
+    if NSRunningApplication.runningApplications(withBundleIdentifier: otherID).contains(where: { !$0.isTerminated }) {
+        print("Quit the other edition of Sysbar before launching this one.")
+        exit(0)
+    }
     let app = NSApplication.shared
     let delegate = AppDelegate()
     app.delegate = delegate

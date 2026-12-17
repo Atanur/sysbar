@@ -236,7 +236,10 @@ struct FansTabPage: View {
                 Button(L("Set up…")) { helper.install() }
             }
         case .unavailable:
-            HelperNote(text: L("Fan control needs a signed copy of Sysbar.")) { EmptyView() }
+            let message = AppIdentity.isBeta
+                ? "Sysbar Beta · \(L("Fan speed")) · \(L("Not available"))"
+                : L("Fan control needs a signed copy of Sysbar.")
+            HelperNote(text: message) { EmptyView() }
         }
         if let error = fans.lastError ?? helper.setupError {
             HStack(alignment: .firstTextBaseline, spacing: 8) {

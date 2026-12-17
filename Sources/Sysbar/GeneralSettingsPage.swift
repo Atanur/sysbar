@@ -37,7 +37,7 @@ struct GeneralSettingsPage: View {
                 }
             }
 
-            UpdateSettingsGroup(updater: updater)
+            if !AppIdentity.isBeta { UpdateSettingsGroup(updater: updater) }
 
             SettingsGroup(title: L("Reset")) {
                 SettingsRow(title: L("Reset all settings"),

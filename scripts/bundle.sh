@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# Builds a release Sysbar.app into ./build, ad-hoc signed.
-# For a local test build, DEV_SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" signs it with
-# that identity instead, so a permission macOS gave it (Screen Recording, Accessibility) survives a
-# rebuild. release.sh signs for release itself and does not use this.
+# Ad hoc by default. DEV_SIGN_IDENTITY selects a separate Apple Development build.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -11,6 +8,13 @@ cd "$(dirname "$0")/.."
 swift build -c release --arch arm64
 BIN_DIR="$(swift build -c release --arch arm64 --show-bin-path)"
 APP="build/Sysbar.app"
+if [[ -n "${DEV_SIGN_IDENTITY:-}" ]]; then
+  # Preserve the previous Beta if signing fails or the wrong certificate was selected.
+  mkdir -p build
+  work="$(mktemp -d build/.beta.XXXXXX)"
+  trap 'rm -rf "$work"' EXIT
+  APP="$work/Sysbar Beta.app"
+fi
 HELPER_ID="com.atanur.sysbar.fanhelper"
 
 rm -rf "$APP"
@@ -22,7 +26,13 @@ cp "$BIN_DIR/SysbarFanHelper" "$APP/Contents/MacOS/SysbarFanHelper"
 ditto "$BIN_DIR/whisper.framework" "$APP/Contents/Frameworks/whisper.framework"
 cp "Resources/LaunchDaemons/$HELPER_ID.plist" "$APP/Contents/Library/LaunchDaemons/"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
-cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+if [[ -n "${DEV_SIGN_IDENTITY:-}" ]]; then
+  plutil -replace CFBundleIdentifier -string com.atanur.sysbar.beta "$APP/Contents/Info.plist"
+  plutil -replace CFBundleName -string "Sysbar Beta" "$APP/Contents/Info.plist"
+  ./scripts/make-icon.sh "$APP/Contents/Resources/AppIcon.icns"
+else
+  cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+fi
 # The voice detector Dictation runs before the speech model.
 cp Resources/Speech/ggml-silero-v5.1.2.bin "$APP/Contents/Resources/"
 cp -R Resources/Localization/*.lproj "$APP/Contents/Resources/"
@@ -34,4 +44,13 @@ codesign --force --sign "$IDENTITY" --identifier "$HELPER_ID" "$APP/Contents/Mac
 codesign --force --sign "$IDENTITY" "$APP/Contents/Frameworks/whisper.framework"
 codesign --force --sign "$IDENTITY" --entitlements Resources/Sysbar.entitlements "$APP"
 
+if [[ -n "${DEV_SIGN_IDENTITY:-}" ]]; then
+  if ! codesign -dv "$APP" 2>&1 | grep '^Authority=Apple Development:' >/dev/null; then
+    echo "DEV_SIGN_IDENTITY must select an Apple Development certificate" >&2
+    exit 1
+  fi
+  rm -rf "build/Sysbar Beta.app"
+  mv "$APP" build/
+  APP="build/Sysbar Beta.app"
+fi
 echo "$APP"
