@@ -417,3 +417,15 @@ proc=1.0 3000 ps
         #expect(!restyled.connectsDifferently(from: device))
     }
 }
+
+@Test func aRemoteMacScriptReadsDiskAndGPUWithoutRoot() {
+    let source = RemoteScript.source
+    #expect(source.contains("IOBlockStorageDriver"))
+    #expect(source.contains("IOAccelerator"))
+}
+
+@Test func aRemoteMacReportsDiskAndGPUWhenTheScriptPrintsThem() {
+    let sample = RemoteMetricsParser.parse("os=Darwin\ncores=8\ndisk=5000 900\ngpu=13\n")
+    #expect(sample?.disk == ByteCounters(received: 5000, sent: 900))
+    #expect(sample?.gpuUsage == 0.13)
+}

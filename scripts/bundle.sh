@@ -45,7 +45,7 @@ codesign --force --sign "$IDENTITY" "$APP/Contents/Frameworks/whisper.framework"
 codesign --force --sign "$IDENTITY" --entitlements Resources/Sysbar.entitlements "$APP"
 
 if [[ -n "${DEV_SIGN_IDENTITY:-}" ]]; then
-  if ! codesign -dv "$APP" 2>&1 | grep '^Authority=Apple Development:' >/dev/null; then
+  if ! codesign -dvv "$APP" 2>&1 | grep '^Authority=Apple Development:' >/dev/null; then
     echo "DEV_SIGN_IDENTITY must select an Apple Development certificate" >&2
     exit 1
   fi
