@@ -33,7 +33,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 ## Why Sysbar
 
 - **Glanceable.** Thin level bars and fixed-width numbers, so the menu bar never jumps.
-- **Light.** Under 1% of one core and about 20 MB of memory at rest, with only System on; each extension you turn on adds its own. It stops sampling while the Mac sleeps.
+- **Light.** Under 1% of one core and about 20 MB of memory at rest, with only Monitoring on; each extension you turn on adds its own. It stops sampling while the Mac sleeps.
 - **Honest.** It shows what can be measured, and labels estimates as estimates.
 - **Private.** No accounts, no analytics. The only requests it makes are a daily update check, which you can turn off, the speech models you choose to download and the SSH sessions you set up. With Agent usage on, your own coding tools contact their own services, and only the optional OpenCode Go switch makes Sysbar send a key, to opencode.ai. Dictation runs on your Mac.
 
@@ -59,7 +59,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 | **[Servers over SSH](https://sysbar.atanur.dev/server-monitoring/)** | Watch a Linux server or another Mac with your own ssh keys. Nothing to install on it. |
 | **[Extensions](https://sysbar.atanur.dev/extensions/)** | Turn on only the features you use: Settings › Extensions shows each one with what it may access, and turns it on, off or removes it. Write your own in JavaScript, with no Apple account: commands in the Command Bar, an item beside the notch and a tab of its own. |
 
-Sysbar comes with System only. Every other feature above is an extension that starts off: the first-run welcome lets you choose them, and Settings › Extensions turns each on or off later.
+Sysbar comes with Monitoring only. Every other feature above is an extension that starts off: the first-run welcome lets you choose them, and Settings › Extensions turns each on or off later.
 
 Sysbar is in 13 languages and follows your system language. Every feature is explained on the [website](https://sysbar.atanur.dev).
 

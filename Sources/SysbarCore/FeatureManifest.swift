@@ -86,9 +86,9 @@ public enum FeatureID: String, CaseIterable, Sendable {
         }
     }
 
-    /// The feature can't be turned off: the readouts are what Sysbar is, and devices are on while
-    /// there are any.
-    public var isAlwaysOn: Bool { self == .system || self == .devices }
+    /// The feature can't be turned off: devices are on while there are any. Monitoring has a switch
+    /// of its own, like every other extension.
+    public var isAlwaysOn: Bool { self == .devices }
 
     /// The accesses the feature has to be given to work, with every optional one left out.
     public var requiredAccess: [FeatureAccess] { uses.filter { !$0.isOptional }.map(\.access) }

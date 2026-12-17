@@ -25,6 +25,7 @@
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Sleep een rij om de volgorde te wijzigen. Schijf- en GPU-kaarten verschijnen alleen als de server die gegevens meldt. De proceslijst wordt altijd getoond.";
 "In use" = "In gebruik";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Instellingen voor menubalk, notch, paneel, metingen en updates gaan terug naar de standaard.";
+"Monitoring is off" = "Bewaking staat uit";
 "Peak %@" = "Piek %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Balken beginnen neutraal en worden amber, oranje en rood naarmate de belasting stijgt";
 "Battery draw %@ W" = "Batterijverbruik %@ W";
@@ -103,6 +104,8 @@
 "Show table" = "Tabel tonen";
 "Sort by %@ column" = "Sorteren op kolom %@";
 "Statistics from the graphics driver" = "Statistieken van het grafische stuurprogramma";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar wordt alleen met Bewaking geleverd. Zet aan wat je wilt; voeg ze later toe of verwijder ze in Instellingen › Extensies.";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "Zolang Bewaking uit staat, meet Sysbar niets uit en bewaart het niets.";
 "System" = "Systeem";
 "System language" = "Systeemtaal";
 "Table columns" = "Tabelkolommen";
@@ -120,6 +123,7 @@
 "Top processes" = "Belangrijkste processen";
 "Total SMC power, energy counters and battery log" = "Totaal SMC-vermogen, energietellers en batterijlogboek";
 "Try again" = "Opnieuw proberen";
+"Turn Monitoring on" = "Bewaking inschakelen";
 "Unknown" = "Onbekend";
 "Unknown error (code %@)." = "Onbekende fout (code %@).";
 "Uptime" = "Uptime";
@@ -612,7 +616,6 @@
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "Een kleine capsule midden in de menubalk. Laat de aanwijzer erop rusten om het paneel te openen.";
 "Allow it in System Settings → Login Items." = "Sta het toe in Systeeminstellingen → Inlogonderdelen.";
 "Allow…" = "Sta toe…";
-"Always on" = "Altijd aan";
 "Around the notch" = "Rond de notch";
 "Back" = "Vorige";
 "Continue" = "Ga door";
@@ -1016,7 +1019,6 @@
 "Where your extensions sit; each one's page in Settings says when it shows" = "Waar je extensies staan; wanneer elk zich toont, staat op zijn pagina in Instellingen";
 "While it shows something, and when open" = "Zolang hij iets toont, en als het open is";
 "Choose your extensions" = "Kies je extensies";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar wordt alleen met Systeem geleverd. Zet aan wat je wilt; voeg ze later toe of verwijder ze in Instellingen › Extensies.";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar bestaat nu uit extensies. Je instellingen zijn teruggezet zodat je ze opnieuw kunt kiezen; je bergplaatsen, klembord, gesprekken en apparaten zijn er allemaal nog.";
 "Open with %1$@ instead of %2$@" = "Openen met %1$@ in plaats van %2$@";
 "Command Bar shortcut" = "Toetscombinatie van de opdrachtbalk";

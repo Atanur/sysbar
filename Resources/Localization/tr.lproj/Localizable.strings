@@ -25,6 +25,7 @@
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Sırayı değiştirmek için bir satırı sürükleyin. Disk ve GPU kartları yalnızca sunucu bu verileri bildirirse görünür. Süreç tablosu her zaman gösterilir.";
 "In use" = "Kullanımda";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Menü çubuğu, çentik, panel, örnekleme ve güncelleme ayarları varsayılanlarına döner.";
+"Monitoring is off" = "İzleme kapalı";
 "Peak %@" = "En yüksek %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Çubuklar nötr başlar; yük arttıkça kehribar, turuncu ve kırmızıya döner";
 "Battery draw %@ W" = "Pil çekişi %@ W";
@@ -103,6 +104,8 @@
 "Show table" = "Tabloyu göster";
 "Sort by %@ column" = "%@ sütununa göre sırala";
 "Statistics from the graphics driver" = "Grafik sürücüsünden istatistikler";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar yalnızca İzleme ile gelir. İstediklerini aç; sonra Ayarlar › Uzantılar’dan ekleyebilir ya da kaldırabilirsin.";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "İzleme kapalıyken Sysbar ölçüm yapmayı durdurur ve hiçbir şey saklamaz.";
 "System" = "Sistem";
 "System language" = "Sistem dili";
 "Table columns" = "Tablo sütunları";
@@ -120,6 +123,7 @@
 "Top processes" = "En çok kullanan süreçler";
 "Total SMC power, energy counters and battery log" = "Toplam SMC gücü, enerji sayaçları ve pil günlüğü";
 "Try again" = "Yeniden dene";
+"Turn Monitoring on" = "İzlemeyi aç";
 "Unknown" = "Bilinmiyor";
 "Unknown error (code %@)." = "Bilinmeyen hata (kod %@).";
 "Uptime" = "Çalışma süresi";
@@ -612,7 +616,6 @@
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "Menü çubuğunun ortasında küçük bir kapsül. Paneli açmak için imleci üzerinde bekletin.";
 "Allow it in System Settings → Login Items." = "Sistem Ayarları → Giriş Öğeleri'nden izin verin.";
 "Allow…" = "İzin ver…";
-"Always on" = "Her zaman açık";
 "Around the notch" = "Çentiğin çevresinde";
 "Back" = "Geri";
 "Continue" = "Devam";
@@ -1016,7 +1019,6 @@
 "Where your extensions sit; each one's page in Settings says when it shows" = "Uzantılarının yeri; her birinin ne zaman görüneceği Ayarlar'daki kendi sayfasında seçilir";
 "While it shows something, and when open" = "Bir şey gösterirken ve ada açıkken";
 "Choose your extensions" = "Uzantılarını seç";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar yalnızca Sistem ile gelir. İstediklerini aç; sonra Ayarlar › Uzantılar’dan ekleyebilir ya da kaldırabilirsin.";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar artık uzantılardan oluşuyor. Ayarların sıfırlandı, böylece yeniden seçebilirsin; zulaların, panon, aramaların ve cihazların hepsi hâlâ burada.";
 "Open with %1$@ instead of %2$@" = "%1$@ ile aç (%2$@ yerine)";
 "Command Bar shortcut" = "Komut Çubuğu kısayolu";

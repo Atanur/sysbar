@@ -21,6 +21,7 @@ final class Preferences: ObservableObject {
         static let menuBarStyle = "menuBarStyle"
         static let batteryMenuBarThreshold = "batteryMenuBarThreshold"
         static let samplingInterval = "samplingInterval"
+        static let monitoringEnabled = "monitoringEnabled"
         static let temperatureUnit = "temperatureUnit"
         static let setupCompleted = "setupCompleted"
         static let layoutVersion = "settingsLayoutVersion"
@@ -164,6 +165,12 @@ final class Preferences: ObservableObject {
 
     @Published var samplingInterval: TimeInterval {
         didSet { defaults.set(samplingInterval, forKey: Key.samplingInterval) }
+    }
+
+    /// Whether the readouts and their sampling are on. Off stops every sample and drops the history,
+    /// as turning any other extension off does; it is on by default, as Sysbar's readouts are.
+    @Published var monitoringEnabled: Bool {
+        didSet { defaults.set(monitoringEnabled, forKey: Key.monitoringEnabled) }
     }
 
     @Published var temperatureUnit: TemperatureUnit {
@@ -660,6 +667,7 @@ final class Preferences: ObservableObject {
         menuBarStyle = defaults.string(forKey: Key.menuBarStyle).flatMap(MenuBarStyle.init(rawValue:)) ?? .barsAndValues
         batteryMenuBarThreshold = BatteryMenuBar.normalized(defaults.object(forKey: Key.batteryMenuBarThreshold) as? Int)
         samplingInterval = SamplingInterval.normalized(defaults.double(forKey: Key.samplingInterval))
+        monitoringEnabled = defaults.object(forKey: Key.monitoringEnabled) as? Bool ?? true
         temperatureUnit = defaults.string(forKey: Key.temperatureUnit).flatMap(TemperatureUnit.init(rawValue:))
             ?? .regionDefault
         setupCompleted = defaults.bool(forKey: Key.setupCompleted)
@@ -865,6 +873,7 @@ final class Preferences: ObservableObject {
         menuBarStyle = .barsAndValues
         batteryMenuBarThreshold = BatteryMenuBar.defaultThreshold
         samplingInterval = SamplingInterval.defaultSeconds
+        monitoringEnabled = true
         temperatureUnit = .regionDefault
         showsFanButton = false
         showsKeepAwakeButton = false

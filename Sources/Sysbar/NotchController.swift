@@ -69,9 +69,19 @@ final class NotchController {
     private var pendingClose: DispatchWorkItem?
     /// Opened by a click, or clicked since: hovering away no longer closes it.
     private var pinned = false
-    /// The readouts' bars, for the System item, and what the user put in each ear.
+    /// The readouts' bars, for the Monitoring item, and what the user put in each ear.
     private var left: NSImage?
     private var ears = NotchEarLayout.standard
+    /// Whether the Monitoring item is on offer in the ears; while monitoring is off it is not, and
+    /// the readouts' bars leave with it.
+    var systemAvailable = true {
+        didSet {
+            guard systemAvailable != oldValue else { return }
+            // The bars belong to the item; with the item gone they are given back with it.
+            if !systemAvailable { left = nil }
+            layout(animated: false)
+        }
+    }
     /// The stash picker is showing: files are being dragged.
     private var offersStashes = false
     /// Summoned by a shake or a key, so it stays until the drag ends, wherever the pointer goes.
@@ -452,14 +462,15 @@ final class NotchController {
     }
 
     /// What is in one ear while the island is closed or open, at this display's scale: the items the
-    /// layout shows in that state that are on, in the user's order, as many as fit the ear. The System
-    /// item is the readouts' bars (or, open and with no bars, an icon, so the System tab is still there);
-    /// a feature without a tab is its glyph, a recording's or a launcher's. An item that was not on the
-    /// closed island fades in as it opens.
+    /// layout shows in that state that are on, in the user's order, as many as fit the ear. The
+    /// Monitoring item is the readouts' bars (or, open and with no bars, an icon, so the Monitoring
+    /// tab is still there), and is on offer only while monitoring is on; a feature without a tab is
+    /// its glyph, a recording's or a launcher's. An item that was not on the closed island fades in
+    /// as it opens.
     private func entries(on ear: NotchEar, open: Bool, scale: CGFloat) -> [IslandEntry] {
         let glyphs = features.statuses
         let active = Set(glyphs.filter(\.isActive).map(\.status.item)).union(features.features.filter(\.isActive).map(\.item))
-        let available = Set(features.features.map(\.item)).union([.system]).union(glyphs.map(\.status.item))
+        let available = Set(features.features.map(\.item)).union(systemAvailable ? [.system] : []).union(glyphs.map(\.status.item))
         let shown = ears.ears(available: available, active: active, open: open)
         let side = NotchGeometry.featureIconSide(scale: scale)
         let ordered: [IslandEntry] = (ear == .left ? shown.left : shown.right).flatMap { item -> [IslandEntry] in

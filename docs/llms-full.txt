@@ -93,7 +93,7 @@ Sysbar shows CPU, GPU, memory, power, disk and network in the menu bar as thin l
 
 ### Pick the readouts you want
 
-Choose any of these on the System page, in Settings › Extensions › System, and drag them into the order you like:
+Choose any of these on the Monitoring page, in Settings › Extensions › Monitoring, and drag them into the order you like:
 - CPU and GPU load;
 - memory use;
 - power the Mac draws;
@@ -105,7 +105,7 @@ The battery joins them only when it matters. On battery power, its charge appear
 
 ### Styles and colors
 
-The System page has three styles: bars and values, bars only, which is the smallest, or values only. The bars glide to a new level instead of jumping.
+The Monitoring page has three styles: bars and values, bars only, which is the smallest, or values only. The bars glide to a new level instead of jumping.
 
 Turn on colored bars and each bar starts neutral, then turns amber, orange and red as load rises. Turn it off and the bars follow the menu bar's own color. Both adapt to light and dark menu bars.
 
@@ -117,19 +117,19 @@ Click the readouts and a panel opens with one card per metric. Each card has a g
 - The Disk card's corner shows the room left, amber under 15% and red under 5%. The Network card's shows Wi-Fi or Ethernet.
 - Power shows the charge and time left on battery. On the adapter, a bolt sits beside the percentage, green while it charges.
 
-Click a card to open Activity Monitor on the matching tab, or Battery settings for Power. If Activity Monitor is already running, it comes to the front. The System page lays the cards out in one column or two. Right-click the menu bar item for Settings, Check for updates, About and Quit.
+Click a card to open Activity Monitor on the matching tab, or Battery settings for Power. If Activity Monitor is already running, it comes to the front. The Monitoring page lays the cards out in one column or two. Right-click the menu bar item for Settings, Check for updates, About and Quit.
 
 ### The busiest apps
 
-Below the cards, a Top apps table shows CPU, memory, GPU, network and estimated energy for each app. Helper processes fold into their app. CPU is a share of the whole Mac, like the CPU card, so the rows never add up to more than the total. The System page sets the columns and the number of rows, or hides the table.
+Below the cards, a Top apps table shows CPU, memory, GPU, network and estimated energy for each app. Helper processes fold into their app. CPU is a share of the whole Mac, like the CPU card, so the rows never add up to more than the total. The Monitoring page sets the columns and the number of rows, or hides the table.
 
 Per-app figures cover your own user's processes. Energy is macOS's own estimate, so it is lower than the total power. Network counts TCP and UDP sockets and leaves out local loopback traffic, and a VPN can make an app's figure differ from the Network card.
 
 ### Light enough to leave on
 
-At rest, in the menu bar or beside the notch, Sysbar uses under 1% of a single core and about 20 MB of memory with only System on; each extension you turn on adds its own. Once the panel has been opened it settles at around 35 MB. It stops sampling while the Mac or its screens sleep.
+At rest, in the menu bar or beside the notch, Sysbar uses under 1% of a single core and about 20 MB of memory with only Monitoring on; each extension you turn on adds its own. Once the panel has been opened it settles at around 35 MB. It stops sampling while the Mac or its screens sleep. Turn Monitoring off in Settings › Extensions like any other extension, and it stops sampling entirely and gives its history back.
 
-You choose the refresh rate with a slider on the System page, from 0.1 to 5 seconds. The default is 2 seconds. Faster refreshes use more CPU. A graph holds 150 samples, so it covers 15 seconds at the fastest rate and 5 minutes at the default. The apps table refreshes at most once a second.
+You choose the refresh rate with a slider on the Monitoring page, from 0.1 to 5 seconds. The default is 2 seconds. Faster refreshes use more CPU. A graph holds 150 samples, so it covers 15 seconds at the fastest rate and 5 minutes at the default. The apps table refreshes at most once a second.
 
 ### Only what can be measured
 
@@ -143,11 +143,11 @@ Yes. Sysbar is free and open source under the MIT license, with no accounts, ads
 
 **How do I show CPU usage in the Mac menu bar?**
 
-Install Sysbar, right-click its menu bar item, choose Settings › Extensions › System and pick CPU under the readouts. It appears as a thin level bar with a percentage. The same page chooses bars, values or both.
+Install Sysbar, right-click its menu bar item, choose Settings › Extensions › Monitoring and pick CPU under the readouts. It appears as a thin level bar with a percentage. The same page chooses bars, values or both.
 
 **How do I see GPU usage in the Mac menu bar?**
 
-Pick GPU on the System page, in Settings › Extensions › System, and it sits in the menu bar beside the other readouts. Its figure comes from the graphics driver's statistics. The panel gives it a card with a graph, and the Top apps table has a GPU column.
+Pick GPU on the Monitoring page, in Settings › Extensions › Monitoring, and it sits in the menu bar beside the other readouts. Its figure comes from the graphics driver's statistics. The panel gives it a card with a graph, and the Top apps table has a GPU column.
 
 **Will a system monitor slow my Mac down?**
 
@@ -189,22 +189,22 @@ The strip at the top of the screen is black by default and continues the notch, 
 - the right ear holds an icon for each extension you have turned on, such as Stash, Clipboard, Timers and Agent usage;
 - while the heat is out of the ordinary, a heat-warning glyph shows first in the right ear, and while keep awake is on, a keep-awake glyph does.
 
-The strip never moves. The items in it are tabs: the readings open System, the icons open each extension's tab. Running timers show as rings on the island, and the window switcher drops its panel from the notch.
+The strip never moves. The items in it are tabs: the readings open Monitoring, the icons open each extension's tab. Running timers show as rings on the island, and the window switcher drops its panel from the notch.
 
 ### A panel that grows from under the notch
 
-Rest the pointer on an item, or click it, and the panel is drawn down from under the strip, on that item's tab. Rest it on the readings and it opens on System. Move away and it closes, or click to keep it open until you click outside it or press Esc. Click an item again to close the panel.
+Rest the pointer on an item, or click it, and the panel is drawn down from under the strip, on that item's tab. Rest it on the readings and it opens on Monitoring. Move away and it closes, or click to keep it open until you click outside it or press Esc. Click an item again to close the panel.
 
-Each page has the height of its own content, so the panel grows or shrinks when you change tab. System has a card with a graph for each metric, the busiest apps, and, when you have turned them on, buttons for temperatures and fans and for keep awake. Right-click the island for Settings and Quit.
+Each page has the height of its own content, so the panel grows or shrinks when you change tab. Monitoring has a card with a graph for each metric, the busiest apps, and, when you have turned them on, buttons for temperatures and fans and for keep awake. Right-click the island for Settings and Quit.
 
 In Settings › Notch, Open on is hover by default, or click only. Show the island is always, or only while the pointer is on it, for when you want the top of the screen clear.
 
 ### Arrange the ears
 
 Settings › Notch shows a true-to-scale preview of the top of your screen, closed or open, as you change things.
-- Left and right of the notch: every feature is listed: System, Temperature and fans, Keep awake, Stash, Clipboard, Timers, Agent usage, Keyboard light, Dictation, Meetings, Switcher, Command Bar and Arrange. Put each in either ear, in the order you like. Drag a row, or use its menu to move it up, down or to the other side.
+- Left and right of the notch: every feature is listed: Monitoring, Temperature and fans, Keep awake, Stash, Clipboard, Timers, Agent usage, Keyboard light, Dictation, Meetings, Switcher, Command Bar and Arrange. Put each in either ear, in the order you like. Drag a row, or use its menu to move it up, down or to the other side.
 - When it shows: a tab can show Always or Only when open. Fans and keep awake can also show While on, and when open, which is their default. Dictation and Meetings show While on, while they record, or Never. The Switcher, the Command Bar and Arrange show Always, Only when open or Never, which is their default: a button on the island that opens the switcher, opens the Command Bar, or opens a menu of places for the front window. Agent usage shows Always, When a limit runs high, and when open (from 50, 70, 80 or 90%, 80 by default), Only when open or Never.
-- Readouts shown: from none to four, as many as fit beside the notch. Which readings, and in what order, is set on the System page, in Settings › Extensions › System.
+- Readouts shown: from none to four, as many as fit beside the notch. Which readings, and in what order, is set on the Monitoring page, in Settings › Extensions › Monitoring.
 - Icons: colored or monochrome, and small, medium or large.
 
 An ear is never wider than the room beside the notch. When its items don't fit, the ones farthest from the notch are left out, and the readings give way first. A tab is also a page of the open panel, so one that is set to show only when open is still a click away. To remove a tool altogether, turn it off in Settings › Extensions.
@@ -261,7 +261,7 @@ Sysbar keeps a MacBook awake with its lid shut, for an hour, until a time you se
 
 ### One tab, the time you need
 
-Turn on Keep awake in Settings › Extensions and Sysbar's panel gets a Keep awake tab, next to System, in the menu bar and under the notch. It has a tile for each way to keep the Mac awake:
+Turn on Keep awake in Settings › Extensions and Sysbar's panel gets a Keep awake tab, next to Monitoring, in the menu bar and under the notch. It has a tile for each way to keep the Mac awake:
 - 1 hour or 4 hours;
 - until a time you set, today, or tomorrow if that time has passed;
 - until you turn it off;
@@ -321,7 +321,7 @@ Sysbar shows the CPU, GPU, memory and battery temperatures, and says in plain wo
 
 ### Temperatures, and the reason for them
 
-Turn on Temperature and fans in Settings › Extensions and Sysbar's panel gets a Fans tab, next to System, in the menu bar and under the notch. A ring gauge shows the warmest part's temperature, coloured by heat. Below it is a tile for each part, CPU, GPU, memory and battery, with a heat bar and the warmest one marked. Each temperature is the mean of the hotter half of that part's sensors. Celsius or Fahrenheit is chosen in Settings › Extensions › Temperature and fans.
+Turn on Temperature and fans in Settings › Extensions and Sysbar's panel gets a Fans tab, next to Monitoring, in the menu bar and under the notch. A ring gauge shows the warmest part's temperature, coloured by heat. Below it is a tile for each part, CPU, GPU, memory and battery, with a heat bar and the warmest one marked. Each temperature is the mean of the hotter half of that part's sensors. Celsius or Fahrenheit is chosen in Settings › Extensions › Temperature and fans.
 
 Beside the gauge, the tab names what is warming the Mac, with a short explanation and the trend in degrees per minute:
 - processor work: the cores are the warmest part;
@@ -1017,17 +1017,17 @@ Extensions
 
 ## Every feature is an extension. Write your own, too.
 
-Sysbar comes with System only. Settings › Extensions lists everything else it can do, what each part uses, and a switch for each; all of them start off. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.
+Sysbar comes with Monitoring only. Settings › Extensions lists everything else it can do, what each part uses, and a switch for each; all of them start off. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.
 
 ### The Extensions page
 
-Open Settings › Extensions and All Extensions lists them in three groups: System, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings, Text from screen, Keyboard light and Agent usage), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
+Open Settings › Extensions and All Extensions lists them in three groups: Monitoring, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings, Text from screen, Keyboard light and Agent usage), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
 - Accessibility, Screen Recording, Microphone and System audio, the macOS permissions;
 - Automation, Local network and Helper, the small helper that sets fan speeds and keeps the Mac awake;
 - Clipboard, Files and Internet;
 - Commands, which runs your own tools' commands, as Agent usage does with claude, agy, gh and opencode, and Saved keys, which reads a key another app saved, only if you turn on the OpenCode Go switch in Agent usage. Both are optional there.
 
-Below All Extensions the sidebar has a System page, then a page for each official extension that is on, then a page for each community extension that is on. Pages of extensions that are off are not listed. Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.
+Below All Extensions the sidebar has a Monitoring page, then a page for each official extension that is on, then a page for each community extension that is on. Pages of extensions that are off are not listed. Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.
 
 ### Turn a feature on, off or remove it
 
@@ -1571,7 +1571,7 @@ iStat Menus is a paid menu bar system monitor for the Mac, made by Bjango. If yo
 
 ### What Sysbar is
 
-Sysbar is a native Mac app written in Swift. Its System part is built in and shows the readouts and a panel of graphs. Everything else is an extension that stays off until you turn it on. It is free, with no ads and no in-app purchases, and the code is on GitHub under the MIT license.
+Sysbar is a native Mac app written in Swift. Its Monitoring part is built in and shows the readouts and a panel of graphs. Everything else is an extension that stays off until you turn it on. It is free, with no ads and no in-app purchases, and the code is on GitHub under the MIT license.
 
 This page says what Sysbar does so you can decide for yourself. It makes no comparison of features, because that is for you to check against what you need.
 
@@ -1755,7 +1755,7 @@ Sysbar is a free, open-source Mac app for the menu bar and the notch. It comes w
 
 ### The system monitor comes first
 
-System is the only part built in. It shows CPU, GPU, memory, power, disk and network, with a panel of graphs and the busiest apps. See the menu bar monitor and the notch guide.
+Monitoring is the only part built in. It shows CPU, GPU, memory, power, disk and network, with a panel of graphs and the busiest apps. See the menu bar monitor and the notch guide.
 
 ### The official extensions
 
@@ -1780,7 +1780,7 @@ Each of these would otherwise be its own menu bar item. In Sysbar they share the
 
 ### The extension model
 
-Settings › Extensions lists System, Official extensions made and signed by Sysbar, and Community extensions by others. You can turn each one on, off or remove it, and Sysbar lists what an extension uses. You can also write your own in JavaScript, with a manifest and one file and no Apple account. See extensions.
+Settings › Extensions lists Monitoring, Official extensions made and signed by Sysbar, and Community extensions by others. You can turn each one on, off or remove it, and Sysbar lists what an extension uses. You can also write your own in JavaScript, with a manifest and one file and no Apple account. See extensions.
 
 ### Questions
 
@@ -1790,7 +1790,7 @@ A system monitor, plus official extensions for temperatures and fans, keep awake
 
 **Are all the tools on by default?**
 
-No. Only System is on. Every other feature is an extension that is off until you turn it on in the first-run welcome or in Settings › Extensions.
+No. Only Monitoring is on. Every other feature is an extension that is off until you turn it on in the first-run welcome or in Settings › Extensions.
 
 **Is Sysbar really free?**
 

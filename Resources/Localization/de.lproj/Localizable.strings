@@ -25,6 +25,7 @@
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Ziehe eine Zeile, um die Reihenfolge zu ändern. Karten für Laufwerk und GPU erscheinen nur, wenn der Server diese Daten meldet. Die Prozesstabelle wird immer angezeigt.";
 "In use" = "Aktiv";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Menüleiste, Notch, Panel, Abtastung und Updates werden auf die Standardwerte zurückgesetzt.";
+"Monitoring is off" = "Überwachung ist aus";
 "Peak %@" = "Spitze %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Balken starten neutral und wechseln bei steigender Last zu Bernstein, Orange und Rot";
 "Battery draw %@ W" = "Akkuleistung %@ W";
@@ -103,6 +104,8 @@
 "Show table" = "Tabelle anzeigen";
 "Sort by %@ column" = "Nach Spalte %@ sortieren";
 "Statistics from the graphics driver" = "Statistiken vom Grafiktreiber";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar kommt nur mit Überwachung. Schalte ein, was du willst; füge sie später in Einstellungen › Erweiterungen hinzu oder entferne sie.";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "Solange die Überwachung aus ist, misst Sysbar nichts und speichert nichts.";
 "System" = "System";
 "System language" = "Systemsprache";
 "Table columns" = "Tabellenspalten";
@@ -120,6 +123,7 @@
 "Top processes" = "Top-Prozesse";
 "Total SMC power, energy counters and battery log" = "Gesamtleistung über SMC, Energiezähler und Akkuprotokoll";
 "Try again" = "Erneut versuchen";
+"Turn Monitoring on" = "Überwachung einschalten";
 "Unknown" = "Unbekannt";
 "Unknown error (code %@)." = "Unbekannter Fehler (Code %@).";
 "Uptime" = "Betriebszeit";
@@ -612,7 +616,6 @@
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "Eine kleine Kapsel in der Mitte der Menüleiste. Zum Öffnen den Zeiger darauf ruhen lassen.";
 "Allow it in System Settings → Login Items." = "Erlaube ihn in den Systemeinstellungen → Anmeldeobjekte.";
 "Allow…" = "Erlauben …";
-"Always on" = "Immer an";
 "Around the notch" = "Rund um die Notch";
 "Back" = "Zurück";
 "Continue" = "Weiter";
@@ -1016,7 +1019,6 @@
 "Where your extensions sit; each one's page in Settings says when it shows" = "Wo deine Erweiterungen sitzen; wann jede sich zeigt, legt ihre Seite in den Einstellungen fest";
 "While it shows something, and when open" = "Solange sie etwas zeigt, und wenn geöffnet";
 "Choose your extensions" = "Wähle deine Erweiterungen";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar kommt nur mit System. Schalte ein, was du willst; füge sie später in Einstellungen › Erweiterungen hinzu oder entferne sie.";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar besteht jetzt aus Erweiterungen. Deine Einstellungen wurden zurückgesetzt, damit du sie neu wählen kannst; deine Verstecke, die Zwischenablage, Anrufe und Geräte sind alle noch da.";
 "Open with %1$@ instead of %2$@" = "Mit %1$@ öffnen statt %2$@";
 "Command Bar shortcut" = "Kürzel der Befehlsleiste";

@@ -111,7 +111,6 @@
 "Allow…" = "Allow…";
 "Also running" = "Also running";
 "Always" = "Always";
-"Always on" = "Always on";
 "Always on battery" = "Always on battery";
 "Always side by side" = "Always side by side";
 "An estimate from the system, lower than the total" = "An estimate from the system, lower than the total";
@@ -549,6 +548,7 @@
 "Moderate" = "Moderate";
 "Modifier key" = "Modifier key";
 "Monitoring" = "Monitoring";
+"Monitoring is off" = "Monitoring is off";
 "Monochrome" = "Monochrome";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height.";
 "Month" = "Month";
@@ -932,7 +932,7 @@
 "Sysbar can run the fans faster or slower, and keep your Mac awake with the lid closed, when you choose to. This needs a small helper that macOS asks you to approve once. You can also do this later in Settings." = "Sysbar can run the fans faster or slower, and keep your Mac awake with the lid closed, when you choose to. This needs a small helper that macOS asks you to approve once. You can also do this later in Settings.";
 "Sysbar can use it. The history in the current folder is then deleted." = "Sysbar can use it. The history in the current folder is then deleted.";
 "Sysbar can use them instead. The stashes in the current folder are left where they are." = "Sysbar can use them instead. The stashes in the current folder are left where they are.";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions.";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions.";
 "Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened." = "Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened.";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here.";
 "Sysbar is up to date" = "Sysbar is up to date";
@@ -941,6 +941,7 @@
 "Sysbar shows its readouts in the menu bar and opens a panel from them." = "Sysbar shows its readouts in the menu bar and opens a panel from them.";
 "Sysbar stopped while recording." = "Sysbar stopped while recording.";
 "Sysbar stops loading it; the folder isn't touched." = "Sysbar stops loading it; the folder isn't touched.";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "Sysbar stops sampling and keeps nothing while Monitoring is off.";
 "Sysbar's actions" = "Sysbar's actions";
 "Sysbar's helper" = "Sysbar's helper";
 "System" = "System";
@@ -1056,6 +1057,7 @@
 "Turbo in a smaller download, nearly as accurate" = "Turbo in a smaller download, nearly as accurate";
 "Turn Keyboard Light Off" = "Turn Keyboard Light Off";
 "Turn Keyboard Light On" = "Turn Keyboard Light On";
+"Turn Monitoring on" = "Turn Monitoring on";
 "Turn Off Displays" = "Turn Off Displays";
 "Turn On" = "Turn On";
 "Turn down" = "Turn down";

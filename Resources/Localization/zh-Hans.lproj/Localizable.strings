@@ -25,6 +25,7 @@
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "拖移某一行即可更改顺序。只有服务器报告了相应数据时，才会显示磁盘和 GPU 卡片。进程表始终显示。";
 "In use" = "使用中";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "菜单栏、刘海、面板、采样和更新设置将恢复为默认值。";
+"Monitoring is off" = "监视已关闭";
 "Peak %@" = "峰值 %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "条形图从中性色开始，负载升高时依次变为琥珀色、橙色和红色";
 "Battery draw %@ W" = "电池耗电 %@ W";
@@ -103,6 +104,8 @@
 "Show table" = "显示表格";
 "Sort by %@ column" = "按 %@ 列排序";
 "Statistics from the graphics driver" = "来自图形驱动程序的统计信息";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar 仅自带“监视”。开启你想要的；之后可在“设置 › 扩展”中添加或移除。";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "监视关闭时，Sysbar 会停止采样，不保存任何内容。";
 "System" = "系统";
 "System language" = "系统语言";
 "Table columns" = "表格列";
@@ -120,6 +123,7 @@
 "Top processes" = "主要进程";
 "Total SMC power, energy counters and battery log" = "SMC 总功耗、能量计数器和电池日志";
 "Try again" = "重试";
+"Turn Monitoring on" = "打开监视";
 "Unknown" = "未知";
 "Unknown error (code %@)." = "未知错误（代码 %@）。";
 "Uptime" = "运行时间";
@@ -612,7 +616,6 @@
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "菜单栏中央的一个小胶囊。将指针停在上面即可打开面板。";
 "Allow it in System Settings → Login Items." = "请在“系统设置”→“登录项”中允许。";
 "Allow…" = "允许…";
-"Always on" = "始终开启";
 "Around the notch" = "刘海周围";
 "Back" = "返回";
 "Continue" = "继续";
@@ -1016,7 +1019,6 @@
 "Where your extensions sit; each one's page in Settings says when it shows" = "你的扩展所在的位置；每个扩展何时显示，在设置中它自己的页面上选择";
 "While it shows something, and when open" = "显示内容时，以及打开时";
 "Choose your extensions" = "选择你的扩展";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar 仅自带“系统”。开启你想要的；之后可在“设置 › 扩展”中添加或移除。";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar 现在由扩展构成。你的设置已被重置，以便你重新选择；你的暂存箱、剪贴板、通话和设备都还在。";
 "Open with %1$@ instead of %2$@" = "用 %1$@ 打开（替代 %2$@）";
 "Command Bar shortcut" = "命令栏快捷键";

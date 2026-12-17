@@ -25,6 +25,7 @@
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "行をドラッグして順序を変更できます。ディスクと GPU のカードは、サーバーがそのデータを報告している場合にのみ表示されます。プロセス一覧は常に表示されます。";
 "In use" = "使用中";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "メニューバー、ノッチ、パネル、サンプリング、アップデートの設定が初期値に戻ります。";
+"Monitoring is off" = "モニタリングはオフです";
 "Peak %@" = "ピーク %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "バーは中立色から始まり、負荷が高まるにつれて琥珀色、オレンジ、赤に変わります";
 "Battery draw %@ W" = "バッテリー消費 %@ W";
@@ -103,6 +104,8 @@
 "Show table" = "テーブルを表示";
 "Sort by %@ column" = "%@ 列で並べ替え";
 "Statistics from the graphics driver" = "グラフィックスドライバからの統計情報";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbarには「モニタリング」だけが付属しています。使いたいものをオンにしてください。あとから設定›機能拡張で追加や削除ができます。";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "モニタリングがオフの間、Sysbarは計測を止め、何も保存しません。";
 "System" = "システム";
 "System language" = "システムの言語";
 "Table columns" = "テーブルの列";
@@ -120,6 +123,7 @@
 "Top processes" = "上位のプロセス";
 "Total SMC power, energy counters and battery log" = "SMC の合計電力、エネルギーカウンタ、バッテリーログ";
 "Try again" = "再試行";
+"Turn Monitoring on" = "モニタリングをオンにする";
 "Unknown" = "不明";
 "Unknown error (code %@)." = "不明なエラーです (コード %@)。";
 "Uptime" = "稼働時間";
@@ -612,7 +616,6 @@
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "メニューバー中央の小さなカプセル。ポインタを置くとパネルが開きます。";
 "Allow it in System Settings → Login Items." = "システム設定 → ログイン項目で許可してください。";
 "Allow…" = "許可…";
-"Always on" = "常にオン";
 "Around the notch" = "ノッチの周り";
 "Back" = "戻る";
 "Continue" = "続ける";
@@ -1016,7 +1019,6 @@
 "Where your extensions sit; each one's page in Settings says when it shows" = "機能拡張を置く場所です。いつ表示するかは、設定のそれぞれのページで決めます";
 "While it shows something, and when open" = "何か表示しているときと、開いたとき";
 "Choose your extensions" = "機能拡張を選ぶ";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbarには「システム」だけが付属しています。使いたいものをオンにしてください。あとから設定›機能拡張で追加や削除ができます。";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbarは機能拡張で構成されるようになりました。もう一度選べるように設定を元に戻しました。スタッシュ、クリップボード、通話、デバイスはそのまま残っています。";
 "Open with %1$@ instead of %2$@" = "%1$@ で開く（%2$@ の代わりに）";
 "Command Bar shortcut" = "コマンドバーのショートカット";

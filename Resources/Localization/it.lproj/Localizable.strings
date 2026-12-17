@@ -25,6 +25,7 @@
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Trascina una riga per cambiare l'ordine. Le schede di disco e GPU compaiono solo se il server invia questi dati. La tabella dei processi è sempre mostrata.";
 "In use" = "In uso";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Le impostazioni di barra dei menu, notch, pannello, campionamento e aggiornamenti tornano ai valori predefiniti.";
+"Monitoring is off" = "Monitoraggio disattivato";
 "Peak %@" = "Picco %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Le barre partono da neutro e passano all'ambra, all'arancione e al rosso all'aumentare del carico";
 "Battery draw %@ W" = "Assorbimento batteria %@ W";
@@ -103,6 +104,8 @@
 "Show table" = "Mostra tabella";
 "Sort by %@ column" = "Ordina per colonna %@";
 "Statistics from the graphics driver" = "Statistiche dal driver grafico";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar include solo Monitoraggio. Attiva ciò che vuoi; aggiungile o rimuovile in seguito in Impostazioni › Estensioni.";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "Con il Monitoraggio disattivato, Sysbar smette di misurare e non conserva nulla.";
 "System" = "Sistema";
 "System language" = "Lingua di sistema";
 "Table columns" = "Colonne della tabella";
@@ -120,6 +123,7 @@
 "Top processes" = "Processi principali";
 "Total SMC power, energy counters and battery log" = "Potenza SMC totale, contatori energetici e registro della batteria";
 "Try again" = "Riprova";
+"Turn Monitoring on" = "Attiva Monitoraggio";
 "Unknown" = "Sconosciuto";
 "Unknown error (code %@)." = "Errore sconosciuto (codice %@).";
 "Uptime" = "Tempo di attività";
@@ -612,7 +616,6 @@
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "Una piccola capsula al centro della barra dei menu. Lascia il puntatore sopra per aprire il pannello.";
 "Allow it in System Settings → Login Items." = "Consentilo in Impostazioni di Sistema → Elementi di login.";
 "Allow…" = "Consenti…";
-"Always on" = "Sempre attivo";
 "Around the notch" = "Attorno al notch";
 "Back" = "Indietro";
 "Continue" = "Continua";
@@ -1016,7 +1019,6 @@
 "Where your extensions sit; each one's page in Settings says when it shows" = "Dove stanno le tue estensioni; la pagina di ciascuna nelle impostazioni dice quando si mostra";
 "While it shows something, and when open" = "Finché mostra qualcosa, e quando è aperta";
 "Choose your extensions" = "Scegli le tue estensioni";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar include solo Sistema. Attiva ciò che vuoi; aggiungile o rimuovile in seguito in Impostazioni › Estensioni.";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar ora è fatto di estensioni. Le tue impostazioni sono state ripristinate per farti sceglierle di nuovo; scorte, appunti, chiamate e dispositivi sono ancora tutti qui.";
 "Open with %1$@ instead of %2$@" = "Apri con %1$@ al posto di %2$@";
 "Command Bar shortcut" = "Scorciatoia della barra dei comandi";
