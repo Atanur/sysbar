@@ -113,6 +113,18 @@ struct RemoteDevicePage: View {
                 RemoteCardsList(deviceID: device.id, preferences: preferences)
             }
             RowDivider()
+            SettingsRow(title: L("Card layout")) {
+                Picker(L("Card layout"), selection: Binding(
+                    get: { device.cardLayout ?? preferences.cardLayout },
+                    set: { save(cardLayout: $0) }
+                )) {
+                    ForEach(CardLayoutMode.allCases, id: \.self) { Text($0.title).tag($0) }
+                }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .fixedSize()
+            }
+            RowDivider()
             SettingsRow(title: L("Refresh rate")) {
                 IntervalSlider(
                     value: Binding(get: { device.interval }, set: { save(interval: $0) }),
@@ -169,7 +181,7 @@ struct RemoteDevicePage: View {
     /// Starts from the stored device, not the one this view was drawn with, so a late write (the
     /// slider's, after its pause) does not undo a change made in the meantime.
     private func save(
-        interval: TimeInterval? = nil, keepMonitoring: KeepMonitoring? = nil
+        interval: TimeInterval? = nil, keepMonitoring: KeepMonitoring? = nil, cardLayout: CardLayoutMode? = nil
     ) {
         guard let current = preferences.device(id: device.id) else { return }
         let arrangement = current.cardArrangement
@@ -177,7 +189,7 @@ struct RemoteDevicePage: View {
             id: current.id, name: current.name, host: current.host, user: current.user, port: current.port,
             identityFile: current.identityFile, cards: arrangement.selected, cardOrder: arrangement.order,
             interval: interval ?? current.interval, keepMonitoring: keepMonitoring ?? current.keepMonitoring,
-            icon: current.icon
+            icon: current.icon, cardLayout: cardLayout ?? current.cardLayout
         ))
     }
 
@@ -248,7 +260,8 @@ private struct RemoteCardsList: View {
         preferences.saveDevice(RemoteDevice(
             id: current.id, name: current.name, host: current.host, user: current.user, port: current.port,
             identityFile: current.identityFile, cards: cards.selected, cardOrder: cards.order,
-            interval: current.interval, keepMonitoring: current.keepMonitoring, icon: current.icon
+            interval: current.interval, keepMonitoring: current.keepMonitoring, icon: current.icon,
+            cardLayout: current.cardLayout
         ))
     }
 }

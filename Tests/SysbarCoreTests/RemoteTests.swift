@@ -429,3 +429,17 @@ proc=1.0 3000 ps
     #expect(sample?.disk == ByteCounters(received: 5000, sent: 900))
     #expect(sample?.gpuUsage == 0.13)
 }
+
+@Test func theWidePanelPutsRemoteCardsInRowsOfThree() {
+    #expect(CardLayout.columns(forCount: 7, mode: .automatic, isWide: true) == 3)
+    #expect(CardLayout.columns(forCount: 7, mode: .automatic, isWide: false) == 1)
+    #expect(CardLayout.columns(forCount: 7, mode: .twoColumns, isWide: false) == 2)
+}
+
+@Test func aDeviceKeepsItsOwnCardLayoutAcrossSaving() throws {
+    var device = RemoteDevice(name: "nas", host: "nas.local", user: "me", port: nil, identityFile: "")
+    #expect(device.cardLayout == nil)
+    device.cardLayout = .twoColumns
+    let decoded = try JSONDecoder().decode(RemoteDevice.self, from: JSONEncoder().encode(device))
+    #expect(decoded.cardLayout == .twoColumns)
+}

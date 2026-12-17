@@ -7,6 +7,7 @@ struct RemoteView: View {
     /// The cards this device is set to show; the ones its machine cannot report are skipped.
     let cards: [RemoteCard]
     let layout: CardLayoutMode
+    var isWide = false
     let temperatureUnit: TemperatureUnit
     let rowLimit: Int
     let onRetry: () -> Void
@@ -25,7 +26,7 @@ struct RemoteView: View {
                     LazyVGrid(
                         columns: Array(
                             repeating: GridItem(.flexible(), spacing: 8),
-                            count: CardLayout.columns(forCount: visible.count, mode: layout)
+                            count: CardLayout.columns(forCount: visible.count, mode: layout, isWide: isWide)
                         ),
                         spacing: 8
                     ) {
@@ -38,7 +39,7 @@ struct RemoteView: View {
                     columns: [.cpu, .memory], rowLimit: rowLimit, sort: sort, onSort: { sort = $0 }
                 )
             } else if case .connecting = monitor.state {
-                RemoteSkeleton(cards: cards, layout: layout, rowLimit: rowLimit)
+                RemoteSkeleton(cards: cards, layout: layout, isWide: isWide, rowLimit: rowLimit)
             }
         }
     }

@@ -76,13 +76,16 @@ public struct RemoteDevice: Codable, Equatable, Identifiable, Sendable {
     public var interval: TimeInterval
     public var keepMonitoring: KeepMonitoring
     public var icon: DeviceIcon
+    /// This device's own card arrangement; nil follows the panel's setting.
+    public var cardLayout: CardLayoutMode?
 
     public init(
         id: UUID = UUID(), name: String, host: String, user: String, port: Int?, identityFile: String,
         cards: [RemoteCard] = RemoteCard.allCases, cardOrder: [RemoteCard]? = nil,
         interval: TimeInterval = SamplingInterval.remoteDefaultSeconds,
-        keepMonitoring: KeepMonitoring = .default, icon: DeviceIcon = .server
+        keepMonitoring: KeepMonitoring = .default, icon: DeviceIcon = .server, cardLayout: CardLayoutMode? = nil
     ) {
+        self.cardLayout = cardLayout
         self.keepMonitoring = keepMonitoring
         self.icon = icon
         self.id = id
@@ -96,7 +99,7 @@ public struct RemoteDevice: Codable, Equatable, Identifiable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, name, host, user, port, identityFile, cards, cardOrder, interval, keepMonitoring, icon
+        case id, name, host, user, port, identityFile, cards, cardOrder, interval, keepMonitoring, icon, cardLayout
     }
 
     /// Devices saved before cards could be chosen have no `cards` entry and show all of them, and
@@ -122,6 +125,7 @@ public struct RemoteDevice: Codable, Equatable, Identifiable, Sendable {
         keepMonitoring = KeepMonitoring(storedValue: try? container.decodeIfPresent(String.self, forKey: .keepMonitoring))
         // Devices saved before icons existed, or with an icon this version does not know, are servers.
         icon = (try? container.decodeIfPresent(String.self, forKey: .icon)).flatMap(DeviceIcon.init(rawValue:)) ?? .server
+        cardLayout = (try? container.decodeIfPresent(String.self, forKey: .cardLayout)).flatMap(CardLayoutMode.init(rawValue:))
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -137,6 +141,7 @@ public struct RemoteDevice: Codable, Equatable, Identifiable, Sendable {
         try container.encode(interval, forKey: .interval)
         try container.encode(keepMonitoring.storedValue, forKey: .keepMonitoring)
         try container.encode(icon.rawValue, forKey: .icon)
+        try container.encodeIfPresent(cardLayout?.rawValue, forKey: .cardLayout)
     }
 
     public enum Problem: Equatable, Sendable {

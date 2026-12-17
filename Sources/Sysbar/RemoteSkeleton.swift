@@ -8,6 +8,7 @@ import SwiftUI
 struct RemoteSkeleton: View {
     let cards: [RemoteCard]
     let layout: CardLayoutMode
+    var isWide = false
     let rowLimit: Int
 
     private static let rows = 3
@@ -19,7 +20,7 @@ struct RemoteSkeleton: View {
                 LazyVGrid(
                     columns: Array(
                         repeating: GridItem(.flexible(), spacing: 8),
-                        count: CardLayout.columns(forCount: shown.count, mode: layout)
+                        count: CardLayout.columns(forCount: shown.count, mode: layout, isWide: isWide)
                     ),
                     spacing: 8
                 ) {

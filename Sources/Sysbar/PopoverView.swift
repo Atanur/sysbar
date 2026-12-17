@@ -361,7 +361,7 @@ struct PopoverView: View {
     private var content: some View {
         if case .remote(let id) = model.selection, let device = preferences.device(id: id) {
             RemoteView(
-                monitor: remote, cards: device.cards, layout: preferences.cardLayout,
+                monitor: remote, cards: device.cards, layout: device.cardLayout ?? preferences.cardLayout, isWide: isWide,
                 temperatureUnit: preferences.temperatureUnit, rowLimit: preferences.appRows, onRetry: onRetry
             )
         } else {

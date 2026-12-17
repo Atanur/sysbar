@@ -67,7 +67,7 @@ struct DeviceEditor: View {
             host: host.trimmingCharacters(in: .whitespaces), user: user.trimmingCharacters(in: .whitespaces),
             port: Int(trimmedPort), identityFile: identity.trimmingCharacters(in: .whitespaces),
             cards: original.cards, cardOrder: original.cardArrangement.order, interval: original.interval, keepMonitoring: original.keepMonitoring,
-            icon: icon
+            icon: icon, cardLayout: original.cardLayout
         )
     }
 
