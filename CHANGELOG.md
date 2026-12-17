@@ -3,6 +3,11 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.20.1 — 2026-12-17
+
+- **The notch's two lists are easier to use.** Each side scrolls, showing about four rows, and a blue line shows where a dragged row will land. Items set to Never (the Switcher, Command Bar and Arrange buttons, for example) are no longer listed; a + menu above each side brings one back.
+- **Less text on the Notch page.** The two long notes under the lists are one short line, and the island's "Only when the pointer is on it" choice is now "On hover", so its row no longer wraps.
+
 ## 0.20.0 — 2026-12-17
 
 - **The Notch page shows both sides at once.** What sits left and right of the notch are two lists side by side. Drag a row to reorder it or across to the other side, or use its menu, which also sets when it shows. Moving an item to the other side works again.

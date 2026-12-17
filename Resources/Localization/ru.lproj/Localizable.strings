@@ -530,8 +530,6 @@
 "the stashes" = "заначек";
 "Arrange %@" = "Расположить: %@";
 "Clipboard history is off" = "История буфера обмена отключена";
-"Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "Перетащите строку на другое место или на другую сторону либо воспользуйтесь её меню. Элемент «Только когда открыт» не виден на закрытом острове и появляется на своём месте, когда остров открывается.";
-"Drag an item here, or use an item's menu." = "Перетащите сюда элемент или воспользуйтесь его меню.";
 "Left of the notch" = "Слева от выреза";
 "Move to the left of the notch" = "Переместить влево от выреза";
 "Move to the right of the notch" = "Переместить вправо от выреза";
@@ -542,7 +540,6 @@
 "Visibility of %@" = "Видимость: %@";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "Строка меню отмечает необычный нагрев, и на нём открывается панель кнопки вентиляторов. «Раньше» предупреждает раньше, «Позже» позже; замедление Mac со стороны macOS учитывается при любой настройке, кроме «Выкл.».";
 "Show the island" = "Показывать остров";
-"Only when the pointer is on it" = "Только когда указатель на нём";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "Режим бодрствования всегда завершается при низком заряде при работе от батареи, поэтому закрытый Mac в сумке не разрядится полностью.";
 "%@ is done" = "%@: время вышло";
 "%@ rounds" = "%@ раундов";
@@ -1187,7 +1184,6 @@
 "Meetings need the microphone to record your side of a call." = "Для встреч нужен микрофон, чтобы записывать вашу сторону разговора.";
 "Monitoring" = "Мониторинг";
 "More" = "Ещё";
-"Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere." = "Большинство вкладок всегда есть на открытом острове, потому что они ведут на свою страницу. Остальные можно убрать с острова: они всё равно работают по сочетанию клавиш или со своей страницы. Отключённая функция нигде не показывается.";
 "Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too." = "Имена и термины, которые модель ожидает услышать; так она чаще пишет их, как вы. Встречи тоже их используют.";
 "No applications" = "Нет приложений";
 "No extension matches “%@”" = "Нет расширений по запросу «%@»";
@@ -1241,3 +1237,5 @@
 "When a timer ends, the menu bar's panel opens on the Timers tab." = "Когда таймер заканчивается, панель строки меню открывается на вкладке «Таймеры».";
 "When a timer ends, the island opens on the Timers tab." = "Когда таймер заканчивается, остров открывается на вкладке «Таймеры».";
 "The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "Остров отмечает необычный нагрев, и на нём открывается панель кнопки вентиляторов. «Раньше» предупреждает раньше, «Позже» позже; замедление Mac со стороны macOS учитывается при любой настройке, кроме «Выкл.».";
+"On hover" = "При наведении";
+"Drag a row to reorder it or move it to the other side." = "Перетащите строку, чтобы изменить порядок или перенести на другую сторону.";

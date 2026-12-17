@@ -84,7 +84,8 @@ extension NotchVisibility {
     }
 }
 
-/// Both ears side by side, each a list a row can be dragged out of and into the other.
+/// Both ears side by side, each a short scrolling list a row can be dragged out of and into the other.
+/// An item set to Never is not listed; the + menu puts it back.
 struct NotchEarColumns: View {
     @ObservedObject var preferences: Preferences
 
@@ -92,16 +93,45 @@ struct NotchEarColumns: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top, spacing: 12) {
                 ForEach([NotchEar.left, .right], id: \.self) { ear in
-                    SettingsGroup(title: ear.title) { NotchEarRows(preferences: preferences, ear: ear) }
+                    VStack(alignment: .leading, spacing: 6) {
+                        header(ear)
+                        NotchEarRows(preferences: preferences, ear: ear)
+                            .frame(height: NotchEarRows.listHeight)
+                            .settingsCard()
+                    }
                 }
             }
-            Text(L("Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens."))
+            Text(L("Drag a row to reorder it or move it to the other side."))
                 .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 4)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(L("Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere."))
-                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 4)
-                .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    private func header(_ ear: NotchEar) -> some View {
+        let hidden = preferences.notchEars.items(on: ear).filter { preferences.notchEars.visibility(of: $0) == .hidden }
+        return HStack {
+            Text(ear.title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            if !hidden.isEmpty {
+                Menu {
+                    ForEach(hidden, id: \.self) { item in
+                        Button(item.title) {
+                            withAnimation(.snappy) {
+                                preferences.notchEars = preferences.notchEars.setting(item, to: item.shownVisibility)
+                            }
+                        }
+                    }
+                } label: {
+                    Image(systemName: "plus.circle")
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .help(L("Add"))
+                .accessibilityLabel(L("Add"))
+            }
+        }
+        .padding(.horizontal, 4)
     }
 }
 
@@ -113,29 +143,44 @@ struct NotchEarRows: View {
     let ear: NotchEar
 
     private static let dragPrefix = "notchItem:"
+    /// Four rows with their subtitles; more scroll.
+    static let listHeight: CGFloat = 196
+
+    /// The row a drag is over, which the dropped item will go in front of; `endTargeted` is the drop area
+    /// below the last row.
+    @State private var targeted: NotchItem?
+    @State private var endTargeted = false
 
     var body: some View {
-        let items = preferences.notchEars.items(on: ear)
-        Group {
-            if items.isEmpty {
-                SettingsRow(title: L("Nothing here"), subtitle: L("Drag an item here, or use an item's menu.")) { EmptyView() }
-                    .foregroundStyle(.secondary)
-            }
-            ForEach(Array(items.enumerated()), id: \.element) { index, item in
-                if index > 0 { RowDivider() }
-                row(item, index: index, count: items.count)
+        // An item set to Never is left out; the + menu above the list brings it back.
+        let items = preferences.notchEars.items(on: ear).filter { preferences.notchEars.visibility(of: $0) != .hidden }
+        ScrollView {
+            VStack(spacing: 0) {
+                if items.isEmpty {
+                    SettingsRow(title: L("Nothing here")) { EmptyView() }
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(Array(items.enumerated()), id: \.element) { index, item in
+                    if index > 0 { RowDivider() }
+                    row(item, index: index, items: items)
+                }
+                // Dropped here, an item goes last.
+                Color.clear
+                    .frame(maxWidth: .infinity, minHeight: 24)
+                    .contentShape(Rectangle())
+                    .overlay(alignment: .top) { if endTargeted { DropLine() } }
+                    .dropDestination(for: String.self) { dropped, _ in
+                        guard let item = Self.item(in: dropped) else { return false }
+                        update { $0.moving(item, to: ear) }
+                        return true
+                    } isTargeted: { endTargeted = $0 }
             }
         }
-        .contentShape(Rectangle())
-        // Dropped anywhere else in the ear, an item goes last.
-        .dropDestination(for: String.self) { dropped, _ in
-            guard let item = Self.item(in: dropped) else { return false }
-            update { $0.moving(item, to: ear) }
-            return true
-        }
+        .scrollIndicators(.automatic)
     }
 
-    private func row(_ item: NotchItem, index: Int, count: Int) -> some View {
+    private func row(_ item: NotchItem, index: Int, items: [NotchItem]) -> some View {
+        let count = items.count
         let available = preferences.isAvailable(item)
         let shown = preferences.notchEars.visibility(of: item)
         return SettingsRow(title: item.title, subtitle: available ? shown.title(for: item) : item.unavailableReason
@@ -147,8 +192,8 @@ struct NotchEarRows: View {
                 .pickerStyle(.inline)
                 .disabled(!available)
                 Divider()
-                Button(L("Move up")) { update { $0.shifting(item, by: -1) } }.disabled(index == 0)
-                Button(L("Move down")) { update { $0.shifting(item, by: 1) } }.disabled(index == count - 1)
+                Button(L("Move up")) { if index > 0 { update { $0.moving(item, before: items[index - 1]) } } }.disabled(index == 0)
+                Button(L("Move down")) { if index < count - 1 { update { $0.moving(items[index + 1], before: item) } } }.disabled(index == count - 1)
                 Button(ear.opposite.moveTitle) { update { $0.moving(item, to: ear.opposite) } }
             } label: {
                 Image(systemName: "ellipsis.circle")
@@ -169,18 +214,21 @@ struct NotchEarRows: View {
         .draggable(Self.dragPrefix + item.rawValue) {
             Text(item.title).padding(.horizontal, 10).padding(.vertical, 6)
         }
+        .overlay(alignment: .top) { if targeted == item { DropLine() } }
         .dropDestination(for: String.self) { dropped, _ in
             guard let moved = Self.item(in: dropped) else { return false }
             update { $0.moving(moved, before: item) }
             return true
+        } isTargeted: { inside in
+            if inside { targeted = item } else if targeted == item { targeted = nil }
         }
         .contextMenu {
-            Button(L("Move up")) { update { $0.shifting(item, by: -1) } }.disabled(index == 0)
-            Button(L("Move down")) { update { $0.shifting(item, by: 1) } }.disabled(index == count - 1)
+            Button(L("Move up")) { if index > 0 { update { $0.moving(item, before: items[index - 1]) } } }.disabled(index == 0)
+            Button(L("Move down")) { if index < count - 1 { update { $0.moving(items[index + 1], before: item) } } }.disabled(index == count - 1)
             Button(ear.opposite.moveTitle) { update { $0.moving(item, to: ear.opposite) } }
         }
-        .accessibilityAction(named: L("Move up")) { update { $0.shifting(item, by: -1) } }
-        .accessibilityAction(named: L("Move down")) { update { $0.shifting(item, by: 1) } }
+        .accessibilityAction(named: L("Move up")) { if index > 0 { update { $0.moving(item, before: items[index - 1]) } } }
+        .accessibilityAction(named: L("Move down")) { if index < count - 1 { update { $0.moving(items[index + 1], before: item) } } }
         .accessibilityAction(named: ear.opposite.moveTitle) { update { $0.moving(item, to: ear.opposite) } }
     }
 
@@ -198,5 +246,13 @@ struct NotchEarRows: View {
     private static func item(in dropped: [String]) -> NotchItem? {
         dropped.first.flatMap { $0.hasPrefix(dragPrefix) ? String($0.dropFirst(dragPrefix.count)) : nil }
             .flatMap(NotchItem.init(rawValue:))
+    }
+}
+
+/// The blue line that shows where a dragged row will land.
+private struct DropLine: View {
+    var body: some View {
+        Capsule().fill(Color.accentColor).frame(height: 3).padding(.horizontal, 8).offset(y: -1.5)
+            .allowsHitTesting(false)
     }
 }

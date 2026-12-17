@@ -530,8 +530,6 @@
 "the stashes" = "zulalar";
 "Arrange %@" = "%@ öğesini düzenle";
 "Clipboard history is off" = "Pano geçmişi kapalı";
-"Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "Bir satırı başka bir yere ya da öbür tarafa sürükleyin ya da menüsünü kullanın. Yalnızca açıkken gösterilen öğe kapalı adada görünmez; ada açılınca yerinde belirir.";
-"Drag an item here, or use an item's menu." = "Buraya bir öğe sürükleyin ya da öğenin menüsünü kullanın.";
 "Left of the notch" = "Çentiğin solu";
 "Move to the left of the notch" = "Çentiğin soluna taşı";
 "Move to the right of the notch" = "Çentiğin sağına taşı";
@@ -542,7 +540,6 @@
 "Visibility of %@" = "%@ görünürlüğü";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "Menü çubuğu olağan dışı ısıyı işaretler ve fan düğmesinin paneli onunla açılır. Erken daha çabuk, Geç daha geç uyarır; macOS'in Mac'i yavaşlatması Kapalı dışındaki her ayarda sayılır.";
 "Show the island" = "Adayı göster";
-"Only when the pointer is on it" = "Yalnızca işaretçi üzerindeyken";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "Uyanık tutma, pille çalışırken pil azaldığında her zaman sona erer; böylece çantadaki kapağı kapalı bir Mac'in pili bitmez.";
 "%@ is done" = "%@ bitti";
 "%@ rounds" = "%@ tur";
@@ -1187,7 +1184,6 @@
 "Meetings need the microphone to record your side of a call." = "Toplantılar, görüşmede senin tarafını kaydetmek için mikrofona ihtiyaç duyar.";
 "Monitoring" = "İzleme";
 "More" = "Daha fazla";
-"Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere." = "Çoğu sekme açık adada her zaman durur, çünkü sayfalarına giden yol onlardır. Diğerleri adada olmasa da kısayolundan ya da sayfasından çalışmaya devam eder. Kapalı bir özellik hiçbir yerde görünmez.";
 "Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too." = "Modele beklemesi söylenen adlar ve terimler; bu, onları senin yazdığın gibi yazma ihtimalini artırır. Toplantılar da bunları kullanır.";
 "No applications" = "Uygulama yok";
 "No extension matches “%@”" = "“%@” ile eşleşen uzantı yok";
@@ -1241,3 +1237,5 @@
 "When a timer ends, the menu bar's panel opens on the Timers tab." = "Bir sayaç bittiğinde menü çubuğunun paneli Zamanlayıcı sekmesinde açılır.";
 "When a timer ends, the island opens on the Timers tab." = "Bir sayaç bittiğinde ada Zamanlayıcı sekmesinde açılır.";
 "The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "Ada olağan dışı ısıyı işaretler ve fan düğmesinin paneli onunla açılır. Erken daha çabuk, Geç daha geç uyarır; macOS'in Mac'i yavaşlatması Kapalı dışındaki her ayarda sayılır.";
+"On hover" = "Üzerine gelince";
+"Drag a row to reorder it or move it to the other side." = "Sırayı değiştirmek veya öbür tarafa taşımak için bir satırı sürükleyin.";

@@ -279,9 +279,10 @@ struct SettingsView: View {
                 .buttonStyle(.plain)
                 .help(L("Quits the app; the menu bar readout disappears too"))
                 Spacer(minLength: 0)
-                Text("v\(AppIdentity.shortVersion)")
+                // A test build says so, in red, so it is never mistaken for the release.
+                Text("v\(AppIdentity.shortVersion)\(AppIdentity.isBeta ? "-beta" : "")")
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(AppIdentity.isBeta ? AnyShapeStyle(Color.red) : AnyShapeStyle(.tertiary))
                     .lineLimit(1)
             }
             .padding(.horizontal, 14)

@@ -297,8 +297,7 @@
 "Downloads the speech model once; listening stays on this Mac" = "Downloads the speech model once; listening stays on this Mac";
 "Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown." = "Drag a row to change the order. A card the server cannot report shows No data. The process table is always shown.";
 "Drag a row to change the order. Clicking a card opens Activity Monitor, or Battery settings for power." = "Drag a row to change the order. Clicking a card opens Activity Monitor, or Battery settings for power.";
-"Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens.";
-"Drag an item here, or use an item's menu." = "Drag an item here, or use an item's menu.";
+"Drag a row to reorder it or move it to the other side." = "Drag a row to reorder it or move it to the other side.";
 "Drag files to the notch, then drop them on a stash." = "Drag files to the notch, then drop them on a stash.";
 "Drag to change the order" = "Drag to change the order";
 "Dragging files from these apps does not bring up a stash." = "Dragging files from these apps does not bring up a stash.";
@@ -555,7 +554,6 @@
 "More accurate than Small, and a little quicker than Turbo" = "More accurate than Small, and a little quicker than Turbo";
 "More folder actions for %@" = "More folder actions for %@";
 "Most servers already run it, and running this again does no harm." = "Most servers already run it, and running this again does no harm.";
-"Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere." = "Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere.";
 "Mouse" = "Mouse";
 "Move" = "Move";
 "Move down" = "Move down";
@@ -633,6 +631,7 @@
 "Off: the timers carry on where they stopped." = "Off: the timers carry on where they stopped.";
 "On" = "On";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it.";
+"On hover" = "On hover";
 "On the Mac to watch: find its address and user name" = "On the Mac to watch: find its address and user name";
 "On the Mac to watch: turn on Remote Login" = "On the Mac to watch: turn on Remote Login";
 "On the island" = "On the island";
@@ -651,7 +650,6 @@
 "Only tools found on this Mac are listed." = "Only tools found on this Mac are listed.";
 "Only when open" = "Only when open";
 "Only when the panel opens" = "Only when the panel opens";
-"Only when the pointer is on it" = "Only when the pointer is on it";
 "Open" = "Open";
 "Open %@" = "Open %@";
 "Open Extensions Folder" = "Open Extensions Folder";
