@@ -67,6 +67,15 @@ import Testing
         #expect(lines[0].end == 6)
     }
 
+    @Test func linesSaidAtTheSameMomentPutYoursFirst() {
+        let me = [MeetingLine(speaker: .me, start: 5, end: 6, text: "Mine.")]
+        let others = [
+            MeetingLine(speaker: .others, start: 5, end: 7, text: "Theirs."),
+            MeetingLine(speaker: .others, start: 1, end: 2, text: "Earlier."),
+        ]
+        #expect(MeetingTranscript.merged(me, others).map(\.text) == ["Earlier.", "Mine.", "Theirs."])
+    }
+
     @Test func whatTheMicrophoneHeardFromTheSpeakersIsDropped() {
         let others = [MeetingLine(speaker: .others, start: 3, end: 6, text: "Sesle yazma, konuştuğum cümleleri yapıştıracak.")]
         let me = [

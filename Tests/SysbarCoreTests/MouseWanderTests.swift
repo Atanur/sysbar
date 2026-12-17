@@ -38,7 +38,7 @@ struct MouseWanderRouteTests {
     private let screen = CGRect(x: 0, y: 0, width: 1512, height: 982)
     private let origin = CGPoint(x: 700, y: 400)
 
-    private func route(seed: UInt64, from start: CGPoint? = nil) -> MouseRoute {
+    private func makeRoute(seed: UInt64, from start: CGPoint? = nil) -> MouseRoute {
         var generator = SeededGenerator(seed: seed)
         return MouseWander.route(from: start ?? origin, within: screen, using: &generator)
     }
@@ -46,7 +46,7 @@ struct MouseWanderRouteTests {
     @Test("starts and ends exactly where the cursor rested")
     func returnsToOrigin() {
         for seed in 1...50 as ClosedRange<UInt64> {
-            let route = route(seed: seed)
+            let route = makeRoute(seed: seed)
             let start = route.position(at: 0)
             let end = route.position(at: route.totalSeconds)
             #expect(start == origin)
@@ -58,7 +58,7 @@ struct MouseWanderRouteTests {
     func reachesTheCenter() {
         let center = CGPoint(x: screen.midX, y: screen.midY)
         for seed in 1...50 as ClosedRange<UInt64> {
-            let route = route(seed: seed, from: CGPoint(x: 200, y: 150))
+            let route = makeRoute(seed: seed, from: CGPoint(x: 200, y: 150))
             let far = route.position(at: route.outSeconds + route.dwellSeconds / 2)
             #expect(far == center)
             let before = route.position(at: route.outSeconds)
@@ -90,7 +90,7 @@ struct MouseWanderRouteTests {
     func staysOnScreen() {
         let corner = CGPoint(x: 2, y: 2)
         for seed in 1...50 as ClosedRange<UInt64> {
-            let route = route(seed: seed, from: corner)
+            let route = makeRoute(seed: seed, from: corner)
             for step in 0...200 {
                 let point = route.position(at: route.totalSeconds * Double(step) / 200)
                 #expect(screen.contains(point))
@@ -101,7 +101,7 @@ struct MouseWanderRouteTests {
     @Test("takes a human length of time, longer for a longer way")
     func durations() {
         for seed in 1...50 as ClosedRange<UInt64> {
-            let route = route(seed: seed, from: CGPoint(x: 5, y: 5))
+            let route = makeRoute(seed: seed, from: CGPoint(x: 5, y: 5))
             #expect(route.outSeconds > MouseWander.outDurations.lowerBound)
             #expect(route.backSeconds > MouseWander.backDurations.lowerBound)
             #expect(MouseWander.dwellDurations.contains(route.dwellSeconds))
@@ -111,15 +111,15 @@ struct MouseWanderRouteTests {
 
     @Test("the same seed gives the same route and different seeds differ")
     func variesBetweenRoutes() {
-        #expect(route(seed: 7) == route(seed: 7))
-        #expect(route(seed: 7) != route(seed: 8))
+        #expect(makeRoute(seed: 7) == makeRoute(seed: 7))
+        #expect(makeRoute(seed: 7) != makeRoute(seed: 8))
     }
 
     @Test("the way out and the way back are not the same path")
     func backIsNotARewind() {
         var differing = 0
         for seed in 1...50 as ClosedRange<UInt64> {
-            let route = route(seed: seed)
+            let route = makeRoute(seed: seed)
             let out = route.position(at: route.outSeconds * 0.5)
             let back = route.position(at: route.outSeconds + route.dwellSeconds + route.backSeconds * 0.5)
             // The mid-point of the way back lies off the mid-point of the way out.

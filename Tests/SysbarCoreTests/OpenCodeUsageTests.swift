@@ -69,38 +69,38 @@ import Testing
     }
 
     @Test func theThreeMetersAreFiveHoursWeeklyAndMonthly() throws {
-        let windows = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(Self.goOK), now: Self.now)))
-        #expect(windows.map(\.kind) == [.fiveHour, .weekly, .monthly])
-        #expect(windows.map(\.used) == [0.12, 0.345, 0.08])
-        #expect(windows[0].resetsAt == date("2026-12-06T18:30:00Z"))
-        #expect(windows[1].resetsAt == date("2026-12-07T00:00:00Z"))
-        #expect(windows[0].minutes == 300)
-        #expect(windows[1].minutes == 10080)
+        let meters = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(Self.goOK), now: Self.now)))
+        #expect(meters.map(\.kind) == [.fiveHour, .weekly, .monthly])
+        #expect(meters.map(\.used) == [0.12, 0.345, 0.08])
+        #expect(meters[0].resetsAt == date("2026-12-06T18:30:00Z"))
+        #expect(meters[1].resetsAt == date("2026-12-07T00:00:00Z"))
+        #expect(meters[0].minutes == 300)
+        #expect(meters[1].minutes == 10080)
     }
 
     @Test func aRateLimitedMeterIsFull() throws {
         let json = #"{"rolling":{"status":"rate-limited","percent":93,"resetsAt":"2026-12-06T18:30:00Z"},"weekly":{"status":"ok","percent":40}}"#
-        let windows = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(json), now: Self.now)))
-        #expect(windows.map(\.used) == [1, 0.4])
-        #expect(windows[1].resetsAt == nil)
+        let meters = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(json), now: Self.now)))
+        #expect(meters.map(\.used) == [1, 0.4])
+        #expect(meters[1].resetsAt == nil)
     }
 
     @Test func aMeterWithoutAPercentIsLeftOut() throws {
         let json = #"{"rolling":{"status":"ok"},"weekly":{"status":"ok","percent":"lots"},"monthly":{"status":"ok","percent":8,"resetsAt":"2027-01-01T00:00:00Z"}}"#
-        let windows = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(json), now: Self.now)))
-        #expect(windows.map(\.kind) == [.monthly])
+        let meters = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(json), now: Self.now)))
+        #expect(meters.map(\.kind) == [.monthly])
     }
 
     @Test func aPercentOutsideZeroToOneHundredIsKeptInRange() throws {
         let json = #"{"rolling":{"status":"ok","percent":-5},"weekly":{"status":"ok","percent":140}}"#
-        let windows = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(json), now: Self.now)))
-        #expect(windows.map(\.used) == [0, 1])
+        let meters = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(json), now: Self.now)))
+        #expect(meters.map(\.used) == [0, 1])
     }
 
     @Test func metersNestedUnderUsageAreFoundToo() throws {
         let json = #"{"usage":{"rolling":{"status":"ok","percent":20}}}"#
-        let windows = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(json), now: Self.now)))
-        #expect(windows.map(\.kind) == [.fiveHour])
+        let meters = try #require(windows(OpenCodeGoUsage.result(status: 200, body: body(json), now: Self.now)))
+        #expect(meters.map(\.kind) == [.fiveHour])
     }
 
     @Test func aBodyWithNoMetersIsUnreadable() {

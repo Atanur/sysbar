@@ -128,29 +128,29 @@ struct TextRecognitionImageTests {
         return context.makeImage()!
     }
 
-    @Test func readsTurkishLinesInOrder() throws {
-        let text = try TextRecognition.recognize(in: image(["Merhaba", "Şükrü ığdır"]), languages: ["tr-TR"])
-        #expect(text.contains("Merhaba"))
-        let lines = text.split(separator: "\n")
-        #expect(lines.count == 2)
-        #expect(lines.last?.contains("ığdır") == true || lines.last?.contains("Şükrü") == true)
+    @Test func readsTurkishLinesInOrder() async throws {
+        let text = try await TextRecognition.read(image(["Merhaba", "Şükrü ığdır"]), languages: ["tr-TR"])
+        // Vision may put both on one line or on two, depending on the Mac; the order must hold.
+        let merhaba = try #require(text.range(of: "Merhaba"))
+        let second = try #require(text.range(of: "ığdır") ?? text.range(of: "Şükrü"))
+        #expect(merhaba.lowerBound < second.lowerBound)
     }
 
-    @Test func detectsLanguageWhenNoneIsChosen() throws {
-        let text = try TextRecognition.recognize(in: image(["Hello world"]), languages: [])
+    @Test func detectsLanguageWhenNoneIsChosen() async throws {
+        let text = try await TextRecognition.read(image(["Hello world"]), languages: [])
         #expect(text.lowercased().contains("hello"))
     }
 
     /// The picture `screencapture` writes is deleted as soon as it has been loaded, and an image that
     /// decodes lazily then reads as empty.
-    @Test func aPictureStillReadsAfterItsFileIsDeleted() throws {
+    @Test func aPictureStillReadsAfterItsFileIsDeleted() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("sysbar-ocr-test-\(UUID().uuidString).png")
         let destination = try #require(CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil))
         CGImageDestinationAddImage(destination, image(["Hello world"]), nil)
         #expect(CGImageDestinationFinalize(destination))
         let loaded = try #require(TextRecognition.image(contentsOf: url))
         try FileManager.default.removeItem(at: url)
-        let text = try TextRecognition.recognize(in: loaded, languages: [])
+        let text = try await TextRecognition.read(loaded, languages: [])
         #expect(text.lowercased().contains("hello"))
     }
 
@@ -158,7 +158,8 @@ struct TextRecognitionImageTests {
         #expect(TextRecognition.image(contentsOf: URL(fileURLWithPath: "/nonexistent/sysbar.png")) == nil)
     }
 
-    @Test func aBlankImageGivesNoText() throws {
-        #expect(try TextRecognition.recognize(in: image([""]), languages: []).isEmpty)
+    @Test func aBlankImageGivesNoText() async throws {
+        let text = try await TextRecognition.read(image([""]), languages: [])
+        #expect(text.isEmpty)
     }
 }
