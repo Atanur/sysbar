@@ -7,6 +7,8 @@ Settings › About, and the website and GitHub releases show the same text.
 
 - **System is now called Monitoring**, in the app and on the website, in every language. Its page, its tab and its row in Settings › Extensions say Monitoring from now on. What you chose stays chosen: the readouts, their order and the layout keep working as they were.
 - **Monitoring can be turned off**, like every other extension. Its switch in Settings › Extensions now works: while it is off, the panel's tab and the readouts hide, and Sysbar stops sampling and gives its history back, so it measures and keeps nothing. Turn it back on any time.
+- **Remote machines show everything they can read.** A Mac now reports its disk and GPU load, and a Linux server reads AMD and Intel GPUs too, so those cards no longer stay missing. A card you switched on that the machine cannot report shows **No data** with an icon, instead of disappearing. While a card waits for its first reading it shows a skeleton, not a dash.
+- **Cards of other machines follow the wide panel under the notch** (rows of three), and each machine has its own **Card layout** on its page under Devices.
 
 ## 0.18.2 — 2026-12-17
 
