@@ -12,7 +12,7 @@
 
 ## Checklist
 
-- [ ] `./scripts/check-pr.sh` passes (build, tests, translations and website, as CI runs them)
+- [ ] `./scripts/check-pr.sh` passes locally (build, tests, translations and website)
 - [ ] Tests added or updated in `Tests/SysbarCoreTests` for any logic that changed, or the reason there are none is given above
 - [ ] New text is in every language, or the missing ones are named above
 - [ ] Tried in the app built with `./scripts/bundle.sh`

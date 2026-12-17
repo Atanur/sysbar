@@ -1,22 +1,19 @@
 #!/usr/bin/env bash
-# The checks a pull request goes through before it is merged. CI runs them on every pull request
-# (.github/workflows/pull-request.yml); run them yourself before you push:
+# Run the local pull request checks before pushing.
 #
 #   scripts/check-pr.sh [--base REF]          every check below
 #   scripts/check-pr.sh STEP [--base REF]     one of them
 #
 # Steps:
-#   tests     a change to Sources/SysbarCore comes with a change under Tests/. When every check runs this is
-#             only a warning; on its own (as CI runs it) it fails. SYSBAR_NO_TESTS_NEEDED=1 skips it, which CI
-#             sets for pull requests labelled no-tests-needed.
+#   tests     require tests for SysbarCore changes unless SYSBAR_NO_TESTS_NEEDED=1
 #   strings   every translation is complete (scripts/strings.py check)
 #   site      docs/ is what scripts/changelog.py site and scripts/pages.py build from CHANGELOG.md and site/
 #             (checked in a copy, so your files are never rewritten; docs/sitemap.xml is left out, as its dates
 #             come from git)
-#   build     swift build
+#   build     verify macOS SDK 26 or later and run swift build
 #   test      swift test
 #   code      prints true when the change touches more than the website and the Markdown docs, else false
-#             (CI uses it to skip the macOS build for pull requests that change only those)
+#             The full local check always builds and tests.
 #
 # REF is what the change is compared against: origin/main by default. Changes that are not committed yet
 # count too.
@@ -31,7 +28,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --base) BASE="${2:?--base needs a ref}"; shift 2 ;;
     tests|strings|site|build|test|code|all) STEP="$1"; shift ;;
-    -h|--help) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,/^set -/ { /^#/p; }' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown argument: $1 (see scripts/check-pr.sh --help)" >&2; exit 2 ;;
   esac
 done
@@ -58,7 +55,7 @@ changed_files() {
 
 step_code() {
   local files
-  files="$(changed_files)"
+  files="$(changed_files)" || return 1
   [ -n "$files" ] || { echo false; return 0; }
   if printf '%s\n' "$files" | grep -Eq "$NEEDS_TESTS_TOO" || printf '%s\n' "$files" | grep -Evq "$SITE_ONLY"; then
     echo true
@@ -70,11 +67,11 @@ step_code() {
 step_tests() {
   echo "▶ code changes come with tests (against $BASE)"
   if [ "${SYSBAR_NO_TESTS_NEEDED:-}" = "1" ]; then
-    echo "skipped: the pull request is labelled no-tests-needed"
+    echo "skipped: SYSBAR_NO_TESTS_NEEDED=1"
     return 0
   fi
   local files untested
-  files="$(changed_files)"
+  files="$(changed_files)" || return 1
   if printf '%s\n' "$files" | grep -Eq "$TESTS"; then
     echo "ok: tests changed"
     return 0
@@ -87,7 +84,7 @@ step_tests() {
   echo "These files change logic in Sources/SysbarCore, but no test changed:"
   printf '%s\n' "$untested" | sed 's/^/  /'
   echo "Add or update a test in Tests/SysbarCoreTests (see CONTRIBUTING.md). If no test can apply,"
-  echo "say why in the pull request; a maintainer can label it no-tests-needed."
+  echo "say why in the pull request; then rerun with SYSBAR_NO_TESTS_NEEDED=1."
   return 1
 }
 
@@ -120,6 +117,15 @@ step_site() {
 
 step_build() {
   echo "▶ swift build"
+  local sdk
+  xcodebuild -version || return 1
+  swift --version || return 1
+  sdk="$(xcrun --sdk macosx --show-sdk-version)" || return 1
+  echo "macOS SDK $sdk"
+  if ! [ "${sdk%%.*}" -ge 26 ]; then
+    echo "Sysbar needs the macOS 26 SDK or later (Xcode 26 or later)." >&2
+    return 1
+  fi
   swift build
 }
 
@@ -135,7 +141,7 @@ case "$STEP" in
 esac
 
 failed=""
-step_tests || echo "⚠ only a warning here; CI fails on it unless the pull request is labelled no-tests-needed"
+step_tests || failed="$failed tests"
 echo
 step_strings || failed="$failed strings"
 echo

@@ -18,7 +18,7 @@ tools). Sysbar has no outside dependencies.
 ```bash
 swift build                  # debug build
 swift test                   # unit tests
-./scripts/check-pr.sh        # everything CI checks on a pull request
+./scripts/check-pr.sh        # all local pull request checks
 ./scripts/bundle.sh          # release app in build/Sysbar.app
 ./scripts/make-icon.sh       # redraw the icon from scripts/make-icon.swift
 ./scripts/strings.py extract # refresh the English source strings
@@ -99,25 +99,20 @@ or wake the CPU when nothing is shown.
 ## Pull request flow
 
 1. **Branch** from `main` in your fork, and keep one change per pull request.
-2. **Check it locally** with `./scripts/check-pr.sh` before you push. It runs what CI runs, against
+2. **Check it locally** with `./scripts/check-pr.sh` before you push. It compares your branch with
    `origin/main` (pass `--base REF` for another base), and counts changes you have not committed yet:
-   - a change to `Sources/SysbarCore` comes with a change under `Tests/` (only a warning locally)
+   - a change to `Sources/SysbarCore` comes with a change under `Tests/`
    - `./scripts/strings.py check`: every translation is complete
    - `docs/` is what `scripts/changelog.py site` and `scripts/pages.py` build from `CHANGELOG.md` and
      `site/` (checked in a copy, so your files are not rewritten)
-   - `swift build` and `swift test`
+   - macOS SDK 26 or later (Xcode 26+), then `swift build` and `swift test`
 
    Run one step on its own with `./scripts/check-pr.sh tests|strings|site|build|test`.
-3. **Open the pull request** and fill in the template. CI
-   ([.github/workflows/pull-request.yml](.github/workflows/pull-request.yml)) runs the same checks:
-   translations and the website on every pull request, and the Swift build and tests on an Apple
-   silicon runner (macOS 26, Xcode 26 or later) when the change touches more than the website and the
-   Markdown docs. A new push cancels the run still going for the same pull request.
-4. **No tests?** If a change to `Sources/SysbarCore` really cannot be tested, say why in the pull
-   request. A maintainer can label it `no-tests-needed`, which turns that check off.
-5. **Review and merge.** A maintainer reviews once the checks pass, and tries larger changes in the
-   app. CI never signs, notarizes or releases anything, and uses no secrets, so pull requests from
-   forks run the same way as any other.
+3. **If no test applies**, run `SYSBAR_NO_TESTS_NEEDED=1 ./scripts/check-pr.sh` and explain why
+   in the pull request. This skips only the requirement to change a test file.
+4. **Open the pull request** and report the local results in the template. GitHub runs no checks.
+   A maintainer reviews the change and tries larger changes in the app. Releases run separately
+   on a maintainer’s Mac with `scripts/ship.sh`.
 
 ## Website
 
