@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.20.2 — 2026-12-17
+
+- **Breathing now feels like breathing.** The keyboard light used to fade out evenly and then snap back on. It now follows a smooth curve, easing at the dim and bright ends, and takes the same time to fall as to rise.
+
 ## 0.20.1 — 2026-12-17
 
 - **The notch's two lists are easier to use.** Each side scrolls, showing about four rows, and a blue line shows where a dragged row will land. Items set to Never (the Switcher, Command Bar and Arrange buttons, for example) are no longer listed; a + menu above each side brings one back.

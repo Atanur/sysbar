@@ -160,9 +160,15 @@ public enum ModifierChange {
     }
 }
 
-/// The light rising and falling: it is told its high level, then its low one, and takes half the
-/// period to reach each, so the keyboard does the fading.
+/// The light rising and falling like a breath: a smooth curve, sent to the keyboard in small steps.
+/// One long hardware fade per half breath looked linear on the way down and sudden on the way up.
 public struct Breathing: Equatable, Sendable {
+    /// How often a new level is sent, and how long the keyboard takes to reach each one.
+    public static let stepSeconds = 0.05
+    public static let stepFadeMilliseconds = 100
+    /// Levels closer than this to the last one sent are not sent again.
+    public static let minimumChange: Float = 0.01
+
     public var low: Float
     public var high: Float
     public var periodSeconds: Double
@@ -174,10 +180,14 @@ public struct Breathing: Equatable, Sendable {
         periodSeconds = Double(min(max(seconds, 1), 30))
     }
 
-    /// Which half of which breath `now` is in.
-    public func step(at now: Double) -> Int { Int((now / (periodSeconds / 2)).rounded(.down)) }
-    public func level(step: Int) -> Float { step % 2 == 0 ? high : low }
-    public var fadeMilliseconds: Int { Int(periodSeconds / 2 * 1000) }
+    /// The level at `now`: starts at the top, falls to the bottom at half the period and rises back.
+    /// The cosine eases both ends, and squaring it makes the change look even to the eye, which is
+    /// more sensitive to the dim end than the LED's linear scale is.
+    public func level(at now: Double) -> Float {
+        let phase = now / periodSeconds * 2 * .pi
+        let ease = Float((1 + cos(phase)) / 2)
+        return low + (high - low) * ease * ease
+    }
 }
 
 /// How fast the typing is, in keys a second, smoothed so one key is a nudge and a pause lets it fall.

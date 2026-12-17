@@ -32,7 +32,7 @@ public final class KeyboardLightModeEngine {
     private var levelBeforeIdle: Float?
     /// What each mode last told the light: nil when it must be told again at the next tick.
     private var isGlowing: Bool?
-    private var breathStep: Int?
+    private var breathLevel: Float?
     private var speedLevel: Float?
     private var lastSpeedWrite = -Double.infinity
     private var typing = TypingTracker()
@@ -72,7 +72,8 @@ public final class KeyboardLightModeEngine {
     /// How often it wants a tick now; nil when it has nothing to do.
     public var tickInterval: Double? {
         if flash != nil || followsTyping { return Self.fastTick }
-        if hasSignalToShow || signalHasLight || mode == .breathing { return Self.slowTick }
+        if mode == .breathing { return Breathing.stepSeconds }
+        if hasSignalToShow || signalHasLight { return Self.slowTick }
         return mode == .offWhenIdle ? Self.idleTick : nil
     }
 
@@ -258,7 +259,7 @@ public final class KeyboardLightModeEngine {
     /// Makes every mode send its level at the next tick, as if it had just started.
     private func tellAgain() {
         isGlowing = nil
-        breathStep = nil
+        breathLevel = nil
         speedLevel = nil
     }
 
@@ -298,11 +299,11 @@ public final class KeyboardLightModeEngine {
 
     private func tickBreathing(now: Double) -> Bool {
         let breath = Breathing(lowPercent: settings.breathLowPercent, highPercent: settings.breathHighPercent, seconds: settings.breathSeconds)
-        let step = breath.step(at: now)
-        guard step != breathStep else { return false }
+        let level = breath.level(at: now)
+        if let last = breathLevel, abs(level - last) < Breathing.minimumChange { return false }
         saveBase(backlight.level)
-        breathStep = step
-        backlight.writeLevel(breath.level(step: step), fadeMilliseconds: breath.fadeMilliseconds)
+        breathLevel = level
+        backlight.writeLevel(level, fadeMilliseconds: Breathing.stepFadeMilliseconds)
         return true
     }
 
