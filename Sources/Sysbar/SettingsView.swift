@@ -133,9 +133,9 @@ enum SysbarPlace {
 
     var symbol: String {
         switch self {
-        case .menuBar: "menubar.dock.rectangle"
-        case .notch: "rectangle.topthird.inset.filled"
-        case .topOfScreen: "rectangle.topthird.inset.filled"
+        case .menuBar: "rectangle.topthird.inset.filled"
+        case .notch: "macbook"
+        case .topOfScreen: "macbook"
         }
     }
 }
