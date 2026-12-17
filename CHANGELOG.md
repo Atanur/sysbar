@@ -3,6 +3,12 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.18.2 — 2026-12-17
+
+- **The panel's cards are now set on System's page**, under In the panel, beside Card layout and the table, instead of on This Mac's page under Devices. Switching a metric off in Readouts or Table columns never changed the panel's cards, which made it look as if nothing happened. Other machines still choose their cards on their own page.
+- **Readouts** now sits under a heading with the name of where Sysbar lives (Menu bar, Notch or Top of screen), and comes after the panel.
+- **System** shows its switch turned on and locked, in its page and in the Extensions list, instead of the words "Always on".
+
 ## 0.18.1 — 2026-12-17
 
 - **Agent usage** no longer misses the end of what a tool reports. Sysbar could stop reading a tool's answer a moment before it was complete, so a limit near the end could go missing.
