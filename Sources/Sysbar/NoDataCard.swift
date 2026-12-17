@@ -1,3 +1,4 @@
+import SysbarCore
 import SwiftUI
 
 /// A card for a figure the machine does not report (a server without a GPU, a Mac that has not
