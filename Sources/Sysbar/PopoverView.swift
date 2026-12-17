@@ -26,7 +26,7 @@ final class PopoverViewModel: ObservableObject {
 }
 
 /// The tabs across the top, in order. The fans' and keep awake's are this Mac's, whichever machine
-/// the System page shows.
+/// the Monitoring page shows.
 @MainActor
 enum PopoverSection: Hashable {
     case system, fans, keepAwake, stash, clipboard, timer, agentUsage, keyboardLight
@@ -38,7 +38,7 @@ enum PopoverSection: Hashable {
 
     var title: String {
         switch self {
-        case .system: L("System")
+        case .system: L("Monitoring")
         case .fans: L("Fans")
         case .keepAwake: L("Keep awake")
         case .stash: Stash.title
@@ -165,21 +165,45 @@ struct PopoverView: View {
     /// follows the difference. A page with a list stops at `pageLimit` and scrolls.
     @ViewBuilder
     private var pages: some View {
-        switch shownSection {
-        case .system: systemContent
-        case .fans:
-            FansTabPage(
-                history: model.history, unit: preferences.temperatureUnit, warning: preferences.heatWarning,
-                fans: fans, helper: helper, isWide: isWide
-            )
-        case .keepAwake: KeepAwakeTabPage(keepAwake: keepAwake, helper: helper, isWide: isWide)
-        case .stash: StashPage(shelf: shelf, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
-        case .clipboard: ClipboardPage(clipboard: clipboard, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
-        case .timer: TimerPage(timers: timers, preferences: preferences, isWide: isWide)
-        case .agentUsage: AgentUsagePage(usage: agentUsage, preferences: preferences, isWide: isWide)
-        case .keyboardLight: KeyboardLightTabPage(preferences: preferences, isWide: isWide)
-        case .extensionTab(let id): ExtensionTabPage(extensions: .shared, id: id, isWide: isWide, maxHeight: pageLimit)
+        if let shownSection {
+            switch shownSection {
+            case .system: systemContent
+            case .fans:
+                FansTabPage(
+                    history: model.history, unit: preferences.temperatureUnit, warning: preferences.heatWarning,
+                    fans: fans, helper: helper, isWide: isWide
+                )
+            case .keepAwake: KeepAwakeTabPage(keepAwake: keepAwake, helper: helper, isWide: isWide)
+            case .stash: StashPage(shelf: shelf, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
+            case .clipboard: ClipboardPage(clipboard: clipboard, preferences: preferences, isWide: isWide, maxHeight: pageLimit, onClose: onClose)
+            case .timer: TimerPage(timers: timers, preferences: preferences, isWide: isWide)
+            case .agentUsage: AgentUsagePage(usage: agentUsage, preferences: preferences, isWide: isWide)
+            case .keyboardLight: KeyboardLightTabPage(preferences: preferences, isWide: isWide)
+            case .extensionTab(let id): ExtensionTabPage(extensions: .shared, id: id, isWide: isWide, maxHeight: pageLimit)
+            }
+        } else {
+            monitoringOffPage
         }
+    }
+
+    /// Stands in for the Monitoring page when monitoring is off and no other tab is on: it says so
+    /// and offers the switch back, so the panel is never an empty box.
+    private var monitoringOffPage: some View {
+        VStack(spacing: 10) {
+            Image(systemName: "gauge.with.dots.needle.33percent")
+                .font(.system(size: 30))
+                .foregroundStyle(.secondary)
+            Text(L("Monitoring is off")).font(.headline)
+            Text(L("Sysbar stops sampling and keeps nothing while Monitoring is off."))
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button(L("Turn Monitoring on")) { preferences.monitoringEnabled = true }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.small)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 20)
     }
 
     /// The tallest a page with a list gets: the cap, lowered on a short screen.
@@ -197,10 +221,11 @@ struct PopoverView: View {
         }
     }
 
-    /// The tabs on offer: the System page, the fans' for a Mac whose temperatures can be read, keep
-    /// awake's, the stash, the clipboard's history and the timers, each while it is on.
+    /// The tabs on offer: the Monitoring page while monitoring is on, the fans' for a Mac whose
+    /// temperatures can be read, keep awake's, the stash, the clipboard's history and the timers,
+    /// each while it is on.
     private var sections: [PopoverSection] {
-        var sections: [PopoverSection] = [.system]
+        var sections: [PopoverSection] = preferences.monitoringEnabled ? [.system] : []
         if preferences.showsFanButton, fanReading != nil { sections.append(.fans) }
         if preferences.showsKeepAwakeButton { sections.append(.keepAwake) }
         if preferences.shelfEnabled { sections.append(.stash) }
@@ -212,9 +237,10 @@ struct PopoverView: View {
         return sections
     }
 
-    /// A tab that has gone away, such as the stash once it is turned off, shows the system instead.
-    private var shownSection: PopoverSection {
-        sections.contains(model.section) ? model.section : .system
+    /// A tab that has gone away, such as the stash once it is turned off, shows the first one left;
+    /// with no tab at all — monitoring off and nothing else on — nil, and the page below stands in.
+    private var shownSection: PopoverSection? {
+        sections.contains(model.section) ? model.section : sections.first
     }
 
     private var showsSectionBar: Bool { sections.count > 1 }
@@ -236,15 +262,19 @@ struct PopoverView: View {
         }
     }
 
-    /// The panel's first row under the notch: on the System page the machine tabs and Settings at the
-    /// right end, as tall as an icon of the strip; on another page the name of the tab and Settings.
+    /// The panel's first row under the notch: on the Monitoring page the machine tabs and Settings at
+    /// the right end, as tall as an icon of the strip; on another page the name of the tab and Settings.
     private var wideHeader: some View {
         HStack(spacing: 8) {
-            if shownSection == .system {
-                machineTabs
+            if let shownSection {
+                if shownSection == .system {
+                    machineTabs
+                } else {
+                    Text(shownSection.title).font(.callout.weight(.semibold)).foregroundStyle(.secondary)
+                        .padding(.horizontal, 10)
+                    Spacer(minLength: 0)
+                }
             } else {
-                Text(shownSection.title).font(.callout.weight(.semibold)).foregroundStyle(.secondary)
-                    .padding(.horizontal, 10)
                 Spacer(minLength: 0)
             }
             // The Agent usage tab has no row of its own: when it was read and Refresh sit by Settings.
@@ -311,6 +341,7 @@ struct PopoverView: View {
 
     /// The settings of what the panel shows: the device's or this Mac's, or the tab's feature.
     private var settingsPage: SettingsPage {
+        guard let shownSection else { return .extensions }
         switch shownSection {
         case .system:
             if case .remote(let id) = model.selection { return .device(id) }

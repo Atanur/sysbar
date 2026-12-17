@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sysbar extensions: turn features on or off, or write your own in JavaScript</title>
-<meta name="description" content="Besides System, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
+<meta name="description" content="Besides Monitoring, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Sysbar">
 <meta property="og:url" content="https://sysbar.atanur.dev/extensions/">
 <meta property="og:title" content="Sysbar extensions: turn features on or off, or write your own in JavaScript">
-<meta property="og:description" content="Besides System, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
+<meta property="og:description" content="Besides Monitoring, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
 <meta property="og:image:type" content="image/png">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sysbar extensions: turn features on or off, or write your own in JavaScript">
-<meta name="twitter:description" content="Besides System, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
+<meta name="twitter:description" content="Besides Monitoring, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.">
 <meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
 <script type="application/ld+json">
 {
@@ -37,7 +37,7 @@
    "@id": "https://sysbar.atanur.dev/extensions/",
    "url": "https://sysbar.atanur.dev/extensions/",
    "name": "Sysbar extensions: turn features on or off, or write your own in JavaScript",
-   "description": "Besides System, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.",
+   "description": "Besides Monitoring, every Sysbar feature is an extension you can turn on, off or remove. Write your own in JavaScript with a manifest and one file: no Apple account, no Xcode. macOS 14+.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://sysbar.atanur.dev/#website"
@@ -139,20 +139,20 @@
 <header class="hero">
     <p class="eyebrow">Extensions</p>
     <h1>Every feature is an extension. Write your own, too.</h1>
-    <p class="lead">Sysbar comes with System only. Settings › Extensions lists everything else it can do, what each part uses, and a switch for each; all of them start off. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.</p>
+    <p class="lead">Sysbar comes with Monitoring only. Settings › Extensions lists everything else it can do, what each part uses, and a switch for each; all of them start off. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.</p>
   </header>
 
   <div class="body">
     <section>
       <h2>The Extensions page</h2>
-      <p>Open <strong>Settings › Extensions</strong> and <strong>All Extensions</strong> lists them in three groups: <strong>System</strong>, which is always there, <strong>Official</strong>, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings, Text from screen, Keyboard light and Agent usage), and <strong>Community</strong>, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:</p>
+      <p>Open <strong>Settings › Extensions</strong> and <strong>All Extensions</strong> lists them in three groups: <strong>Monitoring</strong>, which is always there, <strong>Official</strong>, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings, Text from screen, Keyboard light and Agent usage), and <strong>Community</strong>, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:</p>
       <ul>
         <li><strong>Accessibility</strong>, <strong>Screen Recording</strong>, <strong>Microphone</strong> and <strong>System audio</strong>, the macOS permissions;</li>
         <li><strong>Automation</strong>, <strong>Local network</strong> and <strong>Helper</strong>, the small helper that sets fan speeds and keeps the Mac awake;</li>
         <li><strong>Clipboard</strong>, <strong>Files</strong> and <strong>Internet</strong>;</li>
         <li><strong>Commands</strong>, which runs your own tools' commands, as <a href="/agent-usage/">Agent usage</a> does with <code>claude</code>, <code>agy</code>, <code>gh</code> and <code>opencode</code>, and <strong>Saved keys</strong>, which reads a key another app saved, only if you turn on the OpenCode Go switch in Agent usage. Both are optional there.</li>
       </ul>
-      <p>Below All Extensions the sidebar has a <strong>System</strong> page, then a page for each official extension that is on, then a page for each community extension that is on. Pages of extensions that are off are not listed. Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.</p>
+      <p>Below All Extensions the sidebar has a <strong>Monitoring</strong> page, then a page for each official extension that is on, then a page for each community extension that is on. Pages of extensions that are off are not listed. Coloured icons are access to what you do, say, see or type. An orange one is a permission macOS has not given yet. Point at an icon to see what it is for. Nothing here is a new permission: the page only shows what each feature has always used.</p>
     </section>
 
     <section>

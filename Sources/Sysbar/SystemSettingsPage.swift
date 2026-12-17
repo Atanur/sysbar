@@ -1,7 +1,7 @@
 import SwiftUI
 import SysbarCore
 
-/// System, the one extension Sysbar comes with: what its panel shows and how it lays it out, which
+/// Monitoring, the one extension Sysbar comes with: what its panel shows and how it lays it out, which
 /// readouts sit in the menu bar or beside the notch, and how often it all refreshes. How the readouts look is set
 /// on the page of the place Sysbar lives in.
 struct SystemSettingsPage: View {

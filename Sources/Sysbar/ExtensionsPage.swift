@@ -4,7 +4,7 @@ import CoreGraphics
 import SwiftUI
 import SysbarCore
 
-/// Every extension in one list, Sysbar's own and the ones added from a folder alike: System first,
+/// Every extension in one list, Sysbar's own and the ones added from a folder alike: Monitoring first,
 /// then A to Z. Each row has its switch and opens its page; an orange mark says it lacks a permission.
 struct ExtensionsPage: View {
     @ObservedObject var preferences: Preferences
@@ -64,7 +64,7 @@ struct ExtensionsPage: View {
         }
     }
 
-    /// System first, then every other extension by name, narrowed by the search.
+    /// Monitoring first, then every other extension by name, narrowed by the search.
     private var shownItems: [Item] {
         let features = FeatureID.allCases.filter { $0 != .devices && $0.isOfferedHere }.map(Item.feature)
         let added = extensions.entries.map(Item.added)
@@ -78,7 +78,7 @@ struct ExtensionsPage: View {
     }
 
     private func isSystem(_ item: Item) -> Bool {
-        if case .feature(let feature) = item { return feature.isAlwaysOn }
+        if case .feature(let feature) = item { return feature == .system }
         return false
     }
 
@@ -204,7 +204,8 @@ extension Preferences {
     /// The setting that turns the feature on; nil for one that is always on.
     func switchKeyPath(_ feature: FeatureID) -> ReferenceWritableKeyPath<Preferences, Bool>? {
         switch feature {
-        case .system, .devices: nil
+        case .system: \.monitoringEnabled
+        case .devices: nil
         case .fans: \.showsFanButton
         case .keepAwake: \.showsKeepAwakeButton
         case .stash: \.shelfEnabled
@@ -321,7 +322,7 @@ enum AccessReader {
 extension FeatureID {
     var title: String {
         switch self {
-        case .system: L("System")
+        case .system: L("Monitoring")
         case .fans: L("Temperature and fans")
         case .keepAwake: L("Keep awake")
         case .stash: Stash.title

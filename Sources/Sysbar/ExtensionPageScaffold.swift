@@ -106,7 +106,9 @@ struct AboutExtensionGroup: View {
             SettingsRow(title: L("Made by")) { Text("Sysbar").foregroundStyle(.secondary) }
             RowDivider()
             SettingsRow(title: L("Version")) { Text(AppIdentity.shortVersion).foregroundStyle(.secondary) }
-            if !feature.isAlwaysOn {
+            // Monitoring is core: it has a switch of its own but nothing it stored to remove, as the
+            // always-on Devices feature has none either.
+            if feature != .system && !feature.isAlwaysOn {
                 RowDivider()
                 SettingsRow(title: L("Remove %@", feature.title), subtitle: L("Turns it off and deletes what it stored")) {
                     Button(L("Remove…"), role: .destructive) { ModuleRemoval.remove?(feature) }

@@ -3,6 +3,11 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.19.0 — 2026-12-17
+
+- **System is now called Monitoring**, in the app and on the website, in every language. Its page, its tab and its row in Settings › Extensions say Monitoring from now on. What you chose stays chosen: the readouts, their order and the layout keep working as they were.
+- **Monitoring can be turned off**, like every other extension. Its switch in Settings › Extensions now works: while it is off, the panel's tab and the readouts hide, and Sysbar stops sampling and gives its history back, so it measures and keeps nothing. Turn it back on any time.
+
 ## 0.18.2 — 2026-12-17
 
 - **The panel's cards are now set on System's page**, under In the panel, beside Card layout and the table, instead of on This Mac's page under Devices. Switching a metric off in Readouts or Table columns never changed the panel's cards, which made it look as if nothing happened. Other machines still choose their cards on their own page.

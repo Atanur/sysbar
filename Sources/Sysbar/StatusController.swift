@@ -137,11 +137,13 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         processMonitor = ProcessMonitor { [weak self] usage in
             MainActor.assumeIsolated { self?.viewModel?.apps = usage }
         }
-        let service = MonitorService(interval: preferences.samplingInterval) { [weak self] snapshot in
-            MainActor.assumeIsolated { self?.receive(snapshot) }
+        if preferences.monitoringEnabled {
+            let service = MonitorService(interval: preferences.samplingInterval) { [weak self] snapshot in
+                MainActor.assumeIsolated { self?.receive(snapshot) }
+            }
+            self.service = service
+            service.start()
         }
-        self.service = service
-        service.start()
 
         // `objectWillChange` fires before the new value is stored, so react on the next turn.
         preferencesSubscription = preferences.objectWillChange.sink { [weak self] in
@@ -299,7 +301,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         let ears = preferences.notchEars
         let side = NotchGeometry.featureIconSide(scale: scale)
         let active = Set(statuses.filter(\.isActive).map(\.status.item)).union(features.filter(\.isActive).map(\.item))
-        let available = Set(features.map(\.item)).union([.system]).union(statuses.map(\.status.item))
+        let available = Set(features.map(\.item)).union(preferences.monitoringEnabled ? [.system] : []).union(statuses.map(\.status.item))
         let onLeft = ears.ear(of: .system) == .left
         func sharing(open: Bool) -> [NotchEarEntry] {
             let shown = ears.ears(available: available, active: active, open: open)
@@ -377,7 +379,38 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         _ = modules.first { $0.shortcutPressed(id) }
     }
 
+    /// Starts or stops the sampler to match the Monitoring switch. Off stops every sample and gives
+    /// the history back, as turning any other extension off does; the menu bar then shows the logo
+    /// and the island loses its Monitoring item and the readouts' bars.
+    private func applyMonitoring() {
+        let enabled = preferences.monitoringEnabled
+        guard enabled != (service != nil) else { return }
+        notch.systemAvailable = enabled
+        guard enabled else {
+            service?.stop()
+            service = nil
+            history = BoundedHistory(capacity: SamplingInterval.historyPoints)
+            lastSnapshot = nil
+            lastSignature = nil
+            shownReadouts = []
+            shownAlert = nil
+            animator.stop()
+            viewModel?.history = history
+            // The logo stands where the readouts were, and says nothing about them.
+            statusItem.button?.image = MenuBarLogo.image()
+            statusItem.button?.toolTip = "Sysbar"
+            statusItem.button?.setAccessibilityValue("")
+            return
+        }
+        let service = MonitorService(interval: preferences.samplingInterval) { [weak self] snapshot in
+            MainActor.assumeIsolated { self?.receive(snapshot) }
+        }
+        self.service = service
+        service.start()
+    }
+
     private func preferencesDidChange() {
+        applyMonitoring()
         if let service, service.interval != preferences.samplingInterval {
             service.restart(interval: preferences.samplingInterval)
             history = BoundedHistory(capacity: SamplingInterval.historyPoints)

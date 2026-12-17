@@ -12,8 +12,8 @@ import Testing
         }
     }
 
-    @Test func onlyTheReadoutsAndDevicesAreAlwaysOn() {
-        #expect(FeatureID.allCases.filter(\.isAlwaysOn) == [.system, .devices])
+    @Test func onlyDevicesAreAlwaysOn() {
+        #expect(FeatureID.allCases.filter(\.isAlwaysOn) == [.devices])
     }
 
     @Test func featuresThatTouchWhatYouDoSayOrSeeAreSensitive() {

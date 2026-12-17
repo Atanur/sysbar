@@ -25,6 +25,7 @@
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "Перетащите строку, чтобы изменить порядок. Карточки диска и GPU появляются, только если сервер передаёт эти данные. Таблица процессов показывается всегда.";
 "In use" = "Используется";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Настройки строки меню, выреза, панели, частоты опроса и обновлений вернутся к значениям по умолчанию.";
+"Monitoring is off" = "Мониторинг отключён";
 "Peak %@" = "Пик %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "Полоски начинаются с нейтрального цвета и по мере роста нагрузки становятся янтарными, оранжевыми и красными";
 "Battery draw %@ W" = "Потребление от батареи %@ Вт";
@@ -103,6 +104,8 @@
 "Show table" = "Показать таблицу";
 "Sort by %@ column" = "Сортировать по столбцу «%@»";
 "Statistics from the graphics driver" = "Статистика из драйвера графики";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar поставляется только с «Мониторингом». Включите то, что нужно; добавлять и удалять расширения можно позже в «Настройки › Расширения».";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "Пока Мониторинг отключён, Sysbar ничего не измеряет и ничего не хранит.";
 "System" = "Система";
 "System language" = "Язык системы";
 "Table columns" = "Столбцы таблицы";
@@ -120,6 +123,7 @@
 "Top processes" = "Основные процессы";
 "Total SMC power, energy counters and battery log" = "Общее энергопотребление по SMC, счётчики энергии и журнал батареи";
 "Try again" = "Повторить";
+"Turn Monitoring on" = "Включить Мониторинг";
 "Unknown" = "Неизвестно";
 "Unknown error (code %@)." = "Неизвестная ошибка (код %@).";
 "Uptime" = "Время работы";
@@ -612,7 +616,6 @@
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "Небольшая капсула в середине строки меню. Задержите на ней указатель, чтобы открыть панель.";
 "Allow it in System Settings → Login Items." = "Разрешите его в Системных настройках → Объекты входа.";
 "Allow…" = "Разрешить…";
-"Always on" = "Всегда включено";
 "Around the notch" = "Вокруг выреза";
 "Back" = "Назад";
 "Continue" = "Продолжить";
@@ -1016,7 +1019,6 @@
 "Where your extensions sit; each one's page in Settings says when it shows" = "Место для ваших расширений; когда каждое показывается, задаётся на его странице в настройках";
 "While it shows something, and when open" = "Пока что-то показывает, и когда открыто";
 "Choose your extensions" = "Выберите расширения";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "Sysbar поставляется только с «Системой». Включите то, что нужно; добавлять и удалять расширения можно позже в «Настройки › Расширения».";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar теперь состоит из расширений. Настройки сброшены, чтобы вы могли выбрать их заново; ваши заначки, буфер обмена, звонки и устройства по-прежнему на месте.";
 "Open with %1$@ instead of %2$@" = "Открывать по %1$@ вместо %2$@";
 "Command Bar shortcut" = "Сочетание панели команд";

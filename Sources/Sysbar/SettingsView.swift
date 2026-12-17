@@ -11,7 +11,7 @@ extension SettingsPage {
         case .device: L("Device")
         case .findDevices: L("Find devices")
         case .devices: L("Devices")
-        case .system: L("System")
+        case .system: L("Monitoring")
         case .notch: SysbarPlace.current.title
         case .fans: L("Temperature and fans")
         case .keepAwake: L("Keep awake")

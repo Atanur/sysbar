@@ -2,11 +2,11 @@ import SwiftUI
 import SysbarCore
 
 extension Preferences {
-    /// Whether the item has anything to show: the System item always does, a feature only while it
-    /// is turned on, on its own page.
+    /// Whether the item has anything to show: a feature only while it is turned on, on its own page,
+    /// and the Monitoring item only while monitoring is on.
     func isAvailable(_ item: NotchItem) -> Bool {
         switch item {
-        case .system: true
+        case .system: monitoringEnabled
         case .stash: shelfEnabled
         case .clipboard: clipboardHistoryEnabled
         case .timer: timerEnabled
@@ -31,7 +31,7 @@ extension NotchItem {
     /// Why the item is not offered, as a sentence for its row.
     var unavailableReason: String {
         switch self {
-        case .system: ""
+        case .system: L("Monitoring is off")
         case .stash: L("Stash is off")
         case .clipboard: L("Clipboard history is off")
         case .timer: L("Timers are off")

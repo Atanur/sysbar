@@ -30,6 +30,15 @@ final class NotchDisplays {
     var onDrop: ([URL], ShelfPickerLayout.Target) -> Void = { _, _ in }
     /// The features that are on, and which tab the open panel is on, for every island.
     let features = NotchFeatureModel()
+    /// Whether the Monitoring item is on offer; off while monitoring is off, which takes its item
+    /// and the readouts' bars out of every ear.
+    var systemAvailable = true {
+        didSet {
+            guard systemAvailable != oldValue else { return }
+            if !systemAvailable { left = nil }
+            islands.values.forEach { $0.systemAvailable = systemAvailable }
+        }
+    }
 
     private var islands: [CGDirectDisplayID: NotchController] = [:]
     private var running = false
@@ -214,6 +223,7 @@ final class NotchDisplays {
         island.onDrop = { [weak self] urls, target in self?.onDrop(urls, target) }
         apply(island)
         island.start()
+        island.systemAvailable = systemAvailable
         island.setDrops(enabled: drops.enabled, opensOnDrag: drops.opensOnDrag)
         island.update(left: left, ears: ears, description: description)
         return island

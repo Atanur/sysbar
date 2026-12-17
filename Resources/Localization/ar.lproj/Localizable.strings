@@ -25,6 +25,7 @@
 "Drag a row to change the order. Disk and GPU cards appear only if the server reports that data. The process table is always shown." = "اسحب صفًا لتغيير الترتيب. تظهر بطاقات القرص وGPU فقط إذا أبلغ الخادم عن هذه البيانات. يُعرض جدول العمليات دائماً.";
 "In use" = "قيد الاستخدام";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "تعود إعدادات شريط القوائم والشق واللوحة وأخذ العينات والتحديثات إلى قيمها الافتراضية.";
+"Monitoring is off" = "المراقبة متوقف";
 "Peak %@" = "الذروة %@";
 "Bars start neutral and turn amber, orange and red as load rises" = "تبدأ الأشرطة محايدة ثم تتحول إلى الكهرماني فالبرتقالي فالأحمر مع ارتفاع الحمل";
 "Battery draw %@ W" = "استهلاك البطارية %@ واط";
@@ -103,6 +104,8 @@
 "Show table" = "عرض الجدول";
 "Sort by %@ column" = "الترتيب حسب عمود %@";
 "Statistics from the graphics driver" = "إحصاءات من برنامج تشغيل الرسوميات";
+"Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions." = "يأتي Sysbar بالمراقبة فقط. فعّل ما تريد؛ وأضفها أو أزلها لاحقًا في الإعدادات › الإضافات.";
+"Sysbar stops sampling and keeps nothing while Monitoring is off." = "عندما تكون المراقبة متوقف، يتوقف Sysbar عن القياس ولا يحتفظ بأي شيء.";
 "System" = "النظام";
 "System language" = "لغة النظام";
 "Table columns" = "أعمدة الجدول";
@@ -120,6 +123,7 @@
 "Top processes" = "أهم العمليات";
 "Total SMC power, energy counters and battery log" = "إجمالي طاقة SMC وعدادات الطاقة وسجل البطارية";
 "Try again" = "حاول مرة أخرى";
+"Turn Monitoring on" = "تشغيل المراقبة";
 "Unknown" = "غير معروف";
 "Unknown error (code %@)." = "خطأ غير معروف (الرمز %@).";
 "Uptime" = "مدة التشغيل";
@@ -612,7 +616,6 @@
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "كبسولة صغيرة في منتصف شريط القوائم. اترك المؤشر عليها لفتح اللوحة.";
 "Allow it in System Settings → Login Items." = "اسمح به في إعدادات النظام ← عناصر تسجيل الدخول.";
 "Allow…" = "السماح…";
-"Always on" = "مفعّل دائمًا";
 "Around the notch" = "حول الشق";
 "Back" = "رجوع";
 "Continue" = "متابعة";
@@ -1016,7 +1019,6 @@
 "Where your extensions sit; each one's page in Settings says when it shows" = "مكان إضافاتك؛ وتحدد صفحة كل منها في الإعدادات متى تظهر";
 "While it shows something, and when open" = "طالما تعرض شيئًا، وعند الفتح";
 "Choose your extensions" = "اختر إضافاتك";
-"Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions." = "يأتي Sysbar بالنظام فقط. فعّل ما تريد؛ وأضفها أو أزلها لاحقًا في الإعدادات › الإضافات.";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "يتكوّن Sysbar الآن من إضافات. أُعيدت إعداداتك إلى الوضع السابق لتختارها من جديد؛ والمخابئ والحافظة والمكالمات والأجهزة كلها ما زالت هنا.";
 "Open with %1$@ instead of %2$@" = "افتح بـ %1$@ بدلًا من %2$@";
 "Command Bar shortcut" = "اختصار شريط الأوامر";

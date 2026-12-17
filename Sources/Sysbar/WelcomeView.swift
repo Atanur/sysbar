@@ -167,22 +167,24 @@ struct WelcomeView: View {
     /// Whether this welcome follows the move to extensions, which set the settings back.
     static var isAfterMove: Bool { UserDefaults.standard.bool(forKey: "welcomeAfterExtensionsMove") }
 
-    /// Every official extension, each with what it may access and a switch; only System comes on.
+    /// Every official extension, each with what it may access and a switch; only Monitoring comes on.
     private var features: some View {
         stepPage(
             title: L("Choose your extensions"),
-            subtitle: L("Sysbar comes with System only. Turn on what you want; add or remove them later in Settings › Extensions.")
+            subtitle: L("Sysbar comes with Monitoring only. Turn on what you want; add or remove them later in Settings › Extensions.")
         ) {
             WelcomeList(height: Self.listHeight, reachedEnd: listEnd(.features)) {
-                    WelcomeRow(symbol: "gauge.with.dots.needle.33percent", title: L("System"), detail: FeatureID.system.summary) {
-                        Text(L("Always on")).font(.callout).foregroundStyle(.secondary)
-                    }
-                    ForEach(FeatureID.allCases.filter { !$0.isAlwaysOn && $0.isOfferedHere }, id: \.self) { feature in
-                        WelcomeDivider()
-                        featureRow(feature)
-                    }
+                ForEach(Array(offeredFeatures.enumerated()), id: \.element) { index, feature in
+                    if index > 0 { WelcomeDivider() }
+                    featureRow(feature)
+                }
             }
         }
+    }
+
+    /// The extensions the welcome offers: every one but the always-on Devices, Monitoring first.
+    private var offeredFeatures: [FeatureID] {
+        FeatureID.allCases.filter { !$0.isAlwaysOn && $0.isOfferedHere }
     }
 
     private func featureRow(_ feature: FeatureID) -> some View {
