@@ -3,6 +3,11 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.18.1 — 2026-12-17
+
+- **Agent usage** no longer misses the end of what a tool reports. Sysbar could stop reading a tool's answer a moment before it was complete, so a limit near the end could go missing.
+- **Text from screen** reads the text on a thread of its own, so the rest of Sysbar keeps running smoothly while it works.
+
 ## 0.18.0 — 2026-12-17
 
 - **A new Settings window.** The sidebar has five rows that stay the same however many extensions and machines you add: General, the place Sysbar lives (named Menu bar, Notch or Top of screen after where it is), Extensions, Devices and About.
