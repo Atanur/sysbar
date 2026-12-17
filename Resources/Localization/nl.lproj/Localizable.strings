@@ -530,8 +530,6 @@
 "the stashes" = "de bergplaatsen";
 "Arrange %@" = "%@ rangschikken";
 "Clipboard history is off" = "Klembordgeschiedenis staat uit";
-"Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "Sleep een rij naar een andere plek of naar de andere kant, of gebruik het menu ervan. Een onderdeel dat alleen bij openen verschijnt, staat niet op het gesloten eiland; het verschijnt op zijn plek als het eiland opent.";
-"Drag an item here, or use an item's menu." = "Sleep hier een onderdeel naartoe of gebruik het menu van het onderdeel.";
 "Left of the notch" = "Links van de notch";
 "Move to the left of the notch" = "Verplaats naar links van de notch";
 "Move to the right of the notch" = "Verplaats naar rechts van de notch";
@@ -542,7 +540,6 @@
 "Visibility of %@" = "Zichtbaarheid van %@";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "De menubalk meldt ongewone hitte en het paneel van de ventilatorknop opent erop. Vroeg waarschuwt eerder en Laat later; als macOS de Mac vertraagt, telt dat bij elke instelling behalve Uit.";
 "Show the island" = "Het eiland tonen";
-"Only when the pointer is on it" = "Alleen als de aanwijzer erop staat";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "Wakker houden stopt altijd als de batterij bijna leeg is op batterijvoeding, zodat een dichtgeklapte Mac in een tas niet leegloopt.";
 "%@ is done" = "%@ is klaar";
 "%@ rounds" = "%@ rondes";
@@ -1187,7 +1184,6 @@
 "Meetings need the microphone to record your side of a call." = "Voor vergaderingen is de microfoon nodig om jouw kant van een gesprek op te nemen.";
 "Monitoring" = "Bewaking";
 "More" = "Meer";
-"Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere." = "De meeste tabbladen staan altijd op het geopende eiland, omdat ze de weg naar hun pagina zijn. De andere kunnen eraf blijven en werken nog steeds via hun sneltoets of hun pagina. Een functie die uit staat, verschijnt nergens.";
 "Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too." = "Namen en termen die het model verwacht, zodat het ze vaker schrijft zoals jij. Vergaderingen gebruiken ze ook.";
 "No applications" = "Geen apps";
 "No extension matches “%@”" = "Geen extensie komt overeen met “%@”";
@@ -1241,3 +1237,5 @@
 "When a timer ends, the menu bar's panel opens on the Timers tab." = "Als een timer afloopt, opent het menubalkpaneel op het tabblad Timers.";
 "When a timer ends, the island opens on the Timers tab." = "Als een timer afloopt, opent het eiland op het tabblad Timers.";
 "The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "Het eiland meldt ongewone hitte en het paneel van de ventilatorknop opent erop. Vroeg waarschuwt eerder en Laat later; als macOS de Mac vertraagt, telt dat bij elke instelling behalve Uit.";
+"On hover" = "Bij aanwijzen";
+"Drag a row to reorder it or move it to the other side." = "Sleep een rij om de volgorde te wijzigen of naar de andere kant te verplaatsen.";

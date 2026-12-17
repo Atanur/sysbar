@@ -530,8 +530,6 @@
 "the stashes" = "暂存箱";
 "Arrange %@" = "整理%@";
 "Clipboard history is off" = "剪贴板历史记录已关闭";
-"Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "将一行拖到其他位置或另一侧，或使用其菜单。“仅在打开时”的项目不会出现在合上的岛上，岛展开时才会出现在原位。";
-"Drag an item here, or use an item's menu." = "将项目拖到这里，或使用项目的菜单。";
 "Left of the notch" = "刘海左侧";
 "Move to the left of the notch" = "移到刘海左侧";
 "Move to the right of the notch" = "移到刘海右侧";
@@ -542,7 +540,6 @@
 "Visibility of %@" = "%@的可见性";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "菜单栏会标出异常发热，风扇按钮的面板也会定位到它。“较早”提醒更早，“较晚”提醒更晚；除“关闭”外，在任何设置下，macOS 为 Mac 降速都会计入。";
 "Show the island" = "显示灵动岛";
-"Only when the pointer is on it" = "仅当指针在其上时";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "使用电池供电时，电量低会始终结束保持唤醒，因此放在包里合上盖子的 Mac 不会把电耗尽。";
 "%@ is done" = "%@ 已结束";
 "%@ rounds" = "%@ 轮";
@@ -1187,7 +1184,6 @@
 "Meetings need the microphone to record your side of a call." = "会议需要麦克风来录制通话中你这一方的声音。";
 "Monitoring" = "监视";
 "More" = "更多";
-"Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere." = "大多数标签页始终显示在展开的灵动岛上，因为它们是进入对应页面的入口。其他的可以不显示，仍可通过快捷键或它们的页面使用。已关闭的功能不会显示在任何地方。";
 "Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too." = "告诉模型预期会出现的名称和术语，让它更可能按你的写法拼写。会议也会用到它们。";
 "No applications" = "没有应用";
 "No extension matches “%@”" = "没有与“%@”匹配的扩展";
@@ -1241,3 +1237,5 @@
 "When a timer ends, the menu bar's panel opens on the Timers tab." = "计时器结束时，菜单栏的面板会在“计时器”标签页打开。";
 "When a timer ends, the island opens on the Timers tab." = "计时器结束时，灵动岛会在“计时器”标签页打开。";
 "The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "灵动岛会标出异常发热，风扇按钮的面板也会定位到它。“较早”提醒更早，“较晚”提醒更晚；除“关闭”外，在任何设置下，macOS 为 Mac 降速都会计入。";
+"On hover" = "悬停时";
+"Drag a row to reorder it or move it to the other side." = "拖移某一行即可调整顺序，或移到另一侧。";

@@ -276,3 +276,9 @@ import Testing
         }
     }
 }
+
+@Test func anItemBroughtBackFromNeverShowsAsItsFirstVisibleChoice() {
+    #expect(NotchItem.switcher.shownVisibility == .always)
+    #expect(NotchItem.stash.shownVisibility == NotchItem.stash.defaultVisibility)
+    for item in NotchItem.allCases { #expect(item.shownVisibility != .hidden) }
+}

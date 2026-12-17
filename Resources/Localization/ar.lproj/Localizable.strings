@@ -530,8 +530,6 @@
 "the stashes" = "المخابئ";
 "Arrange %@" = "ترتيب %@";
 "Clipboard history is off" = "سجل الحافظة متوقف";
-"Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "اسحب صفًّا إلى مكان آخر أو إلى الجانب الآخر، أو استخدم قائمته. العنصر الذي يظهر عند الفتح فقط لا يظهر على الجزيرة المغلقة، ويظهر في مكانه عند فتحها.";
-"Drag an item here, or use an item's menu." = "اسحب عنصرًا إلى هنا أو استخدم قائمة العنصر.";
 "Left of the notch" = "يسار النتوء";
 "Move to the left of the notch" = "نقل إلى يسار النتوء";
 "Move to the right of the notch" = "نقل إلى يمين النتوء";
@@ -542,7 +540,6 @@
 "Visibility of %@" = "ظهور %@";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "يشير شريط القوائم إلى الحرارة غير المعتادة، وتُفتح عندها لوحة زر المراوح. «مبكرًا» ينبّه أبكر و«متأخرًا» أبعد؛ وإبطاء macOS للـ Mac يُحتسب في أي إعداد عدا «إيقاف».";
 "Show the island" = "إظهار الجزيرة";
-"Only when the pointer is on it" = "فقط عندما يكون المؤشر عليها";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "ينتهي الإبقاء مستيقظًا دائمًا عند انخفاض البطارية أثناء العمل على البطارية، فلا ينفد شحن جهاز مغلق داخل حقيبة.";
 "%@ is done" = "انتهى %@";
 "%@ rounds" = "%@ جولات";
@@ -1187,7 +1184,6 @@
 "Meetings need the microphone to record your side of a call." = "تحتاج الاجتماعات إلى الميكروفون لتسجيل جانبك من المكالمة.";
 "Monitoring" = "المراقبة";
 "More" = "المزيد";
-"Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere." = "معظم علامات التبويب موجودة دائمًا على الجزيرة المفتوحة لأنها الطريق إلى صفحاتها. ويمكن ترك الباقي خارجها وتبقى تعمل باختصارها أو من صفحتها. الميزة المتوقفة لا تظهر في أي مكان.";
 "Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too." = "أسماء ومصطلحات يتوقعها النموذج، فيزيد احتمال كتابتها كما تكتبها. تستخدمها الاجتماعات أيضًا.";
 "No applications" = "لا توجد تطبيقات";
 "No extension matches “%@”" = "لا توجد إضافة تطابق “%@”";
@@ -1241,3 +1237,5 @@
 "When a timer ends, the menu bar's panel opens on the Timers tab." = "عند انتهاء مؤقت، تُفتح لوحة شريط القائمة على علامة تبويب المؤقتات.";
 "When a timer ends, the island opens on the Timers tab." = "عند انتهاء مؤقت، تُفتح الجزيرة على علامة تبويب المؤقتات.";
 "The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "تشير الجزيرة إلى الحرارة غير المعتادة، وتُفتح عندها لوحة زر المراوح. «مبكرًا» ينبّه أبكر و«متأخرًا» أبعد؛ وإبطاء macOS للـ Mac يُحتسب في أي إعداد عدا «إيقاف».";
+"On hover" = "عند التمرير";
+"Drag a row to reorder it or move it to the other side." = "اسحب صفًا لإعادة ترتيبه أو نقله إلى الجانب الآخر.";

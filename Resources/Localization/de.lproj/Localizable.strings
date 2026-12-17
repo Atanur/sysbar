@@ -530,8 +530,6 @@
 "the stashes" = "die Verstecke";
 "Arrange %@" = "%@ anordnen";
 "Clipboard history is off" = "Verlauf der Zwischenablage ist aus";
-"Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens." = "Ziehen Sie eine Zeile an eine andere Stelle oder auf die andere Seite, oder nutzen Sie ihr Menü. Ein Element, das nur im geöffneten Zustand erscheint, fehlt auf der geschlossenen Insel; beim Öffnen erscheint es an seinem Platz.";
-"Drag an item here, or use an item's menu." = "Ziehen Sie ein Element hierher oder nutzen Sie sein Menü.";
 "Left of the notch" = "Links neben der Notch";
 "Move to the left of the notch" = "Links neben die Notch verschieben";
 "Move to the right of the notch" = "Rechts neben die Notch verschieben";
@@ -542,7 +540,6 @@
 "Visibility of %@" = "Sichtbarkeit von %@";
 "The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "Die Menüleiste meldet ungewöhnliche Hitze, und das Fenster der Lüfter-Taste öffnet sich dazu. „Früh“ warnt eher, „Spät“ später; wenn macOS den Mac bremst, zählt das bei jeder Einstellung außer „Aus“.";
 "Show the island" = "Insel anzeigen";
-"Only when the pointer is on it" = "Nur wenn der Zeiger darauf ist";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "Wachhalten endet bei Akkubetrieb immer, wenn der Akku schwach wird, damit ein zugeklappter Mac in einer Tasche nicht leerläuft.";
 "%@ is done" = "%@ ist fertig";
 "%@ rounds" = "%@ Runden";
@@ -1187,7 +1184,6 @@
 "Meetings need the microphone to record your side of a call." = "Meetings braucht das Mikrofon, um deine Seite eines Anrufs aufzunehmen.";
 "Monitoring" = "Überwachung";
 "More" = "Mehr";
-"Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere." = "Die meisten Tabs sind immer auf der offenen Insel, denn sie sind der Weg zu ihrer Seite. Die anderen können dort fehlen und funktionieren trotzdem über ihren Kurzbefehl oder ihre Seite. Eine ausgeschaltete Funktion erscheint nirgends.";
 "Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too." = "Namen und Begriffe, die dem Modell vorab genannt werden, damit es sie eher so schreibt wie du. Meetings nutzen sie ebenfalls.";
 "No applications" = "Keine Programme";
 "No extension matches “%@”" = "Keine Erweiterung passt zu „%@“";
@@ -1241,3 +1237,5 @@
 "When a timer ends, the menu bar's panel opens on the Timers tab." = "Wenn ein Timer endet, öffnet sich das Panel der Menüleiste im Tab „Timer“.";
 "When a timer ends, the island opens on the Timers tab." = "Wenn ein Timer endet, öffnet sich die Insel im Tab „Timer“.";
 "The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "Die Insel meldet ungewöhnliche Hitze, und das Fenster der Lüfter-Taste öffnet sich dazu. „Früh“ warnt eher, „Spät“ später; wenn macOS den Mac bremst, zählt das bei jeder Einstellung außer „Aus“.";
+"On hover" = "Beim Darüberfahren";
+"Drag a row to reorder it or move it to the other side." = "Ziehe eine Zeile, um sie umzusortieren oder auf die andere Seite zu legen.";

@@ -162,7 +162,7 @@ extension NotchIslandVisibility {
     var title: String {
         switch self {
         case .always: L("Always")
-        case .pointer: L("Only when the pointer is on it")
+        case .pointer: L("On hover")
         }
     }
 }

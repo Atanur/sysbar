@@ -46,6 +46,12 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
     /// How the item shows until the user chooses: tabs always; the fans and keep awake while they
     /// apply, and as buttons on the open island; a recording while it lasts; and the launchers not at
     /// all, as their shortcuts are the way to them.
+    /// What an item shows as when it is brought back from Never: its own default, or else its first
+    /// choice that is not Never.
+    public var shownVisibility: NotchVisibility {
+        defaultVisibility != .hidden ? defaultVisibility : (visibilities.first { $0 != .hidden } ?? .always)
+    }
+
     public var defaultVisibility: NotchVisibility {
         switch self {
         case .system, .stash, .clipboard, .timer: .always
