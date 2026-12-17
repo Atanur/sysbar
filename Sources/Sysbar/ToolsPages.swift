@@ -16,7 +16,9 @@ struct FansPage: View {
             ))
         } content: {
             SettingsGroup(
-                footer: L("The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.")
+                footer: preferences.sysbarPlacement == .menuBar
+                    ? L("The menu bar flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.")
+                    : L("The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.")
             ) {
                 SettingsRow(title: L("Warn about heat")) {
                     Picker(L("Warn about heat"), selection: $preferences.heatWarning) {

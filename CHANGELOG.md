@@ -3,6 +3,14 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.20.0 — 2026-12-17
+
+- **The Notch page shows both sides at once.** What sits left and right of the notch are two lists side by side. Drag a row to reorder it or across to the other side, or use its menu, which also sets when it shows. Moving an item to the other side works again.
+- **The readout look now lives with Monitoring.** Style, colored bars, the battery threshold and how many readouts show beside the notch are on Extensions › Monitoring, under the Menu bar or Notch group, instead of being repeated on the Notch page.
+- **Settings follow where Sysbar lives.** Monitoring, Timers, Temperature and fans, Agent usage and your own extensions now talk about the menu bar or the island, whichever you use, and leave out settings that only apply to the other.
+- **Less clutter, clearer icons.** The closed/open notch preview and the strip of menu bar bars are gone from the Notch and Menu bar pages, and the two pages have new sidebar icons.
+- **Settings › General checks for updates every time it opens**, so the answer under Check for updates is current.
+
 ## 0.19.0 — 2026-12-17
 
 - **System is now called Monitoring**, in the app and on the website, in every language. Its page, its tab and its row in Settings › Extensions say Monitoring from now on. What you chose stays chosen: the readouts, their order and the layout keep working as they were.

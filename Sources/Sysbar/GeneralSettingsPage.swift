@@ -54,6 +54,8 @@ struct GeneralSettingsPage: View {
                 Text(L("Menu bar, notch, panel, sampling and update settings go back to their defaults."))
             }
         }
+        // Every time the page opens, so the answer under Check for updates is current.
+        .task { if !AppIdentity.isBeta { await updater.check(userInitiated: true) } }
     }
 
     private func reset(keepingDevices: Bool) {

@@ -215,7 +215,6 @@
 "Clipboard History" = "Clipboard History";
 "Clipboard history is off" = "Clipboard history is off";
 "Close" = "Close";
-"Closed" = "Closed";
 "Cloud server" = "Cloud server";
 "Collapsed" = "Collapsed";
 "Color" = "Color";
@@ -537,7 +536,6 @@
 "Memory (RAM)" = "Memory (RAM)";
 "Menu bar" = "Menu bar";
 "Menu bar item" = "Menu bar item";
-"Menu bar preview" = "Menu bar preview";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Menu bar, notch, panel, sampling and update settings go back to their defaults.";
 "Messages" = "Messages";
 "Microphone" = "Microphone";
@@ -617,7 +615,6 @@
 "Not now" = "Not now";
 "Not reachable" = "Not reachable";
 "Notch" = "Notch";
-"Notch preview" = "Notch preview";
 "Nothing" = "Nothing";
 "Nothing copied yet" = "Nothing copied yet";
 "Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds.";
@@ -711,7 +708,6 @@
 "Press Return at each question to keep the defaults." = "Press Return at each question to keep the defaults.";
 "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged." = "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged.";
 "Press it, then draw a rectangle. Without one, use the Command Bar." = "Press it, then draw a rectangle. Without one, use the Command Bar.";
-"Preview" = "Preview";
 "Previous Display" = "Previous Display";
 "Privacy" = "Privacy";
 "Processes" = "Processes";
@@ -991,6 +987,7 @@
 "The helper did not answer." = "The helper did not answer.";
 "The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes." = "The helper runs only while Sysbar uses it and can only set fan speeds and keep the Mac awake with the lid closed. Both end when Sysbar quits or crashes.";
 "The host name could not be resolved. Check the name." = "The host name could not be resolved. Check the name.";
+"The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off." = "The island flags heat that is out of the ordinary, and the panel of the fan button opens on it. Early warns sooner and Late later; macOS slowing the Mac down counts at any setting except Off.";
 "The light rests dim and brightens while you type, then fades back." = "The light rests dim and brightens while you type, then fades back.";
 "The light slowly rises and falls." = "The light slowly rises and falls.";
 "The load has dropped and the temperature is falling." = "The load has dropped and the temperature is falling.";
@@ -1137,8 +1134,9 @@
 "What it asks for" = "What it asks for";
 "What it finds" = "What it finds";
 "What it uses" = "What it uses";
+"What the island shows, in this order." = "What the island shows, in this order.";
 "What the light says for Sysbar's other features, in any mode. A keyboard you turned off only flashes for a timer." = "What the light says for Sysbar's other features, in any mode. A keyboard you turned off only flashes for a timer.";
-"What the menu bar or the notch shows, in this order." = "What the menu bar or the notch shows, in this order.";
+"What the menu bar shows, in this order." = "What the menu bar shows, in this order.";
 "What the readouts show and how they look, in the menu bar, beside the notch and in the panel" = "What the readouts show and how they look, in the menu bar, beside the notch and in the panel";
 "What you copy in these apps is not kept in the clipboard history." = "What you copy in these apps is not kept in the clipboard history.";
 "What your extensions need from macOS, and a few options." = "What your extensions need from macOS, and a few options.";
@@ -1147,7 +1145,8 @@
 "What's new, help, privacy and data sources" = "What's new, help, privacy and data sources";
 "When a limit runs high, and when open" = "When a limit runs high, and when open";
 "When a stash is deleted" = "When a stash is deleted";
-"When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar." = "When a timer ends, the island or the menu bar's panel opens on the Timers tab. The menu bar item is used while Sysbar is in the menu bar.";
+"When a timer ends, the island opens on the Timers tab." = "When a timer ends, the island opens on the Timers tab.";
+"When a timer ends, the menu bar's panel opens on the Timers tab." = "When a timer ends, the menu bar's panel opens on the Timers tab.";
 "When it should sound upbeat: an exclamation mark at the end." = "When it should sound upbeat: an exclamation mark at the end.";
 "When it writes" = "When it writes";
 "When the pointer rests on it" = "When the pointer rests on it";

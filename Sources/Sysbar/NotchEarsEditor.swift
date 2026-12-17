@@ -84,9 +84,30 @@ extension NotchVisibility {
     }
 }
 
-/// One ear's items as rows: each with its icon, its name and whether it shows on the closed island.
-/// A row is dragged by its handle to a place in this ear or the other; the menu on every row does the
-/// same without dragging, and the accessibility actions mirror it.
+/// Both ears side by side, each a list a row can be dragged out of and into the other.
+struct NotchEarColumns: View {
+    @ObservedObject var preferences: Preferences
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 12) {
+                ForEach([NotchEar.left, .right], id: \.self) { ear in
+                    SettingsGroup(title: ear.title) { NotchEarRows(preferences: preferences, ear: ear) }
+                }
+            }
+            Text(L("Drag a row to put it in another place or on the other side, or use its menu. An item that shows only when open is not on the closed island; it appears in its place when the island opens."))
+                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 4)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(L("Most tabs are always on the open island, as they are the way to their page. The others can be left off it and still work from their shortcut or their page. A feature that is turned off shows nowhere."))
+                .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 4)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// One ear's items as rows: each with its name and when it shows on the closed island. A row is
+/// dragged by its handle to a place in this ear or the other; the menu on every row sets its
+/// visibility and does the same without dragging, and the accessibility actions mirror it.
 struct NotchEarRows: View {
     @ObservedObject var preferences: Preferences
     let ear: NotchEar
@@ -116,16 +137,16 @@ struct NotchEarRows: View {
 
     private func row(_ item: NotchItem, index: Int, count: Int) -> some View {
         let available = preferences.isAvailable(item)
-        return SettingsRow(title: item.title, subtitle: available ? item.visibilityNote : item.unavailableReason
+        let shown = preferences.notchEars.visibility(of: item)
+        return SettingsRow(title: item.title, subtitle: available ? shown.title(for: item) : item.unavailableReason
         ) {
-            Picker(L("Visibility of %@", item.title), selection: visibility(item)) {
-                ForEach(item.visibilities, id: \.self) { Text($0.title(for: item)).tag($0) }
-            }
-            .labelsHidden()
-            .pickerStyle(.menu)
-            .fixedSize()
-            .disabled(!available)
             Menu {
+                Picker(L("Visibility of %@", item.title), selection: visibility(item)) {
+                    ForEach(item.visibilities, id: \.self) { Text($0.title(for: item)).tag($0) }
+                }
+                .pickerStyle(.inline)
+                .disabled(!available)
+                Divider()
                 Button(L("Move up")) { update { $0.shifting(item, by: -1) } }.disabled(index == 0)
                 Button(L("Move down")) { update { $0.shifting(item, by: 1) } }.disabled(index == count - 1)
                 Button(ear.opposite.moveTitle) { update { $0.moving(item, to: ear.opposite) } }

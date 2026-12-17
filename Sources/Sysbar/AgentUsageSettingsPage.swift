@@ -55,10 +55,11 @@ struct AgentUsageSettingsPage: View {
             }
 
             SettingsGroup(
-                title: L("On the island"),
-                footer: L("Which tools get an icon is chosen here. Where the icons sit is set on the Notch page.")
+                title: isMenuBar ? nil : L("On the island"),
+                footer: isMenuBar ? nil : L("Which tools get an icon is chosen here. Where the icons sit is set on the Notch page.")
             ) {
-                if !iconAgents.isEmpty {
+                // The icons are drawn on the island only; in the menu bar there is nothing to choose.
+                if !iconAgents.isEmpty, !isMenuBar {
                     SettingsRow(title: L("Icons for")) {
                         Menu {
                             ForEach(iconAgents, id: \.self) { agent in
@@ -85,6 +86,8 @@ struct AgentUsageSettingsPage: View {
         }
         .onAppear { found = AgentUsageController.detect() }
     }
+
+    private var isMenuBar: Bool { preferences.sysbarPlacement == .menuBar }
 
     private var toolsSummary: String {
         L("%d of %d", found.filter { preferences.agentUsage.shows($0) }.count, found.count)
