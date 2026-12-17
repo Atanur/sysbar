@@ -271,6 +271,29 @@ public enum RemoteCard: String, CaseIterable, Sendable {
         }
     }
 
+    /// What a card can show for the latest sample. Rates and Linux CPU need two samples, so a missing
+    /// figure is "loading" until the second one arrives, and "no data" if it is still missing then.
+    public enum Readiness: Equatable, Sendable { case ready, loading, noData }
+
+    public func readiness(of latest: RemoteSnapshot, sampleCount: Int) -> Readiness {
+        let hasValue = switch self {
+        case .cpu: latest.cpuUsage != nil
+        case .memory: latest.memory != nil
+        case .load: latest.load != nil
+        case .network: latest.network != nil
+        case .disk: latest.disk != nil
+        case .gpu: latest.gpuUsage != nil
+        case .power: latest.headlinePower != nil || latest.battery != nil
+        }
+        if hasValue { return .ready }
+        let reported = switch self {
+        case .disk: latest.reportsDisk
+        case .gpu, .power: hasValue
+        default: true
+        }
+        return reported && sampleCount < 2 ? .loading : .noData
+    }
+
     /// The chosen cards that can actually be shown, in the chosen order.
     public static func visible(chosen: [RemoteCard], available: [RemoteCard]) -> [RemoteCard] {
         chosen.filter(available.contains)

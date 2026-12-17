@@ -443,3 +443,19 @@ proc=1.0 3000 ps
     let decoded = try JSONDecoder().decode(RemoteDevice.self, from: JSONEncoder().encode(device))
     #expect(decoded.cardLayout == .twoColumns)
 }
+
+@Test func aCardWaitsForItsSecondSampleThenSaysNoData() {
+    var tracker = RemoteTracker()
+    let first = tracker.ingestOnce(RemoteMetricsParser.parse("os=Linux\ncores=2\nnet=10 10\ndisk=1 1\n")!)
+    #expect(RemoteCard.network.readiness(of: first, sampleCount: 1) == .loading)
+    #expect(RemoteCard.network.readiness(of: first, sampleCount: 2) == .noData)
+    #expect(RemoteCard.disk.readiness(of: first, sampleCount: 1) == .loading)
+    #expect(RemoteCard.gpu.readiness(of: first, sampleCount: 1) == .noData)
+    #expect(RemoteCard.power.readiness(of: first, sampleCount: 1) == .noData)
+}
+
+private extension RemoteTracker {
+    mutating func ingestOnce(_ raw: RemoteRawSample) -> RemoteSnapshot {
+        ingest(raw, atNanos: 1_000_000_000, date: Date())
+    }
+}

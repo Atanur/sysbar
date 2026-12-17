@@ -21,7 +21,6 @@ struct RemoteView: View {
             statusRow(latest: samples.last)
             if let latest = samples.last {
                 // Every chosen card is drawn; one this machine cannot report says so instead of vanishing.
-                let available = RemoteCard.available(in: samples)
                 let visible = cards
 
                 if !visible.isEmpty {
@@ -33,10 +32,10 @@ struct RemoteView: View {
                         spacing: 8
                     ) {
                         ForEach(visible, id: \.self) { chosen in
-                            if available.contains(chosen) {
-                                card(for: chosen, samples, latest)
-                            } else {
-                                NoDataCard(title: chosen.panelTitle, symbol: chosen.panelSymbol)
+                            switch chosen.readiness(of: latest, sampleCount: samples.count) {
+                            case .ready: card(for: chosen, samples, latest)
+                            case .loading: SkeletonCard(title: chosen.panelTitle, symbol: chosen.panelSymbol)
+                            case .noData: NoDataCard(title: chosen.panelTitle, symbol: chosen.panelSymbol)
                             }
                         }
                     }
