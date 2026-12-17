@@ -130,10 +130,10 @@ struct TextRecognitionImageTests {
 
     @Test func readsTurkishLinesInOrder() async throws {
         let text = try await TextRecognition.read(image(["Merhaba", "Şükrü ığdır"]), languages: ["tr-TR"])
-        #expect(text.contains("Merhaba"))
-        let lines = text.split(separator: "\n")
-        #expect(lines.count == 2)
-        #expect(lines.last?.contains("ığdır") == true || lines.last?.contains("Şükrü") == true)
+        // Vision may put both on one line or on two, depending on the Mac; the order must hold.
+        let merhaba = try #require(text.range(of: "Merhaba"))
+        let second = try #require(text.range(of: "ığdır") ?? text.range(of: "Şükrü"))
+        #expect(merhaba.lowerBound < second.lowerBound)
     }
 
     @Test func detectsLanguageWhenNoneIsChosen() async throws {

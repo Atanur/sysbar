@@ -35,6 +35,9 @@ public enum CommandRunner {
         }
     }
 
+    /// How long the output may keep coming after the command itself has ended.
+    private static let drainSeconds: TimeInterval = 2
+
     static func runBlocking(
         _ executable: URL, _ arguments: [String], directory: URL? = nil, environment: [String: String] = [:], timeout: TimeInterval
     ) -> Result? {
@@ -50,25 +53,27 @@ public enum CommandRunner {
         process.standardOutput = pipe
         process.standardError = pipe
         let collected = Collected()
-        pipe.fileHandleForReading.readabilityHandler = { handle in
-            let chunk = handle.availableData
-            if chunk.isEmpty { handle.readabilityHandler = nil } else { collected.append(chunk) }
-        }
+        // One reader drains the pipe to its end while the command runs, so a command with more output
+        // than a pipe holds still finishes, and nothing written just before it exits is lost.
+        let readerDone = DispatchSemaphore(value: 0)
+        let reader = pipe.fileHandleForReading
         let finished = DispatchSemaphore(value: 0)
         process.terminationHandler = { _ in finished.signal() }
         do { try process.run() } catch {
-            pipe.fileHandleForReading.readabilityHandler = nil
             return nil
         }
+        DispatchQueue.global(qos: .utility).async {
+            collected.append(reader.readDataToEndOfFile())
+            readerDone.signal()
+        }
         guard finished.wait(timeout: .now() + timeout) == .success else {
-            pipe.fileHandleForReading.readabilityHandler = nil
             process.terminate()
             // One that ignores the polite request is ended.
             if finished.wait(timeout: .now() + 2) != .success { kill(process.processIdentifier, SIGKILL) }
             return nil
         }
-        pipe.fileHandleForReading.readabilityHandler = nil
-        if let rest = try? pipe.fileHandleForReading.readToEnd() { collected.append(rest) }
+        // A child the command left running may still hold the pipe open; do not wait on it for long.
+        _ = readerDone.wait(timeout: .now() + Self.drainSeconds)
         return (process.terminationStatus, collected.text)
     }
 
