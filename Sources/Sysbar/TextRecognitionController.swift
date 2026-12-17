@@ -102,10 +102,13 @@ final class TextRecognitionController {
 
         let chosen = preferences.ocrLanguages
         recognition = Task { [weak self, weak model] in
-            let result = await Task.detached(priority: .userInitiated) { () -> Result<String, Error> in
-                let languages = TextRecognition.languages(chosen: chosen, supported: TextRecognition.supportedLanguages())
-                return Result { try TextRecognition.recognize(in: image, languages: languages) }
-            }.value
+            let languages = TextRecognition.languages(chosen: chosen, supported: TextRecognition.supportedLanguages())
+            let result: Result<String, Error>
+            do {
+                result = .success(try await TextRecognition.read(image, languages: languages))
+            } catch {
+                result = .failure(error)
+            }
             guard !Task.isCancelled else { return }
             model?.finish(result)
             self?.finished(model?.state ?? .failed, text: model?.text ?? "")

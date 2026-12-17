@@ -54,6 +54,19 @@ public enum TextRecognition {
         return CGImageSourceCreateImageAtIndex(source, 0, [kCGImageSourceShouldCacheImmediately: true] as CFDictionary)
     }
 
+    /// Where Vision runs. Its `perform` blocks while Vision itself waits on Swift's shared threads, so
+    /// it must not run on one of them: with every shared thread blocked the same way, nothing goes on.
+    private static let queue = DispatchQueue(label: "com.atanur.sysbar.text-recognition", qos: .userInitiated)
+
+    /// Reads the text in `image` off Swift's shared threads, as `recognize(in:languages:)` does.
+    public static func read(_ image: CGImage, languages: [String]) async throws -> String {
+        try await withCheckedThrowingContinuation { continuation in
+            queue.async {
+                continuation.resume(with: Result { try recognize(in: image, languages: languages) })
+            }
+        }
+    }
+
     /// Reads the text in `image`, top to bottom, one line per row. `languages` empty lets Vision
     /// detect the language. Throws if Vision fails; returns an empty string when it sees no text.
     public static func recognize(in image: CGImage, languages: [String]) throws -> String {
