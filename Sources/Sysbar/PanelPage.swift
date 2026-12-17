@@ -1,16 +1,20 @@
 import SysbarCore
 import SwiftUI
 
-/// The panel's layout: how its cards are arranged, and the table of the busiest apps under them.
-/// Which cards appear is chosen per device, on its page.
+/// This Mac's panel: which cards it shows and in what order, how they are arranged, and the table of
+/// the busiest apps under them. Other machines choose their cards on their own page under Devices.
 struct PanelGroups: View {
     @ObservedObject var preferences: Preferences
 
     var body: some View {
-        SettingsGroup(
-            title: L("In the panel"),
-            footer: L("Each device's page, under Devices, sets which cards its tab shows and in what order.")
-        ) {
+        SettingsGroup(title: L("In the panel")) {
+            SubpageRow(
+                title: L("Cards"), value: "\(preferences.cardArrangement.selected.count)",
+                description: L("Drag a row to change the order. Clicking a card opens Activity Monitor, or Battery settings for power.")
+            ) {
+                PanelCardRows(preferences: preferences)
+            }
+            RowDivider()
             SettingsRow(title: L("Card layout"), subtitle: layoutDetail) {
                 Picker(L("Card layout"), selection: $preferences.cardLayout) {
                     ForEach(CardLayoutMode.allCases, id: \.self) { Text($0.title).tag($0) }
@@ -49,6 +53,26 @@ struct PanelGroups: View {
         case .automatic: L("Two columns for an even number of cards, one for an odd number")
         case .oneColumn: L("Cards stack in a single list")
         case .twoColumns: L("Always side by side")
+        }
+    }
+}
+
+/// The cards of the panel, each with a switch, in the order they show. A page of its own, so it
+/// follows the preferences as the rows are switched and dragged.
+struct PanelCardRows: View {
+    @ObservedObject var preferences: Preferences
+
+    var body: some View {
+        SettingsGroup {
+            ArrangedRows(
+                order: preferences.cardArrangement.order,
+                move: preferences.moveCard(_:to:), step: preferences.moveCard(_:by:)
+            ) { metric in
+                RowToggle(isOn: Binding(
+                    get: { preferences.isCardVisible(metric) },
+                    set: { _ in preferences.toggleCard(metric) }
+                ))
+            }
         }
     }
 }

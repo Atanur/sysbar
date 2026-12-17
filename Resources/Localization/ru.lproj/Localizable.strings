@@ -348,7 +348,6 @@
 "Connected" = "Подключено";
 "Connection" = "Подключение";
 "Device" = "Устройство";
-"Each device's page, under Devices, sets which cards its tab shows and in what order." = "Какие карточки и в каком порядке показывает вкладка, задаётся на странице каждого устройства в разделе «Устройства».";
 "Find devices" = "Найти устройства";
 "Find on this network…" = "Найти в этой сети…";
 "Graphs show %@" = "Графики показывают %@";

@@ -348,7 +348,6 @@
 "Connected" = "연결됨";
 "Connection" = "연결";
 "Device" = "디바이스";
-"Each device's page, under Devices, sets which cards its tab shows and in what order." = "탭에 표시할 카드와 순서는 디바이스 아래의 각 디바이스 페이지에서 정합니다.";
 "Find devices" = "디바이스 찾기";
 "Find on this network…" = "이 네트워크에서 찾기…";
 "Graphs show %@" = "그래프 표시 범위 %@";

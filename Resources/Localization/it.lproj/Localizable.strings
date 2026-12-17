@@ -348,7 +348,6 @@
 "Connected" = "Connesso";
 "Connection" = "Connessione";
 "Device" = "Dispositivo";
-"Each device's page, under Devices, sets which cards its tab shows and in what order." = "La pagina di ogni dispositivo, in Dispositivi, stabilisce quali schede mostra la sua scheda e in che ordine.";
 "Find devices" = "Trova dispositivi";
 "Find on this network…" = "Trova in questa rete…";
 "Graphs show %@" = "I grafici coprono %@";
