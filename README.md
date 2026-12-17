@@ -83,6 +83,8 @@ Sysbar is not on the App Store: it reads power data through a system interface t
 
 ## Contributing
 
+Run `./scripts/check-pr.sh` locally before pushing. It is the only pull request check.
+
 Bug reports, translations, extensions and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers building, testing, translating and releasing. Please report security problems privately as described in the [security policy](.github/SECURITY.md), and accessibility barriers as described in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ## License
