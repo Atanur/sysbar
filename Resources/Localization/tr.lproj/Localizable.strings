@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "%@ kopyası";
 "%@ on" = "%@ açık";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "%@ kestirme eylemi dışarıda bırakıldı: bir dosya bu Mac'te kestirme çalıştıramaz.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "%@ kestirme veya betik eylemi dışarıda bırakıldı: bir dosya bu Mac'te hiçbir şey çalıştıramaz.";
 "%@ triggers or actions were left out because this version does not know them." = "%@ tetikleyici veya eylem, bu sürüm tanımadığı için dışarıda bırakıldı.";
 "Adds a copy below, off, to edit" = "Altına kapalı bir kopya ekler, düzenlemek için";
 "Always, when no profile above matches" = "Her zaman, üstteki hiçbir profil uymuyorsa";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Bu bir Sysbar profil dosyası değil.";
 "Use current settings" = "Şimdiki ayarları kullan";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Sysbar'ın nerede durduğu, adasının ne zaman göründüğü ve uygulamaların listelenip listelenmediği";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth kapalı";
+"Bluetooth on" = "Bluetooth açık";
+"Commands to run, one per line" = "Çalıştırılacak komutlar, her satıra bir tane";
+"Run %@ scripts" = "%@ betik çalıştır";
+"Run 1 script" = "1 betik çalıştır";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Profil açıldığında komutları veya betik dosyalarını, her satıra bir tane, çalıştır (geri alınmaz)";
+"Run scripts" = "Betik çalıştır";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Profil açıldığında her satırı zsh ile, senin adına, sırayla çalıştırır. Geri alınmaz.";
+"Sound input" = "Ses girişi";
+"Sound input: %@" = "Ses girişi: %@";
+"Sound output" = "Ses çıkışı";
+"Sound output: %@" = "Ses çıkışı: %@";
+"Wi-Fi and Bluetooth" = "Wi-Fi ve Bluetooth";
+"Wi-Fi off" = "Wi-Fi kapalı";
+"Wi-Fi on" = "Wi-Fi açık";
+
+"Choose a shortcut" = "Kestirme seç";

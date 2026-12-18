@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "Копия «%@»";
 "%@ on" = "Включено: %@";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "Действия с командами пропущены (%@): файл не может запускать команды на этом Mac.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "Действия с командами или скриптами пропущены (%@): файл не может ничего запускать на этом Mac.";
 "%@ triggers or actions were left out because this version does not know them." = "Пропущено триггеров или действий: %@ — эта версия их не знает.";
 "Adds a copy below, off, to edit" = "Добавляет ниже выключенную копию для редактирования";
 "Always, when no profile above matches" = "Всегда, если ни один профиль выше не подходит";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Это не файл профилей Sysbar.";
 "Use current settings" = "Использовать текущие настройки";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Где находится Sysbar, когда виден остров и показывается ли список приложений";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth выкл.";
+"Bluetooth on" = "Bluetooth вкл.";
+"Commands to run, one per line" = "Команды для запуска, по одной в строке";
+"Run %@ scripts" = "Запустить скриптов: %@";
+"Run 1 script" = "Запустить 1 скрипт";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Запускает команды или файлы скриптов, по одному в строке, при включении профиля (не отменяется)";
+"Run scripts" = "Запуск скриптов";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Выполняет каждую строку в zsh от вашего имени по порядку при включении профиля. Не отменяется.";
+"Sound input" = "Вход звука";
+"Sound input: %@" = "Вход звука: %@";
+"Sound output" = "Выход звука";
+"Sound output: %@" = "Выход звука: %@";
+"Wi-Fi and Bluetooth" = "Wi-Fi и Bluetooth";
+"Wi-Fi off" = "Wi-Fi выкл.";
+"Wi-Fi on" = "Wi-Fi вкл.";
+
+"Choose a shortcut" = "Выбрать команду";

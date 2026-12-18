@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "%@のコピー";
 "%@ on" = "%@個オン";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "ショートカットの操作%@件を除外しました。ファイルはこの Mac でショートカットを実行できません。";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "ショートカットまたはスクリプトの操作%@件を除外しました。ファイルはこの Mac で何も実行できません。";
 "%@ triggers or actions were left out because this version does not know them." = "%@件のトリガーまたは操作は、このバージョンが対応していないため除外しました。";
 "Adds a copy below, off, to edit" = "下に編集用のオフのコピーを追加します";
 "Always, when no profile above matches" = "常に（上のプロファイルが一致しないとき）";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Sysbar のプロファイルファイルではありません。";
 "Use current settings" = "現在の設定を使う";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Sysbar の置き場所、アイランドを表示するタイミング、アプリを一覧に出すかどうか";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetoothをオフ";
+"Bluetooth on" = "Bluetoothをオン";
+"Commands to run, one per line" = "実行するコマンド（1行に1つ）";
+"Run %@ scripts" = "スクリプトを%@件実行";
+"Run 1 script" = "スクリプトを1件実行";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "プロファイルがオンになるとき、コマンドまたはスクリプトファイルを1行ずつ実行します（元に戻りません）";
+"Run scripts" = "スクリプトを実行";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "プロファイルがオンになるとき、各行をあなたの権限で zsh により順に実行します。元に戻りません。";
+"Sound input" = "サウンド入力";
+"Sound input: %@" = "サウンド入力: %@";
+"Sound output" = "サウンド出力";
+"Sound output: %@" = "サウンド出力: %@";
+"Wi-Fi and Bluetooth" = "Wi-FiとBluetooth";
+"Wi-Fi off" = "Wi-Fiをオフ";
+"Wi-Fi on" = "Wi-Fiをオン";
+
+"Choose a shortcut" = "ショートカットを選択";

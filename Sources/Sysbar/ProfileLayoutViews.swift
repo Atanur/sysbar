@@ -149,7 +149,7 @@ enum ProfileFiles {
             if imported.skippedShortcuts > 0 || imported.skippedItems > 0 {
                 var lines: [String] = []
                 if imported.skippedShortcuts > 0 {
-                    lines.append(L("%@ shortcut actions were left out: a file cannot run shortcuts on this Mac.", "\(imported.skippedShortcuts)"))
+                    lines.append(L("%@ shortcut or script actions were left out: a file cannot run anything on this Mac.", "\(imported.skippedShortcuts)"))
                 }
                 if imported.skippedItems > 0 {
                     lines.append(L("%@ triggers or actions were left out because this version does not know them.", "\(imported.skippedItems)"))

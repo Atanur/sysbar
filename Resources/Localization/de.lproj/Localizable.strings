@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "%@ Kopie";
 "%@ on" = "%@ ein";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "%@ Kurzbefehl-Aktionen wurden weggelassen: Eine Datei darf auf diesem Mac keine Kurzbefehle ausführen.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "%@ Kurzbefehl- oder Skript-Aktionen wurden weggelassen: Eine Datei darf auf diesem Mac nichts ausführen.";
 "%@ triggers or actions were left out because this version does not know them." = "%@ Auslöser oder Aktionen wurden weggelassen, weil diese Version sie nicht kennt.";
 "Adds a copy below, off, to edit" = "Fügt darunter eine ausgeschaltete Kopie zum Bearbeiten ein";
 "Always, when no profile above matches" = "Immer, wenn kein Profil darüber passt";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Das ist keine Sysbar-Profildatei.";
 "Use current settings" = "Aktuelle Einstellungen verwenden";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Wo Sysbar sitzt, wann die Insel erscheint und ob Apps aufgelistet werden";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth aus";
+"Bluetooth on" = "Bluetooth ein";
+"Commands to run, one per line" = "Auszuführende Befehle, einer pro Zeile";
+"Run %@ scripts" = "%@ Skripte ausführen";
+"Run 1 script" = "1 Skript ausführen";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Befehle oder Skriptdateien, eine pro Zeile, ausführen, wenn das Profil einschaltet (wird nicht rückgängig gemacht)";
+"Run scripts" = "Skripte ausführen";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Führt jede Zeile mit zsh als du in Reihenfolge aus, wenn das Profil einschaltet. Wird nicht rückgängig gemacht.";
+"Sound input" = "Audioeingang";
+"Sound input: %@" = "Audioeingang: %@";
+"Sound output" = "Audioausgang";
+"Sound output: %@" = "Audioausgang: %@";
+"Wi-Fi and Bluetooth" = "WLAN und Bluetooth";
+"Wi-Fi off" = "WLAN aus";
+"Wi-Fi on" = "WLAN ein";
+
+"Choose a shortcut" = "Kurzbefehl wählen";

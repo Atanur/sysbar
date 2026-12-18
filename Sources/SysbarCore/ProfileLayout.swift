@@ -82,7 +82,7 @@ public enum ProfileExchange {
         public var profiles: [Profile]
         /// Triggers and actions left out because this version does not know them.
         public var skippedItems: Int
-        /// Shortcuts left out: a file must not be able to run shortcuts on this Mac.
+        /// Shortcuts and scripts left out: a file must not be able to run anything on this Mac.
         public var skippedShortcuts: Int
     }
 
@@ -134,11 +134,13 @@ public enum ProfileExchange {
             let decoded = (entry.actions ?? []).compactMap(\.value)
             skippedItems += (entry.actions ?? []).count - decoded.count
             let actions = decoded.filter { action in
-                if case .runShortcut = action {
+                switch action {
+                case .runShortcut, .runScripts:
                     skippedShortcuts += 1
                     return false
+                default:
+                    return true
                 }
-                return true
             }.map(\.clamped)
             return Profile(
                 name: entry.name ?? "", isEnabled: false, triggers: triggers, actions: actions

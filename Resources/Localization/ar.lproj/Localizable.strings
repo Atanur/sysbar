@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "نسخة من %@";
 "%@ on" = "%@ قيد التشغيل";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "تم تخطي %@ من إجراءات الاختصارات: لا يمكن لملف تشغيل اختصارات على هذا الـ Mac.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "تم تخطي %@ من إجراءات الاختصارات أو النصوص البرمجية: لا يمكن لملف تشغيل أي شيء على هذا الـ Mac.";
 "%@ triggers or actions were left out because this version does not know them." = "تم تخطي %@ من المشغّلات أو الإجراءات لأن هذا الإصدار لا يعرفها.";
 "Adds a copy below, off, to edit" = "يضيف نسخة معطّلة أسفله للتعديل";
 "Always, when no profile above matches" = "دائمًا، عندما لا يطابق أي ملف تعريف أعلاه";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "هذا ليس ملف ملفات تعريف Sysbar.";
 "Use current settings" = "استخدام الإعدادات الحالية";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "مكان Sysbar ومتى تظهر جزيرته وهل تُعرض قائمة التطبيقات";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "إيقاف Bluetooth";
+"Bluetooth on" = "تشغيل Bluetooth";
+"Commands to run, one per line" = "الأوامر المطلوب تشغيلها، واحد في كل سطر";
+"Run %@ scripts" = "تشغيل %@ من النصوص البرمجية";
+"Run 1 script" = "تشغيل نص برمجي واحد";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "يشغّل أوامر أو ملفات نصوص برمجية، واحدًا في كل سطر، عند تشغيل ملف التعريف (لا يتم التراجع عنه)";
+"Run scripts" = "تشغيل نصوص برمجية";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "يشغّل كل سطر عبر zsh بصفتك وبالترتيب عند تشغيل ملف التعريف. لا يتم التراجع عنه.";
+"Sound input" = "مدخل الصوت";
+"Sound input: %@" = "مدخل الصوت: %@";
+"Sound output" = "مخرج الصوت";
+"Sound output: %@" = "مخرج الصوت: %@";
+"Wi-Fi and Bluetooth" = "Wi-Fi وBluetooth";
+"Wi-Fi off" = "إيقاف Wi-Fi";
+"Wi-Fi on" = "تشغيل Wi-Fi";
+
+"Choose a shortcut" = "اختيار اختصار";

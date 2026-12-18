@@ -22,7 +22,7 @@ struct ProfileActionOption: Identifiable, Equatable {
 
 /// How the Add action picker groups what it offers.
 enum ProfileActionGroup: String, CaseIterable, Identifiable {
-    case layout, keepAwake, keyboardLight, fans, timers, mac, advanced
+    case layout, keepAwake, keyboardLight, fans, timers, connections, soundOutput, soundInput, mac, advanced
 
     var id: String { rawValue }
 
@@ -34,6 +34,9 @@ enum ProfileActionGroup: String, CaseIterable, Identifiable {
         case .keyboardLight: L("Keyboard light")
         case .fans: L("Fans")
         case .timers: L("Timers")
+        case .connections: L("Wi-Fi and Bluetooth")
+        case .soundOutput: L("Sound output")
+        case .soundInput: L("Sound input")
         case .mac: L("On this Mac")
         case .advanced: L("Advanced")
         }
@@ -78,6 +81,11 @@ final class SystemProfileProvider: ProfileActionProvider {
                 symbol: "speaker.wave.2", group: .mac
             ),
             ProfileActionOption(
+                id: "runScripts", action: .runScripts([""]), title: L("Run scripts"),
+                subtitle: L("Run commands or script files, one per line, when the profile turns on (not undone)"),
+                symbol: "terminal", group: .advanced, order: 1
+            ),
+            ProfileActionOption(
                 id: "runShortcut", action: .runShortcut(""), title: L("Run a shortcut"),
                 subtitle: L("Run a shortcut from the Shortcuts app when the profile turns on (not undone)"),
                 symbol: "arrow.up.forward.app", group: .advanced
@@ -87,7 +95,7 @@ final class SystemProfileProvider: ProfileActionProvider {
 
     func handles(_ action: ProfileAction) -> Bool {
         switch action {
-        case .volume, .runShortcut: true
+        case .volume, .runShortcut, .runScripts: true
         default: false
         }
     }
@@ -110,8 +118,36 @@ final class SystemProfileProvider: ProfileActionProvider {
             _ = SystemVolume.set(Float(min(max(percent, 0), 100)) / 100)
         case .runShortcut(let name):
             runShortcut(name)
+        case .runScripts(let lines):
+            runScripts(lines)
         default:
             break
+        }
+    }
+
+    /// Runs each non-empty line with the shell, one after the other, off the main thread. Like
+    /// shortcuts, scripts cannot be undone, so they only run when a profile turns on.
+    private func runScripts(_ lines: [String]) {
+        let commands = lines.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        guard !commands.isEmpty else { return }
+        Task.detached {
+            for command in commands {
+                let process = Process()
+                process.executableURL = URL(fileURLWithPath: "/bin/zsh")
+                process.arguments = ["-c", command]
+                process.standardOutput = FileHandle.nullDevice
+                let errors = Pipe()
+                process.standardError = errors
+                do {
+                    try process.run()
+                    process.waitUntilExit()
+                    guard process.terminationStatus != 0 else { continue }
+                    let message = String(data: errors.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+                    Self.log.error("The script \(command, privacy: .public) exited with \(process.terminationStatus): \(message, privacy: .public)")
+                } catch {
+                    Self.log.error("Could not run the script \(command, privacy: .public): \(error.localizedDescription, privacy: .public)")
+                }
+            }
         }
     }
 

@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "%@ 副本";
 "%@ on" = "已开启 %@ 个";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "已略过 %@ 个快捷指令操作：文件不能在这台 Mac 上运行快捷指令。";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "已略过 %@ 个快捷指令或脚本操作：文件不能在这台 Mac 上运行任何内容。";
 "%@ triggers or actions were left out because this version does not know them." = "已略过 %@ 个触发条件或操作，因为此版本不认识它们。";
 "Adds a copy below, off, to edit" = "在下方添加一个已关闭的副本以供编辑";
 "Always, when no profile above matches" = "始终，当上方没有描述文件符合时";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "这不是 Sysbar 描述文件。";
 "Use current settings" = "使用当前设置";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Sysbar 的位置、灵动岛何时显示，以及是否列出 App";
+
+"Bluetooth" = "蓝牙";
+"Bluetooth off" = "关闭蓝牙";
+"Bluetooth on" = "开启蓝牙";
+"Commands to run, one per line" = "要运行的命令，每行一条";
+"Run %@ scripts" = "运行 %@ 个脚本";
+"Run 1 script" = "运行 1 个脚本";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "描述文件开启时运行命令或脚本文件，每行一条（不会撤销）";
+"Run scripts" = "运行脚本";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "描述文件开启时按顺序以你的身份用 zsh 运行每一行。不会撤销。";
+"Sound input" = "声音输入";
+"Sound input: %@" = "声音输入：%@";
+"Sound output" = "声音输出";
+"Sound output: %@" = "声音输出：%@";
+"Wi-Fi and Bluetooth" = "Wi-Fi 和蓝牙";
+"Wi-Fi off" = "关闭 Wi-Fi";
+"Wi-Fi on" = "开启 Wi-Fi";
+
+"Choose a shortcut" = "选择快捷指令";

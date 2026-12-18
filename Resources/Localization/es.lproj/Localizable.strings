@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "Copia de %@";
 "%@ on" = "%@ activadas";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "Se omitieron %@ acciones de atajos: un archivo no puede ejecutar atajos en este Mac.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "Se omitieron %@ acciones de atajos o scripts: un archivo no puede ejecutar nada en este Mac.";
 "%@ triggers or actions were left out because this version does not know them." = "Se omitieron %@ activadores o acciones porque esta versión no los conoce.";
 "Adds a copy below, off, to edit" = "Añade debajo una copia desactivada para editar";
 "Always, when no profile above matches" = "Siempre, cuando ningún perfil superior coincide";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Este no es un archivo de perfiles de Sysbar.";
 "Use current settings" = "Usar los ajustes actuales";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Dónde está Sysbar, cuándo se muestra su isla y si se listan las apps";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth desactivado";
+"Bluetooth on" = "Bluetooth activado";
+"Commands to run, one per line" = "Comandos que ejecutar, uno por línea";
+"Run %@ scripts" = "Ejecutar %@ scripts";
+"Run 1 script" = "Ejecutar 1 script";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Ejecuta comandos o archivos de script, uno por línea, cuando el perfil se activa (no se deshace)";
+"Run scripts" = "Ejecutar scripts";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Ejecuta cada línea con zsh, como tú, en orden, cuando el perfil se activa. No se deshace.";
+"Sound input" = "Entrada de sonido";
+"Sound input: %@" = "Entrada de sonido: %@";
+"Sound output" = "Salida de sonido";
+"Sound output: %@" = "Salida de sonido: %@";
+"Wi-Fi and Bluetooth" = "Wi-Fi y Bluetooth";
+"Wi-Fi off" = "Wi-Fi desactivado";
+"Wi-Fi on" = "Wi-Fi activado";
+
+"Choose a shortcut" = "Elegir un atajo";

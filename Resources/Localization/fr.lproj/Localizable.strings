@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "Copie de %@";
 "%@ on" = "%@ activées";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "%@ actions de raccourcis ont été ignorées : un fichier ne peut pas lancer de raccourcis sur ce Mac.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "%@ actions de raccourcis ou de scripts ont été ignorées : un fichier ne peut rien lancer sur ce Mac.";
 "%@ triggers or actions were left out because this version does not know them." = "%@ déclencheurs ou actions ont été ignorés car cette version ne les connaît pas.";
 "Adds a copy below, off, to edit" = "Ajoute en dessous une copie désactivée à modifier";
 "Always, when no profile above matches" = "Toujours, quand aucun profil au-dessus ne correspond";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Ce n’est pas un fichier de profils Sysbar.";
 "Use current settings" = "Utiliser les réglages actuels";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Où se place Sysbar, quand son îlot s’affiche et si les apps sont listées";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth désactivé";
+"Bluetooth on" = "Bluetooth activé";
+"Commands to run, one per line" = "Commandes à exécuter, une par ligne";
+"Run %@ scripts" = "Exécuter %@ scripts";
+"Run 1 script" = "Exécuter 1 script";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Exécute des commandes ou des fichiers de script, un par ligne, à l’activation du profil (non annulé)";
+"Run scripts" = "Exécuter des scripts";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Exécute chaque ligne avec zsh, en votre nom, dans l’ordre, à l’activation du profil. Non annulé.";
+"Sound input" = "Entrée audio";
+"Sound input: %@" = "Entrée audio : %@";
+"Sound output" = "Sortie audio";
+"Sound output: %@" = "Sortie audio : %@";
+"Wi-Fi and Bluetooth" = "Wi-Fi et Bluetooth";
+"Wi-Fi off" = "Wi-Fi désactivé";
+"Wi-Fi on" = "Wi-Fi activé";
+
+"Choose a shortcut" = "Choisir un raccourci";

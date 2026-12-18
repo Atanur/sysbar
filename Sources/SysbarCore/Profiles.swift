@@ -221,18 +221,27 @@ public enum ProfileAction: Codable, Equatable, Sendable {
     case volume(percent: Int)
     /// The built-in display's brightness.
     case displayBrightness(percent: Int)
+    case wifi(Bool)
+    case bluetooth(Bool)
+    /// The sound output or input, named by its stable id, with the name it had when it was chosen.
+    case audioOutput(uid: String, name: String)
+    case audioInput(uid: String, name: String)
     case runShortcut(String)
+    /// Commands or script files, run in order by the shell when the profile turns on; not undone.
+    case runScripts([String])
 
     /// What an action controls, for the list and for the "+ Add action" menu.
     public enum Kind: String, CaseIterable, Sendable {
         case keepAwake, keepAwakeUntil, keepAwakeWhileApp, keepAwakeMovesMouse
-        case keyboardLight, keyboardLightMode, fan, timer, extensionSwitch, extensionSet, appearance, volume, displayBrightness, runShortcut
+        case keyboardLight, keyboardLightMode, fan, timer, extensionSwitch, extensionSet, appearance, volume, displayBrightness
+        case wifi, bluetooth, audioOutput, audioInput, runShortcut, runScripts
     }
 
     /// One setting an action controls. A profile keeps one action per target; extension switches
     /// are separate per extension, so a profile can turn several on or off.
     public enum Target: Hashable, Sendable {
-        case keepAwake, keepAwakeMouse, keyboardLight, keyboardLightMode, fan, timer, volume, extensionSet, appearance, displayBrightness, runShortcut
+        case keepAwake, keepAwakeMouse, keyboardLight, keyboardLightMode, fan, timer, volume, extensionSet, appearance, displayBrightness
+        case wifi, bluetooth, audioOutput, audioInput, runShortcut, runScripts
         case extensionSwitch(FeatureID)
     }
 
@@ -251,6 +260,11 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .appearance: .appearance
         case .volume: .volume
         case .displayBrightness: .displayBrightness
+        case .wifi: .wifi
+        case .bluetooth: .bluetooth
+        case .audioOutput: .audioOutput
+        case .audioInput: .audioInput
+        case .runScripts: .runScripts
         case .runShortcut: .runShortcut
         }
     }
@@ -268,6 +282,11 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .appearance: .appearance
         case .volume: .volume
         case .displayBrightness: .displayBrightness
+        case .wifi: .wifi
+        case .bluetooth: .bluetooth
+        case .audioOutput: .audioOutput
+        case .audioInput: .audioInput
+        case .runScripts: .runScripts
         case .runShortcut: .runShortcut
         }
     }
@@ -291,6 +310,11 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .appearance: "appearance"
         case .volume: "volume"
         case .displayBrightness: "display.brightness"
+        case .wifi(let isOn): "wifi.\(isOn)"
+        case .bluetooth(let isOn): "bluetooth.\(isOn)"
+        case .audioOutput(let uid, _): "audioOutput.\(uid)"
+        case .audioInput(let uid, _): "audioInput.\(uid)"
+        case .runScripts: "runScripts"
         case .runShortcut: "runShortcut"
         }
     }
@@ -311,6 +335,11 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .appearance: .appearance(ProfileAppearance())
         case .volume: .volume(percent: 50)
         case .displayBrightness: .displayBrightness(percent: 70)
+        case .wifi: .wifi(true)
+        case .bluetooth: .bluetooth(true)
+        case .audioOutput: .audioOutput(uid: "", name: "")
+        case .audioInput: .audioInput(uid: "", name: "")
+        case .runScripts: .runScripts([])
         case .runShortcut: .runShortcut("")
         }
     }

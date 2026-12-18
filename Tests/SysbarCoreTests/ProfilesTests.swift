@@ -442,6 +442,30 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         }
     }
 
+    @Test func connectionsSoundAndScriptsAreSeparateSettings() throws {
+        var profile = Profile(name: "P", actions: [.wifi(true), .bluetooth(false)])
+        profile.setAction(.wifi(false))
+        profile.setAction(.audioOutput(uid: "a", name: "Speakers"))
+        profile.setAction(.audioOutput(uid: "b", name: "Headphones"))
+        profile.setAction(.audioInput(uid: "m", name: "Mic"))
+        profile.setAction(.runScripts(["say hi", "open -a Notes"]))
+        #expect(profile.actions == [
+            .wifi(false), .bluetooth(false), .audioOutput(uid: "b", name: "Headphones"),
+            .audioInput(uid: "m", name: "Mic"), .runScripts(["say hi", "open -a Notes"]),
+        ])
+        #expect(ProfileAction.wifi(true).variant != ProfileAction.wifi(false).variant)
+        #expect(ProfileAction.audioOutput(uid: "a", name: "x").variant != ProfileAction.audioOutput(uid: "b", name: "x").variant)
+        let data = try JSONEncoder().encode(profile)
+        #expect(try JSONDecoder().decode(Profile.self, from: data) == profile)
+    }
+
+    @Test func importRefusesScriptsAsItRefusesShortcuts() throws {
+        let original = Profile(name: "P", actions: [.runScripts(["rm -rf ~"]), .runShortcut("S"), .wifi(true)])
+        let imported = try ProfileExchange.importProfiles(from: ProfileExchange.export([original]))
+        #expect(imported.profiles.first?.actions == [.wifi(true)])
+        #expect(imported.skippedShortcuts == 2)
+    }
+
     @Test func extensionFeaturesAreSeparateActionTargets() {
         #expect(ProfileAction.fan(.automatic).kind == .fan)
         #expect(ProfileAction.timer(.startFocus).kind == .timer)

@@ -33,7 +33,7 @@
 "%@ rounds" = "%@ rounds";
 "%@ rpm" = "%@ rpm";
 "%@ s" = "%@ s";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "%@ shortcut actions were left out: a file cannot run shortcuts on this Mac.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "%@ shortcut or script actions were left out: a file cannot run anything on this Mac.";
 "%@ tokens" = "%@ tokens";
 "%@ triggers or actions were left out because this version does not know them." = "%@ triggers or actions were left out because this version does not know them.";
 "%@ unlimited" = "%@ unlimited";
@@ -184,6 +184,9 @@
 "Black" = "Black";
 "Black merges with the notch; automatic uses glass on a display without one." = "Black merges with the notch; automatic uses glass on a display without one.";
 "Blue" = "Blue";
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth off";
+"Bluetooth on" = "Bluetooth on";
 "Both shortcuts are there." = "Both shortcuts are there.";
 "Bottom Half" = "Bottom Half";
 "Bottom Left" = "Bottom Left";
@@ -229,6 +232,7 @@
 "Choose App…" = "Choose App…";
 "Choose a folder for %@" = "Choose a folder for %@";
 "Choose a folder with a manifest.json" = "Choose a folder with a manifest.json";
+"Choose a shortcut" = "Choose a shortcut";
 "Choose a stash for the dragged files" = "Choose a stash for the dragged files";
 "Choose an app" = "Choose an app";
 "Choose how long below." = "Choose how long below.";
@@ -260,6 +264,7 @@
 "Command Bar is off" = "Command Bar is off";
 "Command Bar shortcut" = "Command Bar shortcut";
 "Commands" = "Commands";
+"Commands to run, one per line" = "Commands to run, one per line";
 "Completions" = "Completions";
 "Connected" = "Connected";
 "Connected, but this system is not supported. Only Linux and macOS can be monitored." = "Connected, but this system is not supported. Only Linux and macOS can be monitored.";
@@ -908,10 +913,15 @@
 "Round %1$@ of %2$@" = "Round %1$@ of %2$@";
 "Row count" = "Row count";
 "Run" = "Run";
+"Run %@ scripts" = "Run %@ scripts";
+"Run 1 script" = "Run 1 script";
 "Run a shortcut" = "Run a shortcut";
 "Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Run a shortcut from the Shortcuts app when the profile turns on (not undone)";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Run commands or script files, one per line, when the profile turns on (not undone)";
 "Run once in Terminal" = "Run once in Terminal";
+"Run scripts" = "Run scripts";
 "Run shortcut “%@”" = "Run shortcut “%@”";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Runs each line with zsh, as you, in order, when the profile turns on. Not undone.";
 "Runs your own claude, agy, gh and opencode commands in the background to read their limits and use. For Copilot, gh asks a GitHub address that GitHub doesn't document" = "Runs your own claude, agy, gh and opencode commands in the background to read their limits and use. For Copilot, gh asks a GitHub address that GitHub doesn't document";
 "Same as on this Mac" = "Same as on this Mac";
 "Sampled while its tab is shown, and for the keep-monitoring time after the panel closes." = "Sampled while its tab is shown, and for the keep-monitoring time after the panel closes.";
@@ -992,6 +1002,10 @@
 "So music does not talk over you, and the microphone does not hear the speakers." = "So music does not talk over you, and the microphone does not hear the speakers.";
 "Sort by %@ column" = "Sort by %@ column";
 "Sound" = "Sound";
+"Sound input" = "Sound input";
+"Sound input: %@" = "Sound input: %@";
+"Sound output" = "Sound output";
+"Sound output: %@" = "Sound output: %@";
 "Sounds" = "Sounds";
 "Source code" = "Source code";
 "Speak, and the words are typed where you are" = "Speak, and the words are typed where you are";
@@ -1291,6 +1305,9 @@
 "While you are away, the cursor moves a little, so apps see you as active." = "While you are away, the cursor moves a little, so apps see you as active.";
 "While you are away, the cursor moves a little, so apps see you as active. Settings says how soon." = "While you are away, the cursor moves a little, so apps see you as active. Settings says how soon.";
 "Wi-Fi" = "Wi-Fi";
+"Wi-Fi and Bluetooth" = "Wi-Fi and Bluetooth";
+"Wi-Fi off" = "Wi-Fi off";
+"Wi-Fi on" = "Wi-Fi on";
 "Window" = "Window";
 "Window previews" = "Window previews";
 "Window previews need Screen Recording. The pictures never leave this Mac." = "Window previews need Screen Recording. The pictures never leave this Mac.";

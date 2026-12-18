@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "Kopie van %@";
 "%@ on" = "%@ aan";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "%@ acties met opdrachten zijn weggelaten: een bestand mag op deze Mac geen opdrachten uitvoeren.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "%@ acties met opdrachten of scripts zijn weggelaten: een bestand mag op deze Mac niets uitvoeren.";
 "%@ triggers or actions were left out because this version does not know them." = "%@ triggers of acties zijn weggelaten omdat deze versie ze niet kent.";
 "Adds a copy below, off, to edit" = "Voegt eronder een uitgeschakelde kopie toe om te bewerken";
 "Always, when no profile above matches" = "Altijd, als geen profiel erboven past";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Dit is geen Sysbar-profielbestand.";
 "Use current settings" = "Huidige instellingen gebruiken";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Waar Sysbar zit, wanneer het eiland verschijnt en of apps worden getoond";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth uit";
+"Bluetooth on" = "Bluetooth aan";
+"Commands to run, one per line" = "Uit te voeren opdrachten, één per regel";
+"Run %@ scripts" = "%@ scripts uitvoeren";
+"Run 1 script" = "1 script uitvoeren";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Voert opdrachten of scriptbestanden uit, één per regel, wanneer het profiel aangaat (niet ongedaan gemaakt)";
+"Run scripts" = "Scripts uitvoeren";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Voert elke regel met zsh uit, als jou, op volgorde, wanneer het profiel aangaat. Niet ongedaan gemaakt.";
+"Sound input" = "Geluidsinvoer";
+"Sound input: %@" = "Geluidsinvoer: %@";
+"Sound output" = "Geluidsuitvoer";
+"Sound output: %@" = "Geluidsuitvoer: %@";
+"Wi-Fi and Bluetooth" = "Wifi en Bluetooth";
+"Wi-Fi off" = "Wifi uit";
+"Wi-Fi on" = "Wifi aan";
+
+"Choose a shortcut" = "Kies een opdracht";

@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "Copia di %@";
 "%@ on" = "%@ attive";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "%@ azioni di comandi rapidi sono state omesse: un file non può eseguire comandi rapidi su questo Mac.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "%@ azioni di comandi rapidi o script sono state omesse: un file non può eseguire nulla su questo Mac.";
 "%@ triggers or actions were left out because this version does not know them." = "%@ attivatori o azioni sono stati omessi perché questa versione non li conosce.";
 "Adds a copy below, off, to edit" = "Aggiunge sotto una copia disattivata da modificare";
 "Always, when no profile above matches" = "Sempre, quando nessun profilo sopra corrisponde";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Questo non è un file di profili di Sysbar.";
 "Use current settings" = "Usa le impostazioni attuali";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Dove si trova Sysbar, quando compare la sua isola e se le app sono elencate";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth disattivato";
+"Bluetooth on" = "Bluetooth attivato";
+"Commands to run, one per line" = "Comandi da eseguire, uno per riga";
+"Run %@ scripts" = "Esegui %@ script";
+"Run 1 script" = "Esegui 1 script";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Esegue comandi o file di script, uno per riga, quando il profilo si attiva (non annullato)";
+"Run scripts" = "Esegui script";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Esegue ogni riga con zsh, come te, in ordine, quando il profilo si attiva. Non annullato.";
+"Sound input" = "Ingresso audio";
+"Sound input: %@" = "Ingresso audio: %@";
+"Sound output" = "Uscita audio";
+"Sound output: %@" = "Uscita audio: %@";
+"Wi-Fi and Bluetooth" = "Wi-Fi e Bluetooth";
+"Wi-Fi off" = "Wi-Fi disattivato";
+"Wi-Fi on" = "Wi-Fi attivato";
+
+"Choose a shortcut" = "Scegli un comando rapido";

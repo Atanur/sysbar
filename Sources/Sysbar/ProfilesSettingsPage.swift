@@ -593,7 +593,9 @@ private struct ProfileActionRow: View {
     let onRemove: () -> Void
 
     var body: some View {
-        if case .appearance(let appearance) = action {
+        if case .runScripts(let lines) = action {
+            ProfileScriptsEditor(lines: lines, onChange: { onChange(.runScripts($0)) }, onRemove: onRemove)
+        } else if case .appearance(let appearance) = action {
             ProfileAppearanceEditor(
                 preferences: preferences, appearance: appearance,
                 onChange: { onChange(.appearance($0)) }, onRemove: onRemove
@@ -704,7 +706,7 @@ private struct ProfileActionRow: View {
             .accessibilityLabel(L("Timer"))
         case .extensionSet(let features):
             ProfileExtensionSetControl(preferences: preferences, features: features) { onChange(.extensionSet($0)) }
-        case .appearance:
+        case .appearance, .runScripts, .wifi, .bluetooth, .audioOutput, .audioInput:
             EmptyView()
         case .switchExtension(let feature, let isOn):
             Picker(L("Enabled"), selection: Binding(
@@ -753,15 +755,14 @@ private struct ProfileActionRow: View {
             .fixedSize()
             .accessibilityLabel(L("Volume"))
         case .runShortcut(let name):
-            ShortcutNameField(name: name) { onChange(.runShortcut($0)) }
-                .accessibilityLabel(L("Shortcut name"))
+            ShortcutChoice(name: name) { onChange(.runShortcut($0)) }
         }
     }
 }
 
 /// A text field that only commits a shortcut name when editing ends, so typing in the active
 /// profile's editor cannot run half-typed names.
-private struct ShortcutNameField: View {
+struct ShortcutNameField: View {
     let name: String
     let onCommit: (String) -> Void
     @State private var draft: String
@@ -960,6 +961,17 @@ enum ProfileText {
             return L("Extensions on: %@", features.map(\.title).sorted().joined(separator: ", "))
         case .appearance:
             return L("Notch and menu bar")
+        case .wifi(let isOn):
+            return isOn ? L("Wi-Fi on") : L("Wi-Fi off")
+        case .bluetooth(let isOn):
+            return isOn ? L("Bluetooth on") : L("Bluetooth off")
+        case .audioOutput(_, let name):
+            return name.isEmpty ? L("Sound output") : L("Sound output: %@", name)
+        case .audioInput(_, let name):
+            return name.isEmpty ? L("Sound input") : L("Sound input: %@", name)
+        case .runScripts(let lines):
+            let count = lines.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.count
+            return count == 1 ? L("Run 1 script") : L("Run %@ scripts", "\(count)")
         case .displayBrightness(let percent):
             return L("Display brightness %@%%", "\(percent)")
         case .volume(let percent):
@@ -995,6 +1007,11 @@ enum ProfileText {
         case .switchExtension(let feature, _): feature.title
         case .extensionSet: L("Extensions that are on")
         case .appearance: L("Notch and menu bar")
+        case .wifi: L("Wi-Fi")
+        case .bluetooth: L("Bluetooth")
+        case .audioOutput: L("Sound output")
+        case .audioInput: L("Sound input")
+        case .runScripts: L("Run scripts")
         case .volume: L("Volume")
         case .displayBrightness: L("Display brightness")
         case .runShortcut: L("Run a shortcut")
@@ -1005,7 +1022,8 @@ enum ProfileText {
     /// the setting and leave its value to the control beside it.
     static func rowTitle(_ action: ProfileAction) -> String {
         switch action {
-        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp, .keyboardLightMode: Self.action(action)
+        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp, .keyboardLightMode, .wifi, .bluetooth, .audioOutput, .audioInput:
+            Self.action(action)
         default: actionTitle(action)
         }
     }

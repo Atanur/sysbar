@@ -1336,7 +1336,7 @@
 
 "%@ copy" = "Cópia de %@";
 "%@ on" = "%@ ativadas";
-"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "%@ ações de atalhos foram omitidas: um arquivo não pode executar atalhos neste Mac.";
+"%@ shortcut or script actions were left out: a file cannot run anything on this Mac." = "%@ ações de atalhos ou scripts foram omitidas: um arquivo não pode executar nada neste Mac.";
 "%@ triggers or actions were left out because this version does not know them." = "%@ gatilhos ou ações foram omitidos porque esta versão não os conhece.";
 "Adds a copy below, off, to edit" = "Adiciona abaixo uma cópia desativada para editar";
 "Always, when no profile above matches" = "Sempre, quando nenhum perfil acima corresponde";
@@ -1372,3 +1372,22 @@
 "This is not a Sysbar profiles file." = "Este não é um arquivo de perfis do Sysbar.";
 "Use current settings" = "Usar os ajustes atuais";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Onde o Sysbar fica, quando a ilha aparece e se os apps são listados";
+
+"Bluetooth" = "Bluetooth";
+"Bluetooth off" = "Bluetooth desativado";
+"Bluetooth on" = "Bluetooth ativado";
+"Commands to run, one per line" = "Comandos a executar, um por linha";
+"Run %@ scripts" = "Executar %@ scripts";
+"Run 1 script" = "Executar 1 script";
+"Run commands or script files, one per line, when the profile turns on (not undone)" = "Executa comandos ou arquivos de script, um por linha, quando o perfil é ativado (não desfeito)";
+"Run scripts" = "Executar scripts";
+"Runs each line with zsh, as you, in order, when the profile turns on. Not undone." = "Executa cada linha com zsh, como você, em ordem, quando o perfil é ativado. Não desfeito.";
+"Sound input" = "Entrada de som";
+"Sound input: %@" = "Entrada de som: %@";
+"Sound output" = "Saída de som";
+"Sound output: %@" = "Saída de som: %@";
+"Wi-Fi and Bluetooth" = "Wi-Fi e Bluetooth";
+"Wi-Fi off" = "Wi-Fi desativado";
+"Wi-Fi on" = "Wi-Fi ativado";
+
+"Choose a shortcut" = "Escolher um atalho";
