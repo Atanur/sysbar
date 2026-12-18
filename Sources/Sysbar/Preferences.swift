@@ -1104,7 +1104,7 @@ final class Preferences: ObservableObject {
         if copy != profiles { profiles = copy }
     }
 
-    /// Puts the five starter profiles in the first time Sysbar runs with Profiles, switched off so
+    /// Puts the starter profiles in the first time Sysbar runs with Profiles, switched off so
     /// nothing changes until the user turns one on. Once seeded they never come back after being deleted.
     private func seedExampleProfilesIfNeeded() {
         guard profiles.isEmpty, !defaults.bool(forKey: Key.profilesSeeded) else { return }

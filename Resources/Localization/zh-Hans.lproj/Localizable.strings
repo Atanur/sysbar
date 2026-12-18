@@ -1301,14 +1301,12 @@
 "Volume" = "音量";
 "Volume %@%%" = "音量 %@%%";
 
-"Coding" = "编程";
 "Desk" = "桌面";
 "Night" = "夜间";
 
 "Extension %@: %@" = "扩展 %@：%@";
 "Fans %@%%" = "风扇 %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "带触发条件的描述文件会在任一条件成立时开启，全部不成立时关闭。没有触发条件的描述文件永远不会开启。同一时间只能有一个描述文件开启：列表中第一个触发条件匹配的优先。拖动行可更改顺序。";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "离开描述文件时会还原它所做的更改：键盘灯、音量、保持唤醒、风扇、计时器和扩展都会恢复原样。快捷指令只会在描述文件开启时运行，且不会撤销。";
 "No triggers" = "无触发条件";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "描述文件会在任一触发条件成立时开启，全部不成立时关闭。没有触发条件时永远不会开启。开始与结束时间相同的时间安排会持续全天。";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "声音输入：%@";
 "Sound output" = "声音输出";
 "Sound output: %@" = "声音输出：%@";
-"Wi-Fi and Bluetooth" = "Wi-Fi 和蓝牙";
 "Wi-Fi off" = "关闭 Wi-Fi";
 "Wi-Fi on" = "开启 Wi-Fi";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "停止镜像";
 "The other displays show what the main display shows" = "其他显示器显示主显示器的内容";
 "Where the menu bar and new windows go" = "菜单栏和新窗口所在的位置";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "带触发条件的描述文件会在任一条件成立时开启，全部不成立时关闭。没有触发条件的描述文件永远不会开启。同一时间只能有一个描述文件开启：列表中第一个触发条件匹配的优先。使用行的菜单可更改顺序。";

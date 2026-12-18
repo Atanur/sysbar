@@ -18,20 +18,16 @@ struct ProfilesSettingsPage: View {
 }
 
 /// The list of profiles inside the page's scaffold, where `openSubpage` is in the environment.
-/// Rows are dragged by their handle to a new place, which is also their order of precedence.
+/// A row's menu moves it up or down, which is also its order of precedence.
 private struct ProfilesListContent: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var runtime: ProfilesController
     @Environment(\.openSubpage) private var openSubpage
-    @State private var targeted: UUID?
-    @State private var endTargeted = false
-
-    private static let dragPrefix = "profile:"
 
     var body: some View {
         SettingsGroup(
             title: L("Profiles"),
-            footer: L("A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place.")
+            footer: L("A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place.")
         ) {
             let profiles = preferences.profiles
             if profiles.isEmpty {
@@ -44,16 +40,6 @@ private struct ProfilesListContent: View {
                     if index > 0 { RowDivider() }
                     row(profile, index: index, profiles: profiles)
                 }
-                // Dropped here, a profile goes last.
-                Color.clear
-                    .frame(maxWidth: .infinity, minHeight: 20)
-                    .contentShape(Rectangle())
-                    .overlay(alignment: .top) { if endTargeted { ProfileDropLine() } }
-                    .dropDestination(for: String.self) { dropped, _ in
-                        guard let moved = Self.profileID(in: dropped) else { return false }
-                        withAnimation(.snappy) { preferences.moveProfile(moved, before: nil) }
-                        return true
-                    } isTargeted: { endTargeted = $0 }
             }
             RowDivider()
             HStack(spacing: 14) {
@@ -96,17 +82,6 @@ private struct ProfilesListContent: View {
             }
         )
         .contentShape(Rectangle())
-        .draggable(Self.dragPrefix + profile.id.uuidString) {
-            Text(displayName(profile)).padding(.horizontal, 10).padding(.vertical, 6)
-        }
-        .overlay(alignment: .top) { if targeted == profile.id { ProfileDropLine() } }
-        .dropDestination(for: String.self) { dropped, _ in
-            guard let moved = Self.profileID(in: dropped) else { return false }
-            withAnimation(.snappy) { preferences.moveProfile(moved, before: profile.id) }
-            return true
-        } isTargeted: { inside in
-            if inside { targeted = profile.id } else if targeted == profile.id { targeted = nil }
-        }
         .contextMenu {
             Button(L("Duplicate")) { preferences.duplicateProfile(profile.id) }
             Divider()
@@ -154,24 +129,9 @@ private struct ProfilesListContent: View {
             content: AnyView(ProfileEditorView(preferences: preferences, runtime: runtime, profileID: profile.id))
         ))
     }
-
-    private static func profileID(in dropped: [String]) -> UUID? {
-        dropped.first
-            .flatMap { $0.hasPrefix(dragPrefix) ? String($0.dropFirst(dragPrefix.count)) : nil }
-            .flatMap(UUID.init(uuidString:))
-    }
 }
 
-/// The blue line that shows where a dragged row will land.
-private struct ProfileDropLine: View {
-    var body: some View {
-        Capsule().fill(Color.accentColor).frame(height: 3).padding(.horizontal, 8).offset(y: -1.5)
-            .allowsHitTesting(false)
-    }
-}
-
-/// One profile in the list: its name and what it watches and does, its switch, a drag handle and
-/// a chevron into its editor.
+/// One profile in the list: its name and what it watches and does, its switch and a chevron into its editor.
 private struct ProfileListRow: View {
     let profile: Profile
     let isActive: Bool
@@ -209,10 +169,6 @@ private struct ProfileListRow: View {
             RowToggle(isOn: Binding(get: { profile.isEnabled }, set: onSetEnabled))
                 .environment(\.settingsRowTitle, displayName)
                 .help(L("Enabled"))
-            Image(systemName: "line.3.horizontal")
-                .foregroundStyle(.tertiary)
-                .help(L("Drag to change the order"))
-                .accessibilityHidden(true)
             Button(action: onOpen) {
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))

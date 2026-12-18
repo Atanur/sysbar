@@ -1301,14 +1301,12 @@
 "Volume" = "Ses";
 "Volume %@%%" = "Ses %@%%";
 
-"Coding" = "Kodlama";
 "Desk" = "Masa";
 "Night" = "Gece";
 
 "Extension %@: %@" = "Uzantı %@: %@";
 "Fans %@%%" = "Fanlar %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Tetikleyicisi olan bir profil, tetikleyicilerinden herhangi biri doğruyken açılır, hiçbiri doğru değilken kapanır. Tetikleyicisi olmayan bir profil hiç açılmaz. Aynı anda yalnızca bir profil açık olur: listede tetikleyicisi eşleşen ilk profil kazanır. Yerini değiştirmek için bir satırı sürükleyin.";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Bir profilden çıkınca değiştirdikleri geri alınır: klavye ışığı, ses, uyanık tut, fanlar, zamanlayıcılar ve uzantılar eski hâline döner. Kısayol yalnızca profil açıldığında çalıştırılır ve geri alınmaz.";
 "No triggers" = "Tetikleyici yok";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Profil, bu koşullardan herhangi biri doğruyken açılır, hiçbiri doğru değilken kapanır. Tetikleyici yoksa hiç açılmaz. Başlangıcı ve bitişi aynı olan bir zamanlama bütün gün sürer.";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "Ses girişi: %@";
 "Sound output" = "Ses çıkışı";
 "Sound output: %@" = "Ses çıkışı: %@";
-"Wi-Fi and Bluetooth" = "Wi-Fi ve Bluetooth";
 "Wi-Fi off" = "Wi-Fi kapalı";
 "Wi-Fi on" = "Wi-Fi açık";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "Yansıtmayı durdur";
 "The other displays show what the main display shows" = "Diğer ekranlar ana ekranın gösterdiğini gösterir";
 "Where the menu bar and new windows go" = "Menü çubuğunun ve yeni pencerelerin gittiği yer";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "Tetikleyicisi olan bir profil, tetikleyicilerinden herhangi biri doğruyken açılır, hiçbiri doğru değilken kapanır. Tetikleyicisi olmayan bir profil hiç açılmaz. Aynı anda yalnızca bir profil açık olur: listede tetikleyicisi eşleşen ilk profil kazanır. Yerini değiştirmek için satırın menüsünü kullanın.";

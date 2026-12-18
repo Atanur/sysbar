@@ -72,7 +72,7 @@
 "A few finishing touches" = "A few finishing touches";
 "A limit runs high from" = "A limit runs high from";
 "A machine you add is watched over SSH, with a key or the ssh-agent on this Mac. Its tab appears beside this Mac's in the panel." = "A machine you add is watched over SSH, with a key or the ssh-agent on this Mac. Its tab appears beside this Mac's in the panel.";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place.";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place.";
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel.";
 "A system monitor that lives around the notch or in the menu bar." = "A system monitor that lives around the notch or in the menu bar.";
 "A tab of its own" = "A tab of its own";
@@ -254,7 +254,6 @@
 "Clipboard history is off" = "Clipboard history is off";
 "Close" = "Close";
 "Cloud server" = "Cloud server";
-"Coding" = "Coding";
 "Collapsed" = "Collapsed";
 "Color" = "Color";
 "Colored" = "Colored";
@@ -1315,7 +1314,6 @@
 "While you are away, the cursor moves a little, so apps see you as active." = "While you are away, the cursor moves a little, so apps see you as active.";
 "While you are away, the cursor moves a little, so apps see you as active. Settings says how soon." = "While you are away, the cursor moves a little, so apps see you as active. Settings says how soon.";
 "Wi-Fi" = "Wi-Fi";
-"Wi-Fi and Bluetooth" = "Wi-Fi and Bluetooth";
 "Wi-Fi off" = "Wi-Fi off";
 "Wi-Fi on" = "Wi-Fi on";
 "Window" = "Window";

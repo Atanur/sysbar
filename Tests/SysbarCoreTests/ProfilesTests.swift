@@ -501,61 +501,57 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(Profile(name: "  Desk \n").normalized().name == "Desk")
     }
 
-    @Test func theStarterProfilesAreFiveDistinctDisabledExamples() {
+    @Test func theStarterProfilesAreThreeDistinctDisabledExamples() {
         let examples = Profile.examples()
-        #expect(examples.count == 5)
-        #expect(Set(examples.map(\.id)).count == 5)
+        #expect(examples.count == 3)
+        #expect(Set(examples.map(\.id)).count == 3)
         #expect(examples.allSatisfy { !$0.isEnabled })
-        #expect(examples.map(\.name) == ["Coding", "Night", "Focus", "Desk", "Battery"])
+        #expect(examples.map(\.name) == ["Desk", "Night", "Battery"])
         #expect(examples.allSatisfy { !$0.isManual })
-        #expect(examples[2].triggers == [.externalDisplayConnected])
-        #expect(examples[0].triggers == [.appOpen(ProfileApp(bundleID: "com.apple.dt.Xcode", name: "Xcode"))])
+        #expect(examples[0].triggers == [.externalDisplayConnected])
         guard case .schedule(let night) = examples[1].triggers.first else {
             Issue.record("Night should use a schedule")
             return
         }
         #expect(night.startMinute == 23 * 60)
         #expect(night.endMinute == 7 * 60)
-        #expect(examples[3].triggers == [.pluggedIn])
-        #expect(examples[4].triggers == [.onBattery])
+        #expect(examples[2].triggers == [.onBattery])
     }
 
-    @Test func theSpecificStarterProfilesWinOverTheChargerFallbacks() throws {
+    @Test func theStarterProfilesPickTheRightOneForTheMoment() throws {
         let examples = Profile.examples().map { profile in
             var copy = profile
             copy.isEnabled = true
             return copy
         }
         let calendar = utcCalendar()
-        let night = utcCalendar().date(from: DateComponents(year: 2026, month: 6, day: 15, hour: 23, minute: 30))!
-        let day = utcCalendar().date(from: DateComponents(year: 2026, month: 6, day: 15, hour: 12))!
-
-        // At night on the charger, Night beats Desk because it comes first.
+        let night = calendar.date(from: DateComponents(year: 2026, month: 6, day: 15, hour: 23, minute: 30))!
+        let day = calendar.date(from: DateComponents(year: 2026, month: 6, day: 15, hour: 12))!
         var engine = ProfileEngine()
-        let nightly = engine.evaluate(
+
+        // With a display connected, Desk comes first, even at night.
+        let desk = engine.evaluate(
             profiles: examples,
-            context: ProfileContext(isPluggedIn: true, now: night, calendar: calendar)
+            context: ProfileContext(isPluggedIn: true, hasExternalDisplay: true, now: night, calendar: calendar)
+        )
+        #expect(desk.activated == examples[0].id)
+
+        // At night without one, Night.
+        let nightly = engine.evaluate(
+            profiles: examples, context: ProfileContext(isPluggedIn: true, now: night, calendar: calendar)
         )
         #expect(nightly.activated == examples[1].id)
 
-        // During the day with Xcode open, Coding beats Night.
-        let coding = engine.evaluate(
-            profiles: examples,
-            context: ProfileContext(
-                isPluggedIn: true, runningApps: ["com.apple.dt.Xcode"], now: day, calendar: calendar
-            )
-        )
-        #expect(coding.activated == examples[0].id)
-
-        // During the day nothing specific matches, so Desk takes over on power and Battery off it.
-        let desk = engine.evaluate(
-            profiles: examples, context: ProfileContext(isPluggedIn: true, now: day, calendar: calendar)
-        )
-        #expect(desk.activated == examples[3].id)
+        // By day on battery, Battery; by day on the charger, none.
         let battery = engine.evaluate(
             profiles: examples, context: ProfileContext(isPluggedIn: false, now: day, calendar: calendar)
         )
-        #expect(battery.activated == examples[4].id)
+        #expect(battery.activated == examples[2].id)
+        let none = engine.evaluate(
+            profiles: examples, context: ProfileContext(isPluggedIn: true, now: day, calendar: calendar)
+        )
+        #expect(none.activated == nil)
+        #expect(none.deactivated == examples[2].id)
     }
 
     @Test func keepAwakeChoicesAreStable() {

@@ -1301,14 +1301,12 @@
 "Volume" = "음량";
 "Volume %@%%" = "음량 %@%%";
 
-"Coding" = "코딩";
 "Desk" = "책상";
 "Night" = "밤";
 
 "Extension %@: %@" = "확장 프로그램 %@: %@";
 "Fans %@%%" = "팬 %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "트리거가 있는 프로필은 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없는 프로필은 켜지지 않습니다. 한 번에 하나의 프로필만 켜지며, 목록에서 트리거가 일치하는 첫 번째 프로필이 이깁니다. 행을 드래그해 순서를 바꿀 수 있습니다.";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "프로필을 떠나면 바꾼 내용이 되돌아갑니다. 키보드 조명, 음량, 깨어 있게 유지, 팬, 타이머, 확장 프로그램이 원래대로 돌아갑니다. 단축어는 프로필이 켜질 때만 실행되며 되돌려지지 않습니다.";
 "No triggers" = "트리거 없음";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "프로필은 이 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없으면 켜지지 않습니다. 시작과 끝이 같은 일정은 하루 종일 유지됩니다.";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "사운드 입력: %@";
 "Sound output" = "사운드 출력";
 "Sound output: %@" = "사운드 출력: %@";
-"Wi-Fi and Bluetooth" = "Wi-Fi 및 Bluetooth";
 "Wi-Fi off" = "Wi-Fi 끄기";
 "Wi-Fi on" = "Wi-Fi 켜기";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "미러링 중단";
 "The other displays show what the main display shows" = "다른 디스플레이에 메인 디스플레이와 같은 화면을 보여줍니다";
 "Where the menu bar and new windows go" = "메뉴 막대와 새 윈도우가 나타나는 곳";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "트리거가 있는 프로필은 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없는 프로필은 켜지지 않습니다. 한 번에 하나의 프로필만 켜지며, 목록에서 트리거가 일치하는 첫 번째 프로필이 이깁니다. 행의 메뉴에서 순서를 바꿀 수 있습니다.";

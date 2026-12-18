@@ -34,7 +34,7 @@ enum ProfileActionGroup: String, CaseIterable, Identifiable {
         case .keyboardLight: L("Keyboard light")
         case .fans: L("Fans")
         case .timers: L("Timers")
-        case .connections: L("Wi-Fi and Bluetooth")
+        case .connections: L("Wi-Fi")
         case .displays: L("Displays")
         case .soundOutput: L("Sound output")
         case .soundInput: L("Sound input")

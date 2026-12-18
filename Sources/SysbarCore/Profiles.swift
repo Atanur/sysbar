@@ -413,15 +413,15 @@ public struct Profile: Codable, Identifiable, Equatable, Sendable {
 }
 
 public extension Profile {
-    /// Five starter profiles: an app trigger, a nightly schedule, an external display, and the
-    /// two charger states last so the more specific profiles win while they match. They start
-    /// switched off, so adding them changes nothing until the user turns one on.
+    /// Three starter profiles that need nothing installed: an external display, a nightly
+    /// schedule and the battery. They start switched off, so adding them changes nothing until
+    /// the user turns one on.
     static func examples() -> [Profile] {
         [
             Profile(
-                name: L("Coding"), isEnabled: false,
-                triggers: [.appOpen(ProfileApp(bundleID: "com.apple.dt.Xcode", name: "Xcode"))],
-                actions: [.keepAwake(.untilTurnedOff), .volume(percent: 30)]
+                name: L("Desk"), isEnabled: false,
+                triggers: [.externalDisplayConnected],
+                actions: [.keepAwake(.untilTurnedOff), .keyboardLight(.on(percent: 70))]
             ),
             Profile(
                 name: L("Night"), isEnabled: false,
@@ -429,16 +429,6 @@ public extension Profile {
                     weekdays: Set(ProfileWeekday.allCases), startMinute: 23 * 60, endMinute: 7 * 60
                 ))],
                 actions: [.keyboardLight(.off), .volume(percent: 20)]
-            ),
-            Profile(
-                name: L("Focus"), isEnabled: false,
-                triggers: [.externalDisplayConnected],
-                actions: [.keepAwake(.untilTurnedOff), .keyboardLight(.on(percent: 80))]
-            ),
-            Profile(
-                name: L("Desk"), isEnabled: false,
-                triggers: [.pluggedIn],
-                actions: [.keepAwake(.whilePluggedIn), .keyboardLight(.on(percent: 70))]
             ),
             Profile(
                 name: L("Battery"), isEnabled: false,
