@@ -49,39 +49,13 @@ enum WiFiPower {
     }
 }
 
-/// Bluetooth's power, through IOBluetooth's preference calls: the same switch the menu bar has. They
-/// are looked up at run time; a Mac without them, or without Bluetooth, reports nothing.
-enum BluetoothPower {
-    private typealias GetCall = @convention(c) () -> Int32
-    private typealias SetCall = @convention(c) (Int32) -> Void
-
-    private static let handle = dlopen("/System/Library/Frameworks/IOBluetooth.framework/IOBluetooth", RTLD_NOW)
-
-    private static func symbol<T>(_ name: String, as _: T.Type) -> T? {
-        guard let handle, let pointer = dlsym(handle, name) else { return nil }
-        return unsafeBitCast(pointer, to: T.self)
-    }
-
-    static var isAvailable: Bool {
-        symbol("IOBluetoothPreferenceGetControllerPowerState", as: GetCall.self) != nil
-            && symbol("IOBluetoothPreferenceSetControllerPowerState", as: SetCall.self) != nil
-    }
-
-    static var isOn: Bool? {
-        symbol("IOBluetoothPreferenceGetControllerPowerState", as: GetCall.self).map { $0() != 0 }
-    }
-
-    static func set(_ on: Bool) {
-        symbol("IOBluetoothPreferenceSetControllerPowerState", as: SetCall.self)?(on ? 1 : 0)
-    }
-}
-
-/// Wi-Fi and Bluetooth on or off while a profile is on; each goes back to how it was.
+/// Wi-Fi on or off while a profile is on; it goes back to how it was. Bluetooth is not offered: its
+/// state can only be read through a call that makes macOS ask for the Bluetooth permission, and
+/// the app is aborted when that cannot be shown.
 @MainActor
 final class ConnectionsProfileProvider: ProfileActionProvider {
     var profileActionOptions: [ProfileActionOption] {
         let wifi = WiFiPower.device != nil
-        let bluetooth = BluetoothPower.isAvailable && BluetoothPower.isOn != nil
         func option(_ id: String, _ action: ProfileAction, _ title: String, _ symbol: String, _ order: Int, _ here: Bool) -> ProfileActionOption {
             ProfileActionOption(id: id, action: action, title: title, subtitle: "", symbol: symbol,
                                 group: .connections, order: order, isAvailable: here)
@@ -89,14 +63,12 @@ final class ConnectionsProfileProvider: ProfileActionProvider {
         return [
             option("wifi.on", .wifi(true), L("Wi-Fi on"), "wifi", 0, wifi),
             option("wifi.off", .wifi(false), L("Wi-Fi off"), "wifi.slash", 1, wifi),
-            option("bluetooth.on", .bluetooth(true), L("Bluetooth on"), "dot.radiowaves.left.and.right", 2, bluetooth),
-            option("bluetooth.off", .bluetooth(false), L("Bluetooth off"), "poweroff", 3, bluetooth),
         ]
     }
 
     func handles(_ action: ProfileAction) -> Bool {
         switch action {
-        case .wifi, .bluetooth: true
+        case .wifi: true
         default: false
         }
     }
@@ -106,9 +78,6 @@ final class ConnectionsProfileProvider: ProfileActionProvider {
         case .wifi:
             guard let was = WiFiPower.isOn else { return .none }
             return ProfileBaseline { WiFiPower.set(was) }
-        case .bluetooth:
-            guard let was = BluetoothPower.isOn else { return .none }
-            return ProfileBaseline { BluetoothPower.set(was) }
         default:
             return .none
         }
@@ -117,7 +86,6 @@ final class ConnectionsProfileProvider: ProfileActionProvider {
     func applyProfileAction(_ action: ProfileAction) {
         switch action {
         case .wifi(let on): if WiFiPower.isOn != on { WiFiPower.set(on) }
-        case .bluetooth(let on): if BluetoothPower.isOn != on { BluetoothPower.set(on) }
         default: break
         }
     }

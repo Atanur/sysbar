@@ -1301,14 +1301,12 @@
 "Volume" = "Volume";
 "Volume %@%%" = "Volume %@%%";
 
-"Coding" = "Programmazione";
 "Desk" = "Scrivania";
 "Night" = "Notte";
 
 "Extension %@: %@" = "Estensione %@: %@";
 "Fans %@%%" = "Ventole %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Un profilo con trigger si attiva finché uno di essi è vero e si disattiva quando nessuno lo è. Un profilo senza trigger non si attiva mai. È attivo un solo profilo alla volta: vince il primo dell’elenco i cui trigger corrispondono. Trascina una riga per cambiarne la posizione.";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Uscendo da un profilo viene ripristinato ciò che ha cambiato: luce della tastiera, volume, Mantieni attivo, ventole, timer ed estensioni tornano come prima. Una scorciatoia viene eseguita solo quando il profilo si attiva e non viene annullata.";
 "No triggers" = "Nessun trigger";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Il profilo si attiva finché uno di questi trigger è vero e si disattiva quando nessuno lo è. Senza trigger non si attiva mai. Un orario con inizio e fine uguali dura tutto il giorno.";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "Ingresso audio: %@";
 "Sound output" = "Uscita audio";
 "Sound output: %@" = "Uscita audio: %@";
-"Wi-Fi and Bluetooth" = "Wi-Fi e Bluetooth";
 "Wi-Fi off" = "Wi-Fi disattivato";
 "Wi-Fi on" = "Wi-Fi attivato";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "Interrompi la sincronizzazione";
 "The other displays show what the main display shows" = "Gli altri schermi mostrano ciò che mostra lo schermo principale";
 "Where the menu bar and new windows go" = "Dove vanno la barra dei menu e le nuove finestre";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "Un profilo con trigger si attiva finché uno di essi è vero e si disattiva quando nessuno lo è. Un profilo senza trigger non si attiva mai. È attivo un solo profilo alla volta: vince il primo dell’elenco i cui trigger corrispondono. Usa il menu di una riga per cambiarne la posizione.";

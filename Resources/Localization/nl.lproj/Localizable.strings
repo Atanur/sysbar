@@ -1301,14 +1301,12 @@
 "Volume" = "Volume";
 "Volume %@%%" = "Volume %@%%";
 
-"Coding" = "Programmeren";
 "Desk" = "Bureau";
 "Night" = "Nacht";
 
 "Extension %@: %@" = "Extensie %@: %@";
 "Fans %@%%" = "Ventilatoren %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Een profiel met triggers is aan zolang een van de triggers waar is en uit zodra geen enkele waar is. Een profiel zonder triggers gaat nooit aan. Er is altijd maar één profiel aan: het eerste profiel in de lijst waarvan de triggers kloppen, wint. Sleep een rij om de volgorde te wijzigen.";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Bij het verlaten van een profiel wordt teruggedraaid wat het veranderde: toetsenbordverlichting, volume, Wakker houden, ventilatoren, timers en extensies keren terug naar hoe ze waren. Een opdracht wordt alleen uitgevoerd wanneer het profiel aangaat en niet teruggedraaid.";
 "No triggers" = "Geen triggers";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Het profiel is aan zolang een van deze triggers waar is en uit zodra geen enkele waar is. Zonder triggers gaat het nooit aan. Een schema met dezelfde begin- en eindtijd duurt de hele dag.";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "Geluidsinvoer: %@";
 "Sound output" = "Geluidsuitvoer";
 "Sound output: %@" = "Geluidsuitvoer: %@";
-"Wi-Fi and Bluetooth" = "Wifi en Bluetooth";
 "Wi-Fi off" = "Wifi uit";
 "Wi-Fi on" = "Wifi aan";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "Stop met spiegelen";
 "The other displays show what the main display shows" = "De andere schermen tonen wat het hoofdscherm toont";
 "Where the menu bar and new windows go" = "Waar de menubalk en nieuwe vensters komen";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "Een profiel met triggers is aan zolang een van de triggers waar is en uit zodra geen enkele waar is. Een profiel zonder triggers gaat nooit aan. Er is altijd maar één profiel aan: het eerste profiel in de lijst waarvan de triggers kloppen, wint. Gebruik het menu van een rij om de volgorde te wijzigen.";

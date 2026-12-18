@@ -1301,14 +1301,12 @@
 "Volume" = "Volume";
 "Volume %@%%" = "Volume %@%%";
 
-"Coding" = "Programação";
 "Desk" = "Mesa";
 "Night" = "Noite";
 
 "Extension %@: %@" = "Extensão %@: %@";
 "Fans %@%%" = "Ventoinhas %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Um perfil com gatilhos fica ativo enquanto qualquer um deles for verdadeiro e desliga quando nenhum for. Um perfil sem gatilhos nunca é ativado. Só um perfil fica ativo por vez: o primeiro da lista cujos gatilhos correspondem vence. Arraste uma linha para mudar de lugar.";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Ao sair de um perfil, o que ele mudou é revertido: luz do teclado, volume, Manter ativo, ventoinhas, timers e extensões voltam ao estado anterior. Um atalho só é executado quando o perfil é ativado e não é revertido.";
 "No triggers" = "Sem gatilhos";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "O perfil fica ativo enquanto qualquer um destes gatilhos for verdadeiro e desliga quando nenhum for. Sem gatilhos, nunca é ativado. Um horário com início e fim iguais dura o dia todo.";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "Entrada de som: %@";
 "Sound output" = "Saída de som";
 "Sound output: %@" = "Saída de som: %@";
-"Wi-Fi and Bluetooth" = "Wi-Fi e Bluetooth";
 "Wi-Fi off" = "Wi-Fi desativado";
 "Wi-Fi on" = "Wi-Fi ativado";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "Parar de espelhar";
 "The other displays show what the main display shows" = "As outras telas mostram o que a tela principal mostra";
 "Where the menu bar and new windows go" = "Onde ficam a barra de menus e as janelas novas";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "Um perfil com gatilhos fica ativo enquanto qualquer um deles for verdadeiro e desliga quando nenhum for. Um perfil sem gatilhos nunca é ativado. Só um perfil fica ativo por vez: o primeiro da lista cujos gatilhos correspondem vence. Use o menu de uma linha para mudar de lugar.";

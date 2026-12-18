@@ -1301,14 +1301,12 @@
 "Volume" = "音量";
 "Volume %@%%" = "音量 %@%%";
 
-"Coding" = "コーディング";
 "Desk" = "デスク";
 "Night" = "夜";
 
 "Extension %@: %@" = "機能拡張 %@：%@";
 "Fans %@%%" = "ファン %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "トリガーのあるプロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーのないプロフィールはオンになりません。同時にオンになるのは 1 つだけで、一覧で最初にトリガーが一致したプロフィールが優先されます。行をドラッグして順番を変えられます。";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "プロフィールを離れると、変更した内容が元に戻ります：キーボードライト、音量、スリープさせない、ファン、タイマー、機能拡張は元の状態に戻ります。ショートカットはプロフィールがオンになったときだけ実行され、元に戻されません。";
 "No triggers" = "トリガーなし";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "プロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーがない場合はオンになりません。開始と終了が同じ時刻のスケジュールは終日になります。";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "サウンド入力: %@";
 "Sound output" = "サウンド出力";
 "Sound output: %@" = "サウンド出力: %@";
-"Wi-Fi and Bluetooth" = "Wi-FiとBluetooth";
 "Wi-Fi off" = "Wi-Fiをオフ";
 "Wi-Fi on" = "Wi-Fiをオン";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "ミラーリングを停止";
 "The other displays show what the main display shows" = "ほかのディスプレイにメインディスプレイと同じ内容を表示します";
 "Where the menu bar and new windows go" = "メニューバーと新しいウインドウが表示される場所";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "トリガーのあるプロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーのないプロフィールはオンになりません。同時にオンになるのは 1 つだけで、一覧で最初にトリガーが一致したプロフィールが優先されます。行のメニューから順番を変えられます。";

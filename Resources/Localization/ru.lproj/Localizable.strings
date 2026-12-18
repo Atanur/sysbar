@@ -1301,14 +1301,12 @@
 "Volume" = "Громкость";
 "Volume %@%%" = "Громкость %@%%";
 
-"Coding" = "Программирование";
 "Desk" = "Рабочий стол";
 "Night" = "Ночь";
 
 "Extension %@: %@" = "Расширение %@: %@";
 "Fans %@%%" = "Вентиляторы %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Профиль с триггерами включён, пока верен хотя бы один из них, и выключается, когда не верен ни один. Профиль без триггеров никогда не включается. Одновременно включён только один профиль: побеждает первый в списке, чьи триггеры совпали. Перетащите строку, чтобы изменить порядок.";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "При выходе из профиля сделанные изменения отменяются: подсветка клавиатуры, громкость, «Не давать засыпать», вентиляторы, таймеры и расширения возвращаются как было. Быстрая команда запускается только при включении профиля и не отменяется.";
 "No triggers" = "Нет триггеров";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Профиль включён, пока верен любой из этих триггеров, и выключается, когда не верен ни один. Без триггеров он никогда не включается. Расписание с одинаковым началом и концом длится весь день.";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "Вход звука: %@";
 "Sound output" = "Выход звука";
 "Sound output: %@" = "Выход звука: %@";
-"Wi-Fi and Bluetooth" = "Wi-Fi и Bluetooth";
 "Wi-Fi off" = "Wi-Fi выкл.";
 "Wi-Fi on" = "Wi-Fi вкл.";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "Остановить дублирование";
 "The other displays show what the main display shows" = "Остальные экраны показывают то же, что и основной";
 "Where the menu bar and new windows go" = "Где находятся строка меню и новые окна";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "Профиль с триггерами включён, пока верен хотя бы один из них, и выключается, когда не верен ни один. Профиль без триггеров никогда не включается. Одновременно включён только один профиль: побеждает первый в списке, чьи триггеры совпали. Используйте меню строки, чтобы изменить порядок.";

@@ -87,7 +87,7 @@
      "name": "What if two profiles match?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The first one in the list wins. Drag rows to change which comes first."
+      "text": "The first one in the list wins. Use a row's right-click menu to change which comes first."
      }
     },
     {
@@ -145,7 +145,7 @@
   <div class="body">
     <section>
       <h2>Where it is</h2>
-      <p>Profiles is part of Sysbar itself, not an extension: it has its own row in the Settings sidebar and no switch to turn on, and it can use what every extension offers. Open <strong>Settings › Profiles</strong>. Five starter profiles are already in the list, all switched off: <strong>Coding</strong>, <strong>Night</strong>, <strong>Focus</strong>, <strong>Desk</strong> and <strong>Battery</strong>. Turn one on with its switch, open it to change it, or duplicate it and start from there.</p>
+      <p>Profiles is part of Sysbar itself, not an extension: it has its own row in the Settings sidebar and no switch to turn on, and it can use what every extension offers. Open <strong>Settings › Profiles</strong>. Three starter profiles are already in the list, all switched off: <strong>Desk</strong> (an external display is connected), <strong>Night</strong> (23:00 to 07:00) and <strong>Battery</strong> (on battery). Turn one on with its switch, open it to change it, or duplicate it and start from there.</p>
     </section>
 
     <section>
@@ -170,7 +170,7 @@
         <li><strong>Keyboard light</strong>: on at a brightness, off, or one of its modes (off when idle, typing glow, typing speed, breathing).</li>
         <li><strong>Fans</strong>: automatic, or a speed you choose. <strong>Timers</strong>: start or stop Focus.</li>
         <li><strong>Display brightness</strong> and <strong>volume</strong> as a percentage.</li>
-        <li><strong>Wi-Fi</strong>, <strong>Bluetooth</strong> and <strong>Low Power Mode</strong> on or off.</li>
+        <li><strong>Wi-Fi</strong> and <strong>Low Power Mode</strong> on or off.</li>
         <li><strong>Sound output and input</strong>, picked by device name, and with a second display, <strong>mirroring</strong> and which display is the <strong>main display</strong>.</li>
         <li><strong>Extensions that are on</strong>: exactly the extensions you tick are on, and the rest are off. A Work profile can have Dictation and Meetings on, and a Personal one only Clipboard.</li>
         <li><strong>Notch and menu bar</strong>: where Sysbar sits, when its island shows, how it opens, its background and icons, the menu bar readouts and whether the apps list is shown. Each setting can be left as it is, and a button takes how Sysbar looks now.</li>
@@ -180,12 +180,12 @@
 
     <section>
       <h2>Which profile wins</h2>
-      <p>Only one profile is on at a time. The first profile in the list whose triggers hold wins, so put the specific ones at the top and a catch-all below. Drag a row by its handle to change the order. A Work profile triggered by an app, with a Personal one below it that has the <strong>Always</strong> trigger, switches between the two for you.</p>
+      <p>Only one profile is on at a time. The first profile in the list whose triggers hold wins, so put the specific ones at the top and a catch-all below. Use a row's right-click menu to move it up or down. A Work profile triggered by an app, with a Personal one below it that has the <strong>Always</strong> trigger, switches between the two for you.</p>
     </section>
 
     <section>
       <h2>Everything is put back</h2>
-      <p>When a profile ends, or another takes over, the settings it changed return to how they were: keep awake, the keyboard light, brightness, volume, Wi-Fi, Bluetooth, the sound devices, the displays, the extensions and the look of the notch. If you edit the profile that is on, it is put back and applied again. A setting that two profiles both change keeps the value it had before the first one.</p>
+      <p>When a profile ends, or another takes over, the settings it changed return to how they were: keep awake, the keyboard light, brightness, volume, Wi-Fi, the sound devices, the displays, the extensions and the look of the notch. If you edit the profile that is on, it is put back and applied again. A setting that two profiles both change keeps the value it had before the first one.</p>
       <p>Extensions and the notch's look are saved to disk while a profile has changed them, so if Sysbar is killed instead of quit, they are put back at the next launch. Shortcuts and scripts run only when the profile turns on and are not undone.</p>
     </section>
 
@@ -207,7 +207,7 @@
       <details class="q"><summary>Can I turn a profile on by hand?</summary>
         <div><p>Profiles are automatic: they turn on when a trigger holds. To make one that is always on unless another matches, give it the Always trigger and put it last. The switch on each row turns a profile off without deleting it.</p></div></details>
       <details class="q"><summary>What if two profiles match?</summary>
-        <div><p>The first one in the list wins. Drag rows to change which comes first.</p></div></details>
+        <div><p>The first one in the list wins. Use a row's right-click menu to change which comes first.</p></div></details>
       <details class="q"><summary>Does a profile change my settings for good?</summary>
         <div><p>No. When it ends, what it changed is put back, and if Sysbar was killed first, extensions and the notch's look are put back at the next launch. Shortcuts and scripts are the exception, because they cannot be undone.</p></div></details>
       <details class="q"><summary>Why is Low Power Mode not working?</summary>

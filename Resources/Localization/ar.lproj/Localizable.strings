@@ -1301,14 +1301,12 @@
 "Volume" = "مستوى الصوت";
 "Volume %@%%" = "مستوى الصوت %@%%";
 
-"Coding" = "البرمجة";
 "Desk" = "المكتب";
 "Night" = "الليل";
 
 "Extension %@: %@" = "إضافة %@: %@";
 "Fans %@%%" = "المراوح %@%%";
 
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "الملف التعريفي الذي له محفزات يكون مفعّلًا ما دام أي منها صحيحًا، ويتوقف عندما لا يكون أي منها صحيحًا. الملف التعريفي الذي بلا محفزات لا يُفعّل أبدًا. يُفعّل ملف تعريفي واحد فقط في كل مرة: يفوز أول ملف في القائمة تتطابق محفزاته. اسحب صفًا لتغيير ترتيبه.";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "عند مغادرة ملف تعريفي تُستعاد التغييرات التي أجراها: تعود إضاءة لوحة المفاتيح ومستوى الصوت وإبقاء مستيقظًا والمراوح والمؤقتات والإضافات كما كانت. لا يُشغَّل الاختصار إلا عند تفعيل الملف التعريفي ولا يُتراجع عنه.";
 "No triggers" = "لا محفزات";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "يكون الملف التعريفي مفعّلًا ما دام أي من هذه المحفزات صحيحًا، ويتوقف عندما لا يكون أي منها صحيحًا. بدون محفزات لا يُفعّل أبدًا. الجدول الذي يتساوى بدؤه ونهايته يدوم طوال اليوم.";
@@ -1386,7 +1384,6 @@
 "Sound input: %@" = "مدخل الصوت: %@";
 "Sound output" = "مخرج الصوت";
 "Sound output: %@" = "مخرج الصوت: %@";
-"Wi-Fi and Bluetooth" = "Wi-Fi وBluetooth";
 "Wi-Fi off" = "إيقاف Wi-Fi";
 "Wi-Fi on" = "تشغيل Wi-Fi";
 
@@ -1402,3 +1399,4 @@
 "Stop mirroring" = "إيقاف العكس";
 "The other displays show what the main display shows" = "تعرض الشاشات الأخرى ما تعرضه الشاشة الرئيسية";
 "Where the menu bar and new windows go" = "مكان شريط القوائم والنوافذ الجديدة";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "الملف التعريفي الذي له محفزات يكون مفعّلًا ما دام أي منها صحيحًا، ويتوقف عندما لا يكون أي منها صحيحًا. الملف التعريفي الذي بلا محفزات لا يُفعّل أبدًا. يُفعّل ملف تعريفي واحد فقط في كل مرة: يفوز أول ملف في القائمة تتطابق محفزاته. استخدم قائمة الصف لتغيير ترتيبه.";
