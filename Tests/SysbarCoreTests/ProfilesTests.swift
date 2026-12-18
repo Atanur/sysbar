@@ -378,6 +378,70 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(try JSONDecoder().decode(ProfileAction.self, from: data) == .displayBrightness(percent: 55))
     }
 
+    @Test func extensionSetAndAppearanceAreTheirOwnSettings() throws {
+        var profile = Profile(name: "Work", actions: [.keyboardLight(.off)])
+        profile.setAction(.extensionSet([.dictation, .meetings]))
+        profile.setAction(.extensionSet([.clipboard]))
+        profile.setAction(.appearance(ProfileAppearance(placement: "notch", notchVisibility: "always")))
+        #expect(profile.actions.count == 3)
+        #expect(profile.actions.contains(.extensionSet([.clipboard])))
+        #expect(ProfileAction.extensionSet([]).applyOrder < ProfileAction.volume(percent: 1).applyOrder)
+        #expect(ProfileAction.appearance(ProfileAppearance()).applyOrder == 0)
+        let data = try JSONEncoder().encode(profile)
+        #expect(try JSONDecoder().decode(Profile.self, from: data) == profile)
+        #expect(ProfileAppearance().isEmpty)
+        #expect(!ProfileAppearance(showsApps: false).isEmpty)
+    }
+
+    @Test func theAlwaysTriggerHoldsForEveryContext() {
+        #expect(ProfileTrigger.always.matches(ProfileContext(isPluggedIn: true)))
+        #expect(ProfileTrigger.always.kind == .always)
+        #expect(ProfileTrigger.defaultValue(for: .always) == .always)
+    }
+
+    @Test func aDuplicateHasItsOwnIdAndIsOff() {
+        let original = Profile(name: "Work", isEnabled: true, triggers: [.pluggedIn], actions: [.volume(percent: 10)])
+        let copy = original.duplicated()
+        #expect(copy.id != original.id)
+        #expect(copy.isEnabled == false)
+        #expect(copy.triggers == original.triggers && copy.actions == original.actions)
+        #expect(copy.name.contains("Work"))
+    }
+
+    @Test func importedProfilesAreNewOffAndSafe() throws {
+        let original = Profile(
+            name: "Work", isEnabled: true, triggers: [.pluggedIn],
+            actions: [.volume(percent: 300), .runShortcut("Do it"), .keepAwakeUntil(minuteOfDay: 5000), .displayBrightness(percent: -5)]
+        )
+        let data = try ProfileExchange.export([original])
+        let imported = try ProfileExchange.importProfiles(from: data)
+        let profile = try #require(imported.profiles.first)
+        #expect(profile.id != original.id)
+        #expect(profile.isEnabled == false)
+        #expect(profile.actions == [.volume(percent: 100), .keepAwakeUntil(minuteOfDay: 1439), .displayBrightness(percent: 0)])
+        #expect(imported.skippedShortcuts == 1)
+    }
+
+    @Test func anUnknownActionIsDroppedAndTheRestLoads() throws {
+        let json = """
+        {"format":"sysbar-profiles","version":1,"profiles":[{"name":"X","triggers":[{"pluggedIn":{}},{"fromTheFuture":{}}],
+        "actions":[{"volume":{"percent":20}},{"teleport":{"_0":1}}]}]}
+        """
+        let imported = try ProfileExchange.importProfiles(from: Data(json.utf8))
+        #expect(imported.profiles.first?.actions == [.volume(percent: 20)])
+        #expect(imported.profiles.first?.triggers == [.pluggedIn])
+        #expect(imported.skippedItems == 2)
+    }
+
+    @Test func notAProfileFileIsRefused() {
+        #expect(throws: ProfileExchange.ImportError.notAProfileFile) {
+            try ProfileExchange.importProfiles(from: Data("{\"hello\":1}".utf8))
+        }
+        #expect(throws: ProfileExchange.ImportError.newerVersion) {
+            try ProfileExchange.importProfiles(from: Data("{\"format\":\"sysbar-profiles\",\"version\":99,\"profiles\":[]}".utf8))
+        }
+    }
+
     @Test func extensionFeaturesAreSeparateActionTargets() {
         #expect(ProfileAction.fan(.automatic).kind == .fan)
         #expect(ProfileAction.timer(.startFocus).kind == .timer)

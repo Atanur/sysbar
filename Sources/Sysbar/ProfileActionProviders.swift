@@ -22,13 +22,14 @@ struct ProfileActionOption: Identifiable, Equatable {
 
 /// How the Add action picker groups what it offers.
 enum ProfileActionGroup: String, CaseIterable, Identifiable {
-    case keepAwake, keyboardLight, fans, timers, mac, advanced
+    case layout, keepAwake, keyboardLight, fans, timers, mac, advanced
 
     var id: String { rawValue }
 
     /// Each extension's own group carries its name, so its variants read as what that extension can do.
     var title: String {
         switch self {
+        case .layout: L("Extensions and look")
         case .keepAwake: L("Keep awake")
         case .keyboardLight: L("Keyboard light")
         case .fans: L("Fans")

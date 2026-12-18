@@ -56,6 +56,21 @@ private struct ProfilesListContent: View {
                     } isTargeted: { endTargeted = $0 }
             }
             RowDivider()
+            HStack(spacing: 14) {
+                Button(L("Import…")) {
+                    if let imported = ProfileFiles.choose() { preferences.appendProfiles(imported) }
+                }
+                Button(L("Export all…")) {
+                    ProfileFiles.export(preferences.profiles, suggestedName: L("Sysbar profiles"))
+                }
+                .disabled(preferences.profiles.isEmpty)
+                Spacer()
+            }
+            .buttonStyle(.borderless)
+            .foregroundStyle(.tint)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            RowDivider()
             Button(action: addProfile) {
                 HStack(spacing: 8) {
                     Image(systemName: "plus").foregroundStyle(.tint)
@@ -93,6 +108,8 @@ private struct ProfilesListContent: View {
             if inside { targeted = profile.id } else if targeted == profile.id { targeted = nil }
         }
         .contextMenu {
+            Button(L("Duplicate")) { preferences.duplicateProfile(profile.id) }
+            Divider()
             Button(L("Move up")) {
                 if index > 0 {
                     withAnimation(.snappy) { preferences.moveProfile(profile.id, before: profiles[index - 1].id) }
@@ -305,6 +322,7 @@ private struct ProfileEditorView: View {
             ForEach(Array(profile.actions.enumerated()), id: \.offset) { index, action in
                 if index > 0 { RowDivider() }
                 ProfileActionRow(
+                    preferences: preferences,
                     action: action,
                     onChange: { changed in
                         preferences.updateProfile(profileID) { current in
@@ -343,6 +361,19 @@ private struct ProfileEditorView: View {
         }
 
         SettingsGroup {
+            SettingsRow(title: L("Duplicate"), subtitle: L("Adds a copy below, off, to edit")) {
+                Button(L("Duplicate")) {
+                    preferences.duplicateProfile(profileID)
+                    dismissSubpage()
+                }
+            }
+            RowDivider(inset: 12)
+            SettingsRow(title: L("Export"), subtitle: L("Saves this profile to a file")) {
+                Button(L("Export…")) {
+                    ProfileFiles.export([profile], suggestedName: profile.name.isEmpty ? L("Profile") : profile.name)
+                }
+            }
+            RowDivider(inset: 12)
             SettingsRow(title: L("Delete profile"), subtitle: L("Turns it off and removes its triggers and actions")) {
                 Button(L("Delete…"), role: .destructive) {
                     preferences.deleteProfile(profileID)
@@ -377,7 +408,7 @@ private struct ProfileTriggerRow: View {
 
     var body: some View {
         switch trigger {
-        case .pluggedIn, .onBattery, .externalDisplayConnected, .externalDisplayDisconnected:
+        case .pluggedIn, .onBattery, .externalDisplayConnected, .externalDisplayDisconnected, .always:
             SettingsRow(title: title) { removeButton }
         case .batteryBelow(let percent):
             SettingsRow(title: title) {
@@ -556,11 +587,23 @@ func profileTimeBinding(_ minute: Int, set: @escaping (Int) -> Void) -> Binding<
 
 /// One action in the editor: what it controls and its setting, with a remove button.
 private struct ProfileActionRow: View {
+    @ObservedObject var preferences: Preferences
     let action: ProfileAction
     let onChange: (ProfileAction) -> Void
     let onRemove: () -> Void
 
     var body: some View {
+        if case .appearance(let appearance) = action {
+            ProfileAppearanceEditor(
+                preferences: preferences, appearance: appearance,
+                onChange: { onChange(.appearance($0)) }, onRemove: onRemove
+            )
+        } else {
+            row
+        }
+    }
+
+    private var row: some View {
         SettingsRow(title: ProfileText.rowTitle(action)) {
             HStack(spacing: 8) {
                 controls
@@ -659,6 +702,10 @@ private struct ProfileActionRow: View {
             .pickerStyle(.menu)
             .fixedSize()
             .accessibilityLabel(L("Timer"))
+        case .extensionSet(let features):
+            ProfileExtensionSetControl(preferences: preferences, features: features) { onChange(.extensionSet($0)) }
+        case .appearance:
+            EmptyView()
         case .switchExtension(let feature, let isOn):
             Picker(L("Enabled"), selection: Binding(
                 get: { isOn },
@@ -880,6 +927,7 @@ enum ProfileText {
         case .externalDisplayConnected: L("External display connected")
         case .externalDisplayDisconnected: L("No external display")
         case .idleAtLeast(let minutes): L("Idle for at least %@ min", "\(minutes)")
+        case .always: L("Always, when no profile above matches")
         }
     }
 
@@ -908,6 +956,10 @@ enum ProfileText {
             return timerTitle(timer)
         case .switchExtension(let feature, let isOn):
             return L("Extension %@: %@", feature.title, isOn ? L("On") : L("Off"))
+        case .extensionSet(let features):
+            return L("Extensions on: %@", features.map(\.title).sorted().joined(separator: ", "))
+        case .appearance:
+            return L("Notch and menu bar")
         case .displayBrightness(let percent):
             return L("Display brightness %@%%", "\(percent)")
         case .volume(let percent):
@@ -929,6 +981,7 @@ enum ProfileText {
         case .externalDisplayConnected: L("External display connected")
         case .externalDisplayDisconnected: L("No external display")
         case .idleAtLeast: L("Idle for a while")
+        case .always: L("Always")
         }
     }
 
@@ -940,6 +993,8 @@ enum ProfileText {
         case .fan: L("Fans")
         case .timer: L("Timers")
         case .switchExtension(let feature, _): feature.title
+        case .extensionSet: L("Extensions that are on")
+        case .appearance: L("Notch and menu bar")
         case .volume: L("Volume")
         case .displayBrightness: L("Display brightness")
         case .runShortcut: L("Run a shortcut")

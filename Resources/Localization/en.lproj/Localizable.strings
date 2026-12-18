@@ -16,6 +16,7 @@
 "%@ Log" = "%@ Log";
 "%@ break" = "%@ break";
 "%@ call" = "%@ call";
+"%@ copy" = "%@ copy";
 "%@ cycles" = "%@ cycles";
 "%@ files" = "%@ files";
 "%@ free" = "%@ free";
@@ -27,11 +28,14 @@
 "%@ of %@" = "%@ of %@";
 "%@ of %@ on" = "%@ of %@ on";
 "%@ of %@ set" = "%@ of %@ set";
+"%@ on" = "%@ on";
 "%@ per second" = "%@ per second";
 "%@ rounds" = "%@ rounds";
 "%@ rpm" = "%@ rpm";
 "%@ s" = "%@ s";
+"%@ shortcut actions were left out: a file cannot run shortcuts on this Mac." = "%@ shortcut actions were left out: a file cannot run shortcuts on this Mac.";
 "%@ tokens" = "%@ tokens";
+"%@ triggers or actions were left out because this version does not know them." = "%@ triggers or actions were left out because this version does not know them.";
 "%@ unlimited" = "%@ unlimited";
 "%@ with ← puts a window on the left half" = "%@ with ← puts a window on the left half";
 "%@ · Return copies the number" = "%@ · Return copies the number";
@@ -101,6 +105,7 @@
 "Add trigger" = "Add trigger";
 "Added" = "Added";
 "Address" = "Address";
+"Adds a copy below, off, to edit" = "Adds a copy below, off, to edit";
 "Adds this action to the profile" = "Adds this action to the profile";
 "Add…" = "Add…";
 "Advanced" = "Advanced";
@@ -125,6 +130,7 @@
 "Always" = "Always";
 "Always on battery" = "Always on battery";
 "Always side by side" = "Always side by side";
+"Always, when no profile above matches" = "Always, when no profile above matches";
 "An app is open" = "An app is open";
 "An estimate from the system, lower than the total" = "An estimate from the system, lower than the total";
 "An extension you add runs JavaScript that can only do what it asks for, and Sysbar asks you before turning it on." = "An extension you add runs JavaScript that can only do what it asks for, and Sysbar asks you before turning it on.";
@@ -135,6 +141,7 @@
 "Appearance" = "Appearance";
 "Application" = "Application";
 "Applications" = "Applications";
+"Apps list" = "Apps list";
 "Apps, files, tools and Sysbar's actions, from one shortcut" = "Apps, files, tools and Sysbar's actions, from one shortcut";
 "Around the notch" = "Around the notch";
 "Around the notch, the readouts sit either side of it and the panel opens when the pointer rests there. Sysbar then leaves the menu bar. On a display without a notch it shows as a small capsule at the top." = "Around the notch, the readouts sit either side of it and the panel opens when the pointer rests there. Sysbar then leaves the menu bar. On a display without a notch it shows as a small capsule at the top.";
@@ -278,6 +285,8 @@
 "Cores" = "Cores";
 "Could not change the setting: %@" = "Could not change the setting: %@";
 "Could not check for updates: %@" = "Could not check for updates: %@";
+"Could not export the profiles" = "Could not export the profiles";
+"Could not import the profiles" = "Could not import the profiles";
 "Could not reach Google Translate. Check the connection and try again." = "Could not reach Google Translate. Check the connection and try again.";
 "Could not remove the helper: %@" = "Could not remove the helper: %@";
 "Could not set up the helper: %@" = "Could not set up the helper: %@";
@@ -337,6 +346,7 @@
 "Dragging files from these apps does not bring up a stash." = "Dragging files from these apps does not bring up a stash.";
 "Drop files here" = "Drop files here";
 "Drop to notch" = "Drop to notch";
+"Duplicate" = "Duplicate";
 "Early" = "Early";
 "Edit" = "Edit";
 "Emoji" = "Emoji";
@@ -364,8 +374,15 @@
 "Example" = "Example";
 "Exchange rate" = "Exchange rate";
 "Expanded" = "Expanded";
+"Export" = "Export";
+"Export all…" = "Export all…";
+"Export profiles" = "Export profiles";
+"Export…" = "Export…";
 "Extension %@: %@" = "Extension %@: %@";
 "Extensions" = "Extensions";
+"Extensions and look" = "Extensions and look";
+"Extensions on: %@" = "Extensions on: %@";
+"Extensions that are on" = "Extensions that are on";
 "External display connected" = "External display connected";
 "Fahrenheit" = "Fahrenheit";
 "Fan" = "Fan";
@@ -448,11 +465,13 @@
 "Hold keys…" = "Hold keys…";
 "Hold records while the keys are down; Press starts and stops with a press. Escape throws a recording away." = "Hold records while the keys are down; Press starts and stops with a press. Escape throws a recording away.";
 "Holds the files you drop on it, in a folder you choose" = "Holds the files you drop on it, in a folder you choose";
+"Hovering the island" = "Hovering the island";
 "How much of your coding tools' limits is used, by kind of limit" = "How much of your coding tools' limits is used, by kind of limit";
 "How to connect a device" = "How to connect a device";
 "Icon" = "Icon";
 "Icon colors" = "Icon colors";
 "Icon size" = "Icon size";
+"Icons" = "Icons";
 "Icons for" = "Icons for";
 "Idle for a while" = "Idle for a while";
 "Idle for at least" = "Idle for at least";
@@ -462,6 +481,9 @@
 "Ignored applications" = "Ignored applications";
 "Image" = "Image";
 "Images" = "Images";
+"Import profiles" = "Import profiles";
+"Imported with changes" = "Imported with changes";
+"Import…" = "Import…";
 "In Shortcuts, make two shortcuts named “%1$@” and “%2$@”, each with the Set Focus action turning your Focus on or off. Sysbar runs them as focus rounds start and end." = "In Shortcuts, make two shortcuts named “%1$@” and “%2$@”, each with the Set Focus action turning your Focus on or off. Sysbar runs them as focus rounds start and end.";
 "In the menu bar" = "In the menu bar";
 "In the panel" = "In the panel";
@@ -473,6 +495,9 @@
 "Invalid server name. Letters, digits, dots, hyphens and colons are allowed, and it cannot start with a hyphen." = "Invalid server name. Letters, digits, dots, hyphens and colons are allowed, and it cannot start with a hyphen.";
 "Invalid user name." = "Invalid user name.";
 "Is the %@ call over?" = "Is the %@ call over?";
+"Island background" = "Island background";
+"Island on" = "Island on";
+"Island shows" = "Island shows";
 "It asks for more than you allowed." = "It asks for more than you allowed.";
 "It asks to:" = "It asks to:";
 "It goes to the Trash, and what it kept on this Mac is deleted." = "It goes to the Trash, and what it kept on this Mac is deleted.";
@@ -534,6 +559,7 @@
 "Late" = "Late";
 "Layouts" = "Layouts";
 "Leave" = "Leave";
+"Leave as is" = "Leave as is";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone.";
 "Left Half" = "Left Half";
 "Left of the notch" = "Left of the notch";
@@ -589,6 +615,7 @@
 "Memory (RAM)" = "Memory (RAM)";
 "Menu bar" = "Menu bar";
 "Menu bar item" = "Menu bar item";
+"Menu bar readouts" = "Menu bar readouts";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Menu bar, notch, panel, sampling and update settings go back to their defaults.";
 "Messages" = "Messages";
 "Microphone" = "Microphone";
@@ -675,6 +702,7 @@
 "Not now" = "Not now";
 "Not reachable" = "Not reachable";
 "Notch" = "Notch";
+"Notch and menu bar" = "Notch and menu bar";
 "Nothing" = "Nothing";
 "Nothing copied yet" = "Nothing copied yet";
 "Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds." = "Nothing has been heard for a few minutes. Without an answer, recording stops in 30 seconds.";
@@ -712,6 +740,7 @@
 "Only Sysbar forgets it; nothing changes on the device" = "Only Sysbar forgets it; nothing changes on the device";
 "Only if you turn it on: reads the OpenCode Go key from OpenCode's own file and sends it to opencode.ai alone, to ask how much of your Go limits is used" = "Only if you turn it on: reads the OpenCode Go key from OpenCode's own file and sends it to opencode.ai alone, to ask how much of your Go limits is used";
 "Only processes from your own account" = "Only processes from your own account";
+"Only the extensions you choose are on; the others are off" = "Only the extensions you choose are on; the others are off";
 "Only tools found on this Mac are listed." = "Only tools found on this Mac are listed.";
 "Only when open" = "Only when open";
 "Only when the panel opens" = "Only when the panel opens";
@@ -778,6 +807,7 @@
 "Processes" = "Processes";
 "Processor (CPU)" = "Processor (CPU)";
 "Processor work" = "Processor work";
+"Profile" = "Profile";
 "Profile name" = "Profile name";
 "Profiles" = "Profiles";
 "Pulse when the Mac gets hot" = "Pulse when the Mac gets hot";
@@ -889,6 +919,7 @@
 "Save Layout" = "Save Layout";
 "Save where every window is, and put them back" = "Save where every window is, and put them back";
 "Saved keys" = "Saved keys";
+"Saves this profile to a file" = "Saves this profile to a file";
 "Schedule" = "Schedule";
 "Screen Recording" = "Screen Recording";
 "Scroll to see the rest" = "Scroll to see the rest";
@@ -937,6 +968,7 @@
 "Show port %@" = "Show port %@";
 "Show table" = "Show table";
 "Show the island" = "Show the island";
+"Shown" = "Shown";
 "Shown on its tab in the popover. Leave it empty to use This Mac." = "Shown on its tab in the popover. Leave it empty to use This Mac.";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low.";
 "Shows a picture of each window" = "Shows a picture of each window";
@@ -1008,8 +1040,10 @@
 "Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened." = "Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened.";
 "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here." = "Sysbar is now made of extensions. Your settings were set back so you can choose them again; your stashes, clipboard, calls and devices are all still here.";
 "Sysbar is up to date" = "Sysbar is up to date";
+"Sysbar lives in" = "Sysbar lives in";
 "Sysbar needs to see the screen" = "Sysbar needs to see the screen";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent.";
+"Sysbar profiles" = "Sysbar profiles";
 "Sysbar shows its readouts in the menu bar and opens a panel from them." = "Sysbar shows its readouts in the menu bar and opens a panel from them.";
 "Sysbar stopped while recording." = "Sysbar stopped while recording.";
 "Sysbar stops loading it; the folder isn't touched." = "Sysbar stops loading it; the folder isn't touched.";
@@ -1055,6 +1089,7 @@
 "The fans are working hard but the heat is not going away. Check that the vents are free and the Mac is on a hard surface." = "The fans are working hard but the heat is not going away. Check that the vents are free and the Mac is on a hard surface.";
 "The faster you type, the brighter the light; it falls back when you slow down." = "The faster you type, the brighter the light; it falls back when you slow down.";
 "The fastest and the smallest, with more mistakes" = "The fastest and the smallest, with more mistakes";
+"The file is from a newer version of Sysbar." = "The file is from a newer version of Sysbar.";
 "The folder could not be changed" = "The folder could not be changed";
 "The four corners" = "The four corners";
 "The graph fills in as readings come in." = "The graph fills in as readings come in.";
@@ -1098,6 +1133,7 @@
 "This Mac has no fans; it cools itself by slowing down when it must." = "This Mac has no fans; it cools itself by slowing down when it must.";
 "This Mac's temperature sensors cannot be read." = "This Mac's temperature sensors cannot be read.";
 "This folder has no manifest.json." = "This folder has no manifest.json.";
+"This is not a Sysbar profiles file." = "This is not a Sysbar profiles file.";
 "This key is not one OpenCode Go covers, so it has no Go limits." = "This key is not one OpenCode Go covers, so it has no Go limits.";
 "This prints both. Over a VPN such as Tailscale, use the address the VPN shows instead." = "This prints both. Over a VPN such as Tailscale, use the address the VPN shows instead.";
 "This prints both. The .local name works on the same network; over a VPN such as Tailscale, use the address the VPN shows instead." = "This prints both. The .local name works on the same network; over a VPN such as Tailscale, use the address the VPN shows instead.";
@@ -1188,6 +1224,7 @@
 "Use" = "Use";
 "Use That History" = "Use That History";
 "Use Those Stashes" = "Use Those Stashes";
+"Use current settings" = "Use current settings";
 "Use fn⇧" = "Use fn⇧";
 "Use these shortcuts" = "Use these shortcuts";
 "Use ⌘Space" = "Use ⌘Space";
@@ -1239,6 +1276,7 @@
 "Where Sysbar lives, and how its readouts look there" = "Where Sysbar lives, and how its readouts look there";
 "Where Sysbar lives, and what sits beside the notch" = "Where Sysbar lives, and what sits beside the notch";
 "Where Sysbar lives, and what sits in its capsule" = "Where Sysbar lives, and what sits in its capsule";
+"Where Sysbar sits, when its island shows and whether apps are listed" = "Where Sysbar sits, when its island shows and whether apps are listed";
 "Where should Sysbar live?" = "Where should Sysbar live?";
 "Where your extensions sit; each one's page in Settings says when it shows" = "Where your extensions sit; each one's page in Settings says when it shows";
 "Which tools get an icon is chosen here. Where the icons sit is set on the Notch page." = "Which tools get an icon is chosen here. Where the icons sit is set on the Notch page.";

@@ -1057,6 +1057,23 @@ final class Preferences: ObservableObject {
         profiles[index] = profile
     }
 
+    /// Adds a copy of the profile right below it, off, and returns it.
+    @discardableResult
+    func duplicateProfile(_ id: UUID) -> Profile? {
+        guard let index = profiles.firstIndex(where: { $0.id == id }) else { return nil }
+        let copy = profiles[index].duplicated()
+        var list = profiles
+        list.insert(copy, at: index + 1)
+        profiles = list
+        return copy
+    }
+
+    /// Adds profiles read from a file at the end of the list.
+    func appendProfiles(_ imported: [Profile]) {
+        guard !imported.isEmpty else { return }
+        profiles = profiles + imported
+    }
+
     func deleteProfile(_ id: UUID) {
         profiles.removeAll { $0.id == id }
     }

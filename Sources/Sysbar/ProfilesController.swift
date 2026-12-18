@@ -84,7 +84,9 @@ final class ProfilesController: ObservableObject {
         }
         // Applies only when a profile starts or changes; leaving a profile just restores.
         if transition.activated != nil {
-            for action in newActions { provider(for: action)?.applyProfileAction(action) }
+            for action in newActions.sorted(by: { $0.applyOrder < $1.applyOrder }) {
+                provider(for: action)?.applyProfileAction(action)
+            }
         }
         appliedProfile = newProfile
         publish()

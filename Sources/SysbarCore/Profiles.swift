@@ -101,11 +101,13 @@ public enum ProfileTrigger: Codable, Equatable, Sendable {
     case externalDisplayConnected
     case externalDisplayDisconnected
     case idleAtLeast(minutes: Int)
+    /// Holds all the time: a profile that is on when no profile above it is, such as a Personal one.
+    case always
 
     /// What "+ Add trigger" offers, in menu order.
     public enum Kind: String, CaseIterable, Sendable {
         case pluggedIn, onBattery, batteryBelow, batteryAbove, appOpen, schedule
-        case externalDisplayConnected, externalDisplayDisconnected, idleAtLeast
+        case externalDisplayConnected, externalDisplayDisconnected, idleAtLeast, always
     }
 
     public var kind: Kind {
@@ -119,6 +121,7 @@ public enum ProfileTrigger: Codable, Equatable, Sendable {
         case .externalDisplayConnected: .externalDisplayConnected
         case .externalDisplayDisconnected: .externalDisplayDisconnected
         case .idleAtLeast: .idleAtLeast
+        case .always: .always
         }
     }
 
@@ -137,6 +140,7 @@ public enum ProfileTrigger: Codable, Equatable, Sendable {
         case .externalDisplayConnected: .externalDisplayConnected
         case .externalDisplayDisconnected: .externalDisplayDisconnected
         case .idleAtLeast: .idleAtLeast(minutes: 5)
+        case .always: .always
         }
     }
 
@@ -159,6 +163,8 @@ public enum ProfileTrigger: Codable, Equatable, Sendable {
             context.hasExternalDisplay
         case .externalDisplayDisconnected:
             !context.hasExternalDisplay
+        case .always:
+            true
         case .idleAtLeast(let minutes):
             context.idleSeconds >= Double(max(1, minutes)) * 60
         }
@@ -208,6 +214,10 @@ public enum ProfileAction: Codable, Equatable, Sendable {
     /// Turns one of Sysbar's extensions on or off. No longer offered: profiles use what extensions
     /// can do, not their switches. Kept so profiles saved with it still load.
     case switchExtension(feature: FeatureID, isOn: Bool)
+    /// Exactly these extensions are on, and every other one that can be switched is off.
+    case extensionSet(Set<FeatureID>)
+    /// The look of the notch or menu bar and whether the apps list shows.
+    case appearance(ProfileAppearance)
     case volume(percent: Int)
     /// The built-in display's brightness.
     case displayBrightness(percent: Int)
@@ -216,13 +226,13 @@ public enum ProfileAction: Codable, Equatable, Sendable {
     /// What an action controls, for the list and for the "+ Add action" menu.
     public enum Kind: String, CaseIterable, Sendable {
         case keepAwake, keepAwakeUntil, keepAwakeWhileApp, keepAwakeMovesMouse
-        case keyboardLight, keyboardLightMode, fan, timer, extensionSwitch, volume, displayBrightness, runShortcut
+        case keyboardLight, keyboardLightMode, fan, timer, extensionSwitch, extensionSet, appearance, volume, displayBrightness, runShortcut
     }
 
     /// One setting an action controls. A profile keeps one action per target; extension switches
     /// are separate per extension, so a profile can turn several on or off.
     public enum Target: Hashable, Sendable {
-        case keepAwake, keepAwakeMouse, keyboardLight, keyboardLightMode, fan, timer, volume, displayBrightness, runShortcut
+        case keepAwake, keepAwakeMouse, keyboardLight, keyboardLightMode, fan, timer, volume, extensionSet, appearance, displayBrightness, runShortcut
         case extensionSwitch(FeatureID)
     }
 
@@ -237,6 +247,8 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .fan: .fan
         case .timer: .timer
         case .switchExtension: .extensionSwitch
+        case .extensionSet: .extensionSet
+        case .appearance: .appearance
         case .volume: .volume
         case .displayBrightness: .displayBrightness
         case .runShortcut: .runShortcut
@@ -252,6 +264,8 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .fan: .fan
         case .timer: .timer
         case .switchExtension(let feature, _): .extensionSwitch(feature)
+        case .extensionSet: .extensionSet
+        case .appearance: .appearance
         case .volume: .volume
         case .displayBrightness: .displayBrightness
         case .runShortcut: .runShortcut
@@ -273,6 +287,8 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .fan(.manual): "fan.manual"
         case .timer(let timer): "timer.\(timer.rawValue)"
         case .switchExtension(let feature, let isOn): "extension.\(feature.rawValue).\(isOn)"
+        case .extensionSet: "extensions"
+        case .appearance: "appearance"
         case .volume: "volume"
         case .displayBrightness: "display.brightness"
         case .runShortcut: "runShortcut"
@@ -291,6 +307,8 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .fan: .fan(.automatic)
         case .timer: .timer(.startFocus)
         case .extensionSwitch: .switchExtension(feature: .keyboardLight, isOn: true)
+        case .extensionSet: .extensionSet([.clipboard])
+        case .appearance: .appearance(ProfileAppearance())
         case .volume: .volume(percent: 50)
         case .displayBrightness: .displayBrightness(percent: 70)
         case .runShortcut: .runShortcut("")
