@@ -589,7 +589,13 @@ final class ProcessListMode: CommandMode {
             let processes = RunningProcess.parse(ps: psOutput)
             let byPID = Dictionary(processes.map { ($0.pid, $0) }, uniquingKeysWith: { first, _ in first })
             let output = run("/usr/sbin/lsof", ["-nP", "-iTCP", "-sTCP:LISTEN", "-FpRcn"])
-            return ListeningPort.parse(lsof: output).map { port in
+            let listening = ListeningPort.parse(lsof: output)
+            let pids = Set(listening.map(\.pid)).sorted().map(String.init).joined(separator: ",")
+            let directories = pids.isEmpty ? [:] : ListeningPort.parse(
+                lsofDirectories: run("/usr/sbin/lsof", ["-nP", "-a", "-d", "cwd", "-Fpn", "-p", pids])
+            )
+            let home = NSHomeDirectory()
+            return listening.map { port in
                 let process = byPID[port.pid]
                 let processParent = process?.parentPID ?? 0
                 let parentPID = port.parentPID ?? (processParent > 0 ? processParent : nil)
@@ -598,7 +604,9 @@ final class ProcessListMode: CommandMode {
                 let title = label.map { "\($0) · :\(port.port)" } ?? ":\(port.port)"
                 return Row(
                     id: "\(port.pid):\(port.port)", pid: port.pid, title: title,
-                    detail: "\(port.command) · \(port.pid)", path: process?.path ?? port.command,
+                    detail: (["\(port.command) · \(port.pid)"]
+                        + (directories[port.pid].map { [ListeningPort.display(directory: $0, home: home)] } ?? [])
+                    ).joined(separator: " · "), path: process?.path ?? port.command,
                     appPath: process?.applicationPath,
                     parentPID: parentPID, parentName: parentName,
                     processName: port.command, port: port.port,

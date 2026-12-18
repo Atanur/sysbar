@@ -299,6 +299,20 @@ import Testing
         ])
     }
 
+    @Test func readsWorkingDirectoriesPerProcess() {
+        let output = "p501\nfcwd\nn/Users/me/dev/app\np88\nfcwd\nn/Users/me/My Project\np7\nfcwd\nn/\n"
+        #expect(ListeningPort.parse(lsofDirectories: output) == [
+            501: "/Users/me/dev/app", 88: "/Users/me/My Project", 7: "/",
+        ])
+    }
+
+    @Test func shortensTheHomeFolderInADirectory() {
+        #expect(ListeningPort.display(directory: "/Users/me/dev/app", home: "/Users/me") == "~/dev/app")
+        #expect(ListeningPort.display(directory: "/Users/me", home: "/Users/me") == "~")
+        #expect(ListeningPort.display(directory: "/Users/meow/x", home: "/Users/me") == "/Users/meow/x")
+        #expect(ListeningPort.display(directory: "/", home: "/Users/me") == "/")
+    }
+
     @Test func sortsByCPUOrMemoryWithBothColumnsRead() {
         let processes = [
             RunningProcess(pid: 1, cpu: 1, memory: 500, name: "small"),
