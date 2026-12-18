@@ -106,6 +106,14 @@ struct CommandBarSettingsPage: View {
                 ) {
                     AliasesEditor(preferences: preferences)
                 }
+                RowDivider()
+                SubpageRow(
+                    title: L("Named ports"),
+                    value: preferences.commandBarNamedPorts.isEmpty ? L("None") : "\(preferences.commandBarNamedPorts.count)",
+                    description: L("A label shown beside a port in Listening Ports. Add one here or press ⌘N on a port there.")
+                ) {
+                    NamedPortsEditor(preferences: preferences)
+                }
             }
 
             SettingsGroup(footer: L("Sysbar counts how often and how lately you run each command, and what you typed before, on this Mac only, to put them in order. Apps also rise with how often macOS has seen them opened.")) {

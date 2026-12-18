@@ -273,21 +273,88 @@ import Testing
 }
 
 @Suite struct ProcessListTests {
-    @Test func readsPsLines() {
-        let output = "  123  12.5  2048 /Applications/Safari.app/Contents/MacOS/Safari\n 7 0.0 16 /usr/sbin/syslogd\nbad line\n"
+    @Test func readsPsLinesWithAndWithoutParent() {
+        let output = "  123  100  12.5  2048 /Applications/Safari.app/Contents/MacOS/Safari\n 7 0.0 16 /usr/sbin/syslogd\n 9  1  0.5  64 /System/Library/CoreServices/WindowServer\nbad line\n"
         let processes = RunningProcess.parse(ps: output)
         #expect(processes == [
-            RunningProcess(pid: 123, cpu: 12.5, memory: 2_097_152, name: "Safari"),
-            RunningProcess(pid: 7, cpu: 0, memory: 16_384, name: "syslogd"),
+            RunningProcess(
+                pid: 123, parentPID: 100, cpu: 12.5, memory: 2_097_152, name: "Safari",
+                path: "/Applications/Safari.app/Contents/MacOS/Safari"
+            ),
+            RunningProcess(pid: 7, cpu: 0, memory: 16_384, name: "syslogd", path: "/usr/sbin/syslogd"),
+            RunningProcess(
+                pid: 9, parentPID: 1, cpu: 0.5, memory: 65_536, name: "WindowServer",
+                path: "/System/Library/CoreServices/WindowServer"
+            ),
         ])
+        #expect(processes[0].applicationPath == "/Applications/Safari.app")
+        #expect(processes[1].applicationPath == nil)
     }
 
     @Test func readsListeningPortsOncePerProcess() {
-        let output = "p501\ncnode\nn*:3000\nn[::1]:3000\np88\ncpostgres\nn127.0.0.1:5432\n"
+        let output = "p501\nR500\ncnode\nn*:3000\nn[::1]:3000\np88\ncpostgres\nn127.0.0.1:5432\n"
         #expect(ListeningPort.parse(lsof: output) == [
-            ListeningPort(pid: 501, command: "node", port: 3000),
+            ListeningPort(pid: 501, command: "node", port: 3000, parentPID: 500),
             ListeningPort(pid: 88, command: "postgres", port: 5432),
         ])
+    }
+
+    @Test func sortsByCPUOrMemoryWithBothColumnsRead() {
+        let processes = [
+            RunningProcess(pid: 1, cpu: 1, memory: 500, name: "small"),
+            RunningProcess(pid: 2, cpu: 20, memory: 100, name: "busy"),
+            RunningProcess(pid: 3, cpu: 2, memory: 900, name: "large"),
+        ]
+        #expect(RunningProcess.sorted(processes, by: .cpu).map(\.name) == ["busy", "large", "small"])
+        #expect(RunningProcess.sorted(processes, by: .memory).map(\.name) == ["large", "small", "busy"])
+    }
+
+    @Test func systemProcessesAlwaysAskEvenWhenForced() {
+        #expect(ProcessPolicy.isSystemProcess("launchd"))
+        #expect(ProcessPolicy.isSystemProcess("WindowServer"))
+        #expect(ProcessPolicy.isSystemProcess("loginwindow"))
+        #expect(!ProcessPolicy.isSystemProcess("Safari"))
+        #expect(ProcessPolicy.requiresConfirmation(name: "Safari"))
+        #expect(!ProcessPolicy.requiresConfirmation(name: "Safari", force: true))
+        for name in ProcessPolicy.systemProcessNames {
+            #expect(ProcessPolicy.requiresConfirmation(name: name))
+            #expect(ProcessPolicy.requiresConfirmation(name: name, force: true))
+        }
+        #expect(ProcessPolicy.requiresConfirmation(names: ["node", "Safari"], force: true) == false)
+        #expect(ProcessPolicy.requiresConfirmation(names: ["node", "launchd"], force: true))
+    }
+
+    @Test func aKillIsOnlyDoneWhenTheProcessHasExited() {
+        #expect(KillOutcome.resolve(signalSent: true, stillRunning: false) == .exited)
+        #expect(KillOutcome.resolve(signalSent: true, stillRunning: false).succeeded)
+        #expect(KillOutcome.resolve(signalSent: true, stillRunning: true) == .stillRunning)
+        #expect(KillOutcome.resolve(signalSent: true, stillRunning: true).failed)
+        #expect(KillOutcome.resolve(signalSent: false, stillRunning: true) == .refused)
+        #expect(KillOutcome.resolve(signalSent: false, stillRunning: false).failed)
+    }
+
+    @Test func readsKillPortCommands() {
+        #expect(CommandPortKill.parse("kill port 3000") == 3000)
+        #expect(CommandPortKill.parse("port kill 8080") == 8080)
+        #expect(CommandPortKill.parse("port 5432 kill") == 5432)
+        #expect(CommandPortKill.parse("kill port 0") == nil)
+        #expect(CommandPortKill.parse("kill port 70000") == nil)
+        #expect(CommandPortKill.parse("kill node") == nil)
+        #expect(CommandPortKill.parse("port 3000") == nil)
+    }
+
+    @Test func namedPortsSetAndNormalizeLabels() {
+        var ports = NamedPort.setting("  Frontend  ", for: 3000, in: [])
+        #expect(ports == [NamedPort(port: 3000, name: "Frontend")])
+        ports = NamedPort.setting("API", for: 8080, in: ports)
+        #expect(ports.map(\.port) == [3000, 8080])
+        #expect(NamedPort.label(for: 8080, in: ports) == "API")
+        ports = NamedPort.setting(" ", for: 3000, in: ports)
+        #expect(ports == [NamedPort(port: 8080, name: "API")])
+        #expect(NamedPort.normalized([
+            NamedPort(port: 0, name: "bad"), NamedPort(port: 80, name: " "), NamedPort(port: 22, name: "SSH"),
+            NamedPort(port: 22, name: "Duplicate"),
+        ]) == [NamedPort(port: 22, name: "SSH")])
     }
 }
 

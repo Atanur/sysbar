@@ -572,6 +572,7 @@ final class CommandBarController {
         if (panel.firstResponder as? NSTextView)?.hasMarkedText() == true { return false }
         if let mode = model.mode {
             if event.keyCode == 53 {
+                if mode.handleEscape() { return true }
                 leaveMode()
                 return true
             }

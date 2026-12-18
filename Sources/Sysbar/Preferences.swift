@@ -83,6 +83,8 @@ final class Preferences: ObservableObject {
         static let commandBarTranslateTarget = "commandBarTranslateTarget"
         static let commandBarFileSearch = "commandBarFileSearch"
         static let commandBarPinnedFolders = "commandBarPinnedFolders"
+        static let commandBarNamedPorts = "commandBarNamedPorts"
+        static let commandBarProcessSort = "commandBarProcessSort"
         static let switcherShortcut = "switcherShortcut"
         static let arrangeEnabled = "arrangeEnabled"
         static let arrangeShortcuts = "arrangeShortcuts"
@@ -419,6 +421,14 @@ final class Preferences: ObservableObject {
     /// Folders kept at the top of folder search, by path.
     @Published var commandBarPinnedFolders: [String] {
         didSet { defaults.set(commandBarPinnedFolders, forKey: Key.commandBarPinnedFolders) }
+    }
+    /// Labels the user gave ports, shown beside each port in the Listening Ports list.
+    @Published var commandBarNamedPorts: [NamedPort] {
+        didSet { defaults.set(try? JSONEncoder().encode(commandBarNamedPorts), forKey: Key.commandBarNamedPorts) }
+    }
+    /// Whether the process list sorts by CPU or by memory.
+    @Published var commandBarProcessSort: ProcessSort {
+        didSet { defaults.set(commandBarProcessSort.rawValue, forKey: Key.commandBarProcessSort) }
     }
 
     /// Exactly `appSlotCount` slots, padded with free ones.
@@ -822,6 +832,12 @@ final class Preferences: ObservableObject {
         commandBarFileSearch = defaults.data(forKey: Key.commandBarFileSearch)
             .flatMap { try? JSONDecoder().decode(CommandFileSearchSettings.self, from: $0) } ?? .standard
         commandBarPinnedFolders = defaults.stringArray(forKey: Key.commandBarPinnedFolders) ?? []
+        commandBarNamedPorts = NamedPort.normalized(
+            defaults.data(forKey: Key.commandBarNamedPorts)
+                .flatMap { try? JSONDecoder().decode([NamedPort].self, from: $0) } ?? []
+        )
+        commandBarProcessSort = defaults.string(forKey: Key.commandBarProcessSort)
+            .flatMap(ProcessSort.init(rawValue:)) ?? .cpu
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
@@ -988,6 +1004,8 @@ final class Preferences: ObservableObject {
         commandBarTranslateTarget = Self.defaultTranslateTarget
         commandBarFileSearch = .standard
         commandBarPinnedFolders = []
+        commandBarNamedPorts = []
+        commandBarProcessSort = .cpu
         arrangeEnabled = false
         arrangeShortcuts = [:]
         arrangeModifiers = .standard
