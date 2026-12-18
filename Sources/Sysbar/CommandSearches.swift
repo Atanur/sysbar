@@ -1,25 +1,25 @@
 import AppKit
 import SysbarCore
 
-/// Files whose names match, from Spotlight's index, newest used first. A search runs after a short
-/// pause in typing, and only the latest one's results are kept.
+/// Files and folders whose names match, from Spotlight's index, newest used first. A search runs after
+/// a short pause in typing, and only the latest one's results are kept. It can be narrowed to folders
+/// only and to one folder's path.
 @MainActor
 final class FileSearch: NSObject {
-    static let limit = 8
-    /// How many of Spotlight's matches are looked through for the few shown.
-    private static let scanned = 300
-    /// Folders full of files nobody opens by name: build output, dependencies, app data.
-    private static let skipped = [
-        "/node_modules/", "/.git/", "/target/", "/build/", "/.build/", "/DerivedData/", "/Library/", "/Pods/", "/.venv/",
-        "/venv/", "/__pycache__/", "/dist/", "/.cache/", "/vendor/",
-    ]
-
-    /// A file whose name has a word starting with what was typed, outside build and app-data folders.
-    private static func isWorthShowing(_ path: String, typed: String) -> Bool {
-        guard !skipped.contains(where: path.contains), !path.split(separator: "/").contains(where: { $0.hasPrefix(".") }) else { return false }
-        let name = (path as NSString).lastPathComponent
-        return (CommandMatch.score(typed, title: name) ?? 0) >= 600
+    struct Request: Equatable {
+        var text: String
+        var foldersOnly: Bool
+        var scope: URL?
+        var settings: CommandFileSearchSettings
     }
+
+    struct Result: Equatable {
+        let url: URL
+        let isFolder: Bool
+    }
+
+    /// How many of Spotlight's matches are looked through for each result shown.
+    private static let scannedPerResult = 40
     private var query: NSMetadataQuery?
     private var pending: DispatchWorkItem?
     /// Where the search stands, for the line beside the search field.
@@ -29,25 +29,28 @@ final class FileSearch: NSObject {
         case done(count: Int, milliseconds: Int)
     }
 
-    /// The files found for the text last searched.
-    private(set) var results: [URL] = []
-    private(set) var searchedText = ""
+    /// The results found for the request last searched.
+    private(set) var results: [Result] = []
+    private(set) var request: Request?
     private(set) var state = State.idle
     private var startedAt = Date()
     var onChange: () -> Void = {}
 
-    func search(_ text: String) {
+    func search(_ request: Request) {
         pending?.cancel()
-        let typed = text.trimmingCharacters(in: .whitespaces)
-        guard typed.count >= 2 else {
+        var request = request
+        let typed = request.text.trimmingCharacters(in: .whitespaces)
+        request.text = typed
+        let minimum = request.foldersOnly ? 1 : 2
+        guard typed.count >= minimum else {
             stop()
             results = []
-            searchedText = typed
+            self.request = request
             state = .idle
             return
         }
         let work = DispatchWorkItem { [weak self] in
-            MainActor.assumeIsolated { self?.start(typed) }
+            MainActor.assumeIsolated { self?.start(request) }
         }
         pending = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
@@ -60,15 +63,15 @@ final class FileSearch: NSObject {
         query = nil
     }
 
-    private func start(_ text: String) {
+    private func start(_ request: Request) {
         stop()
         let query = NSMetadataQuery()
-        query.predicate = NSPredicate(format: "kMDItemDisplayName LIKE[cd] %@ AND NOT (kMDItemContentType == 'com.apple.application-bundle')", "*\(text)*")
-        query.searchScopes = [NSMetadataQueryUserHomeScope]
+        query.predicate = CommandFileSearch.predicate(typed: request.text, foldersOnly: request.foldersOnly)
+        query.searchScopes = CommandFileSearch.searchScopes(scope: request.scope)
         query.sortDescriptors = [NSSortDescriptor(key: NSMetadataItemLastUsedDateKey, ascending: false)]
         NotificationCenter.default.addObserver(self, selector: #selector(gathered), name: .NSMetadataQueryDidFinishGathering, object: query)
         self.query = query
-        searchedText = text
+        self.request = request
         startedAt = Date()
         state = .searching
         onChange()
@@ -76,15 +79,24 @@ final class FileSearch: NSObject {
     }
 
     @objc private func gathered(_ notification: Notification) {
-        guard let query = notification.object as? NSMetadataQuery, query === self.query else { return }
+        guard let query = notification.object as? NSMetadataQuery, query === self.query, let request else { return }
         query.disableUpdates()
-        let typed = searchedText
-        var found: [URL] = []
-        for index in 0..<min(query.resultCount, Self.scanned) where found.count < Self.limit {
-            guard let path = (query.result(at: index) as? NSMetadataItem)?.value(forAttribute: NSMetadataItemPathKey) as? String,
-                  Self.isWorthShowing(path, typed: typed)
-            else { continue }
-            found.append(URL(fileURLWithPath: path))
+        var found: [Result] = []
+        let maxResults = request.settings.maxResults
+        let scanned = max(300, maxResults * Self.scannedPerResult)
+        for index in 0..<min(query.resultCount, scanned) where found.count < maxResults {
+            guard let path = (query.result(at: index) as? NSMetadataItem)?.value(forAttribute: NSMetadataItemPathKey) as? String else { continue }
+            let url = URL(fileURLWithPath: path)
+            var isDirectory: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) else { continue }
+            let isFolder = isDirectory.boolValue
+            if request.foldersOnly, !isFolder { continue }
+            guard CommandFileFilter.isShown(path, typed: request.text, foldersOnly: request.foldersOnly, settings: request.settings) else { continue }
+            if request.settings.hidesPackageContents,
+               (try? url.resourceValues(forKeys: [.isPackageKey]).isPackage) == true {
+                continue
+            }
+            found.append(Result(url: url, isFolder: isFolder))
         }
         results = found
         state = .done(count: found.count, milliseconds: Int(Date().timeIntervalSince(startedAt) * 1_000))

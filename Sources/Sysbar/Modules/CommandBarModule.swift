@@ -71,7 +71,7 @@ final class CommandBarModule: SysbarModule {
     }
 
     private func forgetData() {
-        for key in ["commandBarUsage", "commandBarCurrencyRates", "commandBarCurrencyFetched"] {
+        for key in ["commandBarUsage", "commandBarCurrencyRates", "commandBarCurrencyFetched", "commandBarFileSearch", "commandBarPinnedFolders"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
     }

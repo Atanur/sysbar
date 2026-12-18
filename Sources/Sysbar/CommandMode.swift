@@ -24,6 +24,9 @@ class CommandMode: ObservableObject {
     /// Answers Return, the arrows and the like; false leaves the key to the focused field.
     func handle(_ event: NSEvent) -> Bool { false }
 
+    /// Escape inside the mode: a panel or an editor can close before Escape leaves the mode.
+    func handleEscape() -> Bool { false }
+
     func makeView() -> AnyView { AnyView(EmptyView()) }
 
     /// Called once it is on screen, to load what it shows.

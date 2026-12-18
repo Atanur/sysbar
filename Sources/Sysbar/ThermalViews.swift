@@ -14,17 +14,33 @@ struct FansTabPage: View {
 
     private var reading: ThermalReading? { history.items.last?.thermal }
     private var assessment: ThermalAssessment? { ThermalAssessment.assess(history.items) }
+    private var sources: [ThermalSource] {
+        ThermalSource.allCases.filter { reading?.celsius($0) != nil }
+    }
 
     var body: some View {
         if isWide {
-            HStack(alignment: .top, spacing: 10) {
-                VStack(spacing: 10) { hero; sensors }
-                    .frame(maxWidth: .infinity)
-                VStack(spacing: 10) { graph; fanCard }
-                    .frame(maxWidth: .infinity)
+            VStack(spacing: FansLayout.rowSpacing) {
+                EqualHeightRow(spacing: FansLayout.columnSpacing, minimumHeight: FansLayout.summaryMinimumHeight) {
+                    hero.tabCard(fillsHeight: true)
+                    graph.tabCard(fillsHeight: true)
+                }
+                if sources.isEmpty {
+                    fanCard.tabCard()
+                } else {
+                    EqualHeightRow(spacing: FansLayout.columnSpacing) {
+                        sensors
+                        fanCard.tabCard(fillsHeight: true)
+                    }
+                }
             }
         } else {
-            VStack(spacing: 10) { hero; sensors; graph; fanCard }
+            VStack(spacing: FansLayout.rowSpacing) {
+                hero.tabCard()
+                sensors
+                graph.tabCard()
+                fanCard.tabCard()
+            }
         }
     }
 
@@ -51,7 +67,6 @@ struct FansTabPage: View {
                 }
             }
         }
-        .tabCard()
         .accessibilityElement(children: .combine)
     }
 
@@ -81,9 +96,10 @@ struct FansTabPage: View {
     /// A tile per part: its temperature and a bar of how hot that is, the warmest part marked. In a
     /// row of four in the popover; two by two under the notch, which balances the two columns.
     private var sensors: some View {
-        let sources = ThermalSource.allCases.filter { reading?.celsius($0) != nil }
-        let columns = max(min(sources.count, isWide ? 2 : 4), 1)
-        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: columns), spacing: 6) {
+        let columns = FansLayout.sensorColumns(sourceCount: sources.count, isWide: isWide)
+        return SensorTileGrid(
+            columns: columns, spacing: FansLayout.sensorSpacing, minimumTileHeight: FansLayout.sensorMinimumHeight
+        ) {
             ForEach(sources, id: \.self) { source in
                 if let celsius = reading?.celsius(source) { sensorTile(source, celsius: celsius) }
             }
@@ -104,7 +120,10 @@ struct FansTabPage: View {
             FillBar(fraction: TemperatureGauge.fraction(celsius), color: level.color)
         }
         .padding(8)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(
+            maxWidth: .infinity, minHeight: FansLayout.sensorMinimumHeight, maxHeight: .infinity,
+            alignment: .topLeading
+        )
         .background(
             RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.primary.opacity(isWarmest ? 0.1 : 0.05))
         )
@@ -144,7 +163,6 @@ struct FansTabPage: View {
                     .frame(maxWidth: .infinity, minHeight: 52)
             }
         }
-        .tabCard()
     }
 
     // MARK: Fans
@@ -163,14 +181,12 @@ struct FansTabPage: View {
                 if helper.state == .ready, case .manual(let fraction) = fans.mode { manualControls(fraction) }
                 helperNotes
             }
-            .tabCard()
         } else {
             HStack(spacing: 8) {
                 Image(systemName: "fan.slash").foregroundStyle(.secondary)
                 Text(L("This Mac has no fans; it cools itself by slowing down when it must."))
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
-            .tabCard()
         }
     }
 
@@ -353,14 +369,97 @@ struct Chip: View {
 }
 
 extension View {
-    /// The card every tab's blocks sit on, the same as the System page's metric cards.
-    func tabCard() -> some View {
+    /// The card every tab's blocks sit on, the same as the System page's metric cards. `fillsHeight`
+    /// stretches the card to the height its row shares, with its content at the top.
+    func tabCard(fillsHeight: Bool = false) -> some View {
         padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(
+                maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil,
+                alignment: fillsHeight ? .topLeading : .leading
+            )
             .background(
                 Color.primary.opacity(0.06),
                 in: RoundedRectangle(cornerRadius: MetricCardStyle.corner, style: .continuous)
             )
+    }
+}
+
+/// Lays its children side by side in equal-width columns, all as tall as the tallest child (and at
+/// least `minimumHeight`), so paired cards in a row share their height.
+private struct EqualHeightRow: Layout {
+    let spacing: CGFloat
+    var minimumHeight: CGFloat = 0
+
+    private func naturalHeights(_ subviews: Subviews, width: CGFloat) -> [CGFloat] {
+        let column = FansLayout.columnWidth(totalWidth: width, count: subviews.count, spacing: spacing)
+        return subviews.map { $0.sizeThatFits(ProposedViewSize(width: column, height: nil)).height }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 0
+        let height = FansLayout.rowHeight(naturalHeights: naturalHeights(subviews, width: width), minimum: minimumHeight)
+        return CGSize(width: width, height: max(height, proposal.height ?? 0))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard !subviews.isEmpty else { return }
+        let column = FansLayout.columnWidth(totalWidth: bounds.width, count: subviews.count, spacing: spacing)
+        var x = bounds.minX
+        for subview in subviews {
+            subview.place(
+                at: CGPoint(x: x, y: bounds.minY),
+                proposal: ProposedViewSize(width: column, height: bounds.height)
+            )
+            x += column + spacing
+        }
+    }
+}
+
+/// Lays sensor tiles in equal-width columns, every tile the same height: as tall as the tallest
+/// tile and at least `minimumTileHeight`. When its row asks for more height than the tiles need,
+/// the extra height is split evenly across the tile rows so the grid reaches the bottom edge.
+private struct SensorTileGrid: Layout {
+    let columns: Int
+    let spacing: CGFloat
+    let minimumTileHeight: CGFloat
+
+    private func tileHeight(_ subviews: Subviews, width: CGFloat) -> CGFloat {
+        let column = FansLayout.columnWidth(totalWidth: width, count: columns, spacing: spacing)
+        let natural = subviews.map { $0.sizeThatFits(ProposedViewSize(width: column, height: nil)).height }
+        return FansLayout.sensorTileHeight(naturalHeights: natural, minimum: minimumTileHeight)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 0
+        let rows = FansLayout.sensorRowCount(count: subviews.count, columns: columns)
+        guard rows > 0 else { return CGSize(width: width, height: 0) }
+        let height = FansLayout.sensorGridHeight(
+            count: subviews.count, columns: columns,
+            tileHeight: tileHeight(subviews, width: width), spacing: spacing
+        )
+        return CGSize(width: width, height: max(height, proposal.height ?? 0))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let count = subviews.count
+        let rows = FansLayout.sensorRowCount(count: count, columns: columns)
+        guard rows > 0 else { return }
+        let columnCount = max(columns, 1)
+        let columnWidth = FansLayout.columnWidth(totalWidth: bounds.width, count: columnCount, spacing: spacing)
+        let tile = tileHeight(subviews, width: bounds.width)
+        let rowHeight = FansLayout.filledSensorRowHeight(
+            totalHeight: bounds.height, rows: rows, tileHeight: tile, spacing: spacing
+        )
+        for (index, subview) in subviews.enumerated() {
+            let row = index / columnCount
+            let column = index % columnCount
+            let x = bounds.minX + CGFloat(column) * (columnWidth + spacing)
+            let y = bounds.minY + CGFloat(row) * (rowHeight + spacing)
+            subview.place(
+                at: CGPoint(x: x, y: y),
+                proposal: ProposedViewSize(width: columnWidth, height: rowHeight)
+            )
+        }
     }
 }
 

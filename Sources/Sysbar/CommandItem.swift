@@ -6,7 +6,7 @@ enum CommandSection: Equatable {
     /// What the typed text itself makes: a sum, a conversion, a time.
     case results
     case recent
-    case apps, commands, extensions, snippets, files, web, emoji
+    case apps, commands, extensions, snippets, files, folders, web, emoji
 
     var title: String {
         switch self {
@@ -17,6 +17,7 @@ enum CommandSection: Equatable {
         case .extensions: L("Extensions")
         case .snippets: L("Snippets")
         case .files: L("Files")
+        case .folders: L("Folders")
         case .web: L("Web")
         case .emoji: L("Emoji")
         }
@@ -74,6 +75,8 @@ struct CommandItem: Identifiable {
     var section: CommandSection = .commands
     /// The quick key (1 to 5) that opens it, shown at its end.
     var quickKey: Int?
+    /// Whether it opens a folder, for the folder actions and the "Open in Finder" verb.
+    var isFolder = false
 
     var candidate: CommandCandidate { CommandCandidate(id: id, title: title, keywords: keywords, popularity: popularity) }
 

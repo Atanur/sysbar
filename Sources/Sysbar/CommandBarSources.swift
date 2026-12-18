@@ -27,19 +27,25 @@ enum CommandBarSources {
         if isOn(.processes) {
             items.append(CommandItem(
                 id: "mode:processes", title: L("Quit a Process"), subtitle: L("Processes"), icon: .symbol("xmark.octagon"),
-                keywords: ["kill", "process", "force quit", L("Processes")], action: .mode { ProcessListMode(kind: .processes) }
+                keywords: ["kill", "process", "force quit", L("Processes")], action: .mode { ProcessListMode(kind: .processes, preferences: preferences) }
             ))
         }
         if isOn(.ports) {
             items.append(CommandItem(
                 id: "mode:ports", title: L("Listening Ports"), subtitle: L("Network"), icon: .symbol("network"),
-                keywords: ["port", "ports", "lsof", "server"], action: .mode { ProcessListMode(kind: .ports) }
+                keywords: ["port", "ports", "lsof", "server"], action: .mode { ProcessListMode(kind: .ports, preferences: preferences) }
             ))
         }
         if isOn(.emoji) {
             items.append(CommandItem(
                 id: "mode:emoji", title: L("Search Emoji"), subtitle: L("Type : and a name"), icon: .text("😀"),
                 keywords: ["emoji", "smiley"], action: .search(":")
+            ))
+        }
+        if isOn(.files) {
+            items.append(CommandItem(
+                id: "mode:folders", title: L("Search Folders"), subtitle: L("Folders"), icon: .symbol("folder"),
+                keywords: ["folder", "folders", "directory", "dir", "klasor"], action: .search("/")
             ))
         }
         return items
@@ -69,11 +75,13 @@ enum CommandBarSources {
         }
     }
 
-    static func fileItem(_ url: URL) -> CommandItem {
+    static func fileItem(_ url: URL, isFolder: Bool = false, foldersOnly: Bool = false) -> CommandItem {
         let folder = url.deletingLastPathComponent().path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
         return CommandItem(
-            id: "file:\(url.path)", title: FileManager.default.displayName(atPath: url.path), subtitle: folder,
-            icon: .file(url), action: .open(url), counts: false, section: .files
+            id: isFolder ? "folder:\(url.path)" : "file:\(url.path)",
+            title: FileManager.default.displayName(atPath: url.path), subtitle: folder,
+            icon: .file(url), action: .open(url), counts: isFolder,
+            section: foldersOnly ? .folders : .files, isFolder: isFolder
         )
     }
 
@@ -114,6 +122,9 @@ enum CommandBarSources {
         if isOn(.timeZones), let zone = CommandTimeZones.match(text) {
             items.append(timeItem(zone))
         }
+        if preferences.colorPickerEnabled, let color = ColorValue.parse(text) {
+            items += colorItems(color)
+        }
         if let startCountdown, isOn(.sysbar), let seconds = CommandDuration.parse(text) {
             items.append(CommandItem(
                 id: "typed:countdown", title: L("Start a %@ countdown", TimerController.length(seconds)), subtitle: L("Timers"),
@@ -143,16 +154,24 @@ enum CommandBarSources {
                 action: .mode { TranslateMode(preferences: preferences, text: rest) }, counts: false, section: .results
             )]
         }
+        if isOn(.ports), let port = CommandPortKill.parse(text) {
+            return [CommandItem(
+                id: "typed:killPort", title: L("Kill the process on port %@", "\(port)"), subtitle: L("Ports"),
+                icon: .symbol("network"),
+                action: .mode { ProcessListMode(kind: .ports, preferences: preferences, filter: "\(port)", pendingKillPort: port) },
+                counts: false, section: .results
+            )]
+        }
         if isOn(.processes), ["kill", "quit"].contains(word) {
             return [CommandItem(
                 id: "typed:kill", title: L("Quit processes matching “%@”", rest), subtitle: L("Processes"), icon: .symbol("xmark.octagon"),
-                action: .mode { ProcessListMode(kind: .processes, filter: rest) }, counts: false, section: .results
+                action: .mode { ProcessListMode(kind: .processes, preferences: preferences, filter: rest) }, counts: false, section: .results
             )]
         }
         if isOn(.ports), ["port", "ports"].contains(word) {
             return [CommandItem(
                 id: "typed:port", title: L("Show port %@", rest), subtitle: L("Network"), icon: .symbol("network"),
-                action: .mode { ProcessListMode(kind: .ports, filter: rest) }, counts: false, section: .results
+                action: .mode { ProcessListMode(kind: .ports, preferences: preferences, filter: rest) }, counts: false, section: .results
             )]
         }
         return []
@@ -195,6 +214,18 @@ enum CommandBarSources {
             subtitle: converted == nil ? L("Loading rates…") : L("%@ · Return opens Currency", from),
             icon: .symbol("dollarsign.arrow.circlepath"), action: .mode { CurrencyMode(request: request) }, counts: false, section: .results
         )
+    }
+
+    /// A color typed or pasted into the bar, in every format, each row copying its own text.
+    private static func colorItems(_ color: ColorValue) -> [CommandItem] {
+        ColorFormat.allCases.map { format in
+            let value = color.formatted(as: format)
+            return CommandItem(
+                id: "typed:color:\(format.rawValue)", title: value,
+                subtitle: "\(format.title) · \(L("Color"))", icon: .symbol("eyedropper"),
+                action: .copy(value), counts: false, section: .results
+            )
+        }
     }
 
     private static func timeItem(_ zone: TimeZone) -> CommandItem {

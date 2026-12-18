@@ -3,12 +3,12 @@ import Foundation
 /// One of Sysbar's own features, as the Extensions page lists it. Each will become a module that can
 /// be installed and removed on its own; for now each is built in and turned on and off.
 public enum FeatureID: String, CaseIterable, Codable, Sendable {
-    case system, fans, keepAwake, stash, clipboard, timers, switcher, commandBar, arrange, dictation, meetings, agentUsage, textRecognition, keyboardLight, devices
+    case system, fans, keepAwake, stash, clipboard, timers, switcher, commandBar, arrange, dictation, meetings, agentUsage, textRecognition, keyboardLight, devices, colorPicker
 
     /// What the feature uses beyond Sysbar itself, in the order the list shows it.
     public var uses: [FeatureUse] {
         switch self {
-        case .system, .timers:
+        case .system, .timers, .colorPicker:
             []
         case .keyboardLight:
             [FeatureUse(.accessibility, L("Typing glow: sees that a key was pressed in any app, never which one"), isOptional: true)]
@@ -83,6 +83,7 @@ public enum FeatureID: String, CaseIterable, Codable, Sendable {
         case .textRecognition: .textRecognition
         case .keyboardLight: .keyboardLight
         case .devices: .thisMac
+        case .colorPicker: .colorPicker
         }
     }
 
