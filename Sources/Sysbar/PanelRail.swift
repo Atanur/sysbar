@@ -42,7 +42,7 @@ private struct RailRow: ViewModifier {
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: 8, style: .continuous)
-        let fill = selected ? tint.opacity(0.16) : Color.primary.opacity(highlighted ? 0.14 : hovering ? 0.08 : 0.04)
+        let fill = selected ? tint.opacity(0.16) : Color.primary.opacity(highlighted ? 0.14 : hovering ? 0.08 : 0.06)
         let border = selected ? tint.opacity(0.45) : Color.primary.opacity(highlighted ? 0.45 : 0)
         content
             .padding(.horizontal, 9)
