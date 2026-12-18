@@ -3,6 +3,14 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.22.0 — 2026-12-19
+
+- **Color picker.** A new built-in extension. Pick any color on screen with the eyedropper from the Command Bar, a shortcut you record, or an optional menu bar button, and it is copied in the format you choose: HEX, RGB, HSL, OKLCH, Display P3, or a Swift or CSS snippet. Type or paste a color in the Command Bar (hex, rgb, hsl, oklch, display-p3 or a color name) to convert it. A short history keeps your colors across restarts, with favorites and named groups; click one to copy it again.
+- **Folder search in the Command Bar.** Type `/` or `folder:` (or use the folder toggle) to find folders, newest used first and pinned ones on top. Press ⌘K for Open in Finder, Search Inside, Show in Finder, Copy Path, Reveal Parent, Pin, and Move Finder Selection Here. Search Inside scopes the search to that folder, and Escape steps back out. The Command Bar settings can hide Library folders and package contents and cap the results.
+- **Processes and ports reach Kill Process and Port Manager.** Sort processes by CPU or memory, Kill All with the same name, Restart an app, Copy Path and Show in Finder. For ports: Kill Parent, Show Info, Copy Info and `kill port 3000`. A process that will not quit stays listed as "still running", ⌘↩ force kills it, and system processes always ask first. Give a port a name with ⌘N.
+- **Translate is easier to start.** The text box takes the keyboard as soon as the mode opens, the language menus list your recent languages first, and one click brings back your last pair. Choosing the same language on both sides swaps them instead of translating into itself.
+- **A tidier Fans tab.** The cards are the same height, and the unselected Timer button in the rail is gray.
+
 ## 0.21.1 — 2026-12-18
 
 - **Opening a profile no longer crashes Sysbar.** The action list read Bluetooth's state, which makes macOS ask for a permission it cannot show. The Bluetooth action is gone; Wi-Fi and Low Power Mode stay.
