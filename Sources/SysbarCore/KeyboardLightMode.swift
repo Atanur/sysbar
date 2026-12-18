@@ -1,7 +1,7 @@
 import Foundation
 
 /// What drives the keyboard light.
-public enum KeyboardLightMode: String, CaseIterable, Sendable {
+public enum KeyboardLightMode: String, CaseIterable, Codable, Sendable {
     /// Only the user: the switch and the brightness.
     case manual
     /// Off while the keyboard and mouse are left alone, back on when they are used.

@@ -358,6 +358,16 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(try JSONDecoder().decode([ProfileAction].self, from: data) == actions)
     }
 
+    @Test func keyboardLightModeIsItsOwnSetting() throws {
+        var profile = Profile(name: "P", actions: [.keyboardLight(.on(percent: 40))])
+        profile.setAction(.keyboardLightMode(.breathing))
+        profile.setAction(.keyboardLightMode(.typingGlow))
+        #expect(profile.actions == [.keyboardLight(.on(percent: 40)), .keyboardLightMode(.typingGlow)])
+        #expect(ProfileAction.keyboardLightMode(.breathing).variant != ProfileAction.keyboardLightMode(.typingGlow).variant)
+        let data = try JSONEncoder().encode(ProfileAction.keyboardLightMode(.typingSpeed))
+        #expect(try JSONDecoder().decode(ProfileAction.self, from: data) == .keyboardLightMode(.typingSpeed))
+    }
+
     @Test func extensionFeaturesAreSeparateActionTargets() {
         #expect(ProfileAction.fan(.automatic).kind == .fan)
         #expect(ProfileAction.timer(.startFocus).kind == .timer)

@@ -201,6 +201,8 @@ public enum ProfileAction: Codable, Equatable, Sendable {
     /// Whether keep awake moves the mouse while the Mac is left alone.
     case keepAwakeMovesMouse(Bool)
     case keyboardLight(ProfileKeyboardLight)
+    /// What drives the keyboard light: manual, off when idle, typing glow, breathing, typing speed.
+    case keyboardLightMode(KeyboardLightMode)
     case fan(ProfileFan)
     case timer(ProfileTimer)
     /// Turns one of Sysbar's extensions on or off. No longer offered: profiles use what extensions
@@ -212,13 +214,13 @@ public enum ProfileAction: Codable, Equatable, Sendable {
     /// What an action controls, for the list and for the "+ Add action" menu.
     public enum Kind: String, CaseIterable, Sendable {
         case keepAwake, keepAwakeUntil, keepAwakeWhileApp, keepAwakeMovesMouse
-        case keyboardLight, fan, timer, extensionSwitch, volume, runShortcut
+        case keyboardLight, keyboardLightMode, fan, timer, extensionSwitch, volume, runShortcut
     }
 
     /// One setting an action controls. A profile keeps one action per target; extension switches
     /// are separate per extension, so a profile can turn several on or off.
     public enum Target: Hashable, Sendable {
-        case keepAwake, keepAwakeMouse, keyboardLight, fan, timer, volume, runShortcut
+        case keepAwake, keepAwakeMouse, keyboardLight, keyboardLightMode, fan, timer, volume, runShortcut
         case extensionSwitch(FeatureID)
     }
 
@@ -229,6 +231,7 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .keepAwakeWhileApp: .keepAwakeWhileApp
         case .keepAwakeMovesMouse: .keepAwakeMovesMouse
         case .keyboardLight: .keyboardLight
+        case .keyboardLightMode: .keyboardLightMode
         case .fan: .fan
         case .timer: .timer
         case .switchExtension: .extensionSwitch
@@ -242,6 +245,7 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp: .keepAwake
         case .keepAwakeMovesMouse: .keepAwakeMouse
         case .keyboardLight: .keyboardLight
+        case .keyboardLightMode: .keyboardLightMode
         case .fan: .fan
         case .timer: .timer
         case .switchExtension(let feature, _): .extensionSwitch(feature)
@@ -260,6 +264,7 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .keepAwakeMovesMouse(let isOn): "keepAwake.mouse.\(isOn)"
         case .keyboardLight(.off): "keyboardLight.off"
         case .keyboardLight(.on): "keyboardLight.on"
+        case .keyboardLightMode(let mode): "keyboardLight.mode.\(mode.rawValue)"
         case .fan(.automatic): "fan.automatic"
         case .fan(.manual): "fan.manual"
         case .timer(let timer): "timer.\(timer.rawValue)"
@@ -277,6 +282,7 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .keepAwakeWhileApp: .keepAwakeWhileApp(ProfileApp(bundleID: "", name: ""))
         case .keepAwakeMovesMouse: .keepAwakeMovesMouse(true)
         case .keyboardLight: .keyboardLight(.on(percent: 50))
+        case .keyboardLightMode: .keyboardLightMode(.breathing)
         case .fan: .fan(.automatic)
         case .timer: .timer(.startFocus)
         case .extensionSwitch: .switchExtension(feature: .keyboardLight, isOn: true)

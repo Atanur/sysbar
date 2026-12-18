@@ -578,6 +578,8 @@ private struct ProfileActionRow: View {
     @ViewBuilder
     private var controls: some View {
         switch action {
+        case .keyboardLightMode:
+            EmptyView()
         case .keepAwake:
             // Each way of keeping awake is its own action; the title says which, nothing to set.
             EmptyView()
@@ -881,6 +883,8 @@ enum ProfileText {
             return L("Move the mouse when idle")
         case .keyboardLight(let light):
             return keyboardLightTitle(light)
+        case .keyboardLightMode(let mode):
+            return "\(L("Keyboard light")): \(mode.title)"
         case .fan(let fan):
             return fanTitle(fan)
         case .timer(let timer):
@@ -913,7 +917,7 @@ enum ProfileText {
         switch action {
         case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp: L("Keep awake")
         case .keepAwakeMovesMouse: L("Move the mouse when idle")
-        case .keyboardLight: L("Keyboard light")
+        case .keyboardLight, .keyboardLightMode: L("Keyboard light")
         case .fan: L("Fans")
         case .timer: L("Timers")
         case .switchExtension(let feature, _): feature.title
@@ -926,7 +930,7 @@ enum ProfileText {
     /// the setting and leave its value to the control beside it.
     static func rowTitle(_ action: ProfileAction) -> String {
         switch action {
-        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp: Self.action(action)
+        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp, .keyboardLightMode: Self.action(action)
         default: actionTitle(action)
         }
     }

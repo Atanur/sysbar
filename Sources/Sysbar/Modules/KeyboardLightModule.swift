@@ -113,6 +113,12 @@ extension KeyboardLightModule: ProfileActionProvider {
 
     var profileActionOptions: [ProfileActionOption] {
         let here = KeyboardLightController.isAvailableHere
+        let modes = KeyboardLightMode.allCases.enumerated().map { index, mode in
+            ProfileActionOption(
+                id: "keyboardLight.mode.\(mode.rawValue)", action: .keyboardLightMode(mode), title: mode.title,
+                subtitle: L("Mode"), symbol: mode.symbol, group: .keyboardLight, order: 2 + index, isAvailable: here
+            )
+        }
         return [
             ProfileActionOption(
                 id: "keyboardLight.on", action: .keyboardLight(.on(percent: 50)), title: L("On"),
@@ -123,15 +129,21 @@ extension KeyboardLightModule: ProfileActionProvider {
                 id: "keyboardLight.off", action: .keyboardLight(.off), title: L("Off"),
                 subtitle: "", symbol: "light.min", group: .keyboardLight, order: 1, isAvailable: here
             ),
-        ]
+        ] + modes
     }
 
     func handles(_ action: ProfileAction) -> Bool {
-        if case .keyboardLight = action { return true }
-        return false
+        switch action {
+        case .keyboardLight, .keyboardLightMode: true
+        default: false
+        }
     }
 
     func captureProfileBaseline(for action: ProfileAction) -> ProfileBaseline {
+        if case .keyboardLightMode = action {
+            let previous = preferences.keyboardLightMode
+            return ProfileBaseline { [weak self] in self?.preferences.keyboardLightMode = previous }
+        }
         controller.refresh()
         let wasOn = controller.isOn
         let level = controller.level
@@ -146,6 +158,10 @@ extension KeyboardLightModule: ProfileActionProvider {
     }
 
     func applyProfileAction(_ action: ProfileAction) {
+        if case .keyboardLightMode(let mode) = action {
+            preferences.keyboardLightMode = mode
+            return
+        }
         guard case .keyboardLight(let light) = action else { return }
         switch light {
         case .off:
