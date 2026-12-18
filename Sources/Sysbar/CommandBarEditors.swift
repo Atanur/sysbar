@@ -232,3 +232,51 @@ struct AliasesEditor: View {
         return id.split(separator: ":").last.map(String.init) ?? id
     }
 }
+
+/// Labels for ports, shown beside the port in Listening Ports.
+struct NamedPortsEditor: View {
+    @ObservedObject var preferences: Preferences
+    @State private var port = ""
+    @State private var name = ""
+
+    var body: some View {
+        if !preferences.commandBarNamedPorts.isEmpty {
+            SettingsGroup {
+                ForEach(Array(preferences.commandBarNamedPorts.enumerated()), id: \.element.id) { index, entry in
+                    if index > 0 { RowDivider() }
+                    ListEntryRow(keyword: ":\(entry.port)", keywordWidth: 70) {
+                        Text(entry.name)
+                    } onRemove: {
+                        preferences.commandBarNamedPorts.removeAll { $0.port == entry.port }
+                    }
+                }
+            }
+        }
+        AdderGroup(addTitle: L("Add"), canAdd: canAdd, add: add) {
+            TextField(L("Port"), text: $port)
+            TextField(L("Name"), text: $name)
+            if !port.isEmpty && parsedPort == nil {
+                Text(L("Port must be a number between 1 and 65535."))
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+            }
+        }
+    }
+
+    private var parsedPort: Int? {
+        let trimmed = port.trimmingCharacters(in: .whitespaces)
+        guard let value = Int(trimmed), NamedPort.validPort(value) else { return nil }
+        return value
+    }
+
+    private var canAdd: Bool {
+        parsedPort != nil && !name.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    private func add() {
+        guard let port = parsedPort else { return }
+        preferences.commandBarNamedPorts = NamedPort.setting(name, for: port, in: preferences.commandBarNamedPorts)
+        self.port = ""
+        name = ""
+    }
+}

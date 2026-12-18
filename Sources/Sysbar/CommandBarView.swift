@@ -13,6 +13,7 @@ enum CommandBarLayout {
     static let listPadding: CGFloat = 6
     static let hintHeight: CGFloat = 44
     static let footerHeight: CGFloat = 30
+    static let modeFooterHeight: CGFloat = 46
     static let actionHeight: CGFloat = 30
     static let maxListHeight: CGFloat = 8 * (rowHeight + rowSpacing) + 2 * listPadding
 
@@ -28,7 +29,7 @@ enum CommandBarLayout {
 
     /// With a mode open: its header, its own part, and the line of keys.
     static func size(modeHeight: CGFloat) -> CGSize {
-        CGSize(width: width, height: searchHeight + 1 + modeHeight + footerHeight + 1)
+        CGSize(width: width, height: searchHeight + 1 + modeHeight + modeFooterHeight + 1)
     }
 }
 
@@ -53,7 +54,9 @@ struct CommandBarView: View {
                 mode.makeView()
                     .id(ObjectIdentifier(mode))
                     .frame(height: mode.height)
-                footer { Text(mode.keyHint) }
+                footer(height: CommandBarLayout.modeFooterHeight) {
+                    Text(mode.keyHint).multilineTextAlignment(.trailing).lineLimit(2)
+                }
             } else {
                 search
                 Divider()
@@ -325,7 +328,7 @@ struct CommandBarView: View {
         .font(.caption)
     }
 
-    private func footer<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+    private func footer<Content: View>(height: CGFloat = CommandBarLayout.footerHeight, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(spacing: 0) {
             Divider()
             HStack { Spacer(); content() }
@@ -333,7 +336,7 @@ struct CommandBarView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .padding(.horizontal, 16)
-                .frame(height: CommandBarLayout.footerHeight)
+                .frame(height: height)
         }
     }
 }

@@ -27,13 +27,13 @@ enum CommandBarSources {
         if isOn(.processes) {
             items.append(CommandItem(
                 id: "mode:processes", title: L("Quit a Process"), subtitle: L("Processes"), icon: .symbol("xmark.octagon"),
-                keywords: ["kill", "process", "force quit", L("Processes")], action: .mode { ProcessListMode(kind: .processes) }
+                keywords: ["kill", "process", "force quit", L("Processes")], action: .mode { ProcessListMode(kind: .processes, preferences: preferences) }
             ))
         }
         if isOn(.ports) {
             items.append(CommandItem(
                 id: "mode:ports", title: L("Listening Ports"), subtitle: L("Network"), icon: .symbol("network"),
-                keywords: ["port", "ports", "lsof", "server"], action: .mode { ProcessListMode(kind: .ports) }
+                keywords: ["port", "ports", "lsof", "server"], action: .mode { ProcessListMode(kind: .ports, preferences: preferences) }
             ))
         }
         if isOn(.emoji) {
@@ -154,16 +154,24 @@ enum CommandBarSources {
                 action: .mode { TranslateMode(preferences: preferences, text: rest) }, counts: false, section: .results
             )]
         }
+        if isOn(.ports), let port = CommandPortKill.parse(text) {
+            return [CommandItem(
+                id: "typed:killPort", title: L("Kill the process on port %@", "\(port)"), subtitle: L("Ports"),
+                icon: .symbol("network"),
+                action: .mode { ProcessListMode(kind: .ports, preferences: preferences, filter: "\(port)", pendingKillPort: port) },
+                counts: false, section: .results
+            )]
+        }
         if isOn(.processes), ["kill", "quit"].contains(word) {
             return [CommandItem(
                 id: "typed:kill", title: L("Quit processes matching “%@”", rest), subtitle: L("Processes"), icon: .symbol("xmark.octagon"),
-                action: .mode { ProcessListMode(kind: .processes, filter: rest) }, counts: false, section: .results
+                action: .mode { ProcessListMode(kind: .processes, preferences: preferences, filter: rest) }, counts: false, section: .results
             )]
         }
         if isOn(.ports), ["port", "ports"].contains(word) {
             return [CommandItem(
                 id: "typed:port", title: L("Show port %@", rest), subtitle: L("Network"), icon: .symbol("network"),
-                action: .mode { ProcessListMode(kind: .ports, filter: rest) }, counts: false, section: .results
+                action: .mode { ProcessListMode(kind: .ports, preferences: preferences, filter: rest) }, counts: false, section: .results
             )]
         }
         return []

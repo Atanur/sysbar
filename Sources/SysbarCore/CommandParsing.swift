@@ -336,42 +336,86 @@ public enum GoogleTranslate {
 
 public struct RunningProcess: Equatable, Sendable {
     public let pid: Int32
+    /// The process that started it, or zero when ps gave only the four older columns.
+    public let parentPID: Int32
     public let cpu: Double
     /// Resident memory in bytes.
     public let memory: UInt64
     public let name: String
+    /// The executable's path, as ps prints it.
+    public let path: String
 
-    /// `ps -axo pid=,pcpu=,rss=,comm=`: one process a line, its command's path last.
+    public init(pid: Int32, parentPID: Int32 = 0, cpu: Double, memory: UInt64, name: String, path: String? = nil) {
+        self.pid = pid
+        self.parentPID = parentPID
+        self.cpu = cpu
+        self.memory = memory
+        self.name = name
+        self.path = path ?? name
+    }
+
+    /// The `.app` bundle the executable is inside, found from its path, if it is in one.
+    public var applicationPath: String? {
+        let parts = path.split(separator: "/", omittingEmptySubsequences: true)
+        guard let index = parts.firstIndex(where: { $0.hasSuffix(".app") }) else { return nil }
+        return "/" + parts[...index].joined(separator: "/")
+    }
+
+    /// `ps -axo pid=,ppid=,pcpu=,rss=,comm=` (or the older four columns `pid pcpu rss comm`):
+    /// one process a line, its command's path last.
     public static func parse(ps output: String) -> [RunningProcess] {
         output.split(separator: "\n").compactMap { line in
+            let wide = line.split(separator: " ", maxSplits: 4, omittingEmptySubsequences: true)
+            if wide.count == 5, let pid = Int32(wide[0]), let parent = Int32(wide[1]),
+               let cpu = Double(wide[2]), let rss = UInt64(wide[3]) {
+                let path = String(wide[4])
+                return RunningProcess(
+                    pid: pid, parentPID: parent, cpu: cpu, memory: rss * 1_024,
+                    name: (path as NSString).lastPathComponent, path: path
+                )
+            }
             let fields = line.split(separator: " ", maxSplits: 3, omittingEmptySubsequences: true)
             guard fields.count == 4, let pid = Int32(fields[0]), let cpu = Double(fields[1]), let rss = UInt64(fields[2]) else { return nil }
             let path = String(fields[3])
-            return RunningProcess(pid: pid, cpu: cpu, memory: rss * 1_024, name: (path as NSString).lastPathComponent)
+            return RunningProcess(
+                pid: pid, cpu: cpu, memory: rss * 1_024,
+                name: (path as NSString).lastPathComponent, path: path
+            )
         }
     }
 }
 
 public struct ListeningPort: Equatable, Sendable {
     public let pid: Int32
+    public let parentPID: Int32?
     public let command: String
     public let port: Int
 
-    /// `lsof -nP -iTCP -sTCP:LISTEN -Fpcn`: `p` starts a process, `c` names it, each `n` is an address
-    /// ending in its port. A process listening on one port twice (IPv4 and IPv6) is listed once.
+    public init(pid: Int32, command: String, port: Int, parentPID: Int32? = nil) {
+        self.pid = pid
+        self.parentPID = parentPID
+        self.command = command
+        self.port = port
+    }
+
+    /// `lsof -nP -iTCP -sTCP:LISTEN -FpRcn`: `p` starts a process, `R` names its parent, `c` names
+    /// it, each `n` is an address ending in its port. A process listening on one port twice (IPv4
+    /// and IPv6) is listed once.
     public static func parse(lsof output: String) -> [ListeningPort] {
         var ports: [ListeningPort] = []
         var pid: Int32?
+        var parentPID: Int32?
         var command = ""
         for line in output.split(separator: "\n") {
             guard let tag = line.first else { continue }
             let value = String(line.dropFirst())
             switch tag {
-            case "p": pid = Int32(value); command = ""
+            case "p": pid = Int32(value); parentPID = nil; command = ""
+            case "R": parentPID = Int32(value)
             case "c": command = value
             case "n":
                 guard let pid, let colon = value.lastIndex(of: ":"), let port = Int(value[value.index(after: colon)...]) else { continue }
-                let entry = ListeningPort(pid: pid, command: command, port: port)
+                let entry = ListeningPort(pid: pid, command: command, port: port, parentPID: parentPID)
                 if !ports.contains(entry) { ports.append(entry) }
             default: continue
             }
