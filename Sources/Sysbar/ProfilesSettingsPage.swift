@@ -607,7 +607,7 @@ private struct ProfileActionRow: View {
             .fixedSize()
         case .keyboardLight(let light):
             let choices: [Int] = {
-                let base = [10, 25, 50, 75, 100]
+                let base = Array(stride(from: 10, through: 100, by: 10))
                 if case .on(let percent) = light, !base.contains(percent) {
                     return (base + [percent]).sorted()
                 }
@@ -678,7 +678,7 @@ private struct ProfileActionRow: View {
             .accessibilityLabel(L("Enabled"))
         case .displayBrightness(let percent):
             let choices: [Int] = {
-                let base = Array(stride(from: 10, through: 100, by: 10))
+                let base = Array(stride(from: 0, through: 100, by: 10))
                 return base.contains(percent) ? base : (base + [percent]).sorted()
             }()
             Picker(L("Display brightness"), selection: Binding(
