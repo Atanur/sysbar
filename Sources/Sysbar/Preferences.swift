@@ -81,6 +81,8 @@ final class Preferences: ObservableObject {
         static let commandBarQuickLinks = "commandBarQuickLinks"
         static let commandBarSnippets = "commandBarSnippets"
         static let commandBarTranslateTarget = "commandBarTranslateTarget"
+        static let commandBarFileSearch = "commandBarFileSearch"
+        static let commandBarPinnedFolders = "commandBarPinnedFolders"
         static let switcherShortcut = "switcherShortcut"
         static let arrangeEnabled = "arrangeEnabled"
         static let arrangeShortcuts = "arrangeShortcuts"
@@ -409,6 +411,14 @@ final class Preferences: ObservableObject {
     /// The language Translate turns text into, a Google code such as "tr".
     @Published var commandBarTranslateTarget: String {
         didSet { defaults.set(commandBarTranslateTarget, forKey: Key.commandBarTranslateTarget) }
+    }
+    /// How file and folder search narrows what Spotlight finds.
+    @Published var commandBarFileSearch: CommandFileSearchSettings {
+        didSet { defaults.set(try? JSONEncoder().encode(commandBarFileSearch), forKey: Key.commandBarFileSearch) }
+    }
+    /// Folders kept at the top of folder search, by path.
+    @Published var commandBarPinnedFolders: [String] {
+        didSet { defaults.set(commandBarPinnedFolders, forKey: Key.commandBarPinnedFolders) }
     }
 
     /// Exactly `appSlotCount` slots, padded with free ones.
@@ -809,6 +819,9 @@ final class Preferences: ObservableObject {
         commandBarSnippets = defaults.data(forKey: Key.commandBarSnippets)
             .flatMap { try? JSONDecoder().decode([CommandSnippet].self, from: $0) } ?? []
         commandBarTranslateTarget = defaults.string(forKey: Key.commandBarTranslateTarget) ?? Self.defaultTranslateTarget
+        commandBarFileSearch = defaults.data(forKey: Key.commandBarFileSearch)
+            .flatMap { try? JSONDecoder().decode(CommandFileSearchSettings.self, from: $0) } ?? .standard
+        commandBarPinnedFolders = defaults.stringArray(forKey: Key.commandBarPinnedFolders) ?? []
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
@@ -973,6 +986,8 @@ final class Preferences: ObservableObject {
         commandBarQuickLinks = []
         commandBarSnippets = []
         commandBarTranslateTarget = Self.defaultTranslateTarget
+        commandBarFileSearch = .standard
+        commandBarPinnedFolders = []
         arrangeEnabled = false
         arrangeShortcuts = [:]
         arrangeModifiers = .standard

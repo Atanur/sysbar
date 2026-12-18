@@ -42,6 +42,12 @@ enum CommandBarSources {
                 keywords: ["emoji", "smiley"], action: .search(":")
             ))
         }
+        if isOn(.files) {
+            items.append(CommandItem(
+                id: "mode:folders", title: L("Search Folders"), subtitle: L("Folders"), icon: .symbol("folder"),
+                keywords: ["folder", "folders", "directory", "dir", "klasor"], action: .search("/")
+            ))
+        }
         return items
     }
 
@@ -69,11 +75,13 @@ enum CommandBarSources {
         }
     }
 
-    static func fileItem(_ url: URL) -> CommandItem {
+    static func fileItem(_ url: URL, isFolder: Bool = false, foldersOnly: Bool = false) -> CommandItem {
         let folder = url.deletingLastPathComponent().path.replacingOccurrences(of: NSHomeDirectory(), with: "~")
         return CommandItem(
-            id: "file:\(url.path)", title: FileManager.default.displayName(atPath: url.path), subtitle: folder,
-            icon: .file(url), action: .open(url), counts: false, section: .files
+            id: isFolder ? "folder:\(url.path)" : "file:\(url.path)",
+            title: FileManager.default.displayName(atPath: url.path), subtitle: folder,
+            icon: .file(url), action: .open(url), counts: isFolder,
+            section: foldersOnly ? .folders : .files, isFolder: isFolder
         )
     }
 
