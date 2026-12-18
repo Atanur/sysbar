@@ -489,18 +489,51 @@ public struct ProfileTransition: Equatable, Sendable {
 /// works out transitions; applying and undoing actions is the app's controller's job.
 public struct ProfileEngine: Sendable {
     public private(set) var activeProfileID: UUID?
+    /// A profile chosen by hand, and the profile the triggers wanted when it was chosen.
+    private var pin: (id: UUID, automatic: UUID?)?
 
     public init() {}
 
-    /// The profile that should be on now, if any. A profile without triggers never matches.
-    public func winner(in profiles: [Profile], context: ProfileContext) -> UUID? {
+    /// The profile the triggers alone pick: the first enabled one whose triggers match. A profile
+    /// without triggers never matches.
+    public func automaticWinner(in profiles: [Profile], context: ProfileContext) -> UUID? {
         profiles.first { $0.isEnabled && $0.matches(context) }?.id
     }
+
+    /// The profile that should be on now, if any: the one chosen by hand while the triggers still
+    /// pick what they picked then, otherwise the automatic winner.
+    public func winner(in profiles: [Profile], context: ProfileContext) -> UUID? {
+        let automatic = automaticWinner(in: profiles, context: context)
+        if let pin, pin.automatic == automatic, profiles.contains(where: { $0.id == pin.id && $0.isEnabled }) {
+            return pin.id
+        }
+        return automatic
+    }
+
+    public func isPinned(_ id: UUID) -> Bool { pin?.id == id }
 
     /// Picks the profile that should be on now and reports the change.
     @discardableResult
     public mutating func evaluate(profiles: [Profile], context: ProfileContext) -> ProfileTransition {
-        move(to: winner(in: profiles, context: context))
+        let target = winner(in: profiles, context: context)
+        if let pin, pin.id != target { self.pin = nil }
+        return move(to: target)
+    }
+
+    /// Turns a profile on by hand, even when its triggers do not hold. It stays on until the
+    /// triggers pick a different profile, another is chosen, or `unpin` is called.
+    @discardableResult
+    public mutating func pin(_ id: UUID, profiles: [Profile], context: ProfileContext) -> ProfileTransition {
+        guard profiles.contains(where: { $0.id == id && $0.isEnabled }) else { return .none }
+        pin = (id, automaticWinner(in: profiles, context: context))
+        return move(to: id)
+    }
+
+    /// Lets the triggers choose again.
+    @discardableResult
+    public mutating func unpin(profiles: [Profile], context: ProfileContext) -> ProfileTransition {
+        pin = nil
+        return move(to: automaticWinner(in: profiles, context: context))
     }
 
     /// Drops which profile is applied so the same profile can be applied again with changed
@@ -517,6 +550,7 @@ public struct ProfileEngine: Sendable {
     public mutating func reset() -> ProfileTransition {
         let old = activeProfileID
         activeProfileID = nil
+        pin = nil
         return ProfileTransition(deactivated: old, activated: nil)
     }
 

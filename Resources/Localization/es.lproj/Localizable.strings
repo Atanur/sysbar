@@ -1457,14 +1457,12 @@
 "Unpin Folder" = "Desfijar carpeta";
 "A label shown beside a port in Listening Ports. Add one here or press ⌘N on a port there." = "Una etiqueta que se muestra junto a un puerto en Puertos en escucha. Añade una aquí o pulsa ⌘N en un puerto allí.";
 "Copied path." = "Ruta copiada.";
-"Copied port info." = "Información del puerto copiada.";
 "Could not force quit %@: the process is still running." = "No se pudo forzar el cierre de %@: el proceso sigue en ejecución.";
 "Could not quit %1$@: %2$@" = "No se pudo cerrar %1$@: %2$@";
 "Could not quit %@: the process is still running." = "No se pudo cerrar %@: el proceso sigue en ejecución.";
 "Could not restart %@." = "No se pudo reiniciar %@.";
 "Could not restart %@: the process is still running." = "No se pudo reiniciar %@: el proceso sigue en ejecución.";
 "Could not show %@ in Finder." = "No se pudo mostrar %@ en el Finder.";
-"Escape closes the details." = "Escape cierra los detalles.";
 "Kill the process on port %@" = "Cerrar el proceso en el puerto %@";
 "Leave it empty to remove the name." = "Déjalo vacío para quitar el nombre.";
 "Name port %@" = "Nombrar el puerto %@";
@@ -1473,9 +1471,7 @@
 "No app bundle to reopen." = "No hay ninguna app para volver a abrir.";
 "No parent process to quit." = "No hay proceso padre que cerrar.";
 "No process is listening on port %@." = "Ningún proceso está escuchando en el puerto %@.";
-"Parent" = "Padre";
 "Parent still running" = "El proceso padre sigue en ejecución";
-"Path" = "Ruta";
 "Quit %@." = "%@ cerrado.";
 "Quit all processes named %@." = "Cerrados todos los procesos llamados %@.";
 "Restarted %@." = "%@ reiniciado.";
@@ -1487,5 +1483,5 @@
 "System process" = "Proceso del sistema";
 "Waiting for %@ to exit…" = "Esperando a que %@ se cierre…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Cerrar · ⌘↩ Forzar cierre · ⌘K Cerrar todos · ⌘R Reiniciar · ⌘C Copiar ruta · ⌘F Mostrar en Finder · ⌘S Ordenar";
-"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ Cerrar · ⌘↩ Forzar cierre · ⌘P Cerrar padre · ⌥⌘P Forzar padre · ⌘I Ver información · ⌘C Copiar información · ⌘N Nombrar puerto";
+"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Cerrar · ⌘↩ Forzar cierre · ⌘P Cerrar padre · ⌘N Nombrar puerto";
 "Use last pair" = "Usar el último par";

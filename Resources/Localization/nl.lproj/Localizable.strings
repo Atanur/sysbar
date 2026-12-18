@@ -1457,14 +1457,12 @@
 "Unpin Folder" = "Map losmaken";
 "A label shown beside a port in Listening Ports. Add one here or press ⌘N on a port there." = "Een label naast een poort in Luisterende poorten. Voeg er hier een toe of druk daar op een poort op ⌘N.";
 "Copied path." = "Pad gekopieerd.";
-"Copied port info." = "Poortinformatie gekopieerd.";
 "Could not force quit %@: the process is still running." = "Kon %@ niet geforceerd stoppen: het proces draait nog.";
 "Could not quit %1$@: %2$@" = "Kon %1$@ niet stoppen: %2$@";
 "Could not quit %@: the process is still running." = "Kon %@ niet stoppen: het proces draait nog.";
 "Could not restart %@." = "Kon %@ niet herstarten.";
 "Could not restart %@: the process is still running." = "Kon %@ niet herstarten: het proces draait nog.";
 "Could not show %@ in Finder." = "Kon %@ niet in Finder tonen.";
-"Escape closes the details." = "Escape sluit de details.";
 "Kill the process on port %@" = "Stop het proces op poort %@";
 "Leave it empty to remove the name." = "Laat leeg om de naam te verwijderen.";
 "Name port %@" = "Poort %@ een naam geven";
@@ -1473,9 +1471,7 @@
 "No app bundle to reopen." = "Geen app-bundel om opnieuw te openen.";
 "No parent process to quit." = "Geen bovenliggend proces om te stoppen.";
 "No process is listening on port %@." = "Geen proces luistert op poort %@.";
-"Parent" = "Bovenliggend";
 "Parent still running" = "Bovenliggend proces draait nog";
-"Path" = "Pad";
 "Quit %@." = "%@ gestopt.";
 "Quit all processes named %@." = "Alle processen met de naam %@ gestopt.";
 "Restarted %@." = "%@ herstart.";
@@ -1487,5 +1483,5 @@
 "System process" = "Systeemproces";
 "Waiting for %@ to exit…" = "Wachten tot %@ stopt…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Stoppen · ⌘↩ Geforceerd stoppen · ⌘K Alles stoppen · ⌘R Herstarten · ⌘C Pad kopiëren · ⌘F Toon in Finder · ⌘S Sorteren";
-"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ Stoppen · ⌘↩ Geforceerd stoppen · ⌘P Bovenliggend stoppen · ⌥⌘P Bovenliggend forceren · ⌘I Info tonen · ⌘C Info kopiëren · ⌘N Poort benoemen";
+"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Stoppen · ⌘↩ Geforceerd stoppen · ⌘P Bovenliggend stoppen · ⌘N Poort benoemen";
 "Use last pair" = "Laatste talenpaar gebruiken";

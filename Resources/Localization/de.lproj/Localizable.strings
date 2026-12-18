@@ -1457,14 +1457,12 @@
 "Unpin Folder" = "Ordner lösen";
 "A label shown beside a port in Listening Ports. Add one here or press ⌘N on a port there." = "Eine Beschriftung neben einem Port in „Offene Ports“. Füge hier eine hinzu oder drücke dort bei einem Port ⌘N.";
 "Copied path." = "Pfad kopiert.";
-"Copied port info." = "Port-Informationen kopiert.";
 "Could not force quit %@: the process is still running." = "%@ konnte nicht zum Beenden gezwungen werden: Der Prozess läuft noch.";
 "Could not quit %1$@: %2$@" = "%1$@ konnte nicht beendet werden: %2$@";
 "Could not quit %@: the process is still running." = "%@ konnte nicht beendet werden: Der Prozess läuft noch.";
 "Could not restart %@." = "%@ konnte nicht neu gestartet werden.";
 "Could not restart %@: the process is still running." = "%@ konnte nicht neu gestartet werden: Der Prozess läuft noch.";
 "Could not show %@ in Finder." = "%@ konnte nicht im Finder gezeigt werden.";
-"Escape closes the details." = "Escape schließt die Details.";
 "Kill the process on port %@" = "Prozess auf Port %@ beenden";
 "Leave it empty to remove the name." = "Leer lassen, um die Beschriftung zu entfernen.";
 "Name port %@" = "Port %@ benennen";
@@ -1473,9 +1471,7 @@
 "No app bundle to reopen." = "Kein App-Paket zum erneuten Öffnen.";
 "No parent process to quit." = "Kein übergeordneter Prozess zum Beenden.";
 "No process is listening on port %@." = "Kein Prozess hört auf Port %@.";
-"Parent" = "Übergeordnet";
 "Parent still running" = "Übergeordneter Prozess läuft noch";
-"Path" = "Pfad";
 "Quit %@." = "%@ beendet.";
 "Quit all processes named %@." = "Alle Prozesse namens %@ beendet.";
 "Restarted %@." = "%@ neu gestartet.";
@@ -1487,5 +1483,5 @@
 "System process" = "Systemprozess";
 "Waiting for %@ to exit…" = "Warte auf das Beenden von %@…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Beenden · ⌘↩ Zwangsweise beenden · ⌘K Alle beenden · ⌘R Neu starten · ⌘C Pfad kopieren · ⌘F Im Finder zeigen · ⌘S Sortieren";
-"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ Beenden · ⌘↩ Zwangsweise beenden · ⌘P Übergeordneten beenden · ⌥⌘P Übergeordneten erzwingen · ⌘I Infos anzeigen · ⌘C Infos kopieren · ⌘N Port benennen";
+"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Beenden · ⌘↩ Zwangsweise beenden · ⌘P Übergeordneten beenden · ⌘N Port benennen";
 "Use last pair" = "Letztes Sprachpaar verwenden";

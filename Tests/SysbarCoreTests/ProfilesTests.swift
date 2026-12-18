@@ -229,6 +229,49 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(engine.activeProfileID == nil)
     }
 
+    @Test func aProfileChosenByHandTurnsOnAndStaysWhileTheAutomaticOneStays() {
+        var engine = ProfileEngine()
+        _ = engine.evaluate(profiles: profiles, context: context(plugged: true))
+        let pinned = engine.pin(manual, profiles: profiles, context: context(plugged: true))
+        #expect(pinned == ProfileTransition(deactivated: alpha, activated: manual))
+        #expect(engine.isPinned(manual))
+        #expect(engine.evaluate(profiles: profiles, context: context(plugged: true)) == .none)
+        #expect(engine.activeProfileID == manual)
+    }
+
+    @Test func theAutomaticProfileTakesBackOverWhenItsTriggersChange() {
+        var engine = ProfileEngine()
+        _ = engine.evaluate(profiles: profiles, context: context(plugged: true))
+        _ = engine.pin(manual, profiles: profiles, context: context(plugged: true))
+        let back = engine.evaluate(profiles: profiles, context: context(plugged: false))
+        #expect(back == ProfileTransition(deactivated: manual, activated: beta))
+        #expect(!engine.isPinned(manual))
+    }
+
+    @Test func chosenAgainItGoesBackToTheAutomaticProfile() {
+        var engine = ProfileEngine()
+        _ = engine.evaluate(profiles: profiles, context: context(plugged: true))
+        _ = engine.pin(manual, profiles: profiles, context: context(plugged: true))
+        let off = engine.unpin(profiles: profiles, context: context(plugged: true))
+        #expect(off == ProfileTransition(deactivated: manual, activated: alpha))
+    }
+
+    @Test func choosingAnotherProfileReplacesTheOneChosenBefore() {
+        var engine = ProfileEngine()
+        _ = engine.pin(manual, profiles: profiles, context: context(plugged: true))
+        _ = engine.pin(beta, profiles: profiles, context: context(plugged: true))
+        #expect(engine.activeProfileID == beta)
+        #expect(!engine.isPinned(manual))
+    }
+
+    @Test func aDisabledOrDeletedProfileCannotBeChosen() {
+        var engine = ProfileEngine()
+        #expect(engine.pin(disabled, profiles: profiles, context: context(plugged: true)) == .none)
+        _ = engine.pin(manual, profiles: profiles, context: context(plugged: true))
+        let gone = engine.evaluate(profiles: [profiles[0]], context: context(plugged: true))
+        #expect(gone == ProfileTransition(deactivated: manual, activated: alpha))
+    }
+
     @Test func aProfileWithoutTriggersNeverTurnsOn() {
         var engine = ProfileEngine()
         #expect(engine.evaluate(profiles: [profiles[2]], context: context(plugged: true)) == .none)

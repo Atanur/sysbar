@@ -5,7 +5,7 @@ import SysbarCore
 
 /// The processes, or the ports being listened on, with a search. Processes can be sorted by CPU or
 /// memory, quit with SIGTERM or force quit, killed all at once by name, restarted, copied or shown
-/// in Finder. Ports can be quit, have their parent quit, show and copy their info, and be named.
+/// in Finder. Ports can be quit, have their parent quit, and be named.
 @MainActor
 final class ProcessListMode: CommandMode {
     enum Kind { case processes, ports }
@@ -29,8 +29,8 @@ final class ProcessListMode: CommandMode {
     }
 
     enum Action: String {
-        case quit, forceKill, killAll, restart, killParent, forceKillParent
-        case copyPath, showInFinder, showInfo, copyInfo, namePort, sort
+        case quit, forceKill, killAll, restart, killParent
+        case copyPath, showInFinder, namePort, sort
     }
 
     struct Confirmation: Equatable {
@@ -54,11 +54,6 @@ final class ProcessListMode: CommandMode {
             if case .failure = self { return true }
             return false
         }
-    }
-
-    struct Info: Equatable {
-        let title: String
-        let body: String
     }
 
     let kind: Kind
@@ -89,7 +84,6 @@ final class ProcessListMode: CommandMode {
     @Published private(set) var notice: Notice?
     @Published private(set) var survived: Set<Int32> = []
     @Published private(set) var survivedParents: Set<Int32> = []
-    @Published private(set) var info: Info?
     @Published private(set) var namingPort: Int?
     @Published var portName = ""
 
@@ -112,13 +106,12 @@ final class ProcessListMode: CommandMode {
     override var height: CGFloat { 44 + 8 * 34 }
 
     override var keyHint: String {
-        if info != nil { return L("Escape closes the details.") }
         if namingPort != nil { return L("Return saves the name. Escape cancels.") }
         switch kind {
         case .processes:
             return L("↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort")
         case .ports:
-            return L("↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port")
+            return L("↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port")
         }
     }
 
@@ -173,10 +166,6 @@ final class ProcessListMode: CommandMode {
             portName = ""
             return true
         }
-        if info != nil {
-            info = nil
-            return true
-        }
         if confirming != nil {
             confirming = nil
             return true
@@ -192,19 +181,6 @@ final class ProcessListMode: CommandMode {
             }
             return false
         }
-        if let info {
-            let chord = Self.chord(event)
-            if Self.isReturn(event) {
-                self.info = nil
-                return true
-            }
-            if event.keyCode == 8, chord == .command {
-                copy(info.body, notice: L("Copied port info."))
-                return true
-            }
-            return false
-        }
-
         let list = shown
         let chord = Self.chord(event)
         switch event.keyCode {
@@ -232,27 +208,17 @@ final class ProcessListMode: CommandMode {
             guard kind == .processes, list.indices.contains(selection) else { return true }
             perform(.restart, row: list[selection], force: false)
         case 8 where chord == .command: // ⌘C
-            guard list.indices.contains(selection) else { return true }
-            let row = list[selection]
-            perform(kind == .processes ? .copyPath : .copyInfo, row: row, force: false)
+            guard kind == .processes, list.indices.contains(selection) else { return true }
+            perform(.copyPath, row: list[selection], force: false)
         case 3 where chord == .command: // ⌘F
             guard kind == .processes, list.indices.contains(selection) else { return true }
             perform(.showInFinder, row: list[selection], force: false)
         case 1 where chord == .command: // ⌘S
             guard kind == .processes else { return true }
             toggleSort()
-        case 34 where chord == .command: // ⌘I
+        case 35 where chord == .command: // ⌘P
             guard kind == .ports, list.indices.contains(selection) else { return true }
-            perform(.showInfo, row: list[selection], force: false)
-        case 35: // ⌘P / ⌥⌘P
-            guard kind == .ports, list.indices.contains(selection) else { return true }
-            if chord == .command {
-                perform(.killParent, row: list[selection], force: false)
-            } else if chord == [.command, .option] {
-                perform(.forceKillParent, row: list[selection], force: true)
-            } else {
-                return false
-            }
+            perform(.killParent, row: list[selection], force: false)
         case 45 where chord == .command: // ⌘N
             guard kind == .ports, list.indices.contains(selection) else { return true }
             perform(.namePort, row: list[selection], force: false)
@@ -293,7 +259,7 @@ final class ProcessListMode: CommandMode {
         case .killAll:
             let names = rows.filter { $0.processName == row.processName }.map(\.processName)
             return ProcessPolicy.requiresConfirmation(names: names.isEmpty ? [row.processName] : names, force: force)
-        case .killParent, .forceKillParent:
+        case .killParent:
             return ProcessPolicy.requiresConfirmation(name: row.parentName ?? "", force: force)
         default:
             return false
@@ -312,16 +278,10 @@ final class ProcessListMode: CommandMode {
             restart(row)
         case .killParent:
             quitParent(row, signal: SIGTERM, force: false)
-        case .forceKillParent:
-            quitParent(row, signal: SIGKILL, force: true)
         case .copyPath:
             copy(row.path, notice: L("Copied path."))
         case .showInFinder:
             reveal(row)
-        case .showInfo:
-            showInfo(row)
-        case .copyInfo:
-            copy(infoText(for: row), notice: L("Copied port info."))
         case .namePort:
             beginNaming(row)
         case .sort:
@@ -482,43 +442,6 @@ final class ProcessListMode: CommandMode {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
         notice = .success(message)
-    }
-
-    private func showInfo(_ row: Row) {
-        let title = row.port.map { port in
-            if let label = NamedPort.label(for: port, in: preferences.commandBarNamedPorts) {
-                return "\(label) · :\(port)"
-            }
-            return ":\(port)"
-        } ?? row.title
-        info = Info(title: title, body: infoText(for: row))
-    }
-
-    private func infoText(for row: Row) -> String {
-        var lines: [String] = []
-        if let port = row.port {
-            lines.append("\(L("Port")): \(port)")
-            if let label = NamedPort.label(for: port, in: preferences.commandBarNamedPorts) {
-                lines.append("\(L("Name")): \(label)")
-            }
-            lines.append("\(L("Command")): \(row.processName)")
-            lines.append("PID: \(row.pid)")
-            if let parentPID = row.parentPID {
-                if let parentName = row.parentName {
-                    lines.append("\(L("Parent")): \(parentName) (\(parentPID))")
-                } else {
-                    lines.append("\(L("Parent")): \(parentPID)")
-                }
-            }
-            if !row.path.isEmpty { lines.append("\(L("Path")): \(row.path)") }
-        } else {
-            lines.append("\(L("Command")): \(row.title)")
-            lines.append("PID: \(row.pid)")
-            lines.append("\(L("CPU")): \(Format.decimal(row.cpu, digits: 1))%")
-            lines.append("\(L("Memory")): \(Format.memory(row.memory))")
-            lines.append("\(L("Path")): \(row.path)")
-        }
-        return lines.joined(separator: "\n")
     }
 
     private func beginNaming(_ row: Row) {
@@ -684,9 +607,7 @@ private struct ProcessListView: View {
 
     var body: some View {
         Group {
-            if let info = mode.info {
-                infoView(info)
-            } else if let port = mode.namingPort {
+            if let port = mode.namingPort {
                 nameView(port)
             } else {
                 listView
@@ -695,9 +616,6 @@ private struct ProcessListView: View {
         .onAppear { focus = .filter }
         .onChange(of: mode.namingPort) { _, port in
             focus = port == nil ? .filter : .name
-        }
-        .onChange(of: mode.info != nil) { _, shown in
-            if !shown { focus = .filter }
         }
     }
 
@@ -864,22 +782,6 @@ private struct ProcessListView: View {
         .padding(.horizontal, 10)
         .frame(height: mode.kind == .ports ? 26 : 32)
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selected ? Color.white.opacity(0.16) : .clear))
-    }
-
-    private func infoView(_ info: ProcessListMode.Info) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(info.title).font(.system(size: 15, weight: .semibold))
-            ScrollView {
-                Text(info.body)
-                    .font(.system(size: 12).monospaced())
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(10)
-            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.white.opacity(0.06)))
-            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color.white.opacity(0.08)))
-        }
-        .padding(16)
     }
 
     private func nameView(_ port: Int) -> some View {

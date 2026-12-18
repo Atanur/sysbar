@@ -619,7 +619,20 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             open: { [weak self] in self?.showSection(.system) },
             settings: { [weak self] in self?.openSettings(page: nil) }
         ).items()
-        return own + modules.flatMap { $0.commandItems() }
+        return own + profileItems() + modules.flatMap { $0.commandItems() }
+    }
+
+    /// The enabled profiles, to turn on by hand from the command bar.
+    private func profileItems() -> [CommandItem] {
+        preferences.profiles.filter { $0.isEnabled && !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }.map { profile in
+            CommandItem(
+                id: "profile:\(profile.id.uuidString)", title: profile.name,
+                subtitle: profiles.isActive(profile.id) ? L("On") : L("Profiles"), icon: .symbol("slider.horizontal.3"),
+                keywords: ["profile", L("Profiles")],
+                action: .perform { [weak self] in self?.profilesService.toggleByHand(profile.id) },
+                section: .profiles
+            )
+        }
     }
 
     /// For screenshots: `Sysbar --command-bar-test QUERY` opens the command bar with QUERY typed; with
