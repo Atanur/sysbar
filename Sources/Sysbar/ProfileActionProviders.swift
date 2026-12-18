@@ -22,7 +22,7 @@ struct ProfileActionOption: Identifiable, Equatable {
 
 /// How the Add action picker groups what it offers.
 enum ProfileActionGroup: String, CaseIterable, Identifiable {
-    case layout, keepAwake, keyboardLight, fans, timers, connections, soundOutput, soundInput, mac, advanced
+    case layout, keepAwake, keyboardLight, fans, timers, connections, displays, soundOutput, soundInput, mac, advanced
 
     var id: String { rawValue }
 
@@ -35,6 +35,7 @@ enum ProfileActionGroup: String, CaseIterable, Identifiable {
         case .fans: L("Fans")
         case .timers: L("Timers")
         case .connections: L("Wi-Fi and Bluetooth")
+        case .displays: L("Displays")
         case .soundOutput: L("Sound output")
         case .soundInput: L("Sound input")
         case .mac: L("On this Mac")

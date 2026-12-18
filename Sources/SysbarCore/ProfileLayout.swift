@@ -41,6 +41,8 @@ extension ProfileAction {
     public var applyOrder: Int {
         switch self {
         case .extensionSet, .appearance: 0
+        // The main display is chosen before the others are mirrored onto it.
+        case .mirrorDisplays: 2
         default: 1
         }
     }

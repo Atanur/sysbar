@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "开启 Wi-Fi";
 
 "Choose a shortcut" = "选择快捷指令";
+
+"Low Power Mode" = "低电量模式";
+"Low Power Mode off" = "关闭低电量模式";
+"Low Power Mode on" = "开启低电量模式";
+"Main display" = "主显示器";
+"Main display: %@" = "主显示器：%@";
+"Mirror displays" = "镜像显示器";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "需要 Sysbar 的辅助程序；请在 Keep awake 或 Fans 标签中设置";
+"Stop mirroring" = "停止镜像";
+"The other displays show what the main display shows" = "其他显示器显示主显示器的内容";
+"Where the menu bar and new windows go" = "菜单栏和新窗口所在的位置";

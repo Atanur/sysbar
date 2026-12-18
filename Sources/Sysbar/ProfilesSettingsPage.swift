@@ -706,7 +706,7 @@ private struct ProfileActionRow: View {
             .accessibilityLabel(L("Timer"))
         case .extensionSet(let features):
             ProfileExtensionSetControl(preferences: preferences, features: features) { onChange(.extensionSet($0)) }
-        case .appearance, .runScripts, .wifi, .bluetooth, .audioOutput, .audioInput:
+        case .appearance, .runScripts, .wifi, .bluetooth, .lowPowerMode, .mirrorDisplays, .mainDisplay, .audioOutput, .audioInput:
             EmptyView()
         case .switchExtension(let feature, let isOn):
             Picker(L("Enabled"), selection: Binding(
@@ -965,6 +965,12 @@ enum ProfileText {
             return isOn ? L("Wi-Fi on") : L("Wi-Fi off")
         case .bluetooth(let isOn):
             return isOn ? L("Bluetooth on") : L("Bluetooth off")
+        case .lowPowerMode(let isOn):
+            return isOn ? L("Low Power Mode on") : L("Low Power Mode off")
+        case .mirrorDisplays(let isOn):
+            return isOn ? L("Mirror displays") : L("Stop mirroring")
+        case .mainDisplay(_, let name):
+            return name.isEmpty ? L("Main display") : L("Main display: %@", name)
         case .audioOutput(_, let name):
             return name.isEmpty ? L("Sound output") : L("Sound output: %@", name)
         case .audioInput(_, let name):
@@ -1009,6 +1015,9 @@ enum ProfileText {
         case .appearance: L("Notch and menu bar")
         case .wifi: L("Wi-Fi")
         case .bluetooth: L("Bluetooth")
+        case .lowPowerMode: L("Low Power Mode")
+        case .mirrorDisplays: L("Displays")
+        case .mainDisplay: L("Main display")
         case .audioOutput: L("Sound output")
         case .audioInput: L("Sound input")
         case .runScripts: L("Run scripts")
@@ -1022,7 +1031,7 @@ enum ProfileText {
     /// the setting and leave its value to the control beside it.
     static func rowTitle(_ action: ProfileAction) -> String {
         switch action {
-        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp, .keyboardLightMode, .wifi, .bluetooth, .audioOutput, .audioInput:
+        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp, .keyboardLightMode, .wifi, .bluetooth, .lowPowerMode, .mirrorDisplays, .mainDisplay, .audioOutput, .audioInput:
             Self.action(action)
         default: actionTitle(action)
         }

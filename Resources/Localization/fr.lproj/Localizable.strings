@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "Wi-Fi activé";
 
 "Choose a shortcut" = "Choisir un raccourci";
+
+"Low Power Mode" = "Mode économie d’énergie";
+"Low Power Mode off" = "Mode économie d’énergie désactivé";
+"Low Power Mode on" = "Mode économie d’énergie activé";
+"Main display" = "Écran principal";
+"Main display: %@" = "Écran principal : %@";
+"Mirror displays" = "Recopier les écrans";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "Nécessite l’assistant de Sysbar ; à installer dans l’onglet Keep awake ou Fans";
+"Stop mirroring" = "Arrêter la recopie";
+"The other displays show what the main display shows" = "Les autres écrans affichent ce qu’affiche l’écran principal";
+"Where the menu bar and new windows go" = "Où vont la barre des menus et les nouvelles fenêtres";

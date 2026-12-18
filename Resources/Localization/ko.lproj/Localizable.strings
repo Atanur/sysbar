@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "Wi-Fi 켜기";
 
 "Choose a shortcut" = "단축어 선택";
+
+"Low Power Mode" = "저전력 모드";
+"Low Power Mode off" = "저전력 모드 끄기";
+"Low Power Mode on" = "저전력 모드 켜기";
+"Main display" = "메인 디스플레이";
+"Main display: %@" = "메인 디스플레이: %@";
+"Mirror displays" = "디스플레이 미러링";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "Sysbar 도우미가 필요합니다. Keep awake 또는 Fans 탭에서 설정하세요";
+"Stop mirroring" = "미러링 중단";
+"The other displays show what the main display shows" = "다른 디스플레이에 메인 디스플레이와 같은 화면을 보여줍니다";
+"Where the menu bar and new windows go" = "메뉴 막대와 새 윈도우가 나타나는 곳";

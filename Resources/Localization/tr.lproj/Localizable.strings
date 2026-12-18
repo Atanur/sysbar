@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "Wi-Fi açık";
 
 "Choose a shortcut" = "Kestirme seç";
+
+"Low Power Mode" = "Düşük Güç Modu";
+"Low Power Mode off" = "Düşük Güç Modu kapalı";
+"Low Power Mode on" = "Düşük Güç Modu açık";
+"Main display" = "Ana ekran";
+"Main display: %@" = "Ana ekran: %@";
+"Mirror displays" = "Ekranları yansıt";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "Sysbar'ın yardımcısı gerekir; Keep awake veya Fans sekmesinden kur";
+"Stop mirroring" = "Yansıtmayı durdur";
+"The other displays show what the main display shows" = "Diğer ekranlar ana ekranın gösterdiğini gösterir";
+"Where the menu bar and new windows go" = "Menü çubuğunun ve yeni pencerelerin gittiği yer";

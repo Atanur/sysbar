@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "Wi-Fiをオン";
 
 "Choose a shortcut" = "ショートカットを選択";
+
+"Low Power Mode" = "低電力モード";
+"Low Power Mode off" = "低電力モードをオフ";
+"Low Power Mode on" = "低電力モードをオン";
+"Main display" = "メインディスプレイ";
+"Main display: %@" = "メインディスプレイ: %@";
+"Mirror displays" = "ディスプレイをミラーリング";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "Sysbar のヘルパーが必要です。Keep awake または Fans タブで設定してください";
+"Stop mirroring" = "ミラーリングを停止";
+"The other displays show what the main display shows" = "ほかのディスプレイにメインディスプレイと同じ内容を表示します";
+"Where the menu bar and new windows go" = "メニューバーと新しいウインドウが表示される場所";

@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "Wi-Fi вкл.";
 
 "Choose a shortcut" = "Выбрать команду";
+
+"Low Power Mode" = "Режим энергосбережения";
+"Low Power Mode off" = "Режим энергосбережения выкл.";
+"Low Power Mode on" = "Режим энергосбережения вкл.";
+"Main display" = "Основной экран";
+"Main display: %@" = "Основной экран: %@";
+"Mirror displays" = "Дублировать экраны";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "Нужен помощник Sysbar; настройте его на вкладке Keep awake или Fans";
+"Stop mirroring" = "Остановить дублирование";
+"The other displays show what the main display shows" = "Остальные экраны показывают то же, что и основной";
+"Where the menu bar and new windows go" = "Где находятся строка меню и новые окна";

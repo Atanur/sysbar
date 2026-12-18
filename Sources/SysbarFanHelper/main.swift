@@ -182,6 +182,13 @@ final class ClientSession: NSObject, FanControlProtocol, @unchecked Sendable {
         }
     }
 
+    func setLowPowerMode(enabled: Bool, reply: @escaping (String?) -> Void) {
+        FanService.shared.queue.async {
+            self.countOnce()
+            reply(LowPowerService.set(enabled: enabled))
+        }
+    }
+
     /// Must run on the fan queue.
     func ended() {
         guard counted else { return }

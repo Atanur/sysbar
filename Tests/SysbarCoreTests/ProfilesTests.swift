@@ -466,6 +466,24 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(imported.skippedShortcuts == 2)
     }
 
+    @Test func lowPowerAndDisplayRoutingAreSeparateSettings() throws {
+        var profile = Profile(name: "P", actions: [.lowPowerMode(true), .mirrorDisplays(true)])
+        profile.setAction(.lowPowerMode(false))
+        profile.setAction(.mainDisplay(key: "builtin", name: "Built-in"))
+        profile.setAction(.mainDisplay(key: "1-2-3", name: "SAMSUNG"))
+        #expect(profile.actions == [.lowPowerMode(false), .mirrorDisplays(true), .mainDisplay(key: "1-2-3", name: "SAMSUNG")])
+        #expect(ProfileAction.mainDisplay(key: "a", name: "x").variant != ProfileAction.mainDisplay(key: "b", name: "x").variant)
+        #expect(ProfileAction.mirrorDisplays(true).applyOrder > ProfileAction.mainDisplay(key: "a", name: "x").applyOrder)
+        let data = try JSONEncoder().encode(profile)
+        #expect(try JSONDecoder().decode(Profile.self, from: data) == profile)
+    }
+
+    @Test func lowPowerModeIsReadFromPmsetOutput() {
+        #expect(PowerManagementSetting.lowPowerMode(in: "System-wide power settings:\n lowpowermode         1\n sleep 1") == true)
+        #expect(PowerManagementSetting.lowPowerMode(in: " lowpowermode 0") == false)
+        #expect(PowerManagementSetting.lowPowerMode(in: " sleep 1") == nil)
+    }
+
     @Test func extensionFeaturesAreSeparateActionTargets() {
         #expect(ProfileAction.fan(.automatic).kind == .fan)
         #expect(ProfileAction.timer(.startFocus).kind == .timer)

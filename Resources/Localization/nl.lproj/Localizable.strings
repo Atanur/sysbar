@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "Wifi aan";
 
 "Choose a shortcut" = "Kies een opdracht";
+
+"Low Power Mode" = "Energiezuinige modus";
+"Low Power Mode off" = "Energiezuinige modus uit";
+"Low Power Mode on" = "Energiezuinige modus aan";
+"Main display" = "Hoofdscherm";
+"Main display: %@" = "Hoofdscherm: %@";
+"Mirror displays" = "Schermen spiegelen";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "Heeft de helper van Sysbar nodig; stel die in via het tabblad Keep awake of Fans";
+"Stop mirroring" = "Stop met spiegelen";
+"The other displays show what the main display shows" = "De andere schermen tonen wat het hoofdscherm toont";
+"Where the menu bar and new windows go" = "Waar de menubalk en nieuwe vensters komen";

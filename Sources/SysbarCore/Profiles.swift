@@ -223,6 +223,12 @@ public enum ProfileAction: Codable, Equatable, Sendable {
     case displayBrightness(percent: Int)
     case wifi(Bool)
     case bluetooth(Bool)
+    /// Low Power Mode, set through Sysbar's helper because macOS only lets an administrator change it.
+    case lowPowerMode(Bool)
+    /// Whether the other displays mirror the main one.
+    case mirrorDisplays(Bool)
+    /// Which display is the main one, named by a key that survives unplugging, with the name it had.
+    case mainDisplay(key: String, name: String)
     /// The sound output or input, named by its stable id, with the name it had when it was chosen.
     case audioOutput(uid: String, name: String)
     case audioInput(uid: String, name: String)
@@ -234,14 +240,14 @@ public enum ProfileAction: Codable, Equatable, Sendable {
     public enum Kind: String, CaseIterable, Sendable {
         case keepAwake, keepAwakeUntil, keepAwakeWhileApp, keepAwakeMovesMouse
         case keyboardLight, keyboardLightMode, fan, timer, extensionSwitch, extensionSet, appearance, volume, displayBrightness
-        case wifi, bluetooth, audioOutput, audioInput, runShortcut, runScripts
+        case wifi, bluetooth, lowPowerMode, mirrorDisplays, mainDisplay, audioOutput, audioInput, runShortcut, runScripts
     }
 
     /// One setting an action controls. A profile keeps one action per target; extension switches
     /// are separate per extension, so a profile can turn several on or off.
     public enum Target: Hashable, Sendable {
         case keepAwake, keepAwakeMouse, keyboardLight, keyboardLightMode, fan, timer, volume, extensionSet, appearance, displayBrightness
-        case wifi, bluetooth, audioOutput, audioInput, runShortcut, runScripts
+        case wifi, bluetooth, lowPowerMode, mirrorDisplays, mainDisplay, audioOutput, audioInput, runShortcut, runScripts
         case extensionSwitch(FeatureID)
     }
 
@@ -262,6 +268,9 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .displayBrightness: .displayBrightness
         case .wifi: .wifi
         case .bluetooth: .bluetooth
+        case .lowPowerMode: .lowPowerMode
+        case .mirrorDisplays: .mirrorDisplays
+        case .mainDisplay: .mainDisplay
         case .audioOutput: .audioOutput
         case .audioInput: .audioInput
         case .runScripts: .runScripts
@@ -284,6 +293,9 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .displayBrightness: .displayBrightness
         case .wifi: .wifi
         case .bluetooth: .bluetooth
+        case .lowPowerMode: .lowPowerMode
+        case .mirrorDisplays: .mirrorDisplays
+        case .mainDisplay: .mainDisplay
         case .audioOutput: .audioOutput
         case .audioInput: .audioInput
         case .runScripts: .runScripts
@@ -312,6 +324,9 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .displayBrightness: "display.brightness"
         case .wifi(let isOn): "wifi.\(isOn)"
         case .bluetooth(let isOn): "bluetooth.\(isOn)"
+        case .lowPowerMode(let isOn): "lowPower.\(isOn)"
+        case .mirrorDisplays(let isOn): "mirror.\(isOn)"
+        case .mainDisplay(let key, _): "mainDisplay.\(key)"
         case .audioOutput(let uid, _): "audioOutput.\(uid)"
         case .audioInput(let uid, _): "audioInput.\(uid)"
         case .runScripts: "runScripts"
@@ -337,6 +352,9 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .displayBrightness: .displayBrightness(percent: 70)
         case .wifi: .wifi(true)
         case .bluetooth: .bluetooth(true)
+        case .lowPowerMode: .lowPowerMode(true)
+        case .mirrorDisplays: .mirrorDisplays(true)
+        case .mainDisplay: .mainDisplay(key: "builtin", name: "")
         case .audioOutput: .audioOutput(uid: "", name: "")
         case .audioInput: .audioInput(uid: "", name: "")
         case .runScripts: .runScripts([])

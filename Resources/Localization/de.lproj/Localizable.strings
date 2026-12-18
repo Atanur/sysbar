@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "WLAN ein";
 
 "Choose a shortcut" = "Kurzbefehl wählen";
+
+"Low Power Mode" = "Energiesparmodus";
+"Low Power Mode off" = "Energiesparmodus aus";
+"Low Power Mode on" = "Energiesparmodus ein";
+"Main display" = "Hauptbildschirm";
+"Main display: %@" = "Hauptbildschirm: %@";
+"Mirror displays" = "Bildschirme synchronisieren";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "Benötigt den Sysbar-Helfer; im Tab „Keep awake“ oder „Fans“ einrichten";
+"Stop mirroring" = "Synchronisieren beenden";
+"The other displays show what the main display shows" = "Die anderen Bildschirme zeigen, was der Hauptbildschirm zeigt";
+"Where the menu bar and new windows go" = "Wohin die Menüleiste und neue Fenster kommen";

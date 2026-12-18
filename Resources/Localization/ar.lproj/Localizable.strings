@@ -1391,3 +1391,14 @@
 "Wi-Fi on" = "تشغيل Wi-Fi";
 
 "Choose a shortcut" = "اختيار اختصار";
+
+"Low Power Mode" = "وضع الطاقة المنخفضة";
+"Low Power Mode off" = "إيقاف وضع الطاقة المنخفضة";
+"Low Power Mode on" = "تشغيل وضع الطاقة المنخفضة";
+"Main display" = "الشاشة الرئيسية";
+"Main display: %@" = "الشاشة الرئيسية: %@";
+"Mirror displays" = "عكس الشاشات";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "يحتاج إلى مساعد Sysbar؛ أعدّه من تبويب Keep awake أو Fans";
+"Stop mirroring" = "إيقاف العكس";
+"The other displays show what the main display shows" = "تعرض الشاشات الأخرى ما تعرضه الشاشة الرئيسية";
+"Where the menu bar and new windows go" = "مكان شريط القوائم والنوافذ الجديدة";

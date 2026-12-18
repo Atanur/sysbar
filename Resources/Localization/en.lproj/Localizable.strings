@@ -598,6 +598,9 @@
 "Looking for coding tools…" = "Looking for coding tools…";
 "Looking…" = "Looking…";
 "Low" = "Low";
+"Low Power Mode" = "Low Power Mode";
+"Low Power Mode off" = "Low Power Mode off";
+"Low Power Mode on" = "Low Power Mode on";
 "Lowest brightness" = "Lowest brightness";
 "MIT License" = "MIT License";
 "Mac kept awake" = "Mac kept awake";
@@ -606,6 +609,8 @@
 "Macs with Remote Login on, and your Tailscale machines. Nothing connects until you add one." = "Macs with Remote Login on, and your Tailscale machines. Nothing connects until you add one.";
 "Made by" = "Made by";
 "Main" = "Main";
+"Main display" = "Main display";
+"Main display: %@" = "Main display: %@";
 "Makes the keyboard backlight react to what you do" = "Makes the keyboard backlight react to what you do";
 "Manual" = "Manual";
 "Maximize" = "Maximize";
@@ -626,6 +631,7 @@
 "Microphone" = "Microphone";
 "Minimize" = "Minimize";
 "Minimized" = "Minimized";
+"Mirror displays" = "Mirror displays";
 "Mode" = "Mode";
 "Model" = "Model";
 "Moderate" = "Moderate";
@@ -663,6 +669,7 @@
 "Name" = "Name";
 "Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too." = "Names and terms the model is told to expect, which makes it more likely to spell them as you do. Meetings use them too.";
 "Needs Accessibility access" = "Needs Accessibility access";
+"Needs Sysbar's helper, set up in the Keep awake or Fans tab" = "Needs Sysbar's helper, set up in the Keep awake or Fans tab";
 "Needs a permission to work" = "Needs a permission to work";
 "Needs no special access" = "Needs no special access";
 "Net" = "Net";
@@ -1035,6 +1042,7 @@
 "Stop Focus" = "Stop Focus";
 "Stop Keeping Awake" = "Stop Keeping Awake";
 "Stop Recording the %@ Call" = "Stop Recording the %@ Call";
+"Stop mirroring" = "Stop mirroring";
 "Stopped" = "Stopped";
 "Stopwatch" = "Stopwatch";
 "Storage" = "Storage";
@@ -1119,6 +1127,7 @@
 "The most accurate, and the slowest" = "The most accurate, and the slowest";
 "The next round has started." = "The next round has started.";
 "The only connections are the daily update check on GitHub and the SSH sessions you add" = "The only connections are the daily update check on GitHub and the SSH sessions you add";
+"The other displays show what the main display shows" = "The other displays show what the main display shows";
 "The others could not be recorded: allow System Audio Recording for Sysbar." = "The others could not be recorded: allow System Audio Recording for Sysbar.";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "The picture is read on this Mac and deleted at once; nothing is saved or sent.";
 "The ports being listened on, and quitting what holds one; “port 3000”." = "The ports being listened on, and quitting what holds one; “port 3000”.";
@@ -1292,6 +1301,7 @@
 "Where Sysbar lives, and what sits in its capsule" = "Where Sysbar lives, and what sits in its capsule";
 "Where Sysbar sits, when its island shows and whether apps are listed" = "Where Sysbar sits, when its island shows and whether apps are listed";
 "Where should Sysbar live?" = "Where should Sysbar live?";
+"Where the menu bar and new windows go" = "Where the menu bar and new windows go";
 "Where your extensions sit; each one's page in Settings says when it shows" = "Where your extensions sit; each one's page in Settings says when it shows";
 "Which tools get an icon is chosen here. Where the icons sit is set on the Notch page." = "Which tools get an icon is chosen here. Where the icons sit is set on the Notch page.";
 "While %@ is open" = "While %@ is open";
