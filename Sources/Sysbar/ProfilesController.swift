@@ -1,56 +1,36 @@
 import Combine
 import Foundation
-import OSLog
 import SysbarCore
 
 /// Applies the profile that is on and puts back what it changed when another profile takes over
-/// or it ends. The choice of profile is in `ProfileEngine`; this side reaches the rest of Sysbar:
-/// keep awake, the keyboard light, the fans, the timers, the extensions' own switches, the volume
-/// and running a shortcut.
+/// or it ends. The choice of profile is in `ProfileEngine`; the actions themselves come from the
+/// providers of the extensions that offer them (keep awake, keyboard light, fans, timers,
+/// extensions' switches) and from Sysbar's own volume and shortcut actions.
 @MainActor
 final class ProfilesController: ObservableObject {
-    /// What a controlled setting looked like before any profile touched it, so it can be put back.
-    private enum Baseline {
-        /// Keep awake was on with this plan (nil when it was off).
-        case keepAwake(wasActive: Bool, plan: KeepAwakeController.Plan?)
-        case keyboardLight(isOn: Bool, level: Float)
-        case fan(FanController.Mode)
-        case timer(wasFocusing: Bool)
-        case extensionSwitch(feature: FeatureID, wasOn: Bool)
-        /// Nil when the output had no volume to read.
-        case volume(Float?)
-        case none
-    }
-
     @Published private(set) var activeProfileID: UUID?
-
-    nonisolated private static let log = Logger(subsystem: "com.atanur.sysbar", category: "profiles")
-    nonisolated private static let shortcutsTool = URL(fileURLWithPath: "/usr/bin/shortcuts")
 
     private var engine = ProfileEngine()
     /// The profile whose actions are applied now, with the actions as they were applied; kept even
     /// after the profile is deleted or edited so its changes can be undone.
     private var appliedProfile: Profile?
-    private var baselines: [ProfileAction.Target: Baseline] = [:]
-    private let preferences: Preferences
-    private let keepAwake: KeepAwakeController
-    private let keyboardLight: KeyboardLightController
-    private let fans: FanController
-    private let timers: TimerController
+    private var baselines: [ProfileAction.Target: ProfileBaseline] = [:]
+    private let providers: [ProfileActionProvider]
 
-    init(
-        preferences: Preferences, keepAwake: KeepAwakeController, keyboardLight: KeyboardLightController,
-        fans: FanController, timers: TimerController
-    ) {
-        self.preferences = preferences
-        self.keepAwake = keepAwake
-        self.keyboardLight = keyboardLight
-        self.fans = fans
-        self.timers = timers
+    init(providers: [ProfileActionProvider]) {
+        self.providers = providers
     }
 
     /// Whether this profile is the one on now.
     func isActive(_ id: UUID) -> Bool { activeProfileID == id }
+
+    /// Every action the features and extensions offer right now, for the Add action picker.
+    var actionOptions: [ProfileActionOption] {
+        providers.flatMap(\.profileActionOptions).filter(\.isAvailable).sorted { lhs, rhs in
+            if lhs.order != rhs.order { return lhs.order < rhs.order }
+            return lhs.title.localizedCaseInsensitiveCompare(rhs.title) == .orderedAscending
+        }
+    }
 
     /// Picks the profile that should be on for `context` and applies any change.
     func evaluate(profiles: [Profile], context: ProfileContext) {
@@ -75,9 +55,13 @@ final class ProfilesController: ObservableObject {
         publish()
     }
 
-    /// Ends the manual override and what is applied, putting everything back. Called when Sysbar quits.
+    /// Ends what is applied, putting everything back. Called when Sysbar quits.
     func reset() {
         apply(engine.reset(), profiles: [])
+    }
+
+    private func provider(for action: ProfileAction) -> ProfileActionProvider? {
+        providers.first { $0.handles(action) }
     }
 
     private func apply(_ transition: ProfileTransition, profiles: [Profile]) {
@@ -91,15 +75,16 @@ final class ProfilesController: ObservableObject {
 
         // Put back every setting the new profile does not control anymore.
         for target in Array(baselines.keys) where !newTargets.contains(target) {
-            restore(target)
+            baselines.removeValue(forKey: target)?.restore()
         }
         // Record what a newly controlled setting looked like before touching it.
-        for target in newTargets where baselines[target] == nil {
-            baselines[target] = captureBaseline(target)
+        for action in newActions where baselines[action.target] == nil {
+            guard let provider = provider(for: action) else { continue }
+            baselines[action.target] = provider.captureProfileBaseline(for: action)
         }
         // Applies only when a profile starts or changes; leaving a profile just restores.
         if transition.activated != nil {
-            for action in newActions { apply(action) }
+            for action in newActions { provider(for: action)?.applyProfileAction(action) }
         }
         appliedProfile = newProfile
         publish()
@@ -110,136 +95,8 @@ final class ProfilesController: ObservableObject {
     }
 
     private func restoreAll() {
-        for target in Array(baselines.keys) { restore(target) }
-    }
-
-    private func captureBaseline(_ target: ProfileAction.Target) -> Baseline {
-        switch target {
-        case .keepAwake:
-            switch keepAwake.state {
-            case .off:
-                return .keepAwake(wasActive: false, plan: nil)
-            case .on(let plan, _):
-                return .keepAwake(wasActive: true, plan: plan)
-            case .outside:
-                // Set outside Sysbar: putting it back as an ordinary keep-awake is as close as it gets.
-                return .keepAwake(wasActive: true, plan: .duration(.untilOff))
-            }
-        case .keyboardLight:
-            keyboardLight.refresh()
-            return .keyboardLight(isOn: keyboardLight.isOn, level: keyboardLight.level)
-        case .fan:
-            return .fan(fans.mode)
-        case .timer:
-            return .timer(wasFocusing: timers.isFocusing)
-        case .extensionSwitch(let feature):
-            return .extensionSwitch(feature: feature, wasOn: preferences.isOn(feature))
-        case .volume:
-            return .volume(SystemVolume.volume)
-        case .runShortcut:
-            return .none
-        }
-    }
-
-    private func restore(_ target: ProfileAction.Target) {
-        guard let baseline = baselines.removeValue(forKey: target) else { return }
-        switch baseline {
-        case .keepAwake(let wasActive, let plan):
-            if wasActive, let plan {
-                keepAwake.start(plan)
-            } else if keepAwake.isActive {
-                keepAwake.stop()
-            }
-        case .keyboardLight(let isOn, let level):
-            if isOn {
-                _ = keyboardLight.setLevel(level)
-            } else {
-                _ = keyboardLight.setOn(false)
-            }
-        case .fan(let mode):
-            switch mode {
-            case .automatic: fans.setAutomatic()
-            case .manual(let fraction): fans.setManual(fraction)
-            }
-        case .timer(let wasFocusing):
-            if wasFocusing {
-                if !timers.isFocusing { timers.startFocus(label: "") }
-            } else if timers.isFocusing {
-                timers.stopFocus()
-            }
-        case .extensionSwitch(let feature, let wasOn):
-            preferences.setOn(feature, wasOn)
-        case .volume(let volume):
-            if let volume { _ = SystemVolume.set(volume) }
-        case .none:
-            break
-        }
-    }
-
-    private func apply(_ action: ProfileAction) {
-        switch action {
-        case .keepAwake(let choice):
-            switch choice {
-            case .off:
-                if keepAwake.isActive { keepAwake.stop() }
-            case .untilTurnedOff:
-                keepAwake.start(.duration(.untilOff))
-            case .whilePluggedIn:
-                keepAwake.start(.whileCharging)
-            case .oneHour:
-                keepAwake.start(.duration(.oneHour))
-            case .fourHours:
-                keepAwake.start(.duration(.fourHours))
-            }
-        case .keyboardLight(let light):
-            switch light {
-            case .off:
-                _ = keyboardLight.setOn(false)
-            case .on(let percent):
-                _ = keyboardLight.setLevel(Float(min(max(percent, 1), 100)) / 100)
-            }
-        case .fan(let choice):
-            switch choice {
-            case .automatic:
-                fans.setAutomatic()
-            case .manual(let percent):
-                fans.setManual(Double(min(max(percent, 0), 100)) / 100)
-            }
-        case .timer(let choice):
-            switch choice {
-            case .startFocus:
-                if !timers.isFocusing { timers.startFocus(label: "") }
-            case .stopFocus:
-                if timers.isFocusing { timers.stopFocus() }
-            }
-        case .switchExtension(let feature, let isOn):
-            preferences.setOn(feature, isOn)
-        case .volume(let percent):
-            _ = SystemVolume.set(Float(min(max(percent, 0), 100)) / 100)
-        case .runShortcut(let name):
-            runShortcut(name)
-        }
-    }
-
-    /// Shortcuts cannot be undone, so this only runs when a profile turns on.
-    private func runShortcut(_ name: String) {
-        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        Task.detached {
-            let process = Process()
-            process.executableURL = Self.shortcutsTool
-            process.arguments = ["run", trimmed]
-            let errors = Pipe()
-            process.standardError = errors
-            do {
-                try process.run()
-                process.waitUntilExit()
-                guard process.terminationStatus != 0 else { return }
-                let message = String(data: errors.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-                Self.log.error("Running the shortcut \(trimmed, privacy: .public) failed: \(message, privacy: .public)")
-            } catch {
-                Self.log.error("Could not run the shortcut \(trimmed, privacy: .public): \(error.localizedDescription, privacy: .public)")
-            }
+        for target in Array(baselines.keys) {
+            baselines.removeValue(forKey: target)?.restore()
         }
     }
 }

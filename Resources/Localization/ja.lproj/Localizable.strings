@@ -1305,7 +1305,6 @@
 "Desk" = "デスク";
 "Night" = "夜";
 
-"Extension" = "機能拡張";
 "Extension %@: %@" = "機能拡張 %@：%@";
 "Fans %@%%" = "ファン %@%%";
 
@@ -1313,3 +1312,19 @@
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "プロフィールを離れると、変更した内容が元に戻ります：キーボードライト、音量、スリープさせない、ファン、タイマー、機能拡張は元の状態に戻ります。ショートカットはプロフィールがオンになったときだけ実行され、元に戻されません。";
 "No triggers" = "トリガーなし";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "プロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーがない場合はオンになりません。開始と終了が同じ時刻のスケジュールは終日になります。";
+
+"Added" = "追加済み";
+"Adds this action to the profile" = "このアクションをプロフィールに追加します";
+"Advanced" = "詳細";
+"Already in this profile" = "このプロフィールに追加済み";
+"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Mac のスリープを防ぐ（オフにするまで、電源接続中、1 時間または 4 時間）、または解除する";
+"No action matches “%@”" = "「%@」に一致するアクションはありません";
+"On this Mac" = "この Mac";
+"Opens the list of actions" = "アクションの一覧を開きます";
+"Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "プロフィールがオンになったときに「ショートカット」アプリのショートカットを実行します（元に戻されません）";
+"Search actions" = "アクションを検索";
+"Set the Mac's output volume to a percentage" = "Mac の出力音量をパーセンテージで設定します";
+"Set the fans to automatic or a speed you choose" = "ファンを自動または選択した速度に設定します";
+"Start a Focus round or stop the one running" = "集中セッションを開始するか、実行中のものを停止します";
+"Turn the keyboard light on at a level, or off" = "キーボードライトを指定した明るさでオンにするか、オフにします";
+"Turn this extension on or off" = "この機能拡張をオンまたはオフにします";

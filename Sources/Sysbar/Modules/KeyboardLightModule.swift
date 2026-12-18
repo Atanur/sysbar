@@ -108,6 +108,47 @@ final class KeyboardLightModule: SysbarModule {
     }
 }
 
+extension KeyboardLightModule: ProfileActionProvider {
+    var profileActionProvider: ProfileActionProvider? { self }
+
+    var profileActionOptions: [ProfileActionOption] {
+        [ProfileActionOption(
+            id: "keyboardLight", action: .keyboardLight(.on(percent: 50)), title: L("Keyboard light"),
+            subtitle: L("Turn the keyboard light on at a level, or off"),
+            symbol: "light.max", group: .mac, order: 1, isAvailable: KeyboardLightController.isAvailableHere
+        )]
+    }
+
+    func handles(_ action: ProfileAction) -> Bool {
+        if case .keyboardLight = action { return true }
+        return false
+    }
+
+    func captureProfileBaseline(for action: ProfileAction) -> ProfileBaseline {
+        controller.refresh()
+        let wasOn = controller.isOn
+        let level = controller.level
+        return ProfileBaseline { [weak self] in
+            guard let self else { return }
+            if wasOn {
+                _ = self.controller.setLevel(level)
+            } else {
+                _ = self.controller.setOn(false)
+            }
+        }
+    }
+
+    func applyProfileAction(_ action: ProfileAction) {
+        guard case .keyboardLight(let light) = action else { return }
+        switch light {
+        case .off:
+            _ = controller.setOn(false)
+        case .on(let percent):
+            _ = controller.setLevel(Float(min(max(percent, 1), 100)) / 100)
+        }
+    }
+}
+
 extension KeyboardLightMode {
     @MainActor var title: String {
         switch self {

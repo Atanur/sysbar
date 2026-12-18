@@ -1305,7 +1305,6 @@
 "Desk" = "책상";
 "Night" = "밤";
 
-"Extension" = "확장 프로그램";
 "Extension %@: %@" = "확장 프로그램 %@: %@";
 "Fans %@%%" = "팬 %@%%";
 
@@ -1313,3 +1312,19 @@
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "프로필을 떠나면 바꾼 내용이 되돌아갑니다. 키보드 조명, 음량, 깨어 있게 유지, 팬, 타이머, 확장 프로그램이 원래대로 돌아갑니다. 단축어는 프로필이 켜질 때만 실행되며 되돌려지지 않습니다.";
 "No triggers" = "트리거 없음";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "프로필은 이 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없으면 켜지지 않습니다. 시작과 끝이 같은 일정은 하루 종일 유지됩니다.";
+
+"Added" = "추가됨";
+"Adds this action to the profile" = "이 동작을 프로필에 추가합니다";
+"Advanced" = "고급";
+"Already in this profile" = "이미 이 프로필에 있음";
+"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Mac을 깨어 있게 유지(끌 때까지, 충전 중, 1시간 또는 4시간)하거나 해제합니다";
+"No action matches “%@”" = "“%@”와 일치하는 동작이 없습니다";
+"On this Mac" = "이 Mac에서";
+"Opens the list of actions" = "동작 목록을 엽니다";
+"Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "프로필이 켜질 때 단축어 앱의 단축어를 실행합니다(되돌려지지 않음)";
+"Search actions" = "동작 검색";
+"Set the Mac's output volume to a percentage" = "Mac의 출력 음량을 백분율로 설정합니다";
+"Set the fans to automatic or a speed you choose" = "팬을 자동 또는 선택한 속도로 설정합니다";
+"Start a Focus round or stop the one running" = "집중 세션을 시작하거나 실행 중인 세션을 중지합니다";
+"Turn the keyboard light on at a level, or off" = "키보드 조명을 지정한 밝기로 켜거나 끕니다";
+"Turn this extension on or off" = "이 확장 프로그램을 켜거나 끕니다";

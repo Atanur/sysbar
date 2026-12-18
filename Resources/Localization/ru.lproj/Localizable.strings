@@ -1305,7 +1305,6 @@
 "Desk" = "Рабочий стол";
 "Night" = "Ночь";
 
-"Extension" = "Расширение";
 "Extension %@: %@" = "Расширение %@: %@";
 "Fans %@%%" = "Вентиляторы %@%%";
 
@@ -1313,3 +1312,19 @@
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "При выходе из профиля сделанные изменения отменяются: подсветка клавиатуры, громкость, «Не давать засыпать», вентиляторы, таймеры и расширения возвращаются как было. Быстрая команда запускается только при включении профиля и не отменяется.";
 "No triggers" = "Нет триггеров";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Профиль включён, пока верен любой из этих триггеров, и выключается, когда не верен ни один. Без триггеров он никогда не включается. Расписание с одинаковым началом и концом длится весь день.";
+
+"Added" = "Добавлено";
+"Adds this action to the profile" = "Добавляет это действие в профиль";
+"Advanced" = "Дополнительно";
+"Already in this profile" = "Уже есть в этом профиле";
+"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Не давать Mac засыпать (до выключения, от сети, на 1 или 4 часа) или выключить это";
+"No action matches “%@”" = "Нет действий по запросу «%@»";
+"On this Mac" = "На этом Mac";
+"Opens the list of actions" = "Открывает список действий";
+"Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Запускает быструю команду из приложения «Быстрые команды» при включении профиля (не отменяется)";
+"Search actions" = "Поиск действий";
+"Set the Mac's output volume to a percentage" = "Задаёт громкость вывода Mac в процентах";
+"Set the fans to automatic or a speed you choose" = "Устанавливает вентиляторы на автоматический режим или выбранную скорость";
+"Start a Focus round or stop the one running" = "Запускает сеанс «Фокусировки» или останавливает текущий";
+"Turn the keyboard light on at a level, or off" = "Включает подсветку клавиатуры на заданном уровне или выключает";
+"Turn this extension on or off" = "Включает или выключает это расширение";

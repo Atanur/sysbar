@@ -19,8 +19,9 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var fansModule = FansModule(host: self, helper: helper)
     private lazy var keepAwakeModule = KeepAwakeModule(host: self, helper: helper)
     private lazy var profilesService = ProfilesService(
-        preferences: preferences, keepAwake: keepAwake, fans: fans, timers: timers,
-        keyboardLight: .shared
+        preferences: preferences,
+        providers: modules.compactMap(\.profileActionProvider)
+            + [SystemProfileProvider(), ExtensionSwitchProfileProvider(preferences: preferences)]
     )
     private var profiles: ProfilesController { profilesService.controller }
     private var fans: FanController { fansModule.controller }
@@ -37,6 +38,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private var timers: TimerController { timersModule.controller }
     private lazy var timerItem = TimerStatusItem(timers: timers)
     /// The window switcher under the notch.
+    private lazy var keyboardLightModule = KeyboardLightModule(host: self)
     private lazy var switcherModule = SwitcherModule(host: self)
     private lazy var commandBarModule = CommandBarModule(host: self)
     private var commandBar: CommandBarController { commandBarModule.bar }
@@ -45,7 +47,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var modules: [SysbarModule] = [
         fansModule, keepAwakeModule, stashModule, clipboardModule, timersModule,
         switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule, agentUsageModule,
-        textRecognitionModule, KeyboardLightModule(host: self),
+        textRecognitionModule, keyboardLightModule,
     ]
     private lazy var dictationModule = DictationModule(host: self)
     private lazy var meetingsModule = MeetingsModule(host: self)

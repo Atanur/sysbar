@@ -99,8 +99,11 @@
 "Add profile" = "Add profile";
 "Add to Stash" = "Add to Stash";
 "Add trigger" = "Add trigger";
+"Added" = "Added";
 "Address" = "Address";
+"Adds this action to the profile" = "Adds this action to the profile";
 "Add…" = "Add…";
+"Advanced" = "Advanced";
 "Agent Usage" = "Agent Usage";
 "Agent usage" = "Agent usage";
 "Agent usage is off" = "Agent usage is off";
@@ -117,6 +120,7 @@
 "Allow it in System Settings → Login Items." = "Allow it in System Settings → Login Items.";
 "Allowed" = "Allowed";
 "Allow…" = "Allow…";
+"Already in this profile" = "Already in this profile";
 "Also running" = "Also running";
 "Always" = "Always";
 "Always on battery" = "Always on battery";
@@ -356,7 +360,6 @@
 "Example" = "Example";
 "Exchange rate" = "Exchange rate";
 "Expanded" = "Expanded";
-"Extension" = "Extension";
 "Extension %@: %@" = "Extension %@: %@";
 "Extensions" = "Extensions";
 "External display connected" = "External display connected";
@@ -493,6 +496,7 @@
 "Keep monitoring after closing" = "Keep monitoring after closing";
 "Keep recording" = "Keep recording";
 "Keep repeated copies" = "Keep repeated copies";
+"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off";
 "Keep the Mac awake while a timer runs" = "Keep the Mac awake while a timer runs";
 "Keep the audio" = "Keep the audio";
 "Keeping the Mac awake needs a signed copy of Sysbar." = "Keeping the Mac awake needs a signed copy of Sysbar.";
@@ -633,6 +637,7 @@
 "Night" = "Night";
 "No GitHub Copilot on this account." = "No GitHub Copilot on this account.";
 "No OpenCode Go key found in OpenCode's own file. Sign in with opencode auth login." = "No OpenCode Go key found in OpenCode's own file. Sign in with opencode auth login.";
+"No action matches “%@”" = "No action matches “%@”";
 "No analytics, no account" = "No analytics, no account";
 "No app" = "No app";
 "No app chosen" = "No app chosen";
@@ -690,6 +695,7 @@
 "On the island" = "On the island";
 "On the server: find its address and user name" = "On the server: find its address and user name";
 "On the server: install and start the SSH server" = "On the server: install and start the SSH server";
+"On this Mac" = "On this Mac";
 "On this Mac: check it" = "On this Mac: check it";
 "On this Mac: copy the key over" = "On this Mac: copy the key over";
 "On this Mac: make an ssh key" = "On this Mac: make an ssh key";
@@ -725,6 +731,7 @@
 "Opens its editor" = "Opens its editor";
 "Opens its page" = "Opens its page";
 "Opens the Command Bar" = "Opens the Command Bar";
+"Opens the list of actions" = "Opens the list of actions";
 "Opens the switcher" = "Opens the switcher";
 "Option" = "Option";
 "Optional" = "Optional";
@@ -866,6 +873,7 @@
 "Row count" = "Row count";
 "Run" = "Run";
 "Run a shortcut" = "Run a shortcut";
+"Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Run a shortcut from the Shortcuts app when the profile turns on (not undone)";
 "Run once in Terminal" = "Run once in Terminal";
 "Run shortcut “%@”" = "Run shortcut “%@”";
 "Runs your own claude, agy, gh and opencode commands in the background to read their limits and use. For Copilot, gh asks a GitHub address that GitHub doesn't document" = "Runs your own claude, agy, gh and opencode commands in the background to read their limits and use. For Copilot, gh asks a GitHub address that GitHub doesn't document";
@@ -883,6 +891,7 @@
 "Search %1$@ for “%2$@”" = "Search %1$@ for “%2$@”";
 "Search Emoji" = "Search Emoji";
 "Search Google for “%@”" = "Search Google for “%@”";
+"Search actions" = "Search actions";
 "Search apps, Sysbar's actions and system commands" = "Search apps, Sysbar's actions and system commands";
 "Search apps, actions and commands" = "Search apps, actions and commands";
 "Search clipboard history" = "Search clipboard history";
@@ -893,6 +902,8 @@
 "Server" = "Server";
 "Sessions %@" = "Sessions %@";
 "Set Alias…" = "Set Alias…";
+"Set the Mac's output volume to a percentage" = "Set the Mac's output volume to a percentage";
+"Set the fans to automatic or a speed you choose" = "Set the fans to automatic or a speed you choose";
 "Set up Sysbar's helper?" = "Set up Sysbar's helper?";
 "Set up again" = "Set up again";
 "Set up; used by the fans and Keep awake" = "Set up; used by the fans and Keep awake";
@@ -957,6 +968,7 @@
 "Start Fresh" = "Start Fresh";
 "Start Sysbar with your Mac" = "Start Sysbar with your Mac";
 "Start a %@ countdown" = "Start a %@ countdown";
+"Start a Focus round or stop the one running" = "Start a Focus round or stop the one running";
 "Start break" = "Start break";
 "Start dictating" = "Start dictating";
 "Start focus" = "Start focus";
@@ -1128,6 +1140,8 @@
 "Turn on %@?" = "Turn on %@?";
 "Turn on a Focus during focus rounds" = "Turn on a Focus during focus rounds";
 "Turn on the Command Bar" = "Turn on the Command Bar";
+"Turn the keyboard light on at a level, or off" = "Turn the keyboard light on at a level, or off";
+"Turn this extension on or off" = "Turn this extension on or off";
 "Turned off: the app was closed." = "Turned off: the app was closed.";
 "Turned off: the battery was low." = "Turned off: the battery was low.";
 "Turned off: the charger was unplugged." = "Turned off: the charger was unplugged.";

@@ -1305,7 +1305,6 @@
 "Desk" = "Bureau";
 "Night" = "Nacht";
 
-"Extension" = "Extensie";
 "Extension %@: %@" = "Extensie %@: %@";
 "Fans %@%%" = "Ventilatoren %@%%";
 
@@ -1313,3 +1312,19 @@
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Bij het verlaten van een profiel wordt teruggedraaid wat het veranderde: toetsenbordverlichting, volume, Wakker houden, ventilatoren, timers en extensies keren terug naar hoe ze waren. Een opdracht wordt alleen uitgevoerd wanneer het profiel aangaat en niet teruggedraaid.";
 "No triggers" = "Geen triggers";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Het profiel is aan zolang een van deze triggers waar is en uit zodra geen enkele waar is. Zonder triggers gaat het nooit aan. Een schema met dezelfde begin- en eindtijd duurt de hele dag.";
+
+"Added" = "Toegevoegd";
+"Adds this action to the profile" = "Voegt deze actie toe aan het profiel";
+"Advanced" = "Geavanceerd";
+"Already in this profile" = "Al in dit profiel";
+"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "De Mac wakker houden (tot uitzetten, op oplader, gedurende 1 of 4 uur) of Wakker houden uitzetten";
+"No action matches “%@”" = "Geen actie komt overeen met ‘%@’";
+"On this Mac" = "Op deze Mac";
+"Opens the list of actions" = "Opent de lijst met acties";
+"Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Voert een opdracht uit de app Opdrachten uit wanneer het profiel aangaat (niet teruggedraaid)";
+"Search actions" = "Acties zoeken";
+"Set the Mac's output volume to a percentage" = "Stelt het uitgangsvolume van de Mac in op een percentage";
+"Set the fans to automatic or a speed you choose" = "Zet de ventilatoren op automatisch of een gekozen snelheid";
+"Start a Focus round or stop the one running" = "Start een Focus-sessie of stopt de lopende";
+"Turn the keyboard light on at a level, or off" = "Zet de toetsenbordverlichting aan op een niveau of uit";
+"Turn this extension on or off" = "Zet deze extensie aan of uit";

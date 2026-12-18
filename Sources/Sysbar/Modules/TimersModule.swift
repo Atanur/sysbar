@@ -64,3 +64,42 @@ final class TimersModule: SysbarModule {
         return items
     }
 }
+
+extension TimersModule: ProfileActionProvider {
+    var profileActionProvider: ProfileActionProvider? { self }
+
+    var profileActionOptions: [ProfileActionOption] {
+        [ProfileActionOption(
+            id: "timer", action: .timer(.startFocus), title: L("Timers"),
+            subtitle: L("Start a Focus round or stop the one running"),
+            symbol: "timer", group: .mac, order: 3
+        )]
+    }
+
+    func handles(_ action: ProfileAction) -> Bool {
+        if case .timer = action { return true }
+        return false
+    }
+
+    func captureProfileBaseline(for action: ProfileAction) -> ProfileBaseline {
+        let wasFocusing = controller.isFocusing
+        return ProfileBaseline { [weak self] in
+            guard let self else { return }
+            if wasFocusing {
+                if !self.controller.isFocusing { self.controller.startFocus(label: "") }
+            } else if self.controller.isFocusing {
+                self.controller.stopFocus()
+            }
+        }
+    }
+
+    func applyProfileAction(_ action: ProfileAction) {
+        guard case .timer(let choice) = action else { return }
+        switch choice {
+        case .startFocus:
+            if !controller.isFocusing { controller.startFocus(label: "") }
+        case .stopFocus:
+            if controller.isFocusing { controller.stopFocus() }
+        }
+    }
+}

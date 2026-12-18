@@ -134,7 +134,7 @@ private struct ProfilesListContent: View {
         openSubpage(Subpage(
             title: profile.name.isEmpty ? L("New profile") : profile.name,
             subtitle: L("Triggers and actions"),
-            content: AnyView(ProfileEditorView(preferences: preferences, profileID: profile.id))
+            content: AnyView(ProfileEditorView(preferences: preferences, runtime: runtime, profileID: profile.id))
         ))
     }
 
@@ -225,16 +225,23 @@ private struct ProfileListRow: View {
 /// A profile's own page: name, enabled, its triggers, its actions and deleting it.
 private struct ProfileEditorView: View {
     @ObservedObject var preferences: Preferences
+    @ObservedObject var runtime: ProfilesController
     let profileID: UUID
     @Environment(\.dismissSubpage) private var dismissSubpage
+    @State private var showingPicker = false
 
     var body: some View {
-        if let profile = preferences.profile(id: profileID) {
-            content(profile)
-        } else {
-            SettingsGroup {
-                SettingsRow(title: L("This profile was removed.")) { EmptyView() }
+        Group {
+            if let profile = preferences.profile(id: profileID) {
+                content(profile)
+            } else {
+                SettingsGroup {
+                    SettingsRow(title: L("This profile was removed.")) { EmptyView() }
+                }
             }
+        }
+        .sheet(isPresented: $showingPicker) {
+            ProfileActionPicker(preferences: preferences, runtime: runtime, profileID: profileID, isPresented: $showingPicker)
         }
     }
 
@@ -313,31 +320,25 @@ private struct ProfileEditorView: View {
                     }
                 )
             }
-            let remaining = ProfileAction.Kind.allCases.filter { kind in
-                if kind == .fan, !FanController.macHasFans { return false }
-                if kind == .extensionSwitch { return true }
-                return !profile.actions.contains { $0.kind == kind }
+            let hasNewActions = runtime.actionOptions.contains { option in
+                !profile.actions.contains { $0.target == option.target }
             }
-            if !remaining.isEmpty {
+            if hasNewActions {
                 if !profile.actions.isEmpty { RowDivider() }
-                addMenu(L("Add action")) {
-                    ForEach(remaining.filter { $0 != .extensionSwitch }, id: \.rawValue) { kind in
-                        Button(ProfileText.actionKindTitle(kind)) {
-                            preferences.updateProfile(profileID) { $0.setAction(.defaultValue(for: kind)) }
-                        }
+                Button {
+                    showingPicker = true
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "plus").foregroundStyle(.tint)
+                        Text(L("Add action"))
+                        Spacer()
                     }
-                    if remaining.contains(.extensionSwitch) {
-                        Menu(ProfileText.actionKindTitle(.extensionSwitch)) {
-                            ForEach(ProfileText.switchableExtensions, id: \.self) { feature in
-                                Button(feature.title) {
-                                    preferences.updateProfile(profileID) {
-                                        $0.setAction(.switchExtension(feature: feature, isOn: true))
-                                    }
-                                }
-                            }
-                        }
-                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityHint(L("Opens the list of actions"))
             }
         }
 
@@ -551,7 +552,7 @@ private struct ProfileActionRow: View {
     let onRemove: () -> Void
 
     var body: some View {
-        SettingsRow(title: ProfileText.actionKindTitle(action.kind)) {
+        SettingsRow(title: ProfileText.actionTitle(action)) {
             HStack(spacing: 8) {
                 controls
                 Button(action: onRemove) {
@@ -559,8 +560,8 @@ private struct ProfileActionRow: View {
                 }
                 .buttonStyle(.borderless)
                 .foregroundStyle(.secondary)
-                .help(L("Remove %@", ProfileText.actionKindTitle(action.kind)))
-                .accessibilityLabel(L("Remove %@", ProfileText.actionKindTitle(action.kind)))
+                .help(L("Remove %@", ProfileText.actionTitle(action)))
+                .accessibilityLabel(L("Remove %@", ProfileText.actionTitle(action)))
             }
         }
     }
@@ -636,31 +637,17 @@ private struct ProfileActionRow: View {
             .fixedSize()
             .accessibilityLabel(L("Timer"))
         case .switchExtension(let feature, let isOn):
-            HStack(spacing: 8) {
-                Menu {
-                    ForEach(ProfileText.switchableExtensions, id: \.self) { option in
-                        Button(option.title) {
-                            onChange(.switchExtension(feature: option, isOn: isOn))
-                        }
-                    }
-                } label: {
-                    Text(feature.title)
-                }
-                .menuStyle(.borderlessButton)
-                .fixedSize()
-                .accessibilityLabel(L("Extension"))
-                Picker(L("Enabled"), selection: Binding(
-                    get: { isOn },
-                    set: { onChange(.switchExtension(feature: feature, isOn: $0)) }
-                )) {
-                    Text(L("On")).tag(true)
-                    Text(L("Off")).tag(false)
-                }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .fixedSize()
-                .accessibilityLabel(L("Enabled"))
+            Picker(L("Enabled"), selection: Binding(
+                get: { isOn },
+                set: { onChange(.switchExtension(feature: feature, isOn: $0)) }
+            )) {
+                Text(L("On")).tag(true)
+                Text(L("Off")).tag(false)
             }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .fixedSize()
+            .accessibilityLabel(L("Enabled"))
         case .volume(let percent):
             let choices: [Int] = {
                 let base = Array(stride(from: 0, through: 100, by: 10))
@@ -718,6 +705,114 @@ private struct ShortcutNameField: View {
         let trimmed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed != name else { return }
         onCommit(trimmed)
+    }
+}
+
+/// The sheet opened by "Add action": a searchable, grouped list of what the extensions and
+/// Sysbar's own actions offer, each with an icon and a line about what it does. Actions already
+/// in the profile are marked Added and cannot be picked again.
+private struct ProfileActionPicker: View {
+    @ObservedObject var preferences: Preferences
+    @ObservedObject var runtime: ProfilesController
+    let profileID: UUID
+    @Binding var isPresented: Bool
+    @State private var search = ""
+
+    private var filteredOptions: [ProfileActionOption] {
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        let options = runtime.actionOptions
+        guard !query.isEmpty else { return options }
+        return options.filter {
+            $0.title.localizedCaseInsensitiveContains(query) || $0.subtitle.localizedCaseInsensitiveContains(query)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(L("Add action")).font(.title3.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button(L("Cancel")) { isPresented = false }
+                    .keyboardShortcut(.cancelAction)
+            }
+            HStack(spacing: 6) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
+                TextField(L("Search actions"), text: $search)
+                    .textFieldStyle(.plain)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.primary.opacity(0.06)))
+
+            let options = filteredOptions
+            if options.isEmpty {
+                Text(L("No action matches “%@”", search))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        ForEach(ProfileActionGroup.allCases) { group in
+                            let inGroup = options.filter { $0.group == group }
+                            if !inGroup.isEmpty {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(group.title)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(.secondary)
+                                        .padding(.leading, 4)
+                                        .accessibilityAddTraits(.isHeader)
+                                    VStack(spacing: 0) {
+                                        ForEach(Array(inGroup.enumerated()), id: \.element.id) { index, option in
+                                            if index > 0 { RowDivider() }
+                                            optionRow(option)
+                                        }
+                                    }
+                                    .settingsCard()
+                                }
+                            }
+                        }
+                    }
+                    .padding(.bottom, 4)
+                }
+                .scrollIndicators(.automatic)
+            }
+        }
+        .padding(20)
+        .frame(width: 480, height: 540)
+    }
+
+    private func optionRow(_ option: ProfileActionOption) -> some View {
+        let added = preferences.profile(id: profileID)?.actions.contains { $0.target == option.target } ?? false
+        return Button {
+            preferences.updateProfile(profileID) { $0.setAction(option.action) }
+            isPresented = false
+        } label: {
+            HStack(spacing: 10) {
+                IconTile(symbol: option.symbol, size: 24)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(option.title)
+                    Text(option.subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 12)
+                if added {
+                    Label(L("Added"), systemImage: "checkmark")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+            .opacity(added ? 0.55 : 1)
+        }
+        .buttonStyle(.plain)
+        .disabled(added)
+        .accessibilityHint(added ? L("Already in this profile") : L("Adds this action to the profile"))
     }
 }
 
@@ -784,23 +879,16 @@ enum ProfileText {
         }
     }
 
-    static func actionKindTitle(_ kind: ProfileAction.Kind) -> String {
-        switch kind {
+    static func actionTitle(_ action: ProfileAction) -> String {
+        switch action {
         case .keepAwake: L("Keep awake")
         case .keyboardLight: L("Keyboard light")
         case .fan: L("Fans")
-        case .timer: L("Timer")
-        case .extensionSwitch: L("Extension")
+        case .timer: L("Timers")
+        case .switchExtension(let feature, _): feature.title
         case .volume: L("Volume")
         case .runShortcut: L("Run a shortcut")
         }
-    }
-
-    /// The extensions a profile can switch on or off, by their name. Devices is always on.
-    static var switchableExtensions: [FeatureID] {
-        FeatureID.allCases
-            .filter { $0 != .devices }
-            .sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
     }
 
     static func fanTitle(_ fan: ProfileFan) -> String {

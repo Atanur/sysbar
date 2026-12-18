@@ -1305,7 +1305,6 @@
 "Desk" = "Mesa";
 "Night" = "Noite";
 
-"Extension" = "Extensão";
 "Extension %@: %@" = "Extensão %@: %@";
 "Fans %@%%" = "Ventoinhas %@%%";
 
@@ -1313,3 +1312,19 @@
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Ao sair de um perfil, o que ele mudou é revertido: luz do teclado, volume, Manter ativo, ventoinhas, timers e extensões voltam ao estado anterior. Um atalho só é executado quando o perfil é ativado e não é revertido.";
 "No triggers" = "Sem gatilhos";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "O perfil fica ativo enquanto qualquer um destes gatilhos for verdadeiro e desliga quando nenhum for. Sem gatilhos, nunca é ativado. Um horário com início e fim iguais dura o dia todo.";
+
+"Added" = "Adicionado";
+"Adds this action to the profile" = "Adiciona esta ação ao perfil";
+"Advanced" = "Avançado";
+"Already in this profile" = "Já está neste perfil";
+"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Manter o Mac ativo (até desligar, na tomada, por 1 ou 4 horas) ou desativar";
+"No action matches “%@”" = "Nenhuma ação corresponde a “%@”";
+"On this Mac" = "Neste Mac";
+"Opens the list of actions" = "Abre a lista de ações";
+"Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Executa um atalho do app Atalhos quando o perfil é ativado (não é revertido)";
+"Search actions" = "Buscar ações";
+"Set the Mac's output volume to a percentage" = "Define o volume de saída do Mac em uma porcentagem";
+"Set the fans to automatic or a speed you choose" = "Define as ventoinhas como automáticas ou em uma velocidade escolhida";
+"Start a Focus round or stop the one running" = "Inicia uma rodada de Foco ou para a que estiver em andamento";
+"Turn the keyboard light on at a level, or off" = "Liga a luz do teclado em um nível ou desliga";
+"Turn this extension on or off" = "Ativa ou desativa esta extensão";

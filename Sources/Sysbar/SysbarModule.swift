@@ -64,6 +64,10 @@ protocol SysbarModule: AnyObject {
 
     /// Its commands in the Command Bar, while it is on.
     func commandItems() -> [CommandItem]
+    /// Actions this extension offers to Profiles, if any. A module that offers some returns itself
+    /// as a `ProfileActionProvider`, so the picker and the runner discover its actions without a
+    /// central list.
+    var profileActionProvider: ProfileActionProvider? { get }
 }
 
 extension SysbarModule {
@@ -81,6 +85,7 @@ extension SysbarModule {
     var notchStatuses: [NotchStatusInfo] { [] }
     func statusClicked(_ status: NotchStatus) -> Bool { false }
     func commandItems() -> [CommandItem] { [] }
+    var profileActionProvider: ProfileActionProvider? { nil }
 
     /// A command of Sysbar's own, named as the others are.
     func sysbarCommand(

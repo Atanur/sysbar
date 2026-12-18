@@ -1305,7 +1305,6 @@
 "Desk" = "Escritorio";
 "Night" = "Noche";
 
-"Extension" = "Extensión";
 "Extension %@: %@" = "Extensión %@: %@";
 "Fans %@%%" = "Ventiladores %@%%";
 
@@ -1313,3 +1312,19 @@
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Al salir de un perfil se revierte lo que cambió: la luz del teclado, el volumen, Mantener activo, los ventiladores, los temporizadores y las extensiones vuelven a como estaban. Un atajo solo se ejecuta al activar el perfil y no se revierte.";
 "No triggers" = "Sin disparadores";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "El perfil se activa mientras cualquiera de estos disparadores sea cierto y se desactiva cuando ninguno lo es. Sin disparadores nunca se activa. Un horario con la misma hora de inicio y fin dura todo el día.";
+
+"Added" = "Añadido";
+"Adds this action to the profile" = "Añade esta acción al perfil";
+"Advanced" = "Avanzado";
+"Already in this profile" = "Ya está en este perfil";
+"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Mantener el Mac activo (hasta desactivarlo, con el cargador, durante 1 o 4 horas) o desactivarlo";
+"No action matches “%@”" = "Ninguna acción coincide con «%@»";
+"On this Mac" = "En este Mac";
+"Opens the list of actions" = "Abre la lista de acciones";
+"Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Ejecuta un atajo de la app Atajos al activarse el perfil (no se revierte)";
+"Search actions" = "Buscar acciones";
+"Set the Mac's output volume to a percentage" = "Ajusta el volumen de salida del Mac a un porcentaje";
+"Set the fans to automatic or a speed you choose" = "Ajusta los ventiladores en automático o a una velocidad elegida";
+"Start a Focus round or stop the one running" = "Inicia una ronda de Concentración o detiene la que esté en curso";
+"Turn the keyboard light on at a level, or off" = "Enciende la luz del teclado a un nivel o apágala";
+"Turn this extension on or off" = "Activa o desactiva esta extensión";

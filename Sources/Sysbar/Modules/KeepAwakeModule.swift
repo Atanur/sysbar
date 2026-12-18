@@ -63,3 +63,51 @@ final class KeepAwakeModule: SysbarModule {
         return items
     }
 }
+
+extension KeepAwakeModule: ProfileActionProvider {
+    var profileActionProvider: ProfileActionProvider? { self }
+
+    var profileActionOptions: [ProfileActionOption] {
+        [ProfileActionOption(
+            id: "keepAwake", action: .keepAwake(.untilTurnedOff), title: L("Keep awake"),
+            subtitle: L("Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off"),
+            symbol: KeepAwakeController.hasLid ? "laptopcomputer" : "cup.and.saucer", group: .mac, order: 0
+        )]
+    }
+
+    func handles(_ action: ProfileAction) -> Bool {
+        if case .keepAwake = action { return true }
+        return false
+    }
+
+    func captureProfileBaseline(for action: ProfileAction) -> ProfileBaseline {
+        switch controller.state {
+        case .off:
+            return ProfileBaseline { [weak self] in
+                guard let self, self.controller.isActive else { return }
+                self.controller.stop()
+            }
+        case .on(let plan, _):
+            return ProfileBaseline { [weak self] in self?.controller.start(plan) }
+        case .outside:
+            // Set outside Sysbar: putting it back as an ordinary keep-awake is as close as it gets.
+            return ProfileBaseline { [weak self] in self?.controller.start(.duration(.untilOff)) }
+        }
+    }
+
+    func applyProfileAction(_ action: ProfileAction) {
+        guard case .keepAwake(let choice) = action else { return }
+        switch choice {
+        case .off:
+            if controller.isActive { controller.stop() }
+        case .untilTurnedOff:
+            controller.start(.duration(.untilOff))
+        case .whilePluggedIn:
+            controller.start(.whileCharging)
+        case .oneHour:
+            controller.start(.duration(.oneHour))
+        case .fourHours:
+            controller.start(.duration(.fourHours))
+        }
+    }
+}

@@ -36,3 +36,41 @@ final class FansModule: SysbarModule {
         )
     }
 }
+
+extension FansModule: ProfileActionProvider {
+    var profileActionProvider: ProfileActionProvider? { self }
+
+    var profileActionOptions: [ProfileActionOption] {
+        [ProfileActionOption(
+            id: "fan", action: .fan(.automatic), title: L("Fans"),
+            subtitle: L("Set the fans to automatic or a speed you choose"),
+            symbol: "fan", group: .mac, order: 2, isAvailable: FanController.macHasFans
+        )]
+    }
+
+    func handles(_ action: ProfileAction) -> Bool {
+        if case .fan = action { return true }
+        return false
+    }
+
+    func captureProfileBaseline(for action: ProfileAction) -> ProfileBaseline {
+        let mode = controller.mode
+        return ProfileBaseline { [weak self] in
+            guard let self else { return }
+            switch mode {
+            case .automatic: self.controller.setAutomatic()
+            case .manual(let fraction): self.controller.setManual(fraction)
+            }
+        }
+    }
+
+    func applyProfileAction(_ action: ProfileAction) {
+        guard case .fan(let choice) = action else { return }
+        switch choice {
+        case .automatic:
+            controller.setAutomatic()
+        case .manual(let percent):
+            controller.setManual(Double(min(max(percent, 0), 100)) / 100)
+        }
+    }
+}

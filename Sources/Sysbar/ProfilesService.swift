@@ -24,15 +24,9 @@ final class ProfilesService {
     /// The profiles as they were last evaluated, to spot edits that need the active one reapplied.
     private var lastProfiles: [Profile]?
 
-    init(
-        preferences: Preferences, keepAwake: KeepAwakeController, fans: FanController,
-        timers: TimerController, keyboardLight: KeyboardLightController
-    ) {
+    init(preferences: Preferences, providers: [ProfileActionProvider]) {
         self.preferences = preferences
-        controller = ProfilesController(
-            preferences: preferences, keepAwake: keepAwake, keyboardLight: keyboardLight,
-            fans: fans, timers: timers
-        )
+        controller = ProfilesController(providers: providers)
         runningApps = Self.currentRunningApps()
         observe()
     }
