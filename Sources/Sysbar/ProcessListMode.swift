@@ -603,7 +603,7 @@ final class ProcessListMode: CommandMode {
                 let parentPID = port.parentPID ?? (processParent > 0 ? processParent : nil)
                 let parentName = parentPID.flatMap { byPID[$0]?.name }
                 let label = NamedPort.label(for: port.port, in: named)
-                let title = label.map { "\($0) · :\(port.port)" } ?? ":\(port.port)"
+                let title = label.map { "\($0) · \(port.port)" } ?? "\(port.port)"
                 return Row(
                     id: "\(port.pid):\(port.port)", pid: port.pid, title: title,
                     detail: "\(port.command) · \(port.pid)", path: process?.path ?? port.command,
@@ -767,7 +767,7 @@ private struct ProcessListView: View {
         }
     }
 
-    private static let treeIndent: CGFloat = 16
+    private static let treeIndent: CGFloat = 12
 
     @ViewBuilder
     private func treeLine(_ item: PortTreeItem, rows: [ProcessListMode.Row]) -> some View {
@@ -780,6 +780,7 @@ private struct ProcessListView: View {
                 Spacer(minLength: 0)
             }
             .padding(.leading, 10 + indent)
+            .padding(.top, 4)
             .frame(height: 22)
         case .port(let index):
             line(rows[index], selected: index == mode.selection)
@@ -838,10 +839,8 @@ private struct ProcessListView: View {
                         .monospacedDigit()
                 }
             } else {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(row.title).lineLimit(1)
-                    Text(row.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                }
+                Text(row.title).lineLimit(1).monospacedDigit()
+                Text(row.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 Spacer(minLength: 8)
                 if let confirmation {
                     Text(confirmation.prompt)
@@ -855,22 +854,26 @@ private struct ProcessListView: View {
                             .foregroundStyle(.red)
                             .lineLimit(1)
                     } else if let parentName = row.parentName {
-                        Text("↑ \(parentName)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
+                        badge("↑ \(parentName)")
                     } else if let parentPID = row.parentPID {
-                        Text("↑ \(parentPID)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
+                        badge("↑ \(parentPID)")
                     }
                 }
             }
         }
         .padding(.horizontal, 10)
-        .frame(height: 32)
+        .frame(height: mode.kind == .ports ? 26 : 32)
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selected ? Color.white.opacity(0.16) : .clear))
+    }
+
+    private func badge(_ text: String) -> some View {
+        Text(text)
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 2)
+            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color.white.opacity(0.1)))
     }
 
     private func infoView(_ info: ProcessListMode.Info) -> some View {
