@@ -1,0 +1,72 @@
+<!--
+title: 情景模式:按充电、应用、时间或显示器切换 Sysbar 和你的 Mac — Sysbar
+description: 情景模式会在充电器、某个应用、时间或显示器变化时切换 Sysbar 和 Mac 的行为,结束后再把一切还原。免费,适用于 macOS 14+。
+path: /zh-hans/profiles/
+crumb: 情景模式
+card: 给一组改动起个名字(保持唤醒、亮度、开启哪些扩展),让充电器、某个应用或时钟来启用它。
+lang: zh-Hans
+translation-of: /profiles/
+order: 7
+-->
+  <header class="hero">
+    <p class="eyebrow">情景模式</p>
+    <h1>让 Mac 随你所处的情境自己切换。</h1>
+    <p class="lead">情景模式由一个名字、启用它的条件,以及启用期间要做的事组成。接上充电器、打开 Xcode、到了晚上 11 点或接上第二台显示器,Sysbar 就会让 Mac 保持唤醒、设置键盘灯和亮度,甚至切换开启的扩展和刘海的外观。情境结束时,它改过的一切都会还原。</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>在哪里</h2>
+      <p>情景模式不是扩展,而是 Sysbar 本身的一部分:它在设置侧边栏中有自己的一行,没有开关,并且可以使用每个扩展提供的功能。打开<strong>设置 › 情景模式</strong>。列表里已有五个起步情景,全部关闭:<strong>编程</strong>、<strong>夜间</strong>、<strong>专注</strong>、<strong>桌面</strong>和<strong>电池</strong>。用开关启用其中一个,打开它进行修改,或先复制再从那里开始。</p>
+    </section>
+
+    <section>
+      <h2>什么会启用情景模式</h2>
+      <p>只要有一个触发条件成立,情景模式就开启;没有一个成立时就关闭。没有触发条件的情景模式永远不会开启。触发条件有:</p>
+      <ul><li>接上充电器,或 Mac 使用电池;</li><li>电量低于或等于、高于或等于你选的值;</li><li>从“应用程序”文件夹中选择的某个应用已打开;</li><li>时间表:星期几以及开始和结束时间,可以跨过午夜(开始和结束相同表示全天);</li><li>已连接或没有连接外接显示器;</li><li>你已离开键盘若干分钟;</li><li><strong>始终</strong>:一直成立,用于在上面没有任何情景模式开启时才启用的情景模式。</li></ul>
+    </section>
+
+    <section>
+      <h2>情景模式能做什么</h2>
+      <p>在情景模式中点按<strong>添加操作</strong>并搜索列表。每个扩展都会提供它能做的事,所以选项都是你已经熟悉的:</p>
+      <ul><li><strong>保持唤醒</strong>:1 小时、4 小时、直到关闭、直到某个时间、充电时、某个应用打开时,或关闭,还可以在空闲时移动鼠标。</li><li><strong>键盘灯</strong>:以某个亮度开启、关闭,或其中一种模式(空闲时熄灭、打字发光、打字速度、呼吸)。</li><li><strong>风扇</strong>:自动,或你选的转速。<strong>计时器</strong>:开始或停止专注。</li><li><strong>显示器亮度</strong>和<strong>音量</strong>,以百分比设置。</li><li><strong>Wi-Fi</strong>、<strong>蓝牙</strong>和<strong>低电量模式</strong>的开或关。</li><li>按设备名称选择的<strong>声音输出和输入</strong>,以及有第二台显示器时的<strong>镜像</strong>和哪台是<strong>主显示器</strong>。</li><li><strong>开启的扩展</strong>:你勾选的扩展开启,其余关闭。工作情景可以开启听写和会议,个人情景只开启剪贴板。</li><li><strong>刘海和菜单栏</strong>:Sysbar 的位置、岛何时出现、如何展开、背景和图标、菜单栏读数,以及是否显示应用列表。每项设置都可以保持不变,一个按钮可取用 Sysbar 当前的外观。</li><li>从你自己的列表中选择的“快捷指令”<strong>运行快捷指令</strong>,以及<strong>运行脚本</strong>:每行一条 shell 命令,按实际运行的样子显示。</li></ul>
+    </section>
+
+    <section>
+      <h2>哪个情景模式优先</h2>
+      <p>同一时间只有一个情景模式开启。列表中第一个触发条件成立的获胜,所以把具体的放在上面,把兜底的放在下面。拖动行的手柄可更改顺序。一个由应用触发的工作情景,下面再放一个触发条件为<strong>始终</strong>的个人情景,就会自动在两者之间切换。</p>
+    </section>
+
+    <section>
+      <h2>一切都会还原</h2>
+      <p>情景模式结束或被另一个接管时,它改过的设置会恢复原样:保持唤醒、键盘灯、亮度、音量、Wi-Fi、蓝牙、声音设备、显示器、扩展以及刘海的外观。如果你编辑了正在开启的情景模式,它会先还原再重新应用。两个情景模式都改的设置,会保留第一个改动之前的值。</p>
+      <p>只要情景模式改动了扩展和刘海的外观,它们就会保存到磁盘,所以即使 Sysbar 被强制结束而不是正常退出,下次启动时也会还原。快捷指令和脚本只在情景模式开启时运行,不会被撤销。</p>
+    </section>
+
+    <section>
+      <h2>复制、导出和导入</h2>
+      <p>在情景模式中或其右键菜单里选<strong>复制</strong>,会在其下方加入一个关闭的副本。<strong>导出</strong>保存一个情景模式,<strong>全部导出</strong>保存所有情景模式,存为 <code>.sysbarprofiles</code> 文件,用于备份、另一台 Mac 或朋友。<strong>导入</strong>读取这样的文件。</p>
+      <p>文件从不被信任。导入的情景模式会获得新的身份并以关闭状态到来,数值保持在范围内,此版本不认识的内容会被舍弃,并且<strong>快捷指令和脚本绝不会被导入</strong>,所以文件无法在你的 Mac 上运行任何东西。</p>
+    </section>
+
+    <section>
+      <h2>隐私与权限</h2>
+      <p>情景模式在你的 Mac 上观察充电器、电池、打开的应用、显示器、空闲时间和时钟,任何内容都不会离开 Mac。有些操作需要它们在任何地方都需要的权限:低电量模式通过 Sysbar 的辅助程序进行,你只需在设置中批准一次;而快捷指令或脚本以你的身份运行。</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details class="q"><summary>情景模式是扩展吗?</summary>
+        <div><p>不是。它是 Sysbar 的一部分,在设置侧边栏中有自己的一行。它可以开关扩展并使用每个扩展提供的功能,但没有自己的开关。</p></div></details>
+      <details class="q"><summary>我可以手动开启情景模式吗?</summary>
+        <div><p>情景模式是自动的:触发条件成立时开启。要让某个情景模式在没有其他匹配时始终开启,给它“始终”触发条件并放在最后。每行的开关可以关闭情景模式而不删除它。</p></div></details>
+      <details class="q"><summary>两个情景模式都匹配怎么办?</summary>
+        <div><p>列表中第一个获胜。拖动行可更改谁在前。</p></div></details>
+      <details class="q"><summary>情景模式会永久改变我的设置吗?</summary>
+        <div><p>不会。结束时会还原它改过的内容;如果 Sysbar 之前被强制结束,扩展和刘海外观会在下次启动时还原。快捷指令和脚本是例外,因为它们无法撤销。</p></div></details>
+      <details class="q"><summary>为什么低电量模式不起作用?</summary>
+        <div><p>macOS 只允许管理员更改它,所以它通过 Sysbar 的辅助程序进行。请在“保持唤醒”或“风扇”标签页中设置辅助程序,并在系统设置 › 登录项中批准。</p></div></details>
+      <details class="q"><summary>我可以分享我的情景模式吗?</summary>
+        <div><p>可以。导出一个情景模式并发送文件。导入的人得到的是关闭状态的情景模式,不包含其中的任何快捷指令或脚本。</p></div></details>
+    </section>
+  </div>

@@ -21,6 +21,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - Temperatures and fans: CPU, GPU, memory and battery temperatures, a heat warning that names the cause, and manual fan control.
 - Text from screen: draw a rectangle anywhere on the screen and the text in it is copied to the clipboard, with a short preview that drops from the notch. Started by an optional shortcut the user records or from the Command Bar (type "ocr"). The picture is taken by macOS, read on the Mac with the system's Vision text recognition (languages chosen or detected) and deleted at once; nothing is saved or sent. Lines that only wrapped within a paragraph are joined; lists, columns and gaps keep their breaks. Mac key symbols such as ⌘ and ⌥ are not recognised by the system and come out as other characters. Needs the Screen Recording permission.
 - Keyboard light: turns the MacBook keyboard backlight on or off and sets its brightness, from its own tab on the island, the menu bar panel, Settings or the Command Bar ("Turn Keyboard Light On" and "Turn Keyboard Light Off"). Five modes: Manual; Off when idle (the light goes out after 10 seconds to 5 minutes without keyboard or mouse use and comes back when you return); Typing glow (dim at rest, bright the moment a key is pressed, dim again about half a second after you stop); Typing speed (brighter the faster you type, full at about 7 keys a second); Breathing (rises and falls slowly between two levels, one breath of 2, 4 or 6 seconds). Signals that can each be turned off: a triple flash when a timer ends, five pulses when the Mac gets hot, and a light dimmed to a low level while Dictation or a call is recorded (not in Typing glow or Typing speed). A keyboard the user turned off only flashes for a timer. The on/off switch, the brightness slider and the Command Bar commands are there in Manual and Off when idle; the other modes set the brightness themselves. The user's own brightness is put back when a mode is left or Sysbar quits. One light for the whole keyboard: no per-key effects or colours. macOS ignores the light with the lid closed. Only offered on MacBooks with a backlit keyboard. Typing glow and Typing speed need the Accessibility permission to see keys typed in other apps; Sysbar notes only that a key was pressed, never which one, and nothing is stored or sent. The other modes and the signals need no permission.
+- Profiles: a core part of Sysbar, not an extension (no switch; Settings › Profiles). A profile has a name, triggers and actions, and is on while any trigger holds: charger plugged in or on battery, battery at or below/above a level, an app open, a schedule (days and a start and end time, may pass midnight), an external display connected or not, idle for some minutes, or Always. Only one profile is on at a time: the first in the list that matches wins; rows are dragged to reorder. Actions: Keep awake variants, Keyboard light on/off and modes, Fans, Timers, display brightness, volume, Wi-Fi, Bluetooth, Low Power Mode (through the helper), sound output and input device, display mirroring and main display, which extensions are on, the notch and menu bar look, run a shortcut and run scripts. When a profile ends, the settings it changed are put back (extensions and the notch look are also restored at next launch after a crash); shortcuts and scripts are not undone. Five starter profiles (Coding, Night, Focus, Desk, Battery), all off. Duplicate, export and import as .sysbarprofiles files; imported profiles get new identities, arrive off, and never carry shortcuts or scripts. Nothing leaves the Mac.
 - Agent usage: a tab and icons beside the notch that show how much of the limits of Claude Code, Gemini (Google's Antigravity CLI), GitHub Copilot and Codex you have used, with the time until each resets, and what OpenCode used (sessions, tokens and cost). Each tool is asked through its own command (claude, agy, gh, opencode); Codex is read from its newest session file under ~/.codex/sessions and has not yet been checked on a real install. Refreshes every 10 minutes by default (5 to 60, or only when the panel opens). Sysbar never reads or keeps a sign-in; the one exception is an optional, off-by-default switch that sends the OpenCode Go key from OpenCode's own file to opencode.ai alone, to show the limits of a Go plan. Access shown in Settings › Extensions: Commands, Files, Saved keys (all optional). Tool names belong to their owners; Sysbar is not affiliated with them.
 - Keep awake: for a set time, until a time, while charging or while an app is open, also with the lid closed. Optionally moves the mouse when idle.
 - Stash: named collections of files, text and links, filled by dragging files onto the notch or with a shortcut.
@@ -47,6 +48,7 @@ Sysbar comes with System (the readouts and panel) only. Every other feature belo
 - [Agent usage, the limits of your coding agents](https://sysbar.atanur.dev/agent-usage/)
 - [Text from screen, copy text from anywhere on the screen](https://sysbar.atanur.dev/text-from-screen/)
 - [Keyboard light, the MacBook keyboard backlight](https://sysbar.atanur.dev/keyboard-light/)
+- [Profiles, change Sysbar and your Mac by charger, app, schedule or display](https://sysbar.atanur.dev/profiles/)
 - [Window switcher that shows every window](https://sysbar.atanur.dev/window-switcher/)
 - [Arrange windows from the keyboard](https://sysbar.atanur.dev/arrange-windows/)
 - [Dictation with Whisper, on the Mac](https://sysbar.atanur.dev/dictation/)
@@ -246,6 +248,92 @@ It stays out of the way. While a full-screen app is on a display, that display's
 **How do I move Sysbar back to the menu bar?**
 
 Open Settings › Notch and choose Menu bar under Show Sysbar in. The readings go back to the menu bar, and the island at the top of the screen goes away.
+
+---
+
+# Profiles: change Sysbar and your Mac by charger, app, schedule or display — Sysbar
+
+Source: https://sysbar.atanur.dev/profiles/
+
+Profiles
+
+## Let your Mac change itself for the moment you are in.
+
+A profile is a name, the things that turn it on, and what it does while it is on. Plug in the charger, open Xcode, reach 11 pm or connect a second display, and Sysbar keeps the Mac awake, sets the keyboard light and brightness, or even changes which extensions are on and how the notch looks. When the moment ends, everything it changed goes back.
+
+### Where it is
+
+Profiles is part of Sysbar itself, not an extension: it has its own row in the Settings sidebar and no switch to turn on, and it can use what every extension offers. Open Settings › Profiles. Five starter profiles are already in the list, all switched off: Coding, Night, Focus, Desk and Battery. Turn one on with its switch, open it to change it, or duplicate it and start from there.
+
+### What turns a profile on
+
+A profile is on while any of its triggers holds, and off when none does. A profile with no trigger never turns on. Triggers are:
+- the charger is plugged in, or the Mac is on battery;
+- the battery is at or below, or at or above, a level you choose;
+- an app is open, chosen from your Applications folder;
+- a schedule: days of the week and a start and end time, which can run past midnight (the same start and end means all day);
+- an external display is connected, or there is none;
+- you have been away from the keyboard for a number of minutes;
+- Always, which holds all the time, for a profile that should be on when no profile above it is.
+
+### What a profile can do
+
+Press Add action in a profile and search the list. Each extension offers what it can do, so the choices are the ones you already know:
+- Keep awake: 1 hour, 4 hours, until off, until a time, while charging, while an app is open, or turn it off, and moving the mouse when idle.
+- Keyboard light: on at a brightness, off, or one of its modes (off when idle, typing glow, typing speed, breathing).
+- Fans: automatic, or a speed you choose. Timers: start or stop Focus.
+- Display brightness and volume as a percentage.
+- Wi-Fi, Bluetooth and Low Power Mode on or off.
+- Sound output and input, picked by device name, and with a second display, mirroring and which display is the main display.
+- Extensions that are on: exactly the extensions you tick are on, and the rest are off. A Work profile can have Dictation and Meetings on, and a Personal one only Clipboard.
+- Notch and menu bar: where Sysbar sits, when its island shows, how it opens, its background and icons, the menu bar readouts and whether the apps list is shown. Each setting can be left as it is, and a button takes how Sysbar looks now.
+- Run a shortcut from the Shortcuts app, chosen from your own list, and run scripts: shell commands, one per line, shown just as they will run.
+
+### Which profile wins
+
+Only one profile is on at a time. The first profile in the list whose triggers hold wins, so put the specific ones at the top and a catch-all below. Drag a row by its handle to change the order. A Work profile triggered by an app, with a Personal one below it that has the Always trigger, switches between the two for you.
+
+### Everything is put back
+
+When a profile ends, or another takes over, the settings it changed return to how they were: keep awake, the keyboard light, brightness, volume, Wi-Fi, Bluetooth, the sound devices, the displays, the extensions and the look of the notch. If you edit the profile that is on, it is put back and applied again. A setting that two profiles both change keeps the value it had before the first one.
+
+Extensions and the notch's look are saved to disk while a profile has changed them, so if Sysbar is killed instead of quit, they are put back at the next launch. Shortcuts and scripts run only when the profile turns on and are not undone.
+
+### Duplicate, export and import
+
+Duplicate in a profile, or from its right-click menu, adds a copy below it, switched off. Export saves one profile, or Export all saves every profile, to a .sysbarprofiles file for a backup, another Mac or a friend. Import reads such a file.
+
+A file is never trusted. Imported profiles get new identities and arrive switched off, numbers are kept in range, anything this version does not know is left out, and shortcuts and scripts are never imported, so a file cannot run anything on your Mac.
+
+### Privacy and access
+
+Profiles watches the charger, battery, open apps, displays, idle time and the clock on your Mac, and nothing leaves it. Some actions need what they would need anywhere else: Low Power Mode goes through Sysbar's helper, which you approve once in Settings, and running a shortcut or a script runs it as you.
+
+### Questions
+
+**Is Profiles an extension?**
+
+No. It is a part of Sysbar with its own row in the Settings sidebar. It can switch extensions on and off and use what each of them offers, but it has no switch of its own.
+
+**Can I turn a profile on by hand?**
+
+Profiles are automatic: they turn on when a trigger holds. To make one that is always on unless another matches, give it the Always trigger and put it last. The switch on each row turns a profile off without deleting it.
+
+**What if two profiles match?**
+
+The first one in the list wins. Drag rows to change which comes first.
+
+**Does a profile change my settings for good?**
+
+No. When it ends, what it changed is put back, and if Sysbar was killed first, extensions and the notch's look are put back at the next launch. Shortcuts and scripts are the exception, because they cannot be undone.
+
+**Why is Low Power Mode not working?**
+
+macOS lets only an administrator change it, so it goes through Sysbar's helper. Set the helper up from the Keep awake or Fans tab, and approve it in System Settings › Login Items.
+
+**Can I share my profiles?**
+
+Yes. Export a profile and send the file. Whoever imports it gets the profile switched off, without any shortcut or script it held.
 
 ---
 
@@ -1020,6 +1108,8 @@ Extensions
 Sysbar comes with Monitoring only. Settings › Extensions lists everything else it can do, what each part uses, and a switch for each; all of them start off. You can also write an extension yourself: a folder with a manifest and one JavaScript file. It needs no Apple account, no Xcode and no build step, and it can only do what you allow. Extensions arrive in version 0.13.0.
 
 ### The Extensions page
+
+Profiles is not an extension: it is part of Sysbar, with its own row in Settings, and it can switch extensions on and off and use what each of them offers.
 
 Open Settings › Extensions and All Extensions lists them in three groups: Monitoring, which is always there, Official, made and signed by Sysbar (Fans and temperature, Keep awake, Stash, Clipboard, Timers, Switcher, Command Bar, Arrange, Dictation, Meetings, Text from screen, Keyboard light and Agent usage), and Community, extensions by others. Each row has a switch and a line saying what it does, and small icons for what it uses. The first-run welcome shows the same list in its second step, so you choose your extensions before anything is on:
 - Accessibility, Screen Recording, Microphone and System audio, the macOS permissions;
