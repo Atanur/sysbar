@@ -1457,14 +1457,12 @@
 "Unpin Folder" = "إلغاء تثبيت المجلد";
 "A label shown beside a port in Listening Ports. Add one here or press ⌘N on a port there." = "تسمية تظهر بجانب المنفذ في المنافذ المستمعة. أضف واحدة هنا أو اضغط ⌘N على منفذ هناك.";
 "Copied path." = "تم نسخ المسار.";
-"Copied port info." = "تم نسخ معلومات المنفذ.";
 "Could not force quit %@: the process is still running." = "تعذر الإنهاء القسري لـ %@: العملية ما زالت قيد التشغيل.";
 "Could not quit %1$@: %2$@" = "تعذر إنهاء %1$@: %2$@";
 "Could not quit %@: the process is still running." = "تعذر إنهاء %@: العملية ما زالت قيد التشغيل.";
 "Could not restart %@." = "تعذرت إعادة تشغيل %@.";
 "Could not restart %@: the process is still running." = "تعذرت إعادة تشغيل %@: العملية ما زالت قيد التشغيل.";
 "Could not show %@ in Finder." = "تعذر إظهار %@ في Finder.";
-"Escape closes the details." = "Escape يغلق التفاصيل.";
 "Kill the process on port %@" = "إنهاء العملية على المنفذ %@";
 "Leave it empty to remove the name." = "اتركه فارغًا لإزالة الاسم.";
 "Name port %@" = "تسمية المنفذ %@";
@@ -1473,9 +1471,7 @@
 "No app bundle to reopen." = "لا توجد حزمة تطبيق لإعادة فتحها.";
 "No parent process to quit." = "لا توجد عملية أب لإنهائها.";
 "No process is listening on port %@." = "لا توجد عملية تستمع على المنفذ %@.";
-"Parent" = "الأب";
 "Parent still running" = "العملية الأب ما زالت قيد التشغيل";
-"Path" = "المسار";
 "Quit %@." = "تم إنهاء %@.";
 "Quit all processes named %@." = "تم إنهاء جميع العمليات التي تحمل الاسم %@.";
 "Restarted %@." = "تمت إعادة تشغيل %@.";
@@ -1487,5 +1483,5 @@
 "System process" = "عملية نظام";
 "Waiting for %@ to exit…" = "في انتظار خروج %@…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘K إنهاء الكل · ⌘R إعادة تشغيل · ⌘C نسخ المسار · ⌘F إظهار في Finder · ⌘S ترتيب";
-"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘P إنهاء العملية الأب · ⌥⌘P إنهاء الأب قسريًا · ⌘I عرض المعلومات · ⌘C نسخ المعلومات · ⌘N تسمية المنفذ";
+"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘P إنهاء العملية الأب · ⌘N تسمية المنفذ";
 "Use last pair" = "استخدام آخر زوج";

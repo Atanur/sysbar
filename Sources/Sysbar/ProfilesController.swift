@@ -55,6 +55,14 @@ final class ProfilesController: ObservableObject {
         publish()
     }
 
+    /// Turns a profile on by hand, or back to the automatic choice when it already was.
+    func toggleByHand(_ id: UUID, profiles: [Profile], context: ProfileContext) {
+        let transition = engine.isPinned(id)
+            ? engine.unpin(profiles: profiles, context: context)
+            : engine.pin(id, profiles: profiles, context: context)
+        apply(transition, profiles: profiles)
+    }
+
     /// Ends what is applied, putting everything back. Called when Sysbar quits.
     func reset() {
         apply(engine.reset(), profiles: [])

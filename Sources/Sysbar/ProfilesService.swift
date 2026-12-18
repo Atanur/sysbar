@@ -43,6 +43,11 @@ final class ProfilesService {
         evaluate()
     }
 
+    /// Turns a profile on by hand, or back to the automatic choice when it was already chosen so.
+    func toggleByHand(_ id: UUID) {
+        controller.toggleByHand(id, profiles: preferences.profiles, context: currentContext())
+    }
+
     func receive(_ snapshot: Snapshot) {
         latestBattery = snapshot.battery
         evaluate()

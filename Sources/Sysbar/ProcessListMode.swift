@@ -5,7 +5,7 @@ import SysbarCore
 
 /// The processes, or the ports being listened on, with a search. Processes can be sorted by CPU or
 /// memory, quit with SIGTERM or force quit, killed all at once by name, restarted, copied or shown
-/// in Finder. Ports can be quit, have their parent quit, show and copy their info, and be named.
+/// in Finder. Ports can be quit, have their parent quit, and be named.
 @MainActor
 final class ProcessListMode: CommandMode {
     enum Kind { case processes, ports }
@@ -24,11 +24,13 @@ final class ProcessListMode: CommandMode {
         let cpu: Double
         let memory: UInt64
         let isSystem: Bool
+        /// Where a listening process runs from, with the home folder shown as `~`.
+        var directory: String?
     }
 
     enum Action: String {
-        case quit, forceKill, killAll, restart, killParent, forceKillParent
-        case copyPath, showInFinder, showInfo, copyInfo, namePort, sort
+        case quit, forceKill, killAll, restart, killParent
+        case copyPath, showInFinder, namePort, sort
     }
 
     struct Confirmation: Equatable {
@@ -52,11 +54,6 @@ final class ProcessListMode: CommandMode {
             if case .failure = self { return true }
             return false
         }
-    }
-
-    struct Info: Equatable {
-        let title: String
-        let body: String
     }
 
     let kind: Kind
@@ -87,7 +84,6 @@ final class ProcessListMode: CommandMode {
     @Published private(set) var notice: Notice?
     @Published private(set) var survived: Set<Int32> = []
     @Published private(set) var survivedParents: Set<Int32> = []
-    @Published private(set) var info: Info?
     @Published private(set) var namingPort: Int?
     @Published var portName = ""
 
@@ -110,13 +106,12 @@ final class ProcessListMode: CommandMode {
     override var height: CGFloat { 44 + 8 * 34 }
 
     override var keyHint: String {
-        if info != nil { return L("Escape closes the details.") }
         if namingPort != nil { return L("Return saves the name. Escape cancels.") }
         switch kind {
         case .processes:
             return L("↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort")
         case .ports:
-            return L("↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port")
+            return L("↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port")
         }
     }
 
@@ -124,7 +119,7 @@ final class ProcessListMode: CommandMode {
         let typed = filter.trimmingCharacters(in: .whitespaces)
         guard !typed.isEmpty else { return rows }
         return rows.filter {
-            CommandMatch.score(typed, title: $0.title, keywords: [$0.detail, $0.processName, $0.path, $0.parentName ?? ""]) != nil
+            CommandMatch.score(typed, title: $0.title, keywords: [$0.detail, $0.processName, $0.path, $0.parentName ?? "", $0.directory ?? ""]) != nil
         }
     }
 
@@ -171,10 +166,6 @@ final class ProcessListMode: CommandMode {
             portName = ""
             return true
         }
-        if info != nil {
-            info = nil
-            return true
-        }
         if confirming != nil {
             confirming = nil
             return true
@@ -190,19 +181,6 @@ final class ProcessListMode: CommandMode {
             }
             return false
         }
-        if let info {
-            let chord = Self.chord(event)
-            if Self.isReturn(event) {
-                self.info = nil
-                return true
-            }
-            if event.keyCode == 8, chord == .command {
-                copy(info.body, notice: L("Copied port info."))
-                return true
-            }
-            return false
-        }
-
         let list = shown
         let chord = Self.chord(event)
         switch event.keyCode {
@@ -230,27 +208,17 @@ final class ProcessListMode: CommandMode {
             guard kind == .processes, list.indices.contains(selection) else { return true }
             perform(.restart, row: list[selection], force: false)
         case 8 where chord == .command: // ⌘C
-            guard list.indices.contains(selection) else { return true }
-            let row = list[selection]
-            perform(kind == .processes ? .copyPath : .copyInfo, row: row, force: false)
+            guard kind == .processes, list.indices.contains(selection) else { return true }
+            perform(.copyPath, row: list[selection], force: false)
         case 3 where chord == .command: // ⌘F
             guard kind == .processes, list.indices.contains(selection) else { return true }
             perform(.showInFinder, row: list[selection], force: false)
         case 1 where chord == .command: // ⌘S
             guard kind == .processes else { return true }
             toggleSort()
-        case 34 where chord == .command: // ⌘I
+        case 35 where chord == .command: // ⌘P
             guard kind == .ports, list.indices.contains(selection) else { return true }
-            perform(.showInfo, row: list[selection], force: false)
-        case 35: // ⌘P / ⌥⌘P
-            guard kind == .ports, list.indices.contains(selection) else { return true }
-            if chord == .command {
-                perform(.killParent, row: list[selection], force: false)
-            } else if chord == [.command, .option] {
-                perform(.forceKillParent, row: list[selection], force: true)
-            } else {
-                return false
-            }
+            perform(.killParent, row: list[selection], force: false)
         case 45 where chord == .command: // ⌘N
             guard kind == .ports, list.indices.contains(selection) else { return true }
             perform(.namePort, row: list[selection], force: false)
@@ -291,7 +259,7 @@ final class ProcessListMode: CommandMode {
         case .killAll:
             let names = rows.filter { $0.processName == row.processName }.map(\.processName)
             return ProcessPolicy.requiresConfirmation(names: names.isEmpty ? [row.processName] : names, force: force)
-        case .killParent, .forceKillParent:
+        case .killParent:
             return ProcessPolicy.requiresConfirmation(name: row.parentName ?? "", force: force)
         default:
             return false
@@ -310,16 +278,10 @@ final class ProcessListMode: CommandMode {
             restart(row)
         case .killParent:
             quitParent(row, signal: SIGTERM, force: false)
-        case .forceKillParent:
-            quitParent(row, signal: SIGKILL, force: true)
         case .copyPath:
             copy(row.path, notice: L("Copied path."))
         case .showInFinder:
             reveal(row)
-        case .showInfo:
-            showInfo(row)
-        case .copyInfo:
-            copy(infoText(for: row), notice: L("Copied port info."))
         case .namePort:
             beginNaming(row)
         case .sort:
@@ -482,43 +444,6 @@ final class ProcessListMode: CommandMode {
         notice = .success(message)
     }
 
-    private func showInfo(_ row: Row) {
-        let title = row.port.map { port in
-            if let label = NamedPort.label(for: port, in: preferences.commandBarNamedPorts) {
-                return "\(label) · :\(port)"
-            }
-            return ":\(port)"
-        } ?? row.title
-        info = Info(title: title, body: infoText(for: row))
-    }
-
-    private func infoText(for row: Row) -> String {
-        var lines: [String] = []
-        if let port = row.port {
-            lines.append("\(L("Port")): \(port)")
-            if let label = NamedPort.label(for: port, in: preferences.commandBarNamedPorts) {
-                lines.append("\(L("Name")): \(label)")
-            }
-            lines.append("\(L("Command")): \(row.processName)")
-            lines.append("PID: \(row.pid)")
-            if let parentPID = row.parentPID {
-                if let parentName = row.parentName {
-                    lines.append("\(L("Parent")): \(parentName) (\(parentPID))")
-                } else {
-                    lines.append("\(L("Parent")): \(parentPID)")
-                }
-            }
-            if !row.path.isEmpty { lines.append("\(L("Path")): \(row.path)") }
-        } else {
-            lines.append("\(L("Command")): \(row.title)")
-            lines.append("PID: \(row.pid)")
-            lines.append("\(L("CPU")): \(Format.decimal(row.cpu, digits: 1))%")
-            lines.append("\(L("Memory")): \(Format.memory(row.memory))")
-            lines.append("\(L("Path")): \(row.path)")
-        }
-        return lines.joined(separator: "\n")
-    }
-
     private func beginNaming(_ row: Row) {
         guard let port = row.port else { return }
         namingPort = port
@@ -589,13 +514,19 @@ final class ProcessListMode: CommandMode {
             let processes = RunningProcess.parse(ps: psOutput)
             let byPID = Dictionary(processes.map { ($0.pid, $0) }, uniquingKeysWith: { first, _ in first })
             let output = run("/usr/sbin/lsof", ["-nP", "-iTCP", "-sTCP:LISTEN", "-FpRcn"])
-            return ListeningPort.parse(lsof: output).map { port in
+            let listening = ListeningPort.parse(lsof: output)
+            let pids = Set(listening.map(\.pid)).sorted().map(String.init).joined(separator: ",")
+            let directories = pids.isEmpty ? [:] : ListeningPort.parse(
+                lsofDirectories: run("/usr/sbin/lsof", ["-nP", "-a", "-d", "cwd", "-Fpn", "-p", pids])
+            )
+            let home = NSHomeDirectory()
+            let rows = listening.map { port in
                 let process = byPID[port.pid]
                 let processParent = process?.parentPID ?? 0
                 let parentPID = port.parentPID ?? (processParent > 0 ? processParent : nil)
                 let parentName = parentPID.flatMap { byPID[$0]?.name }
                 let label = NamedPort.label(for: port.port, in: named)
-                let title = label.map { "\($0) · :\(port.port)" } ?? ":\(port.port)"
+                let title = label.map { "\($0) · \(port.port)" } ?? "\(port.port)"
                 return Row(
                     id: "\(port.pid):\(port.port)", pid: port.pid, title: title,
                     detail: "\(port.command) · \(port.pid)", path: process?.path ?? port.command,
@@ -603,9 +534,12 @@ final class ProcessListMode: CommandMode {
                     parentPID: parentPID, parentName: parentName,
                     processName: port.command, port: port.port,
                     cpu: process?.cpu ?? 0, memory: process?.memory ?? 0,
-                    isSystem: ProcessPolicy.isSystemProcess(port.command)
+                    isSystem: ProcessPolicy.isSystemProcess(port.command),
+                    directory: directories[port.pid].map { ListeningPort.display(directory: $0, home: home) }
                 )
             }
+            let order = PortTree.order(directories: rows.map(\.directory), ports: rows.map { $0.port ?? 0 })
+            return order.map { rows[$0] }
         }
     }
 
@@ -673,9 +607,7 @@ private struct ProcessListView: View {
 
     var body: some View {
         Group {
-            if let info = mode.info {
-                infoView(info)
-            } else if let port = mode.namingPort {
+            if let port = mode.namingPort {
                 nameView(port)
             } else {
                 listView
@@ -684,9 +616,6 @@ private struct ProcessListView: View {
         .onAppear { focus = .filter }
         .onChange(of: mode.namingPort) { _, port in
             focus = port == nil ? .filter : .name
-        }
-        .onChange(of: mode.info != nil) { _, shown in
-            if !shown { focus = .filter }
         }
     }
 
@@ -735,8 +664,14 @@ private struct ProcessListView: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(spacing: 2) {
-                            ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                                line(row, selected: index == mode.selection).id(row.id)
+                            if mode.kind == .ports {
+                                ForEach(Array(PortTree.items(directories: rows.map(\.directory)).enumerated()), id: \.offset) { _, item in
+                                    treeLine(item, rows: rows)
+                                }
+                            } else {
+                                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                                    line(row, selected: index == mode.selection).id(row.id)
+                                }
                             }
                         }
                         .padding(.horizontal, 6)
@@ -747,6 +682,28 @@ private struct ProcessListView: View {
                     }
                 }
             }
+        }
+    }
+
+    private static let treeIndent: CGFloat = 12
+
+    @ViewBuilder
+    private func treeLine(_ item: PortTreeItem, rows: [ProcessListMode.Row]) -> some View {
+        let indent = CGFloat(item.depth) * Self.treeIndent
+        switch item.kind {
+        case .folder(let label):
+            HStack(spacing: 6) {
+                Image(systemName: "folder").font(.caption).foregroundStyle(.secondary)
+                Text(label).font(.caption.weight(.medium)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.head)
+                Spacer(minLength: 0)
+            }
+            .padding(.leading, 10 + indent)
+            .padding(.top, 4)
+            .frame(height: 22)
+        case .port(let index):
+            line(rows[index], selected: index == mode.selection)
+                .padding(.leading, indent)
+                .id(rows[index].id)
         }
     }
 
@@ -800,10 +757,8 @@ private struct ProcessListView: View {
                         .monospacedDigit()
                 }
             } else {
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(row.title).lineLimit(1)
-                    Text(row.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
-                }
+                Text(row.title).lineLimit(1).monospacedDigit()
+                Text(row.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 Spacer(minLength: 8)
                 if let confirmation {
                     Text(confirmation.prompt)
@@ -817,38 +772,16 @@ private struct ProcessListView: View {
                             .foregroundStyle(.red)
                             .lineLimit(1)
                     } else if let parentName = row.parentName {
-                        Text("↑ \(parentName)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
+                        Text("↑ \(parentName)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     } else if let parentPID = row.parentPID {
-                        Text("↑ \(parentPID)")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
+                        Text("↑ \(parentPID)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
             }
         }
         .padding(.horizontal, 10)
-        .frame(height: 32)
+        .frame(height: mode.kind == .ports ? 26 : 32)
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selected ? Color.white.opacity(0.16) : .clear))
-    }
-
-    private func infoView(_ info: ProcessListMode.Info) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(info.title).font(.system(size: 15, weight: .semibold))
-            ScrollView {
-                Text(info.body)
-                    .font(.system(size: 12).monospaced())
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(10)
-            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.white.opacity(0.06)))
-            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Color.white.opacity(0.08)))
-        }
-        .padding(16)
     }
 
     private func nameView(_ port: Int) -> some View {

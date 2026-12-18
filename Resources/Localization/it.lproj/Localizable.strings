@@ -1457,14 +1457,12 @@
 "Unpin Folder" = "Rimuovi fissaggio cartella";
 "A label shown beside a port in Listening Ports. Add one here or press ⌘N on a port there." = "Un’etichetta mostrata accanto a una porta in Porte in ascolto. Aggiungine una qui o premi ⌘N su una porta lì.";
 "Copied path." = "Percorso copiato.";
-"Copied port info." = "Informazioni della porta copiate.";
 "Could not force quit %@: the process is still running." = "Impossibile forzare la chiusura di %@: il processo è ancora in esecuzione.";
 "Could not quit %1$@: %2$@" = "Impossibile chiudere %1$@: %2$@";
 "Could not quit %@: the process is still running." = "Impossibile chiudere %@: il processo è ancora in esecuzione.";
 "Could not restart %@." = "Impossibile riavviare %@.";
 "Could not restart %@: the process is still running." = "Impossibile riavviare %@: il processo è ancora in esecuzione.";
 "Could not show %@ in Finder." = "Impossibile mostrare %@ nel Finder.";
-"Escape closes the details." = "Esc chiude i dettagli.";
 "Kill the process on port %@" = "Chiudi il processo sulla porta %@";
 "Leave it empty to remove the name." = "Lascia vuoto per rimuovere il nome.";
 "Name port %@" = "Dai un nome alla porta %@";
@@ -1473,9 +1471,7 @@
 "No app bundle to reopen." = "Nessuna app da riaprire.";
 "No parent process to quit." = "Nessun processo padre da chiudere.";
 "No process is listening on port %@." = "Nessun processo è in ascolto sulla porta %@.";
-"Parent" = "Padre";
 "Parent still running" = "Il processo padre è ancora in esecuzione";
-"Path" = "Percorso";
 "Quit %@." = "%@ chiuso.";
 "Quit all processes named %@." = "Chiusi tutti i processi chiamati %@.";
 "Restarted %@." = "%@ riavviato.";
@@ -1487,5 +1483,5 @@
 "System process" = "Processo di sistema";
 "Waiting for %@ to exit…" = "In attesa della chiusura di %@…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Chiudi · ⌘↩ Forza chiusura · ⌘K Chiudi tutti · ⌘R Riavvia · ⌘C Copia percorso · ⌘F Mostra nel Finder · ⌘S Ordina";
-"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ Chiudi · ⌘↩ Forza chiusura · ⌘P Chiudi padre · ⌥⌘P Forza padre · ⌘I Mostra info · ⌘C Copia info · ⌘N Nome porta";
+"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Chiudi · ⌘↩ Forza chiusura · ⌘P Chiudi padre · ⌘N Nome porta";
 "Use last pair" = "Usa l'ultima coppia";

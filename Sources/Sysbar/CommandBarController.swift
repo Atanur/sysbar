@@ -310,8 +310,15 @@ final class CommandBarController {
     }
 
     /// With nothing typed: what was used lately. The quick keys' apps sit beside the search field.
+    /// The profiles first, the ones chosen most and latest at the top, then what was used before.
     private func emptyResults(recent: [CommandItem]) -> [CommandItem] {
-        recent.map { item -> CommandItem in
+        let usage = preferences.commandBarUsage
+        let now = Date()
+        let profiles = fixedItems.enumerated().filter { $0.element.section == .profiles }.sorted { left, right in
+            let (l, r) = (usage.boost(left.element.id, now: now), usage.boost(right.element.id, now: now))
+            return l != r ? l > r : left.offset < right.offset
+        }.map(\.element)
+        return profiles + recent.filter { $0.section != .profiles }.map { item -> CommandItem in
             var item = item
             item.section = .recent
             return item

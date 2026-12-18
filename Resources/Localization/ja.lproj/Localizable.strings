@@ -1457,14 +1457,12 @@
 "Unpin Folder" = "フォルダのピン留めを解除";
 "A label shown beside a port in Listening Ports. Add one here or press ⌘N on a port there." = "待ち受け中のポートでポートの横に表示されるラベル。ここで追加するか、ポート一覧でポートを選んで ⌘N を押します。";
 "Copied path." = "パスをコピーしました。";
-"Copied port info." = "ポート情報をコピーしました。";
 "Could not force quit %@: the process is still running." = "%@ を強制終了できませんでした: プロセスはまだ実行中です。";
 "Could not quit %1$@: %2$@" = "%1$@ を終了できませんでした: %2$@";
 "Could not quit %@: the process is still running." = "%@ を終了できませんでした: プロセスはまだ実行中です。";
 "Could not restart %@." = "%@ を再起動できませんでした。";
 "Could not restart %@: the process is still running." = "%@ を再起動できませんでした: プロセスはまだ実行中です。";
 "Could not show %@ in Finder." = "%@ を Finder に表示できませんでした。";
-"Escape closes the details." = "Escape で詳細を閉じます。";
 "Kill the process on port %@" = "ポート %@ のプロセスを終了";
 "Leave it empty to remove the name." = "空にすると名前を削除します。";
 "Name port %@" = "ポート %@ に名前を付ける";
@@ -1473,9 +1471,7 @@
 "No app bundle to reopen." = "再度開くアプリがありません。";
 "No parent process to quit." = "終了できる親プロセスがありません。";
 "No process is listening on port %@." = "ポート %@ で待ち受けているプロセスはありません。";
-"Parent" = "親プロセス";
 "Parent still running" = "親プロセスはまだ実行中です";
-"Path" = "パス";
 "Quit %@." = "%@ を終了しました。";
 "Quit all processes named %@." = "%@ という名前のプロセスをすべて終了しました。";
 "Restarted %@." = "%@ を再起動しました。";
@@ -1487,5 +1483,5 @@
 "System process" = "システムプロセス";
 "Waiting for %@ to exit…" = "%@ の終了を待っています…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ 終了 · ⌘↩ 強制終了 · ⌘K すべて終了 · ⌘R 再起動 · ⌘C パスをコピー · ⌘F Finder に表示 · ⌘S 並び替え";
-"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ 終了 · ⌘↩ 強制終了 · ⌘P 親を終了 · ⌥⌘P 親を強制終了 · ⌘I 情報を表示 · ⌘C 情報をコピー · ⌘N ポートに名前を付ける";
+"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ 終了 · ⌘↩ 強制終了 · ⌘P 親を終了 · ⌘N ポートに名前を付ける";
 "Use last pair" = "前回の言語ペアを使う";

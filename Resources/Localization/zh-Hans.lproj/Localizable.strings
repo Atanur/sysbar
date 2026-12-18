@@ -1457,14 +1457,12 @@
 "Unpin Folder" = "取消固定文件夹";
 "A label shown beside a port in Listening Ports. Add one here or press ⌘N on a port there." = "在“正在监听的端口”中显示在端口旁的标签。可在此添加，或在端口列表中选中端口后按 ⌘N。";
 "Copied path." = "已拷贝路径。";
-"Copied port info." = "已拷贝端口信息。";
 "Could not force quit %@: the process is still running." = "无法强制退出 %@：进程仍在运行。";
 "Could not quit %1$@: %2$@" = "无法退出 %1$@：%2$@";
 "Could not quit %@: the process is still running." = "无法退出 %@：进程仍在运行。";
 "Could not restart %@." = "无法重新启动 %@。";
 "Could not restart %@: the process is still running." = "无法重新启动 %@：进程仍在运行。";
 "Could not show %@ in Finder." = "无法在访达中显示 %@。";
-"Escape closes the details." = "按 Escape 关闭详情。";
 "Kill the process on port %@" = "退出端口 %@ 上的进程";
 "Leave it empty to remove the name." = "留空即可移除名称。";
 "Name port %@" = "命名端口 %@";
@@ -1473,9 +1471,7 @@
 "No app bundle to reopen." = "没有可重新打开的应用包。";
 "No parent process to quit." = "没有可退出的父进程。";
 "No process is listening on port %@." = "没有进程在监听端口 %@。";
-"Parent" = "父进程";
 "Parent still running" = "父进程仍在运行";
-"Path" = "路径";
 "Quit %@." = "已退出 %@。";
 "Quit all processes named %@." = "已退出所有名为 %@ 的进程。";
 "Restarted %@." = "已重新启动 %@。";
@@ -1487,5 +1483,5 @@
 "System process" = "系统进程";
 "Waiting for %@ to exit…" = "正在等待 %@ 退出…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ 退出 · ⌘↩ 强制退出 · ⌘K 全部退出 · ⌘R 重新启动 · ⌘C 拷贝路径 · ⌘F 在访达中显示 · ⌘S 排序";
-"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ 退出 · ⌘↩ 强制退出 · ⌘P 退出父进程 · ⌥⌘P 强制退出父进程 · ⌘I 显示信息 · ⌘C 拷贝信息 · ⌘N 命名端口";
+"↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ 退出 · ⌘↩ 强制退出 · ⌘P 退出父进程 · ⌘N 命名端口";
 "Use last pair" = "使用上次的语言组合";

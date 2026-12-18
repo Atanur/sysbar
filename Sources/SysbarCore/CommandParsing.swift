@@ -422,4 +422,26 @@ public struct ListeningPort: Equatable, Sendable {
         }
         return ports.sorted { $0.port < $1.port }
     }
+
+    /// `lsof -nP -a -d cwd -Fpn -p ...`: the directory each process runs from, by pid.
+    public static func parse(lsofDirectories output: String) -> [Int32: String] {
+        var directories: [Int32: String] = [:]
+        var pid: Int32?
+        for line in output.split(separator: "\n") {
+            let value = String(line.dropFirst())
+            switch line.first {
+            case "p": pid = Int32(value)
+            case "n": if let pid { directories[pid] = value }
+            default: continue
+            }
+        }
+        return directories
+    }
+
+    /// The directory as shown in a list: the home folder becomes `~`.
+    public static func display(directory: String, home: String) -> String {
+        if directory == home { return "~" }
+        let prefix = home.hasSuffix("/") ? home : home + "/"
+        return directory.hasPrefix(prefix) ? "~/" + directory.dropFirst(prefix.count) : directory
+    }
 }
