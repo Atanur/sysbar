@@ -1400,3 +1400,4 @@
 "The other displays show what the main display shows" = "Les autres écrans affichent ce qu’affiche l’écran principal";
 "Where the menu bar and new windows go" = "Où vont la barre des menus et les nouvelles fenêtres";
 "A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "Un profil avec déclencheurs s’active tant que l’un d’eux est vrai et se désactive quand aucun ne l’est. Un profil sans déclencheur ne s’active jamais. Un seul profil est actif à la fois : le premier de la liste dont un déclencheur correspond l’emporte. Utilisez le menu d’une ligne pour changer sa place.";
+"Use last pair" = "Utiliser la dernière paire";

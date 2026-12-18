@@ -1400,3 +1400,4 @@
 "The other displays show what the main display shows" = "다른 디스플레이에 메인 디스플레이와 같은 화면을 보여줍니다";
 "Where the menu bar and new windows go" = "메뉴 막대와 새 윈도우가 나타나는 곳";
 "A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "트리거가 있는 프로필은 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없는 프로필은 켜지지 않습니다. 한 번에 하나의 프로필만 켜지며, 목록에서 트리거가 일치하는 첫 번째 프로필이 이깁니다. 행의 메뉴에서 순서를 바꿀 수 있습니다.";
+"Use last pair" = "마지막 언어 쌍 사용";

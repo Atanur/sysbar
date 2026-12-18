@@ -1400,3 +1400,4 @@
 "The other displays show what the main display shows" = "其他显示器显示主显示器的内容";
 "Where the menu bar and new windows go" = "菜单栏和新窗口所在的位置";
 "A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "带触发条件的描述文件会在任一条件成立时开启，全部不成立时关闭。没有触发条件的描述文件永远不会开启。同一时间只能有一个描述文件开启：列表中第一个触发条件匹配的优先。使用行的菜单可更改顺序。";
+"Use last pair" = "使用上次的语言组合";

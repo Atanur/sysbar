@@ -1400,3 +1400,4 @@
 "The other displays show what the main display shows" = "Остальные экраны показывают то же, что и основной";
 "Where the menu bar and new windows go" = "Где находятся строка меню и новые окна";
 "A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Use a row's menu to change its place." = "Профиль с триггерами включён, пока верен хотя бы один из них, и выключается, когда не верен ни один. Профиль без триггеров никогда не включается. Одновременно включён только один профиль: побеждает первый в списке, чьи триггеры совпали. Используйте меню строки, чтобы изменить порядок.";
+"Use last pair" = "Использовать последнюю пару";

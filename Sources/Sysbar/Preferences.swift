@@ -81,6 +81,7 @@ final class Preferences: ObservableObject {
         static let commandBarQuickLinks = "commandBarQuickLinks"
         static let commandBarSnippets = "commandBarSnippets"
         static let commandBarTranslateTarget = "commandBarTranslateTarget"
+        static let commandBarTranslateRecent = "commandBarTranslateRecent"
         static let switcherShortcut = "switcherShortcut"
         static let arrangeEnabled = "arrangeEnabled"
         static let arrangeShortcuts = "arrangeShortcuts"
@@ -404,6 +405,10 @@ final class Preferences: ObservableObject {
     /// The language Translate turns text into, a Google code such as "tr".
     @Published var commandBarTranslateTarget: String {
         didSet { defaults.set(commandBarTranslateTarget, forKey: Key.commandBarTranslateTarget) }
+    }
+    /// The two languages Translate used most recently and its last pair, for the Recent menus.
+    @Published var commandBarTranslateRecent: TranslateRecents {
+        didSet { defaults.set(try? JSONEncoder().encode(commandBarTranslateRecent), forKey: Key.commandBarTranslateRecent) }
     }
 
     /// Exactly `appSlotCount` slots, padded with free ones.
@@ -782,6 +787,8 @@ final class Preferences: ObservableObject {
         commandBarSnippets = defaults.data(forKey: Key.commandBarSnippets)
             .flatMap { try? JSONDecoder().decode([CommandSnippet].self, from: $0) } ?? []
         commandBarTranslateTarget = defaults.string(forKey: Key.commandBarTranslateTarget) ?? Self.defaultTranslateTarget
+        commandBarTranslateRecent = defaults.data(forKey: Key.commandBarTranslateRecent)
+            .flatMap { try? JSONDecoder().decode(TranslateRecents.self, from: $0) } ?? TranslateRecents()
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
@@ -939,6 +946,7 @@ final class Preferences: ObservableObject {
         commandBarQuickLinks = []
         commandBarSnippets = []
         commandBarTranslateTarget = Self.defaultTranslateTarget
+        commandBarTranslateRecent = TranslateRecents()
         arrangeEnabled = false
         arrangeShortcuts = [:]
         arrangeModifiers = .standard
