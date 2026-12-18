@@ -66,7 +66,9 @@ struct ExtensionsPage: View {
 
     /// Monitoring first, then every other extension by name, narrowed by the search.
     private var shownItems: [Item] {
-        let features = FeatureID.allCases.filter { $0 != .devices && $0.isOfferedHere }.map(Item.feature)
+        let features = FeatureID.allCases
+            .filter { $0 != .devices && $0.isOfferedHere && $0.settingsPage.sidebarRow == .extensions }
+            .map(Item.feature)
         let added = extensions.entries.map(Item.added)
         let sorted = (features + added).sorted { left, right in
             if isSystem(left) != isSystem(right) { return isSystem(left) }

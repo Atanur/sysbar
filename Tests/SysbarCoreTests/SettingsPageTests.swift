@@ -6,8 +6,8 @@ import Testing
     private let first = UUID()
     private let second = UUID()
 
-    @Test func theSidebarHasFiveFixedRows() {
-        #expect(SettingsPage.sidebar == [.general, .notch, .extensions, .devices, .about])
+    @Test func theSidebarHasSixFixedRows() {
+        #expect(SettingsPage.sidebar == [.general, .notch, .extensions, .profiles, .devices, .about])
     }
 
     @Test func theSidebarDoesNotGrowWithExtensionsOrDevices() {
@@ -47,17 +47,25 @@ import Testing
         let pages = SettingsPage.all(deviceIDs: [first])
         #expect(Set(pages).count == pages.count)
         let expected: [SettingsPage] = [
-            .general, .notch, .extensions, .devices, .about,
-            .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight, .profiles,
+            .general, .notch, .extensions, .profiles, .devices, .about,
+            .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight,
             .thisMac, .device(first), .findDevices,
         ]
         #expect(Set(pages) == Set(expected))
     }
 
-    @Test func everyFeatureHasItsPageInTheExtensionsList() {
+    @Test func everyFeatureHasItsPageInTheExtensionsListOrItsOwnSidebarRow() {
         for feature in FeatureID.allCases where feature != .devices {
-            #expect(SettingsPage.features.contains(feature.settingsPage))
+            let page = feature.settingsPage
+            #expect(SettingsPage.features.contains(page) || SettingsPage.sidebar.contains(page))
         }
+        #expect(SettingsPage.sidebar.contains(.profiles))
+        #expect(!SettingsPage.features.contains(.profiles))
+    }
+
+    @Test func profilesIsASidebarPageWithNoBackButton() {
+        #expect(SettingsPage.profiles.sidebarRow == .profiles)
+        #expect(SettingsPage.profiles.parent == nil)
     }
 
     @Test func theWindowOpensOnTheFirstRowOfTheSidebar() {

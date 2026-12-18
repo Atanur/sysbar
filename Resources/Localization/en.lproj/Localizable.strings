@@ -237,6 +237,7 @@
 "Clipboard history is off" = "Clipboard history is off";
 "Close" = "Close";
 "Cloud server" = "Cloud server";
+"Coding" = "Coding";
 "Collapsed" = "Collapsed";
 "Color" = "Color";
 "Colored" = "Colored";
@@ -298,6 +299,7 @@
 "Delete its items too" = "Delete its items too";
 "Delete profile" = "Delete profile";
 "Delete…" = "Delete…";
+"Desk" = "Desk";
 "Detect automatically" = "Detect automatically";
 "Detect language" = "Detect language";
 "Detected automatically" = "Detected automatically";
@@ -625,6 +627,7 @@
 "New profile" = "New profile";
 "Next" = "Next";
 "Next Display" = "Next Display";
+"Night" = "Night";
 "No GitHub Copilot on this account." = "No GitHub Copilot on this account.";
 "No OpenCode Go key found in OpenCode's own file. Sign in with opencode auth login." = "No OpenCode Go key found in OpenCode's own file. Sign in with opencode auth login.";
 "No analytics, no account" = "No analytics, no account";

@@ -16,13 +16,13 @@ public enum SettingsPage: Hashable, Sendable {
     /// Devices found on this network and in Tailscale, opened from the Devices page's add menu.
     case findDevices
 
-    /// The sidebar, top to bottom. It has the same five rows however many extensions and devices there are.
-    public static let sidebar: [SettingsPage] = [.general, .notch, .extensions, .devices, .about]
+    /// The sidebar, top to bottom. It has the same rows however many extensions and devices there are.
+    public static let sidebar: [SettingsPage] = [.general, .notch, .extensions, .profiles, .devices, .about]
 
-    /// The extensions' pages, opened from the Extensions list.
+    /// The extensions' pages, opened from the Extensions list. Profiles has a sidebar row of its own.
     public static let features: [SettingsPage] = [
         .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange,
-        .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight, .profiles,
+        .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight,
     ]
 
     /// Where the settings window opens when no page is asked for: the first row of the sidebar.
@@ -37,7 +37,7 @@ public enum SettingsPage: Hashable, Sendable {
     /// Devices for a device's, and the page itself for a sidebar page.
     public var sidebarRow: SettingsPage {
         switch self {
-        case .general, .notch, .extensions, .devices, .about: self
+        case .general, .notch, .extensions, .profiles, .devices, .about: self
         case .thisMac, .device, .findDevices: .devices
         default: .extensions
         }

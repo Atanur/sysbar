@@ -36,6 +36,9 @@ struct ProfilesSettingsPage: View {
                             canMoveDown: index < profiles.count - 1,
                             onOpen: { openEditor(profile) },
                             onToggleManual: { toggleManual(profile) },
+                            onSetEnabled: { value in
+                                preferences.updateProfile(profile.id) { $0.isEnabled = value }
+                            },
                             onMoveUp: { preferences.moveProfile(profile.id, by: -1) },
                             onMoveDown: { preferences.moveProfile(profile.id, by: 1) },
                             onDelete: { preferences.deleteProfile(profile.id) }
@@ -92,6 +95,7 @@ private struct ProfileListRow: View {
     let canMoveDown: Bool
     let onOpen: () -> Void
     let onToggleManual: () -> Void
+    let onSetEnabled: (Bool) -> Void
     let onMoveUp: () -> Void
     let onMoveDown: () -> Void
     let onDelete: () -> Void
@@ -141,6 +145,9 @@ private struct ProfileListRow: View {
                 .help(isManual ? turnOffText : turnOnText)
                 .accessibilityLabel(isManual ? turnOffText : turnOnText)
             }
+            RowToggle(isOn: Binding(get: { profile.isEnabled }, set: onSetEnabled))
+                .environment(\.settingsRowTitle, displayName)
+                .help(L("Enabled"))
             Menu {
                 Button(L("Move up"), action: onMoveUp).disabled(!canMoveUp)
                 Button(L("Move down"), action: onMoveDown).disabled(!canMoveDown)

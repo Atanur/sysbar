@@ -259,6 +259,43 @@ public struct Profile: Codable, Identifiable, Equatable, Sendable {
     }
 }
 
+public extension Profile {
+    /// Five starter profiles for a new Profiles extension: an app trigger, a nightly schedule, a
+    /// manual profile, and the two charger states last so the more specific profiles win while
+    /// they match.
+    static func examples() -> [Profile] {
+        [
+            Profile(
+                name: L("Coding"),
+                triggers: [.appOpen(ProfileApp(bundleID: "com.apple.dt.Xcode", name: "Xcode"))],
+                actions: [.keepAwake(.untilTurnedOff), .volume(percent: 30)]
+            ),
+            Profile(
+                name: L("Night"),
+                triggers: [.schedule(ProfileSchedule(
+                    weekdays: Set(ProfileWeekday.allCases), startMinute: 23 * 60, endMinute: 7 * 60
+                ))],
+                actions: [.keyboardLight(.off), .volume(percent: 20)]
+            ),
+            Profile(
+                name: L("Focus"),
+                triggers: [],
+                actions: [.keepAwake(.untilTurnedOff), .keyboardLight(.on(percent: 80))]
+            ),
+            Profile(
+                name: L("Desk"),
+                triggers: [.pluggedIn],
+                actions: [.keepAwake(.whilePluggedIn), .keyboardLight(.on(percent: 70))]
+            ),
+            Profile(
+                name: L("Battery"),
+                triggers: [.onBattery],
+                actions: [.keepAwake(.off), .keyboardLight(.off)]
+            ),
+        ]
+    }
+}
+
 // MARK: - Context and engine
 
 /// What the Mac looks like at one moment, for matching triggers.

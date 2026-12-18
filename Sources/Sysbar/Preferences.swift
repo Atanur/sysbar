@@ -105,6 +105,8 @@ final class Preferences: ObservableObject {
         static let keyboardLightDimsForRecording = "keyboardLightDimsForRecording"
         static let profilesEnabled = "profilesEnabled"
         static let profiles = "profiles"
+        /// Set once the starter profiles were put in, so deleting them all does not bring them back.
+        static let profilesSeeded = "profilesSeeded"
         static let ocrShortcut = "ocrShortcut"
         static let ocrLanguages = "ocrLanguages"
         static let dictationTrigger = "dictationTrigger"
@@ -354,7 +356,10 @@ final class Preferences: ObservableObject {
     /// Profiles: named bundles of triggers and actions that switch Sysbar's settings for the user.
     /// Off until the user turns it on, like every other extension.
     @Published var profilesEnabled: Bool {
-        didSet { defaults.set(profilesEnabled, forKey: Key.profilesEnabled) }
+        didSet {
+            defaults.set(profilesEnabled, forKey: Key.profilesEnabled)
+            seedExampleProfilesIfNeeded()
+        }
     }
     @Published var profiles: [Profile] {
         didSet { persistProfiles() }
@@ -791,6 +796,7 @@ final class Preferences: ObservableObject {
         // Anything that fails validation is dropped, so edited or corrupt stored data can never
         // put an option-like value into an ssh command line.
         devices = Self.decodeDevices(defaults.data(forKey: Key.remoteDevices)).filter { $0.problems.isEmpty }
+        seedExampleProfilesIfNeeded()
     }
 
     // MARK: Menu bar and cards
@@ -962,6 +968,7 @@ final class Preferences: ObservableObject {
         keyboardLightDimsForRecording = true
         profilesEnabled = false
         profiles = []
+        defaults.removeObject(forKey: Key.profilesSeeded)
         ocrShortcut = nil
         ocrLanguages = []
         dictationEnabled = false
@@ -1072,6 +1079,14 @@ final class Preferences: ObservableObject {
         var copy = profiles
         copy.swapAt(index, target)
         profiles = copy
+    }
+
+    /// Puts the five starter profiles in when Profiles is turned on for the first time, so a new
+    /// page is not empty. Once seeded they never come back after being deleted.
+    private func seedExampleProfilesIfNeeded() {
+        guard profilesEnabled, profiles.isEmpty, !defaults.bool(forKey: Key.profilesSeeded) else { return }
+        defaults.set(true, forKey: Key.profilesSeeded)
+        profiles = Profile.examples()
     }
 
     private func persistProfiles() {
