@@ -2,13 +2,11 @@ import AppKit
 import CoreGraphics
 import SysbarCore
 
-/// Profiles: watches the charger, battery, open apps, displays, idle time and the clock while it is
-/// on, and lets `ProfilesController` apply the one profile that should be on. Also reacts at once
-/// to apps opening or closing, an external display changing and the Mac waking.
+/// Profiles: a core part of Sysbar, not an extension. Watches the charger, battery, open apps,
+/// displays, idle time and the clock, and lets `ProfilesController` apply the one profile that
+/// should be on. Profiles can drive any of Sysbar's extensions and the Mac's own settings.
 @MainActor
-final class ProfilesModule: SysbarModule {
-    let feature = FeatureID.profiles
-    private unowned let host: ModuleHost
+final class ProfilesService {
     let controller: ProfilesController
 
     /// How often the clock, idle time and battery are looked at when Monitoring is not sampling.
@@ -16,6 +14,7 @@ final class ProfilesModule: SysbarModule {
     /// Any kind of input, as CoreGraphics counts idle time.
     private static let anyInput = CGEventType(rawValue: ~0)!
 
+    private let preferences: Preferences
     private var timer: Timer?
     private var observers: [NSObjectProtocol] = []
     /// Bundle identifiers of running apps, kept up to date by launch and quit notifications.
@@ -25,49 +24,43 @@ final class ProfilesModule: SysbarModule {
     /// The profiles as they were last evaluated, to spot edits that need the active one reapplied.
     private var lastProfiles: [Profile]?
 
-    private var preferences: Preferences { host.preferences }
-    private var isOn: Bool { preferences.profilesEnabled }
-
-    init(host: ModuleHost, keepAwake: KeepAwakeController) {
-        self.host = host
-        controller = ProfilesController(keepAwake: keepAwake, keyboardLight: .shared)
+    init(
+        preferences: Preferences, keepAwake: KeepAwakeController, fans: FanController,
+        timers: TimerController, keyboardLight: KeyboardLightController
+    ) {
+        self.preferences = preferences
+        controller = ProfilesController(
+            preferences: preferences, keepAwake: keepAwake, keyboardLight: keyboardLight,
+            fans: fans, timers: timers
+        )
         runningApps = Self.currentRunningApps()
         observe()
     }
 
-    /// Starts or stops what it runs to match its settings; called at launch and whenever they change.
+    /// Whether any enabled profile watches something, so the timer and notifications have work.
+    private var hasAutomaticProfiles: Bool {
+        preferences.profiles.contains { $0.isEnabled && !$0.triggers.isEmpty }
+    }
+
+    /// Starts or stops the timer to match the profiles and evaluates them; called at launch and
+    /// whenever the settings change.
     func sync() {
-        guard isOn else {
-            stopWatching()
-            if controller.activeProfileID != nil || controller.manualProfileID != nil {
-                controller.reset()
-            }
-            lastProfiles = nil
-            return
-        }
-        startTimer()
+        if hasAutomaticProfiles { startTimer() } else { stopTimer() }
         evaluate()
     }
 
     func receive(_ snapshot: Snapshot) {
         latestBattery = snapshot.battery
-        guard isOn else { return }
         evaluate()
     }
 
     func appWillTerminate() {
-        stopWatching()
-        controller.reset()
-    }
-
-    func uninstall() {
-        stopWatching()
+        stopTimer()
         controller.reset()
     }
 
     func commandItems() -> [CommandItem] {
-        guard isOn else { return [] }
-        return preferences.profiles.filter(\.isEnabled).map { profile in
+        preferences.profiles.filter(\.isEnabled).map { profile in
             let id = profile.id
             let words = ["profile", "profiles", "mode", profile.name, L("Profiles")]
             if controller.isManualOverride(id) {
@@ -87,6 +80,17 @@ final class ProfilesModule: SysbarModule {
                 self.controller.setManual(id, profiles: self.preferences.profiles, context: self.currentContext())
             }
         }
+    }
+
+    /// A command bar item of Profiles', named as the modules' commands are.
+    private func sysbarCommand(
+        _ id: String, _ title: String, _ symbol: String, keywords: [String] = [], subtitle: String = "Sysbar",
+        perform: @escaping @MainActor () -> Void
+    ) -> CommandItem {
+        CommandItem(
+            id: "sysbar:\(id)", title: title, subtitle: subtitle, icon: .symbol(symbol),
+            keywords: keywords + ["sysbar"], action: .perform(perform)
+        )
     }
 
     // MARK: Watching
@@ -113,7 +117,7 @@ final class ProfilesModule: SysbarModule {
     /// An app opened or quit, a display changed, or the Mac woke.
     private func systemChanged() {
         runningApps = Self.currentRunningApps()
-        guard isOn else { return }
+        guard hasAutomaticProfiles else { return }
         evaluate()
     }
 
@@ -127,13 +131,12 @@ final class ProfilesModule: SysbarModule {
         self.timer = timer
     }
 
-    private func stopWatching() {
+    private func stopTimer() {
         timer?.invalidate()
         timer = nil
     }
 
     private func evaluate() {
-        guard isOn else { return }
         let profiles = preferences.profiles
         let context = currentContext()
         if profiles != lastProfiles {

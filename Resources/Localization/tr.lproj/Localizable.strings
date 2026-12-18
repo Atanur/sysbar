@@ -1294,7 +1294,6 @@
 "Profiles" = "Profiller";
 "Run a shortcut" = "Kısayol çalıştır";
 "Run shortcut “%@”" = "“%@” kısayolunu çalıştır";
-"Runs a shortcut you name when a profile turns on" = "Bir profil açıldığında adını verdiğiniz kısayolu çalıştırır";
 "Schedule" = "Zamanlama";
 "Shortcut name" = "Kısayol adı";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Profil, bu koşullardan herhangi biri doğruyken açılır, hiçbiri doğru değilken kapanır. Tetikleyici yoksa yalnızca elle veya Komut Çubuğu’ndan açılıp kapatılır. Başlangıcı ve bitişi aynı olan bir zamanlama bütün gün sürer.";
@@ -1315,3 +1314,7 @@
 "Coding" = "Kodlama";
 "Desk" = "Masa";
 "Night" = "Gece";
+
+"Extension" = "Uzantı";
+"Extension %@: %@" = "Uzantı %@: %@";
+"Fans %@%%" = "Fanlar %@%%";

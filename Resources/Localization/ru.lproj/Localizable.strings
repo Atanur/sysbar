@@ -1294,7 +1294,6 @@
 "Profiles" = "Профили";
 "Run a shortcut" = "Запустить быструю команду";
 "Run shortcut “%@”" = "Запустить быструю команду «%@»";
-"Runs a shortcut you name when a profile turns on" = "Запускает указанную вами быструю команду при включении профиля";
 "Schedule" = "Расписание";
 "Shortcut name" = "Название быстрой команды";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Профиль включён, пока верен любой из этих триггеров, и выключается, когда не верен ни один. Без триггеров он включается и выключается только вручную или из панели команд. Расписание с одинаковым началом и концом длится весь день.";
@@ -1315,3 +1314,7 @@
 "Coding" = "Программирование";
 "Desk" = "Рабочий стол";
 "Night" = "Ночь";
+
+"Extension" = "Расширение";
+"Extension %@: %@" = "Расширение %@: %@";
+"Fans %@%%" = "Вентиляторы %@%%";

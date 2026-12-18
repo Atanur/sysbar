@@ -103,7 +103,6 @@ final class Preferences: ObservableObject {
         static let keyboardLightFlashesForTimers = "keyboardLightFlashesForTimers"
         static let keyboardLightPulsesForHeat = "keyboardLightPulsesForHeat"
         static let keyboardLightDimsForRecording = "keyboardLightDimsForRecording"
-        static let profilesEnabled = "profilesEnabled"
         static let profiles = "profiles"
         /// Set once the starter profiles were put in, so deleting them all does not bring them back.
         static let profilesSeeded = "profilesSeeded"
@@ -353,14 +352,8 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(heatWarning.rawValue, forKey: Key.heatWarning) }
     }
 
-    /// Profiles: named bundles of triggers and actions that switch Sysbar's settings for the user.
-    /// Off until the user turns it on, like every other extension.
-    @Published var profilesEnabled: Bool {
-        didSet {
-            defaults.set(profilesEnabled, forKey: Key.profilesEnabled)
-            seedExampleProfilesIfNeeded()
-        }
-    }
+    /// Profiles: named bundles of triggers and actions that switch Sysbar's settings and extensions
+    /// for the user. They live in the sidebar as part of Sysbar, not as an extension.
     @Published var profiles: [Profile] {
         didSet { persistProfiles() }
     }
@@ -756,7 +749,6 @@ final class Preferences: ObservableObject {
         keyboardLightFlashesForTimers = defaults.object(forKey: Key.keyboardLightFlashesForTimers) as? Bool ?? true
         keyboardLightPulsesForHeat = defaults.object(forKey: Key.keyboardLightPulsesForHeat) as? Bool ?? true
         keyboardLightDimsForRecording = defaults.object(forKey: Key.keyboardLightDimsForRecording) as? Bool ?? true
-        profilesEnabled = defaults.bool(forKey: Key.profilesEnabled)
         profiles = defaults.data(forKey: Key.profiles)
             .flatMap { try? JSONDecoder().decode([Profile].self, from: $0) }?.map { $0.normalized() } ?? []
         ocrShortcut = defaults.data(forKey: Key.ocrShortcut).flatMap { try? JSONDecoder().decode(KeyShortcut.self, from: $0) }
@@ -966,7 +958,6 @@ final class Preferences: ObservableObject {
         keyboardLightFlashesForTimers = true
         keyboardLightPulsesForHeat = true
         keyboardLightDimsForRecording = true
-        profilesEnabled = false
         profiles = []
         defaults.removeObject(forKey: Key.profilesSeeded)
         ocrShortcut = nil
@@ -1081,10 +1072,10 @@ final class Preferences: ObservableObject {
         profiles = copy
     }
 
-    /// Puts the five starter profiles in when Profiles is turned on for the first time, so a new
-    /// page is not empty. Once seeded they never come back after being deleted.
+    /// Puts the five starter profiles in the first time Sysbar runs with Profiles, switched off so
+    /// nothing changes until the user turns one on. Once seeded they never come back after being deleted.
     private func seedExampleProfilesIfNeeded() {
-        guard profilesEnabled, profiles.isEmpty, !defaults.bool(forKey: Key.profilesSeeded) else { return }
+        guard profiles.isEmpty, !defaults.bool(forKey: Key.profilesSeeded) else { return }
         defaults.set(true, forKey: Key.profilesSeeded)
         profiles = Profile.examples()
     }

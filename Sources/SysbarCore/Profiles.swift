@@ -179,21 +179,60 @@ public enum ProfileKeyboardLight: Codable, Equatable, Sendable {
     case on(percent: Int)
 }
 
+/// What the fans do while a profile is on: macOS's automatic control or a speed set by hand.
+/// Manual speeds go through the helper, like the fans' own page.
+public enum ProfileFan: Codable, Equatable, Sendable {
+    case automatic
+    case manual(percent: Int)
+}
+
+/// What a profile does to the Timers extension.
+public enum ProfileTimer: String, Codable, CaseIterable, Sendable {
+    case startFocus
+    case stopFocus
+}
+
 public enum ProfileAction: Codable, Equatable, Sendable {
     case keepAwake(ProfileKeepAwake)
     case keyboardLight(ProfileKeyboardLight)
+    case fan(ProfileFan)
+    case timer(ProfileTimer)
+    /// Turns one of Sysbar's extensions on or off, by its setting in Extensions.
+    case switchExtension(feature: FeatureID, isOn: Bool)
     case volume(percent: Int)
     case runShortcut(String)
 
-    /// One action of each kind is kept per profile.
+    /// What an action controls, for the list and for the "+ Add action" menu.
     public enum Kind: String, CaseIterable, Sendable {
-        case keepAwake, keyboardLight, volume, runShortcut
+        case keepAwake, keyboardLight, fan, timer, extensionSwitch, volume, runShortcut
+    }
+
+    /// One setting an action controls. A profile keeps one action per target; extension switches
+    /// are separate per extension, so a profile can turn several on or off.
+    public enum Target: Hashable, Sendable {
+        case keepAwake, keyboardLight, fan, timer, volume, runShortcut
+        case extensionSwitch(FeatureID)
     }
 
     public var kind: Kind {
         switch self {
         case .keepAwake: .keepAwake
         case .keyboardLight: .keyboardLight
+        case .fan: .fan
+        case .timer: .timer
+        case .switchExtension: .extensionSwitch
+        case .volume: .volume
+        case .runShortcut: .runShortcut
+        }
+    }
+
+    public var target: Target {
+        switch self {
+        case .keepAwake: .keepAwake
+        case .keyboardLight: .keyboardLight
+        case .fan: .fan
+        case .timer: .timer
+        case .switchExtension(let feature, _): .extensionSwitch(feature)
         case .volume: .volume
         case .runShortcut: .runShortcut
         }
@@ -204,6 +243,9 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         switch kind {
         case .keepAwake: .keepAwake(.untilTurnedOff)
         case .keyboardLight: .keyboardLight(.on(percent: 50))
+        case .fan: .fan(.automatic)
+        case .timer: .timer(.startFocus)
+        case .extensionSwitch: .switchExtension(feature: .keyboardLight, isOn: true)
         case .volume: .volume(percent: 50)
         case .runShortcut: .runShortcut("")
         }
@@ -242,9 +284,9 @@ public struct Profile: Codable, Identifiable, Equatable, Sendable {
         triggers.first { $0.matches(context) }
     }
 
-    /// Adds an action, replacing an existing one of the same kind.
+    /// Adds an action, replacing an existing one that controls the same setting.
     public mutating func setAction(_ action: ProfileAction) {
-        if let index = actions.firstIndex(where: { $0.kind == action.kind }) {
+        if let index = actions.firstIndex(where: { $0.target == action.target }) {
             actions[index] = action
         } else {
             actions.append(action)
@@ -260,35 +302,35 @@ public struct Profile: Codable, Identifiable, Equatable, Sendable {
 }
 
 public extension Profile {
-    /// Five starter profiles for a new Profiles extension: an app trigger, a nightly schedule, a
-    /// manual profile, and the two charger states last so the more specific profiles win while
-    /// they match.
+    /// Five starter profiles for Profiles: an app trigger, a nightly schedule, a manual profile,
+    /// and the two charger states last so the more specific profiles win while they match. They
+    /// start switched off, so adding them changes nothing until the user turns one on.
     static func examples() -> [Profile] {
         [
             Profile(
-                name: L("Coding"),
+                name: L("Coding"), isEnabled: false,
                 triggers: [.appOpen(ProfileApp(bundleID: "com.apple.dt.Xcode", name: "Xcode"))],
                 actions: [.keepAwake(.untilTurnedOff), .volume(percent: 30)]
             ),
             Profile(
-                name: L("Night"),
+                name: L("Night"), isEnabled: false,
                 triggers: [.schedule(ProfileSchedule(
                     weekdays: Set(ProfileWeekday.allCases), startMinute: 23 * 60, endMinute: 7 * 60
                 ))],
                 actions: [.keyboardLight(.off), .volume(percent: 20)]
             ),
             Profile(
-                name: L("Focus"),
+                name: L("Focus"), isEnabled: false,
                 triggers: [],
                 actions: [.keepAwake(.untilTurnedOff), .keyboardLight(.on(percent: 80))]
             ),
             Profile(
-                name: L("Desk"),
+                name: L("Desk"), isEnabled: false,
                 triggers: [.pluggedIn],
                 actions: [.keepAwake(.whilePluggedIn), .keyboardLight(.on(percent: 70))]
             ),
             Profile(
-                name: L("Battery"),
+                name: L("Battery"), isEnabled: false,
                 triggers: [.onBattery],
                 actions: [.keepAwake(.off), .keyboardLight(.off)]
             ),

@@ -356,6 +356,8 @@
 "Example" = "Example";
 "Exchange rate" = "Exchange rate";
 "Expanded" = "Expanded";
+"Extension" = "Extension";
+"Extension %@: %@" = "Extension %@: %@";
 "Extensions" = "Extensions";
 "External display connected" = "External display connected";
 "Fahrenheit" = "Fahrenheit";
@@ -365,6 +367,7 @@
 "Fan control needs a small helper, set up once with your administrator approval." = "Fan control needs a small helper, set up once with your administrator approval.";
 "Fan speed" = "Fan speed";
 "Fans" = "Fans";
+"Fans %@%%" = "Fans %@%%";
 "Fans and keeping awake" = "Fans and keeping awake";
 "Fans automatic" = "Fans automatic";
 "Fans manual" = "Fans manual";
@@ -867,7 +870,6 @@
 "Run a shortcut" = "Run a shortcut";
 "Run once in Terminal" = "Run once in Terminal";
 "Run shortcut “%@”" = "Run shortcut “%@”";
-"Runs a shortcut you name when a profile turns on" = "Runs a shortcut you name when a profile turns on";
 "Runs your own claude, agy, gh and opencode commands in the background to read their limits and use. For Copilot, gh asks a GitHub address that GitHub doesn't document" = "Runs your own claude, agy, gh and opencode commands in the background to read their limits and use. For Copilot, gh asks a GitHub address that GitHub doesn't document";
 "Same as on this Mac" = "Same as on this Mac";
 "Sampled while its tab is shown, and for the keep-monitoring time after the panel closes." = "Sampled while its tab is shown, and for the keep-monitoring time after the panel closes.";

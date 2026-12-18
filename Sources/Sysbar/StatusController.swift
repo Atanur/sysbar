@@ -18,8 +18,11 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private let helper: HelperConnection
     private lazy var fansModule = FansModule(host: self, helper: helper)
     private lazy var keepAwakeModule = KeepAwakeModule(host: self, helper: helper)
-    private lazy var profilesModule = ProfilesModule(host: self, keepAwake: keepAwake)
-    private var profiles: ProfilesController { profilesModule.controller }
+    private lazy var profilesService = ProfilesService(
+        preferences: preferences, keepAwake: keepAwake, fans: fans, timers: timers,
+        keyboardLight: .shared
+    )
+    private var profiles: ProfilesController { profilesService.controller }
     private var fans: FanController { fansModule.controller }
     private var keepAwake: KeepAwakeController { keepAwakeModule.controller }
     private lazy var stashModule = StashModule(host: self)
@@ -42,7 +45,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var modules: [SysbarModule] = [
         fansModule, keepAwakeModule, stashModule, clipboardModule, timersModule,
         switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule, agentUsageModule,
-        textRecognitionModule, KeyboardLightModule(host: self), profilesModule,
+        textRecognitionModule, KeyboardLightModule(host: self),
     ]
     private lazy var dictationModule = DictationModule(host: self)
     private lazy var meetingsModule = MeetingsModule(host: self)
@@ -169,6 +172,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             MainActor.assumeIsolated {
                 self?.remoteMonitor.closeConnections()
                 self?.modules.forEach { $0.appWillTerminate() }
+                self?.profilesService.appWillTerminate()
             }
         }
 
@@ -209,6 +213,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         history = history.appending(snapshot)
         lastSnapshot = snapshot
         modules.forEach { $0.receive(snapshot) }
+        profilesService.receive(snapshot)
         viewModel?.history = history
         refreshMenuBar(snapshot)
         updateDescription(snapshot)
@@ -374,6 +379,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             module.sync()
             shortcuts.merge(module.shortcuts) { $1 }
         }
+        profilesService.sync()
         hotKeys.apply(shortcuts.compactMapValues { $0 })
         modules.forEach { $0.shortcutsRegistered(failed: hotKeys.failed) }
     }
@@ -609,7 +615,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             open: { [weak self] in self?.showSection(.system) },
             settings: { [weak self] in self?.openSettings(page: nil) }
         ).items()
-        return own + modules.flatMap { $0.commandItems() }
+        return own + modules.flatMap { $0.commandItems() } + profilesService.commandItems()
     }
 
     /// For screenshots: `Sysbar --command-bar-test QUERY` opens the command bar with QUERY typed; with

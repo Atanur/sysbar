@@ -1294,7 +1294,6 @@
 "Profiles" = "Perfiles";
 "Run a shortcut" = "Ejecutar un atajo";
 "Run shortcut “%@”" = "Ejecutar el atajo «%@»";
-"Runs a shortcut you name when a profile turns on" = "Ejecuta un atajo que indiques al activarse un perfil";
 "Schedule" = "Horario";
 "Shortcut name" = "Nombre del atajo";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "El perfil se activa mientras cualquiera de estos disparadores sea cierto y se desactiva cuando ninguno lo es. Sin disparadores solo se activa y desactiva a mano o desde la barra de comandos. Un horario con la misma hora de inicio y fin dura todo el día.";
@@ -1315,3 +1314,7 @@
 "Coding" = "Programación";
 "Desk" = "Escritorio";
 "Night" = "Noche";
+
+"Extension" = "Extensión";
+"Extension %@: %@" = "Extensión %@: %@";
+"Fans %@%%" = "Ventiladores %@%%";

@@ -1294,7 +1294,6 @@
 "Profiles" = "プロフィール";
 "Run a shortcut" = "ショートカットを実行";
 "Run shortcut “%@”" = "ショートカット「%@」を実行";
-"Runs a shortcut you name when a profile turns on" = "プロフィールがオンになったときに指定したショートカットを実行します";
 "Schedule" = "スケジュール";
 "Shortcut name" = "ショートカット名";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "プロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーがない場合は手動またはコマンドバーからのみオン／オフできます。開始と終了が同じ時刻のスケジュールは終日になります。";
@@ -1315,3 +1314,7 @@
 "Coding" = "コーディング";
 "Desk" = "デスク";
 "Night" = "夜";
+
+"Extension" = "機能拡張";
+"Extension %@: %@" = "機能拡張 %@：%@";
+"Fans %@%%" = "ファン %@%%";

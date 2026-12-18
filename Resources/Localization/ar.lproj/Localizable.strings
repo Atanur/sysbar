@@ -1294,7 +1294,6 @@
 "Profiles" = "الملفات التعريفية";
 "Run a shortcut" = "تشغيل اختصار";
 "Run shortcut “%@”" = "تشغيل الاختصار «%@»";
-"Runs a shortcut you name when a profile turns on" = "يشغّل اختصارًا تسميه عند تفعيل ملف تعريفي";
 "Schedule" = "الجدول";
 "Shortcut name" = "اسم الاختصار";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "يكون الملف التعريفي مفعّلًا ما دام أي من هذه المحفزات صحيحًا، ويتوقف عندما لا يكون أي منها صحيحًا. بدون محفزات يُفعّل ويُعطّل يدويًا فقط أو من شريط الأوامر. الجدول الذي يتساوى بدؤه ونهايته يدوم طوال اليوم.";
@@ -1315,3 +1314,7 @@
 "Coding" = "البرمجة";
 "Desk" = "المكتب";
 "Night" = "الليل";
+
+"Extension" = "إضافة";
+"Extension %@: %@" = "إضافة %@: %@";
+"Fans %@%%" = "المراوح %@%%";

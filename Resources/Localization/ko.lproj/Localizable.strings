@@ -1294,7 +1294,6 @@
 "Profiles" = "프로필";
 "Run a shortcut" = "단축어 실행";
 "Run shortcut “%@”" = "단축어 “%@” 실행";
-"Runs a shortcut you name when a profile turns on" = "프로필이 켜질 때 지정한 단축어를 실행합니다";
 "Schedule" = "일정";
 "Shortcut name" = "단축어 이름";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "프로필은 이 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없으면 직접 또는 명령 막대에서만 켜고 끕니다. 시작과 끝이 같은 일정은 하루 종일 유지됩니다.";
@@ -1315,3 +1314,7 @@
 "Coding" = "코딩";
 "Desk" = "책상";
 "Night" = "밤";
+
+"Extension" = "확장 프로그램";
+"Extension %@: %@" = "확장 프로그램 %@: %@";
+"Fans %@%%" = "팬 %@%%";

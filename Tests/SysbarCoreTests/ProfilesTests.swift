@@ -346,7 +346,9 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
                 .externalDisplayConnected, .externalDisplayDisconnected, .idleAtLeast(minutes: 10),
             ],
             actions: [
-                .keepAwake(.whilePluggedIn), .keyboardLight(.on(percent: 70)), .volume(percent: 30),
+                .keepAwake(.whilePluggedIn), .keyboardLight(.on(percent: 70)), .fan(.manual(percent: 60)),
+                .timer(.startFocus), .switchExtension(feature: .keyboardLight, isOn: false),
+                .switchExtension(feature: .timers, isOn: true), .volume(percent: 30),
                 .runShortcut("Start focus"),
             ]
         )
@@ -361,23 +363,43 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(!Profile(name: "Desk", triggers: [.pluggedIn]).isManual)
     }
 
-    @Test func settingAnActionReplacesTheSameKind() {
+    @Test func settingAnActionReplacesTheSameTargetButKeepsSeveralExtensions() {
         var profile = Profile(name: "Desk")
         profile.setAction(.volume(percent: 20))
         profile.setAction(.keepAwake(.oneHour))
         profile.setAction(.volume(percent: 60))
-        #expect(profile.actions == [.volume(percent: 60), .keepAwake(.oneHour)])
+        profile.setAction(.switchExtension(feature: .keyboardLight, isOn: true))
+        profile.setAction(.switchExtension(feature: .timers, isOn: true))
+        profile.setAction(.switchExtension(feature: .keyboardLight, isOn: false))
+        #expect(profile.actions == [
+            .volume(percent: 60), .keepAwake(.oneHour),
+            .switchExtension(feature: .keyboardLight, isOn: false),
+            .switchExtension(feature: .timers, isOn: true),
+        ])
+    }
+
+    @Test func extensionFeaturesAreSeparateActionTargets() {
+        #expect(ProfileAction.fan(.automatic).kind == .fan)
+        #expect(ProfileAction.timer(.startFocus).kind == .timer)
+        #expect(ProfileAction.switchExtension(feature: .fans, isOn: true).kind == .extensionSwitch)
+        #expect(ProfileAction.switchExtension(feature: .fans, isOn: true).target == .extensionSwitch(.fans))
+        #expect(ProfileAction.switchExtension(feature: .fans, isOn: false).target == .extensionSwitch(.fans))
+        #expect(ProfileAction.switchExtension(feature: .fans, isOn: true).target
+            != ProfileAction.switchExtension(feature: .timers, isOn: true).target)
+        #expect(ProfileAction.keepAwake(.off).kind == .keepAwake)
+        #expect(ProfileAction.keepAwake(.off).target == .keepAwake)
+        #expect(ProfileAction.defaultValue(for: .extensionSwitch).kind == .extensionSwitch)
     }
 
     @Test func namesAreTrimmed() {
         #expect(Profile(name: "  Desk \n").normalized().name == "Desk")
     }
 
-    @Test func theStarterProfilesAreFiveDistinctEnabledExamples() {
+    @Test func theStarterProfilesAreFiveDistinctDisabledExamples() {
         let examples = Profile.examples()
         #expect(examples.count == 5)
         #expect(Set(examples.map(\.id)).count == 5)
-        #expect(examples.allSatisfy { $0.isEnabled })
+        #expect(examples.allSatisfy { !$0.isEnabled })
         #expect(examples.map(\.name) == ["Coding", "Night", "Focus", "Desk", "Battery"])
         #expect(examples[2].isManual)
         #expect(examples[0].triggers == [.appOpen(ProfileApp(bundleID: "com.apple.dt.Xcode", name: "Xcode"))])
@@ -392,7 +414,11 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
     }
 
     @Test func theSpecificStarterProfilesWinOverTheChargerFallbacks() throws {
-        let examples = Profile.examples()
+        let examples = Profile.examples().map { profile in
+            var copy = profile
+            copy.isEnabled = true
+            return copy
+        }
         let calendar = utcCalendar()
         let night = utcCalendar().date(from: DateComponents(year: 2026, month: 6, day: 15, hour: 23, minute: 30))!
         let day = utcCalendar().date(from: DateComponents(year: 2026, month: 6, day: 15, hour: 12))!

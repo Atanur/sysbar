@@ -1294,7 +1294,6 @@
 "Profiles" = "描述文件";
 "Run a shortcut" = "运行快捷指令";
 "Run shortcut “%@”" = "运行快捷指令“%@”";
-"Runs a shortcut you name when a profile turns on" = "描述文件开启时运行你指定的快捷指令";
 "Schedule" = "时间安排";
 "Shortcut name" = "快捷指令名称";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "描述文件会在任一触发条件成立时开启，全部不成立时关闭。没有触发条件时只能手动或从命令栏开启和关闭。开始与结束时间相同的时间安排会持续全天。";
@@ -1315,3 +1314,7 @@
 "Coding" = "编程";
 "Desk" = "桌面";
 "Night" = "夜间";
+
+"Extension" = "扩展";
+"Extension %@: %@" = "扩展 %@：%@";
+"Fans %@%%" = "风扇 %@%%";

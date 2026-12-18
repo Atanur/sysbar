@@ -1294,7 +1294,6 @@
 "Profiles" = "Profils";
 "Run a shortcut" = "Exécuter un raccourci";
 "Run shortcut “%@”" = "Exécuter le raccourci « %@ »";
-"Runs a shortcut you name when a profile turns on" = "Exécute un raccourci que vous nommez à l’activation d’un profil";
 "Schedule" = "Horaire";
 "Shortcut name" = "Nom du raccourci";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Le profil s’active tant que l’un de ces déclencheurs est vrai et se désactive quand aucun ne l’est. Sans déclencheur, il ne s’active et se désactive qu’à la main ou depuis la barre de commandes. Un horaire dont le début et la fin sont identiques dure toute la journée.";
@@ -1315,3 +1314,7 @@
 "Coding" = "Programmation";
 "Desk" = "Bureau";
 "Night" = "Nuit";
+
+"Extension" = "Extension";
+"Extension %@: %@" = "Extension %@ : %@";
+"Fans %@%%" = "Ventilateurs %@%%";

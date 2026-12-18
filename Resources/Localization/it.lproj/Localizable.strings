@@ -1294,7 +1294,6 @@
 "Profiles" = "Profili";
 "Run a shortcut" = "Esegui una scorciatoia";
 "Run shortcut “%@”" = "Esegui la scorciatoia “%@”";
-"Runs a shortcut you name when a profile turns on" = "Esegue una scorciatoia che indichi quando un profilo si attiva";
 "Schedule" = "Orario";
 "Shortcut name" = "Nome della scorciatoia";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Il profilo si attiva finché uno di questi trigger è vero e si disattiva quando nessuno lo è. Senza trigger si attiva e disattiva solo a mano o dalla barra dei comandi. Un orario con inizio e fine uguali dura tutto il giorno.";
@@ -1315,3 +1314,7 @@
 "Coding" = "Programmazione";
 "Desk" = "Scrivania";
 "Night" = "Notte";
+
+"Extension" = "Estensione";
+"Extension %@: %@" = "Estensione %@: %@";
+"Fans %@%%" = "Ventole %@%%";

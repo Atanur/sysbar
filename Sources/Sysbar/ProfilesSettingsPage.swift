@@ -12,9 +12,7 @@ struct ProfilesSettingsPage: View {
     @Environment(\.openSubpage) private var openSubpage
 
     var body: some View {
-        ExtensionPageScaffold(
-            feature: .profiles, preferences: preferences, animating: AnyHashable(preferences.profiles.count)
-        ) {
+        SettingsPageScaffold(page: .profiles, animating: AnyHashable(preferences.profiles.count)) {
             SettingsGroup(
                 title: L("Profiles"),
                 footer: L("A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins.")
@@ -283,14 +281,27 @@ private struct ProfileEditorView: View {
                 )
             }
             let remaining = ProfileAction.Kind.allCases.filter { kind in
-                !profile.actions.contains { $0.kind == kind }
+                if kind == .fan, !FanController.macHasFans { return false }
+                if kind == .extensionSwitch { return true }
+                return !profile.actions.contains { $0.kind == kind }
             }
             if !remaining.isEmpty {
                 if !profile.actions.isEmpty { RowDivider() }
                 addMenu(L("Add action")) {
-                    ForEach(remaining, id: \.rawValue) { kind in
+                    ForEach(remaining.filter { $0 != .extensionSwitch }, id: \.rawValue) { kind in
                         Button(ProfileText.actionKindTitle(kind)) {
                             preferences.updateProfile(profileID) { $0.setAction(.defaultValue(for: kind)) }
+                        }
+                    }
+                    if remaining.contains(.extensionSwitch) {
+                        Menu(ProfileText.actionKindTitle(.extensionSwitch)) {
+                            ForEach(ProfileText.switchableExtensions, id: \.self) { feature in
+                                Button(feature.title) {
+                                    preferences.updateProfile(profileID) {
+                                        $0.setAction(.switchExtension(feature: feature, isOn: true))
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -570,6 +581,66 @@ private struct ProfileActionRow: View {
             .menuStyle(.borderlessButton)
             .fixedSize()
             .accessibilityLabel(L("Keyboard light"))
+        case .fan(let fan):
+            let choices: [Int] = {
+                let base = Array(stride(from: 20, through: 100, by: 10))
+                if case .manual(let percent) = fan, !base.contains(percent) {
+                    return (base + [percent]).sorted()
+                }
+                return base
+            }()
+            Menu {
+                Button(ProfileText.fanTitle(.automatic)) { onChange(.fan(.automatic)) }
+                ForEach(choices, id: \.self) { percent in
+                    Button(ProfileText.fanTitle(.manual(percent: percent))) {
+                        onChange(.fan(.manual(percent: percent)))
+                    }
+                }
+            } label: {
+                Text(ProfileText.fanTitle(fan))
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .accessibilityLabel(L("Fans"))
+        case .timer(let timer):
+            Picker(L("Timer"), selection: Binding(
+                get: { timer },
+                set: { onChange(.timer($0)) }
+            )) {
+                ForEach(ProfileTimer.allCases, id: \.self) { value in
+                    Text(ProfileText.timerTitle(value)).tag(value)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .fixedSize()
+            .accessibilityLabel(L("Timer"))
+        case .switchExtension(let feature, let isOn):
+            HStack(spacing: 8) {
+                Menu {
+                    ForEach(ProfileText.switchableExtensions, id: \.self) { option in
+                        Button(option.title) {
+                            onChange(.switchExtension(feature: option, isOn: isOn))
+                        }
+                    }
+                } label: {
+                    Text(feature.title)
+                }
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .accessibilityLabel(L("Extension"))
+                Picker(L("Enabled"), selection: Binding(
+                    get: { isOn },
+                    set: { onChange(.switchExtension(feature: feature, isOn: $0)) }
+                )) {
+                    Text(L("On")).tag(true)
+                    Text(L("Off")).tag(false)
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .fixedSize()
+                .accessibilityLabel(L("Enabled"))
+            }
         case .volume(let percent):
             let choices: [Int] = {
                 let base = Array(stride(from: 0, through: 100, by: 10))
@@ -632,6 +703,7 @@ private struct ShortcutNameField: View {
 
 /// Words for triggers, actions and the little pieces they are made of, shared by the list and the
 /// editor and written through `L(...)` so they translate.
+@MainActor
 enum ProfileText {
     static func triggers(_ triggers: [ProfileTrigger]) -> String {
         guard !triggers.isEmpty else { return L("Turned on and off by hand") }
@@ -664,6 +736,12 @@ enum ProfileText {
             return keepAwakeTitle(choice)
         case .keyboardLight(let light):
             return keyboardLightTitle(light)
+        case .fan(let fan):
+            return fanTitle(fan)
+        case .timer(let timer):
+            return timerTitle(timer)
+        case .switchExtension(let feature, let isOn):
+            return L("Extension %@: %@", feature.title, isOn ? L("On") : L("Off"))
         case .volume(let percent):
             return L("Volume %@%%", "\(percent)")
         case .runShortcut(let name):
@@ -690,8 +768,32 @@ enum ProfileText {
         switch kind {
         case .keepAwake: L("Keep awake")
         case .keyboardLight: L("Keyboard light")
+        case .fan: L("Fans")
+        case .timer: L("Timer")
+        case .extensionSwitch: L("Extension")
         case .volume: L("Volume")
         case .runShortcut: L("Run a shortcut")
+        }
+    }
+
+    /// The extensions a profile can switch on or off, by their name. Devices is always on.
+    static var switchableExtensions: [FeatureID] {
+        FeatureID.allCases
+            .filter { $0 != .devices }
+            .sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+    }
+
+    static func fanTitle(_ fan: ProfileFan) -> String {
+        switch fan {
+        case .automatic: L("Fans automatic")
+        case .manual(let percent): L("Fans %@%%", "\(percent)")
+        }
+    }
+
+    static func timerTitle(_ timer: ProfileTimer) -> String {
+        switch timer {
+        case .startFocus: L("Start Focus")
+        case .stopFocus: L("Stop Focus")
         }
     }
 

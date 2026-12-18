@@ -1294,7 +1294,6 @@
 "Profiles" = "Profielen";
 "Run a shortcut" = "Opdracht uitvoeren";
 "Run shortcut “%@”" = "Opdracht ‘%@’ uitvoeren";
-"Runs a shortcut you name when a profile turns on" = "Voert een opdracht uit die je noemt wanneer een profiel aangaat";
 "Schedule" = "Schema";
 "Shortcut name" = "Naam van opdracht";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Het profiel is aan zolang een van deze triggers waar is en uit zodra geen enkele waar is. Zonder triggers zet je het alleen met de hand of vanuit de opdrachtenbalk aan en uit. Een schema met dezelfde begin- en eindtijd duurt de hele dag.";
@@ -1315,3 +1314,7 @@
 "Coding" = "Programmeren";
 "Desk" = "Bureau";
 "Night" = "Nacht";
+
+"Extension" = "Extensie";
+"Extension %@: %@" = "Extensie %@: %@";
+"Fans %@%%" = "Ventilatoren %@%%";

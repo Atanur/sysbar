@@ -1294,7 +1294,6 @@
 "Profiles" = "Profile";
 "Run a shortcut" = "Kurzbefehl ausführen";
 "Run shortcut “%@”" = "Kurzbefehl „%@“ ausführen";
-"Runs a shortcut you name when a profile turns on" = "Führt beim Einschalten eines Profils den von Ihnen genannten Kurzbefehl aus";
 "Schedule" = "Zeitplan";
 "Shortcut name" = "Name des Kurzbefehls";
 "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Das Profil ist an, solange einer dieser Auslöser zutrifft, und aus, sobald keiner mehr zutrifft. Ohne Auslöser wird es nur von Hand oder über die Befehlsleiste ein- und ausgeschaltet. Ein Zeitplan, dessen Start und Ende gleich sind, gilt den ganzen Tag.";
@@ -1315,3 +1314,7 @@
 "Coding" = "Programmieren";
 "Desk" = "Schreibtisch";
 "Night" = "Nacht";
+
+"Extension" = "Erweiterung";
+"Extension %@: %@" = "Erweiterung %@: %@";
+"Fans %@%%" = "Lüfter %@%%";

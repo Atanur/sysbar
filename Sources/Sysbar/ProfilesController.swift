@@ -4,8 +4,9 @@ import OSLog
 import SysbarCore
 
 /// Applies the profile that is on and puts back what it changed when another profile takes over
-/// or it ends. The choice of profile is in `ProfileEngine`; this side owns the real settings:
-/// keep awake, the keyboard light, the volume and running a shortcut.
+/// or it ends. The choice of profile is in `ProfileEngine`; this side reaches the rest of Sysbar:
+/// keep awake, the keyboard light, the fans, the timers, the extensions' own switches, the volume
+/// and running a shortcut.
 @MainActor
 final class ProfilesController: ObservableObject {
     /// What a controlled setting looked like before any profile touched it, so it can be put back.
@@ -13,6 +14,9 @@ final class ProfilesController: ObservableObject {
         /// Keep awake was on with this plan (nil when it was off).
         case keepAwake(wasActive: Bool, plan: KeepAwakeController.Plan?)
         case keyboardLight(isOn: Bool, level: Float)
+        case fan(FanController.Mode)
+        case timer(wasFocusing: Bool)
+        case extensionSwitch(feature: FeatureID, wasOn: Bool)
         /// Nil when the output had no volume to read.
         case volume(Float?)
         case none
@@ -28,15 +32,24 @@ final class ProfilesController: ObservableObject {
     /// The profile whose actions are applied now, with the actions as they were applied; kept even
     /// after the profile is deleted or edited so its changes can be undone.
     private var appliedProfile: Profile?
-    private var baselines: [ProfileAction.Kind: Baseline] = [:]
+    private var baselines: [ProfileAction.Target: Baseline] = [:]
     /// The latest Mac context, so the settings page can turn a profile on or off by hand.
     private var lastContext: ProfileContext?
+    private let preferences: Preferences
     private let keepAwake: KeepAwakeController
     private let keyboardLight: KeyboardLightController
+    private let fans: FanController
+    private let timers: TimerController
 
-    init(keepAwake: KeepAwakeController, keyboardLight: KeyboardLightController) {
+    init(
+        preferences: Preferences, keepAwake: KeepAwakeController, keyboardLight: KeyboardLightController,
+        fans: FanController, timers: TimerController
+    ) {
+        self.preferences = preferences
         self.keepAwake = keepAwake
         self.keyboardLight = keyboardLight
+        self.fans = fans
+        self.timers = timers
     }
 
     /// Whether this profile is the one on now, automatically or by hand.
@@ -58,7 +71,7 @@ final class ProfilesController: ObservableObject {
     }
 
     /// Turns a profile on by hand, or lets go of the manual override with nil, using the latest
-    /// context the module evaluated.
+    /// context the runtime evaluated.
     func setManual(_ id: UUID?, profiles: [Profile]) {
         setManual(id, profiles: profiles, context: lastContext ?? ProfileContext())
     }
@@ -82,8 +95,7 @@ final class ProfilesController: ObservableObject {
         publish()
     }
 
-    /// Ends the manual override and what is applied, putting everything back. Called when Profiles
-    /// is turned off, removed or Sysbar quits.
+    /// Ends the manual override and what is applied, putting everything back. Called when Sysbar quits.
     func reset() {
         apply(engine.reset(), profiles: [])
     }
@@ -95,15 +107,15 @@ final class ProfilesController: ObservableObject {
         }
         let newProfile = transition.activated.flatMap { id in profiles.first { $0.id == id } }
         let newActions = newProfile?.actions ?? []
-        let newKinds = Set(newActions.map(\.kind))
+        let newTargets = Set(newActions.map(\.target))
 
-        // Put back every kind the new profile does not control anymore.
-        for kind in Array(baselines.keys) where !newKinds.contains(kind) {
-            restore(kind)
+        // Put back every setting the new profile does not control anymore.
+        for target in Array(baselines.keys) where !newTargets.contains(target) {
+            restore(target)
         }
         // Record what a newly controlled setting looked like before touching it.
-        for kind in newKinds where baselines[kind] == nil {
-            baselines[kind] = captureBaseline(kind)
+        for target in newTargets where baselines[target] == nil {
+            baselines[target] = captureBaseline(target)
         }
         // Applies only when a profile starts or changes; leaving a profile just restores.
         if transition.activated != nil {
@@ -119,11 +131,11 @@ final class ProfilesController: ObservableObject {
     }
 
     private func restoreAll() {
-        for kind in Array(baselines.keys) { restore(kind) }
+        for target in Array(baselines.keys) { restore(target) }
     }
 
-    private func captureBaseline(_ kind: ProfileAction.Kind) -> Baseline {
-        switch kind {
+    private func captureBaseline(_ target: ProfileAction.Target) -> Baseline {
+        switch target {
         case .keepAwake:
             switch keepAwake.state {
             case .off:
@@ -137,6 +149,12 @@ final class ProfilesController: ObservableObject {
         case .keyboardLight:
             keyboardLight.refresh()
             return .keyboardLight(isOn: keyboardLight.isOn, level: keyboardLight.level)
+        case .fan:
+            return .fan(fans.mode)
+        case .timer:
+            return .timer(wasFocusing: timers.isFocusing)
+        case .extensionSwitch(let feature):
+            return .extensionSwitch(feature: feature, wasOn: preferences.isOn(feature))
         case .volume:
             return .volume(SystemVolume.volume)
         case .runShortcut:
@@ -144,8 +162,8 @@ final class ProfilesController: ObservableObject {
         }
     }
 
-    private func restore(_ kind: ProfileAction.Kind) {
-        guard let baseline = baselines.removeValue(forKey: kind) else { return }
+    private func restore(_ target: ProfileAction.Target) {
+        guard let baseline = baselines.removeValue(forKey: target) else { return }
         switch baseline {
         case .keepAwake(let wasActive, let plan):
             if wasActive, let plan {
@@ -159,6 +177,19 @@ final class ProfilesController: ObservableObject {
             } else {
                 _ = keyboardLight.setOn(false)
             }
+        case .fan(let mode):
+            switch mode {
+            case .automatic: fans.setAutomatic()
+            case .manual(let fraction): fans.setManual(fraction)
+            }
+        case .timer(let wasFocusing):
+            if wasFocusing {
+                if !timers.isFocusing { timers.startFocus(label: "") }
+            } else if timers.isFocusing {
+                timers.stopFocus()
+            }
+        case .extensionSwitch(let feature, let wasOn):
+            preferences.setOn(feature, wasOn)
         case .volume(let volume):
             if let volume { _ = SystemVolume.set(volume) }
         case .none:
@@ -188,6 +219,22 @@ final class ProfilesController: ObservableObject {
             case .on(let percent):
                 _ = keyboardLight.setLevel(Float(min(max(percent, 1), 100)) / 100)
             }
+        case .fan(let choice):
+            switch choice {
+            case .automatic:
+                fans.setAutomatic()
+            case .manual(let percent):
+                fans.setManual(Double(min(max(percent, 0), 100)) / 100)
+            }
+        case .timer(let choice):
+            switch choice {
+            case .startFocus:
+                if !timers.isFocusing { timers.startFocus(label: "") }
+            case .stopFocus:
+                if timers.isFocusing { timers.stopFocus() }
+            }
+        case .switchExtension(let feature, let isOn):
+            preferences.setOn(feature, isOn)
         case .volume(let percent):
             _ = SystemVolume.set(Float(min(max(percent, 0), 100)) / 100)
         case .runShortcut(let name):

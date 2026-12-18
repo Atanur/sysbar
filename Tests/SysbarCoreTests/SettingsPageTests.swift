@@ -54,10 +54,9 @@ import Testing
         #expect(Set(pages) == Set(expected))
     }
 
-    @Test func everyFeatureHasItsPageInTheExtensionsListOrItsOwnSidebarRow() {
+    @Test func everyFeatureHasItsPageInTheExtensionsList() {
         for feature in FeatureID.allCases where feature != .devices {
-            let page = feature.settingsPage
-            #expect(SettingsPage.features.contains(page) || SettingsPage.sidebar.contains(page))
+            #expect(SettingsPage.features.contains(feature.settingsPage))
         }
         #expect(SettingsPage.sidebar.contains(.profiles))
         #expect(!SettingsPage.features.contains(.profiles))
