@@ -3,6 +3,13 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.22.1 — 2026-12-19
+
+- **Profiles in the Command Bar.** Your profiles are listed first when you open it, the ones you choose most at the top. Choose one to turn it on by hand, even when its triggers do not hold. It stays on until the triggers pick a different profile, and choosing it again hands control back to them.
+- **Listening Ports shows where each one runs from.** Ports are grouped by folder like a tree, so `project/mobile` and `project/backend` sit side by side under `project`, and a folder's ports are listed under it. Each port is one line, without the leading colon.
+- **Shortcuts drawn as keys.** The hints at the bottom of the process and port lists show each shortcut as a key cap beside its label.
+- **Simpler ports.** Force Parent, Show Info and Copy Info are gone; Quit, Force Kill, Kill Parent and Name Port stay.
+
 ## 0.22.0 — 2026-12-19
 
 - **Color picker.** A new built-in extension. Pick any color on screen with the eyedropper from the Command Bar, a shortcut you record, or an optional menu bar button, and it is copied in the format you choose: HEX, RGB, HSL, OKLCH, Display P3, or a Swift or CSS snippet. Type or paste a color in the Command Bar (hex, rgb, hsl, oklch, display-p3 or a color name) to convert it. A short history keeps your colors across restarts, with favorites and named groups; click one to copy it again.
