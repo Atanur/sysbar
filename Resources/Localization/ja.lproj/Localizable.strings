@@ -1329,3 +1329,7 @@
 "Keep awake until %@" = "%@までスリープさせない";
 "Keep awake while %@ is open" = "%@が開いている間スリープさせない";
 "Let macOS control the fans" = "ファンの制御を macOS に任せる";
+
+"Display brightness" = "画面の明るさ";
+"Display brightness %@%%" = "画面の明るさ %@%%";
+"Set the built-in display to a brightness you choose" = "内蔵ディスプレイを好みの明るさにする";

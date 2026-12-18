@@ -1329,3 +1329,7 @@
 "Keep awake until %@" = "保持唤醒直到 %@";
 "Keep awake while %@ is open" = "在 %@ 打开期间保持唤醒";
 "Let macOS control the fans" = "由 macOS 控制风扇";
+
+"Display brightness" = "屏幕亮度";
+"Display brightness %@%%" = "屏幕亮度 %@%%";
+"Set the built-in display to a brightness you choose" = "将内置显示器设置为你选择的亮度";

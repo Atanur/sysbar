@@ -1329,3 +1329,7 @@
 "Keep awake until %@" = "%@ saatine kadar uyanık tut";
 "Keep awake while %@ is open" = "%@ açıkken uyanık tut";
 "Let macOS control the fans" = "Fanları macOS yönetsin";
+
+"Display brightness" = "Ekran parlaklığı";
+"Display brightness %@%%" = "Ekran parlaklığı %@%%";
+"Set the built-in display to a brightness you choose" = "Yerleşik ekranı seçtiğin parlaklığa ayarla";

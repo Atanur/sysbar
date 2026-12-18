@@ -209,18 +209,20 @@ public enum ProfileAction: Codable, Equatable, Sendable {
     /// can do, not their switches. Kept so profiles saved with it still load.
     case switchExtension(feature: FeatureID, isOn: Bool)
     case volume(percent: Int)
+    /// The built-in display's brightness.
+    case displayBrightness(percent: Int)
     case runShortcut(String)
 
     /// What an action controls, for the list and for the "+ Add action" menu.
     public enum Kind: String, CaseIterable, Sendable {
         case keepAwake, keepAwakeUntil, keepAwakeWhileApp, keepAwakeMovesMouse
-        case keyboardLight, keyboardLightMode, fan, timer, extensionSwitch, volume, runShortcut
+        case keyboardLight, keyboardLightMode, fan, timer, extensionSwitch, volume, displayBrightness, runShortcut
     }
 
     /// One setting an action controls. A profile keeps one action per target; extension switches
     /// are separate per extension, so a profile can turn several on or off.
     public enum Target: Hashable, Sendable {
-        case keepAwake, keepAwakeMouse, keyboardLight, keyboardLightMode, fan, timer, volume, runShortcut
+        case keepAwake, keepAwakeMouse, keyboardLight, keyboardLightMode, fan, timer, volume, displayBrightness, runShortcut
         case extensionSwitch(FeatureID)
     }
 
@@ -236,6 +238,7 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .timer: .timer
         case .switchExtension: .extensionSwitch
         case .volume: .volume
+        case .displayBrightness: .displayBrightness
         case .runShortcut: .runShortcut
         }
     }
@@ -250,6 +253,7 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .timer: .timer
         case .switchExtension(let feature, _): .extensionSwitch(feature)
         case .volume: .volume
+        case .displayBrightness: .displayBrightness
         case .runShortcut: .runShortcut
         }
     }
@@ -270,6 +274,7 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .timer(let timer): "timer.\(timer.rawValue)"
         case .switchExtension(let feature, let isOn): "extension.\(feature.rawValue).\(isOn)"
         case .volume: "volume"
+        case .displayBrightness: "display.brightness"
         case .runShortcut: "runShortcut"
         }
     }
@@ -287,6 +292,7 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         case .timer: .timer(.startFocus)
         case .extensionSwitch: .switchExtension(feature: .keyboardLight, isOn: true)
         case .volume: .volume(percent: 50)
+        case .displayBrightness: .displayBrightness(percent: 70)
         case .runShortcut: .runShortcut("")
         }
     }

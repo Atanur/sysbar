@@ -21,7 +21,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var profilesService = ProfilesService(
         preferences: preferences,
         providers: modules.compactMap(\.profileActionProvider)
-            + [SystemProfileProvider(), ExtensionSwitchProfileProvider(preferences: preferences)]
+            + [SystemProfileProvider(), DisplayProfileProvider(), ExtensionSwitchProfileProvider(preferences: preferences)]
     )
     private var profiles: ProfilesController { profilesService.controller }
     private var fans: FanController { fansModule.controller }

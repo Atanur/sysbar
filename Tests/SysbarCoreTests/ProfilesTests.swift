@@ -368,6 +368,16 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(try JSONDecoder().decode(ProfileAction.self, from: data) == .keyboardLightMode(.typingSpeed))
     }
 
+    @Test func displayBrightnessIsItsOwnSetting() throws {
+        var profile = Profile(name: "P", actions: [.volume(percent: 20), .displayBrightness(percent: 40)])
+        profile.setAction(.displayBrightness(percent: 80))
+        #expect(profile.actions == [.volume(percent: 20), .displayBrightness(percent: 80)])
+        #expect(ProfileAction.displayBrightness(percent: 1).target == .displayBrightness)
+        #expect(ProfileAction.displayBrightness(percent: 1).variant == ProfileAction.displayBrightness(percent: 99).variant)
+        let data = try JSONEncoder().encode(ProfileAction.displayBrightness(percent: 55))
+        #expect(try JSONDecoder().decode(ProfileAction.self, from: data) == .displayBrightness(percent: 55))
+    }
+
     @Test func extensionFeaturesAreSeparateActionTargets() {
         #expect(ProfileAction.fan(.automatic).kind == .fan)
         #expect(ProfileAction.timer(.startFocus).kind == .timer)

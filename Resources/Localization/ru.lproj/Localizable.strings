@@ -1329,3 +1329,7 @@
 "Keep awake until %@" = "Не засыпать до %@";
 "Keep awake while %@ is open" = "Не засыпать, пока открыто «%@»";
 "Let macOS control the fans" = "macOS управляет вентиляторами";
+
+"Display brightness" = "Яркость экрана";
+"Display brightness %@%%" = "Яркость экрана %@%%";
+"Set the built-in display to a brightness you choose" = "Установить яркость встроенного дисплея";

@@ -671,6 +671,23 @@ private struct ProfileActionRow: View {
             .pickerStyle(.menu)
             .fixedSize()
             .accessibilityLabel(L("Enabled"))
+        case .displayBrightness(let percent):
+            let choices: [Int] = {
+                let base = Array(stride(from: 10, through: 100, by: 10))
+                return base.contains(percent) ? base : (base + [percent]).sorted()
+            }()
+            Picker(L("Display brightness"), selection: Binding(
+                get: { percent },
+                set: { onChange(.displayBrightness(percent: $0)) }
+            )) {
+                ForEach(choices, id: \.self) { value in
+                    Text("\(value)%").tag(value)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .fixedSize()
+            .accessibilityLabel(L("Display brightness"))
         case .volume(let percent):
             let choices: [Int] = {
                 let base = Array(stride(from: 0, through: 100, by: 10))
@@ -891,6 +908,8 @@ enum ProfileText {
             return timerTitle(timer)
         case .switchExtension(let feature, let isOn):
             return L("Extension %@: %@", feature.title, isOn ? L("On") : L("Off"))
+        case .displayBrightness(let percent):
+            return L("Display brightness %@%%", "\(percent)")
         case .volume(let percent):
             return L("Volume %@%%", "\(percent)")
         case .runShortcut(let name):
@@ -922,6 +941,7 @@ enum ProfileText {
         case .timer: L("Timers")
         case .switchExtension(let feature, _): feature.title
         case .volume: L("Volume")
+        case .displayBrightness: L("Display brightness")
         case .runShortcut: L("Run a shortcut")
         }
     }

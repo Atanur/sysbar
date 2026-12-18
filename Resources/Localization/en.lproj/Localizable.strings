@@ -320,6 +320,8 @@
 "Dim while recording" = "Dim while recording";
 "Disk" = "Disk";
 "Display" = "Display";
+"Display brightness" = "Display brightness";
+"Display brightness %@%%" = "Display brightness %@%%";
 "Display with the active menu bar" = "Display with the active menu bar";
 "Displays" = "Displays";
 "Done" = "Done";
@@ -907,6 +909,7 @@
 "Sessions %@" = "Sessions %@";
 "Set Alias…" = "Set Alias…";
 "Set the Mac's output volume to a percentage" = "Set the Mac's output volume to a percentage";
+"Set the built-in display to a brightness you choose" = "Set the built-in display to a brightness you choose";
 "Set up Sysbar's helper?" = "Set up Sysbar's helper?";
 "Set up again" = "Set up again";
 "Set up; used by the fans and Keep awake" = "Set up; used by the fans and Keep awake";

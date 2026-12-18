@@ -1329,3 +1329,7 @@
 "Keep awake until %@" = "%@까지 깨어 있게 유지";
 "Keep awake while %@ is open" = "%@ 앱이 열려 있는 동안 깨어 있게 유지";
 "Let macOS control the fans" = "macOS가 팬을 제어";
+
+"Display brightness" = "화면 밝기";
+"Display brightness %@%%" = "화면 밝기 %@%%";
+"Set the built-in display to a brightness you choose" = "내장 디스플레이를 원하는 밝기로 설정";

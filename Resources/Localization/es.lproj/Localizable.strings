@@ -1329,3 +1329,7 @@
 "Keep awake until %@" = "Mantener activo hasta las %@";
 "Keep awake while %@ is open" = "Mantener activo mientras %@ esté abierta";
 "Let macOS control the fans" = "Que macOS controle los ventiladores";
+
+"Display brightness" = "Brillo de la pantalla";
+"Display brightness %@%%" = "Brillo de la pantalla %@%%";
+"Set the built-in display to a brightness you choose" = "Ajusta la pantalla integrada al brillo que elijas";
