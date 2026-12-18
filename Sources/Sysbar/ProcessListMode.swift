@@ -24,6 +24,8 @@ final class ProcessListMode: CommandMode {
         let cpu: Double
         let memory: UInt64
         let isSystem: Bool
+        /// Where a listening process runs from, with the home folder shown as `~`.
+        var directory: String?
     }
 
     enum Action: String {
@@ -124,7 +126,7 @@ final class ProcessListMode: CommandMode {
         let typed = filter.trimmingCharacters(in: .whitespaces)
         guard !typed.isEmpty else { return rows }
         return rows.filter {
-            CommandMatch.score(typed, title: $0.title, keywords: [$0.detail, $0.processName, $0.path, $0.parentName ?? ""]) != nil
+            CommandMatch.score(typed, title: $0.title, keywords: [$0.detail, $0.processName, $0.path, $0.parentName ?? "", $0.directory ?? ""]) != nil
         }
     }
 
@@ -595,7 +597,7 @@ final class ProcessListMode: CommandMode {
                 lsofDirectories: run("/usr/sbin/lsof", ["-nP", "-a", "-d", "cwd", "-Fpn", "-p", pids])
             )
             let home = NSHomeDirectory()
-            return listening.map { port in
+            let rows = listening.map { port in
                 let process = byPID[port.pid]
                 let processParent = process?.parentPID ?? 0
                 let parentPID = port.parentPID ?? (processParent > 0 ? processParent : nil)
@@ -604,16 +606,17 @@ final class ProcessListMode: CommandMode {
                 let title = label.map { "\($0) · :\(port.port)" } ?? ":\(port.port)"
                 return Row(
                     id: "\(port.pid):\(port.port)", pid: port.pid, title: title,
-                    detail: (["\(port.command) · \(port.pid)"]
-                        + (directories[port.pid].map { [ListeningPort.display(directory: $0, home: home)] } ?? [])
-                    ).joined(separator: " · "), path: process?.path ?? port.command,
+                    detail: "\(port.command) · \(port.pid)", path: process?.path ?? port.command,
                     appPath: process?.applicationPath,
                     parentPID: parentPID, parentName: parentName,
                     processName: port.command, port: port.port,
                     cpu: process?.cpu ?? 0, memory: process?.memory ?? 0,
-                    isSystem: ProcessPolicy.isSystemProcess(port.command)
+                    isSystem: ProcessPolicy.isSystemProcess(port.command),
+                    directory: directories[port.pid].map { ListeningPort.display(directory: $0, home: home) }
                 )
             }
+            let order = PortTree.order(directories: rows.map(\.directory), ports: rows.map { $0.port ?? 0 })
+            return order.map { rows[$0] }
         }
     }
 
@@ -743,8 +746,14 @@ private struct ProcessListView: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(spacing: 2) {
-                            ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                                line(row, selected: index == mode.selection).id(row.id)
+                            if mode.kind == .ports {
+                                ForEach(Array(PortTree.items(directories: rows.map(\.directory)).enumerated()), id: \.offset) { _, item in
+                                    treeLine(item, rows: rows)
+                                }
+                            } else {
+                                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                                    line(row, selected: index == mode.selection).id(row.id)
+                                }
                             }
                         }
                         .padding(.horizontal, 6)
@@ -755,6 +764,27 @@ private struct ProcessListView: View {
                     }
                 }
             }
+        }
+    }
+
+    private static let treeIndent: CGFloat = 16
+
+    @ViewBuilder
+    private func treeLine(_ item: PortTreeItem, rows: [ProcessListMode.Row]) -> some View {
+        let indent = CGFloat(item.depth) * Self.treeIndent
+        switch item.kind {
+        case .folder(let label):
+            HStack(spacing: 6) {
+                Image(systemName: "folder").font(.caption).foregroundStyle(.secondary)
+                Text(label).font(.caption.weight(.medium)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.head)
+                Spacer(minLength: 0)
+            }
+            .padding(.leading, 10 + indent)
+            .frame(height: 22)
+        case .port(let index):
+            line(rows[index], selected: index == mode.selection)
+                .padding(.leading, indent)
+                .id(rows[index].id)
         }
     }
 

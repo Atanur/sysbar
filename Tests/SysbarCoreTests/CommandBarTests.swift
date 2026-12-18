@@ -313,6 +313,52 @@ import Testing
         #expect(ListeningPort.display(directory: "/", home: "/Users/me") == "/")
     }
 
+    @Test func putsProjectsSideBySideUnderTheirSharedFolder() {
+        let directories: [String?] = ["~/p/mobile", "~/p/backend", "~/p/mobile", "~/other"]
+        let ports = [8081, 3000, 19000, 5000]
+        let order = PortTree.order(directories: directories, ports: ports)
+        #expect(order.map { ports[$0] } == [5000, 3000, 8081, 19000])
+        let sorted = order.map { directories[$0] }
+        #expect(PortTree.items(directories: sorted) == [
+            PortTreeItem(.folder("~"), depth: 0),
+            PortTreeItem(.folder("other"), depth: 1),
+            PortTreeItem(.port(0), depth: 2),
+            PortTreeItem(.folder("p"), depth: 1),
+            PortTreeItem(.folder("backend"), depth: 2),
+            PortTreeItem(.port(1), depth: 3),
+            PortTreeItem(.folder("mobile"), depth: 2),
+            PortTreeItem(.port(2), depth: 3),
+            PortTreeItem(.port(3), depth: 3),
+        ])
+    }
+
+    @Test func joinsFoldersThatLeadToOnlyOneFolder() {
+        #expect(PortTree.items(directories: ["~/Developer/crew/apps/voice"]) == [
+            PortTreeItem(.folder("~/Developer/crew/apps/voice"), depth: 0),
+            PortTreeItem(.port(0), depth: 1),
+        ])
+    }
+
+    @Test func listsAFoldersOwnPortsBeforeItsSubfolders() {
+        let items = PortTree.items(directories: ["~/p", "~/p/api"])
+        #expect(items == [
+            PortTreeItem(.folder("~/p"), depth: 0),
+            PortTreeItem(.port(0), depth: 1),
+            PortTreeItem(.folder("api"), depth: 1),
+            PortTreeItem(.port(1), depth: 2),
+        ])
+    }
+
+    @Test func keepsPortsWithoutAFolderAtTheTop() {
+        let items = PortTree.items(directories: [nil, "/", "/usr/local/x"])
+        #expect(items == [
+            PortTreeItem(.port(0), depth: 0),
+            PortTreeItem(.port(1), depth: 0),
+            PortTreeItem(.folder("/usr/local/x"), depth: 0),
+            PortTreeItem(.port(2), depth: 1),
+        ])
+    }
+
     @Test func sortsByCPUOrMemoryWithBothColumnsRead() {
         let processes = [
             RunningProcess(pid: 1, cpu: 1, memory: 500, name: "small"),
