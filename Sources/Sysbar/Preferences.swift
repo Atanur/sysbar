@@ -81,6 +81,7 @@ final class Preferences: ObservableObject {
         static let commandBarQuickLinks = "commandBarQuickLinks"
         static let commandBarSnippets = "commandBarSnippets"
         static let commandBarTranslateTarget = "commandBarTranslateTarget"
+        static let commandBarTranslateRecent = "commandBarTranslateRecent"
         static let commandBarFileSearch = "commandBarFileSearch"
         static let commandBarPinnedFolders = "commandBarPinnedFolders"
         static let commandBarNamedPorts = "commandBarNamedPorts"
@@ -413,6 +414,10 @@ final class Preferences: ObservableObject {
     /// The language Translate turns text into, a Google code such as "tr".
     @Published var commandBarTranslateTarget: String {
         didSet { defaults.set(commandBarTranslateTarget, forKey: Key.commandBarTranslateTarget) }
+    }
+    /// The two languages Translate used most recently and its last pair, for the Recent menus.
+    @Published var commandBarTranslateRecent: TranslateRecents {
+        didSet { defaults.set(try? JSONEncoder().encode(commandBarTranslateRecent), forKey: Key.commandBarTranslateRecent) }
     }
     /// How file and folder search narrows what Spotlight finds.
     @Published var commandBarFileSearch: CommandFileSearchSettings {
@@ -829,6 +834,8 @@ final class Preferences: ObservableObject {
         commandBarSnippets = defaults.data(forKey: Key.commandBarSnippets)
             .flatMap { try? JSONDecoder().decode([CommandSnippet].self, from: $0) } ?? []
         commandBarTranslateTarget = defaults.string(forKey: Key.commandBarTranslateTarget) ?? Self.defaultTranslateTarget
+        commandBarTranslateRecent = defaults.data(forKey: Key.commandBarTranslateRecent)
+            .flatMap { try? JSONDecoder().decode(TranslateRecents.self, from: $0) } ?? TranslateRecents()
         commandBarFileSearch = defaults.data(forKey: Key.commandBarFileSearch)
             .flatMap { try? JSONDecoder().decode(CommandFileSearchSettings.self, from: $0) } ?? .standard
         commandBarPinnedFolders = defaults.stringArray(forKey: Key.commandBarPinnedFolders) ?? []
@@ -1002,6 +1009,7 @@ final class Preferences: ObservableObject {
         commandBarQuickLinks = []
         commandBarSnippets = []
         commandBarTranslateTarget = Self.defaultTranslateTarget
+        commandBarTranslateRecent = TranslateRecents()
         commandBarFileSearch = .standard
         commandBarPinnedFolders = []
         commandBarNamedPorts = []

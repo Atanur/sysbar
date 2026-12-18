@@ -1488,3 +1488,4 @@
 "Waiting for %@ to exit…" = "Ожидание завершения %@…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Завершить · ⌘↩ Принудительно завершить · ⌘K Завершить все · ⌘R Перезапустить · ⌘C Скопировать путь · ⌘F Показать в Finder · ⌘S Сортировка";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ Завершить · ⌘↩ Принудительно завершить · ⌘P Завершить родителя · ⌥⌘P Принудительно завершить родителя · ⌘I Показать информацию · ⌘C Скопировать информацию · ⌘N Назвать порт";
+"Use last pair" = "Использовать последнюю пару";

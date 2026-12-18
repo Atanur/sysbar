@@ -8,18 +8,13 @@ import SysbarCore
 @MainActor
 final class TranslateMode: CommandMode {
     @Published var text: String { didSet { if text != oldValue { schedule() } } }
-    @Published var source = "auto" { didSet { if source != oldValue { schedule() } } }
-    @Published var target: String {
-        didSet {
-            guard target != oldValue else { return }
-            preferences.commandBarTranslateTarget = target
-            schedule()
-        }
-    }
+    @Published private(set) var source = "auto"
+    @Published private(set) var target: String
     @Published private(set) var result = ""
     @Published private(set) var detected: String?
     @Published private(set) var isWorking = false
     @Published private(set) var failure: String?
+    @Published private(set) var recents: TranslateRecents
 
     private let preferences: Preferences
     private var task: Task<Void, Never>?
@@ -29,7 +24,9 @@ final class TranslateMode: CommandMode {
     init(preferences: Preferences, text: String) {
         self.preferences = preferences
         self.text = text
-        target = preferences.commandBarTranslateTarget
+        let savedTarget = preferences.commandBarTranslateTarget
+        target = GoogleTranslate.languages.contains(savedTarget) ? savedTarget : Preferences.defaultTranslateTarget
+        recents = preferences.commandBarTranslateRecent
         super.init(title: L("Translate"), symbol: "character.bubble")
     }
 
@@ -42,7 +39,9 @@ final class TranslateMode: CommandMode {
         guard Self.isReturn(event) else { return false }
         let chord = Self.chord(event)
         if chord == .shift { return false }
-        guard !result.isEmpty else {
+        guard !result.isEmpty, failure == nil,
+              TranslateDirection.isRealTranslation(source: source, target: target, detected: detected)
+        else {
             NSSound.beep()
             return true
         }
@@ -57,15 +56,62 @@ final class TranslateMode: CommandMode {
         return true
     }
 
-    func swap() {
-        guard source != "auto" || detected != nil else { return }
-        let from = source == "auto" ? (detected ?? target) : source
-        source = target
-        target = from
-        if !result.isEmpty { text = result }
+    func selectSource(_ code: String) {
+        let choice = TranslateDirection.selectingSource(
+            code, source: source, target: target, detected: detected, recents: recents, preferred: Self.preferredCodes
+        )
+        apply(choice)
+        if code != "auto", choice.source == code || choice.target == code { rememberLanguage(code) }
     }
 
-    private func schedule() {
+    func selectTarget(_ code: String) {
+        let choice = TranslateDirection.selectingTarget(
+            code, source: source, target: target, detected: detected, recents: recents, preferred: Self.preferredCodes
+        )
+        apply(choice)
+        if code != "auto", choice.source == code || choice.target == code { rememberLanguage(code) }
+    }
+
+    func applyLastPair() {
+        guard let pair = recents.lastPair else { return }
+        apply(TranslateChoice(source: pair.source, target: pair.target))
+    }
+
+    func swap() {
+        let choice = TranslateDirection.swapped(
+            source: source, target: target, detected: detected, recents: recents, preferred: Self.preferredCodes
+        )
+        guard choice.swapsText else { return }
+        apply(choice)
+        remember(recents.recording(source: choice.source, target: choice.target))
+    }
+
+    private func apply(_ choice: TranslateChoice) {
+        guard choice.source != source || choice.target != target else { return }
+        let oldResult = result
+        if choice.source != source { detected = nil }
+        source = choice.source
+        if target != choice.target {
+            target = choice.target
+            preferences.commandBarTranslateTarget = target
+        }
+        result = ""
+        failure = nil
+        if choice.swapsText, !oldResult.isEmpty { text = oldResult }
+        schedule()
+    }
+
+    private func rememberLanguage(_ code: String) {
+        remember(recents.recording(language: code))
+    }
+
+    private func remember(_ updated: TranslateRecents) {
+        guard updated != recents else { return }
+        recents = updated
+        preferences.commandBarTranslateRecent = updated
+    }
+
+    private func schedule(attempted: Set<String> = []) {
         task?.cancel()
         let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !input.isEmpty else {
@@ -77,27 +123,58 @@ final class TranslateMode: CommandMode {
         }
         let from = source
         let to = target
+        // Never ask for a language into itself; selecting the same language swaps instead.
+        guard from == "auto" || from != to else {
+            result = ""
+            failure = nil
+            isWorking = false
+            return
+        }
         isWorking = true
         task = Task { [weak self] in
             try? await Task.sleep(for: Self.pause)
             guard !Task.isCancelled else { return }
             let outcome = await Self.translate(input, from: from, to: to)
             guard !Task.isCancelled, let self else { return }
-            self.isWorking = false
             switch outcome {
             case .success(let translation):
-                // Text already in the target language goes to the next language the user reads instead.
-                if from == "auto", let detected = translation.detected, detected == to,
-                   let other = Self.preferred(excluding: detected) {
+                // Text already in the target language turns to the other language instead of copying.
+                if from == "auto", let detected = translation.detected, detected == to {
                     self.detected = detected
-                    self.target = other
+                    if attempted.isEmpty, let other = TranslateDirection.autoFallback(
+                        detected: detected, target: to, recents: self.recents,
+                        preferred: Self.preferredCodes, excluding: attempted
+                    ), other != to, !attempted.contains(other) {
+                        self.target = other
+                        self.preferences.commandBarTranslateTarget = other
+                        self.result = ""
+                        self.failure = nil
+                        self.schedule(attempted: attempted.union([to]))
+                        return
+                    }
+                    // No other direction to try: never show, copy or type a same-language copy.
+                    self.result = ""
+                    self.failure = nil
+                    self.isWorking = false
+                    return
+                }
+                guard TranslateDirection.isRealTranslation(
+                    source: from, target: to, detected: translation.detected
+                ) else {
+                    self.result = ""
+                    self.failure = nil
+                    self.isWorking = false
                     return
                 }
                 self.result = translation.text
                 self.detected = translation.detected
                 self.failure = nil
+                self.isWorking = false
+                self.remember(self.recents.recording(source: from, target: to, detected: translation.detected))
             case .failure:
+                self.result = ""
                 self.failure = L("Could not reach Google Translate. Check the connection and try again.")
+                self.isWorking = false
             }
         }
     }
@@ -127,9 +204,14 @@ final class TranslateMode: CommandMode {
 
     override func makeView() -> AnyView { AnyView(TranslateModeView(mode: self)) }
 
+    /// The Mac's preferred languages as Google codes.
+    static var preferredCodes: [String] {
+        Locale.preferredLanguages.map(googleCode)
+    }
+
     /// The first of the Mac's preferred languages Google has, other than `code`; English when none is.
     static func preferred(excluding code: String) -> String? {
-        let codes = Locale.preferredLanguages.map(googleCode) + ["en"]
+        let codes = preferredCodes + ["en"]
         return codes.first { $0 != code && GoogleTranslate.languages.contains($0) }
     }
 
@@ -150,6 +232,7 @@ final class TranslateMode: CommandMode {
 private struct TranslateModeView: View {
     @ObservedObject var mode: TranslateMode
     @FocusState private var focused: Bool
+    @State private var hostWindow: NSWindow?
 
     /// Languages people pick most, first in the menus; the rest follow by name.
     private static let common = ["en", "tr", "de", "fr", "es", "it", "ru", "ar", "ja", "zh-CN"]
@@ -157,9 +240,12 @@ private struct TranslateModeView: View {
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 8) {
-                languageMenu(selection: $mode.source, offersDetect: true)
+                languageMenu(current: mode.source, offersDetect: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Button { mode.swap() } label: {
+                Button {
+                    mode.swap()
+                    focusField()
+                } label: {
                     Image(systemName: "arrow.left.arrow.right")
                         .font(.system(size: 12, weight: .semibold))
                         .frame(width: 30, height: 26)
@@ -167,8 +253,27 @@ private struct TranslateModeView: View {
                 }
                 .buttonStyle(.plain)
                 .help(L("Swap languages"))
-                languageMenu(selection: $mode.target, offersDetect: false)
+                languageMenu(current: mode.target, offersDetect: false)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                if let pair = mode.recents.lastPair {
+                    Button {
+                        mode.applyLastPair()
+                        focusField()
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "clock.arrow.circlepath")
+                            Text(pairLabel(pair)).lineLimit(1)
+                        }
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 8)
+                        .frame(height: 26)
+                        .background(Capsule().fill(Color.white.opacity(0.06)))
+                    }
+                    .buttonStyle(.plain)
+                    .help(L("Use last pair"))
+                    .accessibilityLabel(L("Use last pair"))
+                }
             }
             HStack(spacing: 10) {
                 pane {
@@ -215,11 +320,44 @@ private struct TranslateModeView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .onAppear { focused = true }
+        .background(WindowReader { hostWindow = $0 })
+        .onAppear { focusField() }
+        .onChange(of: hostWindow) { _, window in
+            if window != nil { focusField() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { note in
+            guard let window = note.object as? NSWindow, window === hostWindow else { return }
+            focusField()
+        }
     }
 
     private var resultText: String {
         mode.failure ?? (mode.result.isEmpty ? L("The translation shows here.") : mode.result)
+    }
+
+    /// The text box is focused a moment after it appears: a focus asked for in the same update is dropped,
+    /// and the non-activating panel may become key only after the first layout. Asking AppKit directly
+    /// as well makes sure the caret shows and typing or pasting works at once.
+    private func focusField() {
+        DispatchQueue.main.async {
+            focused = true
+            DispatchQueue.main.async {
+                guard let window = hostWindow, let editor = Self.editableTextView(in: window.contentView) else { return }
+                if window.firstResponder !== editor { window.makeFirstResponder(editor) }
+            }
+        }
+    }
+
+    private static func editableTextView(in view: NSView?) -> NSTextView? {
+        guard let view else { return nil }
+        if let editor = view as? NSTextView, editor.isEditable, editor.isSelectable,
+           !editor.isHiddenOrHasHiddenAncestor {
+            return editor
+        }
+        for subview in view.subviews {
+            if let found = editableTextView(in: subview) { return found }
+        }
+        return nil
     }
 
     /// A box for one side: its text, and a line of small things under it.
@@ -240,21 +378,33 @@ private struct TranslateModeView: View {
         .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Color.white.opacity(0.08)))
     }
 
-    private func languageMenu(selection: Binding<String>, offersDetect: Bool) -> some View {
+    private func languageMenu(current: String, offersDetect: Bool) -> some View {
         let rest = GoogleTranslate.languages.filter { !Self.common.contains($0) }
             .sorted { TranslateMode.name(of: $0).localizedStandardCompare(TranslateMode.name(of: $1)) == .orderedAscending }
         return Menu {
             if offersDetect {
-                Button(L("Detect language")) { selection.wrappedValue = "auto" }
+                Button(L("Detect language")) { pick("auto", isSource: true) }
                 Divider()
             }
-            ForEach(Self.common, id: \.self) { code in Button(TranslateMode.name(of: code)) { selection.wrappedValue = code } }
+            if !mode.recents.isEmpty {
+                Section(L("Recent")) {
+                    ForEach(mode.recents.languages, id: \.self) { code in
+                        Button(TranslateMode.name(of: code)) { pick(code, isSource: offersDetect) }
+                    }
+                }
+                Divider()
+            }
+            ForEach(Self.common, id: \.self) { code in
+                Button(TranslateMode.name(of: code)) { pick(code, isSource: offersDetect) }
+            }
             Divider()
-            ForEach(rest, id: \.self) { code in Button(TranslateMode.name(of: code)) { selection.wrappedValue = code } }
+            ForEach(rest, id: \.self) { code in
+                Button(TranslateMode.name(of: code)) { pick(code, isSource: offersDetect) }
+            }
         } label: {
             HStack(spacing: 6) {
-                if selection.wrappedValue == "auto" { Image(systemName: "sparkles").foregroundStyle(.secondary) }
-                Text(label(for: selection.wrappedValue)).font(.system(size: 13, weight: .medium))
+                if current == "auto" { Image(systemName: "sparkles").foregroundStyle(.secondary) }
+                Text(label(for: current)).font(.system(size: 13, weight: .medium))
                 Image(systemName: "chevron.down").font(.system(size: 9, weight: .semibold)).foregroundStyle(.secondary)
             }
             .padding(.horizontal, 10)
@@ -267,8 +417,49 @@ private struct TranslateModeView: View {
         .fixedSize()
     }
 
+    private func pick(_ code: String, isSource: Bool) {
+        if isSource {
+            mode.selectSource(code)
+        } else {
+            mode.selectTarget(code)
+        }
+        focusField()
+    }
+
+    private func pairLabel(_ pair: TranslatePair) -> String {
+        let from = pair.source == "auto" ? L("Detect language") : TranslateMode.name(of: pair.source)
+        return "\(from) → \(TranslateMode.name(of: pair.target))"
+    }
+
     private func label(for code: String) -> String {
         guard code == "auto" else { return TranslateMode.name(of: code) }
         return mode.detected.map { L("Detected: %@", TranslateMode.name(of: $0)) } ?? L("Detect language")
+    }
+}
+
+/// Reports the hosting window once SwiftUI puts the view in one, so it can be made key or focused.
+private struct WindowReader: NSViewRepresentable {
+    let onChange: (NSWindow?) -> Void
+
+    func makeNSView(context: Context) -> WindowReporterView {
+        let view = WindowReporterView()
+        view.onChange = onChange
+        return view
+    }
+
+    func updateNSView(_ nsView: WindowReporterView, context: Context) {
+        nsView.onChange = onChange
+    }
+}
+
+private final class WindowReporterView: NSView {
+    var onChange: ((NSWindow?) -> Void)?
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        let window = self.window
+        DispatchQueue.main.async { [weak self] in
+            self?.onChange?(window)
+        }
     }
 }

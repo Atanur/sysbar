@@ -1488,3 +1488,4 @@
 "Waiting for %@ to exit…" = "In attesa della chiusura di %@…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Chiudi · ⌘↩ Forza chiusura · ⌘K Chiudi tutti · ⌘R Riavvia · ⌘C Copia percorso · ⌘F Mostra nel Finder · ⌘S Ordina";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ Chiudi · ⌘↩ Forza chiusura · ⌘P Chiudi padre · ⌥⌘P Forza padre · ⌘I Mostra info · ⌘C Copia info · ⌘N Nome porta";
+"Use last pair" = "Usa l'ultima coppia";

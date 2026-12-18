@@ -1488,3 +1488,4 @@
 "Waiting for %@ to exit…" = "%@ sürecinin kapanması bekleniyor…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Kapat · ⌘↩ Zorla kapat · ⌘K Tümünü kapat · ⌘R Yeniden başlat · ⌘C Yolu kopyala · ⌘F Finder’da göster · ⌘S Sırala";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ Kapat · ⌘↩ Zorla kapat · ⌘P Üst süreci kapat · ⌥⌘P Üst süreci zorla kapat · ⌘I Bilgiyi göster · ⌘C Bilgiyi kopyala · ⌘N Bağlantı noktasını adlandır";
+"Use last pair" = "Son dil çiftini kullan";

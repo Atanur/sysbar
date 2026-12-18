@@ -1488,3 +1488,4 @@
 "Waiting for %@ to exit…" = "Wachten tot %@ stopt…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Stoppen · ⌘↩ Geforceerd stoppen · ⌘K Alles stoppen · ⌘R Herstarten · ⌘C Pad kopiëren · ⌘F Toon in Finder · ⌘S Sorteren";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ Stoppen · ⌘↩ Geforceerd stoppen · ⌘P Bovenliggend stoppen · ⌥⌘P Bovenliggend forceren · ⌘I Info tonen · ⌘C Info kopiëren · ⌘N Poort benoemen";
+"Use last pair" = "Laatste talenpaar gebruiken";

@@ -1488,3 +1488,4 @@
 "Waiting for %@ to exit…" = "%@ の終了を待っています…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ 終了 · ⌘↩ 強制終了 · ⌘K すべて終了 · ⌘R 再起動 · ⌘C パスをコピー · ⌘F Finder に表示 · ⌘S 並び替え";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ 終了 · ⌘↩ 強制終了 · ⌘P 親を終了 · ⌥⌘P 親を強制終了 · ⌘I 情報を表示 · ⌘C 情報をコピー · ⌘N ポートに名前を付ける";
+"Use last pair" = "前回の言語ペアを使う";

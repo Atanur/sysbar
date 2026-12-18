@@ -1488,3 +1488,4 @@
 "Waiting for %@ to exit…" = "في انتظار خروج %@…";
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘K إنهاء الكل · ⌘R إعادة تشغيل · ⌘C نسخ المسار · ⌘F إظهار في Finder · ⌘S ترتيب";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌥⌘P Force Parent · ⌘I Show Info · ⌘C Copy Info · ⌘N Name Port" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘P إنهاء العملية الأب · ⌥⌘P إنهاء الأب قسريًا · ⌘I عرض المعلومات · ⌘C نسخ المعلومات · ⌘N تسمية المنفذ";
+"Use last pair" = "استخدام آخر زوج";
