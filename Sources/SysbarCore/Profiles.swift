@@ -194,29 +194,40 @@ public enum ProfileTimer: String, Codable, CaseIterable, Sendable {
 
 public enum ProfileAction: Codable, Equatable, Sendable {
     case keepAwake(ProfileKeepAwake)
+    /// Keep awake until the next time the clock shows this minute of the day.
+    case keepAwakeUntil(minuteOfDay: Int)
+    /// Keep awake while this app is open.
+    case keepAwakeWhileApp(ProfileApp)
+    /// Whether keep awake moves the mouse while the Mac is left alone.
+    case keepAwakeMovesMouse(Bool)
     case keyboardLight(ProfileKeyboardLight)
     case fan(ProfileFan)
     case timer(ProfileTimer)
-    /// Turns one of Sysbar's extensions on or off, by its setting in Extensions.
+    /// Turns one of Sysbar's extensions on or off. No longer offered: profiles use what extensions
+    /// can do, not their switches. Kept so profiles saved with it still load.
     case switchExtension(feature: FeatureID, isOn: Bool)
     case volume(percent: Int)
     case runShortcut(String)
 
     /// What an action controls, for the list and for the "+ Add action" menu.
     public enum Kind: String, CaseIterable, Sendable {
-        case keepAwake, keyboardLight, fan, timer, extensionSwitch, volume, runShortcut
+        case keepAwake, keepAwakeUntil, keepAwakeWhileApp, keepAwakeMovesMouse
+        case keyboardLight, fan, timer, extensionSwitch, volume, runShortcut
     }
 
     /// One setting an action controls. A profile keeps one action per target; extension switches
     /// are separate per extension, so a profile can turn several on or off.
     public enum Target: Hashable, Sendable {
-        case keepAwake, keyboardLight, fan, timer, volume, runShortcut
+        case keepAwake, keepAwakeMouse, keyboardLight, fan, timer, volume, runShortcut
         case extensionSwitch(FeatureID)
     }
 
     public var kind: Kind {
         switch self {
         case .keepAwake: .keepAwake
+        case .keepAwakeUntil: .keepAwakeUntil
+        case .keepAwakeWhileApp: .keepAwakeWhileApp
+        case .keepAwakeMovesMouse: .keepAwakeMovesMouse
         case .keyboardLight: .keyboardLight
         case .fan: .fan
         case .timer: .timer
@@ -228,7 +239,8 @@ public enum ProfileAction: Codable, Equatable, Sendable {
 
     public var target: Target {
         switch self {
-        case .keepAwake: .keepAwake
+        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp: .keepAwake
+        case .keepAwakeMovesMouse: .keepAwakeMouse
         case .keyboardLight: .keyboardLight
         case .fan: .fan
         case .timer: .timer
@@ -238,10 +250,32 @@ public enum ProfileAction: Codable, Equatable, Sendable {
         }
     }
 
+    /// Which way of using a setting this action is, ignoring its number or app: the picker marks a
+    /// way as added only when the profile uses that way, and choosing another way replaces it.
+    public var variant: String {
+        switch self {
+        case .keepAwake(let choice): "keepAwake.\(choice.rawValue)"
+        case .keepAwakeUntil: "keepAwake.until"
+        case .keepAwakeWhileApp: "keepAwake.app"
+        case .keepAwakeMovesMouse(let isOn): "keepAwake.mouse.\(isOn)"
+        case .keyboardLight(.off): "keyboardLight.off"
+        case .keyboardLight(.on): "keyboardLight.on"
+        case .fan(.automatic): "fan.automatic"
+        case .fan(.manual): "fan.manual"
+        case .timer(let timer): "timer.\(timer.rawValue)"
+        case .switchExtension(let feature, let isOn): "extension.\(feature.rawValue).\(isOn)"
+        case .volume: "volume"
+        case .runShortcut: "runShortcut"
+        }
+    }
+
     /// A new action of `kind`, with a sensible starting value.
     public static func defaultValue(for kind: Kind) -> ProfileAction {
         switch kind {
         case .keepAwake: .keepAwake(.untilTurnedOff)
+        case .keepAwakeUntil: .keepAwakeUntil(minuteOfDay: 22 * 60)
+        case .keepAwakeWhileApp: .keepAwakeWhileApp(ProfileApp(bundleID: "", name: ""))
+        case .keepAwakeMovesMouse: .keepAwakeMovesMouse(true)
         case .keyboardLight: .keyboardLight(.on(percent: 50))
         case .fan: .fan(.automatic)
         case .timer: .timer(.startFocus)

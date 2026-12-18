@@ -1317,14 +1317,15 @@
 "Adds this action to the profile" = "将此操作添加到描述文件";
 "Advanced" = "高级";
 "Already in this profile" = "已在此描述文件中";
-"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "保持 Mac 唤醒（直到关闭、接通电源时、1 或 4 小时），或关闭保持唤醒";
 "No action matches “%@”" = "没有与“%@”匹配的操作";
 "On this Mac" = "在此 Mac 上";
 "Opens the list of actions" = "打开操作列表";
 "Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "描述文件开启时运行“快捷指令”应用中的快捷指令（不会撤销）";
 "Search actions" = "搜索操作";
 "Set the Mac's output volume to a percentage" = "将 Mac 的输出音量设置为百分比";
-"Set the fans to automatic or a speed you choose" = "将风扇设置为自动或你选择的速度";
-"Start a Focus round or stop the one running" = "开始专注时段或停止正在进行的时段";
-"Turn the keyboard light on at a level, or off" = "以指定亮度打开键盘灯或关闭键盘灯";
-"Turn this extension on or off" = "打开或关闭此扩展";
+
+"At a brightness you choose" = "以你选择的亮度";
+"At a speed you choose" = "以你选择的速度";
+"Keep awake until %@" = "保持唤醒直到 %@";
+"Keep awake while %@ is open" = "在 %@ 打开期间保持唤醒";
+"Let macOS control the fans" = "由 macOS 控制风扇";

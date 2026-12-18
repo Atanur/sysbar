@@ -69,11 +69,16 @@ extension TimersModule: ProfileActionProvider {
     var profileActionProvider: ProfileActionProvider? { self }
 
     var profileActionOptions: [ProfileActionOption] {
-        [ProfileActionOption(
-            id: "timer", action: .timer(.startFocus), title: L("Timers"),
-            subtitle: L("Start a Focus round or stop the one running"),
-            symbol: "timer", group: .mac, order: 3
-        )]
+        [
+            ProfileActionOption(
+                id: "timer.startFocus", action: .timer(.startFocus), title: L("Start Focus"),
+                subtitle: "", symbol: "brain.head.profile", group: .timers, order: 0
+            ),
+            ProfileActionOption(
+                id: "timer.stopFocus", action: .timer(.stopFocus), title: L("Stop Focus"),
+                subtitle: "", symbol: "stop.circle", group: .timers, order: 1
+            ),
+        ]
     }
 
     func handles(_ action: ProfileAction) -> Bool {

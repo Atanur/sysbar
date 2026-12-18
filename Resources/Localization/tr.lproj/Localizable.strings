@@ -1317,14 +1317,15 @@
 "Adds this action to the profile" = "Bu eylemi profile ekler";
 "Advanced" = "Gelişmiş";
 "Already in this profile" = "Bu profilde zaten var";
-"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Mac'i uyanık tut (kapatılana kadar, şarjdayken, 1 veya 4 saat) ya da uyanık tutmayı kapat";
 "No action matches “%@”" = "“%@” ile eşleşen eylem yok";
 "On this Mac" = "Bu Mac'te";
 "Opens the list of actions" = "Eylem listesini açar";
 "Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Profil açıldığında Kestirmeler'den bir kısayol çalıştır (geri alınmaz)";
 "Search actions" = "Eylem ara";
 "Set the Mac's output volume to a percentage" = "Mac'in çıkış sesini bir yüzdeye ayarla";
-"Set the fans to automatic or a speed you choose" = "Fanları otomatiğe veya seçtiğiniz bir hıza ayarla";
-"Start a Focus round or stop the one running" = "Bir Odak turu başlat ya da sürmekte olanı durdur";
-"Turn the keyboard light on at a level, or off" = "Klavye ışığını bir parlaklıkta aç ya da kapat";
-"Turn this extension on or off" = "Bu uzantıyı aç veya kapat";
+
+"At a brightness you choose" = "İstediğin parlaklıkta";
+"At a speed you choose" = "İstediğin hızda";
+"Keep awake until %@" = "%@ saatine kadar uyanık tut";
+"Keep awake while %@ is open" = "%@ açıkken uyanık tut";
+"Let macOS control the fans" = "Fanları macOS yönetsin";

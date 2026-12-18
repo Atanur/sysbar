@@ -145,6 +145,8 @@
 "Arranges the front window" = "Arranges the front window";
 "Ask when you come back" = "Ask when you come back";
 "At %@ or less" = "At %@ or less";
+"At a brightness you choose" = "At a brightness you choose";
+"At a speed you choose" = "At a speed you choose";
 "At least one column must stay visible." = "At least one column must stay visible.";
 "At least one readout must stay selected. Drag a row to change the order." = "At least one readout must stay selected. Drag a row to change the order.";
 "At the top of the screen, Sysbar is a small capsule in the middle of the menu bar that opens when the pointer rests on it. Sysbar then leaves the menu bar." = "At the top of the screen, Sysbar is a small capsule in the middle of the menu bar that opens when the pointer rests on it. Sysbar then leaves the menu bar.";
@@ -487,7 +489,9 @@
 "Keep awake is off" = "Keep awake is off";
 "Keep awake off" = "Keep awake off";
 "Keep awake until" = "Keep awake until";
+"Keep awake until %@" = "Keep awake until %@";
 "Keep awake until turned off" = "Keep awake until turned off";
+"Keep awake while %@ is open" = "Keep awake while %@ is open";
 "Keep awake while plugged in" = "Keep awake while plugged in";
 "Keep awake while this app is open" = "Keep awake while this app is open";
 "Keep awake with the lid closed" = "Keep awake with the lid closed";
@@ -496,7 +500,6 @@
 "Keep monitoring after closing" = "Keep monitoring after closing";
 "Keep recording" = "Keep recording";
 "Keep repeated copies" = "Keep repeated copies";
-"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off";
 "Keep the Mac awake while a timer runs" = "Keep the Mac awake while a timer runs";
 "Keep the audio" = "Keep the audio";
 "Keeping the Mac awake needs a signed copy of Sysbar." = "Keeping the Mac awake needs a signed copy of Sysbar.";
@@ -533,6 +536,7 @@
 "Left Half" = "Left Half";
 "Left of the notch" = "Left of the notch";
 "Left, right, top and bottom" = "Left, right, top and bottom";
+"Let macOS control the fans" = "Let macOS control the fans";
 "Lid closed, Mac awake" = "Lid closed, Mac awake";
 "Lid open, Mac may sleep" = "Lid open, Mac may sleep";
 "Limits" = "Limits";
@@ -903,7 +907,6 @@
 "Sessions %@" = "Sessions %@";
 "Set Alias…" = "Set Alias…";
 "Set the Mac's output volume to a percentage" = "Set the Mac's output volume to a percentage";
-"Set the fans to automatic or a speed you choose" = "Set the fans to automatic or a speed you choose";
 "Set up Sysbar's helper?" = "Set up Sysbar's helper?";
 "Set up again" = "Set up again";
 "Set up; used by the fans and Keep awake" = "Set up; used by the fans and Keep awake";
@@ -968,7 +971,6 @@
 "Start Fresh" = "Start Fresh";
 "Start Sysbar with your Mac" = "Start Sysbar with your Mac";
 "Start a %@ countdown" = "Start a %@ countdown";
-"Start a Focus round or stop the one running" = "Start a Focus round or stop the one running";
 "Start break" = "Start break";
 "Start dictating" = "Start dictating";
 "Start focus" = "Start focus";
@@ -1140,8 +1142,6 @@
 "Turn on %@?" = "Turn on %@?";
 "Turn on a Focus during focus rounds" = "Turn on a Focus during focus rounds";
 "Turn on the Command Bar" = "Turn on the Command Bar";
-"Turn the keyboard light on at a level, or off" = "Turn the keyboard light on at a level, or off";
-"Turn this extension on or off" = "Turn this extension on or off";
 "Turned off: the app was closed." = "Turned off: the app was closed.";
 "Turned off: the battery was low." = "Turned off: the battery was low.";
 "Turned off: the charger was unplugged." = "Turned off: the charger was unplugged.";

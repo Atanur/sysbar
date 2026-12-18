@@ -41,11 +41,19 @@ extension FansModule: ProfileActionProvider {
     var profileActionProvider: ProfileActionProvider? { self }
 
     var profileActionOptions: [ProfileActionOption] {
-        [ProfileActionOption(
-            id: "fan", action: .fan(.automatic), title: L("Fans"),
-            subtitle: L("Set the fans to automatic or a speed you choose"),
-            symbol: "fan", group: .mac, order: 2, isAvailable: FanController.macHasFans
-        )]
+        let here = FanController.macHasFans
+        return [
+            ProfileActionOption(
+                id: "fan.automatic", action: .fan(.automatic), title: L("Automatic"),
+                subtitle: L("Let macOS control the fans"), symbol: "fan", group: .fans,
+                order: 0, isAvailable: here
+            ),
+            ProfileActionOption(
+                id: "fan.manual", action: .fan(.manual(percent: 60)), title: L("Manual"),
+                subtitle: L("At a speed you choose"), symbol: "fan.fill", group: .fans,
+                order: 1, isAvailable: here
+            ),
+        ]
     }
 
     func handles(_ action: ProfileAction) -> Bool {

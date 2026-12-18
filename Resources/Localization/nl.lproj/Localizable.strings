@@ -1317,14 +1317,15 @@
 "Adds this action to the profile" = "Voegt deze actie toe aan het profiel";
 "Advanced" = "Geavanceerd";
 "Already in this profile" = "Al in dit profiel";
-"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "De Mac wakker houden (tot uitzetten, op oplader, gedurende 1 of 4 uur) of Wakker houden uitzetten";
 "No action matches “%@”" = "Geen actie komt overeen met ‘%@’";
 "On this Mac" = "Op deze Mac";
 "Opens the list of actions" = "Opent de lijst met acties";
 "Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Voert een opdracht uit de app Opdrachten uit wanneer het profiel aangaat (niet teruggedraaid)";
 "Search actions" = "Acties zoeken";
 "Set the Mac's output volume to a percentage" = "Stelt het uitgangsvolume van de Mac in op een percentage";
-"Set the fans to automatic or a speed you choose" = "Zet de ventilatoren op automatisch of een gekozen snelheid";
-"Start a Focus round or stop the one running" = "Start een Focus-sessie of stopt de lopende";
-"Turn the keyboard light on at a level, or off" = "Zet de toetsenbordverlichting aan op een niveau of uit";
-"Turn this extension on or off" = "Zet deze extensie aan of uit";
+
+"At a brightness you choose" = "Op een helderheid naar keuze";
+"At a speed you choose" = "Op een snelheid naar keuze";
+"Keep awake until %@" = "Wakker houden tot %@";
+"Keep awake while %@ is open" = "Wakker houden zolang %@ open is";
+"Let macOS control the fans" = "macOS de ventilatoren laten regelen";

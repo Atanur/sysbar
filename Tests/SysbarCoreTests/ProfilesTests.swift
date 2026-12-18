@@ -327,6 +327,37 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         ])
     }
 
+    @Test func keepAwakeWaysShareOneTargetAndReplaceEachOther() {
+        let app = ProfileApp(bundleID: "com.example.App", name: "Example")
+        var profile = Profile(name: "P", actions: [.keepAwake(.oneHour)])
+        profile.setAction(.keepAwakeUntil(minuteOfDay: 23 * 60))
+        #expect(profile.actions == [.keepAwakeUntil(minuteOfDay: 23 * 60)])
+        profile.setAction(.keepAwakeWhileApp(app))
+        #expect(profile.actions == [.keepAwakeWhileApp(app)])
+        // Moving the mouse is its own setting, so it sits beside the way of keeping awake.
+        profile.setAction(.keepAwakeMovesMouse(true))
+        #expect(profile.actions == [.keepAwakeWhileApp(app), .keepAwakeMovesMouse(true)])
+        #expect(ProfileAction.keepAwakeMovesMouse(true).target == .keepAwakeMouse)
+    }
+
+    @Test func variantsIgnoreNumbersAndApps() {
+        #expect(ProfileAction.keyboardLight(.on(percent: 20)).variant == ProfileAction.keyboardLight(.on(percent: 90)).variant)
+        #expect(ProfileAction.keyboardLight(.on(percent: 20)).variant != ProfileAction.keyboardLight(.off).variant)
+        #expect(ProfileAction.fan(.manual(percent: 30)).variant == ProfileAction.fan(.manual(percent: 80)).variant)
+        #expect(ProfileAction.keepAwake(.oneHour).variant != ProfileAction.keepAwake(.fourHours).variant)
+        #expect(ProfileAction.keepAwakeUntil(minuteOfDay: 60).variant == ProfileAction.keepAwakeUntil(minuteOfDay: 90).variant)
+    }
+
+    @Test func newKeepAwakeActionsRoundTripThroughJSON() throws {
+        let actions: [ProfileAction] = [
+            .keepAwakeUntil(minuteOfDay: 1320),
+            .keepAwakeWhileApp(ProfileApp(bundleID: "com.example.App", name: "Example")),
+            .keepAwakeMovesMouse(false),
+        ]
+        let data = try JSONEncoder().encode(actions)
+        #expect(try JSONDecoder().decode([ProfileAction].self, from: data) == actions)
+    }
+
     @Test func extensionFeaturesAreSeparateActionTargets() {
         #expect(ProfileAction.fan(.automatic).kind == .fan)
         #expect(ProfileAction.timer(.startFocus).kind == .timer)

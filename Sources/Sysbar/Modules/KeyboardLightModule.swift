@@ -112,11 +112,18 @@ extension KeyboardLightModule: ProfileActionProvider {
     var profileActionProvider: ProfileActionProvider? { self }
 
     var profileActionOptions: [ProfileActionOption] {
-        [ProfileActionOption(
-            id: "keyboardLight", action: .keyboardLight(.on(percent: 50)), title: L("Keyboard light"),
-            subtitle: L("Turn the keyboard light on at a level, or off"),
-            symbol: "light.max", group: .mac, order: 1, isAvailable: KeyboardLightController.isAvailableHere
-        )]
+        let here = KeyboardLightController.isAvailableHere
+        return [
+            ProfileActionOption(
+                id: "keyboardLight.on", action: .keyboardLight(.on(percent: 50)), title: L("On"),
+                subtitle: L("At a brightness you choose"), symbol: "light.max", group: .keyboardLight,
+                order: 0, isAvailable: here
+            ),
+            ProfileActionOption(
+                id: "keyboardLight.off", action: .keyboardLight(.off), title: L("Off"),
+                subtitle: "", symbol: "light.min", group: .keyboardLight, order: 1, isAvailable: here
+            ),
+        ]
     }
 
     func handles(_ action: ProfileAction) -> Bool {

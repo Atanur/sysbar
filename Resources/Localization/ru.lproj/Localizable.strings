@@ -1317,14 +1317,15 @@
 "Adds this action to the profile" = "Добавляет это действие в профиль";
 "Advanced" = "Дополнительно";
 "Already in this profile" = "Уже есть в этом профиле";
-"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Не давать Mac засыпать (до выключения, от сети, на 1 или 4 часа) или выключить это";
 "No action matches “%@”" = "Нет действий по запросу «%@»";
 "On this Mac" = "На этом Mac";
 "Opens the list of actions" = "Открывает список действий";
 "Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Запускает быструю команду из приложения «Быстрые команды» при включении профиля (не отменяется)";
 "Search actions" = "Поиск действий";
 "Set the Mac's output volume to a percentage" = "Задаёт громкость вывода Mac в процентах";
-"Set the fans to automatic or a speed you choose" = "Устанавливает вентиляторы на автоматический режим или выбранную скорость";
-"Start a Focus round or stop the one running" = "Запускает сеанс «Фокусировки» или останавливает текущий";
-"Turn the keyboard light on at a level, or off" = "Включает подсветку клавиатуры на заданном уровне или выключает";
-"Turn this extension on or off" = "Включает или выключает это расширение";
+
+"At a brightness you choose" = "С выбранной яркостью";
+"At a speed you choose" = "С выбранной скоростью";
+"Keep awake until %@" = "Не засыпать до %@";
+"Keep awake while %@ is open" = "Не засыпать, пока открыто «%@»";
+"Let macOS control the fans" = "macOS управляет вентиляторами";

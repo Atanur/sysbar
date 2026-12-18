@@ -1317,14 +1317,15 @@
 "Adds this action to the profile" = "이 동작을 프로필에 추가합니다";
 "Advanced" = "고급";
 "Already in this profile" = "이미 이 프로필에 있음";
-"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Mac을 깨어 있게 유지(끌 때까지, 충전 중, 1시간 또는 4시간)하거나 해제합니다";
 "No action matches “%@”" = "“%@”와 일치하는 동작이 없습니다";
 "On this Mac" = "이 Mac에서";
 "Opens the list of actions" = "동작 목록을 엽니다";
 "Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "프로필이 켜질 때 단축어 앱의 단축어를 실행합니다(되돌려지지 않음)";
 "Search actions" = "동작 검색";
 "Set the Mac's output volume to a percentage" = "Mac의 출력 음량을 백분율로 설정합니다";
-"Set the fans to automatic or a speed you choose" = "팬을 자동 또는 선택한 속도로 설정합니다";
-"Start a Focus round or stop the one running" = "집중 세션을 시작하거나 실행 중인 세션을 중지합니다";
-"Turn the keyboard light on at a level, or off" = "키보드 조명을 지정한 밝기로 켜거나 끕니다";
-"Turn this extension on or off" = "이 확장 프로그램을 켜거나 끕니다";
+
+"At a brightness you choose" = "원하는 밝기로";
+"At a speed you choose" = "원하는 속도로";
+"Keep awake until %@" = "%@까지 깨어 있게 유지";
+"Keep awake while %@ is open" = "%@ 앱이 열려 있는 동안 깨어 있게 유지";
+"Let macOS control the fans" = "macOS가 팬을 제어";

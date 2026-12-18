@@ -22,14 +22,18 @@ struct ProfileActionOption: Identifiable, Equatable {
 
 /// How the Add action picker groups what it offers.
 enum ProfileActionGroup: String, CaseIterable, Identifiable {
-    case mac, extensions, advanced
+    case keepAwake, keyboardLight, fans, timers, mac, advanced
 
     var id: String { rawValue }
 
+    /// Each extension's own group carries its name, so its variants read as what that extension can do.
     var title: String {
         switch self {
+        case .keepAwake: L("Keep awake")
+        case .keyboardLight: L("Keyboard light")
+        case .fans: L("Fans")
+        case .timers: L("Timers")
         case .mac: L("On this Mac")
-        case .extensions: L("Extensions")
         case .advanced: L("Advanced")
         }
     }
@@ -70,7 +74,7 @@ final class SystemProfileProvider: ProfileActionProvider {
             ProfileActionOption(
                 id: "volume", action: .volume(percent: 50), title: L("Volume"),
                 subtitle: L("Set the Mac's output volume to a percentage"),
-                symbol: "speaker.wave.2", group: .mac, order: 4
+                symbol: "speaker.wave.2", group: .mac
             ),
             ProfileActionOption(
                 id: "runShortcut", action: .runShortcut(""), title: L("Run a shortcut"),
@@ -133,7 +137,7 @@ final class SystemProfileProvider: ProfileActionProvider {
     }
 }
 
-/// Turns any of Sysbar's extensions on or off through its switch, as the Extensions page does.
+/// Applies and undoes extension switches that profiles saved earlier still hold; it offers none.
 @MainActor
 final class ExtensionSwitchProfileProvider: ProfileActionProvider {
     private let preferences: Preferences
@@ -142,21 +146,9 @@ final class ExtensionSwitchProfileProvider: ProfileActionProvider {
         self.preferences = preferences
     }
 
-    var profileActionOptions: [ProfileActionOption] {
-        FeatureID.allCases
-            .filter { $0 != .devices }
-            .sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
-            .map { feature in
-                ProfileActionOption(
-                    id: "extension:\(feature.rawValue)",
-                    action: .switchExtension(feature: feature, isOn: true),
-                    title: feature.title,
-                    subtitle: L("Turn this extension on or off"),
-                    symbol: feature.symbol,
-                    group: .extensions
-                )
-            }
-    }
+    /// Nothing is offered: profiles use what an extension can do, not its on/off switch. Only
+    /// profiles saved with a switch before still apply and undo it.
+    var profileActionOptions: [ProfileActionOption] { [] }
 
     func handles(_ action: ProfileAction) -> Bool {
         if case .switchExtension = action { return true }

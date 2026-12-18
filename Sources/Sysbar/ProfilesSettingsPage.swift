@@ -457,19 +457,7 @@ private struct ProfileTriggerRow: View {
     }
 
     private func chooseApp() {
-        let panel = NSOpenPanel()
-        panel.canChooseDirectories = false
-        panel.canChooseFiles = true
-        panel.allowedContentTypes = [.applicationBundle]
-        panel.allowsMultipleSelection = false
-        panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.message = L("Choose an app")
-        panel.prompt = L("Choose")
-        guard panel.runModal() == .OK, let url = panel.url else { return }
-        let name = FileManager.default.displayName(atPath: url.path)
-            .replacingOccurrences(of: ".app", with: "")
-        let bundleID = Bundle(url: url)?.bundleIdentifier ?? ""
-        onChange(.appOpen(ProfileApp(bundleID: bundleID, name: name)))
+        if let app = ProfileAppChooser.choose() { onChange(.appOpen(app)) }
     }
 
     private func scheduleRow(_ schedule: ProfileSchedule) -> some View {
@@ -530,19 +518,40 @@ private struct ProfileTriggerRow: View {
     }
 
     private func timeBinding(_ minute: Int, set: @escaping (Int) -> Void) -> Binding<Date> {
-        let calendar = Calendar.current
-        return Binding(
-            get: {
-                calendar.date(from: DateComponents(
-                    year: 2001, month: 1, day: 1, hour: minute / 60, minute: minute % 60
-                )) ?? Date()
-            },
-            set: { date in
-                let parts = calendar.dateComponents([.hour, .minute], from: date)
-                set((parts.hour ?? 0) * 60 + (parts.minute ?? 0))
-            }
-        )
+        profileTimeBinding(minute, set: set)
     }
+}
+
+/// Lets the user pick an app to watch, for triggers and for keep awake's "while an app is open".
+@MainActor
+enum ProfileAppChooser {
+    static func choose() -> ProfileApp? {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = false
+        panel.canChooseFiles = true
+        panel.allowedContentTypes = [.applicationBundle]
+        panel.allowsMultipleSelection = false
+        panel.directoryURL = URL(fileURLWithPath: "/Applications")
+        panel.message = L("Choose an app")
+        panel.prompt = L("Choose")
+        guard panel.runModal() == .OK, let url = panel.url else { return nil }
+        let name = FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
+        return ProfileApp(bundleID: Bundle(url: url)?.bundleIdentifier ?? "", name: name)
+    }
+}
+
+/// A time of day, as minutes after midnight, for a `DatePicker` showing hours and minutes.
+func profileTimeBinding(_ minute: Int, set: @escaping (Int) -> Void) -> Binding<Date> {
+    let calendar = Calendar.current
+    return Binding(
+        get: {
+            calendar.date(from: DateComponents(year: 2001, month: 1, day: 1, hour: minute / 60, minute: minute % 60)) ?? Date()
+        },
+        set: { date in
+            let parts = calendar.dateComponents([.hour, .minute], from: date)
+            set((parts.hour ?? 0) * 60 + (parts.minute ?? 0))
+        }
+    )
 }
 
 /// One action in the editor: what it controls and its setting, with a remove button.
@@ -552,7 +561,7 @@ private struct ProfileActionRow: View {
     let onRemove: () -> Void
 
     var body: some View {
-        SettingsRow(title: ProfileText.actionTitle(action)) {
+        SettingsRow(title: ProfileText.rowTitle(action)) {
             HStack(spacing: 8) {
                 controls
                 Button(action: onRemove) {
@@ -569,14 +578,26 @@ private struct ProfileActionRow: View {
     @ViewBuilder
     private var controls: some View {
         switch action {
-        case .keepAwake(let choice):
-            Picker(L("Keep awake"), selection: Binding(
-                get: { choice },
-                set: { onChange(.keepAwake($0)) }
+        case .keepAwake:
+            // Each way of keeping awake is its own action; the title says which, nothing to set.
+            EmptyView()
+        case .keepAwakeUntil(let minute):
+            DatePicker(L("Until a time…"), selection: profileTimeBinding(minute) { onChange(.keepAwakeUntil(minuteOfDay: $0)) },
+                       displayedComponents: .hourAndMinute)
+                .labelsHidden()
+                .accessibilityLabel(L("Until a time…"))
+        case .keepAwakeWhileApp(let app):
+            Button(app.name.isEmpty ? L("Choose an app") : app.name) {
+                if let chosen = ProfileAppChooser.choose() { onChange(.keepAwakeWhileApp(chosen)) }
+            }
+            .accessibilityLabel(L("While an app is open"))
+        case .keepAwakeMovesMouse(let isOn):
+            Picker(L("Move the mouse when idle"), selection: Binding(
+                get: { isOn },
+                set: { onChange(.keepAwakeMovesMouse($0)) }
             )) {
-                ForEach(ProfileKeepAwake.allCases, id: \.self) { value in
-                    Text(ProfileText.keepAwakeTitle(value)).tag(value)
-                }
+                Text(L("On")).tag(true)
+                Text(L("Off")).tag(false)
             }
             .labelsHidden()
             .pickerStyle(.menu)
@@ -724,6 +745,7 @@ private struct ProfileActionPicker: View {
         guard !query.isEmpty else { return options }
         return options.filter {
             $0.title.localizedCaseInsensitiveContains(query) || $0.subtitle.localizedCaseInsensitiveContains(query)
+                || $0.group.title.localizedCaseInsensitiveContains(query)
         }
     }
 
@@ -783,7 +805,7 @@ private struct ProfileActionPicker: View {
     }
 
     private func optionRow(_ option: ProfileActionOption) -> some View {
-        let added = preferences.profile(id: profileID)?.actions.contains { $0.target == option.target } ?? false
+        let added = preferences.profile(id: profileID)?.actions.contains { $0.variant == option.action.variant } ?? false
         return Button {
             preferences.updateProfile(profileID) { $0.setAction(option.action) }
             isPresented = false
@@ -792,10 +814,12 @@ private struct ProfileActionPicker: View {
                 IconTile(symbol: option.symbol, size: 24)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(option.title)
-                    Text(option.subtitle)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if !option.subtitle.isEmpty {
+                        Text(option.subtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 Spacer(minLength: 12)
                 if added {
@@ -849,6 +873,12 @@ enum ProfileText {
         switch action {
         case .keepAwake(let choice):
             return keepAwakeTitle(choice)
+        case .keepAwakeUntil(let minute):
+            return L("Keep awake until %@", clock(minute))
+        case .keepAwakeWhileApp(let app):
+            return app.name.isEmpty ? L("While an app is open") : L("Keep awake while %@ is open", app.name)
+        case .keepAwakeMovesMouse:
+            return L("Move the mouse when idle")
         case .keyboardLight(let light):
             return keyboardLightTitle(light)
         case .fan(let fan):
@@ -881,13 +911,23 @@ enum ProfileText {
 
     static func actionTitle(_ action: ProfileAction) -> String {
         switch action {
-        case .keepAwake: L("Keep awake")
+        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp: L("Keep awake")
+        case .keepAwakeMovesMouse: L("Move the mouse when idle")
         case .keyboardLight: L("Keyboard light")
         case .fan: L("Fans")
         case .timer: L("Timers")
         case .switchExtension(let feature, _): feature.title
         case .volume: L("Volume")
         case .runShortcut: L("Run a shortcut")
+        }
+    }
+
+    /// What the action row says on its left: keep awake's ways say the whole choice, the others name
+    /// the setting and leave its value to the control beside it.
+    static func rowTitle(_ action: ProfileAction) -> String {
+        switch action {
+        case .keepAwake, .keepAwakeUntil, .keepAwakeWhileApp: Self.action(action)
+        default: actionTitle(action)
         }
     }
 

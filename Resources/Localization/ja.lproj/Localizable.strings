@@ -1317,14 +1317,15 @@
 "Adds this action to the profile" = "このアクションをプロフィールに追加します";
 "Advanced" = "詳細";
 "Already in this profile" = "このプロフィールに追加済み";
-"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Mac のスリープを防ぐ（オフにするまで、電源接続中、1 時間または 4 時間）、または解除する";
 "No action matches “%@”" = "「%@」に一致するアクションはありません";
 "On this Mac" = "この Mac";
 "Opens the list of actions" = "アクションの一覧を開きます";
 "Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "プロフィールがオンになったときに「ショートカット」アプリのショートカットを実行します（元に戻されません）";
 "Search actions" = "アクションを検索";
 "Set the Mac's output volume to a percentage" = "Mac の出力音量をパーセンテージで設定します";
-"Set the fans to automatic or a speed you choose" = "ファンを自動または選択した速度に設定します";
-"Start a Focus round or stop the one running" = "集中セッションを開始するか、実行中のものを停止します";
-"Turn the keyboard light on at a level, or off" = "キーボードライトを指定した明るさでオンにするか、オフにします";
-"Turn this extension on or off" = "この機能拡張をオンまたはオフにします";
+
+"At a brightness you choose" = "好みの明るさで";
+"At a speed you choose" = "好みの速度で";
+"Keep awake until %@" = "%@までスリープさせない";
+"Keep awake while %@ is open" = "%@が開いている間スリープさせない";
+"Let macOS control the fans" = "ファンの制御を macOS に任せる";

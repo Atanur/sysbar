@@ -1317,14 +1317,15 @@
 "Adds this action to the profile" = "Adiciona esta ação ao perfil";
 "Advanced" = "Avançado";
 "Already in this profile" = "Já está neste perfil";
-"Keep the Mac awake (until turned off, while plugged in, for 1 or 4 hours), or turn it off" = "Manter o Mac ativo (até desligar, na tomada, por 1 ou 4 horas) ou desativar";
 "No action matches “%@”" = "Nenhuma ação corresponde a “%@”";
 "On this Mac" = "Neste Mac";
 "Opens the list of actions" = "Abre a lista de ações";
 "Run a shortcut from the Shortcuts app when the profile turns on (not undone)" = "Executa um atalho do app Atalhos quando o perfil é ativado (não é revertido)";
 "Search actions" = "Buscar ações";
 "Set the Mac's output volume to a percentage" = "Define o volume de saída do Mac em uma porcentagem";
-"Set the fans to automatic or a speed you choose" = "Define as ventoinhas como automáticas ou em uma velocidade escolhida";
-"Start a Focus round or stop the one running" = "Inicia uma rodada de Foco ou para a que estiver em andamento";
-"Turn the keyboard light on at a level, or off" = "Liga a luz do teclado em um nível ou desliga";
-"Turn this extension on or off" = "Ativa ou desativa esta extensão";
+
+"At a brightness you choose" = "Com o brilho que você escolher";
+"At a speed you choose" = "Na velocidade que você escolher";
+"Keep awake until %@" = "Manter ativo até %@";
+"Keep awake while %@ is open" = "Manter ativo enquanto %@ estiver aberto";
+"Let macOS control the fans" = "Deixar o macOS controlar as ventoinhas";
