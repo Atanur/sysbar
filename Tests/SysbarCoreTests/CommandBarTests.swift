@@ -359,6 +359,20 @@ import Testing
         ])
     }
 
+    @Test func readsAFooterHintAsKeyAndLabelPairs() {
+        #expect(KeyHints.parse("↩ Quit · ⌘↩ Force Kill · ⌥⌘P Force Parent") == [
+            KeyHints.Hint(keys: "↩", title: "Quit"),
+            KeyHints.Hint(keys: "⌘↩", title: "Force Kill"),
+            KeyHints.Hint(keys: "⌥⌘P", title: "Force Parent"),
+        ])
+    }
+
+    @Test func leavesASentenceAsPlainText() {
+        #expect(KeyHints.parse("Return saves the name. Escape cancels.") == nil)
+        #expect(KeyHints.parse("↩ Quit · then some words") == nil)
+        #expect(KeyHints.parse("") == nil)
+    }
+
     @Test func sortsByCPUOrMemoryWithBothColumnsRead() {
         let processes = [
             RunningProcess(pid: 1, cpu: 1, memory: 500, name: "small"),

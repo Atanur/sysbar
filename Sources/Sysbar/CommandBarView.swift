@@ -55,7 +55,7 @@ struct CommandBarView: View {
                     .id(ObjectIdentifier(mode))
                     .frame(height: mode.height)
                 footer(height: CommandBarLayout.modeFooterHeight) {
-                    Text(mode.keyHint).multilineTextAlignment(.trailing).lineLimit(2)
+                    keyHints(mode.keyHint)
                 }
             } else {
                 search
@@ -316,6 +316,36 @@ struct CommandBarView: View {
                     Button(action: onToggleActions) { keyHint(L("Actions"), "⌘K") }
                         .buttonStyle(.plain)
                 }
+            }
+        }
+    }
+
+    /// A mode's footer: each shortcut as a key cap beside its label, or the plain sentence. A hint
+    /// too long for one line breaks into two.
+    @ViewBuilder
+    private func keyHints(_ text: String) -> some View {
+        if let hints = KeyHints.parse(text) {
+            let split = (hints.count + 1) / 2
+            ViewThatFits(in: .horizontal) {
+                hintRow(hints)
+                VStack(alignment: .trailing, spacing: 4) {
+                    hintRow(Array(hints[..<split]))
+                    hintRow(Array(hints[split...]))
+                }
+            }
+        } else {
+            Text(text).multilineTextAlignment(.trailing).lineLimit(2)
+        }
+    }
+
+    private func hintRow(_ hints: [KeyHints.Hint]) -> some View {
+        HStack(spacing: 12) {
+            ForEach(Array(hints.enumerated()), id: \.offset) { _, hint in
+                HStack(spacing: 4) {
+                    KeyCap(text: hint.keys)
+                    if !hint.title.isEmpty { Text(hint.title) }
+                }
+                .fixedSize()
             }
         }
     }

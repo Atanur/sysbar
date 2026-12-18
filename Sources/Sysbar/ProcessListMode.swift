@@ -854,9 +854,9 @@ private struct ProcessListView: View {
                             .foregroundStyle(.red)
                             .lineLimit(1)
                     } else if let parentName = row.parentName {
-                        badge("↑ \(parentName)")
+                        Text("↑ \(parentName)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     } else if let parentPID = row.parentPID {
-                        badge("↑ \(parentPID)")
+                        Text("↑ \(parentPID)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     }
                 }
             }
@@ -864,16 +864,6 @@ private struct ProcessListView: View {
         .padding(.horizontal, 10)
         .frame(height: mode.kind == .ports ? 26 : 32)
         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selected ? Color.white.opacity(0.16) : .clear))
-    }
-
-    private func badge(_ text: String) -> some View {
-        Text(text)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 2)
-            .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color.white.opacity(0.1)))
     }
 
     private func infoView(_ info: ProcessListMode.Info) -> some View {
