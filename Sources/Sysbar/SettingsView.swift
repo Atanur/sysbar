@@ -26,6 +26,7 @@ extension SettingsPage {
         case .agentUsage: L("Agent usage")
         case .textRecognition: L("Text from screen")
         case .keyboardLight: L("Keyboard light")
+        case .colorPicker: L("Color picker")
         case .profiles: L("Profiles")
         case .general: L("General")
         case .extensions: L("Extensions")
@@ -54,6 +55,7 @@ extension SettingsPage {
         case .agentUsage: L("How much of your coding tools' limits is used, by kind of limit")
         case .textRecognition: L("Reads the text in a region you draw")
         case .keyboardLight: L("Makes the keyboard backlight react to what you do")
+        case .colorPicker: L("Picks a color from the screen, copies it in the format you choose and keeps a history")
         case .profiles: L("Turns Sysbar's settings on and off for you, by charger, app, time and more")
         case .general: L("Language, startup, updates and reset")
         case .extensions: L("Every feature, and whether it is on")
@@ -83,6 +85,7 @@ extension SettingsPage {
         case .agentUsage: "speedometer"
         case .textRecognition: "text.viewfinder"
         case .keyboardLight: "light.max"
+        case .colorPicker: "eyedropper"
         case .profiles: "slider.horizontal.3"
         case .general: "gearshape"
         case .extensions: "puzzlepiece.extension"
@@ -321,6 +324,7 @@ struct SettingsView: View {
         case .agentUsage: AgentUsageSettingsPage(preferences: preferences)
         case .textRecognition: TextRecognitionSettingsPage(preferences: preferences)
         case .keyboardLight: KeyboardLightSettingsPage(preferences: preferences)
+        case .colorPicker: ColorPickerSettingsPage(preferences: preferences)
         case .profiles: ProfilesSettingsPage(preferences: preferences, runtime: profiles)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .extensions: ExtensionsPage(preferences: preferences, helper: helper)

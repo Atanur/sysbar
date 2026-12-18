@@ -14,6 +14,7 @@ final class ShelfHotKeys {
     static let dictation: UInt32 = 6
     static let commandBar: UInt32 = 7
     static let textRecognition: UInt32 = 8
+    static let colorPicker: UInt32 = 9
     /// The keys 1 to 5 on the number row, the command bar's quick keys while it is open.
     static let digitKeyCodes: [UInt16] = [18, 19, 20, 21, 23]
     /// Arrange's shortcuts start here, one per placement in its declared order.

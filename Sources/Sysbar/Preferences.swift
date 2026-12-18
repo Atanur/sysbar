@@ -124,6 +124,11 @@ final class Preferences: ObservableObject {
         static let thisMacName = "thisMacName"
         static let searchesLocalNetwork = "searchesLocalNetwork"
         static let hiddenSuggestions = "hiddenSuggestions"
+        static let colorPickerEnabled = "colorPickerEnabled"
+        static let colorPickerShortcut = "colorPickerShortcut"
+        static let colorPickerFormat = "colorPickerFormat"
+        static let colorPickerHistory = "colorPickerHistory"
+        static let colorPickerMenuBar = "colorPickerMenuBar"
     }
 
     private let defaults: UserDefaults
@@ -650,6 +655,28 @@ final class Preferences: ObservableObject {
         didSet { defaults.set(hiddenSuggestions, forKey: Key.hiddenSuggestions) }
     }
 
+    /// The color picker: picking a color from the screen, its history and how it is copied. Off
+    /// until the user turns it on.
+    @Published var colorPickerEnabled: Bool {
+        didSet { defaults.set(colorPickerEnabled, forKey: Key.colorPickerEnabled) }
+    }
+    /// The global shortcut that opens the system color sampler, nil until one is recorded.
+    @Published var colorPickerShortcut: KeyShortcut? {
+        didSet { defaults.set(colorPickerShortcut.flatMap { try? JSONEncoder().encode($0) }, forKey: Key.colorPickerShortcut) }
+    }
+    /// The format picked and copied colors are written in.
+    @Published var colorPickerFormat: ColorFormat {
+        didSet { defaults.set(colorPickerFormat.rawValue, forKey: Key.colorPickerFormat) }
+    }
+    /// The colors picked lately, with favorites and groups. Kept on this Mac only.
+    @Published var colorPickerHistory: ColorHistory {
+        didSet { defaults.set(try? JSONEncoder().encode(colorPickerHistory), forKey: Key.colorPickerHistory) }
+    }
+    /// An eyedropper button in the menu bar that starts the sampler.
+    @Published var colorPickerMenuBar: Bool {
+        didSet { defaults.set(colorPickerMenuBar, forKey: Key.colorPickerMenuBar) }
+    }
+
     /// This Mac's tab and row title: its given name, or "This Mac".
     var thisMacTitle: String {
         LocalDeviceName.display(thisMacName, fallback: L("This Mac"))
@@ -785,6 +812,13 @@ final class Preferences: ObservableObject {
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
+        colorPickerEnabled = defaults.bool(forKey: Key.colorPickerEnabled)
+        colorPickerShortcut = defaults.data(forKey: Key.colorPickerShortcut)
+            .flatMap { try? JSONDecoder().decode(KeyShortcut.self, from: $0) }
+        colorPickerFormat = defaults.string(forKey: Key.colorPickerFormat).flatMap(ColorFormat.init(rawValue:)) ?? .hex
+        colorPickerHistory = defaults.data(forKey: Key.colorPickerHistory)
+            .flatMap { try? JSONDecoder().decode(ColorHistory.self, from: $0) } ?? ColorHistory()
+        colorPickerMenuBar = defaults.bool(forKey: Key.colorPickerMenuBar)
         // Anything that fails validation is dropped, so edited or corrupt stored data can never
         // put an option-like value into an ssh command line.
         devices = Self.decodeDevices(defaults.data(forKey: Key.remoteDevices)).filter { $0.problems.isEmpty }
@@ -977,6 +1011,12 @@ final class Preferences: ObservableObject {
         agentUsageEnabled = false
         agentUsage = .standard
         switcherPreviews = false
+        colorPickerEnabled = false
+        colorPickerShortcut = nil
+        colorPickerFormat = .hex
+        colorPickerHistory = ColorHistory()
+        defaults.removeObject(forKey: Key.colorPickerHistory)
+        colorPickerMenuBar = false
         if !keepingDevices {
             thisMacName = ""
             searchesLocalNetwork = false

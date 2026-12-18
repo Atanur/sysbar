@@ -101,11 +101,13 @@
 "Add one" = "Add one";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Add one to switch keep awake, the keyboard light and the volume for you.";
 "Add profile" = "Add profile";
+"Add to Favorites" = "Add to Favorites";
 "Add to Stash" = "Add to Stash";
 "Add trigger" = "Add trigger";
 "Added" = "Added";
 "Address" = "Address";
 "Adds a copy below, off, to edit" = "Adds a copy below, off, to edit";
+"Adds an eyedropper to the menu bar that starts the sampler." = "Adds an eyedropper to the menu bar that starts the sampler.";
 "Adds this action to the profile" = "Adds this action to the profile";
 "Add…" = "Add…";
 "Advanced" = "Advanced";
@@ -247,6 +249,7 @@
 "Clear" = "Clear";
 "Clear Clipboard History" = "Clear Clipboard History";
 "Clear it in the %@ tab" = "Clear it in the %@ tab";
+"Click a color to copy it in the chosen format. Use a row's menu to favorite it, move it to a group or remove it." = "Click a color to copy it in the chosen format. Use a row's menu to favorite it, move it to a group or remove it.";
 "Click to copy the version" = "Click to copy the version";
 "Click, then hold two or three of ⌃ ⌥ ⇧ ⌘ and let go." = "Click, then hold two or three of ⌃ ⌥ ⇧ ⌘ and let go.";
 "Clipboard" = "Clipboard";
@@ -256,14 +259,18 @@
 "Cloud server" = "Cloud server";
 "Collapsed" = "Collapsed";
 "Color" = "Color";
+"Color names" = "Color names";
+"Color picker" = "Color picker";
 "Colored" = "Colored";
 "Colored bars" = "Colored bars";
+"Colors and favorites" = "Colors and favorites";
 "Command" = "Command";
 "Command Bar" = "Command Bar";
 "Command Bar is off" = "Command Bar is off";
 "Command Bar shortcut" = "Command Bar shortcut";
 "Commands" = "Commands";
 "Commands to run, one per line" = "Commands to run, one per line";
+"Common color names. Click one to copy it in the chosen format." = "Common color names. Click one to copy it in the chosen format.";
 "Completions" = "Completions";
 "Connected" = "Connected";
 "Connected, but this system is not supported. Only Linux and macOS can be monitored." = "Connected, but this system is not supported. Only Linux and macOS can be monitored.";
@@ -280,6 +287,7 @@
 "Copied" = "Copied";
 "Copies older than this are deleted. An item copied again counts from then." = "Copies older than this are deleted. An item copied again counts from then.";
 "Copies that password managers mark as concealed are never kept." = "Copies that password managers mark as concealed are never kept.";
+"Copies the color" = "Copies the color";
 "Copy" = "Copy";
 "Copy Path" = "Copy Path";
 "Copy as text" = "Copy as text";
@@ -401,6 +409,7 @@
 "Fans manual" = "Fans manual";
 "Fans stopped" = "Fans stopped";
 "Faster refreshes use more CPU. The apps table refreshes at most once a second." = "Faster refreshes use more CPU. The apps table refreshes at most once a second.";
+"Favorites" = "Favorites";
 "Fetches exchange rates and translations" = "Fetches exchange rates and translations";
 "File not found" = "File not found";
 "Files" = "Files";
@@ -434,6 +443,7 @@
 "Forget" = "Forget";
 "Forget what I use most" = "Forget what I use most";
 "Forgotten" = "Forgotten";
+"Format" = "Format";
 "Found on your network" = "Found on your network";
 "From" = "From";
 "Full" = "Full";
@@ -447,6 +457,9 @@
 "Graphics work" = "Graphics work";
 "Graphs show %@" = "Graphs show %@";
 "Green" = "Green";
+"Group colors in your history to find them again." = "Group colors in your history to find them again.";
+"Group name" = "Group name";
+"Groups" = "Groups";
 "Halves" = "Halves";
 "Health" = "Health";
 "Hears what you say, only while you dictate" = "Hears what you say, only while you dictate";
@@ -463,6 +476,8 @@
 "Hide Sysbar" = "Hide Sysbar";
 "High" = "High";
 "Highest brightness" = "Highest brightness";
+"History" = "History";
+"History and conversion" = "History and conversion";
 "History size" = "History size";
 "Hold" = "Hold";
 "Hold a modifier key while dragging." = "Hold a modifier key while dragging.";
@@ -623,6 +638,7 @@
 "Memory" = "Memory";
 "Memory (RAM)" = "Memory (RAM)";
 "Menu bar" = "Menu bar";
+"Menu bar button" = "Menu bar button";
 "Menu bar item" = "Menu bar item";
 "Menu bar readouts" = "Menu bar readouts";
 "Menu bar, notch, panel, sampling and update settings go back to their defaults." = "Menu bar, notch, panel, sampling and update settings go back to their defaults.";
@@ -654,6 +670,7 @@
 "Move the mouse when idle" = "Move the mouse when idle";
 "Move the stashes?" = "Move the stashes?";
 "Move to" = "Move to";
+"Move to Group" = "Move to Group";
 "Move to the left of the notch" = "Move to the left of the notch";
 "Move to the previous or next display" = "Move to the previous or next display";
 "Move to the right of the notch" = "Move to the right of the notch";
@@ -689,12 +706,15 @@
 "No calls yet" = "No calls yet";
 "No coding tools found on this Mac yet." = "No coding tools found on this Mac yet.";
 "No coding tools found on this Mac yet. Sysbar looks for Claude Code, Codex, OpenCode, GitHub Copilot and Gemini." = "No coding tools found on this Mac yet. Sysbar looks for Claude Code, Codex, OpenCode, GitHub Copilot and Gemini.";
+"No colors yet" = "No colors yet";
 "No commands" = "No commands";
 "No data" = "No data";
 "No days" = "No days";
 "No extension matches “%@”" = "No extension matches “%@”";
 "No extension shows anything here yet" = "No extension shows anything here yet";
 "No external display" = "No external display";
+"No group" = "No group";
+"No groups yet" = "No groups yet";
 "No limits to show. Plans with a limit report it here; an API key has none." = "No limits to show. Plans with a limit report it here; an API key has none.";
 "No matches" = "No matches";
 "No open apps" = "No open apps";
@@ -707,6 +727,7 @@
 "No windows" = "No windows";
 "None" = "None";
 "Normal" = "Normal";
+"Not a color. Try #FF8800, rgb(…), hsl(…) or oklch(…)." = "Not a color. Try #FF8800, rgb(…), hsl(…) or oklch(…).";
 "Not allowed yet" = "Not allowed yet";
 "Not available" = "Not available";
 "Not found yet." = "Not found yet.";
@@ -798,6 +819,10 @@
 "Paused" = "Paused";
 "Peak %@" = "Peak %@";
 "Per-app values" = "Per-app values";
+"Pick a Color" = "Pick a Color";
+"Pick a color from the screen, or type one above." = "Pick a color from the screen, or type one above.";
+"Picked and copied colors use this format." = "Picked and copied colors use this format.";
+"Picks a color from the screen, copies it in the format you choose and keeps a history" = "Picks a color from the screen, copies it in the format you choose and keeps a history";
 "Pink" = "Pink";
 "Popups" = "Popups";
 "Port" = "Port";
@@ -812,6 +837,7 @@
 "Press Return again to quit" = "Press Return again to quit";
 "Press Return at each question to keep the defaults." = "Press Return at each question to keep the defaults.";
 "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged." = "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged.";
+"Press it to pick a color from the screen. Without one, use the Command Bar." = "Press it to pick a color from the screen. Without one, use the Command Bar.";
 "Press it, then draw a rectangle. Without one, use the Command Bar." = "Press it, then draw a rectangle. Without one, use the Command Bar.";
 "Previous Display" = "Previous Display";
 "Privacy" = "Privacy";
@@ -881,6 +907,7 @@
 "Remove %@?" = "Remove %@?";
 "Remove device" = "Remove device";
 "Remove from %@" = "Remove from %@";
+"Remove from Favorites" = "Remove from Favorites";
 "Remove from Recent" = "Remove from Recent";
 "Remove from stash" = "Remove from stash";
 "Remove shortcut" = "Remove shortcut";
@@ -907,6 +934,7 @@
 "Results" = "Results";
 "Resume" = "Resume";
 "Return chooses the row. Escape goes back." = "Return chooses the row. Escape goes back.";
+"Return copies the color." = "Return copies the color.";
 "Return copies the item, then paste it with ⌘V." = "Return copies the item, then paste it with ⌘V.";
 "Return copies the result." = "Return copies the result.";
 "Return quits after you press it again. ⌘Return forces it to quit." = "Return quits after you press it again. ⌘Return forces it to quit.";
@@ -1141,6 +1169,7 @@
 "The server's key could not be verified. Connect once in Terminal with `ssh %@` and accept it." = "The server's key could not be verified. Connect once in Terminal with `ssh %@` and accept it.";
 "The server's key has changed. Sysbar did not connect, for your safety; check the server." = "The server's key has changed. Sysbar did not connect, for your safety; check the server.";
 "The shortcut adds to this stash; files dropped on a stash always go to that one. Deleting never touches the files themselves." = "The shortcut adds to this stash; files dropped on a stash always go to that one. Deleting never touches the files themselves.";
+"The system color sampler needs no screen recording permission. Picked colors stay on this Mac." = "The system color sampler needs no screen recording permission. Picked colors stay on this Mac.";
 "The text could not be read." = "The text could not be read.";
 "The translation shows here." = "The translation shows here.";
 "The update could not be installed: %@" = "The update could not be installed: %@";
@@ -1218,6 +1247,7 @@
 "Type" = "Type";
 "Type : and a name" = "Type : and a name";
 "Type instead" = "Type instead";
+"Type or paste a color, like #FF8800" = "Type or paste a color, like #FF8800";
 "Type or paste text" = "Type or paste text";
 "Type shortcut…" = "Type shortcut…";
 "Type the keyword and words to search: put {query} in the address where they go. An address without it opens by name." = "Type the keyword and words to search: put {query} in the address where they go. An address without it opens by name.";

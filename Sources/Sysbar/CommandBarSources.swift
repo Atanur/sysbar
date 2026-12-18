@@ -114,6 +114,9 @@ enum CommandBarSources {
         if isOn(.timeZones), let zone = CommandTimeZones.match(text) {
             items.append(timeItem(zone))
         }
+        if preferences.colorPickerEnabled, let color = ColorValue.parse(text) {
+            items += colorItems(color)
+        }
         if let startCountdown, isOn(.sysbar), let seconds = CommandDuration.parse(text) {
             items.append(CommandItem(
                 id: "typed:countdown", title: L("Start a %@ countdown", TimerController.length(seconds)), subtitle: L("Timers"),
@@ -195,6 +198,18 @@ enum CommandBarSources {
             subtitle: converted == nil ? L("Loading rates…") : L("%@ · Return opens Currency", from),
             icon: .symbol("dollarsign.arrow.circlepath"), action: .mode { CurrencyMode(request: request) }, counts: false, section: .results
         )
+    }
+
+    /// A color typed or pasted into the bar, in every format, each row copying its own text.
+    private static func colorItems(_ color: ColorValue) -> [CommandItem] {
+        ColorFormat.allCases.map { format in
+            let value = color.formatted(as: format)
+            return CommandItem(
+                id: "typed:color:\(format.rawValue)", title: value,
+                subtitle: "\(format.title) · \(L("Color"))", icon: .symbol("eyedropper"),
+                action: .copy(value), counts: false, section: .results
+            )
+        }
     }
 
     private static func timeItem(_ zone: TimeZone) -> CommandItem {

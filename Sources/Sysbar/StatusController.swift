@@ -41,6 +41,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     /// The window switcher under the notch.
     private lazy var keyboardLightModule = KeyboardLightModule(host: self)
     private lazy var switcherModule = SwitcherModule(host: self)
+    private lazy var colorPickerModule = ColorPickerModule(host: self)
     private lazy var commandBarModule = CommandBarModule(host: self)
     private var commandBar: CommandBarController { commandBarModule.bar }
     /// Sysbar's features that are built as modules: each brings its own shortcuts, island items and
@@ -48,7 +49,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var modules: [SysbarModule] = [
         fansModule, keepAwakeModule, stashModule, clipboardModule, timersModule,
         switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule, agentUsageModule,
-        textRecognitionModule, keyboardLightModule,
+        textRecognitionModule, keyboardLightModule, colorPickerModule,
     ]
     private lazy var dictationModule = DictationModule(host: self)
     private lazy var meetingsModule = MeetingsModule(host: self)
