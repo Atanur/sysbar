@@ -1,0 +1,730 @@
+import AppKit
+import SwiftUI
+import SysbarCore
+import UniformTypeIdentifiers
+
+/// Profiles in Settings: the list of profiles and, in a subpage each, its name, triggers and
+/// actions. A profile with triggers turns on while any of them holds; one without is turned on and
+/// off by hand.
+struct ProfilesSettingsPage: View {
+    @ObservedObject var preferences: Preferences
+    @ObservedObject var runtime: ProfilesController
+    @Environment(\.openSubpage) private var openSubpage
+
+    var body: some View {
+        ExtensionPageScaffold(
+            feature: .profiles, preferences: preferences, animating: AnyHashable(preferences.profiles.count)
+        ) {
+            SettingsGroup(
+                title: L("Profiles"),
+                footer: L("A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins.")
+            ) {
+                let profiles = preferences.profiles
+                if profiles.isEmpty {
+                    SettingsRow(
+                        title: L("No profiles yet"),
+                        subtitle: L("Add one to switch keep awake, the keyboard light and the volume for you.")
+                    ) { EmptyView() }
+                } else {
+                    ForEach(Array(profiles.enumerated()), id: \.element.id) { index, profile in
+                        if index > 0 { RowDivider() }
+                        ProfileListRow(
+                            profile: profile,
+                            isActive: runtime.isActive(profile.id),
+                            isManual: runtime.isManualOverride(profile.id),
+                            canMoveUp: index > 0,
+                            canMoveDown: index < profiles.count - 1,
+                            onOpen: { openEditor(profile) },
+                            onToggleManual: { toggleManual(profile) },
+                            onMoveUp: { preferences.moveProfile(profile.id, by: -1) },
+                            onMoveDown: { preferences.moveProfile(profile.id, by: 1) },
+                            onDelete: { preferences.deleteProfile(profile.id) }
+                        )
+                    }
+                }
+                RowDivider()
+                Button(action: addProfile) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "plus").foregroundStyle(.tint)
+                        Text(L("Add profile"))
+                        Spacer()
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(L("Creates a profile and opens its editor"))
+            }
+        }
+    }
+
+    private func addProfile() {
+        let profile = Profile(name: L("New profile"))
+        preferences.saveProfile(profile)
+        openEditor(profile)
+    }
+
+    private func openEditor(_ profile: Profile) {
+        openSubpage(Subpage(
+            title: profile.name.isEmpty ? L("New profile") : profile.name,
+            subtitle: L("Triggers and actions"),
+            content: AnyView(ProfileEditorView(preferences: preferences, runtime: runtime, profileID: profile.id))
+        ))
+    }
+
+    private func toggleManual(_ profile: Profile) {
+        if runtime.isManualOverride(profile.id) {
+            runtime.setManual(nil, profiles: preferences.profiles)
+        } else {
+            runtime.setManual(profile.id, profiles: preferences.profiles)
+        }
+    }
+}
+
+/// One profile in the list: its name and what it watches and does, with a manual on/off button and
+/// a chevron into its editor.
+private struct ProfileListRow: View {
+    let profile: Profile
+    let isActive: Bool
+    let isManual: Bool
+    let canMoveUp: Bool
+    let canMoveDown: Bool
+    let onOpen: () -> Void
+    let onToggleManual: () -> Void
+    let onMoveUp: () -> Void
+    let onMoveDown: () -> Void
+    let onDelete: () -> Void
+
+    private var displayName: String {
+        let trimmed = profile.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? L("Untitled profile") : trimmed
+    }
+
+    private var turnOnText: String { L("Turn on %@", displayName) }
+    private var turnOffText: String { L("Turn off %@", displayName) }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Button(action: onOpen) {
+                HStack(spacing: 10) {
+                    IconTile(symbol: "slider.horizontal.3", size: 24)
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
+                            Text(displayName).lineLimit(1)
+                            if !profile.isEnabled {
+                                badge(L("Off"), tint: .secondary)
+                            } else if isActive {
+                                badge(L("On"), tint: .accentColor)
+                            }
+                        }
+                        Text(ProfileText.triggers(profile.triggers))
+                            .font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                        Text(ProfileText.actions(profile.actions))
+                            .font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    }
+                    Spacer(minLength: 12)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(L("Opens its editor"))
+            if profile.isEnabled && (!isActive || isManual) {
+                Button(action: onToggleManual) {
+                    Image(systemName: isManual ? "stop.circle.fill" : "play.circle")
+                        .font(.title3)
+                        .foregroundStyle(isManual ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                        .frame(width: 28, height: 28)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help(isManual ? turnOffText : turnOnText)
+                .accessibilityLabel(isManual ? turnOffText : turnOnText)
+            }
+            Menu {
+                Button(L("Move up"), action: onMoveUp).disabled(!canMoveUp)
+                Button(L("Move down"), action: onMoveDown).disabled(!canMoveDown)
+                Divider()
+                Button(L("Delete profile"), role: .destructive, action: onDelete)
+            } label: {
+                Image(systemName: "ellipsis.circle")
+                    .foregroundStyle(.secondary)
+            }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .accessibilityLabel(L("More"))
+            Button(action: onOpen) {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .frame(width: 16, height: 24)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHidden(true)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .frame(minHeight: 44)
+        .accessibilityElement(children: .contain)
+    }
+
+    private func badge(_ text: String, tint: Color) -> some View {
+        Text(text)
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(tint)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 1)
+            .background(Capsule().fill(tint.opacity(0.14)))
+    }
+}
+
+/// A profile's own page: name, enabled, whether it is on now, its triggers and its actions.
+private struct ProfileEditorView: View {
+    @ObservedObject var preferences: Preferences
+    @ObservedObject var runtime: ProfilesController
+    let profileID: UUID
+
+    var body: some View {
+        if let profile = preferences.profile(id: profileID) {
+            content(profile)
+        } else {
+            SettingsGroup {
+                SettingsRow(title: L("This profile was removed.")) { EmptyView() }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func content(_ profile: Profile) -> some View {
+        SettingsGroup {
+            SettingsRow(title: L("Name")) {
+                TextField(L("Profile name"), text: Binding(
+                    get: { preferences.profile(id: profileID)?.name ?? "" },
+                    set: { value in preferences.updateProfile(profileID) { $0.name = value } }
+                ))
+                .textFieldStyle(.roundedBorder)
+                .frame(width: 220)
+                .accessibilityLabel(L("Name"))
+            }
+            RowDivider(inset: 12)
+            SettingsRow(title: L("Enabled"), subtitle: L("Off keeps it in the list without turning it on")) {
+                RowToggle(isOn: Binding(
+                    get: { preferences.profile(id: profileID)?.isEnabled ?? false },
+                    set: { value in preferences.updateProfile(profileID) { $0.isEnabled = value } }
+                ))
+            }
+            RowDivider(inset: 12)
+            SettingsRow(title: L("Now"), subtitle: nowText(profile)) {
+                nowButton(profile)
+            }
+        }
+
+        SettingsGroup(
+            title: L("Triggers"),
+            footer: L("The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day.")
+        ) {
+            ForEach(Array(profile.triggers.enumerated()), id: \.offset) { index, trigger in
+                if index > 0 { RowDivider() }
+                ProfileTriggerRow(
+                    trigger: trigger,
+                    onChange: { changed in
+                        preferences.updateProfile(profileID) { current in
+                            guard index < current.triggers.count else { return }
+                            current.triggers[index] = changed
+                        }
+                    },
+                    onRemove: {
+                        preferences.updateProfile(profileID) { current in
+                            guard index < current.triggers.count else { return }
+                            current.triggers.remove(at: index)
+                        }
+                    }
+                )
+            }
+            if !profile.triggers.isEmpty { RowDivider() }
+            addMenu(L("Add trigger")) {
+                ForEach(ProfileTrigger.Kind.allCases, id: \.rawValue) { kind in
+                    Button(ProfileText.triggerKindTitle(kind)) {
+                        preferences.updateProfile(profileID) { $0.triggers.append(.defaultValue(for: kind)) }
+                    }
+                }
+            }
+        }
+
+        SettingsGroup(
+            title: L("Actions"),
+            footer: L("Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone.")
+        ) {
+            ForEach(Array(profile.actions.enumerated()), id: \.offset) { index, action in
+                if index > 0 { RowDivider() }
+                ProfileActionRow(
+                    action: action,
+                    onChange: { changed in
+                        preferences.updateProfile(profileID) { current in
+                            guard index < current.actions.count else { return }
+                            current.actions[index] = changed
+                        }
+                    },
+                    onRemove: {
+                        preferences.updateProfile(profileID) { current in
+                            guard index < current.actions.count else { return }
+                            current.actions.remove(at: index)
+                        }
+                    }
+                )
+            }
+            let remaining = ProfileAction.Kind.allCases.filter { kind in
+                !profile.actions.contains { $0.kind == kind }
+            }
+            if !remaining.isEmpty {
+                if !profile.actions.isEmpty { RowDivider() }
+                addMenu(L("Add action")) {
+                    ForEach(remaining, id: \.rawValue) { kind in
+                        Button(ProfileText.actionKindTitle(kind)) {
+                            preferences.updateProfile(profileID) { $0.setAction(.defaultValue(for: kind)) }
+                        }
+                    }
+                }
+            }
+        }
+
+        SettingsGroup {
+            SettingsRow(title: L("Delete profile"), subtitle: L("Turns it off and removes its triggers and actions")) {
+                Button(L("Delete…"), role: .destructive) { preferences.deleteProfile(profileID) }
+            }
+        }
+    }
+
+    private func nowText(_ profile: Profile) -> String {
+        if runtime.isManualOverride(profileID) { return L("On by hand") }
+        if runtime.isActive(profileID) { return L("On by its triggers") }
+        return L("Off")
+    }
+
+    @ViewBuilder
+    private func nowButton(_ profile: Profile) -> some View {
+        if runtime.isManualOverride(profileID) {
+            Button(L("Turn off")) { runtime.setManual(nil, profiles: preferences.profiles) }
+        } else if !runtime.isActive(profileID) {
+            Button(L("Turn on now")) { runtime.setManual(profileID, profiles: preferences.profiles) }
+                .disabled(!profile.isEnabled)
+        }
+    }
+
+    private func addMenu<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        HStack {
+            Menu(content: content) {
+                Label(title, systemImage: "plus")
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .accessibilityLabel(title)
+            Spacer()
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+    }
+}
+
+/// One trigger in the editor: its kind on the left, its settings beside it and a remove button.
+private struct ProfileTriggerRow: View {
+    let trigger: ProfileTrigger
+    let onChange: (ProfileTrigger) -> Void
+    let onRemove: () -> Void
+
+    private var title: String { ProfileText.triggerKindTitle(trigger.kind) }
+
+    var body: some View {
+        switch trigger {
+        case .pluggedIn, .onBattery, .externalDisplayConnected, .externalDisplayDisconnected:
+            SettingsRow(title: title) { removeButton }
+        case .batteryBelow(let percent):
+            SettingsRow(title: title) {
+                HStack(spacing: 8) {
+                    percentPicker(L("Battery at or below"), percent, choices: ProfileTrigger.batteryPercentChoices) {
+                        onChange(.batteryBelow(percent: $0))
+                    }
+                    removeButton
+                }
+            }
+        case .batteryAbove(let percent):
+            SettingsRow(title: title) {
+                HStack(spacing: 8) {
+                    percentPicker(L("Battery at or above"), percent, choices: ProfileTrigger.batteryPercentChoices) {
+                        onChange(.batteryAbove(percent: $0))
+                    }
+                    removeButton
+                }
+            }
+        case .idleAtLeast(let minutes):
+            SettingsRow(title: title) {
+                HStack(spacing: 8) {
+                    Picker(L("Idle for at least"), selection: Binding(
+                        get: { minutes },
+                        set: { onChange(.idleAtLeast(minutes: $0)) }
+                    )) {
+                        ForEach(minuteChoices(including: minutes), id: \.self) { value in
+                            Text(L("%@ min", "\(value)")).tag(value)
+                        }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
+                    removeButton
+                }
+            }
+        case .appOpen(let app):
+            SettingsRow(title: L("App is open"), subtitle: app.name.isEmpty ? L("No app chosen") : app.name) {
+                HStack(spacing: 8) {
+                    Button(L("Choose App…"), action: chooseApp)
+                    removeButton
+                }
+            }
+        case .schedule(let schedule):
+            scheduleRow(schedule)
+        }
+    }
+
+    private var removeButton: some View {
+        Button(action: onRemove) {
+            Image(systemName: "minus.circle")
+        }
+        .buttonStyle(.borderless)
+        .foregroundStyle(.secondary)
+        .help(L("Remove %@", title))
+        .accessibilityLabel(L("Remove %@", title))
+    }
+
+    private func percentPicker(
+        _ label: String, _ current: Int, choices: [Int], set: @escaping (Int) -> Void
+    ) -> some View {
+        let values = choices.contains(current) ? choices : (choices + [current]).sorted()
+        return Picker(label, selection: Binding(get: { current }, set: set)) {
+            ForEach(values, id: \.self) { value in
+                Text("\(value)%").tag(value)
+            }
+        }
+        .labelsHidden()
+        .pickerStyle(.menu)
+        .fixedSize()
+        .accessibilityLabel(label)
+    }
+
+    private func minuteChoices(including current: Int) -> [Int] {
+        let choices = ProfileTrigger.idleMinuteChoices
+        return choices.contains(current) ? choices : (choices + [current]).sorted()
+    }
+
+    private func chooseApp() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = false
+        panel.canChooseFiles = true
+        panel.allowedContentTypes = [.applicationBundle]
+        panel.allowsMultipleSelection = false
+        panel.directoryURL = URL(fileURLWithPath: "/Applications")
+        panel.message = L("Choose an app")
+        panel.prompt = L("Choose")
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        let name = FileManager.default.displayName(atPath: url.path)
+            .replacingOccurrences(of: ".app", with: "")
+        let bundleID = Bundle(url: url)?.bundleIdentifier ?? ""
+        onChange(.appOpen(ProfileApp(bundleID: bundleID, name: name)))
+    }
+
+    private func scheduleRow(_ schedule: ProfileSchedule) -> some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack {
+                Text(L("Schedule"))
+                Spacer()
+                removeButton
+            }
+            HStack(spacing: 4) {
+                ForEach(ProfileWeekday.ordered(for: .current), id: \.self) { weekday in
+                    dayButton(weekday, isOn: schedule.weekdays.contains(weekday)) {
+                        var days = schedule.weekdays
+                        if days.contains(weekday) { days.remove(weekday) } else { days.insert(weekday) }
+                        onChange(.schedule(ProfileSchedule(
+                            weekdays: days, startMinute: schedule.startMinute, endMinute: schedule.endMinute
+                        )))
+                    }
+                }
+            }
+            HStack(spacing: 10) {
+                Text(L("From")).foregroundStyle(.secondary)
+                DatePicker(L("From"), selection: timeBinding(schedule.startMinute) { minute in
+                    onChange(.schedule(ProfileSchedule(
+                        weekdays: schedule.weekdays, startMinute: minute, endMinute: schedule.endMinute
+                    )))
+                }, displayedComponents: .hourAndMinute)
+                .labelsHidden()
+                Text(L("To")).foregroundStyle(.secondary)
+                DatePicker(L("To"), selection: timeBinding(schedule.endMinute) { minute in
+                    onChange(.schedule(ProfileSchedule(
+                        weekdays: schedule.weekdays, startMinute: schedule.startMinute, endMinute: minute
+                    )))
+                }, displayedComponents: .hourAndMinute)
+                .labelsHidden()
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+    }
+
+    private func dayButton(_ weekday: ProfileWeekday, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(ProfileText.weekdaySymbol(weekday))
+                .font(.caption.weight(isOn ? .semibold : .regular))
+                .foregroundStyle(isOn ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+                .frame(minWidth: 30)
+                .padding(.vertical, 4)
+                .background(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(isOn ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.06))
+                )
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(ProfileText.weekdayName(weekday))
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    private func timeBinding(_ minute: Int, set: @escaping (Int) -> Void) -> Binding<Date> {
+        let calendar = Calendar.current
+        return Binding(
+            get: {
+                calendar.date(from: DateComponents(
+                    year: 2001, month: 1, day: 1, hour: minute / 60, minute: minute % 60
+                )) ?? Date()
+            },
+            set: { date in
+                let parts = calendar.dateComponents([.hour, .minute], from: date)
+                set((parts.hour ?? 0) * 60 + (parts.minute ?? 0))
+            }
+        )
+    }
+}
+
+/// One action in the editor: what it controls and its setting, with a remove button.
+private struct ProfileActionRow: View {
+    let action: ProfileAction
+    let onChange: (ProfileAction) -> Void
+    let onRemove: () -> Void
+
+    var body: some View {
+        SettingsRow(title: ProfileText.actionKindTitle(action.kind)) {
+            HStack(spacing: 8) {
+                controls
+                Button(action: onRemove) {
+                    Image(systemName: "minus.circle")
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+                .help(L("Remove %@", ProfileText.actionKindTitle(action.kind)))
+                .accessibilityLabel(L("Remove %@", ProfileText.actionKindTitle(action.kind)))
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var controls: some View {
+        switch action {
+        case .keepAwake(let choice):
+            Picker(L("Keep awake"), selection: Binding(
+                get: { choice },
+                set: { onChange(.keepAwake($0)) }
+            )) {
+                ForEach(ProfileKeepAwake.allCases, id: \.self) { value in
+                    Text(ProfileText.keepAwakeTitle(value)).tag(value)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .fixedSize()
+        case .keyboardLight(let light):
+            let choices: [Int] = {
+                let base = [10, 25, 50, 75, 100]
+                if case .on(let percent) = light, !base.contains(percent) {
+                    return (base + [percent]).sorted()
+                }
+                return base
+            }()
+            Menu {
+                Button(ProfileText.keyboardLightTitle(.off)) { onChange(.keyboardLight(.off)) }
+                ForEach(choices, id: \.self) { percent in
+                    Button(ProfileText.keyboardLightTitle(.on(percent: percent))) {
+                        onChange(.keyboardLight(.on(percent: percent)))
+                    }
+                }
+            } label: {
+                Text(ProfileText.keyboardLightTitle(light))
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .accessibilityLabel(L("Keyboard light"))
+        case .volume(let percent):
+            let choices: [Int] = {
+                let base = Array(stride(from: 0, through: 100, by: 10))
+                return base.contains(percent) ? base : (base + [percent]).sorted()
+            }()
+            Picker(L("Volume"), selection: Binding(
+                get: { percent },
+                set: { onChange(.volume(percent: $0)) }
+            )) {
+                ForEach(choices, id: \.self) { value in
+                    Text("\(value)%").tag(value)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(.menu)
+            .fixedSize()
+            .accessibilityLabel(L("Volume"))
+        case .runShortcut(let name):
+            ShortcutNameField(name: name) { onChange(.runShortcut($0)) }
+                .accessibilityLabel(L("Shortcut name"))
+        }
+    }
+}
+
+/// A text field that only commits a shortcut name when editing ends, so typing in the active
+/// profile's editor cannot run half-typed names.
+private struct ShortcutNameField: View {
+    let name: String
+    let onCommit: (String) -> Void
+    @State private var draft: String
+    @FocusState private var focused: Bool
+
+    init(name: String, onCommit: @escaping (String) -> Void) {
+        self.name = name
+        self.onCommit = onCommit
+        _draft = State(initialValue: name)
+    }
+
+    var body: some View {
+        TextField(L("Shortcut name"), text: $draft)
+            .textFieldStyle(.roundedBorder)
+            .frame(width: 180)
+            .focused($focused)
+            .onSubmit(commit)
+            .onChange(of: focused) { _, isFocused in
+                if !isFocused { commit() }
+            }
+            .onChange(of: name) { _, newValue in
+                if !focused { draft = newValue }
+            }
+            .onDisappear(perform: commit)
+    }
+
+    private func commit() {
+        let trimmed = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed != name else { return }
+        onCommit(trimmed)
+    }
+}
+
+/// Words for triggers, actions and the little pieces they are made of, shared by the list and the
+/// editor and written through `L(...)` so they translate.
+enum ProfileText {
+    static func triggers(_ triggers: [ProfileTrigger]) -> String {
+        guard !triggers.isEmpty else { return L("Turned on and off by hand") }
+        return triggers.map(trigger).joined(separator: L(" or "))
+    }
+
+    static func trigger(_ trigger: ProfileTrigger) -> String {
+        switch trigger {
+        case .pluggedIn: L("Charger plugged in")
+        case .onBattery: L("On battery")
+        case .batteryBelow(let percent): L("Battery at or below %@%%", "\(percent)")
+        case .batteryAbove(let percent): L("Battery at or above %@%%", "\(percent)")
+        case .appOpen(let app): app.name.isEmpty ? L("An app is open") : L("App is open: %@", app.name)
+        case .schedule(let schedule):
+            L("%1$@, %2$@–%3$@", days(schedule.weekdays), clock(schedule.startMinute), clock(schedule.endMinute))
+        case .externalDisplayConnected: L("External display connected")
+        case .externalDisplayDisconnected: L("No external display")
+        case .idleAtLeast(let minutes): L("Idle for at least %@ min", "\(minutes)")
+        }
+    }
+
+    static func actions(_ actions: [ProfileAction]) -> String {
+        guard !actions.isEmpty else { return L("Changes nothing") }
+        return actions.map(action).joined(separator: ", ")
+    }
+
+    static func action(_ action: ProfileAction) -> String {
+        switch action {
+        case .keepAwake(let choice):
+            return keepAwakeTitle(choice)
+        case .keyboardLight(let light):
+            return keyboardLightTitle(light)
+        case .volume(let percent):
+            return L("Volume %@%%", "\(percent)")
+        case .runShortcut(let name):
+            let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? L("Run a shortcut") : L("Run shortcut “%@”", trimmed)
+        }
+    }
+
+    static func triggerKindTitle(_ kind: ProfileTrigger.Kind) -> String {
+        switch kind {
+        case .pluggedIn: L("Charger plugged in")
+        case .onBattery: L("On battery")
+        case .batteryBelow: L("Battery level below")
+        case .batteryAbove: L("Battery level above")
+        case .appOpen: L("App is open")
+        case .schedule: L("Schedule")
+        case .externalDisplayConnected: L("External display connected")
+        case .externalDisplayDisconnected: L("No external display")
+        case .idleAtLeast: L("Idle for a while")
+        }
+    }
+
+    static func actionKindTitle(_ kind: ProfileAction.Kind) -> String {
+        switch kind {
+        case .keepAwake: L("Keep awake")
+        case .keyboardLight: L("Keyboard light")
+        case .volume: L("Volume")
+        case .runShortcut: L("Run a shortcut")
+        }
+    }
+
+    static func keepAwakeTitle(_ choice: ProfileKeepAwake) -> String {
+        switch choice {
+        case .off: L("Keep awake off")
+        case .untilTurnedOff: L("Keep awake until turned off")
+        case .whilePluggedIn: L("Keep awake while plugged in")
+        case .oneHour: L("Keep awake for 1 hour")
+        case .fourHours: L("Keep awake for 4 hours")
+        }
+    }
+
+    static func keyboardLightTitle(_ light: ProfileKeyboardLight) -> String {
+        switch light {
+        case .off: L("Keyboard light off")
+        case .on(let percent): L("Keyboard light %@%%", "\(percent)")
+        }
+    }
+
+    static func days(_ weekdays: Set<ProfileWeekday>) -> String {
+        if weekdays.count == ProfileWeekday.allCases.count { return L("Every day") }
+        guard !weekdays.isEmpty else { return L("No days") }
+        let names = ProfileWeekday.ordered(for: .current).filter { weekdays.contains($0) }.map(weekdaySymbol)
+        return names.joined(separator: ", ")
+    }
+
+    static func weekdaySymbol(_ weekday: ProfileWeekday) -> String {
+        let symbols = Calendar.current.shortWeekdaySymbols
+        let index = weekday.rawValue - 1
+        return index >= 0 && index < symbols.count ? symbols[index] : ""
+    }
+
+    static func weekdayName(_ weekday: ProfileWeekday) -> String {
+        let symbols = Calendar.current.weekdaySymbols
+        let index = weekday.rawValue - 1
+        return index >= 0 && index < symbols.count ? symbols[index] : ""
+    }
+
+    static func clock(_ minute: Int) -> String {
+        String(format: "%02d:%02d", minute / 60, minute % 60)
+    }
+}

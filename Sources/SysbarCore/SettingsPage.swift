@@ -8,7 +8,7 @@ public enum SettingsPage: Hashable, Sendable {
     case notch
     case extensions, devices, about
     case system
-    case fans, keepAwake, shelf, clipboard, timer, switcher, commandBar, arrange, dictation, meetings, agentUsage, textRecognition, keyboardLight
+    case fans, keepAwake, shelf, clipboard, timer, switcher, commandBar, arrange, dictation, meetings, agentUsage, textRecognition, keyboardLight, profiles
     /// An added extension's own page, by its id.
     case addedExtension(String)
     case thisMac
@@ -22,7 +22,7 @@ public enum SettingsPage: Hashable, Sendable {
     /// The extensions' pages, opened from the Extensions list.
     public static let features: [SettingsPage] = [
         .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange,
-        .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight,
+        .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight, .profiles,
     ]
 
     /// Where the settings window opens when no page is asked for: the first row of the sidebar.

@@ -18,6 +18,8 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private let helper: HelperConnection
     private lazy var fansModule = FansModule(host: self, helper: helper)
     private lazy var keepAwakeModule = KeepAwakeModule(host: self, helper: helper)
+    private lazy var profilesModule = ProfilesModule(host: self, keepAwake: keepAwake)
+    private var profiles: ProfilesController { profilesModule.controller }
     private var fans: FanController { fansModule.controller }
     private var keepAwake: KeepAwakeController { keepAwakeModule.controller }
     private lazy var stashModule = StashModule(host: self)
@@ -40,7 +42,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var modules: [SysbarModule] = [
         fansModule, keepAwakeModule, stashModule, clipboardModule, timersModule,
         switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule, agentUsageModule,
-        textRecognitionModule, KeyboardLightModule(host: self),
+        textRecognitionModule, KeyboardLightModule(host: self), profilesModule,
     ]
     private lazy var dictationModule = DictationModule(host: self)
     private lazy var meetingsModule = MeetingsModule(host: self)
@@ -58,7 +60,8 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private let notch = NotchDisplays()
     private lazy var settingsWindow: SettingsWindowController = {
         let window = SettingsWindowController(
-            preferences: preferences, updater: updater, helper: helper, keepAwake: keepAwake, shelf: shelf, clipboard: clipboard
+            preferences: preferences, updater: updater, helper: helper, keepAwake: keepAwake, shelf: shelf, clipboard: clipboard,
+            profiles: profiles
         )
         window.openTab = { [weak self] in self?.showSection($0) }
         return window

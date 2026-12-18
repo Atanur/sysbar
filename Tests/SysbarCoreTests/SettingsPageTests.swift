@@ -48,7 +48,7 @@ import Testing
         #expect(Set(pages).count == pages.count)
         let expected: [SettingsPage] = [
             .general, .notch, .extensions, .devices, .about,
-            .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight,
+            .system, .fans, .keepAwake, .shelf, .clipboard, .timer, .switcher, .commandBar, .arrange, .dictation, .meetings, .agentUsage, .textRecognition, .keyboardLight, .profiles,
             .thisMac, .device(first), .findDevices,
         ]
         #expect(Set(pages) == Set(expected))
