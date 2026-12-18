@@ -219,6 +219,7 @@ extension Preferences {
         case .agentUsage: \.agentUsageEnabled
         case .textRecognition: \.ocrEnabled
         case .keyboardLight: \.keyboardLightEnabled
+        case .colorPicker: \.colorPickerEnabled
         }
     }
 
@@ -336,6 +337,7 @@ extension FeatureID {
         case .agentUsage: L("Agent usage")
         case .textRecognition: L("Text from screen")
         case .keyboardLight: L("Keyboard light")
+        case .colorPicker: L("Color picker")
         case .devices: L("Devices")
         }
     }
