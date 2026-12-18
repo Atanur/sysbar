@@ -101,6 +101,21 @@ public enum PowerManagementSetting {
         return false
     }
 
+    /// Whether Low Power Mode is on, from `pmset -g` output; nil when the Mac does not list it.
+    public static func lowPowerMode(in output: String) -> Bool? {
+        for line in output.split(whereSeparator: \.isNewline) {
+            let fields = line.split(whereSeparator: { $0 == " " || $0 == "\t" })
+            if fields.count >= 2, fields[0] == "lowpowermode" { return fields[1] == "1" }
+        }
+        return nil
+    }
+
+    /// The Low Power Mode setting; nil if `pmset` could not be run or the Mac has no such mode.
+    public static func readLowPowerMode() -> Bool? {
+        guard let result = run(["-g"]), result.status == 0 else { return nil }
+        return lowPowerMode(in: result.output)
+    }
+
     /// The current setting; nil if `pmset` could not be run. Needs no privileges.
     public static func readSleepDisabled() -> Bool? {
         guard let result = run(["-g"]), result.status == 0 else { return nil }

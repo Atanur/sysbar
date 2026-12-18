@@ -18,6 +18,13 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private let helper: HelperConnection
     private lazy var fansModule = FansModule(host: self, helper: helper)
     private lazy var keepAwakeModule = KeepAwakeModule(host: self, helper: helper)
+    private lazy var profilesService = ProfilesService(
+        preferences: preferences,
+        providers: modules.compactMap(\.profileActionProvider)
+            + [SystemProfileProvider(), DisplayProfileProvider(), ConnectionsProfileProvider(), AudioProfileProvider(),
+               LowPowerProfileProvider(helper: helper), DisplayRoutingProfileProvider(), LayoutProfileProvider(preferences: preferences), ExtensionSwitchProfileProvider(preferences: preferences)]
+    )
+    private var profiles: ProfilesController { profilesService.controller }
     private var fans: FanController { fansModule.controller }
     private var keepAwake: KeepAwakeController { keepAwakeModule.controller }
     private lazy var stashModule = StashModule(host: self)
@@ -32,6 +39,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private var timers: TimerController { timersModule.controller }
     private lazy var timerItem = TimerStatusItem(timers: timers)
     /// The window switcher under the notch.
+    private lazy var keyboardLightModule = KeyboardLightModule(host: self)
     private lazy var switcherModule = SwitcherModule(host: self)
     private lazy var commandBarModule = CommandBarModule(host: self)
     private var commandBar: CommandBarController { commandBarModule.bar }
@@ -40,7 +48,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private lazy var modules: [SysbarModule] = [
         fansModule, keepAwakeModule, stashModule, clipboardModule, timersModule,
         switcherModule, commandBarModule, ArrangeModule(host: self), dictationModule, meetingsModule, agentUsageModule,
-        textRecognitionModule, KeyboardLightModule(host: self),
+        textRecognitionModule, keyboardLightModule,
     ]
     private lazy var dictationModule = DictationModule(host: self)
     private lazy var meetingsModule = MeetingsModule(host: self)
@@ -58,7 +66,8 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private let notch = NotchDisplays()
     private lazy var settingsWindow: SettingsWindowController = {
         let window = SettingsWindowController(
-            preferences: preferences, updater: updater, helper: helper, keepAwake: keepAwake, shelf: shelf, clipboard: clipboard
+            preferences: preferences, updater: updater, helper: helper, keepAwake: keepAwake, shelf: shelf, clipboard: clipboard,
+            profiles: profiles
         )
         window.openTab = { [weak self] in self?.showSection($0) }
         return window
@@ -166,6 +175,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             MainActor.assumeIsolated {
                 self?.remoteMonitor.closeConnections()
                 self?.modules.forEach { $0.appWillTerminate() }
+                self?.profilesService.appWillTerminate()
             }
         }
 
@@ -206,6 +216,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         history = history.appending(snapshot)
         lastSnapshot = snapshot
         modules.forEach { $0.receive(snapshot) }
+        profilesService.receive(snapshot)
         viewModel?.history = history
         refreshMenuBar(snapshot)
         updateDescription(snapshot)
@@ -371,6 +382,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             module.sync()
             shortcuts.merge(module.shortcuts) { $1 }
         }
+        profilesService.sync()
         hotKeys.apply(shortcuts.compactMapValues { $0 })
         modules.forEach { $0.shortcutsRegistered(failed: hotKeys.failed) }
     }

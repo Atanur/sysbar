@@ -14,12 +14,14 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
     private let keepAwake: KeepAwakeController
     private let shelf: ShelfController
     private let clipboard: ClipboardController
+    private let profiles: ProfilesController
     private let navigation = SettingsNavigation()
     private var window: NSWindow?
 
     init(
         preferences: Preferences, updater: UpdateChecker, helper: HelperConnection,
-        keepAwake: KeepAwakeController, shelf: ShelfController, clipboard: ClipboardController
+        keepAwake: KeepAwakeController, shelf: ShelfController, clipboard: ClipboardController,
+        profiles: ProfilesController
     ) {
         self.preferences = preferences
         self.updater = updater
@@ -27,6 +29,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         self.keepAwake = keepAwake
         self.shelf = shelf
         self.clipboard = clipboard
+        self.profiles = profiles
     }
 
     /// Opens the island or the menu bar's panel on a tab, for a page's "Open tab" button.
@@ -52,7 +55,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
 
         let controller = NSHostingController(rootView: SettingsView(
             preferences: preferences, updater: updater, helper: helper, keepAwake: keepAwake, shelf: shelf, clipboard: clipboard,
-            navigation: navigation
+            profiles: profiles, navigation: navigation
         ))
         let window = NSWindow(contentViewController: controller)
         window.title = "Sysbar"

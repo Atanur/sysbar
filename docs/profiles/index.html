@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profiles: change Sysbar and your Mac by charger, app, schedule or display — Sysbar</title>
+<meta name="description" content="A profile switches what Sysbar and your Mac do for you when the charger, an app, the time or a display changes, and puts everything back afterwards. Free, for macOS 14+.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sysbar.atanur.dev/profiles/">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/page.css?v=ed50a4861e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sysbar">
+<meta property="og:url" content="https://sysbar.atanur.dev/profiles/">
+<meta property="og:title" content="Profiles: change Sysbar and your Mac by charger, app, schedule or display — Sysbar">
+<meta property="og:description" content="A profile switches what Sysbar and your Mac do for you when the charger, an app, the time or a display changes, and puts everything back afterwards. Free, for macOS 14+.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sysbar.atanur.dev/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sysbar: everything you reach for, around the notch. Everyday Mac tools in one native app.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profiles: change Sysbar and your Mac by charger, app, schedule or display — Sysbar">
+<meta name="twitter:description" content="A profile switches what Sysbar and your Mac do for you when the charger, an app, the time or a display changes, and puts everything back afterwards. Free, for macOS 14+.">
+<meta name="twitter:image" content="https://sysbar.atanur.dev/assets/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://sysbar.atanur.dev/profiles/",
+   "url": "https://sysbar.atanur.dev/profiles/",
+   "name": "Profiles: change Sysbar and your Mac by charger, app, schedule or display — Sysbar",
+   "description": "A profile switches what Sysbar and your Mac do for you when the charger, an app, the time or a display changes, and puts everything back afterwards. Free, for macOS 14+.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sysbar.atanur.dev/#website"
+   },
+   "about": {
+    "@id": "https://sysbar.atanur.dev/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Sysbar",
+     "item": "https://sysbar.atanur.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Profiles",
+     "item": "https://sysbar.atanur.dev/profiles/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Profiles an extension?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is a part of Sysbar with its own row in the Settings sidebar. It can switch extensions on and off and use what each of them offers, but it has no switch of its own."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I turn a profile on by hand?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Profiles are automatic: they turn on when a trigger holds. To make one that is always on unless another matches, give it the Always trigger and put it last. The switch on each row turns a profile off without deleting it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if two profiles match?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The first one in the list wins. Drag rows to change which comes first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a profile change my settings for good?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. When it ends, what it changed is put back, and if Sysbar was killed first, extensions and the notch's look are put back at the next launch. Shortcuts and scripts are the exception, because they cannot be undone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is Low Power Mode not working?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "macOS lets only an administrator change it, so it goes through Sysbar's helper. Set the helper up from the Keep awake or Fans tab, and approve it in System Settings › Login Items."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I share my profiles?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Export a profile and send the file. Whoever imports it gets the profile switched off, without any shortcut or script it held."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><rect width="26" height="26" rx="6.5" fill="#131416"/><rect x="6" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="11.5" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><rect x="17" y="5" width="3" height="16" rx="1.5" fill="#5a5a60"/><g class="rise"><rect class="lv b1" x="6" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g><g class="rise"><rect class="lv b2" x="11.5" y="5" width="3" height="16" rx="1.5" fill="#e8874a"/></g><g class="rise"><rect class="lv b3" x="17" y="5" width="3" height="16" rx="1.5" fill="#f5f5f7"/></g></svg><span>Sysbar</span></a>
+    <div class="links">
+      <a href="/#placement">Features</a>
+      <a href="/changelog/">What's new</a>
+      <a href="https://github.com/Atanur/sysbar">GitHub</a>
+      <a class="cta" href="/#install">Install</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Sysbar</a><span aria-hidden="true">›</span><span aria-current="page">Profiles</span></nav>
+<header class="hero">
+    <p class="eyebrow">Profiles</p>
+    <h1>Let your Mac change itself for the moment you are in.</h1>
+    <p class="lead">A profile is a name, the things that turn it on, and what it does while it is on. Plug in the charger, open Xcode, reach 11 pm or connect a second display, and Sysbar keeps the Mac awake, sets the keyboard light and brightness, or even changes which extensions are on and how the notch looks. When the moment ends, everything it changed goes back.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Where it is</h2>
+      <p>Profiles is part of Sysbar itself, not an extension: it has its own row in the Settings sidebar and no switch to turn on, and it can use what every extension offers. Open <strong>Settings › Profiles</strong>. Five starter profiles are already in the list, all switched off: <strong>Coding</strong>, <strong>Night</strong>, <strong>Focus</strong>, <strong>Desk</strong> and <strong>Battery</strong>. Turn one on with its switch, open it to change it, or duplicate it and start from there.</p>
+    </section>
+
+    <section>
+      <h2>What turns a profile on</h2>
+      <p>A profile is on while any of its triggers holds, and off when none does. A profile with no trigger never turns on. Triggers are:</p>
+      <ul>
+        <li>the charger is plugged in, or the Mac is on battery;</li>
+        <li>the battery is at or below, or at or above, a level you choose;</li>
+        <li>an app is open, chosen from your Applications folder;</li>
+        <li>a schedule: days of the week and a start and end time, which can run past midnight (the same start and end means all day);</li>
+        <li>an external display is connected, or there is none;</li>
+        <li>you have been away from the keyboard for a number of minutes;</li>
+        <li><strong>Always</strong>, which holds all the time, for a profile that should be on when no profile above it is.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What a profile can do</h2>
+      <p>Press <strong>Add action</strong> in a profile and search the list. Each extension offers what it can do, so the choices are the ones you already know:</p>
+      <ul>
+        <li><strong>Keep awake</strong>: 1 hour, 4 hours, until off, until a time, while charging, while an app is open, or turn it off, and moving the mouse when idle.</li>
+        <li><strong>Keyboard light</strong>: on at a brightness, off, or one of its modes (off when idle, typing glow, typing speed, breathing).</li>
+        <li><strong>Fans</strong>: automatic, or a speed you choose. <strong>Timers</strong>: start or stop Focus.</li>
+        <li><strong>Display brightness</strong> and <strong>volume</strong> as a percentage.</li>
+        <li><strong>Wi-Fi</strong>, <strong>Bluetooth</strong> and <strong>Low Power Mode</strong> on or off.</li>
+        <li><strong>Sound output and input</strong>, picked by device name, and with a second display, <strong>mirroring</strong> and which display is the <strong>main display</strong>.</li>
+        <li><strong>Extensions that are on</strong>: exactly the extensions you tick are on, and the rest are off. A Work profile can have Dictation and Meetings on, and a Personal one only Clipboard.</li>
+        <li><strong>Notch and menu bar</strong>: where Sysbar sits, when its island shows, how it opens, its background and icons, the menu bar readouts and whether the apps list is shown. Each setting can be left as it is, and a button takes how Sysbar looks now.</li>
+        <li><strong>Run a shortcut</strong> from the Shortcuts app, chosen from your own list, and <strong>run scripts</strong>: shell commands, one per line, shown just as they will run.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Which profile wins</h2>
+      <p>Only one profile is on at a time. The first profile in the list whose triggers hold wins, so put the specific ones at the top and a catch-all below. Drag a row by its handle to change the order. A Work profile triggered by an app, with a Personal one below it that has the <strong>Always</strong> trigger, switches between the two for you.</p>
+    </section>
+
+    <section>
+      <h2>Everything is put back</h2>
+      <p>When a profile ends, or another takes over, the settings it changed return to how they were: keep awake, the keyboard light, brightness, volume, Wi-Fi, Bluetooth, the sound devices, the displays, the extensions and the look of the notch. If you edit the profile that is on, it is put back and applied again. A setting that two profiles both change keeps the value it had before the first one.</p>
+      <p>Extensions and the notch's look are saved to disk while a profile has changed them, so if Sysbar is killed instead of quit, they are put back at the next launch. Shortcuts and scripts run only when the profile turns on and are not undone.</p>
+    </section>
+
+    <section>
+      <h2>Duplicate, export and import</h2>
+      <p><strong>Duplicate</strong> in a profile, or from its right-click menu, adds a copy below it, switched off. <strong>Export</strong> saves one profile, or <strong>Export all</strong> saves every profile, to a <code>.sysbarprofiles</code> file for a backup, another Mac or a friend. <strong>Import</strong> reads such a file.</p>
+      <p>A file is never trusted. Imported profiles get new identities and arrive switched off, numbers are kept in range, anything this version does not know is left out, and <strong>shortcuts and scripts are never imported</strong>, so a file cannot run anything on your Mac.</p>
+    </section>
+
+    <section>
+      <h2>Privacy and access</h2>
+      <p>Profiles watches the charger, battery, open apps, displays, idle time and the clock on your Mac, and nothing leaves it. Some actions need what they would need anywhere else: Low Power Mode goes through Sysbar's helper, which you approve once in Settings, and running a shortcut or a script runs it as you.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is Profiles an extension?</summary>
+        <div><p>No. It is a part of Sysbar with its own row in the Settings sidebar. It can switch extensions on and off and use what each of them offers, but it has no switch of its own.</p></div></details>
+      <details class="q"><summary>Can I turn a profile on by hand?</summary>
+        <div><p>Profiles are automatic: they turn on when a trigger holds. To make one that is always on unless another matches, give it the Always trigger and put it last. The switch on each row turns a profile off without deleting it.</p></div></details>
+      <details class="q"><summary>What if two profiles match?</summary>
+        <div><p>The first one in the list wins. Drag rows to change which comes first.</p></div></details>
+      <details class="q"><summary>Does a profile change my settings for good?</summary>
+        <div><p>No. When it ends, what it changed is put back, and if Sysbar was killed first, extensions and the notch's look are put back at the next launch. Shortcuts and scripts are the exception, because they cannot be undone.</p></div></details>
+      <details class="q"><summary>Why is Low Power Mode not working?</summary>
+        <div><p>macOS lets only an administrator change it, so it goes through Sysbar's helper. Set the helper up from the Keep awake or Fans tab, and approve it in System Settings › Login Items.</p></div></details>
+      <details class="q"><summary>Can I share my profiles?</summary>
+        <div><p>Yes. Export a profile and send the file. Whoever imports it gets the profile switched off, without any shortcut or script it held.</p></div></details>
+    </section>
+  </div>
+
+  <section class="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get Sysbar</h2>
+    <p>Free and open source, for macOS 14 or later on Apple silicon. Install it with Homebrew or download the app.</p>
+    <div class="get-row">
+      <a class="btn" href="https://github.com/Atanur/sysbar/releases/latest">Download for macOS</a>
+      <code class="brew" dir="ltr">brew install --cask atanur/sysbar/sysbar</code>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">More about Sysbar</h2>
+    <ul>
+      <li><a href="/system-monitor/"><b>Menu bar monitor</b><span>CPU, GPU, memory, power, disk and network in the menu bar, with graphs and the busiest apps.</span></a></li>
+      <li><a href="/notch/"><b>Around the notch</b><span>Your tools in two ears beside the notch, and a panel that grows from under it.</span></a></li>
+      <li><a href="/keep-awake/"><b>Keep awake</b><span>Keep the Mac awake, even with the lid closed, for as long as you choose.</span></a></li>
+      <li><a href="/fan-control/"><b>Temperatures and fans</b><span>Temperatures, a heat warning that names the cause, and manual fan control.</span></a></li>
+      <li><a href="/clipboard-history/"><b>Clipboard history</b><span>Search what you copied, on this Mac only. Off until you turn it on.</span></a></li>
+      <li><a href="/stash/"><b>Stash</b><span>Park files, text and links in named stashes, and drag files to the notch to file them.</span></a></li>
+      <li><a href="/timers/"><b>Timers</b><span>Focus rounds with breaks, and countdowns, shown as rings beside the notch.</span></a></li>
+      <li><a href="/window-switcher/"><b>Switcher</b><span>Hold ⌘ and press Tab for a row of every window, on every desktop, under the notch.</span></a></li>
+      <li><a href="/arrange-windows/"><b>Arrange</b><span>Halves, thirds, quarters and displays: move and size the front window from the keyboard.</span></a></li>
+      <li><a href="/dictation/"><b>Dictation</b><span>Hold fn⇧ and speak: Whisper turns it into text on the Mac and types it where you are.</span></a></li>
+      <li><a href="/meetings/"><b>Meetings</b><span>Record a call in Zoom, Teams or Meet, and get it written down on your Mac, with who said what.</span></a></li>
+      <li><a href="/server-monitoring/"><b>Servers over SSH</b><span>Watch Linux servers and other Macs over SSH, with nothing installed on them.</span></a></li>
+      <li><a href="/command-bar/"><b>Command Bar</b><span>Press ⌘Space for apps, files, sums, units, currencies and translations, under the notch.</span></a></li>
+      <li><a href="/extensions/"><b>Extensions</b><span>Turn each feature on or off, or write your own extension: a folder with a manifest and a JavaScript file.</span></a></li>
+      <li><a href="/agent-usage/"><b>Agent usage</b><span>How much of your coding agents' limits is used, and when they reset, as a tab and as icons beside the notch.</span></a></li>
+      <li><a href="/text-from-screen/"><b>Text from screen</b><span>Draw a rectangle on the screen and the text in it is copied, read on your Mac, from a shortcut or the Command Bar.</span></a></li>
+      <li><a href="/keyboard-light/"><b>Keyboard light</b><span>Set the MacBook keyboard backlight by hand, or let it go out when idle, glow as you type or breathe.</span></a></li>
+      <li><a href="/istat-menus-alternative/"><b>iStat Menus alternative</b><span>A free, open-source system monitor for the Mac menu bar and notch, if you want one without paying.</span></a></li>
+      <li><a href="/why-is-my-mac-slow/"><b>Why is my Mac slow?</b><span>Check CPU, memory, heat, disk and network to find what is slowing your Mac down.</span></a></li>
+      <li><a href="/macbook-running-hot/"><b>MacBook running hot</b><span>Why a MacBook runs hot, which app is heating it up, and what the fans are doing.</span></a></li>
+      <li><a href="/mac-menu-bar-apps/"><b>Menu bar utilities</b><span>A system monitor plus clipboard, timers, keep awake and more, in one free app. Each is off until you choose it.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot" aria-label="Site">
+  <div class="foot-top">
+    <div>
+      <p class="foot-brand"><img src="/assets/icon.png" width="26" height="26" alt=""><span>Sysbar</span></p>
+      <p class="foot-tag">Everyday Mac tools around the notch, in one native app.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <div>
+        <h2>Guides</h2>
+        <ul>
+          <li><a href="/system-monitor/">Menu bar monitor</a></li>
+          <li><a href="/notch/">Around the notch</a></li>
+          <li><a href="/profiles/">Profiles</a></li>
+          <li><a href="/keep-awake/">Keep awake</a></li>
+          <li><a href="/fan-control/">Temperatures and fans</a></li>
+          <li><a href="/clipboard-history/">Clipboard history</a></li>
+          <li><a href="/stash/">Stash</a></li>
+          <li><a href="/timers/">Timers</a></li>
+          <li><a href="/window-switcher/">Switcher</a></li>
+          <li><a href="/arrange-windows/">Arrange</a></li>
+          <li><a href="/dictation/">Dictation</a></li>
+          <li><a href="/meetings/">Meetings</a></li>
+          <li><a href="/server-monitoring/">Servers over SSH</a></li>
+          <li><a href="/command-bar/">Command Bar</a></li>
+          <li><a href="/extensions/">Extensions</a></li>
+          <li><a href="/agent-usage/">Agent usage</a></li>
+          <li><a href="/text-from-screen/">Text from screen</a></li>
+          <li><a href="/keyboard-light/">Keyboard light</a></li>
+          <li><a href="/istat-menus-alternative/">iStat Menus alternative</a></li>
+          <li><a href="/why-is-my-mac-slow/">Why is my Mac slow?</a></li>
+          <li><a href="/macbook-running-hot/">MacBook running hot</a></li>
+          <li><a href="/mac-menu-bar-apps/">Menu bar utilities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <ul>
+          <li><a href="/changelog/">Changelog</a></li>
+          <li><a href="https://github.com/Atanur/sysbar">Source on GitHub</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/ACCESSIBILITY.md">Accessibility</a></li>
+          <li><a href="https://github.com/Atanur/sysbar/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="foot-base"><p>© 2026 Atanur</p><p class="langs"><span aria-current="page" lang="en">English</span><span aria-hidden="true"> · </span><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true"> · </span><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a><span aria-hidden="true"> · </span><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a><span aria-hidden="true"> · </span><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a><span aria-hidden="true"> · </span><a href="/it/" hreflang="it" lang="it" dir="ltr">Italiano</a><span aria-hidden="true"> · </span><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a><span aria-hidden="true"> · </span><a href="/ko/" hreflang="ko" lang="ko" dir="ltr">한국어</a><span aria-hidden="true"> · </span><a href="/nl/" hreflang="nl" lang="nl" dir="ltr">Nederlands</a><span aria-hidden="true"> · </span><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a><span aria-hidden="true"> · </span><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a><span aria-hidden="true"> · </span><a href="/tr/" hreflang="tr" lang="tr" dir="ltr">Türkçe</a><span aria-hidden="true"> · </span><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" dir="ltr">简体中文</a></p></div>
+</footer>
+</body>
+</html>

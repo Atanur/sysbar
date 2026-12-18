@@ -103,6 +103,9 @@ final class Preferences: ObservableObject {
         static let keyboardLightFlashesForTimers = "keyboardLightFlashesForTimers"
         static let keyboardLightPulsesForHeat = "keyboardLightPulsesForHeat"
         static let keyboardLightDimsForRecording = "keyboardLightDimsForRecording"
+        static let profiles = "profiles"
+        /// Set once the starter profiles were put in, so deleting them all does not bring them back.
+        static let profilesSeeded = "profilesSeeded"
         static let ocrShortcut = "ocrShortcut"
         static let ocrLanguages = "ocrLanguages"
         static let dictationTrigger = "dictationTrigger"
@@ -347,6 +350,12 @@ final class Preferences: ObservableObject {
     /// How early the heat warning comes.
     @Published var heatWarning: HeatWarning {
         didSet { defaults.set(heatWarning.rawValue, forKey: Key.heatWarning) }
+    }
+
+    /// Profiles: named bundles of triggers and actions that switch Sysbar's settings and extensions
+    /// for the user. They live in the sidebar as part of Sysbar, not as an extension.
+    @Published var profiles: [Profile] {
+        didSet { persistProfiles() }
     }
 
     /// The window switcher, under the notch. Off until the user turns it on.
@@ -740,6 +749,8 @@ final class Preferences: ObservableObject {
         keyboardLightFlashesForTimers = defaults.object(forKey: Key.keyboardLightFlashesForTimers) as? Bool ?? true
         keyboardLightPulsesForHeat = defaults.object(forKey: Key.keyboardLightPulsesForHeat) as? Bool ?? true
         keyboardLightDimsForRecording = defaults.object(forKey: Key.keyboardLightDimsForRecording) as? Bool ?? true
+        profiles = defaults.data(forKey: Key.profiles)
+            .flatMap { try? JSONDecoder().decode([Profile].self, from: $0) }?.map { $0.normalized() } ?? []
         ocrShortcut = defaults.data(forKey: Key.ocrShortcut).flatMap { try? JSONDecoder().decode(KeyShortcut.self, from: $0) }
         ocrLanguages = defaults.stringArray(forKey: Key.ocrLanguages) ?? []
         dictationTrigger = defaults.data(forKey: Key.dictationTrigger)
@@ -777,6 +788,7 @@ final class Preferences: ObservableObject {
         // Anything that fails validation is dropped, so edited or corrupt stored data can never
         // put an option-like value into an ssh command line.
         devices = Self.decodeDevices(defaults.data(forKey: Key.remoteDevices)).filter { $0.problems.isEmpty }
+        seedExampleProfilesIfNeeded()
     }
 
     // MARK: Menu bar and cards
@@ -946,6 +958,8 @@ final class Preferences: ObservableObject {
         keyboardLightFlashesForTimers = true
         keyboardLightPulsesForHeat = true
         keyboardLightDimsForRecording = true
+        profiles = []
+        defaults.removeObject(forKey: Key.profilesSeeded)
         ocrShortcut = nil
         ocrLanguages = []
         dictationEnabled = false
@@ -1018,6 +1032,90 @@ final class Preferences: ObservableObject {
     private static func decodeDevices(_ data: Data?) -> [RemoteDevice] {
         guard let data else { return [] }
         return (try? JSONDecoder().decode([RemoteDevice].self, from: data)) ?? []
+    }
+
+    // MARK: Profiles
+
+    func profile(id: UUID) -> Profile? {
+        profiles.first { $0.id == id }
+    }
+
+    /// Adds the profile at the end of the list, or replaces the one with the same id.
+    func saveProfile(_ profile: Profile) {
+        if let index = profiles.firstIndex(where: { $0.id == profile.id }) {
+            profiles[index] = profile
+        } else {
+            profiles.append(profile)
+        }
+    }
+
+    /// Changes a profile in place, ignoring an id that is no longer in the list.
+    func updateProfile(_ id: UUID, _ change: (inout Profile) -> Void) {
+        guard let index = profiles.firstIndex(where: { $0.id == id }) else { return }
+        var profile = profiles[index]
+        change(&profile)
+        profiles[index] = profile
+    }
+
+    /// Adds a copy of the profile right below it, off, and returns it.
+    @discardableResult
+    func duplicateProfile(_ id: UUID) -> Profile? {
+        guard let index = profiles.firstIndex(where: { $0.id == id }) else { return nil }
+        let copy = profiles[index].duplicated()
+        var list = profiles
+        list.insert(copy, at: index + 1)
+        profiles = list
+        return copy
+    }
+
+    /// Adds profiles read from a file at the end of the list.
+    func appendProfiles(_ imported: [Profile]) {
+        guard !imported.isEmpty else { return }
+        profiles = profiles + imported
+    }
+
+    func deleteProfile(_ id: UUID) {
+        profiles.removeAll { $0.id == id }
+    }
+
+    /// Moves a profile one place earlier (-1) or later (+1) in the list, which is also their order
+    /// of precedence when more than one matches.
+    func moveProfile(_ id: UUID, by offset: Int) {
+        guard let index = profiles.firstIndex(where: { $0.id == id }) else { return }
+        let target = index + offset
+        guard profiles.indices.contains(target) else { return }
+        var copy = profiles
+        copy.swapAt(index, target)
+        profiles = copy
+    }
+
+    /// Moves a profile in front of another one, or to the end when `targetID` is nil. Used by
+    /// dragging a row to a new place in the list.
+    func moveProfile(_ draggedID: UUID, before targetID: UUID?) {
+        guard draggedID != targetID,
+              let from = profiles.firstIndex(where: { $0.id == draggedID }) else { return }
+        var copy = profiles
+        let moved = copy.remove(at: from)
+        if let targetID, let to = copy.firstIndex(where: { $0.id == targetID }) {
+            copy.insert(moved, at: to)
+        } else {
+            copy.append(moved)
+        }
+        if copy != profiles { profiles = copy }
+    }
+
+    /// Puts the five starter profiles in the first time Sysbar runs with Profiles, switched off so
+    /// nothing changes until the user turns one on. Once seeded they never come back after being deleted.
+    private func seedExampleProfilesIfNeeded() {
+        guard profiles.isEmpty, !defaults.bool(forKey: Key.profilesSeeded) else { return }
+        defaults.set(true, forKey: Key.profilesSeeded)
+        profiles = Profile.examples()
+    }
+
+    private func persistProfiles() {
+        if let data = try? JSONEncoder().encode(profiles) {
+            defaults.set(data, forKey: Key.profiles)
+        }
     }
 }
 

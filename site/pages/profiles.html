@@ -1,0 +1,88 @@
+<!--
+title: Profiles: change Sysbar and your Mac by charger, app, schedule or display — Sysbar
+description: A profile switches what Sysbar and your Mac do for you when the charger, an app, the time or a display changes, and puts everything back afterwards. Free, for macOS 14+.
+path: /profiles/
+crumb: Profiles
+card: Name a set of changes, such as keep awake, brightness and which extensions are on, and let the charger, an app or the clock switch it on.
+order: 7
+-->
+  <header class="hero">
+    <p class="eyebrow">Profiles</p>
+    <h1>Let your Mac change itself for the moment you are in.</h1>
+    <p class="lead">A profile is a name, the things that turn it on, and what it does while it is on. Plug in the charger, open Xcode, reach 11 pm or connect a second display, and Sysbar keeps the Mac awake, sets the keyboard light and brightness, or even changes which extensions are on and how the notch looks. When the moment ends, everything it changed goes back.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Where it is</h2>
+      <p>Profiles is part of Sysbar itself, not an extension: it has its own row in the Settings sidebar and no switch to turn on, and it can use what every extension offers. Open <strong>Settings › Profiles</strong>. Five starter profiles are already in the list, all switched off: <strong>Coding</strong>, <strong>Night</strong>, <strong>Focus</strong>, <strong>Desk</strong> and <strong>Battery</strong>. Turn one on with its switch, open it to change it, or duplicate it and start from there.</p>
+    </section>
+
+    <section>
+      <h2>What turns a profile on</h2>
+      <p>A profile is on while any of its triggers holds, and off when none does. A profile with no trigger never turns on. Triggers are:</p>
+      <ul>
+        <li>the charger is plugged in, or the Mac is on battery;</li>
+        <li>the battery is at or below, or at or above, a level you choose;</li>
+        <li>an app is open, chosen from your Applications folder;</li>
+        <li>a schedule: days of the week and a start and end time, which can run past midnight (the same start and end means all day);</li>
+        <li>an external display is connected, or there is none;</li>
+        <li>you have been away from the keyboard for a number of minutes;</li>
+        <li><strong>Always</strong>, which holds all the time, for a profile that should be on when no profile above it is.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What a profile can do</h2>
+      <p>Press <strong>Add action</strong> in a profile and search the list. Each extension offers what it can do, so the choices are the ones you already know:</p>
+      <ul>
+        <li><strong>Keep awake</strong>: 1 hour, 4 hours, until off, until a time, while charging, while an app is open, or turn it off, and moving the mouse when idle.</li>
+        <li><strong>Keyboard light</strong>: on at a brightness, off, or one of its modes (off when idle, typing glow, typing speed, breathing).</li>
+        <li><strong>Fans</strong>: automatic, or a speed you choose. <strong>Timers</strong>: start or stop Focus.</li>
+        <li><strong>Display brightness</strong> and <strong>volume</strong> as a percentage.</li>
+        <li><strong>Wi-Fi</strong>, <strong>Bluetooth</strong> and <strong>Low Power Mode</strong> on or off.</li>
+        <li><strong>Sound output and input</strong>, picked by device name, and with a second display, <strong>mirroring</strong> and which display is the <strong>main display</strong>.</li>
+        <li><strong>Extensions that are on</strong>: exactly the extensions you tick are on, and the rest are off. A Work profile can have Dictation and Meetings on, and a Personal one only Clipboard.</li>
+        <li><strong>Notch and menu bar</strong>: where Sysbar sits, when its island shows, how it opens, its background and icons, the menu bar readouts and whether the apps list is shown. Each setting can be left as it is, and a button takes how Sysbar looks now.</li>
+        <li><strong>Run a shortcut</strong> from the Shortcuts app, chosen from your own list, and <strong>run scripts</strong>: shell commands, one per line, shown just as they will run.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Which profile wins</h2>
+      <p>Only one profile is on at a time. The first profile in the list whose triggers hold wins, so put the specific ones at the top and a catch-all below. Drag a row by its handle to change the order. A Work profile triggered by an app, with a Personal one below it that has the <strong>Always</strong> trigger, switches between the two for you.</p>
+    </section>
+
+    <section>
+      <h2>Everything is put back</h2>
+      <p>When a profile ends, or another takes over, the settings it changed return to how they were: keep awake, the keyboard light, brightness, volume, Wi-Fi, Bluetooth, the sound devices, the displays, the extensions and the look of the notch. If you edit the profile that is on, it is put back and applied again. A setting that two profiles both change keeps the value it had before the first one.</p>
+      <p>Extensions and the notch's look are saved to disk while a profile has changed them, so if Sysbar is killed instead of quit, they are put back at the next launch. Shortcuts and scripts run only when the profile turns on and are not undone.</p>
+    </section>
+
+    <section>
+      <h2>Duplicate, export and import</h2>
+      <p><strong>Duplicate</strong> in a profile, or from its right-click menu, adds a copy below it, switched off. <strong>Export</strong> saves one profile, or <strong>Export all</strong> saves every profile, to a <code>.sysbarprofiles</code> file for a backup, another Mac or a friend. <strong>Import</strong> reads such a file.</p>
+      <p>A file is never trusted. Imported profiles get new identities and arrive switched off, numbers are kept in range, anything this version does not know is left out, and <strong>shortcuts and scripts are never imported</strong>, so a file cannot run anything on your Mac.</p>
+    </section>
+
+    <section>
+      <h2>Privacy and access</h2>
+      <p>Profiles watches the charger, battery, open apps, displays, idle time and the clock on your Mac, and nothing leaves it. Some actions need what they would need anywhere else: Low Power Mode goes through Sysbar's helper, which you approve once in Settings, and running a shortcut or a script runs it as you.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details class="q"><summary>Is Profiles an extension?</summary>
+        <div><p>No. It is a part of Sysbar with its own row in the Settings sidebar. It can switch extensions on and off and use what each of them offers, but it has no switch of its own.</p></div></details>
+      <details class="q"><summary>Can I turn a profile on by hand?</summary>
+        <div><p>Profiles are automatic: they turn on when a trigger holds. To make one that is always on unless another matches, give it the Always trigger and put it last. The switch on each row turns a profile off without deleting it.</p></div></details>
+      <details class="q"><summary>What if two profiles match?</summary>
+        <div><p>The first one in the list wins. Drag rows to change which comes first.</p></div></details>
+      <details class="q"><summary>Does a profile change my settings for good?</summary>
+        <div><p>No. When it ends, what it changed is put back, and if Sysbar was killed first, extensions and the notch's look are put back at the next launch. Shortcuts and scripts are the exception, because they cannot be undone.</p></div></details>
+      <details class="q"><summary>Why is Low Power Mode not working?</summary>
+        <div><p>macOS lets only an administrator change it, so it goes through Sysbar's helper. Set the helper up from the Keep awake or Fans tab, and approve it in System Settings › Login Items.</p></div></details>
+      <details class="q"><summary>Can I share my profiles?</summary>
+        <div><p>Yes. Export a profile and send the file. Whoever imports it gets the profile switched off, without any shortcut or script it held.</p></div></details>
+    </section>
+  </div>

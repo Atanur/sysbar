@@ -108,6 +108,70 @@ final class KeyboardLightModule: SysbarModule {
     }
 }
 
+extension KeyboardLightModule: ProfileActionProvider {
+    var profileActionProvider: ProfileActionProvider? { self }
+
+    var profileActionOptions: [ProfileActionOption] {
+        let here = KeyboardLightController.isAvailableHere
+        let modes = KeyboardLightMode.allCases.enumerated().map { index, mode in
+            ProfileActionOption(
+                id: "keyboardLight.mode.\(mode.rawValue)", action: .keyboardLightMode(mode), title: mode.title,
+                subtitle: L("Mode"), symbol: mode.symbol, group: .keyboardLight, order: 2 + index, isAvailable: here
+            )
+        }
+        return [
+            ProfileActionOption(
+                id: "keyboardLight.on", action: .keyboardLight(.on(percent: 50)), title: L("On"),
+                subtitle: L("At a brightness you choose"), symbol: "light.max", group: .keyboardLight,
+                order: 0, isAvailable: here
+            ),
+            ProfileActionOption(
+                id: "keyboardLight.off", action: .keyboardLight(.off), title: L("Off"),
+                subtitle: "", symbol: "light.min", group: .keyboardLight, order: 1, isAvailable: here
+            ),
+        ] + modes
+    }
+
+    func handles(_ action: ProfileAction) -> Bool {
+        switch action {
+        case .keyboardLight, .keyboardLightMode: true
+        default: false
+        }
+    }
+
+    func captureProfileBaseline(for action: ProfileAction) -> ProfileBaseline {
+        if case .keyboardLightMode = action {
+            let previous = preferences.keyboardLightMode
+            return ProfileBaseline { [weak self] in self?.preferences.keyboardLightMode = previous }
+        }
+        controller.refresh()
+        let wasOn = controller.isOn
+        let level = controller.level
+        return ProfileBaseline { [weak self] in
+            guard let self else { return }
+            if wasOn {
+                _ = self.controller.setLevel(level)
+            } else {
+                _ = self.controller.setOn(false)
+            }
+        }
+    }
+
+    func applyProfileAction(_ action: ProfileAction) {
+        if case .keyboardLightMode(let mode) = action {
+            preferences.keyboardLightMode = mode
+            return
+        }
+        guard case .keyboardLight(let light) = action else { return }
+        switch light {
+        case .off:
+            _ = controller.setOn(false)
+        case .on(let percent):
+            _ = controller.setLevel(Float(min(max(percent, 1), 100)) / 100)
+        }
+    }
+}
+
 extension KeyboardLightMode {
     @MainActor var title: String {
         switch self {

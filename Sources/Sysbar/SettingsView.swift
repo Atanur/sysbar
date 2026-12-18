@@ -26,6 +26,7 @@ extension SettingsPage {
         case .agentUsage: L("Agent usage")
         case .textRecognition: L("Text from screen")
         case .keyboardLight: L("Keyboard light")
+        case .profiles: L("Profiles")
         case .general: L("General")
         case .extensions: L("Extensions")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.name ?? id
@@ -53,6 +54,7 @@ extension SettingsPage {
         case .agentUsage: L("How much of your coding tools' limits is used, by kind of limit")
         case .textRecognition: L("Reads the text in a region you draw")
         case .keyboardLight: L("Makes the keyboard backlight react to what you do")
+        case .profiles: L("Turns Sysbar's settings on and off for you, by charger, app, time and more")
         case .general: L("Language, startup, updates and reset")
         case .extensions: L("Every feature, and whether it is on")
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.description ?? ""
@@ -81,6 +83,7 @@ extension SettingsPage {
         case .agentUsage: "speedometer"
         case .textRecognition: "text.viewfinder"
         case .keyboardLight: "light.max"
+        case .profiles: "slider.horizontal.3"
         case .general: "gearshape"
         case .extensions: "puzzlepiece.extension"
         case .addedExtension(let id): ExtensionManager.shared.manifest(for: id)?.symbol ?? "puzzlepiece.extension"
@@ -158,6 +161,7 @@ struct SettingsView: View {
     let keepAwake: KeepAwakeController
     let shelf: ShelfController
     let clipboard: ClipboardController
+    let profiles: ProfilesController
     @ObservedObject var navigation: SettingsNavigation
     @ObservedObject private var extensions = ExtensionManager.shared
     @StateObject private var statuses = DeviceStatusStore()
@@ -167,7 +171,8 @@ struct SettingsView: View {
 
     init(
         preferences: Preferences, updater: UpdateChecker, helper: HelperConnection, keepAwake: KeepAwakeController,
-        shelf: ShelfController, clipboard: ClipboardController, navigation: SettingsNavigation
+        shelf: ShelfController, clipboard: ClipboardController, profiles: ProfilesController,
+        navigation: SettingsNavigation
     ) {
         self.preferences = preferences
         self.updater = updater
@@ -175,6 +180,7 @@ struct SettingsView: View {
         self.keepAwake = keepAwake
         self.shelf = shelf
         self.clipboard = clipboard
+        self.profiles = profiles
         self.navigation = navigation
         _permissions = StateObject(wrappedValue: PermissionWatch(preferences: preferences, helper: helper))
     }
@@ -315,6 +321,7 @@ struct SettingsView: View {
         case .agentUsage: AgentUsageSettingsPage(preferences: preferences)
         case .textRecognition: TextRecognitionSettingsPage(preferences: preferences)
         case .keyboardLight: KeyboardLightSettingsPage(preferences: preferences)
+        case .profiles: ProfilesSettingsPage(preferences: preferences, runtime: profiles)
         case .general: GeneralSettingsPage(preferences: preferences, updater: updater)
         case .extensions: ExtensionsPage(preferences: preferences, helper: helper)
         case .addedExtension(let id): AddedExtensionPage(extensions: .shared, preferences: preferences, id: id) { navigation.selection = .extensions }

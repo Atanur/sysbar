@@ -12,6 +12,9 @@ import Security
     /// Keeps the Mac awake with its lid closed (`enabled`), or lets it sleep again. Like manual
     /// fan speed it lapses unless asked for again within `FanControlLimits.leaseSeconds`.
     func setLidAwake(enabled: Bool, reply: @escaping (String?) -> Void)
+    /// Turns Low Power Mode on or off for every power source. Unlike the others it does not lapse:
+    /// it is a setting the user could also change, which the app puts back itself.
+    func setLowPowerMode(enabled: Bool, reply: @escaping (String?) -> Void)
 }
 
 public enum FanControlLimits {

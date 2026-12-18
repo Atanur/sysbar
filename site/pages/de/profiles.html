@@ -1,0 +1,72 @@
+<!--
+title: Profile: Sysbar und Ihren Mac nach Ladegerät, App, Zeitplan oder Display ändern — Sysbar
+description: Ein Profil ändert, was Sysbar und Ihr Mac tun, wenn sich Ladegerät, eine App, die Uhrzeit oder ein Display ändert, und stellt danach alles zurück. Kostenlos, für macOS 14+.
+path: /de/profiles/
+crumb: Profile
+card: Geben Sie einer Reihe von Änderungen einen Namen (Wachhalten, Helligkeit, welche Erweiterungen an sind) und lassen Sie Ladegerät, App oder Uhr sie einschalten.
+lang: de
+translation-of: /profiles/
+order: 7
+-->
+  <header class="hero">
+    <p class="eyebrow">Profile</p>
+    <h1>Lassen Sie Ihren Mac sich auf den Moment einstellen, in dem Sie sind.</h1>
+    <p class="lead">Ein Profil besteht aus einem Namen, dem, was es einschaltet, und dem, was es tut, solange es an ist. Ladegerät anschließen, Xcode öffnen, 23 Uhr erreichen oder ein zweites Display anschließen: Sysbar hält den Mac wach, stellt Tastaturlicht und Helligkeit ein und ändert sogar, welche Erweiterungen an sind und wie die Notch aussieht. Endet der Moment, wird alles zurückgestellt.</p>
+  </header>
+
+  <div class="body">
+    <section>
+      <h2>Wo es ist</h2>
+      <p>Profile sind keine Erweiterung, sondern Teil von Sysbar selbst: eine eigene Zeile in der Seitenleiste der Einstellungen, ohne Schalter, und sie können nutzen, was jede Erweiterung bietet. Öffnen Sie <strong>Einstellungen › Profile</strong>. Fünf Starterprofile stehen bereit, alle ausgeschaltet: <strong>Coding</strong>, <strong>Nacht</strong>, <strong>Fokus</strong>, <strong>Schreibtisch</strong> und <strong>Akku</strong>. Schalten Sie eines ein, öffnen Sie es zum Ändern oder duplizieren Sie es und beginnen Sie dort.</p>
+    </section>
+
+    <section>
+      <h2>Was ein Profil einschaltet</h2>
+      <p>Ein Profil ist an, solange einer seiner Auslöser zutrifft, und aus, wenn keiner zutrifft. Ein Profil ohne Auslöser schaltet sich nie ein. Auslöser sind:</p>
+      <ul><li>das Ladegerät ist angeschlossen oder der Mac läuft im Akkubetrieb;</li><li>der Akku liegt auf oder unter bzw. auf oder über einem Stand, den Sie wählen;</li><li>eine App ist geöffnet, aus Ihrem Programme-Ordner gewählt;</li><li>ein Zeitplan: Wochentage sowie Start- und Endzeit, auch über Mitternacht (gleicher Start und gleiches Ende heißt ganztägig);</li><li>ein externes Display ist angeschlossen oder keines;</li><li>Sie waren einige Minuten nicht an der Tastatur;</li><li><strong>Immer</strong>: trifft stets zu, für ein Profil, das an sein soll, wenn kein Profil darüber an ist.</li></ul>
+    </section>
+
+    <section>
+      <h2>Was ein Profil tun kann</h2>
+      <p>Tippen Sie in einem Profil auf <strong>Aktion hinzufügen</strong> und durchsuchen Sie die Liste. Jede Erweiterung bietet an, was sie kann, es sind also die Möglichkeiten, die Sie schon kennen:</p>
+      <ul><li><strong>Wachhalten</strong>: 1 Stunde, 4 Stunden, bis zum Ausschalten, bis zu einer Uhrzeit, beim Laden, solange eine App offen ist oder aus, dazu die Maus im Leerlauf bewegen.</li><li><strong>Tastaturlicht</strong>: an mit einer Helligkeit, aus oder einer seiner Modi (aus im Leerlauf, Tippglühen, Tipptempo, Atmen).</li><li><strong>Lüfter</strong>: automatisch oder eine gewählte Drehzahl. <strong>Timer</strong>: Fokus starten oder stoppen.</li><li><strong>Display-Helligkeit</strong> und <strong>Lautstärke</strong> in Prozent.</li><li><strong>WLAN</strong>, <strong>Bluetooth</strong> und <strong>Energiesparmodus</strong> ein oder aus.</li><li><strong>Tonausgabe und -eingang</strong> nach Gerätename sowie bei einem zweiten Display <strong>Spiegelung</strong> und welches Display das <strong>Hauptdisplay</strong> ist.</li><li><strong>Aktive Erweiterungen</strong>: genau die angehakten Erweiterungen sind an, die übrigen aus. Ein Arbeitsprofil kann Diktat und Meetings an haben, ein privates nur die Zwischenablage.</li><li><strong>Notch und Menüleiste</strong>: wo Sysbar sitzt, wann die Insel erscheint, wie sie sich öffnet, Hintergrund und Symbole, die Anzeigen der Menüleiste und ob die App-Liste gezeigt wird. Jede Einstellung kann unverändert bleiben, und eine Taste übernimmt das aktuelle Aussehen von Sysbar.</li><li><strong>Ein Kurzbefehl ausführen</strong> aus der Kurzbefehle-App, gewählt aus Ihrer eigenen Liste, und <strong>Skripte ausführen</strong>: Shell-Befehle, einer pro Zeile, so gezeigt, wie sie laufen.</li></ul>
+    </section>
+
+    <section>
+      <h2>Welches Profil gewinnt</h2>
+      <p>Es ist immer nur ein Profil an. Das erste Profil der Liste, dessen Auslöser zutreffen, gewinnt; legen Sie also die speziellen nach oben und ein Auffangprofil nach unten. Ziehen Sie eine Zeile am Griff, um die Reihenfolge zu ändern. Ein Arbeitsprofil mit einer App als Auslöser und darunter ein privates mit dem Auslöser <strong>Immer</strong> wechseln für Sie zwischen beiden.</p>
+    </section>
+
+    <section>
+      <h2>Alles wird zurückgestellt</h2>
+      <p>Endet ein Profil oder übernimmt ein anderes, kehren die geänderten Einstellungen zurück: Wachhalten, Tastaturlicht, Helligkeit, Lautstärke, WLAN, Bluetooth, Tongeräte, Displays, Erweiterungen und das Aussehen der Notch. Bearbeiten Sie das aktive Profil, wird es zurückgestellt und neu angewendet. Eine Einstellung, die zwei Profile ändern, behält den Wert, den sie vor dem ersten hatte.</p>
+      <p>Erweiterungen und das Aussehen der Notch werden auf die Festplatte geschrieben, solange ein Profil sie geändert hat; wird Sysbar beendet statt regulär geschlossen, kommen sie beim nächsten Start zurück. Kurzbefehle und Skripte laufen nur, wenn das Profil angeht, und werden nicht rückgängig gemacht.</p>
+    </section>
+
+    <section>
+      <h2>Duplizieren, exportieren und importieren</h2>
+      <p><strong>Duplizieren</strong> in einem Profil oder im Kontextmenü fügt darunter eine ausgeschaltete Kopie hinzu. <strong>Exportieren</strong> sichert ein Profil, <strong>Alle exportieren</strong> alle, in eine <code>.sysbarprofiles</code>-Datei für ein Backup, einen anderen Mac oder einen Freund. <strong>Importieren</strong> liest eine solche Datei.</p>
+      <p>Einer Datei wird nie vertraut. Importierte Profile bekommen neue Identitäten und kommen ausgeschaltet an, Zahlen bleiben im Bereich, alles, was diese Version nicht kennt, wird weggelassen, und <strong>Kurzbefehle und Skripte werden nie importiert</strong>, sodass eine Datei auf Ihrem Mac nichts ausführen kann.</p>
+    </section>
+
+    <section>
+      <h2>Datenschutz und Zugriff</h2>
+      <p>Profile beobachten Ladegerät, Akku, geöffnete Apps, Displays, Leerlaufzeit und Uhr auf Ihrem Mac, und nichts verlässt ihn. Einige Aktionen brauchen, was sie überall bräuchten: Der Energiesparmodus läuft über den Helfer von Sysbar, den Sie einmal in den Einstellungen freigeben, und ein Kurzbefehl oder Skript läuft als Sie.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Fragen</h2>
+      <details class="q"><summary>Sind Profile eine Erweiterung?</summary>
+        <div><p>Nein. Sie sind ein Teil von Sysbar mit eigener Zeile in der Seitenleiste der Einstellungen. Sie können Erweiterungen ein- und ausschalten und nutzen, was jede bietet, haben aber keinen eigenen Schalter.</p></div></details>
+      <details class="q"><summary>Kann ich ein Profil von Hand einschalten?</summary>
+        <div><p>Profile sind automatisch: Sie gehen an, wenn ein Auslöser zutrifft. Für eines, das immer an ist, solange kein anderes passt, geben Sie ihm den Auslöser Immer und setzen es ans Ende. Der Schalter jeder Zeile schaltet ein Profil aus, ohne es zu löschen.</p></div></details>
+      <details class="q"><summary>Was, wenn zwei Profile passen?</summary>
+        <div><p>Das erste in der Liste gewinnt. Ziehen Sie die Zeilen, um zu ändern, welches zuerst kommt.</p></div></details>
+      <details class="q"><summary>Ändert ein Profil meine Einstellungen dauerhaft?</summary>
+        <div><p>Nein. Endet es, wird zurückgestellt, was es geändert hat; wurde Sysbar vorher beendet, kommen Erweiterungen und das Aussehen der Notch beim nächsten Start zurück. Ausnahmen sind Kurzbefehle und Skripte, die sich nicht rückgängig machen lassen.</p></div></details>
+      <details class="q"><summary>Warum funktioniert der Energiesparmodus nicht?</summary>
+        <div><p>macOS lässt nur Administratoren ihn ändern, deshalb läuft er über den Helfer von Sysbar. Richten Sie den Helfer im Tab Wachhalten oder Lüfter ein und geben Sie ihn unter Systemeinstellungen › Anmeldeobjekte frei.</p></div></details>
+      <details class="q"><summary>Kann ich meine Profile teilen?</summary>
+        <div><p>Ja. Exportieren Sie ein Profil und senden Sie die Datei. Wer sie importiert, erhält das Profil ausgeschaltet und ohne enthaltene Kurzbefehle oder Skripte.</p></div></details>
+    </section>
+  </div>
