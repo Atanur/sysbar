@@ -41,6 +41,8 @@ struct CommandBarView: View {
     let onAction: (CommandAction) -> Void
     let onToggleActions: () -> Void
     let onQuickApp: (Int) -> Void
+    let onToggleFolders: () -> Void
+    let onLeaveScope: () -> Void
     @FocusState private var searching: Bool
 
     var body: some View {
@@ -84,15 +86,59 @@ struct CommandBarView: View {
     private var search: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-            TextField(L("Search apps, actions and commands"), text: $model.query)
+            TextField(searchPlaceholder, text: $model.query)
                 .textFieldStyle(.plain)
                 .font(.system(size: 17))
                 .focused($searching)
+            if let scope = model.folderScope {
+                scopeButton(scope)
+            }
+            if model.canSearchFolders {
+                Button(action: onToggleFolders) {
+                    Image(systemName: model.foldersOnlyActive ? "folder.fill" : "folder")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(model.foldersOnlyActive ? Color.accentColor : .secondary)
+                        .frame(width: 24, height: 24)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                .fill(model.foldersOnlyActive ? Color.accentColor.opacity(0.18) : .clear)
+                        )
+                }
+                .buttonStyle(.plain)
+                .help(L("Folders only (/)"))
+                .accessibilityLabel(L("Folders only"))
+                .accessibilityAddTraits(model.foldersOnlyActive ? .isSelected : [])
+            }
             fileStatus
             quickApps
         }
         .padding(.horizontal, 16)
         .frame(height: CommandBarLayout.searchHeight)
+    }
+
+    private var searchPlaceholder: String {
+        if model.foldersOnlyActive { return L("Search folders") }
+        if model.folderScope != nil { return L("Search inside folder") }
+        return L("Search apps, actions and commands")
+    }
+
+    private func scopeButton(_ url: URL) -> some View {
+        let name = FileManager.default.displayName(atPath: url.path)
+        return Button(action: onLeaveScope) {
+            HStack(spacing: 4) {
+                Image(systemName: "chevron.left").font(.system(size: 10, weight: .semibold))
+                Image(systemName: "folder")
+                Text(name).lineLimit(1)
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 7)
+            .frame(height: 24)
+            .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.white.opacity(0.1)))
+        }
+        .buttonStyle(.plain)
+        .help(L("Searching inside %@. Escape goes back.", url.path))
+        .accessibilityLabel(L("Inside %@", name))
     }
 
     /// Whether files are being looked for, and how many were found in how long.
@@ -104,14 +150,14 @@ struct CommandBarView: View {
         case .searching:
             HStack(spacing: 6) {
                 ProgressView().controlSize(.small)
-                Text(L("Searching files…"))
+                Text(model.foldersOnlyActive ? L("Searching folders…") : L("Searching files…"))
             }
             .font(.caption)
             .foregroundStyle(.secondary)
         case .done(let count, _):
             HStack(spacing: 4) {
-                Image(systemName: "doc.text.magnifyingglass")
-                Text(L("%@ files", "\(count)"))
+                Image(systemName: model.foldersOnlyActive ? "folder" : "doc.text.magnifyingglass")
+                Text(model.foldersOnlyActive ? L("%@ folders", "\(count)") : L("%@ files", "\(count)"))
                     .monospacedDigit()
             }
             .font(.caption)

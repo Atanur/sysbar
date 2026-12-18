@@ -45,6 +45,43 @@ struct CommandBarSettingsPage: View {
                 }
             }
 
+            SettingsGroup(
+                title: L("Files and folders"),
+                footer: L("The folder button in the Command Bar, or a search that starts with /, lists folders only. On a folder, ⌘K can search inside it, pin it, or move the Finder selection into it. Escape leaves the folder.")
+            ) {
+                SettingsRow(title: L("Maximum results")) {
+                    HStack(spacing: 8) {
+                        Text("\(preferences.commandBarFileSearch.maxResults)")
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                        Stepper(
+                            L("Maximum results"),
+                            value: Binding(
+                                get: { preferences.commandBarFileSearch.maxResults },
+                                set: { preferences.commandBarFileSearch.maxResults = CommandFileSearchSettings.clamped($0) }
+                            ),
+                            in: CommandFileSearchSettings.maxResultsRange
+                        )
+                        .labelsHidden()
+                    }
+                    .environment(\.settingsRowTitle, L("Maximum results"))
+                }
+                RowDivider()
+                SettingsRow(title: L("Hide Library folders"), subtitle: L("Leave out Library folders such as ~/Library.")) {
+                    RowToggle(isOn: Binding(
+                        get: { preferences.commandBarFileSearch.hidesLibrary },
+                        set: { preferences.commandBarFileSearch.hidesLibrary = $0 }
+                    ))
+                }
+                RowDivider()
+                SettingsRow(title: L("Hide package contents"), subtitle: L("Leave out app bundles and other packages and what is inside them.")) {
+                    RowToggle(isOn: Binding(
+                        get: { preferences.commandBarFileSearch.hidesPackageContents },
+                        set: { preferences.commandBarFileSearch.hidesPackageContents = $0 }
+                    ))
+                }
+            }
+
             SettingsGroup(title: L("Your lists")) {
                 SubpageRow(
                     title: L("Web searches and links"),

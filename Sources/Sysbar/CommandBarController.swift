@@ -23,7 +23,9 @@ final class CommandBarController {
             onBack: { [weak self] in self?.leaveMode() },
             onAction: { [weak self] in self?.runAction($0) },
             onToggleActions: { [weak self] in self?.toggleActions() },
-            onQuickApp: { [weak self] in self?.openSlot($0) }
+            onQuickApp: { [weak self] in self?.openSlot($0) },
+            onToggleFolders: { [weak self] in self?.toggleFolders() },
+            onLeaveScope: { [weak self] in self?.leaveFolderScope() }
         )),
         label: L("Command Bar")
     )
@@ -54,6 +56,7 @@ final class CommandBarController {
         model.reset()
         model.quickModifiers = (preferences.commandBarShortcut ?? .commandSpace).display.replacingOccurrences(of: "Space", with: "")
         model.quickApps = quickApps()
+        model.canSearchFolders = on(.files)
         isOpen = true
         rebuild()
         guard let screen = Self.pointerScreen() else { return }
@@ -116,6 +119,7 @@ final class CommandBarController {
         if on(.web) { items += CommandBarSources.linkItems(preferences.commandBarQuickLinks) }
         if on(.apps) { items += appItems() }
         fixedItems = items
+        model.canSearchFolders = on(.files)
         search()
     }
 
@@ -144,14 +148,41 @@ final class CommandBarController {
     }
 
     private func queryChanged() {
-        if on(.files) { files.search(model.query.hasPrefix(":") ? "" : model.query) }
+        updateFileSearch()
         search()
+    }
+
+    /// Sends the current text, folder filter and folder scope to Spotlight.
+    private func updateFileSearch() {
+        guard isOpen else { return }
+        files.search(fileSearchRequest())
+    }
+
+    private func fileSearchRequest() -> FileSearch.Request {
+        let settings = preferences.commandBarFileSearch
+        guard on(.files), !model.query.hasPrefix(":") else {
+            return FileSearch.Request(text: "", foldersOnly: false, scope: nil, settings: settings)
+        }
+        let parsed = CommandFolderFilter.parse(model.query, toggleOn: model.foldersOnly)
+        return FileSearch.Request(text: parsed.text, foldersOnly: parsed.foldersOnly, scope: model.folderScope, settings: settings)
     }
 
     private func search() {
         guard isOpen else { return }
         let query = model.query
-        let typedText = query.trimmingCharacters(in: .whitespaces)
+        let parsed = CommandFolderFilter.parse(query, toggleOn: model.foldersOnly)
+        let typedText = parsed.text
+        let filesOn = on(.files) && !query.hasPrefix(":")
+        let request = fileSearchRequest()
+        let fileMatches = filesOn && files.request == request
+        if parsed.foldersOnly, filesOn {
+            searchFoldersOnly(typedText: typedText, fileMatches: fileMatches)
+            return
+        }
+        if let scope = model.folderScope, filesOn {
+            searchInside(scope: scope, typedText: typedText, fileMatches: fileMatches)
+            return
+        }
         let byID = Dictionary(fixedItems.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let ranked = CommandRanking.ranked(
             fixedItems.map(\.candidate), query: query, usage: preferences.commandBarUsage, aliases: preferences.commandBarAliases
@@ -164,13 +195,117 @@ final class CommandBarController {
                 for: query, preferences: preferences, isOn: on, startCountdown: startCountdown,
                 onRates: { [weak self] in self?.search() }
             )
-            let searchingFiles = on(.files) && !query.hasPrefix(":")
-            let found = searchingFiles && files.searchedText == typedText ? files.results.map(CommandBarSources.fileItem) : []
+            let found = fileMatches ? files.results.map { CommandBarSources.fileItem($0.url, isFolder: $0.isFolder) } : []
             let fallback = on(.web) && !query.hasPrefix(":") ? [CommandBarSources.webSearchItem(query)] : []
             model.results = typed + Self.grouped(ranked + found + fallback)
-            model.fileState = searchingFiles && files.searchedText == typedText ? files.state : .idle
+            model.fileState = fileMatches ? files.state : .idle
         }
         model.hint = model.results.isEmpty ? (query.isEmpty ? L("Search apps, Sysbar's actions and system commands") : L("No matches")) : nil
+        resize()
+    }
+
+    /// Folder mode shows folders and nothing else: pinned and recently used ones when nothing is typed,
+    /// otherwise Spotlight's folder matches.
+    private func searchFoldersOnly(typedText: String, fileMatches: Bool) {
+        if typedText.isEmpty {
+            let pinned = existingPinnedFolders()
+            let remaining = max(preferences.commandBarFileSearch.maxResults - pinned.count, 0)
+            let recent = recentFolders(limit: remaining, excluding: Set(pinned))
+            let paths = pinned + recent
+            model.results = paths.map { CommandBarSources.fileItem(URL(fileURLWithPath: $0), isFolder: true, foldersOnly: true) }
+            model.fileState = .idle
+            model.hint = model.results.isEmpty ? L("Type a folder name") : nil
+        } else {
+            let found = fileMatches ? files.results.map(\.url.path) : []
+            let paths = CommandFileFilter.pinnedFirst(found, pinned: preferences.commandBarPinnedFolders)
+            model.results = paths.map { CommandBarSources.fileItem(URL(fileURLWithPath: $0), isFolder: true, foldersOnly: true) }
+            model.fileState = fileMatches ? files.state : .idle
+            model.hint = model.results.isEmpty ? L("No folders") : nil
+        }
+        resize()
+    }
+
+    /// Inside a folder only files and folders in its path are searched.
+    private func searchInside(scope: URL, typedText: String, fileMatches: Bool) {
+        if typedText.isEmpty {
+            model.results = []
+            model.fileState = .idle
+            model.hint = L("Type to search in “%@”", FileManager.default.displayName(atPath: scope.path))
+        } else {
+            let found = fileMatches ? files.results.map { CommandBarSources.fileItem($0.url, isFolder: $0.isFolder) } : []
+            model.results = found
+            model.fileState = fileMatches ? files.state : .idle
+            model.hint = found.isEmpty ? L("No matches") : nil
+        }
+        resize()
+    }
+
+    private func existingPinnedFolders() -> [String] {
+        preferences.commandBarPinnedFolders.filter { path in
+            var isDirectory: ObjCBool = false
+            return FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) && isDirectory.boolValue
+        }
+    }
+
+    /// Folders opened or searched before, latest first, for folder mode with nothing typed.
+    private func recentFolders(limit: Int, excluding: Set<String>) -> [String] {
+        guard limit > 0 else { return [] }
+        return preferences.commandBarUsage.entries
+            .filter { $0.key.hasPrefix("folder:") && !excluding.contains(String($0.key.dropFirst("folder:".count))) }
+            .sorted { $0.value.last > $1.value.last }
+            .compactMap { entry -> String? in
+                let path = String(entry.key.dropFirst("folder:".count))
+                var isDirectory: ObjCBool = false
+                guard FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory), isDirectory.boolValue else { return nil }
+                return path
+            }
+            .prefix(limit)
+            .map { $0 }
+    }
+
+    private func toggleFolders() {
+        let parsed = CommandFolderFilter.parse(model.query, toggleOn: model.foldersOnly)
+        if parsed.foldersOnly {
+            model.foldersOnly = false
+            if CommandFolderFilter.hasPrefix(model.query) {
+                model.query = parsed.text
+                return
+            }
+        } else {
+            model.foldersOnly = true
+        }
+        updateFileSearch()
+        search()
+    }
+
+    private func enterFolder(_ url: URL) {
+        preferences.commandBarUsage = preferences.commandBarUsage.recording("folder:\(url.path)", query: model.query)
+        model.actions = nil
+        model.folderFilterBeforeEntering.append(model.foldersOnly)
+        model.folderScopes.append(url)
+        model.foldersOnly = false
+        let hadQuery = !model.query.isEmpty
+        model.query = ""
+        model.focusSearch()
+        if !hadQuery {
+            updateFileSearch()
+            search()
+        }
+        resize()
+    }
+
+    private func leaveFolderScope() {
+        guard !model.folderScopes.isEmpty else { return }
+        model.actions = nil
+        model.folderScopes.removeLast()
+        if let restore = model.folderFilterBeforeEntering.popLast() { model.foldersOnly = restore }
+        let hadQuery = !model.query.isEmpty
+        model.query = ""
+        model.focusSearch()
+        if !hadQuery {
+            updateFileSearch()
+            search()
+        }
         resize()
     }
 
@@ -321,6 +456,37 @@ final class CommandBarController {
                 NSPasteboard.general.setString(url.path, forType: .string)
             })
         }
+        if item.isFolder, let url = item.fileURL {
+            let path = url.path
+            let pinned = preferences.commandBarPinnedFolders.contains(path)
+            actions.append(CommandAction(id: "enter", title: L("Search Inside"), symbol: "magnifyingglass") { [weak self] in
+                self?.enterFolder(url)
+            })
+            actions.append(CommandAction(id: "parent", title: L("Reveal Parent"), symbol: "folder") { [weak self] in
+                self?.close()
+                NSWorkspace.shared.activateFileViewerSelecting([url.deletingLastPathComponent()])
+            })
+            actions.append(CommandAction(id: "pin", title: pinned ? L("Unpin Folder") : L("Pin Folder"), symbol: "pin", isOn: pinned) { [weak self] in
+                guard let self else { return }
+                if pinned {
+                    self.preferences.commandBarPinnedFolders.removeAll { $0 == path }
+                } else if !self.preferences.commandBarPinnedFolders.contains(path) {
+                    self.preferences.commandBarPinnedFolders.append(path)
+                }
+                self.search()
+            })
+            actions.append(CommandAction(id: "move", title: L("Move Finder Selection Here"), symbol: "tray.and.arrow.down") { [weak self] in
+                self?.close()
+                FinderSelectionReader.read { urls in
+                    guard !urls.isEmpty else {
+                        NSSound.beep()
+                        return
+                    }
+                    let outcome = FolderMove.move(urls, into: url)
+                    if !outcome.failed.isEmpty || outcome.moved.isEmpty { NSSound.beep() }
+                }
+            })
+        }
         if item.isApp, let url = item.fileURL {
             for slot in 0..<Preferences.appSlotCount {
                 let current = preferences.commandBarAppSlots[slot]
@@ -429,6 +595,10 @@ final class CommandBarController {
             }
             return true
         }
+        if event.keyCode == 53, model.folderScope != nil {
+            leaveFolderScope()
+            return true
+        }
         switch event.keyCode {
         case 53:
             close()
@@ -477,6 +647,14 @@ final class CommandBarModel: ObservableObject {
     @Published var actions: [CommandAction]?
     @Published var actionSelection = 0
     @Published var fileState = FileSearch.State.idle
+    /// The folder toggle in the search line: folders only until turned off.
+    @Published var foldersOnly = false
+    /// Folders entered with "Search Inside"; the last one is the current scope. Escape pops one.
+    @Published var folderScopes: [URL] = []
+    /// Whether the Files module is on, so the folder toggle is shown.
+    @Published var canSearchFolders = false
+    /// Restores folder mode when a folder scope is left, one per entry.
+    var folderFilterBeforeEntering: [Bool] = []
     /// Counts the times the search field should take the keyboard: each opening, and back from a mode.
     @Published private(set) var presentations = 0
     var onQueryChange: () -> Void = {}
@@ -484,6 +662,11 @@ final class CommandBarModel: ObservableObject {
     var selected: CommandItem? { results.indices.contains(selection) ? results[selection] : nil }
     /// The modifiers the quick keys are held with, as glyphs: "⌥".
     var quickModifiers = "⌥"
+
+    var folderScope: URL? { folderScopes.last }
+    var foldersOnlyActive: Bool {
+        CommandFolderFilter.parse(query, toggleOn: foldersOnly).foldersOnly
+    }
 
     /// An app on a quick key, shown as an icon beside the search field.
     struct QuickApp: Identifiable {
@@ -496,7 +679,8 @@ final class CommandBarModel: ObservableObject {
     @Published var quickApps: [QuickApp] = []
 
     func verb(for item: CommandItem) -> String {
-        switch item.action {
+        if item.isFolder { return L("Open in Finder") }
+        return switch item.action {
         case .open, .openURL, .mode: L("Open")
         case .copy: L("Copy")
         case .type: L("Type")
@@ -511,6 +695,9 @@ final class CommandBarModel: ObservableObject {
         query = ""
         selection = 0
         confirming = nil
+        foldersOnly = false
+        folderScopes = []
+        folderFilterBeforeEntering = []
         presentations += 1
     }
 

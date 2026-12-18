@@ -19,6 +19,7 @@
 "%@ copy" = "%@ copy";
 "%@ cycles" = "%@ cycles";
 "%@ files" = "%@ files";
+"%@ folders" = "%@ folders";
 "%@ free" = "%@ free";
 "%@ hidden" = "%@ hidden";
 "%@ is done" = "%@ is done";
@@ -413,6 +414,7 @@
 "Fetches exchange rates and translations" = "Fetches exchange rates and translations";
 "File not found" = "File not found";
 "Files" = "Files";
+"Files and folders" = "Files and folders";
 "Files by name, from Spotlight. ⌘Return shows one in Finder." = "Files by name, from Spotlight. ⌘Return shows one in Finder.";
 "Filter" = "Filter";
 "Filter ports" = "Filter ports";
@@ -435,6 +437,9 @@
 "Focus paused while you were away." = "Focus paused while you were away.";
 "Focus rounds, countdowns and a stopwatch" = "Focus rounds, countdowns and a stopwatch";
 "Folder" = "Folder";
+"Folders" = "Folders";
+"Folders only" = "Folders only";
+"Folders only (/)" = "Folders only (/)";
 "For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it." = "For a word it still gets wrong, add a fix: fixes change what it writes, wherever it writes it.";
 "For email and documents: capitals and full punctuation." = "For email and documents: capitals and full punctuation.";
 "For quick chats with friends: no capitals and no full stop." = "For quick chats with friends: no capitals and no full stop.";
@@ -472,8 +477,10 @@
 "Hidden apps" = "Hidden apps";
 "Hide" = "Hide";
 "Hide %@" = "Hide %@";
+"Hide Library folders" = "Hide Library folders";
 "Hide Others" = "Hide Others";
 "Hide Sysbar" = "Hide Sysbar";
+"Hide package contents" = "Hide package contents";
 "High" = "High";
 "Highest brightness" = "Highest brightness";
 "History" = "History";
@@ -508,6 +515,7 @@
 "In the panel" = "In the panel";
 "In the panel and the island" = "In the panel and the island";
 "In use" = "In use";
+"Inside %@" = "Inside %@";
 "Installing…" = "Installing…";
 "Installs a small helper. macOS asks once." = "Installs a small helper. macOS asks once.";
 "Internet" = "Internet";
@@ -579,6 +587,8 @@
 "Layouts" = "Layouts";
 "Leave" = "Leave";
 "Leave as is" = "Leave as is";
+"Leave out Library folders such as ~/Library." = "Leave out Library folders such as ~/Library.";
+"Leave out app bundles and other packages and what is inside them." = "Leave out app bundles and other packages and what is inside them.";
 "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone.";
 "Left Half" = "Left Half";
 "Left of the notch" = "Left of the notch";
@@ -629,6 +639,7 @@
 "Manual" = "Manual";
 "Maximize" = "Maximize";
 "Maximize, center and restore" = "Maximize, center and restore";
+"Maximum results" = "Maximum results";
 "Me" = "Me";
 "Measuring…" = "Measuring…";
 "Medium" = "Medium";
@@ -663,6 +674,7 @@
 "Most servers already run it, and running this again does no harm." = "Most servers already run it, and running this again does no harm.";
 "Mouse" = "Mouse";
 "Move" = "Move";
+"Move Finder Selection Here" = "Move Finder Selection Here";
 "Move down" = "Move down";
 "Move its items to Main" = "Move its items to Main";
 "Move takes the history to the new folder. Start Fresh begins an empty history there and deletes the old one." = "Move takes the history to the new folder. Start Fresh begins an empty history there and deletes the old one.";
@@ -713,6 +725,7 @@
 "No extension matches “%@”" = "No extension matches “%@”";
 "No extension shows anything here yet" = "No extension shows anything here yet";
 "No external display" = "No external display";
+"No folders" = "No folders";
 "No group" = "No group";
 "No groups yet" = "No groups yet";
 "No limits to show. Plans with a limit report it here; an API key has none." = "No limits to show. Plans with a limit report it here; an API key has none.";
@@ -784,6 +797,7 @@
 "Open Sysbar" = "Open Sysbar";
 "Open System Settings" = "Open System Settings";
 "Open at login" = "Open at login";
+"Open in Finder" = "Open in Finder";
 "Open tab" = "Open tab";
 "Open the Command Bar" = "Open the Command Bar";
 "Open the Switcher" = "Open the Switcher";
@@ -823,6 +837,7 @@
 "Pick a color from the screen, or type one above." = "Pick a color from the screen, or type one above.";
 "Picked and copied colors use this format." = "Picked and copied colors use this format.";
 "Picks a color from the screen, copies it in the format you choose and keeps a history" = "Picks a color from the screen, copies it in the format you choose and keeps a history";
+"Pin Folder" = "Pin Folder";
 "Pink" = "Pink";
 "Popups" = "Popups";
 "Port" = "Port";
@@ -939,6 +954,7 @@
 "Return copies the result." = "Return copies the result.";
 "Return quits after you press it again. ⌘Return forces it to quit." = "Return quits after you press it again. ⌘Return forces it to quit.";
 "Return saves the alias. Leave it empty to remove it." = "Return saves the alias. Leave it empty to remove it.";
+"Reveal Parent" = "Reveal Parent";
 "Rich text" = "Rich text";
 "Rich text turned off is kept as plain text. Kinds that are off are not recorded at all." = "Rich text turned off is kept as plain text. Kinds that are off are not recorded at all.";
 "Right Half" = "Right Half";
@@ -971,12 +987,18 @@
 "Search" = "Search";
 "Search %1$@ for “%2$@”" = "Search %1$@ for “%2$@”";
 "Search Emoji" = "Search Emoji";
+"Search Folders" = "Search Folders";
 "Search Google for “%@”" = "Search Google for “%@”";
+"Search Inside" = "Search Inside";
 "Search actions" = "Search actions";
 "Search apps, Sysbar's actions and system commands" = "Search apps, Sysbar's actions and system commands";
 "Search apps, actions and commands" = "Search apps, actions and commands";
 "Search clipboard history" = "Search clipboard history";
+"Search folders" = "Search folders";
+"Search inside folder" = "Search inside folder";
 "Searching files…" = "Searching files…";
+"Searching folders…" = "Searching folders…";
+"Searching inside %@. Escape goes back." = "Searching inside %@. Escape goes back.";
 "Sees the region you draw, only to read its text; nothing is saved or sent" = "Sees the region you draw, only to read its text; nothing is saved or sent";
 "Select All" = "Select All";
 "Sensitivity" = "Sensitivity";
@@ -1139,6 +1161,7 @@
 "The faster you type, the brighter the light; it falls back when you slow down." = "The faster you type, the brighter the light; it falls back when you slow down.";
 "The fastest and the smallest, with more mistakes" = "The fastest and the smallest, with more mistakes";
 "The file is from a newer version of Sysbar." = "The file is from a newer version of Sysbar.";
+"The folder button in the Command Bar, or a search that starts with /, lists folders only. On a folder, ⌘K can search inside it, pin it, or move the Finder selection into it. Escape leaves the folder." = "The folder button in the Command Bar, or a search that starts with /, lists folders only. On a folder, ⌘K can search inside it, pin it, or move the Finder selection into it. Escape leaves the folder.";
 "The folder could not be changed" = "The folder could not be changed";
 "The four corners" = "The four corners";
 "The graph fills in as readings come in." = "The graph fills in as readings come in.";
@@ -1246,11 +1269,13 @@
 "Two columns for an even number of cards, one for an odd number" = "Two columns for an even number of cards, one for an odd number";
 "Type" = "Type";
 "Type : and a name" = "Type : and a name";
+"Type a folder name" = "Type a folder name";
 "Type instead" = "Type instead";
 "Type or paste a color, like #FF8800" = "Type or paste a color, like #FF8800";
 "Type or paste text" = "Type or paste text";
 "Type shortcut…" = "Type shortcut…";
 "Type the keyword and words to search: put {query} in the address where they go. An address without it opens by name." = "Type the keyword and words to search: put {query} in the address where they go. An address without it opens by name.";
+"Type to search in “%@”" = "Type to search in “%@”";
 "Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it." = "Type yes to trust the device, then its password, once. The password goes from Terminal to the device; Sysbar never sees it.";
 "Types snippets, emoji and translations where you are" = "Types snippets, emoji and translations where you are";
 "Types the words where you are" = "Types the words where you are";
@@ -1264,6 +1289,7 @@
 "Unknown" = "Unknown";
 "Unknown error (code %@)." = "Unknown error (code %@).";
 "Unmute" = "Unmute";
+"Unpin Folder" = "Unpin Folder";
 "Until a time…" = "Until a time…";
 "Until off" = "Until off";
 "Until you turn it off" = "Until you turn it off";
