@@ -1243,7 +1243,6 @@
 " or " = " أو ";
 "%1$@, %2$@–%3$@" = "%1$@، %2$@–%3$@";
 "%@ min" = "%@ د";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "الملف التعريفي الذي له محفزات يكون مفعّلًا ما دام أي منها صحيحًا، ويتوقف عندما لا يكون أي منها صحيحًا. الملف التعريفي الذي بلا محفزات يُفعّل ويُعطّل يدويًا. يُفعّل ملف تعريفي واحد فقط في كل مرة: يفوز أول ملف في القائمة تتطابق محفزاته.";
 "Add action" = "إضافة إجراء";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "أضف واحدًا لتبديل إبقاء الجهاز مستيقظًا وإضاءة لوحة المفاتيح ومستوى الصوت نيابة عنك.";
 "Add profile" = "إضافة ملف تعريفي";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "إبقاء مستيقظًا أثناء الشحن";
 "Keyboard light %@%%" = "إضاءة لوحة المفاتيح %@%%";
 "Keyboard light off" = "إضاءة لوحة المفاتيح مطفأة";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "عند مغادرة ملف تعريفي تُستعاد التغييرات التي أجراها: تعود إضاءة لوحة المفاتيح ومستوى الصوت وإبقاء مستيقظًا كما كانت. لا يُشغَّل الاختصار إلا عند تفعيل الملف التعريفي ولا يُتراجع عنه.";
 "New profile" = "ملف تعريفي جديد";
 "No app chosen" = "لم يُختر تطبيق";
 "No days" = "لا أيام";
 "No external display" = "لا شاشة خارجية";
 "No profiles yet" = "لا ملفات تعريفية بعد";
-"Now" = "الآن";
 "Off keeps it in the list without turning it on" = "متوقف يبقيه في القائمة دون تفعيله";
 "On battery" = "على البطارية";
-"On by hand" = "مفعّل يدويًا";
-"On by its triggers" = "مفعّل بمحفزاته";
 "Opens its editor" = "يفتح محرّره";
 "Profile name" = "اسم الملف التعريفي";
 "Profiles" = "الملفات التعريفية";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "تشغيل الاختصار «%@»";
 "Schedule" = "الجدول";
 "Shortcut name" = "اسم الاختصار";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "يكون الملف التعريفي مفعّلًا ما دام أي من هذه المحفزات صحيحًا، ويتوقف عندما لا يكون أي منها صحيحًا. بدون محفزات يُفعّل ويُعطّل يدويًا فقط أو من شريط الأوامر. الجدول الذي يتساوى بدؤه ونهايته يدوم طوال اليوم.";
 "This profile was removed." = "تمت إزالة هذا الملف التعريفي.";
 "To" = "إلى";
 "Triggers" = "المحفزات";
 "Triggers and actions" = "المحفزات والإجراءات";
-"Turn off %@" = "إيقاف %@";
-"Turn on %@" = "تشغيل %@";
-"Turn on now" = "تشغيل الآن";
-"Turned on and off by hand" = "يُفعّل ويُعطّل يدويًا";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "يفعّل إعدادات Sysbar ويعطّلها نيابة عنك حسب الشاحن والتطبيق والوقت وغيرها";
 "Turns it off and removes its triggers and actions" = "يعطّله ويزيل محفزاته وإجراءاته";
 "Untitled profile" = "ملف تعريفي بلا عنوان";
@@ -1318,3 +1308,8 @@
 "Extension" = "إضافة";
 "Extension %@: %@" = "إضافة %@: %@";
 "Fans %@%%" = "المراوح %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "الملف التعريفي الذي له محفزات يكون مفعّلًا ما دام أي منها صحيحًا، ويتوقف عندما لا يكون أي منها صحيحًا. الملف التعريفي الذي بلا محفزات لا يُفعّل أبدًا. يُفعّل ملف تعريفي واحد فقط في كل مرة: يفوز أول ملف في القائمة تتطابق محفزاته. اسحب صفًا لتغيير ترتيبه.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "عند مغادرة ملف تعريفي تُستعاد التغييرات التي أجراها: تعود إضاءة لوحة المفاتيح ومستوى الصوت وإبقاء مستيقظًا والمراوح والمؤقتات والإضافات كما كانت. لا يُشغَّل الاختصار إلا عند تفعيل الملف التعريفي ولا يُتراجع عنه.";
+"No triggers" = "لا محفزات";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "يكون الملف التعريفي مفعّلًا ما دام أي من هذه المحفزات صحيحًا، ويتوقف عندما لا يكون أي منها صحيحًا. بدون محفزات لا يُفعّل أبدًا. الجدول الذي يتساوى بدؤه ونهايته يدوم طوال اليوم.";

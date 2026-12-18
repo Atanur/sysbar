@@ -1243,7 +1243,6 @@
 " or " = " 또는 ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@분";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "트리거가 있는 프로필은 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없는 프로필은 직접 켜고 끕니다. 한 번에 하나의 프로필만 켜지며, 목록에서 트리거가 일치하는 첫 번째 프로필이 이깁니다.";
 "Add action" = "동작 추가";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "하나 추가하면 깨어 있게 유지, 키보드 조명, 음량을 자동으로 바꿉니다.";
 "Add profile" = "프로필 추가";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "충전 중 깨어 있게 유지";
 "Keyboard light %@%%" = "키보드 조명 %@%%";
 "Keyboard light off" = "키보드 조명 끄기";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "프로필을 떠나면 바꾼 내용이 되돌아갑니다. 키보드 조명, 음량, 깨어 있게 유지가 원래대로 돌아갑니다. 단축어는 프로필이 켜질 때만 실행되며 되돌려지지 않습니다.";
 "New profile" = "새 프로필";
 "No app chosen" = "선택한 앱 없음";
 "No days" = "요일 없음";
 "No external display" = "외부 디스플레이 없음";
 "No profiles yet" = "아직 프로필이 없습니다";
-"Now" = "지금";
 "Off keeps it in the list without turning it on" = "끄면 목록에 남기되 켜지 않습니다";
 "On battery" = "배터리 사용";
-"On by hand" = "직접 켬";
-"On by its triggers" = "트리거로 켜짐";
 "Opens its editor" = "편집기를 엽니다";
 "Profile name" = "프로필 이름";
 "Profiles" = "프로필";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "단축어 “%@” 실행";
 "Schedule" = "일정";
 "Shortcut name" = "단축어 이름";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "프로필은 이 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없으면 직접 또는 명령 막대에서만 켜고 끕니다. 시작과 끝이 같은 일정은 하루 종일 유지됩니다.";
 "This profile was removed." = "이 프로필은 삭제되었습니다.";
 "To" = "종료";
 "Triggers" = "트리거";
 "Triggers and actions" = "트리거 및 동작";
-"Turn off %@" = "%@ 끄기";
-"Turn on %@" = "%@ 켜기";
-"Turn on now" = "지금 켜기";
-"Turned on and off by hand" = "직접 켜고 끄기";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "충전기, 앱, 시간 등에 따라 Sysbar 설정을 자동으로 켜고 끕니다";
 "Turns it off and removes its triggers and actions" = "끄고 트리거와 동작을 제거합니다";
 "Untitled profile" = "제목 없는 프로필";
@@ -1318,3 +1308,8 @@
 "Extension" = "확장 프로그램";
 "Extension %@: %@" = "확장 프로그램 %@: %@";
 "Fans %@%%" = "팬 %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "트리거가 있는 프로필은 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없는 프로필은 켜지지 않습니다. 한 번에 하나의 프로필만 켜지며, 목록에서 트리거가 일치하는 첫 번째 프로필이 이깁니다. 행을 드래그해 순서를 바꿀 수 있습니다.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "프로필을 떠나면 바꾼 내용이 되돌아갑니다. 키보드 조명, 음량, 깨어 있게 유지, 팬, 타이머, 확장 프로그램이 원래대로 돌아갑니다. 단축어는 프로필이 켜질 때만 실행되며 되돌려지지 않습니다.";
+"No triggers" = "트리거 없음";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "프로필은 이 트리거 중 하나라도 참인 동안 켜지고 모두 거짓이면 꺼집니다. 트리거가 없으면 켜지지 않습니다. 시작과 끝이 같은 일정은 하루 종일 유지됩니다.";

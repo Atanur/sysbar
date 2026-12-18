@@ -229,10 +229,11 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(engine.activeProfileID == nil)
     }
 
-    @Test func aManualProfileNeverTurnsOnByItself() {
+    @Test func aProfileWithoutTriggersNeverTurnsOn() {
         var engine = ProfileEngine()
         #expect(engine.evaluate(profiles: [profiles[2]], context: context(plugged: true)) == .none)
         #expect(engine.activeProfileID == nil)
+        #expect(profiles[2].isManual)
     }
 
     @Test func theFirstMatchingProfileInTheListWins() {
@@ -244,63 +245,13 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(reversed == ProfileTransition(deactivated: alpha, activated: duplicate.id))
     }
 
-    @Test func aManualOverrideWinsUntilItIsTurnedOff() {
+    @Test func deletingTheActiveProfileTurnsItOff() {
         var engine = ProfileEngine()
-        let auto = engine.evaluate(profiles: profiles, context: context(plugged: true))
-        #expect(auto.activated == alpha)
-
-        let forced = engine.setManual(manual, profiles: profiles, context: context(plugged: true))
-        #expect(forced == ProfileTransition(deactivated: alpha, activated: manual))
-        #expect(engine.manualProfileID == manual)
-        #expect(engine.activeProfileID == manual)
-
-        // Triggers changing do not take over while the override holds.
-        #expect(engine.evaluate(profiles: profiles, context: context(plugged: false)) == .none)
-        #expect(engine.activeProfileID == manual)
-
-        // Letting go hands over to whatever matches now.
-        let released = engine.setManual(nil, profiles: profiles, context: context(plugged: false))
-        #expect(released == ProfileTransition(deactivated: manual, activated: beta))
-        #expect(engine.manualProfileID == nil)
-
-        // With no profile matching, letting go turns everything off.
-        let none = engine.setManual(nil, profiles: [profiles[1]], context: context(plugged: true))
-        #expect(none == ProfileTransition(deactivated: beta, activated: nil))
-        #expect(engine.activeProfileID == nil)
-    }
-
-    @Test func aManualProfileCanBeTurnedOffWhenNothingMatches() {
-        var engine = ProfileEngine()
-        _ = engine.setManual(manual, profiles: profiles, context: context(plugged: true))
-        _ = engine.setManual(nil, profiles: profiles, context: context(plugged: true))
-        let on = engine.setManual(manual, profiles: profiles, context: context(plugged: false))
-        #expect(on.activated == manual)
-        // With a trigger matching, letting go hands over to it.
-        let handover = engine.setManual(nil, profiles: profiles, context: context(plugged: false))
-        #expect(handover == ProfileTransition(deactivated: manual, activated: beta))
-    }
-
-    @Test func aManualOverrideCannotPickADisabledOrMissingProfile() {
-        var engine = ProfileEngine()
-        let onlyManualAndDisabled = [profiles[2], profiles[3]]
-        #expect(engine.setManual(disabled, profiles: onlyManualAndDisabled, context: context(plugged: true)) == .none)
-        #expect(engine.manualProfileID == nil)
-        #expect(engine.setManual(UUID(), profiles: onlyManualAndDisabled, context: context(plugged: true)) == .none)
-        #expect(engine.setManual(manual, profiles: onlyManualAndDisabled, context: context(plugged: true)).activated == manual)
-        // Disabling the profile in use drops the override and applies what matches.
-        var changed = profiles
-        changed[2].isEnabled = false
-        let result = engine.evaluate(profiles: changed, context: context(plugged: true))
-        #expect(result == ProfileTransition(deactivated: manual, activated: alpha))
-        #expect(engine.manualProfileID == nil)
-    }
-
-    @Test func deletingTheActiveManualProfileTurnsItOff() {
-        var engine = ProfileEngine()
-        _ = engine.setManual(manual, profiles: profiles, context: context(plugged: false))
-        let result = engine.evaluate(profiles: Array(profiles.dropFirst(3)), context: context(plugged: false))
-        #expect(result == ProfileTransition(deactivated: manual, activated: nil))
-        #expect(engine.manualProfileID == nil)
+        _ = engine.evaluate(profiles: profiles, context: context(plugged: true))
+        let result = engine.evaluate(profiles: [profiles[1]], context: context(plugged: false))
+        #expect(result == ProfileTransition(deactivated: alpha, activated: beta))
+        let gone = engine.evaluate(profiles: [], context: context(plugged: false))
+        #expect(gone == ProfileTransition(deactivated: beta, activated: nil))
         #expect(engine.activeProfileID == nil)
     }
 
@@ -313,24 +264,22 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(result == ProfileTransition(deactivated: alpha, activated: nil))
     }
 
-    @Test func invalidatingActiveKeepsTheManualOverrideSoItCanBeAppliedAgain() {
+    @Test func invalidatingActiveLetsTheSameProfileBeAppliedAgain() {
         var engine = ProfileEngine()
-        _ = engine.setManual(manual, profiles: profiles, context: context(plugged: true))
+        _ = engine.evaluate(profiles: profiles, context: context(plugged: true))
         let drop = engine.invalidateActive()
-        #expect(drop == ProfileTransition(deactivated: manual, activated: nil))
+        #expect(drop == ProfileTransition(deactivated: alpha, activated: nil))
         #expect(engine.activeProfileID == nil)
-        #expect(engine.manualProfileID == manual)
         let again = engine.evaluate(profiles: profiles, context: context(plugged: true))
-        #expect(again == ProfileTransition(deactivated: nil, activated: manual))
+        #expect(again == ProfileTransition(deactivated: nil, activated: alpha))
     }
 
-    @Test func resetEndsEverything() {
+    @Test func resetEndsWhatIsApplied() {
         var engine = ProfileEngine()
-        _ = engine.setManual(manual, profiles: profiles, context: context(plugged: true))
+        _ = engine.evaluate(profiles: profiles, context: context(plugged: true))
         let cleared = engine.reset()
-        #expect(cleared == ProfileTransition(deactivated: manual, activated: nil))
+        #expect(cleared == ProfileTransition(deactivated: alpha, activated: nil))
         #expect(engine.activeProfileID == nil)
-        #expect(engine.manualProfileID == nil)
         #expect(engine.reset() == .none)
     }
 }
@@ -401,7 +350,8 @@ private func wednesday(hour: Int, minute: Int = 0) -> Date {
         #expect(Set(examples.map(\.id)).count == 5)
         #expect(examples.allSatisfy { !$0.isEnabled })
         #expect(examples.map(\.name) == ["Coding", "Night", "Focus", "Desk", "Battery"])
-        #expect(examples[2].isManual)
+        #expect(examples.allSatisfy { !$0.isManual })
+        #expect(examples[2].triggers == [.externalDisplayConnected])
         #expect(examples[0].triggers == [.appOpen(ProfileApp(bundleID: "com.apple.dt.Xcode", name: "Xcode"))])
         guard case .schedule(let night) = examples[1].triggers.first else {
             Issue.record("Night should use a schedule")

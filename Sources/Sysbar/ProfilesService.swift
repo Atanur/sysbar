@@ -59,40 +59,6 @@ final class ProfilesService {
         controller.reset()
     }
 
-    func commandItems() -> [CommandItem] {
-        preferences.profiles.filter(\.isEnabled).map { profile in
-            let id = profile.id
-            let words = ["profile", "profiles", "mode", profile.name, L("Profiles")]
-            if controller.isManualOverride(id) {
-                return sysbarCommand(
-                    "profiles.off.\(id.uuidString)", L("Turn off %@", profile.name), "stop.circle",
-                    keywords: words, subtitle: L("Profiles")
-                ) { [weak self] in
-                    guard let self else { return }
-                    self.controller.setManual(nil, profiles: self.preferences.profiles, context: self.currentContext())
-                }
-            }
-            return sysbarCommand(
-                "profiles.on.\(id.uuidString)", L("Turn on %@", profile.name), "play.circle",
-                keywords: words, subtitle: L("Profiles")
-            ) { [weak self] in
-                guard let self else { return }
-                self.controller.setManual(id, profiles: self.preferences.profiles, context: self.currentContext())
-            }
-        }
-    }
-
-    /// A command bar item of Profiles', named as the modules' commands are.
-    private func sysbarCommand(
-        _ id: String, _ title: String, _ symbol: String, keywords: [String] = [], subtitle: String = "Sysbar",
-        perform: @escaping @MainActor () -> Void
-    ) -> CommandItem {
-        CommandItem(
-            id: "sysbar:\(id)", title: title, subtitle: subtitle, icon: .symbol(symbol),
-            keywords: keywords + ["sysbar"], action: .perform(perform)
-        )
-    }
-
     // MARK: Watching
 
     private func observe() {

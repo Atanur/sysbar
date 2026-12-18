@@ -1243,7 +1243,6 @@
 " or " = " または ";
 "%1$@, %2$@–%3$@" = "%1$@、%2$@–%3$@";
 "%@ min" = "%@ 分";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "トリガーのあるプロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーのないプロフィールは手動でオン／オフします。同時にオンになるのは 1 つだけで、一覧で最初にトリガーが一致したプロフィールが優先されます。";
 "Add action" = "アクションを追加";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "追加すると、スリープさせない、キーボードライト、音量を自動で切り替えられます。";
 "Add profile" = "プロフィールを追加";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "充電中はスリープさせない";
 "Keyboard light %@%%" = "キーボードライト %@%%";
 "Keyboard light off" = "キーボードライト：オフ";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "プロフィールを離れると、変更した内容が元に戻ります：キーボードライト、音量、スリープさせないは元の状態に戻ります。ショートカットはプロフィールがオンになったときだけ実行され、元に戻されません。";
 "New profile" = "新しいプロフィール";
 "No app chosen" = "アプリ未選択";
 "No days" = "曜日なし";
 "No external display" = "外部ディスプレイなし";
 "No profiles yet" = "プロフィールはまだありません";
-"Now" = "現在";
 "Off keeps it in the list without turning it on" = "オフにすると一覧に残したままオンにしません";
 "On battery" = "バッテリー駆動";
-"On by hand" = "手動でオン";
-"On by its triggers" = "トリガーでオン";
 "Opens its editor" = "編集画面を開く";
 "Profile name" = "プロフィール名";
 "Profiles" = "プロフィール";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "ショートカット「%@」を実行";
 "Schedule" = "スケジュール";
 "Shortcut name" = "ショートカット名";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "プロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーがない場合は手動またはコマンドバーからのみオン／オフできます。開始と終了が同じ時刻のスケジュールは終日になります。";
 "This profile was removed." = "このプロフィールは削除されました。";
 "To" = "終了";
 "Triggers" = "トリガー";
 "Triggers and actions" = "トリガーとアクション";
-"Turn off %@" = "%@ をオフ";
-"Turn on %@" = "%@ をオン";
-"Turn on now" = "今すぐオン";
-"Turned on and off by hand" = "手動でオン／オフ";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "充電器、アプリ、時刻などに合わせて Sysbar の設定を自動でオン／オフします";
 "Turns it off and removes its triggers and actions" = "オフにしてトリガーとアクションを削除します";
 "Untitled profile" = "無題のプロフィール";
@@ -1318,3 +1308,8 @@
 "Extension" = "機能拡張";
 "Extension %@: %@" = "機能拡張 %@：%@";
 "Fans %@%%" = "ファン %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "トリガーのあるプロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーのないプロフィールはオンになりません。同時にオンになるのは 1 つだけで、一覧で最初にトリガーが一致したプロフィールが優先されます。行をドラッグして順番を変えられます。";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "プロフィールを離れると、変更した内容が元に戻ります：キーボードライト、音量、スリープさせない、ファン、タイマー、機能拡張は元の状態に戻ります。ショートカットはプロフィールがオンになったときだけ実行され、元に戻されません。";
+"No triggers" = "トリガーなし";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "プロフィールは、いずれかのトリガーが真のあいだオンになり、どれも真でなくなるとオフになります。トリガーがない場合はオンになりません。開始と終了が同じ時刻のスケジュールは終日になります。";

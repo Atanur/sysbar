@@ -302,9 +302,9 @@ public struct Profile: Codable, Identifiable, Equatable, Sendable {
 }
 
 public extension Profile {
-    /// Five starter profiles for Profiles: an app trigger, a nightly schedule, a manual profile,
-    /// and the two charger states last so the more specific profiles win while they match. They
-    /// start switched off, so adding them changes nothing until the user turns one on.
+    /// Five starter profiles: an app trigger, a nightly schedule, an external display, and the
+    /// two charger states last so the more specific profiles win while they match. They start
+    /// switched off, so adding them changes nothing until the user turns one on.
     static func examples() -> [Profile] {
         [
             Profile(
@@ -321,7 +321,7 @@ public extension Profile {
             ),
             Profile(
                 name: L("Focus"), isEnabled: false,
-                triggers: [],
+                triggers: [.externalDisplayConnected],
                 actions: [.keepAwake(.untilTurnedOff), .keyboardLight(.on(percent: 80))]
             ),
             Profile(
@@ -384,51 +384,26 @@ public struct ProfileTransition: Equatable, Sendable {
     public var isChanged: Bool { deactivated != nil || activated != nil }
 }
 
-/// Picks the one profile that is on: a manual override if one is set and still exists and is
-/// enabled, otherwise the first enabled profile with triggers whose triggers match. It only
+/// Picks the one profile that is on: the first enabled profile whose triggers match. It only
 /// works out transitions; applying and undoing actions is the app's controller's job.
 public struct ProfileEngine: Sendable {
     public private(set) var activeProfileID: UUID?
-    public private(set) var manualProfileID: UUID?
 
     public init() {}
 
-    /// The profile that should be on now, if any.
+    /// The profile that should be on now, if any. A profile without triggers never matches.
     public func winner(in profiles: [Profile], context: ProfileContext) -> UUID? {
-        if let manualProfileID,
-           profiles.contains(where: { $0.id == manualProfileID && $0.isEnabled }) {
-            return manualProfileID
-        }
-        return profiles.first { $0.isEnabled && $0.matches(context) }?.id
+        profiles.first { $0.isEnabled && $0.matches(context) }?.id
     }
 
-    /// Picks the profile that should be on now and reports the change. A manual override whose
-    /// profile was deleted or disabled is dropped.
+    /// Picks the profile that should be on now and reports the change.
     @discardableResult
     public mutating func evaluate(profiles: [Profile], context: ProfileContext) -> ProfileTransition {
-        if let manualProfileID,
-           !profiles.contains(where: { $0.id == manualProfileID && $0.isEnabled }) {
-            self.manualProfileID = nil
-        }
-        return move(to: winner(in: profiles, context: context))
+        move(to: winner(in: profiles, context: context))
     }
 
-    /// Turns a profile on by hand (pass its id) or lets go of the manual override (pass nil).
-    /// When the override is let go, a profile whose triggers match takes over at once.
-    @discardableResult
-    public mutating func setManual(
-        _ id: UUID?, profiles: [Profile], context: ProfileContext
-    ) -> ProfileTransition {
-        if let id {
-            if profiles.contains(where: { $0.id == id && $0.isEnabled }) { manualProfileID = id }
-        } else {
-            manualProfileID = nil
-        }
-        return evaluate(profiles: profiles, context: context)
-    }
-
-    /// Drops which profile is applied, keeping a manual override, so the same profile can be
-    /// applied again with changed actions.
+    /// Drops which profile is applied so the same profile can be applied again with changed
+    /// actions or triggers.
     @discardableResult
     public mutating func invalidateActive() -> ProfileTransition {
         let old = activeProfileID
@@ -436,10 +411,9 @@ public struct ProfileEngine: Sendable {
         return ProfileTransition(deactivated: old, activated: nil)
     }
 
-    /// Ends the override and what is applied, as the feature is turned off or removed.
+    /// Ends what is applied, as Sysbar quits.
     @discardableResult
     public mutating func reset() -> ProfileTransition {
-        manualProfileID = nil
         let old = activeProfileID
         activeProfileID = nil
         return ProfileTransition(deactivated: old, activated: nil)

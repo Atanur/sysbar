@@ -1243,7 +1243,6 @@
 " or " = " ou ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@ min";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "Un profil avec déclencheurs s’active tant que l’un d’eux est vrai et se désactive quand aucun ne l’est. Un profil sans déclencheur s’active et se désactive à la main. Un seul profil est actif à la fois : le premier de la liste dont un déclencheur correspond l’emporte.";
 "Add action" = "Ajouter une action";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Ajoutez-en un pour activer pour vous Garder éveillé, la lumière du clavier et le volume.";
 "Add profile" = "Ajouter un profil";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "Garder éveillé sur secteur";
 "Keyboard light %@%%" = "Lumière du clavier %@%%";
 "Keyboard light off" = "Lumière du clavier éteinte";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Quitter un profil remet en place ce qu’il a changé : la lumière du clavier, le volume et Garder éveillé reviennent à leur état précédent. Un raccourci n’est exécuté qu’à l’activation du profil et n’est pas annulé.";
 "New profile" = "Nouveau profil";
 "No app chosen" = "Aucune app choisie";
 "No days" = "Aucun jour";
 "No external display" = "Aucun écran externe";
 "No profiles yet" = "Aucun profil pour l’instant";
-"Now" = "Maintenant";
 "Off keeps it in the list without turning it on" = "Désactivé le garde dans la liste sans l’activer";
 "On battery" = "Sur batterie";
-"On by hand" = "Activé à la main";
-"On by its triggers" = "Activé par ses déclencheurs";
 "Opens its editor" = "Ouvre son éditeur";
 "Profile name" = "Nom du profil";
 "Profiles" = "Profils";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "Exécuter le raccourci « %@ »";
 "Schedule" = "Horaire";
 "Shortcut name" = "Nom du raccourci";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Le profil s’active tant que l’un de ces déclencheurs est vrai et se désactive quand aucun ne l’est. Sans déclencheur, il ne s’active et se désactive qu’à la main ou depuis la barre de commandes. Un horaire dont le début et la fin sont identiques dure toute la journée.";
 "This profile was removed." = "Ce profil a été supprimé.";
 "To" = "À";
 "Triggers" = "Déclencheurs";
 "Triggers and actions" = "Déclencheurs et actions";
-"Turn off %@" = "Désactiver %@";
-"Turn on %@" = "Activer %@";
-"Turn on now" = "Activer maintenant";
-"Turned on and off by hand" = "Activé et désactivé à la main";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Active et désactive les réglages de Sysbar pour vous, selon le chargeur, l’app, l’heure et plus";
 "Turns it off and removes its triggers and actions" = "Le désactive et supprime ses déclencheurs et actions";
 "Untitled profile" = "Profil sans nom";
@@ -1318,3 +1308,8 @@
 "Extension" = "Extension";
 "Extension %@: %@" = "Extension %@ : %@";
 "Fans %@%%" = "Ventilateurs %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Un profil avec déclencheurs s’active tant que l’un d’eux est vrai et se désactive quand aucun ne l’est. Un profil sans déclencheur ne s’active jamais. Un seul profil est actif à la fois : le premier de la liste dont un déclencheur correspond l’emporte. Faites glisser une ligne pour changer sa place.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Quitter un profil remet en place ce qu’il a changé : la lumière du clavier, le volume, Garder éveillé, les ventilateurs, les minuteurs et les extensions reviennent à leur état précédent. Un raccourci n’est exécuté qu’à l’activation du profil et n’est pas annulé.";
+"No triggers" = "Aucun déclencheur";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Le profil s’active tant que l’un de ces déclencheurs est vrai et se désactive quand aucun ne l’est. Sans déclencheur, il ne s’active jamais. Un horaire dont le début et la fin sont identiques dure toute la journée.";

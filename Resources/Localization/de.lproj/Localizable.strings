@@ -1243,7 +1243,6 @@
 " or " = " oder ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@ Min.";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "Ein Profil mit Auslösern ist an, solange einer davon zutrifft, und aus, sobald keiner mehr zutrifft. Ein Profil ohne Auslöser wird von Hand ein- und ausgeschaltet. Es ist immer nur ein Profil an: Das erste Profil in der Liste, dessen Auslöser zutreffen, gewinnt.";
 "Add action" = "Aktion hinzufügen";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Fügen Sie eins hinzu, um Wach halten, Tastaturbeleuchtung und Lautstärke für Sie umzuschalten.";
 "Add profile" = "Profil hinzufügen";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "Wach halten am Netzteil";
 "Keyboard light %@%%" = "Tastaturbeleuchtung %@%%";
 "Keyboard light off" = "Tastaturbeleuchtung aus";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Beim Verlassen eines Profils wird rückgängig gemacht, was es geändert hat: Tastaturbeleuchtung, Lautstärke und Wach halten kehren zum vorherigen Zustand zurück. Ein Kurzbefehl wird nur beim Einschalten des Profils ausgeführt und nicht rückgängig gemacht.";
 "New profile" = "Neues Profil";
 "No app chosen" = "Keine App gewählt";
 "No days" = "Keine Tage";
 "No external display" = "Kein externer Bildschirm";
 "No profiles yet" = "Noch keine Profile";
-"Now" = "Jetzt";
 "Off keeps it in the list without turning it on" = "Aus lässt es in der Liste, ohne es einzuschalten";
 "On battery" = "Im Akkubetrieb";
-"On by hand" = "Von Hand an";
-"On by its triggers" = "Durch seine Auslöser an";
 "Opens its editor" = "Öffnet seinen Editor";
 "Profile name" = "Profilname";
 "Profiles" = "Profile";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "Kurzbefehl „%@“ ausführen";
 "Schedule" = "Zeitplan";
 "Shortcut name" = "Name des Kurzbefehls";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Das Profil ist an, solange einer dieser Auslöser zutrifft, und aus, sobald keiner mehr zutrifft. Ohne Auslöser wird es nur von Hand oder über die Befehlsleiste ein- und ausgeschaltet. Ein Zeitplan, dessen Start und Ende gleich sind, gilt den ganzen Tag.";
 "This profile was removed." = "Dieses Profil wurde entfernt.";
 "To" = "Bis";
 "Triggers" = "Auslöser";
 "Triggers and actions" = "Auslöser und Aktionen";
-"Turn off %@" = "%@ ausschalten";
-"Turn on %@" = "%@ einschalten";
-"Turn on now" = "Jetzt einschalten";
-"Turned on and off by hand" = "Von Hand ein- und ausschalten";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Schaltet Sysbars Einstellungen für Sie ein und aus, je nach Netzteil, App, Uhrzeit und mehr";
 "Turns it off and removes its triggers and actions" = "Schaltet es aus und entfernt seine Auslöser und Aktionen";
 "Untitled profile" = "Unbenanntes Profil";
@@ -1318,3 +1308,8 @@
 "Extension" = "Erweiterung";
 "Extension %@: %@" = "Erweiterung %@: %@";
 "Fans %@%%" = "Lüfter %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Ein Profil mit Auslösern ist an, solange einer davon zutrifft, und aus, sobald keiner mehr zutrifft. Ein Profil ohne Auslöser geht nie an. Es ist immer nur ein Profil an: Das erste Profil in der Liste, dessen Auslöser zutreffen, gewinnt. Ziehen Sie eine Zeile, um ihre Position zu ändern.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Beim Verlassen eines Profils wird rückgängig gemacht, was es geändert hat: Tastaturbeleuchtung, Lautstärke, Wach halten, Lüfter, Timer und Erweiterungen kehren zum vorherigen Zustand zurück. Ein Kurzbefehl wird nur beim Einschalten des Profils ausgeführt und nicht rückgängig gemacht.";
+"No triggers" = "Keine Auslöser";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Das Profil ist an, solange einer dieser Auslöser zutrifft, und aus, sobald keiner mehr zutrifft. Ohne Auslöser geht es nie an. Ein Zeitplan, dessen Start und Ende gleich sind, gilt den ganzen Tag.";

@@ -1243,7 +1243,6 @@
 " or " = " of ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@ min";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "Een profiel met triggers is aan zolang een van de triggers waar is en uit zodra geen enkele waar is. Een profiel zonder triggers zet je met de hand aan en uit. Er is altijd maar één profiel aan: het eerste profiel in de lijst waarvan de triggers kloppen, wint.";
 "Add action" = "Actie toevoegen";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Voeg er een toe om Wakker houden, toetsenbordverlichting en volume voor je om te schakelen.";
 "Add profile" = "Profiel toevoegen";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "Wakker houden op oplader";
 "Keyboard light %@%%" = "Toetsenbordverlichting %@%%";
 "Keyboard light off" = "Toetsenbordverlichting uit";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Bij het verlaten van een profiel wordt teruggedraaid wat het veranderde: toetsenbordverlichting, volume en Wakker houden keren terug naar hoe ze waren. Een opdracht wordt alleen uitgevoerd wanneer het profiel aangaat en niet teruggedraaid.";
 "New profile" = "Nieuw profiel";
 "No app chosen" = "Geen app gekozen";
 "No days" = "Geen dagen";
 "No external display" = "Geen extern scherm";
 "No profiles yet" = "Nog geen profielen";
-"Now" = "Nu";
 "Off keeps it in the list without turning it on" = "Uit laat het in de lijst staan zonder het aan te zetten";
 "On battery" = "Op accu";
-"On by hand" = "Met de hand aan";
-"On by its triggers" = "Aan door triggers";
 "Opens its editor" = "Opent de editor";
 "Profile name" = "Profielnaam";
 "Profiles" = "Profielen";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "Opdracht ‘%@’ uitvoeren";
 "Schedule" = "Schema";
 "Shortcut name" = "Naam van opdracht";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Het profiel is aan zolang een van deze triggers waar is en uit zodra geen enkele waar is. Zonder triggers zet je het alleen met de hand of vanuit de opdrachtenbalk aan en uit. Een schema met dezelfde begin- en eindtijd duurt de hele dag.";
 "This profile was removed." = "Dit profiel is verwijderd.";
 "To" = "Tot";
 "Triggers" = "Triggers";
 "Triggers and actions" = "Triggers en acties";
-"Turn off %@" = "%@ uitzetten";
-"Turn on %@" = "%@ aanzetten";
-"Turn on now" = "Nu aanzetten";
-"Turned on and off by hand" = "Met de hand aan en uit";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Zet Sysbars instellingen voor je aan en uit, op basis van oplader, app, tijd en meer";
 "Turns it off and removes its triggers and actions" = "Zet het uit en verwijdert de triggers en acties";
 "Untitled profile" = "Naamloos profiel";
@@ -1318,3 +1308,8 @@
 "Extension" = "Extensie";
 "Extension %@: %@" = "Extensie %@: %@";
 "Fans %@%%" = "Ventilatoren %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Een profiel met triggers is aan zolang een van de triggers waar is en uit zodra geen enkele waar is. Een profiel zonder triggers gaat nooit aan. Er is altijd maar één profiel aan: het eerste profiel in de lijst waarvan de triggers kloppen, wint. Sleep een rij om de volgorde te wijzigen.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Bij het verlaten van een profiel wordt teruggedraaid wat het veranderde: toetsenbordverlichting, volume, Wakker houden, ventilatoren, timers en extensies keren terug naar hoe ze waren. Een opdracht wordt alleen uitgevoerd wanneer het profiel aangaat en niet teruggedraaid.";
+"No triggers" = "Geen triggers";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Het profiel is aan zolang een van deze triggers waar is en uit zodra geen enkele waar is. Zonder triggers gaat het nooit aan. Een schema met dezelfde begin- en eindtijd duurt de hele dag.";

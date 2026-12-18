@@ -1072,6 +1072,21 @@ final class Preferences: ObservableObject {
         profiles = copy
     }
 
+    /// Moves a profile in front of another one, or to the end when `targetID` is nil. Used by
+    /// dragging a row to a new place in the list.
+    func moveProfile(_ draggedID: UUID, before targetID: UUID?) {
+        guard draggedID != targetID,
+              let from = profiles.firstIndex(where: { $0.id == draggedID }) else { return }
+        var copy = profiles
+        let moved = copy.remove(at: from)
+        if let targetID, let to = copy.firstIndex(where: { $0.id == targetID }) {
+            copy.insert(moved, at: to)
+        } else {
+            copy.append(moved)
+        }
+        if copy != profiles { profiles = copy }
+    }
+
     /// Puts the five starter profiles in the first time Sysbar runs with Profiles, switched off so
     /// nothing changes until the user turns one on. Once seeded they never come back after being deleted.
     private func seedExampleProfilesIfNeeded() {

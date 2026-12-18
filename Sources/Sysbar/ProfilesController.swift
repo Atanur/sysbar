@@ -23,7 +23,6 @@ final class ProfilesController: ObservableObject {
     }
 
     @Published private(set) var activeProfileID: UUID?
-    @Published private(set) var manualProfileID: UUID?
 
     nonisolated private static let log = Logger(subsystem: "com.atanur.sysbar", category: "profiles")
     nonisolated private static let shortcutsTool = URL(fileURLWithPath: "/usr/bin/shortcuts")
@@ -33,8 +32,6 @@ final class ProfilesController: ObservableObject {
     /// after the profile is deleted or edited so its changes can be undone.
     private var appliedProfile: Profile?
     private var baselines: [ProfileAction.Target: Baseline] = [:]
-    /// The latest Mac context, so the settings page can turn a profile on or off by hand.
-    private var lastContext: ProfileContext?
     private let preferences: Preferences
     private let keepAwake: KeepAwakeController
     private let keyboardLight: KeyboardLightController
@@ -52,34 +49,17 @@ final class ProfilesController: ObservableObject {
         self.timers = timers
     }
 
-    /// Whether this profile is the one on now, automatically or by hand.
+    /// Whether this profile is the one on now.
     func isActive(_ id: UUID) -> Bool { activeProfileID == id }
-
-    /// Whether this profile is on because it was turned on by hand.
-    func isManualOverride(_ id: UUID) -> Bool { manualProfileID == id }
 
     /// Picks the profile that should be on for `context` and applies any change.
     func evaluate(profiles: [Profile], context: ProfileContext) {
-        lastContext = context
         apply(engine.evaluate(profiles: profiles, context: context), profiles: profiles)
-    }
-
-    /// Turns a profile on by hand, or lets go of the manual override with nil.
-    func setManual(_ id: UUID?, profiles: [Profile], context: ProfileContext) {
-        lastContext = context
-        apply(engine.setManual(id, profiles: profiles, context: context), profiles: profiles)
-    }
-
-    /// Turns a profile on by hand, or lets go of the manual override with nil, using the latest
-    /// context the runtime evaluated.
-    func setManual(_ id: UUID?, profiles: [Profile]) {
-        setManual(id, profiles: profiles, context: lastContext ?? ProfileContext())
     }
 
     /// Called when the settings changed. If the applied profile's actions changed, it is put back
     /// and applied again with the new actions; otherwise only the winner is worked out again.
     func update(profiles: [Profile], context: ProfileContext) {
-        lastContext = context
         if let applied = appliedProfile {
             if let current = profiles.first(where: { $0.id == applied.id }) {
                 if current.actions != applied.actions {
@@ -127,7 +107,6 @@ final class ProfilesController: ObservableObject {
 
     private func publish() {
         activeProfileID = engine.activeProfileID
-        manualProfileID = engine.manualProfileID
     }
 
     private func restoreAll() {

@@ -1243,7 +1243,6 @@
 " or " = " veya ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@ dk";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "Tetikleyicisi olan bir profil, tetikleyicilerinden herhangi biri doğruyken açılır, hiçbiri doğru değilken kapanır. Tetikleyicisi olmayan bir profil elle açılıp kapatılır. Aynı anda yalnızca bir profil açık olur: listede tetikleyicisi eşleşen ilk profil kazanır.";
 "Add action" = "Eylem ekle";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Uyanık tutmayı, klavye ışığını ve sesi sizin için değiştirecek bir tane ekleyin.";
 "Add profile" = "Profil ekle";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "Şarjdayken uyanık tut";
 "Keyboard light %@%%" = "Klavye ışığı %@%%";
 "Keyboard light off" = "Klavye ışığı kapalı";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Bir profilden çıkınca değiştirdikleri geri alınır: klavye ışığı, ses ve uyanık tut eski hâline döner. Kısayol yalnızca profil açıldığında çalıştırılır ve geri alınmaz.";
 "New profile" = "Yeni profil";
 "No app chosen" = "Uygulama seçilmedi";
 "No days" = "Gün yok";
 "No external display" = "Harici ekran yok";
 "No profiles yet" = "Henüz profil yok";
-"Now" = "Şimdi";
 "Off keeps it in the list without turning it on" = "Kapalı, açmadan listede tutar";
 "On battery" = "Pilde";
-"On by hand" = "Elle açık";
-"On by its triggers" = "Tetikleyicileriyle açık";
 "Opens its editor" = "Düzenleyicisini açar";
 "Profile name" = "Profil adı";
 "Profiles" = "Profiller";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "“%@” kısayolunu çalıştır";
 "Schedule" = "Zamanlama";
 "Shortcut name" = "Kısayol adı";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Profil, bu koşullardan herhangi biri doğruyken açılır, hiçbiri doğru değilken kapanır. Tetikleyici yoksa yalnızca elle veya Komut Çubuğu’ndan açılıp kapatılır. Başlangıcı ve bitişi aynı olan bir zamanlama bütün gün sürer.";
 "This profile was removed." = "Bu profil kaldırıldı.";
 "To" = "Bitiş";
 "Triggers" = "Tetikleyiciler";
 "Triggers and actions" = "Tetikleyiciler ve eylemler";
-"Turn off %@" = "%@ profilini kapat";
-"Turn on %@" = "%@ profilini aç";
-"Turn on now" = "Şimdi aç";
-"Turned on and off by hand" = "Elle açılıp kapatılır";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Sysbar ayarlarını sizin için şarj cihazına, uygulamaya, saate ve daha fazlasına göre açar kapatır";
 "Turns it off and removes its triggers and actions" = "Kapatır ve tetikleyicileriyle eylemlerini kaldırır";
 "Untitled profile" = "Adsız profil";
@@ -1318,3 +1308,8 @@
 "Extension" = "Uzantı";
 "Extension %@: %@" = "Uzantı %@: %@";
 "Fans %@%%" = "Fanlar %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Tetikleyicisi olan bir profil, tetikleyicilerinden herhangi biri doğruyken açılır, hiçbiri doğru değilken kapanır. Tetikleyicisi olmayan bir profil hiç açılmaz. Aynı anda yalnızca bir profil açık olur: listede tetikleyicisi eşleşen ilk profil kazanır. Yerini değiştirmek için bir satırı sürükleyin.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Bir profilden çıkınca değiştirdikleri geri alınır: klavye ışığı, ses, uyanık tut, fanlar, zamanlayıcılar ve uzantılar eski hâline döner. Kısayol yalnızca profil açıldığında çalıştırılır ve geri alınmaz.";
+"No triggers" = "Tetikleyici yok";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Profil, bu koşullardan herhangi biri doğruyken açılır, hiçbiri doğru değilken kapanır. Tetikleyici yoksa hiç açılmaz. Başlangıcı ve bitişi aynı olan bir zamanlama bütün gün sürer.";

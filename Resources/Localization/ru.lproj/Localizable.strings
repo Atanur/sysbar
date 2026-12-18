@@ -1243,7 +1243,6 @@
 " or " = " или ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@ мин";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "Профиль с триггерами включён, пока верен хотя бы один из них, и выключается, когда не верен ни один. Профиль без триггеров включается и выключается вручную. Одновременно включён только один профиль: побеждает первый в списке, чьи триггеры совпали.";
 "Add action" = "Добавить действие";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Добавьте его, чтобы автоматически переключать «Не давать засыпать», подсветку клавиатуры и громкость.";
 "Add profile" = "Добавить профиль";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "Не давать засыпать от сети";
 "Keyboard light %@%%" = "Подсветка клавиатуры %@%%";
 "Keyboard light off" = "Подсветка клавиатуры выключена";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "При выходе из профиля сделанные изменения отменяются: подсветка клавиатуры, громкость и «Не давать засыпать» возвращаются как было. Быстрая команда запускается только при включении профиля и не отменяется.";
 "New profile" = "Новый профиль";
 "No app chosen" = "Программа не выбрана";
 "No days" = "Нет дней";
 "No external display" = "Нет внешнего дисплея";
 "No profiles yet" = "Профилей пока нет";
-"Now" = "Сейчас";
 "Off keeps it in the list without turning it on" = "Выключенный остаётся в списке, но не включается";
 "On battery" = "От батареи";
-"On by hand" = "Включён вручную";
-"On by its triggers" = "Включён триггерами";
 "Opens its editor" = "Открывает редактор";
 "Profile name" = "Название профиля";
 "Profiles" = "Профили";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "Запустить быструю команду «%@»";
 "Schedule" = "Расписание";
 "Shortcut name" = "Название быстрой команды";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Профиль включён, пока верен любой из этих триггеров, и выключается, когда не верен ни один. Без триггеров он включается и выключается только вручную или из панели команд. Расписание с одинаковым началом и концом длится весь день.";
 "This profile was removed." = "Этот профиль удалён.";
 "To" = "До";
 "Triggers" = "Триггеры";
 "Triggers and actions" = "Триггеры и действия";
-"Turn off %@" = "Выключить %@";
-"Turn on %@" = "Включить %@";
-"Turn on now" = "Включить сейчас";
-"Turned on and off by hand" = "Включается и выключается вручную";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Включает и выключает настройки Sysbar за вас: по зарядному устройству, программе, времени и другому";
 "Turns it off and removes its triggers and actions" = "Выключает его и удаляет триггеры и действия";
 "Untitled profile" = "Профиль без названия";
@@ -1318,3 +1308,8 @@
 "Extension" = "Расширение";
 "Extension %@: %@" = "Расширение %@: %@";
 "Fans %@%%" = "Вентиляторы %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Профиль с триггерами включён, пока верен хотя бы один из них, и выключается, когда не верен ни один. Профиль без триггеров никогда не включается. Одновременно включён только один профиль: побеждает первый в списке, чьи триггеры совпали. Перетащите строку, чтобы изменить порядок.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "При выходе из профиля сделанные изменения отменяются: подсветка клавиатуры, громкость, «Не давать засыпать», вентиляторы, таймеры и расширения возвращаются как было. Быстрая команда запускается только при включении профиля и не отменяется.";
+"No triggers" = "Нет триггеров";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Профиль включён, пока верен любой из этих триггеров, и выключается, когда не верен ни один. Без триггеров он никогда не включается. Расписание с одинаковым началом и концом длится весь день.";

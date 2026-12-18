@@ -1243,7 +1243,6 @@
 " or " = " ou ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@ min";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "Um perfil com gatilhos fica ativo enquanto qualquer um deles for verdadeiro e desliga quando nenhum for. Um perfil sem gatilhos é ligado e desligado manualmente. Só um perfil fica ativo por vez: o primeiro da lista cujos gatilhos correspondem vence.";
 "Add action" = "Adicionar ação";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Adicione um para alternar para você o Manter ativo, a luz do teclado e o volume.";
 "Add profile" = "Adicionar perfil";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "Manter ativo na tomada";
 "Keyboard light %@%%" = "Luz do teclado %@%%";
 "Keyboard light off" = "Luz do teclado desligada";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Ao sair de um perfil, o que ele mudou é revertido: luz do teclado, volume e Manter ativo voltam ao estado anterior. Um atalho só é executado quando o perfil é ativado e não é revertido.";
 "New profile" = "Novo perfil";
 "No app chosen" = "Nenhum app escolhido";
 "No days" = "Nenhum dia";
 "No external display" = "Nenhum monitor externo";
 "No profiles yet" = "Nenhum perfil ainda";
-"Now" = "Agora";
 "Off keeps it in the list without turning it on" = "Desativado o mantém na lista sem ativá-lo";
 "On battery" = "Na bateria";
-"On by hand" = "Ativado manualmente";
-"On by its triggers" = "Ativado pelos gatilhos";
 "Opens its editor" = "Abre o editor";
 "Profile name" = "Nome do perfil";
 "Profiles" = "Perfis";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "Executar o atalho “%@”";
 "Schedule" = "Horário";
 "Shortcut name" = "Nome do atalho";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "O perfil fica ativo enquanto qualquer um destes gatilhos for verdadeiro e desliga quando nenhum for. Sem gatilhos, só é ligado e desligado manualmente ou pela barra de comandos. Um horário com início e fim iguais dura o dia todo.";
 "This profile was removed." = "Este perfil foi removido.";
 "To" = "Até";
 "Triggers" = "Gatilhos";
 "Triggers and actions" = "Gatilhos e ações";
-"Turn off %@" = "Desativar %@";
-"Turn on %@" = "Ativar %@";
-"Turn on now" = "Ativar agora";
-"Turned on and off by hand" = "Ligado e desligado manualmente";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Ativa e desativa as configurações do Sysbar para você, conforme carregador, app, hora e mais";
 "Turns it off and removes its triggers and actions" = "Desativa e remove os gatilhos e ações";
 "Untitled profile" = "Perfil sem título";
@@ -1318,3 +1308,8 @@
 "Extension" = "Extensão";
 "Extension %@: %@" = "Extensão %@: %@";
 "Fans %@%%" = "Ventoinhas %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Um perfil com gatilhos fica ativo enquanto qualquer um deles for verdadeiro e desliga quando nenhum for. Um perfil sem gatilhos nunca é ativado. Só um perfil fica ativo por vez: o primeiro da lista cujos gatilhos correspondem vence. Arraste uma linha para mudar de lugar.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Ao sair de um perfil, o que ele mudou é revertido: luz do teclado, volume, Manter ativo, ventoinhas, timers e extensões voltam ao estado anterior. Um atalho só é executado quando o perfil é ativado e não é revertido.";
+"No triggers" = "Sem gatilhos";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "O perfil fica ativo enquanto qualquer um destes gatilhos for verdadeiro e desliga quando nenhum for. Sem gatilhos, nunca é ativado. Um horário com início e fim iguais dura o dia todo.";

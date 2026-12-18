@@ -69,6 +69,7 @@ struct SettingsPageScaffold<Content: View, Accessory: View>: View {
             .frame(maxWidth: .infinity)
         }
         .environment(\.openSubpage) { subpage = $0 }
+        .environment(\.dismissSubpage) { subpage = nil }
     }
 }
 
@@ -248,6 +249,8 @@ extension EnvironmentValues {
     @Entry var openPanelTab: @MainActor (PopoverSection) -> Void = { _ in }
     /// Shows a subpage in place of the page; set by the page's scaffold.
     @Entry var openSubpage: @MainActor (Subpage) -> Void = { _ in }
+    /// Returns from a subpage to the page it was opened from; set by the page's scaffold.
+    @Entry var dismissSubpage: @MainActor () -> Void = {}
 }
 
 /// Hairline between rows, lined up with their titles.

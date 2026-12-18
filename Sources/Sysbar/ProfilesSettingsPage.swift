@@ -4,60 +4,124 @@ import SysbarCore
 import UniformTypeIdentifiers
 
 /// Profiles in Settings: the list of profiles and, in a subpage each, its name, triggers and
-/// actions. A profile with triggers turns on while any of them holds; one without is turned on and
-/// off by hand.
+/// actions. Profiles are automatic only: a profile with triggers turns on while any of them holds,
+/// and one without triggers never turns on.
 struct ProfilesSettingsPage: View {
     @ObservedObject var preferences: Preferences
     @ObservedObject var runtime: ProfilesController
-    @Environment(\.openSubpage) private var openSubpage
 
     var body: some View {
         SettingsPageScaffold(page: .profiles, animating: AnyHashable(preferences.profiles.count)) {
-            SettingsGroup(
-                title: L("Profiles"),
-                footer: L("A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins.")
-            ) {
-                let profiles = preferences.profiles
-                if profiles.isEmpty {
-                    SettingsRow(
-                        title: L("No profiles yet"),
-                        subtitle: L("Add one to switch keep awake, the keyboard light and the volume for you.")
-                    ) { EmptyView() }
-                } else {
-                    ForEach(Array(profiles.enumerated()), id: \.element.id) { index, profile in
-                        if index > 0 { RowDivider() }
-                        ProfileListRow(
-                            profile: profile,
-                            isActive: runtime.isActive(profile.id),
-                            isManual: runtime.isManualOverride(profile.id),
-                            canMoveUp: index > 0,
-                            canMoveDown: index < profiles.count - 1,
-                            onOpen: { openEditor(profile) },
-                            onToggleManual: { toggleManual(profile) },
-                            onSetEnabled: { value in
-                                preferences.updateProfile(profile.id) { $0.isEnabled = value }
-                            },
-                            onMoveUp: { preferences.moveProfile(profile.id, by: -1) },
-                            onMoveDown: { preferences.moveProfile(profile.id, by: 1) },
-                            onDelete: { preferences.deleteProfile(profile.id) }
-                        )
-                    }
+            ProfilesListContent(preferences: preferences, runtime: runtime)
+        }
+    }
+}
+
+/// The list of profiles inside the page's scaffold, where `openSubpage` is in the environment.
+/// Rows are dragged by their handle to a new place, which is also their order of precedence.
+private struct ProfilesListContent: View {
+    @ObservedObject var preferences: Preferences
+    @ObservedObject var runtime: ProfilesController
+    @Environment(\.openSubpage) private var openSubpage
+    @State private var targeted: UUID?
+    @State private var endTargeted = false
+
+    private static let dragPrefix = "profile:"
+
+    var body: some View {
+        SettingsGroup(
+            title: L("Profiles"),
+            footer: L("A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place.")
+        ) {
+            let profiles = preferences.profiles
+            if profiles.isEmpty {
+                SettingsRow(
+                    title: L("No profiles yet"),
+                    subtitle: L("Add one to switch keep awake, the keyboard light and the volume for you.")
+                ) { EmptyView() }
+            } else {
+                ForEach(Array(profiles.enumerated()), id: \.element.id) { index, profile in
+                    if index > 0 { RowDivider() }
+                    row(profile, index: index, profiles: profiles)
                 }
-                RowDivider()
-                Button(action: addProfile) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "plus").foregroundStyle(.tint)
-                        Text(L("Add profile"))
-                        Spacer()
-                    }
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 9)
+                // Dropped here, a profile goes last.
+                Color.clear
+                    .frame(maxWidth: .infinity, minHeight: 20)
                     .contentShape(Rectangle())
+                    .overlay(alignment: .top) { if endTargeted { ProfileDropLine() } }
+                    .dropDestination(for: String.self) { dropped, _ in
+                        guard let moved = Self.profileID(in: dropped) else { return false }
+                        withAnimation(.snappy) { preferences.moveProfile(moved, before: nil) }
+                        return true
+                    } isTargeted: { endTargeted = $0 }
+            }
+            RowDivider()
+            Button(action: addProfile) {
+                HStack(spacing: 8) {
+                    Image(systemName: "plus").foregroundStyle(.tint)
+                    Text(L("Add profile"))
+                    Spacer()
                 }
-                .buttonStyle(.plain)
-                .accessibilityHint(L("Creates a profile and opens its editor"))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(L("Creates a profile and opens its editor"))
+        }
+    }
+
+    private func row(_ profile: Profile, index: Int, profiles: [Profile]) -> some View {
+        ProfileListRow(
+            profile: profile,
+            isActive: runtime.isActive(profile.id),
+            onOpen: { openEditor(profile) },
+            onSetEnabled: { value in
+                preferences.updateProfile(profile.id) { $0.isEnabled = value }
+            }
+        )
+        .contentShape(Rectangle())
+        .draggable(Self.dragPrefix + profile.id.uuidString) {
+            Text(displayName(profile)).padding(.horizontal, 10).padding(.vertical, 6)
+        }
+        .overlay(alignment: .top) { if targeted == profile.id { ProfileDropLine() } }
+        .dropDestination(for: String.self) { dropped, _ in
+            guard let moved = Self.profileID(in: dropped) else { return false }
+            withAnimation(.snappy) { preferences.moveProfile(moved, before: profile.id) }
+            return true
+        } isTargeted: { inside in
+            if inside { targeted = profile.id } else if targeted == profile.id { targeted = nil }
+        }
+        .contextMenu {
+            Button(L("Move up")) {
+                if index > 0 {
+                    withAnimation(.snappy) { preferences.moveProfile(profile.id, before: profiles[index - 1].id) }
+                }
+            }.disabled(index == 0)
+            Button(L("Move down")) {
+                if index < profiles.count - 1 {
+                    let next = index + 2 < profiles.count ? profiles[index + 2].id : nil
+                    withAnimation(.snappy) { preferences.moveProfile(profile.id, before: next) }
+                }
+            }.disabled(index == profiles.count - 1)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityAction(named: L("Move up")) {
+            if index > 0 {
+                withAnimation(.snappy) { preferences.moveProfile(profile.id, before: profiles[index - 1].id) }
             }
         }
+        .accessibilityAction(named: L("Move down")) {
+            if index < profiles.count - 1 {
+                let next = index + 2 < profiles.count ? profiles[index + 2].id : nil
+                withAnimation(.snappy) { preferences.moveProfile(profile.id, before: next) }
+            }
+        }
+    }
+
+    private func displayName(_ profile: Profile) -> String {
+        let trimmed = profile.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? L("Untitled profile") : trimmed
     }
 
     private func addProfile() {
@@ -70,41 +134,37 @@ struct ProfilesSettingsPage: View {
         openSubpage(Subpage(
             title: profile.name.isEmpty ? L("New profile") : profile.name,
             subtitle: L("Triggers and actions"),
-            content: AnyView(ProfileEditorView(preferences: preferences, runtime: runtime, profileID: profile.id))
+            content: AnyView(ProfileEditorView(preferences: preferences, profileID: profile.id))
         ))
     }
 
-    private func toggleManual(_ profile: Profile) {
-        if runtime.isManualOverride(profile.id) {
-            runtime.setManual(nil, profiles: preferences.profiles)
-        } else {
-            runtime.setManual(profile.id, profiles: preferences.profiles)
-        }
+    private static func profileID(in dropped: [String]) -> UUID? {
+        dropped.first
+            .flatMap { $0.hasPrefix(dragPrefix) ? String($0.dropFirst(dragPrefix.count)) : nil }
+            .flatMap(UUID.init(uuidString:))
     }
 }
 
-/// One profile in the list: its name and what it watches and does, with a manual on/off button and
+/// The blue line that shows where a dragged row will land.
+private struct ProfileDropLine: View {
+    var body: some View {
+        Capsule().fill(Color.accentColor).frame(height: 3).padding(.horizontal, 8).offset(y: -1.5)
+            .allowsHitTesting(false)
+    }
+}
+
+/// One profile in the list: its name and what it watches and does, its switch, a drag handle and
 /// a chevron into its editor.
 private struct ProfileListRow: View {
     let profile: Profile
     let isActive: Bool
-    let isManual: Bool
-    let canMoveUp: Bool
-    let canMoveDown: Bool
     let onOpen: () -> Void
-    let onToggleManual: () -> Void
     let onSetEnabled: (Bool) -> Void
-    let onMoveUp: () -> Void
-    let onMoveDown: () -> Void
-    let onDelete: () -> Void
 
     private var displayName: String {
         let trimmed = profile.name.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? L("Untitled profile") : trimmed
     }
-
-    private var turnOnText: String { L("Turn on %@", displayName) }
-    private var turnOffText: String { L("Turn off %@", displayName) }
 
     var body: some View {
         HStack(spacing: 10) {
@@ -114,9 +174,7 @@ private struct ProfileListRow: View {
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 6) {
                             Text(displayName).lineLimit(1)
-                            if !profile.isEnabled {
-                                badge(L("Off"), tint: .secondary)
-                            } else if isActive {
+                            if profile.isEnabled && isActive {
                                 badge(L("On"), tint: .accentColor)
                             }
                         }
@@ -131,34 +189,13 @@ private struct ProfileListRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityHint(L("Opens its editor"))
-            if profile.isEnabled && (!isActive || isManual) {
-                Button(action: onToggleManual) {
-                    Image(systemName: isManual ? "stop.circle.fill" : "play.circle")
-                        .font(.title3)
-                        .foregroundStyle(isManual ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-                        .frame(width: 28, height: 28)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .help(isManual ? turnOffText : turnOnText)
-                .accessibilityLabel(isManual ? turnOffText : turnOnText)
-            }
             RowToggle(isOn: Binding(get: { profile.isEnabled }, set: onSetEnabled))
                 .environment(\.settingsRowTitle, displayName)
                 .help(L("Enabled"))
-            Menu {
-                Button(L("Move up"), action: onMoveUp).disabled(!canMoveUp)
-                Button(L("Move down"), action: onMoveDown).disabled(!canMoveDown)
-                Divider()
-                Button(L("Delete profile"), role: .destructive, action: onDelete)
-            } label: {
-                Image(systemName: "ellipsis.circle")
-                    .foregroundStyle(.secondary)
-            }
-            .menuStyle(.borderlessButton)
-            .menuIndicator(.hidden)
-            .fixedSize()
-            .accessibilityLabel(L("More"))
+            Image(systemName: "line.3.horizontal")
+                .foregroundStyle(.tertiary)
+                .help(L("Drag to change the order"))
+                .accessibilityHidden(true)
             Button(action: onOpen) {
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
@@ -185,11 +222,11 @@ private struct ProfileListRow: View {
     }
 }
 
-/// A profile's own page: name, enabled, whether it is on now, its triggers and its actions.
+/// A profile's own page: name, enabled, its triggers, its actions and deleting it.
 private struct ProfileEditorView: View {
     @ObservedObject var preferences: Preferences
-    @ObservedObject var runtime: ProfilesController
     let profileID: UUID
+    @Environment(\.dismissSubpage) private var dismissSubpage
 
     var body: some View {
         if let profile = preferences.profile(id: profileID) {
@@ -220,15 +257,11 @@ private struct ProfileEditorView: View {
                     set: { value in preferences.updateProfile(profileID) { $0.isEnabled = value } }
                 ))
             }
-            RowDivider(inset: 12)
-            SettingsRow(title: L("Now"), subtitle: nowText(profile)) {
-                nowButton(profile)
-            }
         }
 
         SettingsGroup(
             title: L("Triggers"),
-            footer: L("The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day.")
+            footer: L("The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day.")
         ) {
             ForEach(Array(profile.triggers.enumerated()), id: \.offset) { index, trigger in
                 if index > 0 { RowDivider() }
@@ -260,7 +293,7 @@ private struct ProfileEditorView: View {
 
         SettingsGroup(
             title: L("Actions"),
-            footer: L("Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone.")
+            footer: L("Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone.")
         ) {
             ForEach(Array(profile.actions.enumerated()), id: \.offset) { index, action in
                 if index > 0 { RowDivider() }
@@ -310,24 +343,11 @@ private struct ProfileEditorView: View {
 
         SettingsGroup {
             SettingsRow(title: L("Delete profile"), subtitle: L("Turns it off and removes its triggers and actions")) {
-                Button(L("Delete…"), role: .destructive) { preferences.deleteProfile(profileID) }
+                Button(L("Delete…"), role: .destructive) {
+                    preferences.deleteProfile(profileID)
+                    dismissSubpage()
+                }
             }
-        }
-    }
-
-    private func nowText(_ profile: Profile) -> String {
-        if runtime.isManualOverride(profileID) { return L("On by hand") }
-        if runtime.isActive(profileID) { return L("On by its triggers") }
-        return L("Off")
-    }
-
-    @ViewBuilder
-    private func nowButton(_ profile: Profile) -> some View {
-        if runtime.isManualOverride(profileID) {
-            Button(L("Turn off")) { runtime.setManual(nil, profiles: preferences.profiles) }
-        } else if !runtime.isActive(profileID) {
-            Button(L("Turn on now")) { runtime.setManual(profileID, profiles: preferences.profiles) }
-                .disabled(!profile.isEnabled)
         }
     }
 
@@ -706,7 +726,7 @@ private struct ShortcutNameField: View {
 @MainActor
 enum ProfileText {
     static func triggers(_ triggers: [ProfileTrigger]) -> String {
-        guard !triggers.isEmpty else { return L("Turned on and off by hand") }
+        guard !triggers.isEmpty else { return L("No triggers") }
         return triggers.map(trigger).joined(separator: L(" or "))
     }
 

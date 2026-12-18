@@ -1243,7 +1243,6 @@
 " or " = " o ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@ min";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "Un profilo con trigger si attiva finché uno di essi è vero e si disattiva quando nessuno lo è. Un profilo senza trigger si attiva e disattiva a mano. È attivo un solo profilo alla volta: vince il primo dell’elenco i cui trigger corrispondono.";
 "Add action" = "Aggiungi azione";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Aggiungine uno per attivare per te Mantieni attivo, la luce della tastiera e il volume.";
 "Add profile" = "Aggiungi profilo";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "Mantieni attivo con l’alimentatore";
 "Keyboard light %@%%" = "Luce della tastiera %@%%";
 "Keyboard light off" = "Luce della tastiera spenta";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Uscendo da un profilo viene ripristinato ciò che ha cambiato: luce della tastiera, volume e Mantieni attivo tornano come prima. Una scorciatoia viene eseguita solo quando il profilo si attiva e non viene annullata.";
 "New profile" = "Nuovo profilo";
 "No app chosen" = "Nessuna app scelta";
 "No days" = "Nessun giorno";
 "No external display" = "Nessun display esterno";
 "No profiles yet" = "Ancora nessun profilo";
-"Now" = "Ora";
 "Off keeps it in the list without turning it on" = "Disattivato lo lascia nell’elenco senza attivarlo";
 "On battery" = "A batteria";
-"On by hand" = "Attivato a mano";
-"On by its triggers" = "Attivato dai suoi trigger";
 "Opens its editor" = "Apre il suo editor";
 "Profile name" = "Nome del profilo";
 "Profiles" = "Profili";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "Esegui la scorciatoia “%@”";
 "Schedule" = "Orario";
 "Shortcut name" = "Nome della scorciatoia";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "Il profilo si attiva finché uno di questi trigger è vero e si disattiva quando nessuno lo è. Senza trigger si attiva e disattiva solo a mano o dalla barra dei comandi. Un orario con inizio e fine uguali dura tutto il giorno.";
 "This profile was removed." = "Questo profilo è stato rimosso.";
 "To" = "A";
 "Triggers" = "Trigger";
 "Triggers and actions" = "Trigger e azioni";
-"Turn off %@" = "Disattiva %@";
-"Turn on %@" = "Attiva %@";
-"Turn on now" = "Attiva ora";
-"Turned on and off by hand" = "Si attiva e disattiva a mano";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Attiva e disattiva le impostazioni di Sysbar per te, in base ad alimentatore, app, orario e altro";
 "Turns it off and removes its triggers and actions" = "Lo disattiva e rimuove i suoi trigger e azioni";
 "Untitled profile" = "Profilo senza titolo";
@@ -1318,3 +1308,8 @@
 "Extension" = "Estensione";
 "Extension %@: %@" = "Estensione %@: %@";
 "Fans %@%%" = "Ventole %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Un profilo con trigger si attiva finché uno di essi è vero e si disattiva quando nessuno lo è. Un profilo senza trigger non si attiva mai. È attivo un solo profilo alla volta: vince il primo dell’elenco i cui trigger corrispondono. Trascina una riga per cambiarne la posizione.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Uscendo da un profilo viene ripristinato ciò che ha cambiato: luce della tastiera, volume, Mantieni attivo, ventole, timer ed estensioni tornano come prima. Una scorciatoia viene eseguita solo quando il profilo si attiva e non viene annullata.";
+"No triggers" = "Nessun trigger";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "Il profilo si attiva finché uno di questi trigger è vero e si disattiva quando nessuno lo è. Senza trigger non si attiva mai. Un orario con inizio e fine uguali dura tutto il giorno.";

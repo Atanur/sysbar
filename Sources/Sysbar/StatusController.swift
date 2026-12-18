@@ -615,7 +615,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             open: { [weak self] in self?.showSection(.system) },
             settings: { [weak self] in self?.openSettings(page: nil) }
         ).items()
-        return own + modules.flatMap { $0.commandItems() } + profilesService.commandItems()
+        return own + modules.flatMap { $0.commandItems() }
     }
 
     /// For screenshots: `Sysbar --command-bar-test QUERY` opens the command bar with QUERY typed; with

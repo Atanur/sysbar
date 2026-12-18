@@ -1243,7 +1243,6 @@
 " or " = " o ";
 "%1$@, %2$@–%3$@" = "%1$@, %2$@–%3$@";
 "%@ min" = "%@ min";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "Un perfil con disparadores se activa mientras cualquiera de ellos es cierto y se desactiva cuando ninguno lo es. Un perfil sin disparadores se activa y desactiva a mano. Solo hay un perfil activo a la vez: gana el primero de la lista cuyos disparadores coincidan.";
 "Add action" = "Añadir acción";
 "Add one to switch keep awake, the keyboard light and the volume for you." = "Añade uno para cambiar por ti Mantener activo, la luz del teclado y el volumen.";
 "Add profile" = "Añadir perfil";
@@ -1278,17 +1277,13 @@
 "Keep awake while plugged in" = "Mantener activo con el cargador";
 "Keyboard light %@%%" = "Luz del teclado %@%%";
 "Keyboard light off" = "Luz del teclado apagada";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Al salir de un perfil se revierte lo que cambió: la luz del teclado, el volumen y Mantener activo vuelven a como estaban. Un atajo solo se ejecuta al activar el perfil y no se revierte.";
 "New profile" = "Nuevo perfil";
 "No app chosen" = "Ninguna app elegida";
 "No days" = "Ningún día";
 "No external display" = "Sin pantalla externa";
 "No profiles yet" = "Aún no hay perfiles";
-"Now" = "Ahora";
 "Off keeps it in the list without turning it on" = "Desactivado lo deja en la lista sin activarlo";
 "On battery" = "Con batería";
-"On by hand" = "Activado a mano";
-"On by its triggers" = "Activado por sus disparadores";
 "Opens its editor" = "Abre su editor";
 "Profile name" = "Nombre del perfil";
 "Profiles" = "Perfiles";
@@ -1296,15 +1291,10 @@
 "Run shortcut “%@”" = "Ejecutar el atajo «%@»";
 "Schedule" = "Horario";
 "Shortcut name" = "Nombre del atajo";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "El perfil se activa mientras cualquiera de estos disparadores sea cierto y se desactiva cuando ninguno lo es. Sin disparadores solo se activa y desactiva a mano o desde la barra de comandos. Un horario con la misma hora de inicio y fin dura todo el día.";
 "This profile was removed." = "Este perfil se eliminó.";
 "To" = "Hasta";
 "Triggers" = "Disparadores";
 "Triggers and actions" = "Disparadores y acciones";
-"Turn off %@" = "Desactivar %@";
-"Turn on %@" = "Activar %@";
-"Turn on now" = "Activar ahora";
-"Turned on and off by hand" = "Se activa y desactiva a mano";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Activa y desactiva los ajustes de Sysbar por ti según el cargador, la app, la hora y más";
 "Turns it off and removes its triggers and actions" = "Lo desactiva y elimina sus disparadores y acciones";
 "Untitled profile" = "Perfil sin título";
@@ -1318,3 +1308,8 @@
 "Extension" = "Extensión";
 "Extension %@: %@" = "Extensión %@: %@";
 "Fans %@%%" = "Ventiladores %@%%";
+
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "Un perfil con disparadores se activa mientras cualquiera de ellos es cierto y se desactiva cuando ninguno lo es. Un perfil sin disparadores nunca se activa. Solo hay un perfil activo a la vez: gana el primero de la lista cuyos disparadores coincidan. Arrastra una fila para cambiar su lugar.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Al salir de un perfil se revierte lo que cambió: la luz del teclado, el volumen, Mantener activo, los ventiladores, los temporizadores y las extensiones vuelven a como estaban. Un atajo solo se ejecuta al activar el perfil y no se revierte.";
+"No triggers" = "Sin disparadores";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "El perfil se activa mientras cualquiera de estos disparadores sea cierto y se desactiva cuando ninguno lo es. Sin disparadores nunca se activa. Un horario con la misma hora de inicio y fin dura todo el día.";

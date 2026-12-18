@@ -68,7 +68,7 @@
 "A few finishing touches" = "A few finishing touches";
 "A limit runs high from" = "A limit runs high from";
 "A machine you add is watched over SSH, with a key or the ssh-agent on this Mac. Its tab appears beside this Mac's in the panel." = "A machine you add is watched over SSH, with a key or the ssh-agent on this Mac. Its tab appears beside this Mac's in the panel.";
-"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins." = "A profile with triggers turns on while any of them is true and off when none is. A profile without triggers is turned on and off by hand. Only one profile is on at a time: the first profile in the list whose triggers match wins.";
+"A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place." = "A profile with triggers turns on while any of them is true and off when none is. A profile without triggers never turns on. Only one profile is on at a time: the first profile in the list whose triggers match wins. Drag a row to change its place.";
 "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel." = "A small capsule in the middle of the menu bar. Rest the pointer on it to open the panel.";
 "A system monitor that lives around the notch or in the menu bar." = "A system monitor that lives around the notch or in the menu bar.";
 "A tab of its own" = "A tab of its own";
@@ -525,7 +525,7 @@
 "Late" = "Late";
 "Layouts" = "Layouts";
 "Leave" = "Leave";
-"Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Leaving a profile puts back what it changed: the keyboard light, volume and keep awake return to how they were. A shortcut is only run when the profile turns on and is not undone.";
+"Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone." = "Leaving a profile puts back what it changed: the keyboard light, volume, keep awake, fans, timers and extensions return to how they were. A shortcut is only run when the profile turns on and is not undone.";
 "Left Half" = "Left Half";
 "Left of the notch" = "Left of the notch";
 "Left, right, top and bottom" = "Left, right, top and bottom";
@@ -653,6 +653,7 @@
 "No other devices found yet." = "No other devices found yet.";
 "No profiles yet" = "No profiles yet";
 "No text found in that area." = "No text found in that area.";
+"No triggers" = "No triggers";
 "No use" = "No use";
 "No windows" = "No windows";
 "None" = "None";
@@ -673,7 +674,6 @@
 "Nothing read yet." = "Nothing read yet.";
 "Nothing to show" = "Nothing to show";
 "Notifications" = "Notifications";
-"Now" = "Now";
 "OK" = "OK";
 "Off" = "Off";
 "Off keeps it in the list without turning it on" = "Off keeps it in the list without turning it on";
@@ -684,8 +684,6 @@
 "On" = "On";
 "On battery" = "On battery";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it.";
-"On by hand" = "On by hand";
-"On by its triggers" = "On by its triggers";
 "On hover" = "On hover";
 "On the Mac to watch: find its address and user name" = "On the Mac to watch: find its address and user name";
 "On the Mac to watch: turn on Remote Login" = "On the Mac to watch: turn on Remote Login";
@@ -1061,7 +1059,7 @@
 "The processor and the graphics processor are both busy." = "The processor and the graphics processor are both busy.";
 "The processor is busy, so its cores are the warmest part." = "The processor is busy, so its cores are the warmest part.";
 "The processor, memory, disk, network, battery and temperatures, in the menu bar or beside the notch" = "The processor, memory, disk, network, battery and temperatures, in the menu bar or beside the notch";
-"The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day." = "The profile turns on while any of these is true, and off when none is. Without triggers it is turned on and off only by hand or from the Command Bar. A schedule whose start and end are the same time lasts all day.";
+"The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day.";
 "The recording could not be written down." = "The recording could not be written down.";
 "The rest are in the open panel" = "The rest are in the open panel";
 "The server is unreachable." = "The server is unreachable.";
@@ -1126,18 +1124,14 @@
 "Turn down" = "Turn down";
 "Turn it on to set it up." = "Turn it on to set it up.";
 "Turn off" = "Turn off";
-"Turn off %@" = "Turn off %@";
 "Turn off after" = "Turn off after";
-"Turn on %@" = "Turn on %@";
 "Turn on %@?" = "Turn on %@?";
 "Turn on a Focus during focus rounds" = "Turn on a Focus during focus rounds";
-"Turn on now" = "Turn on now";
 "Turn on the Command Bar" = "Turn on the Command Bar";
 "Turned off: the app was closed." = "Turned off: the app was closed.";
 "Turned off: the battery was low." = "Turned off: the battery was low.";
 "Turned off: the charger was unplugged." = "Turned off: the charger was unplugged.";
 "Turned off: the time was up." = "Turned off: the time was up.";
-"Turned on and off by hand" = "Turned on and off by hand";
 "Turned on outside Sysbar." = "Turned on outside Sysbar.";
 "Turns Sysbar's settings on and off for you, by charger, app, time and more" = "Turns Sysbar's settings on and off for you, by charger, app, time and more";
 "Turns it off and deletes what it stored" = "Turns it off and deletes what it stored";
