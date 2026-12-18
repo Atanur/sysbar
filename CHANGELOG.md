@@ -3,6 +3,12 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.21.1 — 2026-12-18
+
+- **Opening a profile no longer crashes Sysbar.** The action list read Bluetooth's state, which makes macOS ask for a permission it cannot show. The Bluetooth action is gone; Wi-Fi and Low Power Mode stay.
+- **A simpler profile list.** The drag handle is gone; a row's menu moves it up or down.
+- **Three starter profiles that need no app:** Desk (an external display is connected), Night (23:00 to 07:00) and Battery (on battery).
+
 ## 0.21.0 — 2026-12-18
 
 - **Profiles.** A new page in Settings, part of Sysbar and not an extension. A profile turns on by itself when the charger is plugged in, the battery crosses a level, an app is open, a schedule holds, an external display is connected or you are away, and the first matching profile in your list wins. It can use what every extension offers (Keep awake in all its ways, the keyboard light and its modes, fans, timers), set the display brightness and volume, Wi-Fi and Low Power Mode, pick the sound output and input, mirror displays or choose the main one, decide which extensions are on and how the notch and menu bar look, and run a shortcut or scripts. When a profile ends, what it changed is put back. Three starter profiles are in the list, switched off.
