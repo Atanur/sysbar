@@ -112,15 +112,22 @@ struct AgentUsageSettingsPage: View {
 
     private func iconBinding(_ agent: AgentID) -> Binding<Bool> {
         Binding(
-            get: { !preferences.agentUsage.islandHidden.contains(agent) },
+            get: { preferences.agentUsage.shows(agent) && !preferences.agentUsage.islandHidden.contains(agent) },
+            // A tool with no icon is not read either, so the two lists never disagree.
             set: { on in
-                if on { preferences.agentUsage.islandHidden.remove(agent) } else { preferences.agentUsage.islandHidden.insert(agent) }
+                if on {
+                    preferences.agentUsage.islandHidden.remove(agent)
+                    preferences.agentUsage.hidden.remove(agent)
+                } else {
+                    preferences.agentUsage.islandHidden.insert(agent)
+                    preferences.agentUsage.hidden.insert(agent)
+                }
             }
         )
     }
 
     private var iconSummary: String {
-        let named = iconAgents.filter { !preferences.agentUsage.islandHidden.contains($0) }.map(\.title)
+        let named = iconAgents.filter { preferences.agentUsage.shows($0) && !preferences.agentUsage.islandHidden.contains($0) }.map(\.title)
         return named.isEmpty ? L("None") : named.joined(separator: ", ")
     }
 

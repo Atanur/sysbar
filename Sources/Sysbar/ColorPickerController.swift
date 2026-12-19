@@ -53,10 +53,18 @@ final class ColorPickerController {
     /// in the history, and shows the copied text in the toast.
     func copy(_ color: ColorValue, format: ColorFormat? = nil, record: Bool = false) {
         if record { preferences.colorPickerHistory.add(color) }
-        let text = color.formatted(as: format ?? preferences.colorPickerFormat)
+        let chosen = format ?? preferences.colorPickerFormat
+        let text = color.formatted(as: chosen)
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
-        toast.show(text, background: preferences.notchBackground)
+        // The chips copy the same color again in another format, and remember it as the chosen one.
+        let chips = ColorFormat.allCases.map { option in
+            (title: option.title, isSelected: option == chosen, choose: { [weak self] in
+                self?.preferences.colorPickerFormat = option
+                self?.copy(color, format: option)
+            })
+        }
+        toast.show(text, background: preferences.notchBackground, formats: chips)
     }
 
     /// Closes the toast, as the feature is turned off or removed.

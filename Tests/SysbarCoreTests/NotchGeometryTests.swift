@@ -124,9 +124,9 @@ import Testing
         #expect(NotchGeometry.earReadouts([]) == [])
         #expect(NotchGeometry.earReadouts([cpu, memory]) == [0, 1])
         #expect(NotchGeometry.earReadouts([.battery, cpu]) == [0, 1])
-        // Three places in all: the battery takes one, wherever it is in the menu bar.
-        #expect(NotchGeometry.earReadouts([cpu, memory, gpu, .battery]) == [0, 1, 3])
-        #expect(NotchGeometry.earReadouts([.battery, cpu, memory, gpu]) == [0, 1, 2])
+        // The battery comes on top of the three, wherever it is in the menu bar.
+        #expect(NotchGeometry.earReadouts([cpu, memory, gpu, .battery]) == [0, 1, 2, 3])
+        #expect(NotchGeometry.earReadouts([.battery, cpu, memory, gpu, .metric(.disk)]) == [0, 1, 2, 3])
         // Without a battery the system has all three; the rest show once the island opens.
         let many = [cpu, gpu, memory, .metric(.power), .metric(.disk)]
         #expect(NotchGeometry.earReadouts(many) == [0, 1, 2])

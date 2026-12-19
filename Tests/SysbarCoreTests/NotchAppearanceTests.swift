@@ -109,9 +109,10 @@ import Testing
         #expect(NotchGeometry.earReadouts(slots, limit: 0) == [])
     }
 
-    @Test func theBatteryKeepsItsPlaceWhateverTheLimit() {
-        #expect(NotchGeometry.earReadouts([cpu, gpu, .battery], limit: 1) == [2])
-        #expect(NotchGeometry.earReadouts([cpu, gpu, .battery], limit: 2) == [0, 2])
+    @Test func theBatteryComesOnTopOfTheLimit() {
+        #expect(NotchGeometry.earReadouts([cpu, gpu, .battery], limit: 1) == [0, 2])
+        #expect(NotchGeometry.earReadouts([cpu, gpu, .battery], limit: 2) == [0, 1, 2])
+        #expect(NotchGeometry.earReadouts([cpu, gpu, .battery], limit: 0) == [2])
     }
 
     @Test func readoutsThatWouldOverflowTheEarStayInThePanel() {
