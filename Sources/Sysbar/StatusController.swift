@@ -291,15 +291,26 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         let widths = MenuBarImage.slotWidths(readouts, style: style).map { $0 * scale }
         let features = notchFeatures(snapshot)
         let statuses = notchStatuses()
-        let shown = NotchGeometry.earReadouts(
-            readouts.map(\.slot), limit: Int.max,
-            widths: widths, gap: MenuBarImage.readoutGap(for: style) * scale,
-            room: readoutRoom(features: features, statuses: statuses, scale: scale)
-        ).map { readouts[$0] }
+        let gap = MenuBarImage.readoutGap(for: style) * scale
+        let room = readoutRoom(features: features, statuses: statuses, scale: scale)
+        var shownIndices = NotchGeometry.earReadouts(readouts.map(\.slot), limit: Int.max, widths: widths, gap: gap, room: room)
+        if shownIndices.count < readouts.count {
+            // Readouts that do not fit go behind an arrow, which takes its own room beside the bars.
+            let arrow = NotchGeometry.featureIconSide(scale: scale) + NotchGeometry.barsGap
+            shownIndices = NotchGeometry.earReadouts(
+                readouts.map(\.slot), limit: Int.max, widths: widths, gap: gap, room: max(room - arrow, 0)
+            )
+        }
+        let shown = shownIndices.map { readouts[$0] }
+        let hidden = readouts.indices.filter { !shownIndices.contains($0) }.map { readouts[$0] }
         notch.setDrops(enabled: preferences.shelfEnabled, opensOnDrag: preferences.shelfNotchEnabled)
         notch.update(
             left: shown.isEmpty ? nil : MenuBarImage.make(
                 shown, colored: preferences.coloredMenuBar, style: style, alert: nil,
+                monochrome: preferences.notchIconStyle == .monochrome
+            ),
+            leftHidden: hidden.isEmpty ? nil : MenuBarImage.make(
+                hidden, colored: preferences.coloredMenuBar, style: style, alert: nil,
                 monochrome: preferences.notchIconStyle == .monochrome
             ),
             features: features, statuses: statuses, ears: preferences.notchEars,

@@ -50,6 +50,7 @@ final class NotchDisplays {
     private var fullScreen: Set<CGDirectDisplayID> = []
     private var drops = (enabled: false, opensOnDrag: false)
     private var left: NSImage?
+    private var leftHidden: NSImage?
     private var ears = NotchEarLayout.standard
     private var description = ""
     private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
@@ -107,15 +108,16 @@ final class NotchDisplays {
 
     /// The readouts' bars, the features that are on, what the ears hold, and the text VoiceOver reads.
     func update(
-        left: NSImage?, features: [NotchFeature], statuses: [NotchStatusInfo],
+        left: NSImage?, leftHidden: NSImage? = nil, features: [NotchFeature], statuses: [NotchStatusInfo],
         ears: NotchEarLayout, description: String
     ) {
         self.left = left
+        self.leftHidden = leftHidden
         self.ears = ears
         self.description = description
         if self.features.features != features { self.features.features = features }
         if self.features.statuses != statuses { self.features.statuses = statuses }
-        islands.values.forEach { $0.update(left: left, ears: ears, description: description) }
+        islands.values.forEach { $0.update(left: left, leftHidden: leftHidden, ears: ears, description: description) }
     }
 
     /// Whether files may be dropped on the islands, and whether a drag over one opens the picker.
@@ -225,7 +227,7 @@ final class NotchDisplays {
         island.start()
         island.systemAvailable = systemAvailable
         island.setDrops(enabled: drops.enabled, opensOnDrag: drops.opensOnDrag)
-        island.update(left: left, ears: ears, description: description)
+        island.update(left: left, leftHidden: leftHidden, ears: ears, description: description)
         return island
     }
 

@@ -230,7 +230,7 @@ struct NotchItemView: View {
     }
 
     var body: some View {
-        if case .overflow = style.slot {
+        if style.slot == .overflow || style.slot == .overflowReadouts {
             overflowArrow
         } else if case .status(let status) = style.slot {
             statusButton(status)

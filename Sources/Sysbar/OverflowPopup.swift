@@ -18,12 +18,9 @@ final class OverflowPopup {
 
     /// Shows `entries` to the right of `anchor` (the arrow's rect on screen), in the strip's row.
     func show(_ entries: [IslandEntry], model: NotchFeatureModel, anchor: NSRect, scale: CGFloat, monochrome: Bool) {
-        pendingHide?.cancel()
-        guard panel == nil, !entries.isEmpty else { return }
         let side = NotchGeometry.featureIconSide(scale: scale)
-        let width = NotchGeometry.earWidth(entries.map(\.core)) + 2 * Self.padding
-        let height = max(side + 2 * Self.padding, anchor.height)
-        let content = HStack(spacing: NotchGeometry.featureIconGap) {
+        let width = NotchGeometry.earWidth(entries.map(\.core))
+        let row = HStack(spacing: NotchGeometry.featureIconGap) {
             ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
                 NotchItemView(
                     model: model, style: NotchItemStyle(slot: entry.core.slot, scale: scale, monochrome: monochrome)
@@ -31,11 +28,29 @@ final class OverflowPopup {
                 .frame(width: entry.core.width, height: side)
             }
         }
-        .padding(Self.padding)
-        .frame(width: width, height: height)
-        .background(Capsule().fill(Color.black))
-        .environment(\.colorScheme, .dark)
-        .onHover { [weak self] inside in inside ? self?.keep() : self?.scheduleHide() }
+        present(AnyView(row), width: width, contentHeight: side, anchor: anchor, toTheLeft: false, isEmpty: entries.isEmpty)
+    }
+
+    /// Shows the readouts that did not fit, as `image` (at its own size times `scale`), to the left of `anchor`.
+    func show(readouts image: NSImage, anchor: NSRect, scale: CGFloat) {
+        let size = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+        let view = Image(nsImage: image).resizable().foregroundStyle(.white).frame(width: size.width, height: size.height)
+        present(AnyView(view), width: size.width, contentHeight: size.height, anchor: anchor, toTheLeft: true, isEmpty: false)
+    }
+
+    private func present(
+        _ inner: AnyView, width contentWidth: CGFloat, contentHeight: CGFloat, anchor: NSRect, toTheLeft: Bool, isEmpty: Bool
+    ) {
+        pendingHide?.cancel()
+        guard panel == nil, !isEmpty else { return }
+        let width = contentWidth + 2 * Self.padding
+        let height = max(contentHeight + 2 * Self.padding, anchor.height)
+        let content = inner
+            .padding(Self.padding)
+            .frame(width: width, height: height)
+            .background(Capsule().fill(Color.black))
+            .environment(\.colorScheme, .dark)
+            .onHover { [weak self] inside in inside ? self?.keep() : self?.scheduleHide() }
 
         let panel = NSPanel(
             contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true
@@ -49,12 +64,10 @@ final class OverflowPopup {
         host.wantsLayer = true
         panel.contentView = host
         panel.contentView?.layer?.masksToBounds = true
-        let screen = NSScreen.screens.first { $0.frame.intersects(anchor) } ?? NSScreen.main
-        let target = NSRect(
-            x: anchor.maxX + Self.gapBesideArrow, y: anchor.midY - height / 2, width: width, height: height
-        )
+        let edge = toTheLeft ? anchor.minX - Self.gapBesideArrow : anchor.maxX + Self.gapBesideArrow
+        let target = NSRect(x: toTheLeft ? edge - width : edge, y: anchor.midY - height / 2, width: width, height: height)
         // It grows out of the arrow: the same height, no width, and fades in.
-        panel.setFrame(NSRect(x: target.minX, y: target.minY, width: 1, height: height), display: true)
+        panel.setFrame(NSRect(x: edge - (toTheLeft ? 1 : 0), y: target.minY, width: 1, height: height), display: true)
         panel.alphaValue = 0
         panel.orderFrontRegardless()
         NSAnimationContext.runAnimationGroup { context in
@@ -81,7 +94,7 @@ final class OverflowPopup {
         pendingHide?.cancel()
         guard let closing = panel else { return }
         panel = nil
-        let collapsed = NSRect(x: closing.frame.minX, y: closing.frame.minY, width: 1, height: closing.frame.height)
+        let collapsed = NSRect(x: closing.frame.midX, y: closing.frame.minY, width: 1, height: closing.frame.height)
         NSAnimationContext.runAnimationGroup({ context in
             context.duration = Self.motion
             closing.animator().setFrame(collapsed, display: true)

@@ -71,6 +71,8 @@ final class NotchController {
     private var pinned = false
     /// The readouts' bars, for the Monitoring item, and what the user put in each ear.
     private var left: NSImage?
+    /// The readouts that did not fit beside the bars, behind an arrow in the left ear.
+    private var leftHidden: NSImage?
     private var ears = NotchEarLayout.standard
     /// Whether the Monitoring item is on offer in the ears; while monitoring is off it is not, and
     /// the readouts' bars leave with it.
@@ -78,7 +80,7 @@ final class NotchController {
         didSet {
             guard systemAvailable != oldValue else { return }
             // The bars belong to the item; with the item gone they are given back with it.
-            if !systemAvailable { left = nil }
+            if !systemAvailable { left = nil; leftHidden = nil }
             layout(animated: false)
         }
     }
@@ -122,9 +124,13 @@ final class NotchController {
         island.onEnter = { [weak self] in self?.pointerEntered() }
         island.onExit = { [weak self] in self?.pointerExited() }
         island.onClick = { [weak self] in self?.open(pinned: true) }
-        island.onOverflowHover = { [weak self, weak island] inside, anchor in
+        island.onOverflowHover = { [weak self, weak island] slot, inside, anchor in
             guard let self, let island else { return }
             guard inside else { return overflowPopup.scheduleHide() }
+            if slot == .overflowReadouts {
+                guard let leftHidden else { return }
+                return overflowPopup.show(readouts: leftHidden, anchor: anchor, scale: island.itemScale)
+            }
             overflowPopup.show(
                 overflowEntries, model: features, anchor: anchor,
                 scale: island.itemScale, monochrome: look.iconStyle == .monochrome
@@ -174,8 +180,9 @@ final class NotchController {
     }
 
     /// The readouts' bars, what the ears hold, and the text VoiceOver reads.
-    func update(left: NSImage?, ears: NotchEarLayout, description: String) {
+    func update(left: NSImage?, leftHidden: NSImage? = nil, ears: NotchEarLayout, description: String) {
         self.left = left
+        self.leftHidden = leftHidden
         self.ears = ears
         panel?.island.describe(description)
         layout(animated: false)
@@ -496,9 +503,12 @@ final class NotchController {
             switch item {
             case .system:
                 if let left {
-                    return [IslandEntry(
+                    let bars = IslandEntry(
                         core: NotchEarEntry(item: item, width: left.size.width * scale, isBars: true), readouts: left, revealed: reveal
-                    )]
+                    )
+                    // The arrow for the readouts that did not fit sits before the bars, so what it opens grows outward.
+                    guard leftHidden != nil else { return [bars] }
+                    return [IslandEntry(core: NotchEarEntry(slot: .overflowReadouts, width: side)), bars]
                 }
                 return open ? [IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: true)] : []
             case .extensions:
@@ -574,7 +584,7 @@ final class NotchController {
         let rightArrangement = arranged(on: .right, open: showsOpen, scale: itemScale)
         let rightEntries = rightArrangement.shown
         overflowEntries = rightArrangement.hidden
-        if rightArrangement.hidden.isEmpty { overflowPopup.hide() }
+        if rightArrangement.hidden.isEmpty, leftHidden == nil { overflowPopup.hide() }
         // The strip: the closed row, or the open one with the items that show only then.
         let strip = collapsedFrame(geometry, open: showsOpen)
         var frame = collapsed

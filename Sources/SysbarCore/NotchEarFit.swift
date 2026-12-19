@@ -33,6 +33,8 @@ public enum NotchSlot: Hashable, Sendable {
     case extensionItem(String)
     /// The arrow that holds the icons that did not fit beside the others; they show while it is hovered.
     case overflow
+    /// The same arrow in the left ear, for the readouts that did not fit; they open to its left.
+    case overflowReadouts
 }
 
 /// One entry as laid out in an ear: how wide it is, and whether it is the readouts' bars (which keep
