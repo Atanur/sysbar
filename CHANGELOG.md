@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.22.2 — 2026-12-19
+
+- **Profiles can darken the screen and set any level in 10% steps.** The Display brightness action now goes down to 0%, so a profile can turn the built-in screen fully dark and a later one can bring it back. The Keyboard light action offers Off and 10% to 100% in 10% steps; volume already did.
+
 ## 0.22.1 — 2026-12-19
 
 - **Profiles in the Command Bar.** Your profiles are listed first when you open it, the ones you choose most at the top. Choose one to turn it on by hand, even when its triggers do not hold. It stays on until the triggers pick a different profile, and choosing it again hands control back to them.
