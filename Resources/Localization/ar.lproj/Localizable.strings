@@ -467,7 +467,6 @@
 "Monochrome" = "أحادي اللون";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "«أحادي اللون» يرسم القراءات والأيقونات بلون واحد؛ وتحتفظ تنبيهات الحرارة بلونها. على شاشة بلا نتوء، يقتصر الحجم الكبير على ما يناسب ارتفاع شريط القوائم.";
 "None" = "لا شيء";
-"Readouts shown" = "القراءات المعروضة";
 "Show on" = "العرض على";
 "Small" = "صغير";
 "1 day" = "يوم واحد";
@@ -1209,7 +1208,6 @@
 "Text from screen needs Screen & System Audio Recording to see what you draw." = "يحتاج «نص من الشاشة» إلى تسجيل الشاشة وصوت النظام ليرى ما ترسمه.";
 "The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen." = "شريط الأوامر والمبدّل والنوافذ الأخرى التي يفتحها Sysbar في أعلى الشاشة.";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "تُقرأ الصورة على هذا الـ Mac وتُحذف فورًا؛ ولا يُحفظ شيء ولا يُرسل.";
-"The rest are in the open panel" = "الباقي في اللوحة المفتوحة";
 "Their voices need System Audio Recording. macOS asks the first time." = "تحتاج أصواتهم إلى تسجيل صوت النظام. يسأل macOS في المرة الأولى.";
 "This Mac and the machines Sysbar watches over SSH" = "هذا الـ Mac والأجهزة التي يراقبها Sysbar عبر SSH";
 "Tools to read" = "الأدوات التي تُقرأ";

@@ -467,7 +467,6 @@
 "Monochrome" = "Одноцветные";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "«Одноцветные» рисует показатели и значки одним цветом; предупреждение о нагреве сохраняет свой. На дисплее без выреза крупный размер ограничен высотой строки меню.";
 "None" = "Нет";
-"Readouts shown" = "Показываемые показатели";
 "Show on" = "Показывать на";
 "Small" = "Мелкий";
 "1 day" = "1 день";
@@ -1209,7 +1208,6 @@
 "Text from screen needs Screen & System Audio Recording to see what you draw." = "Тексту с экрана нужна Запись экрана и системного звука, чтобы видеть, что вы выделяете.";
 "The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen." = "Командная строка, Переключатель и другие окна, которые Sysbar открывает вверху экрана.";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "Картинка читается на этом Mac и сразу удаляется; ничего не сохраняется и не отправляется.";
-"The rest are in the open panel" = "Остальное есть в открытой панели";
 "Their voices need System Audio Recording. macOS asks the first time." = "Для их голосов нужна запись системного звука. macOS спросит при первом разе.";
 "This Mac and the machines Sysbar watches over SSH" = "Этот Mac и машины, за которыми Sysbar следит по SSH";
 "Tools to read" = "Что читать";

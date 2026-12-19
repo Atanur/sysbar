@@ -467,7 +467,6 @@
 "Monochrome" = "モノクロ";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "モノクロでは、数値とアイコンを1色で描画します。発熱の警告は固有の色のままです。ノッチのないディスプレイでは、「大」はメニューバーの高さに収まる大きさに制限されます。";
 "None" = "なし";
-"Readouts shown" = "表示する数値";
 "Show on" = "表示するディスプレイ";
 "Small" = "小";
 "1 day" = "1日";
@@ -1209,7 +1208,6 @@
 "Text from screen needs Screen & System Audio Recording to see what you draw." = "画面からのテキスト認識で、ドラッグした範囲を見るには、画面とシステムオーディオの収録が必要です。";
 "The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen." = "コマンドバー、スイッチャー、そのほか Sysbar が画面の上部に開くウインドウです。";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "画像はこの Mac 上で読み取られてすぐに削除されます。何も保存も送信もされません。";
-"The rest are in the open panel" = "残りは開いたパネルにあります";
 "Their voices need System Audio Recording. macOS asks the first time." = "相手の声には、システムオーディオの収録が必要です。初回に macOS が確認します。";
 "This Mac and the machines Sysbar watches over SSH" = "この Mac と、Sysbar が SSH で監視するマシン";
 "Tools to read" = "読み取るツール";

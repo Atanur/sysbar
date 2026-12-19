@@ -467,7 +467,6 @@
 "Monochrome" = "Eén kleur";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "Eén kleur tekent de waarden en symbolen in één kleur; de hittewaarschuwing houdt haar eigen kleur. Op een scherm zonder notch is groot beperkt tot de hoogte van de menubalk.";
 "None" = "Geen";
-"Readouts shown" = "Getoonde waarden";
 "Show on" = "Tonen op";
 "Small" = "Klein";
 "1 day" = "1 dag";
@@ -1209,7 +1208,6 @@
 "Text from screen needs Screen & System Audio Recording to see what you draw." = "Tekst van scherm heeft Scherm- en systeemaudio-opname nodig om te zien wat je tekent.";
 "The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen." = "De opdrachtbalk, de Wisselaar en de andere vensters die Sysbar bovenaan het scherm opent.";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "De afbeelding wordt op deze Mac gelezen en meteen gewist; er wordt niets bewaard of verstuurd.";
-"The rest are in the open panel" = "De rest staat in het geopende paneel";
 "Their voices need System Audio Recording. macOS asks the first time." = "Hun stemmen hebben Systeemaudio opnemen nodig. macOS vraagt het de eerste keer.";
 "This Mac and the machines Sysbar watches over SSH" = "Deze Mac en de machines die Sysbar bekijkt via SSH";
 "Tools to read" = "Tools om te lezen";

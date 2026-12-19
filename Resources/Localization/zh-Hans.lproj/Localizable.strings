@@ -467,7 +467,6 @@
 "Monochrome" = "单色";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "单色会用一种颜色绘制读数和图标；发热警告保留自己的颜色。在没有刘海的显示器上，“大”会限制在菜单栏高度能容纳的范围内。";
 "None" = "无";
-"Readouts shown" = "显示的读数";
 "Show on" = "显示在";
 "Small" = "小";
 "1 day" = "1 天";
@@ -1209,7 +1208,6 @@
 "Text from screen needs Screen & System Audio Recording to see what you draw." = "“屏幕文字”需要“屏幕与系统音频录制”权限才能看到你绘制的区域。";
 "The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen." = "命令栏、切换器，以及 Sysbar 在屏幕顶部打开的其他窗口。";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "图片在这台 Mac 上读取后立即删除；不会保存或发送任何内容。";
-"The rest are in the open panel" = "其余的在展开的面板中";
 "Their voices need System Audio Recording. macOS asks the first time." = "他们的声音需要“系统音频录制”权限。macOS 会在第一次时询问。";
 "This Mac and the machines Sysbar watches over SSH" = "这台 Mac，以及 Sysbar 通过 SSH 监视的机器";
 "Tools to read" = "要读取的工具";

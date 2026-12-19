@@ -909,7 +909,6 @@
 "Readings stay on this Mac." = "Readings stay on this Mac.";
 "Reading…" = "Reading…";
 "Readouts" = "Readouts";
-"Readouts shown" = "Readouts shown";
 "Reads Codex's newest session file for its limits, and looks for each tool's folder" = "Reads Codex's newest session file for its limits, and looks for each tool's folder";
 "Reads the Go key from OpenCode's own file and sends it to opencode.ai only." = "Reads the Go key from OpenCode's own file and sends it to opencode.ai only.";
 "Reads the text in a region you draw" = "Reads the text in a region you draw";
@@ -1211,7 +1210,6 @@
 "The processor, memory, disk, network, battery and temperatures, in the menu bar or beside the notch" = "The processor, memory, disk, network, battery and temperatures, in the menu bar or beside the notch";
 "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day." = "The profile turns on while any of these is true, and off when none is. Without triggers it never turns on. A schedule whose start and end are the same time lasts all day.";
 "The recording could not be written down." = "The recording could not be written down.";
-"The rest are in the open panel" = "The rest are in the open panel";
 "The server is unreachable." = "The server is unreachable.";
 "The server sent an unexpected response." = "The server sent an unexpected response.";
 "The server's key could not be verified. Connect once in Terminal with `ssh %@` and accept it." = "The server's key could not be verified. Connect once in Terminal with `ssh %@` and accept it.";
