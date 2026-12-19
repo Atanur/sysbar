@@ -1,6 +1,6 @@
 cask "sysbar" do
-  version "0.22.1"
-  sha256 "a955be8798802e78398454e06b8baeed3237a9b25e6e24c1e00210755e5548ba"
+  version "0.22.2"
+  sha256 "65fef0cbdb2828a04bd760b158d768284cdcd1a6c44aa1f96a5076963a47bfc6"
 
   url "https://github.com/atanur/sysbar/releases/download/v#{version}/Sysbar-#{version}.zip"
   name "Sysbar"
