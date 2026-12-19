@@ -3,6 +3,14 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.23.0 — 2026-12-20
+
+- **An arrow for what does not fit beside the notch.** The right ear shows its first three icons and puts the rest behind an arrow; rest the pointer on it and they slide out beside it. The readouts do the same on the left, so "Bars and values" and "Values only" no longer cut some off. The "Readouts shown" setting is gone: every readout you turn on is shown, and the battery comes on top.
+- **The island opens on a click by default.** Resting the pointer on it no longer opens it unless you choose that in Settings. The "Show a preview" option is removed.
+- **Switching to an app with no window works.** The Switcher now brings a window back for a running app that has none, such as WhatsApp with its window closed.
+- **Pick the color format right where you copy.** After the eyedropper, the copied-color popup has HEX, RGB, HSL, OKLCH, Display P3, Swift and CSS to copy it again in another format.
+- **Fixes.** Recording a shortcut works again after clearing it, including ⌘Space; Open at login opens Login Items when macOS needs your approval; the fan warning clears once you have allowed the helper; turning off a coding tool's icon stops reading it as well.
+
 ## 0.22.2 — 2026-12-19
 
 - **Profiles can darken the screen and set any level in 10% steps.** The Display brightness action now goes down to 0%, so a profile can turn the built-in screen fully dark and a later one can bring it back. The Keyboard light action offers Off and 10% to 100% in 10% steps; volume already did.
