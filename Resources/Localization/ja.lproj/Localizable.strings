@@ -579,7 +579,6 @@
 "Round %1$@ of %2$@" = "ラウンド %1$@/%2$@";
 "Short break" = "短い休憩";
 "Shortcuts" = "ショートカット";
-"Show a preview" = "プレビューを表示";
 "Skip break" = "休憩をスキップ";
 "Skip to break" = "休憩へ進む";
 "Sound" = "サウンド";
@@ -1483,3 +1482,4 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ 終了 · ⌘↩ 強制終了 · ⌘K すべて終了 · ⌘R 再起動 · ⌘C パスをコピー · ⌘F Finder に表示 · ⌘S 並び替え";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ 終了 · ⌘↩ 強制終了 · ⌘P 親を終了 · ⌘N ポートに名前を付ける";
 "Use last pair" = "前回の言語ペアを使う";
+"Show running timers" = "実行中のタイマーを表示";

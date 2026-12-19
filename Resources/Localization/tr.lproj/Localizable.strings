@@ -579,7 +579,6 @@
 "Round %1$@ of %2$@" = "Tur %1$@/%2$@";
 "Short break" = "Kısa mola";
 "Shortcuts" = "Kestirmeler";
-"Show a preview" = "Önizleme göster";
 "Skip break" = "Molayı atla";
 "Skip to break" = "Molaya geç";
 "Sound" = "Ses";
@@ -1483,3 +1482,4 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Kapat · ⌘↩ Zorla kapat · ⌘K Tümünü kapat · ⌘R Yeniden başlat · ⌘C Yolu kopyala · ⌘F Finder’da göster · ⌘S Sırala";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Kapat · ⌘↩ Zorla kapat · ⌘P Üst süreci kapat · ⌘N Bağlantı noktasını adlandır";
 "Use last pair" = "Son dil çiftini kullan";
+"Show running timers" = "Çalışan zamanlayıcıları göster";

@@ -579,7 +579,6 @@
 "Round %1$@ of %2$@" = "الجولة %1$@ من %2$@";
 "Short break" = "استراحة قصيرة";
 "Shortcuts" = "الاختصارات";
-"Show a preview" = "إظهار معاينة";
 "Skip break" = "تخطي الاستراحة";
 "Skip to break" = "الانتقال إلى الاستراحة";
 "Sound" = "الصوت";
@@ -1483,3 +1482,4 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘K إنهاء الكل · ⌘R إعادة تشغيل · ⌘C نسخ المسار · ⌘F إظهار في Finder · ⌘S ترتيب";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘P إنهاء العملية الأب · ⌘N تسمية المنفذ";
 "Use last pair" = "استخدام آخر زوج";
+"Show running timers" = "عرض المؤقتات الجارية";

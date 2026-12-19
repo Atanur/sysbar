@@ -579,7 +579,6 @@
 "Round %1$@ of %2$@" = "Ronda %1$@ de %2$@";
 "Short break" = "Descanso corto";
 "Shortcuts" = "Atajos";
-"Show a preview" = "Mostrar una vista previa";
 "Skip break" = "Saltar el descanso";
 "Skip to break" = "Pasar al descanso";
 "Sound" = "Sonido";
@@ -1483,3 +1482,4 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Cerrar · ⌘↩ Forzar cierre · ⌘K Cerrar todos · ⌘R Reiniciar · ⌘C Copiar ruta · ⌘F Mostrar en Finder · ⌘S Ordenar";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Cerrar · ⌘↩ Forzar cierre · ⌘P Cerrar padre · ⌘N Nombrar puerto";
 "Use last pair" = "Usar el último par";
+"Show running timers" = "Mostrar los temporizadores en marcha";

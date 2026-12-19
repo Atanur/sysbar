@@ -171,7 +171,7 @@ extension NotchOpening {
     var title: String {
         switch self {
         case .hover: L("Open the panel")
-        case .preview: L("Show a preview")
+        case .preview: L("Show running timers")
         case .click: L("Nothing")
         }
     }

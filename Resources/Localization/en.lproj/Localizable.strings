@@ -1046,11 +1046,11 @@
 "Show Log" = "Show Log";
 "Show Sysbar in" = "Show Sysbar in";
 "Show a picture of each window instead of only its app's icon." = "Show a picture of each window instead of only its app's icon.";
-"Show a preview" = "Show a preview";
 "Show details" = "Show details";
 "Show in Finder" = "Show in Finder";
 "Show on" = "Show on";
 "Show port %@" = "Show port %@";
+"Show running timers" = "Show running timers";
 "Show table" = "Show table";
 "Show the island" = "Show the island";
 "Shown" = "Shown";
