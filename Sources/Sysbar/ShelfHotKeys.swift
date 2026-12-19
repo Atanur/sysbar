@@ -49,7 +49,30 @@ final class ShelfHotKeys {
 
     /// Registers exactly these shortcuts, replacing the earlier ones. Nothing happens when they are unchanged.
     func apply(_ shortcuts: [UInt32: KeyShortcut]) {
-        guard shortcuts != applied else { return }
+        guard shortcuts != wanted else { return }
+        wanted = shortcuts
+        register()
+    }
+
+    /// While a shortcut is being recorded nothing is registered, so a key already in use can be recorded
+    /// again, and ⌘Space reaches the recorder instead of Spotlight or the Command Bar.
+    static func setRecording(_ recording: Bool) {
+        guard recording != isRecording else { return }
+        isRecording = recording
+        current?.register()
+        // Spotlight's ⌘Space is given back after recording, unless the Command Bar holds it.
+        if recording {
+            WindowServer.setSpotlightShortcutEnabled(false)
+        } else if !CommandTabRestorer.holdsSpotlight {
+            WindowServer.setSpotlightShortcutEnabled(true)
+        }
+    }
+
+    private static var isRecording = false
+    private var wanted: [UInt32: KeyShortcut] = [:]
+
+    private func register() {
+        let shortcuts = Self.isRecording ? [:] : wanted
         applied = shortcuts
         registered.forEach { UnregisterEventHotKey($0) }
         registered = []

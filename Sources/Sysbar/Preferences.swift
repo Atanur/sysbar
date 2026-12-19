@@ -739,7 +739,7 @@ final class Preferences: ObservableObject {
         notchBackground = NotchBackground.stored(defaults.string(forKey: Key.notchBackground))
         notchIconStyle = defaults.string(forKey: Key.notchIconStyle).flatMap(NotchIconStyle.init(rawValue:)) ?? .colored
         notchIconSize = defaults.string(forKey: Key.notchIconSize).flatMap(NotchIconSize.init(rawValue:)) ?? .medium
-        notchOpening = defaults.string(forKey: Key.notchOpening).flatMap(NotchOpening.init(rawValue:)) ?? .hover
+        notchOpening = defaults.string(forKey: Key.notchOpening).flatMap(NotchOpening.init(rawValue:)) ?? .click
         notchVisibility = defaults.string(forKey: Key.notchVisibility).flatMap(NotchIslandVisibility.init(rawValue:)) ?? .always
         notchLeftCount = Self.clampedEarCount(defaults.object(forKey: Key.notchLeftCount) as? Int ?? NotchGeometry.leftEarReadouts)
         // Icons hidden under the old right-ear switches were hidden on the closed island only.
@@ -964,7 +964,7 @@ final class Preferences: ObservableObject {
         notchBackground = .automatic
         notchIconStyle = .colored
         notchIconSize = .medium
-        notchOpening = .hover
+        notchOpening = .click
         notchVisibility = .always
         notchLeftCount = NotchGeometry.leftEarReadouts
         notchEars = .standard

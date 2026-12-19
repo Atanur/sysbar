@@ -45,8 +45,16 @@ final class HelperConnection: ObservableObject {
     private let team = AppIdentity.isBeta ? nil : FanControlLimits.signingTeam()
     private var connection: NSXPCConnection?
 
+    private var activation: NSObjectProtocol?
+
     init() {
         refreshState()
+        // Allowing the helper happens in System Settings; coming back must show it, not the old warning.
+        activation = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.refreshState() }
+        }
     }
 
     /// Whether anything this Mac can do needs the helper.

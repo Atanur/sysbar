@@ -123,7 +123,6 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         preferences.moveToExtensionsLayout()
         timerItem.onClick = { [weak self] button in self?.timerItemClicked(button) }
         notch.features.timers = timers
-        notch.makePreview = { [weak self] in self?.makeTimerPreview() }
         timerCountSubscription = timers.$board.map(TimerController.ringCount).removeDuplicates().dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.timersChanged() } }
         }
@@ -291,15 +290,26 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         let widths = MenuBarImage.slotWidths(readouts, style: style).map { $0 * scale }
         let features = notchFeatures(snapshot)
         let statuses = notchStatuses()
-        let shown = NotchGeometry.earReadouts(
-            readouts.map(\.slot), limit: preferences.notchLeftCount,
-            widths: widths, gap: MenuBarImage.readoutGap(for: style) * scale,
-            room: readoutRoom(features: features, statuses: statuses, scale: scale)
-        ).map { readouts[$0] }
+        let gap = MenuBarImage.readoutGap(for: style) * scale
+        let room = readoutRoom(features: features, statuses: statuses, scale: scale)
+        var shownIndices = NotchGeometry.earReadouts(readouts.map(\.slot), limit: Int.max, widths: widths, gap: gap, room: room)
+        if shownIndices.count < readouts.count {
+            // Readouts that do not fit go behind an arrow, which takes its own room beside the bars.
+            let arrow = NotchGeometry.featureIconSide(scale: scale) + NotchGeometry.barsGap
+            shownIndices = NotchGeometry.earReadouts(
+                readouts.map(\.slot), limit: Int.max, widths: widths, gap: gap, room: max(room - arrow, 0)
+            )
+        }
+        let shown = shownIndices.map { readouts[$0] }
+        let hidden = readouts.indices.filter { !shownIndices.contains($0) }.map { readouts[$0] }
         notch.setDrops(enabled: preferences.shelfEnabled, opensOnDrag: preferences.shelfNotchEnabled)
         notch.update(
             left: shown.isEmpty ? nil : MenuBarImage.make(
                 shown, colored: preferences.coloredMenuBar, style: style, alert: nil,
+                monochrome: preferences.notchIconStyle == .monochrome
+            ),
+            leftHidden: hidden.isEmpty ? nil : MenuBarImage.make(
+                hidden, colored: preferences.coloredMenuBar, style: style, alert: nil,
                 monochrome: preferences.notchIconStyle == .monochrome
             ),
             features: features, statuses: statuses, ears: preferences.notchEars,
@@ -979,7 +989,6 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private func timersChanged() {
         refreshNotchFeatures()
         updateTimerItem()
-        if TimerController.ringCount(timers.board) == 0 { notch.closePreview() }
     }
 
     /// The timers' menu bar item shows while Sysbar is in the menu bar and Settings asks for it.
@@ -996,15 +1005,6 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         if let popover, popover.isShown { return popover.performClose(nil) }
         popoverAnchor = button
         showSection(.timer)
-    }
-
-    /// What resting the pointer on the island shows when it previews: the timers, while there are any.
-    private func makeTimerPreview() -> NSViewController? {
-        guard preferences.timerEnabled, TimerController.ringCount(timers.board) > 0 else { return nil }
-        let controller = PanelHostingController(rootView: TimerPreview(timers: timers) { [weak self] in self?.showSection(.timer) })
-        controller.sizingOptions = [.preferredContentSize]
-        controller.onHeightChange = { [weak self] in self?.notch.previewSizeChanged() }
-        return controller
     }
 
     /// Stops what only an open panel needs.

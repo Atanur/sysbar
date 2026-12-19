@@ -67,6 +67,7 @@ struct ShortcutRecorder: View {
 
     private func start() {
         recording = true
+        ShelfHotKeys.setRecording(true)
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             handle(event)
             return nil
@@ -77,6 +78,7 @@ struct ShortcutRecorder: View {
         recording = false
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
+        ShelfHotKeys.setRecording(false)
     }
 
     private func handle(_ event: NSEvent) {

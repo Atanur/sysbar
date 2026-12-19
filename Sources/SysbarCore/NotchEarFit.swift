@@ -31,6 +31,10 @@ public enum NotchSlot: Hashable, Sendable {
     case status(NotchStatus)
     /// One extension's item, by its id: each sits on its own in the place of the Extensions item.
     case extensionItem(String)
+    /// The arrow that holds the icons that did not fit beside the others; they show while it is hovered.
+    case overflow
+    /// The same arrow in the left ear, for the readouts that did not fit; they open to its left.
+    case overflowReadouts
 }
 
 /// One entry as laid out in an ear: how wide it is, and whether it is the readouts' bars (which keep
@@ -94,6 +98,19 @@ extension NotchGeometry {
             if ear == .left { kept.removeFirst() } else { kept.removeLast() }
         }
         return kept
+    }
+
+    /// The most icons the right ear shows side by side; more go behind an arrow.
+    public static let maxEarIcons = 3
+
+    /// Splits a right ear's icons into the ones shown and the ones behind the arrow: the first
+    /// `maxEarIcons`, fewer when they would not fit `earRoom` with the arrow. The arrow
+    /// (`arrow`, as wide as an icon) is added to the shown ones only when something is hidden.
+    public static func splitOverflow(_ entries: [NotchEarEntry], arrow: NotchEarEntry) -> (shown: [NotchEarEntry], hidden: [NotchEarEntry]) {
+        guard entries.count > maxEarIcons || earWidth(entries) > earRoom else { return (entries, []) }
+        var shown = Array(entries.prefix(maxEarIcons))
+        while !shown.isEmpty, earWidth(shown + [arrow]) > earRoom { shown.removeLast() }
+        return (shown + [arrow], Array(entries.dropFirst(shown.count)))
     }
 
     /// How much room the bars have in an ear: what the other entries leave of `earRoom`. `entries`

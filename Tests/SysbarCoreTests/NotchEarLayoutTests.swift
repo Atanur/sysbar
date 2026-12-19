@@ -282,3 +282,29 @@ import Testing
     #expect(NotchItem.stash.shownVisibility == NotchItem.stash.defaultVisibility)
     for item in NotchItem.allCases { #expect(item.shownVisibility != .hidden) }
 }
+
+@Suite struct NotchEarOverflowTests {
+    private func icons(_ count: Int, width: CGFloat = 20) -> [NotchEarEntry] {
+        (0..<count).map { NotchEarEntry(slot: .extensionItem("e\($0)"), width: width) }
+    }
+    private let arrow = NotchEarEntry(slot: .overflow, width: 20)
+
+    @Test func threeOrFewerIconsHaveNoArrow() {
+        let split = NotchGeometry.splitOverflow(icons(3), arrow: arrow)
+        #expect(split.shown == icons(3) && split.hidden.isEmpty)
+    }
+
+    @Test func iconsBeyondThreeGoBehindTheArrowInOrder() {
+        let all = icons(5)
+        let split = NotchGeometry.splitOverflow(all, arrow: arrow)
+        #expect(split.shown == Array(all.prefix(3)) + [arrow])
+        #expect(split.hidden == Array(all.dropFirst(3)))
+    }
+
+    @Test func wideIconsLeaveRoomForTheArrow() {
+        let wide = icons(4, width: 60)
+        let split = NotchGeometry.splitOverflow(wide, arrow: arrow)
+        #expect(NotchGeometry.earWidth(split.shown) <= NotchGeometry.earRoom)
+        #expect(split.hidden.count == 4 - (split.shown.count - 1))
+    }
+}

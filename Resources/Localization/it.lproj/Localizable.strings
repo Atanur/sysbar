@@ -467,7 +467,6 @@
 "Monochrome" = "Monocromatico";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "Monocromatico disegna i valori e le icone in un solo colore; l'avviso di calore mantiene il suo. Su uno schermo senza notch, la dimensione grande è limitata all'altezza della barra dei menu.";
 "None" = "Nessuno";
-"Readouts shown" = "Valori mostrati";
 "Show on" = "Mostra su";
 "Small" = "Piccola";
 "1 day" = "1 giorno";
@@ -580,7 +579,6 @@
 "Round %1$@ of %2$@" = "Round %1$@ di %2$@";
 "Short break" = "Pausa breve";
 "Shortcuts" = "Comandi Rapidi";
-"Show a preview" = "Mostra un’anteprima";
 "Skip break" = "Salta la pausa";
 "Skip to break" = "Passa alla pausa";
 "Sound" = "Suono";
@@ -1209,7 +1207,6 @@
 "Text from screen needs Screen & System Audio Recording to see what you draw." = "Testo dallo schermo ha bisogno di Registrazione schermo e audio di sistema per vedere ciò che disegni.";
 "The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen." = "La Barra dei comandi, il Selettore e le altre finestre che Sysbar apre in cima allo schermo.";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "L’immagine viene letta su questo Mac e cancellata subito; non viene salvato né inviato nulla.";
-"The rest are in the open panel" = "Gli altri sono nel pannello aperto";
 "Their voices need System Audio Recording. macOS asks the first time." = "Le loro voci hanno bisogno di Registrazione audio di sistema. macOS lo chiede la prima volta.";
 "This Mac and the machines Sysbar watches over SSH" = "Questo Mac e i computer che Sysbar monitora via SSH";
 "Tools to read" = "Strumenti da leggere";

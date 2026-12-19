@@ -90,8 +90,6 @@ public enum NotchIconSize: String, CaseIterable, Sendable {
 public enum NotchOpening: String, CaseIterable, Sendable {
     /// Opens the panel.
     case hover
-    /// Grows the island a little to show what is running, such as the timers; the panel opens on a click.
-    case preview
     /// Nothing: only a click opens it.
     case click
 }

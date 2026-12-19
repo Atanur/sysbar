@@ -449,7 +449,7 @@ final class SwitcherController {
         recency.touch(app: item.pid)
         if item.isHidden { app.unhide() }
         guard let window = item.window, let element = elements[window] else {
-            app.activate()
+            reopen(app)
             return
         }
         recency.touch(window: window)
@@ -458,6 +458,16 @@ final class SwitcherController {
         }
         if !WindowServer.focus(window: window, pid: item.pid) { app.activate() }
         AXUIElementPerformAction(element, kAXRaiseAction as CFString)
+    }
+
+    /// An app that is running with no window (WhatsApp with its window closed) does not show one when
+    /// merely activated; opening it again sends the reopen request the Dock sends, which makes it open one.
+    private func reopen(_ app: NSRunningApplication) {
+        app.activate()
+        guard let url = app.bundleURL else { return }
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = true
+        NSWorkspace.shared.openApplication(at: url, configuration: configuration)
     }
 
     private func focusOwn(_ item: SwitcherItem) {

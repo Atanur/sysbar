@@ -77,28 +77,6 @@ struct TimerRingsView: View {
     }
 }
 
-/// What resting the pointer on the island shows: a row per timer with its name, time and the quick
-/// actions. A click anywhere else in it opens the panel on the timers.
-struct TimerPreview: View {
-    static let width: CGFloat = 340
-
-    @ObservedObject var timers: TimerController
-    let onOpen: () -> Void
-
-    var body: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(timers.rings.enumerated()), id: \.element.id) { index, ring in
-                if index > 0 { Divider().opacity(0.4) }
-                TimerRingRow(timers: timers, ring: ring)
-            }
-        }
-        .padding(.horizontal, 6)
-        .frame(width: Self.width)
-        .contentShape(Rectangle())
-        .onTapGesture(perform: onOpen)
-    }
-}
-
 /// One timer as a row: its ring, name and detail, time, and buttons to pause it, add a minute to a
 /// countdown, or start the pomodoro's next part. With `removable`, a countdown can be removed too, and
 /// the stopwatch can take a lap or be reset.

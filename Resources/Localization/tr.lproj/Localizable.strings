@@ -467,7 +467,6 @@
 "Monochrome" = "Tek renk";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "Tek renk, değerleri ve simgeleri tek renkle çizer; ısı uyarısı kendi rengini korur. Çentiği olmayan ekranda büyük boyut, menü çubuğunun yüksekliğine sığanla sınırlıdır.";
 "None" = "Yok";
-"Readouts shown" = "Gösterilen değerler";
 "Show on" = "Gösterilecek ekran";
 "Small" = "Küçük";
 "1 day" = "1 gün";
@@ -580,7 +579,6 @@
 "Round %1$@ of %2$@" = "Tur %1$@/%2$@";
 "Short break" = "Kısa mola";
 "Shortcuts" = "Kestirmeler";
-"Show a preview" = "Önizleme göster";
 "Skip break" = "Molayı atla";
 "Skip to break" = "Molaya geç";
 "Sound" = "Ses";
@@ -1209,7 +1207,6 @@
 "Text from screen needs Screen & System Audio Recording to see what you draw." = "Ekrandan metin, çizdiğin alanı görmek için Ekran ve Sistem Sesi Kaydı'na ihtiyaç duyar.";
 "The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen." = "Komut Çubuğu, Değiştirici ve Sysbar'ın ekranın üstünde açtığı diğer pencereler.";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "Görüntü bu Mac'te okunur ve hemen silinir; hiçbir şey kaydedilmez ya da gönderilmez.";
-"The rest are in the open panel" = "Geri kalanlar açık panelde";
 "Their voices need System Audio Recording. macOS asks the first time." = "Seslerini kaydetmek için Sistem Sesi Kaydı gerekir. macOS ilk seferde sorar.";
 "This Mac and the machines Sysbar watches over SSH" = "Bu Mac ve Sysbar'ın SSH üzerinden izlediği makineler";
 "Tools to read" = "Okunacak araçlar";

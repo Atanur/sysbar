@@ -467,7 +467,6 @@
 "Monochrome" = "단색";
 "Monochrome draws the readouts and icons in one colour; the heat warning keeps its own. On a display without a notch, large is limited to what fits the menu bar's height." = "단색은 수치와 아이콘을 한 가지 색으로 그리며, 발열 경고는 자체 색을 유지합니다. 노치가 없는 디스플레이에서는 크게가 메뉴 막대 높이에 맞는 크기로 제한됩니다.";
 "None" = "없음";
-"Readouts shown" = "표시할 수치";
 "Show on" = "표시할 디스플레이";
 "Small" = "작게";
 "1 day" = "1일";
@@ -580,7 +579,6 @@
 "Round %1$@ of %2$@" = "%2$@회 중 %1$@회차";
 "Short break" = "짧은 휴식";
 "Shortcuts" = "단축어";
-"Show a preview" = "미리보기 표시";
 "Skip break" = "휴식 건너뛰기";
 "Skip to break" = "휴식으로 넘어가기";
 "Sound" = "사운드";
@@ -1209,7 +1207,6 @@
 "Text from screen needs Screen & System Audio Recording to see what you draw." = "화면에서 텍스트 가져오기는 그린 영역을 보려면 화면 및 시스템 오디오 녹화가 필요합니다.";
 "The Command Bar, the Switcher and the other windows Sysbar opens at the top of the screen." = "명령 막대, 전환기 및 Sysbar가 화면 상단에 여는 다른 윈도우입니다.";
 "The picture is read on this Mac and deleted at once; nothing is saved or sent." = "사진은 이 Mac에서 읽은 뒤 바로 삭제되며, 저장하거나 전송하지 않습니다.";
-"The rest are in the open panel" = "나머지는 열린 패널에 있습니다";
 "Their voices need System Audio Recording. macOS asks the first time." = "상대방의 음성에는 시스템 오디오 녹화가 필요합니다. 처음 한 번 macOS가 물어봅니다.";
 "This Mac and the machines Sysbar watches over SSH" = "이 Mac과 Sysbar가 SSH로 감시하는 기기";
 "Tools to read" = "읽을 도구";

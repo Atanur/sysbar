@@ -30,7 +30,7 @@ public struct NotchGeometry: Equatable, Sendable {
     public static let contentInset: CGFloat = 10
     /// For a screen whose menu bar is hidden and has no notch to go by.
     public static let standardBarHeight: CGFloat = 24
-    /// Readouts in the left ear, the battery among them; the rest show once the island opens.
+    /// Readouts in the left ear, besides the battery; the rest show once the island opens.
     public static let leftEarReadouts = 3
     /// The tallest the closed row's content gets at medium size: the readouts' image is this high.
     public static let contentHeight: CGFloat = 22
@@ -131,7 +131,7 @@ public struct NotchGeometry: Equatable, Sendable {
     }
 
     /// Which readouts go in the left ear, by index and in their menu bar order: at most `limit`, the
-    /// battery first when it is shown, then the system's readouts as they come. With `widths` (each readout's own, `gap` between two) a readout
+    /// battery first when it is shown (on top of `limit`), then the system's readouts as they come. With `widths` (each readout's own, `gap` between two) a readout
     /// that would not fit the `room` the ear has for them (what icons sharing it leave) ends the list,
     /// so the ear never grows past `maxEarWidth`.
     public static func earReadouts(
@@ -141,8 +141,13 @@ public struct NotchGeometry: Equatable, Sendable {
         let priority = slots.indices.filter { slots[$0] == .battery } + slots.indices.filter { slots[$0] != .battery }
         var taken: [Int] = []
         var used: CGFloat = 0
+        // The battery comes on top of the chosen number, so showing it never pushes a readout out.
+        var others = 0
         for index in priority {
-            guard taken.count < limit else { break }
+            if slots[index] != .battery {
+                guard others < limit else { break }
+                others += 1
+            }
             if let widths {
                 let next = used + (taken.isEmpty ? 0 : gap) + widths[index]
                 guard next <= room else { break }

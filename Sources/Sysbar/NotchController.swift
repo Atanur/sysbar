@@ -27,7 +27,6 @@ final class NotchController {
     /// the panel on the System page) asked for, if any; it is released when the panel closes.
     var makeContent: (NotchRowModel, PanelTarget?) -> NSViewController = { _, _ in NSViewController() }
     /// Builds what resting the pointer shows when the island previews: nil when there is nothing to show.
-    var makePreview: () -> NSViewController? = { nil }
     /// About to open: the other displays' islands close, as the panel is one at a time.
     var onWillOpen: () -> Void = {}
     var onClose: () -> Void = {}
@@ -54,7 +53,6 @@ final class NotchController {
     private var panel: IslandPanel?
     private var content: NSViewController?
     /// The content is the preview, not the panel: a click swaps the panel in.
-    private var previewing = false
     /// The content of a panel that is closing, which stays in view while the island is pulled up.
     private var retiring: NSViewController?
     /// The island's size when it was last open, which closing starts from.
@@ -71,6 +69,8 @@ final class NotchController {
     private var pinned = false
     /// The readouts' bars, for the Monitoring item, and what the user put in each ear.
     private var left: NSImage?
+    /// The readouts that did not fit beside the bars, behind an arrow in the left ear.
+    private var leftHidden: NSImage?
     private var ears = NotchEarLayout.standard
     /// Whether the Monitoring item is on offer in the ears; while monitoring is off it is not, and
     /// the readouts' bars leave with it.
@@ -78,7 +78,7 @@ final class NotchController {
         didSet {
             guard systemAvailable != oldValue else { return }
             // The bars belong to the item; with the item gone they are given back with it.
-            if !systemAvailable { left = nil }
+            if !systemAvailable { left = nil; leftHidden = nil }
             layout(animated: false)
         }
     }
@@ -99,6 +99,10 @@ final class NotchController {
     /// Where the pointer reveals it: the closed island with some slack, up to the screen's top edge.
     private var revealZone: CGRect = .zero
 
+    private let overflowPopup = OverflowPopup()
+    /// The right ear's icons behind the arrow, as the last layout left them.
+    private var overflowEntries: [IslandEntry] = []
+
     init(displayID: CGDirectDisplayID, features: NotchFeatureModel) {
         self.displayID = displayID
         self.features = features
@@ -106,7 +110,7 @@ final class NotchController {
 
     var isRunning: Bool { panel != nil }
     /// The panel is open; a preview is not.
-    var isOpen: Bool { content != nil && !previewing }
+    var isOpen: Bool { content != nil }
     /// Open and kept open: opened by a click, or clicked since.
     var isPinned: Bool { content != nil && pinned }
 
@@ -118,6 +122,18 @@ final class NotchController {
         island.onEnter = { [weak self] in self?.pointerEntered() }
         island.onExit = { [weak self] in self?.pointerExited() }
         island.onClick = { [weak self] in self?.open(pinned: true) }
+        island.onOverflowHover = { [weak self, weak island] slot, inside, anchor in
+            guard let self, let island else { return }
+            guard inside else { return overflowPopup.scheduleHide() }
+            if slot == .overflowReadouts {
+                guard let leftHidden else { return }
+                return overflowPopup.show(readouts: leftHidden, anchor: anchor, scale: island.itemScale)
+            }
+            overflowPopup.show(
+                overflowEntries, model: features, anchor: anchor,
+                scale: island.itemScale, monochrome: look.iconStyle == .monochrome
+            )
+        }
         island.onRightClick = { [weak self] view, point in
             guard let self else { return }
             menuUp = true
@@ -150,6 +166,7 @@ final class NotchController {
     }
 
     func stop() {
+        overflowPopup.hide()
         pendingConceal?.cancel()
         close()
         motionToken += 1
@@ -161,8 +178,9 @@ final class NotchController {
     }
 
     /// The readouts' bars, what the ears hold, and the text VoiceOver reads.
-    func update(left: NSImage?, ears: NotchEarLayout, description: String) {
+    func update(left: NSImage?, leftHidden: NSImage? = nil, ears: NotchEarLayout, description: String) {
         self.left = left
+        self.leftHidden = leftHidden
         self.ears = ears
         panel?.island.describe(description)
         layout(animated: false)
@@ -180,8 +198,6 @@ final class NotchController {
     /// Opens the island into the stash picker. `summoned` ones, from a shake or a key, stay until the
     /// drag ends; one opened by dragging over the island closes when the pointer leaves it.
     func showPicker(summoned: Bool) {
-        // Dragged files matter more than the preview, which gives way to the picker.
-        closePreview()
         guard panel != nil, content == nil else { return }
         hideToken += 1
         pendingOpen?.cancel()
@@ -282,21 +298,10 @@ final class NotchController {
         isOpen ? close() : open(pinned: true)
     }
 
-    /// Closes the preview, as when nothing is left to preview.
-    func closePreview() {
-        guard previewing else { return }
-        close()
-    }
-
     func open(pinned: Bool) {
         pendingOpen?.cancel()
         pendingClose?.cancel()
         guard let panel else { return }
-        // The preview gives way to the panel, which grows from it.
-        if previewing {
-            previewing = false
-            content = nil
-        }
         if content == nil {
             onWillOpen()
             offersStashes = false
@@ -321,8 +326,6 @@ final class NotchController {
         pendingOpen?.cancel()
         pendingClose?.cancel()
         guard content != nil else { return hidePicker() }
-        let wasPreview = previewing
-        previewing = false
         clickMonitors.forEach(NSEvent.removeMonitor)
         clickMonitors = []
         pinned = false
@@ -333,26 +336,7 @@ final class NotchController {
         retiring = content
         content = nil
         layout(animated: true)
-        if !wasPreview { onClose() }
-    }
-
-    /// Grows the closed island to show what is running, until the pointer leaves it or a click opens
-    /// the panel. Nothing happens when there is nothing to preview.
-    private func showPreview() {
-        guard let panel, content == nil, !offersStashes, let preview = makePreview() else { return }
-        onWillOpen()
-        retiring = nil
-        previewing = true
-        content = preview
-        panel.island.setContent(preview.view)
-        preview.view.layoutSubtreeIfNeeded()
-        layout(animated: true)
-    }
-
-    /// The preview's content wants another height, as when a timer is added or ends.
-    func previewSizeChanged() {
-        guard previewing else { return }
-        contentSizeChanged()
+        onClose()
     }
 
     /// The content changed height, as when another page is shown or a panel unfolds: the island follows,
@@ -380,7 +364,6 @@ final class NotchController {
         guard content == nil, !offersStashes, !NotchPopup.isAnyShown else { return }
         switch opening {
         case .hover: schedule(&pendingOpen, after: Self.openDelay) { [weak self] in self?.open(pinned: false) }
-        case .preview: schedule(&pendingOpen, after: Self.openDelay) { [weak self] in self?.showPreview() }
         case .click: break
         }
     }
@@ -468,6 +451,11 @@ final class NotchController {
     /// its glyph, a recording's or a launcher's. An item that was not on the closed island fades in
     /// as it opens.
     private func entries(on ear: NotchEar, open: Bool, scale: CGFloat) -> [IslandEntry] {
+        arranged(on: ear, open: open, scale: scale).shown
+    }
+
+    /// The entries of an ear split into those drawn and, on the right, those behind the arrow.
+    private func arranged(on ear: NotchEar, open: Bool, scale: CGFloat) -> (shown: [IslandEntry], hidden: [IslandEntry]) {
         let glyphs = features.statuses
         let active = Set(glyphs.filter(\.isActive).map(\.status.item)).union(features.features.filter(\.isActive).map(\.item))
         let available = Set(features.features.map(\.item)).union(systemAvailable ? [.system] : []).union(glyphs.map(\.status.item))
@@ -478,9 +466,12 @@ final class NotchController {
             switch item {
             case .system:
                 if let left {
-                    return [IslandEntry(
+                    let bars = IslandEntry(
                         core: NotchEarEntry(item: item, width: left.size.width * scale, isBars: true), readouts: left, revealed: reveal
-                    )]
+                    )
+                    // The arrow for the readouts that did not fit sits before the bars, so what it opens grows outward.
+                    guard leftHidden != nil else { return [bars] }
+                    return [IslandEntry(core: NotchEarEntry(slot: .overflowReadouts, width: side)), bars]
                 }
                 return open ? [IslandEntry(core: NotchEarEntry(item: item, width: side), revealed: true)] : []
             case .extensions:
@@ -502,8 +493,15 @@ final class NotchController {
                 }
             }
         }
+        if ear == .right {
+            let arrow = IslandEntry(core: NotchEarEntry(slot: .overflow, width: side))
+            let split = NotchGeometry.splitOverflow(ordered.map(\.core), arrow: arrow.core)
+            let shown = split.shown.compactMap { core in core.slot == .overflow ? arrow : ordered.first { $0.core == core } }
+            let hidden = split.hidden.compactMap { core in ordered.first { $0.core == core } }
+            return (shown, hidden)
+        }
         let fitted = NotchGeometry.fit(ordered.map(\.core), ear: ear)
-        return ordered.filter { fitted.contains($0.core) }
+        return (ordered.filter { fitted.contains($0.core) }, [])
     }
 
     private func width(of entries: [IslandEntry]) -> CGFloat { NotchGeometry.earWidth(entries.map(\.core)) }
@@ -546,7 +544,10 @@ final class NotchController {
         let showsOpen = content != nil || closing
         let itemScale = scale(geometry)
         let leftEntries = entries(on: .left, open: showsOpen, scale: itemScale)
-        let rightEntries = entries(on: .right, open: showsOpen, scale: itemScale)
+        let rightArrangement = arranged(on: .right, open: showsOpen, scale: itemScale)
+        let rightEntries = rightArrangement.shown
+        overflowEntries = rightArrangement.hidden
+        if rightArrangement.hidden.isEmpty, leftHidden == nil { overflowPopup.hide() }
         // The strip: the closed row, or the open one with the items that show only then.
         let strip = collapsedFrame(geometry, open: showsOpen)
         var frame = collapsed

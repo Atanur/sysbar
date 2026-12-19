@@ -23,7 +23,6 @@ final class NotchDisplays {
     /// Builds the panel's content each time an island opens, given that island's top row and the tab asked for.
     var makeContent: (NotchRowModel, PanelTarget?) -> NSViewController = { _, _ in NSViewController() }
     /// Builds the preview resting the pointer shows, when the islands preview; nil with nothing to show.
-    var makePreview: () -> NSViewController? = { nil }
     var onClose: () -> Void = {}
     var onMenu: (NSView, NSPoint) -> Void = { _, _ in }
     var stashes: () -> [ShelfStash] = { [] }
@@ -50,6 +49,7 @@ final class NotchDisplays {
     private var fullScreen: Set<CGDirectDisplayID> = []
     private var drops = (enabled: false, opensOnDrag: false)
     private var left: NSImage?
+    private var leftHidden: NSImage?
     private var ears = NotchEarLayout.standard
     private var description = ""
     private var observers: [(center: NotificationCenter, token: NSObjectProtocol)] = []
@@ -107,15 +107,16 @@ final class NotchDisplays {
 
     /// The readouts' bars, the features that are on, what the ears hold, and the text VoiceOver reads.
     func update(
-        left: NSImage?, features: [NotchFeature], statuses: [NotchStatusInfo],
+        left: NSImage?, leftHidden: NSImage? = nil, features: [NotchFeature], statuses: [NotchStatusInfo],
         ears: NotchEarLayout, description: String
     ) {
         self.left = left
+        self.leftHidden = leftHidden
         self.ears = ears
         self.description = description
         if self.features.features != features { self.features.features = features }
         if self.features.statuses != statuses { self.features.statuses = statuses }
-        islands.values.forEach { $0.update(left: left, ears: ears, description: description) }
+        islands.values.forEach { $0.update(left: left, leftHidden: leftHidden, ears: ears, description: description) }
     }
 
     /// Whether files may be dropped on the islands, and whether a drag over one opens the picker.
@@ -155,17 +156,6 @@ final class NotchDisplays {
     func contentSizeChanged() {
         islands.values.forEach { $0.contentSizeChanged() }
     }
-
-    /// Closes any island's preview, as when nothing is left to preview.
-    func closePreview() {
-        islands.values.forEach { $0.closePreview() }
-    }
-
-    /// The preview's content wants another height: the island showing it follows.
-    func previewSizeChanged() {
-        islands.values.forEach { $0.previewSizeChanged() }
-    }
-
 
     // MARK: Displays
 
@@ -209,7 +199,6 @@ final class NotchDisplays {
     private func makeIsland(_ id: CGDirectDisplayID) -> NotchController {
         let island = NotchController(displayID: id, features: features)
         island.makeContent = { [weak self] row, section in self?.makeContent(row, section) ?? NSViewController() }
-        island.makePreview = { [weak self] in self?.makePreview() }
         island.onWillOpen = { [weak self, weak island] in
             self?.islands.values.filter { $0 !== island }.forEach { $0.close() }
         }
@@ -225,7 +214,7 @@ final class NotchDisplays {
         island.start()
         island.systemAvailable = systemAvailable
         island.setDrops(enabled: drops.enabled, opensOnDrag: drops.opensOnDrag)
-        island.update(left: left, ears: ears, description: description)
+        island.update(left: left, leftHidden: leftHidden, ears: ears, description: description)
         return island
     }
 
