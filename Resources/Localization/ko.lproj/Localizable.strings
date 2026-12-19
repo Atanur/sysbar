@@ -1482,4 +1482,3 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ 종료 · ⌘↩ 강제 종료 · ⌘K 모두 종료 · ⌘R 다시 시작 · ⌘C 경로 복사 · ⌘F Finder에서 보기 · ⌘S 정렬";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ 종료 · ⌘↩ 강제 종료 · ⌘P 상위 프로세스 종료 · ⌘N 포트 이름 지정";
 "Use last pair" = "마지막 언어 쌍 사용";
-"Show running timers" = "실행 중인 타이머 표시";

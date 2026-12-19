@@ -23,7 +23,6 @@ final class NotchDisplays {
     /// Builds the panel's content each time an island opens, given that island's top row and the tab asked for.
     var makeContent: (NotchRowModel, PanelTarget?) -> NSViewController = { _, _ in NSViewController() }
     /// Builds the preview resting the pointer shows, when the islands preview; nil with nothing to show.
-    var makePreview: () -> NSViewController? = { nil }
     var onClose: () -> Void = {}
     var onMenu: (NSView, NSPoint) -> Void = { _, _ in }
     var stashes: () -> [ShelfStash] = { [] }
@@ -158,17 +157,6 @@ final class NotchDisplays {
         islands.values.forEach { $0.contentSizeChanged() }
     }
 
-    /// Closes any island's preview, as when nothing is left to preview.
-    func closePreview() {
-        islands.values.forEach { $0.closePreview() }
-    }
-
-    /// The preview's content wants another height: the island showing it follows.
-    func previewSizeChanged() {
-        islands.values.forEach { $0.previewSizeChanged() }
-    }
-
-
     // MARK: Displays
 
     private func observe(_ center: NotificationCenter, _ name: Notification.Name) {
@@ -211,7 +199,6 @@ final class NotchDisplays {
     private func makeIsland(_ id: CGDirectDisplayID) -> NotchController {
         let island = NotchController(displayID: id, features: features)
         island.makeContent = { [weak self] row, section in self?.makeContent(row, section) ?? NSViewController() }
-        island.makePreview = { [weak self] in self?.makePreview() }
         island.onWillOpen = { [weak self, weak island] in
             self?.islands.values.filter { $0 !== island }.forEach { $0.close() }
         }

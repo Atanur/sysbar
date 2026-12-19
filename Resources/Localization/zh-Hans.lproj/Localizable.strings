@@ -1482,4 +1482,3 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ 退出 · ⌘↩ 强制退出 · ⌘K 全部退出 · ⌘R 重新启动 · ⌘C 拷贝路径 · ⌘F 在访达中显示 · ⌘S 排序";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ 退出 · ⌘↩ 强制退出 · ⌘P 退出父进程 · ⌘N 命名端口";
 "Use last pair" = "使用上次的语言组合";
-"Show running timers" = "显示正在运行的计时器";

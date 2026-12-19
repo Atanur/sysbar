@@ -1482,4 +1482,3 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘K إنهاء الكل · ⌘R إعادة تشغيل · ⌘C نسخ المسار · ⌘F إظهار في Finder · ⌘S ترتيب";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘P إنهاء العملية الأب · ⌘N تسمية المنفذ";
 "Use last pair" = "استخدام آخر زوج";
-"Show running timers" = "عرض المؤقتات الجارية";

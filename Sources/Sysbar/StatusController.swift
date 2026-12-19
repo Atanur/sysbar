@@ -123,7 +123,6 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         preferences.moveToExtensionsLayout()
         timerItem.onClick = { [weak self] button in self?.timerItemClicked(button) }
         notch.features.timers = timers
-        notch.makePreview = { [weak self] in self?.makeTimerPreview() }
         timerCountSubscription = timers.$board.map(TimerController.ringCount).removeDuplicates().dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.timersChanged() } }
         }
@@ -990,7 +989,6 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     private func timersChanged() {
         refreshNotchFeatures()
         updateTimerItem()
-        if TimerController.ringCount(timers.board) == 0 { notch.closePreview() }
     }
 
     /// The timers' menu bar item shows while Sysbar is in the menu bar and Settings asks for it.
@@ -1007,15 +1005,6 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         if let popover, popover.isShown { return popover.performClose(nil) }
         popoverAnchor = button
         showSection(.timer)
-    }
-
-    /// What resting the pointer on the island shows when it previews: the timers, while there are any.
-    private func makeTimerPreview() -> NSViewController? {
-        guard preferences.timerEnabled, TimerController.ringCount(timers.board) > 0 else { return nil }
-        let controller = PanelHostingController(rootView: TimerPreview(timers: timers) { [weak self] in self?.showSection(.timer) })
-        controller.sizingOptions = [.preferredContentSize]
-        controller.onHeightChange = { [weak self] in self?.notch.previewSizeChanged() }
-        return controller
     }
 
     /// Stops what only an open panel needs.

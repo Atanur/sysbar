@@ -1482,4 +1482,3 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Quitter · ⌘↩ Forcer la fermeture · ⌘K Tout quitter · ⌘R Redémarrer · ⌘C Copier le chemin · ⌘F Afficher dans le Finder · ⌘S Trier";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Quitter · ⌘↩ Forcer la fermeture · ⌘P Quitter le parent · ⌘N Nommer le port";
 "Use last pair" = "Utiliser la dernière paire";
-"Show running timers" = "Afficher les minuteurs en cours";
