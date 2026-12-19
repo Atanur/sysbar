@@ -2,26 +2,27 @@ import AppKit
 import SwiftUI
 import SysbarCore
 
-/// The icons of the island's right ear that did not fit beside the others, in a small black bar under
-/// the arrow while the pointer is on the arrow or on the bar. It never takes the keyboard.
+/// The icons of the island's right ear that did not fit beside the others, in a small black capsule beside
+/// the arrow, in the strip's row, which grows out of the arrow while the pointer is on the arrow or on the bar. It never takes the keyboard.
 @MainActor
 final class OverflowPopup {
     private static let hideDelay: TimeInterval = 0.25
     private static let padding: CGFloat = 8
-    private static let gapBelowStrip: CGFloat = 4
+    private static let gapBesideArrow: CGFloat = 4
+    private static let motion: TimeInterval = 0.18
 
     private var panel: NSPanel?
     private var pendingHide: DispatchWorkItem?
 
     var isShown: Bool { panel != nil }
 
-    /// Shows `entries` under `anchor` (the arrow's rect on screen).
+    /// Shows `entries` to the right of `anchor` (the arrow's rect on screen), in the strip's row.
     func show(_ entries: [IslandEntry], model: NotchFeatureModel, anchor: NSRect, scale: CGFloat, monochrome: Bool) {
         pendingHide?.cancel()
         guard panel == nil, !entries.isEmpty else { return }
         let side = NotchGeometry.featureIconSide(scale: scale)
         let width = NotchGeometry.earWidth(entries.map(\.core)) + 2 * Self.padding
-        let height = side + 2 * Self.padding
+        let height = max(side + 2 * Self.padding, anchor.height)
         let content = HStack(spacing: NotchGeometry.featureIconGap) {
             ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
                 NotchItemView(
@@ -32,7 +33,7 @@ final class OverflowPopup {
         }
         .padding(Self.padding)
         .frame(width: width, height: height)
-        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.black))
+        .background(Capsule().fill(Color.black))
         .environment(\.colorScheme, .dark)
         .onHover { [weak self] inside in inside ? self?.keep() : self?.scheduleHide() }
 
@@ -44,14 +45,24 @@ final class OverflowPopup {
         panel.hasShadow = true
         panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 2)
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary]
-        panel.contentView = NSHostingView(rootView: content)
+        let host = NSHostingView(rootView: content)
+        host.wantsLayer = true
+        panel.contentView = host
+        panel.contentView?.layer?.masksToBounds = true
         let screen = NSScreen.screens.first { $0.frame.intersects(anchor) } ?? NSScreen.main
-        var x = anchor.midX - width / 2
-        if let frame = screen?.frame { x = min(max(x, frame.minX + 4), frame.maxX - width - 4) }
-        panel.setFrame(
-            NSRect(x: x, y: anchor.minY - Self.gapBelowStrip - height, width: width, height: height), display: true
+        let target = NSRect(
+            x: anchor.maxX + Self.gapBesideArrow, y: anchor.midY - height / 2, width: width, height: height
         )
+        // It grows out of the arrow: the same height, no width, and fades in.
+        panel.setFrame(NSRect(x: target.minX, y: target.minY, width: 1, height: height), display: true)
+        panel.alphaValue = 0
         panel.orderFrontRegardless()
+        NSAnimationContext.runAnimationGroup { context in
+            context.duration = Self.motion
+            context.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            panel.animator().setFrame(target, display: true)
+            panel.animator().alphaValue = 1
+        }
         self.panel = panel
     }
 
@@ -68,7 +79,13 @@ final class OverflowPopup {
 
     func hide() {
         pendingHide?.cancel()
-        panel?.orderOut(nil)
+        guard let closing = panel else { return }
         panel = nil
+        let collapsed = NSRect(x: closing.frame.minX, y: closing.frame.minY, width: 1, height: closing.frame.height)
+        NSAnimationContext.runAnimationGroup({ context in
+            context.duration = Self.motion
+            closing.animator().setFrame(collapsed, display: true)
+            closing.animator().alphaValue = 0
+        }, completionHandler: { closing.orderOut(nil) })
     }
 }
