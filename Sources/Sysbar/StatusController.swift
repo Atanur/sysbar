@@ -292,7 +292,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         let features = notchFeatures(snapshot)
         let statuses = notchStatuses()
         let shown = NotchGeometry.earReadouts(
-            readouts.map(\.slot), limit: preferences.notchLeftCount,
+            readouts.map(\.slot), limit: Int.max,
             widths: widths, gap: MenuBarImage.readoutGap(for: style) * scale,
             room: readoutRoom(features: features, statuses: statuses, scale: scale)
         ).map { readouts[$0] }

@@ -27,12 +27,10 @@ struct ReadoutGroups: View {
 }
 
 /// How the readouts are drawn where Sysbar lives: bars, values or both, the load's colours, and when
-/// the battery joins them. Beside the notch it also says how many readouts the ear shows. Rows for
+/// the battery joins them. Rows for
 /// Monitoring's page, which owns the readouts.
 struct ReadoutStyleRows: View {
     @ObservedObject var preferences: Preferences
-    /// Whether the rows also have the number of readouts beside the notch.
-    var showsCount = false
 
     var body: some View {
         Group {
@@ -55,19 +53,6 @@ struct ReadoutStyleRows: View {
                 SettingsRow(title: L("Battery charge")) {
                     Picker(L("Battery charge"), selection: $preferences.batteryMenuBarThreshold) {
                         ForEach(BatteryMenuBar.thresholds, id: \.self) { Text(Self.thresholdTitle($0)).tag($0) }
-                    }
-                    .labelsHidden()
-                    .pickerStyle(.menu)
-                    .fixedSize()
-                }
-            }
-            if showsCount {
-                RowDivider()
-                SettingsRow(title: L("Readouts shown"), subtitle: L("The rest are in the open panel")) {
-                    Picker(L("Readouts shown"), selection: $preferences.notchLeftCount) {
-                        ForEach(Preferences.earCountRange, id: \.self) {
-                            Text($0 == 0 ? L("None") : "\($0)").tag($0)
-                        }
                     }
                     .labelsHidden()
                     .pickerStyle(.menu)

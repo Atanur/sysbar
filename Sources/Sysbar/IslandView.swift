@@ -26,6 +26,8 @@ final class IslandView: NSView {
     var onEnter: () -> Void = {}
     var onExit: () -> Void = {}
     var onClick: () -> Void = {}
+    /// The pointer entered or left the overflow arrow; the rect is the arrow's, on screen.
+    var onOverflowHover: (Bool, NSRect) -> Void = { _, _ in }
     var onRightClick: (NSView, NSPoint) -> Void = { _, _ in }
     /// A file drag came over the closed island, which then opens the picker.
     var onDragEntered: () -> Void = {}
@@ -43,6 +45,7 @@ final class IslandView: NSView {
     var drawsBlack: Bool { fill == .black }
     /// The items' scale: the readouts' bars and the feature icons.
     private var scale: CGFloat = 1
+    var itemScale: CGFloat { scale }
     private var monochrome = false
     private let features: NotchFeatureModel
     private var header: CGFloat = 0
@@ -153,12 +156,20 @@ final class IslandView: NSView {
             )
             if itemStyles[slot] != style {
                 itemStyles[slot] = style
-                view.rootView = NotchItemView(model: features, style: style)
+                view.rootView = NotchItemView(model: features, style: style, onHover: hoverHandler(for: slot))
             }
             view.isHidden = false
             view.alphaValue = entry.revealed ? contentAlpha : 1
         }
         for (slot, view) in itemViews where !shown.contains(slot) { view.isHidden = true }
+    }
+
+    private func hoverHandler(for slot: NotchSlot) -> ((Bool) -> Void)? {
+        guard slot == .overflow else { return nil }
+        return { [weak self] inside in
+            guard let self, let view = itemViews[.overflow], let window else { return }
+            onOverflowHover(inside, window.convertToScreen(view.convert(view.bounds, to: nil)))
+        }
     }
 
     private func makeItemView(_ slot: NotchSlot) -> FirstMouseHostingView<NotchItemView> {
@@ -315,8 +326,7 @@ final class IslandView: NSView {
         switch hit?.core.slot {
         case .item(let item): return item.section.map { PanelTarget(section: $0) }
         case .extensionItem(let id): return PanelTarget(section: .extensionTab(id))
-        case .status: return nil
-        case nil: return nil
+        case .status, .overflow, nil: return nil
         }
     }
 

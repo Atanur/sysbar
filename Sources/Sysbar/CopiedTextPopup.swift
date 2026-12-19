@@ -7,7 +7,7 @@ import SysbarCore
 @MainActor
 final class CopiedTextPopup {
     private static let size = CGSize(width: 420, height: 92)
-    private static let sizeWithFormats = CGSize(width: 420, height: 128)
+    private static let sizeWithFormats = CGSize(width: 420, height: 112)
     /// Long enough to read a sentence or two.
     private static let display: Duration = .seconds(3)
 

@@ -23,7 +23,7 @@ struct SystemSettingsPage: View {
                     ReadoutGroups(preferences: preferences)
                 }
                 RowDivider()
-                ReadoutStyleRows(preferences: preferences, showsCount: place != .menuBar)
+                ReadoutStyleRows(preferences: preferences)
             }
             SettingsGroup(
                 title: L("Speed"),

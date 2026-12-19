@@ -215,6 +215,8 @@ struct NotchItemStyle: Equatable {
 struct NotchItemView: View {
     @ObservedObject var model: NotchFeatureModel
     let style: NotchItemStyle
+    /// Called as the pointer enters and leaves the item; only the overflow arrow uses it.
+    var onHover: ((Bool) -> Void)?
 
     private var side: CGFloat { NotchGeometry.featureIconSide(scale: style.scale) }
     private var section: PopoverSection {
@@ -228,11 +230,24 @@ struct NotchItemView: View {
     }
 
     var body: some View {
-        if case .status(let status) = style.slot {
+        if case .overflow = style.slot {
+            overflowArrow
+        } else if case .status(let status) = style.slot {
             statusButton(status)
         } else {
             itemButton
         }
+    }
+
+    /// The arrow for the icons that did not fit; hovering it shows them.
+    private var overflowArrow: some View {
+        Image(systemName: "chevron.down")
+            .font(.system(size: 9 * style.scale, weight: .bold))
+            .frame(width: side, height: side)
+            .contentShape(Rectangle())
+            .onHover { onHover?($0) }
+            .accessibilityLabel(L("More"))
+            .opacity(model.active != nil ? Self.unselectedOpacity : 1)
     }
 
     private var itemButton: some View {

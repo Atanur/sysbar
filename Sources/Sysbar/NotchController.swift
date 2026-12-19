@@ -99,6 +99,10 @@ final class NotchController {
     /// Where the pointer reveals it: the closed island with some slack, up to the screen's top edge.
     private var revealZone: CGRect = .zero
 
+    private let overflowPopup = OverflowPopup()
+    /// The right ear's icons behind the arrow, as the last layout left them.
+    private var overflowEntries: [IslandEntry] = []
+
     init(displayID: CGDirectDisplayID, features: NotchFeatureModel) {
         self.displayID = displayID
         self.features = features
@@ -118,6 +122,14 @@ final class NotchController {
         island.onEnter = { [weak self] in self?.pointerEntered() }
         island.onExit = { [weak self] in self?.pointerExited() }
         island.onClick = { [weak self] in self?.open(pinned: true) }
+        island.onOverflowHover = { [weak self, weak island] inside, anchor in
+            guard let self, let island else { return }
+            guard inside else { return overflowPopup.scheduleHide() }
+            overflowPopup.show(
+                overflowEntries, model: features, anchor: anchor,
+                scale: island.itemScale, monochrome: look.iconStyle == .monochrome
+            )
+        }
         island.onRightClick = { [weak self] view, point in
             guard let self else { return }
             menuUp = true
@@ -150,6 +162,7 @@ final class NotchController {
     }
 
     func stop() {
+        overflowPopup.hide()
         pendingConceal?.cancel()
         close()
         motionToken += 1
@@ -468,6 +481,11 @@ final class NotchController {
     /// its glyph, a recording's or a launcher's. An item that was not on the closed island fades in
     /// as it opens.
     private func entries(on ear: NotchEar, open: Bool, scale: CGFloat) -> [IslandEntry] {
+        arranged(on: ear, open: open, scale: scale).shown
+    }
+
+    /// The entries of an ear split into those drawn and, on the right, those behind the arrow.
+    private func arranged(on ear: NotchEar, open: Bool, scale: CGFloat) -> (shown: [IslandEntry], hidden: [IslandEntry]) {
         let glyphs = features.statuses
         let active = Set(glyphs.filter(\.isActive).map(\.status.item)).union(features.features.filter(\.isActive).map(\.item))
         let available = Set(features.features.map(\.item)).union(systemAvailable ? [.system] : []).union(glyphs.map(\.status.item))
@@ -502,8 +520,15 @@ final class NotchController {
                 }
             }
         }
+        if ear == .right {
+            let arrow = IslandEntry(core: NotchEarEntry(slot: .overflow, width: side))
+            let split = NotchGeometry.splitOverflow(ordered.map(\.core), arrow: arrow.core)
+            let shown = split.shown.compactMap { core in core.slot == .overflow ? arrow : ordered.first { $0.core == core } }
+            let hidden = split.hidden.compactMap { core in ordered.first { $0.core == core } }
+            return (shown, hidden)
+        }
         let fitted = NotchGeometry.fit(ordered.map(\.core), ear: ear)
-        return ordered.filter { fitted.contains($0.core) }
+        return (ordered.filter { fitted.contains($0.core) }, [])
     }
 
     private func width(of entries: [IslandEntry]) -> CGFloat { NotchGeometry.earWidth(entries.map(\.core)) }
@@ -546,7 +571,10 @@ final class NotchController {
         let showsOpen = content != nil || closing
         let itemScale = scale(geometry)
         let leftEntries = entries(on: .left, open: showsOpen, scale: itemScale)
-        let rightEntries = entries(on: .right, open: showsOpen, scale: itemScale)
+        let rightArrangement = arranged(on: .right, open: showsOpen, scale: itemScale)
+        let rightEntries = rightArrangement.shown
+        overflowEntries = rightArrangement.hidden
+        if rightArrangement.hidden.isEmpty { overflowPopup.hide() }
         // The strip: the closed row, or the open one with the items that show only then.
         let strip = collapsedFrame(geometry, open: showsOpen)
         var frame = collapsed
