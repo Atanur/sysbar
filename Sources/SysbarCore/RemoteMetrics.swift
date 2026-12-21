@@ -68,6 +68,8 @@ public struct RemoteRawSample: Equatable, Sendable {
     /// By process id, or by socket for Linux network counters. Empty on machines that report none.
     public var processNetwork: [Int32: RemoteProcessCounter<ByteCounters>] = [:]
     public var processGPU: [Int32: RemoteProcessCounter<UInt64>] = [:]
+    /// The machine's own monotonic clock, in nanoseconds, when those counters were read.
+    public var processClock: UInt64?
 }
 
 /// Reads the `key=value` lines printed by `RemoteScript`. Fields that are missing or unreadable
@@ -120,6 +122,7 @@ public enum RemoteMetricsParser {
             ByteCounters(received: numbers[0], sent: numbers[1])
         }
         sample.processGPU = processCounters(fields["pgpu"], values: 1) { $0[0] }
+        sample.processClock = fields["clock"]?.first.flatMap { UInt64($0.trimmingCharacters(in: .whitespaces)) }
         return sample
     }
 
