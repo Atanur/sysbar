@@ -64,7 +64,10 @@
 "Limits" = "Limites";
 "Load" = "Charge";
 "Load average" = "Charge moyenne";
-"Load average: 1 min (large number), 5 min and 15 min" = "Charge moyenne : 1 min (grand nombre), 5 min et 15 min";
+"Cores: %@" = "Cœurs : %@";
+"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Charge moyenne : %1$@ · %2$@ · %3$@ (1, 5 et 15 min)";
+"Above 100% work is waiting for a core." = "Au-delà de 100 %, des tâches attendent un cœur.";
+"On Linux, load also counts waiting for disks." = "Sous Linux, la charge compte aussi les attentes disque.";
 "Low" = "Faible";
 "Measuring…" = "Mesure en cours…";
 "Memory" = "Mémoire";

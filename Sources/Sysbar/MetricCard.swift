@@ -26,6 +26,8 @@ struct MetricCard: View {
     let symbol: String
     let value: String
     var unit = ""
+    /// More figures in small print after a single value, such as load over longer spans.
+    var detail = ""
     /// What VoiceOver says for the value when the drawn text does not read well, such as arrows.
     var spokenValue: String?
     /// A few characters at the top right, such as the average or the total.
@@ -93,7 +95,7 @@ struct MetricCard: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityValue(
-            [spokenValue ?? "\(value)\(unit)", note, noteSymbol?.label ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")
+            [spokenValue ?? "\(value)\(unit)", detail, note, noteSymbol?.label ?? ""].filter { !$0.isEmpty }.joined(separator: ", ")
         )
         .accessibilityHint(onTap == nil ? "" : L("Opens details"))
     }
@@ -106,6 +108,11 @@ struct MetricCard: View {
                     .foregroundStyle(valueColor ?? .primary)
                 if !unit.isEmpty {
                     Text(unit).font(.caption).foregroundStyle(.secondary)
+                }
+                if !detail.isEmpty {
+                    Text(detail).font(.caption2).foregroundStyle(.secondary).monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
             }
         } else {

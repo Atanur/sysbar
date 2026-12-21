@@ -53,7 +53,9 @@ public final class SystemSampler {
             battery: battery(at: nanos),
             thermal: thermal(at: nanos),
             diskSpace: diskSpace(at: nanos),
-            networkLink: networkLink(at: nanos)
+            networkLink: networkLink(at: nanos),
+            load: LoadAverage.current(),
+            cores: ProcessInfo.processInfo.processorCount
         )
     }
 

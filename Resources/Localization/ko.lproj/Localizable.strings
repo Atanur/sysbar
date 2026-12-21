@@ -64,7 +64,10 @@
 "Limits" = "제한";
 "Load" = "부하";
 "Load average" = "평균 부하";
-"Load average: 1 min (large number), 5 min and 15 min" = "평균 부하: 1분(큰 숫자), 5분, 15분";
+"Cores: %@" = "코어: %@";
+"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "평균 부하: %1$@ · %2$@ · %3$@ (1분, 5분, 15분)";
+"Above 100% work is waiting for a core." = "100%를 넘으면 코어를 기다리는 작업이 있습니다.";
+"On Linux, load also counts waiting for disks." = "Linux에서는 디스크 대기도 부하에 포함됩니다.";
 "Low" = "낮음";
 "Measuring…" = "측정 중…";
 "Memory" = "메모리";

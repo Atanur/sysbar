@@ -67,10 +67,10 @@ struct PanelCardRows: View {
             ArrangedRows(
                 order: preferences.cardArrangement.order,
                 move: preferences.moveCard(_:to:), step: preferences.moveCard(_:by:)
-            ) { metric in
+            ) { card in
                 RowToggle(isOn: Binding(
-                    get: { preferences.isCardVisible(metric) },
-                    set: { _ in preferences.toggleCard(metric) }
+                    get: { preferences.isCardVisible(card) },
+                    set: { _ in preferences.toggleCard(card) }
                 ))
             }
         }

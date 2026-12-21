@@ -115,14 +115,13 @@ struct RemoteView: View {
     }
 
     private func loadCard(_ samples: [RemoteSnapshot], _ latest: RemoteSnapshot) -> some View {
-        let average = latest.load
+        let content = LoadCardContent(
+            samples: samples.map { LoadCardSample(load: $0.load, cores: $0.cores) }, isLinux: latest.os == .linux
+        )
         return card(
             title: L("Load"), symbol: "gauge.with.dots.needle.33percent",
-            value: average.map { Format.decimal($0.one, digits: 2) } ?? "–",
-            note: average.map { "\(Format.decimal($0.five, digits: 2)) · \(Format.decimal($0.fifteen, digits: 2))" } ?? "",
-            help: L("Load average: 1 min (large number), 5 min and 15 min"),
-            series: samples.compactMap { $0.load?.one }, range: nil,
-            load: latest.loadFraction.map { LoadLevel(fraction: $0) }
+            value: content.value, detail: content.detail, note: content.note, help: content.help,
+            series: content.series, range: content.range, load: content.load
         )
     }
 
@@ -190,13 +189,13 @@ struct RemoteView: View {
     }
 
     private func card(
-        title: String, symbol: String, value: String, unit: String = "", spokenValue: String? = nil,
+        title: String, symbol: String, value: String, unit: String = "", detail: String = "", spokenValue: String? = nil,
         note: String, noteColor: Color? = nil, noteSymbol: NoteSymbol? = nil, help: String,
         series: [Double], secondary: [Double]? = nil, secondaryTint: Color = FlowColors.outbound, readouts: [Readout] = [],
         range: ClosedRange<Double>?, load: LoadLevel?, tint: Color? = nil
     ) -> some View {
         MetricCard(
-            title: title, symbol: symbol, value: value, unit: unit, spokenValue: spokenValue, note: note,
+            title: title, symbol: symbol, value: value, unit: unit, detail: detail, spokenValue: spokenValue, note: note,
             noteColor: noteColor, noteSymbol: noteSymbol,
             series: series, secondary: secondary, secondaryTint: secondaryTint, readouts: readouts,
             capacity: monitor.history.capacity, range: range,

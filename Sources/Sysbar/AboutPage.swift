@@ -192,7 +192,7 @@ enum DiagnosticInfo {
         return lines.joined(separator: "\n")
     }
 
-    private static func names(_ metrics: [MenuBarMetric]) -> String {
+    private static func names<Item: RawRepresentable>(_ metrics: [Item]) -> String where Item.RawValue == String {
         metrics.isEmpty ? "none" : metrics.map(\.rawValue).joined(separator: ", ")
     }
 }

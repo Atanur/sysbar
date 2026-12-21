@@ -64,7 +64,10 @@
 "Limits" = "الحدود";
 "Load" = "الحمل";
 "Load average" = "متوسط الحمل";
-"Load average: 1 min (large number), 5 min and 15 min" = "متوسط الحمل: دقيقة واحدة (الرقم الكبير)، و5 دقائق، و15 دقيقة";
+"Cores: %@" = "الأنوية: %@";
+"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "متوسط الحمل: %1$@ · %2$@ · %3$@ (1 و5 و15 دقيقة)";
+"Above 100% work is waiting for a core." = "فوق 100% توجد مهام تنتظر نواة.";
+"On Linux, load also counts waiting for disks." = "في Linux يشمل الحمل أيضًا انتظار الأقراص.";
 "Low" = "منخفض";
 "Measuring…" = "جارٍ القياس…";
 "Memory" = "الذاكرة";

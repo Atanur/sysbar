@@ -347,6 +347,7 @@ protocol ArrangedItem: Hashable, RawRepresentable where RawValue == String {
 
 extension MenuBarMetric: ArrangedItem {}
 extension RemoteCard: ArrangedItem {}
+extension LocalCard: ArrangedItem {}
 
 /// One row per item in the given order. A row is dragged by its handle onto another to take its
 /// place; the context menu and the accessibility actions move it one step instead.
@@ -399,6 +400,10 @@ extension MenuBarMetric {
         case .network: "arrow.up.arrow.down"
         }
     }
+}
+
+extension LocalCard {
+    var symbol: String { metric?.symbol ?? "gauge.with.dots.needle.33percent" }
 }
 
 extension AppSortKey {

@@ -64,7 +64,10 @@
 "Limits" = "Ограничения";
 "Load" = "Нагрузка";
 "Load average" = "Средняя нагрузка";
-"Load average: 1 min (large number), 5 min and 15 min" = "Средняя нагрузка: за 1 мин (крупное число), 5 мин и 15 мин";
+"Cores: %@" = "Ядра: %@";
+"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Средняя нагрузка: %1$@ · %2$@ · %3$@ (1, 5 и 15 мин)";
+"Above 100% work is waiting for a core." = "Выше 100% задачи ждут свободное ядро.";
+"On Linux, load also counts waiting for disks." = "В Linux нагрузка учитывает и ожидание дисков.";
 "Low" = "Низкая";
 "Measuring…" = "Измерение…";
 "Memory" = "Память";

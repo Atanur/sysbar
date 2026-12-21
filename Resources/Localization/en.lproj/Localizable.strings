@@ -83,6 +83,7 @@
 "About" = "About";
 "About this Mac" = "About this Mac";
 "About this extension" = "About this extension";
+"Above 100% work is waiting for a core." = "Above 100% work is waiting for a core.";
 "Above the line: what the Mac uses · Below: going into the battery" = "Above the line: what the Mac uses · Below: going into the battery";
 "Accessibility" = "Accessibility";
 "Accuracy" = "Accuracy";
@@ -298,6 +299,7 @@
 "Copy diagnostic info" = "Copy diagnostic info";
 "Copy to the clipboard" = "Copy to the clipboard";
 "Cores" = "Cores";
+"Cores: %@" = "Cores: %@";
 "Could not change the setting: %@" = "Could not change the setting: %@";
 "Could not check for updates: %@" = "Could not check for updates: %@";
 "Could not export the profiles" = "Could not export the profiles";
@@ -617,7 +619,7 @@
 "Load" = "Load";
 "Load Folder…" = "Load Folder…";
 "Load average" = "Load average";
-"Load average: 1 min (large number), 5 min and 15 min" = "Load average: 1 min (large number), 5 min and 15 min";
+"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)";
 "Loading rates…" = "Loading rates…";
 "Loading…" = "Loading…";
 "Local network" = "Local network";
@@ -782,6 +784,7 @@
 "Off: each break and each round starts with a click." = "Off: each break and each round starts with a click.";
 "Off: the timers carry on where they stopped." = "Off: the timers carry on where they stopped.";
 "On" = "On";
+"On Linux, load also counts waiting for disks." = "On Linux, load also counts waiting for disks.";
 "On battery" = "On battery";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it.";
 "On hover" = "On hover";
@@ -1057,12 +1060,12 @@
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low.";
 "Shows a picture of each window" = "Shows a picture of each window";
 "Shows while a call is recorded or written down" = "Shows while a call is recorded or written down";
+"Shows while a timer runs" = "Shows while a timer runs";
 "Shows while the Mac is hot or the fans are set by hand" = "Shows while the Mac is hot or the fans are set by hand";
 "Shows while the Mac is kept awake" = "Shows while the Mac is kept awake";
 "Shows while the keyboard light is on" = "Shows while the keyboard light is on";
-"Shows while you dictate" = "Shows while you dictate";
-"Shows while a timer runs" = "Shows while a timer runs";
 "Shows while the stash holds something" = "Shows while the stash holds something";
+"Shows while you dictate" = "Shows while you dictate";
 "Shut Down" = "Shut Down";
 "Signals" = "Signals";
 "Size and position" = "Size and position";

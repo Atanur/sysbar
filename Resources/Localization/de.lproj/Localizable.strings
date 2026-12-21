@@ -64,7 +64,10 @@
 "Limits" = "Grenzwerte";
 "Load" = "Last";
 "Load average" = "Durchschnittliche Last";
-"Load average: 1 min (large number), 5 min and 15 min" = "Durchschnittliche Last: 1 Min. (große Zahl), 5 Min. und 15 Min.";
+"Cores: %@" = "Kerne: %@";
+"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Durchschnittslast: %1$@ · %2$@ · %3$@ (1, 5 und 15 Min.)";
+"Above 100% work is waiting for a core." = "Über 100 % wartet Arbeit auf einen Kern.";
+"On Linux, load also counts waiting for disks." = "Unter Linux zählt die Last auch das Warten auf Datenträger mit.";
 "Low" = "Niedrig";
 "Measuring…" = "Wird gemessen…";
 "Memory" = "Speicher";
