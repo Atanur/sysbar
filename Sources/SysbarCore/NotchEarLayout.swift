@@ -31,8 +31,12 @@ public enum NotchItem: String, CaseIterable, Codable, Sendable {
     /// way to its page; a recording's glyph is only worth showing while it records.
     public var visibilities: [NotchVisibility] {
         switch self {
-        case .system, .stash, .clipboard, .timer: [.always, .whenOpen]
-        case .temperature, .keepAwake, .keyboardLight: [.always, .activeOrOpen, .whenOpen]
+        case .system: [.always, .whenOpen]
+        // Closed while a timer runs or the stash holds something, open as their tab, always, or never: the
+        // Command Bar, a shortcut or the menu bar open them too.
+        case .timer, .stash: [.always, .activeOrOpen, .whenOpen, .hidden]
+        case .clipboard: [.always, .whenOpen, .hidden]
+        case .temperature, .keepAwake, .keyboardLight: [.always, .activeOrOpen, .whenOpen, .hidden]
         // Closed while a limit has run high, open as its tab, always, or never: unlike the other tabs it can
         // be left off the island, as the Command Bar and the menu bar's popover open it too.
         case .agentUsage: [.always, .activeOrOpen, .whenOpen, .hidden]

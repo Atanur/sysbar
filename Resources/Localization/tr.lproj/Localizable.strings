@@ -925,6 +925,8 @@
 "Shows while the Mac is hot or the fans are set by hand" = "Mac ısındığında ya da fanlar elle ayarlandığında görünür";
 "Shows while the Mac is kept awake" = "Mac uyanık tutulurken görünür";
 "Shows while you dictate" = "Dikte ederken görünür";
+"Shows while a timer runs" = "Zamanlayıcı çalışırken görünür";
+"Shows while the stash holds something" = "Stash bir şey tutarken görünür";
 "Switcher is off" = "Değiştirici kapalı";
 "Temperature and fans is off" = "Sıcaklık ve fanlar kapalı";
 "While on" = "Etkinken";

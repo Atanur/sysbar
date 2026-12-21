@@ -32,6 +32,17 @@ import Testing
         #expect(Set(NotchItem.allCases.filter { $0.kind == .tab }) == everyTab)
     }
 
+    @Test func aRunningTimerOrAFilledStashCanBeTheReasonTheyShowClosed() {
+        for item in [NotchItem.timer, .stash] {
+            #expect(item.visibilities == [.always, .activeOrOpen, .whenOpen, .hidden])
+            let layout = NotchEarLayout.standard.setting(item, to: .activeOrOpen)
+            #expect(layout.visibility(of: item) == .activeOrOpen)
+            #expect(layout.shows(item, available: true, active: true, open: false))
+            #expect(!layout.shows(item, available: true, active: false, open: false))
+            #expect(layout.shows(item, available: true, active: false, open: true))
+        }
+    }
+
     @Test func everyVisibilityDecidesBothStates() {
         let item = NotchItem.keepAwake
         func shown(_ visibility: NotchVisibility, active: Bool, open: Bool) -> Bool {
@@ -51,16 +62,15 @@ import Testing
 
     @Test func aVisibilityAnItemDoesNotOfferIsRefused() {
         let layout = NotchEarLayout.standard
-        #expect(layout.setting(.stash, to: .hidden) == layout)
+        #expect(layout.setting(.system, to: .hidden) == layout)
+        #expect(layout.setting(.extensions, to: .hidden) == layout)
         #expect(layout.setting(.dictation, to: .always) == layout)
         #expect(layout.setting(.switcher, to: .whileActive) == layout)
-        // The fans and keep awake are tabs now, so they are always on the open island.
-        #expect(layout.setting(.keepAwake, to: .hidden) == layout)
         #expect(layout.setting(.temperature, to: .whileActive) == layout)
         for item in NotchItem.allCases {
             #expect(item.visibilities.contains(item.defaultVisibility))
             // A tab is the way to its page, so it cannot be hidden; Agent usage may be, as the Command Bar opens it too.
-            if item.kind == .tab, item != .agentUsage { #expect(!item.visibilities.contains(.hidden)) }
+            if item.kind == .tab, ![.agentUsage, .timer, .stash, .clipboard, .temperature, .keepAwake, .keyboardLight].contains(item) { #expect(!item.visibilities.contains(.hidden)) }
         }
     }
 
@@ -154,7 +164,7 @@ import Testing
         #expect(read.right == [.temperature, .keepAwake, .clipboard, .timer, .agentUsage, .keyboardLight, .extensions, .switcher, .commandBar, .arrange])
         #expect(read.whenOpen == [.clipboard])
         #expect(read.visibility(of: .keepAwake) == .always)
-        #expect(read.visibility(of: .temperature) == .activeOrOpen)
+        #expect(read.visibility(of: .temperature) == .hidden)
         #expect(read.visibility(of: .dictation) == .whileActive)
     }
 

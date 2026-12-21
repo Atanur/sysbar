@@ -925,6 +925,8 @@
 "Shows while the Mac is hot or the fans are set by hand" = "Erscheint, wenn der Mac heiß ist oder die Lüfter von Hand gesteuert werden";
 "Shows while the Mac is kept awake" = "Erscheint, während der Mac wach gehalten wird";
 "Shows while you dictate" = "Erscheint, während du diktierst";
+"Shows while a timer runs" = "Wird angezeigt, solange ein Timer läuft";
+"Shows while the stash holds something" = "Wird angezeigt, solange die Ablage etwas enthält";
 "Switcher is off" = "Umschalter ist aus";
 "Temperature and fans is off" = "Temperatur und Lüfter ist aus";
 "While on" = "Wenn aktiv";
