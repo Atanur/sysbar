@@ -103,7 +103,7 @@ struct PopoverView: View {
 
     @ObservedObject var model: PopoverViewModel
     @ObservedObject var preferences: Preferences
-    @ObservedObject var remote: RemoteMonitor
+    @ObservedObject var remote: RemoteMonitors
     @ObservedObject var updater: UpdateChecker
     @ObservedObject var fans: FanController
     @ObservedObject var keepAwake: KeepAwakeController
@@ -361,7 +361,7 @@ struct PopoverView: View {
     private var content: some View {
         if case .remote(let id) = model.selection, let device = preferences.device(id: id) {
             RemoteView(
-                monitor: remote, cards: device.cards, layout: device.cardLayout ?? preferences.cardLayout, isWide: isWide,
+                monitor: remote.monitor(for: id), cards: device.cards, layout: device.cardLayout ?? preferences.cardLayout, isWide: isWide,
                 temperatureUnit: preferences.temperatureUnit, rowLimit: preferences.appRows, onRetry: onRetry
             )
         } else {
@@ -397,8 +397,7 @@ struct PopoverView: View {
 
     /// The session state of a remote device, shown as a dot on its tab; nil when it has none.
     private func status(of device: RemoteDevice) -> SessionStatus? {
-        guard remote.deviceID == device.id else { return nil }
-        switch remote.state {
+        switch remote.monitor(for: device.id).state {
         case .idle: return nil
         case .connecting: return .connecting
         case .live: return .live

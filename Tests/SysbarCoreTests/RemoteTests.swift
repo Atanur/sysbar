@@ -507,3 +507,22 @@ private extension RemoteTracker {
         #expect(source.contains("df -Pk /System/Volumes/Data"))
     }
 }
+
+@Suite struct RemoteSessionReuseTests {
+    private let device = RemoteDevice(name: "mini", host: "mini", user: "a", port: nil, identityFile: "")
+
+    @Test func aRenameKeepsTheSession() {
+        var renamed = device
+        renamed.name = "Studio"
+        #expect(device.samples(like: renamed))
+    }
+
+    @Test func anotherHostOrDeviceNeedsANewOne() {
+        var moved = device
+        moved.host = "studio"
+        #expect(!device.samples(like: moved))
+        var other = device
+        other.id = UUID()
+        #expect(!device.samples(like: other))
+    }
+}
