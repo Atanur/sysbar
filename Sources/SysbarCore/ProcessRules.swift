@@ -5,11 +5,19 @@ public enum ProcessSort: String, CaseIterable, Sendable {
     case cpu, memory
 }
 
-extension RunningProcess {
+/// What the process list orders its rows by.
+public protocol ProcessMeasured {
+    var cpu: Double { get }
+    var memory: UInt64 { get }
+    var name: String { get }
+    var pid: Int32 { get }
+}
+
+extension Sequence where Element: ProcessMeasured {
     /// Highest first by `sort`, breaking ties by the other measure, then by name and pid so the
     /// order never jumps between reads.
-    public static func sorted(_ processes: [RunningProcess], by sort: ProcessSort) -> [RunningProcess] {
-        processes.sorted { left, right in
+    public func sorted(by sort: ProcessSort) -> [Element] {
+        sorted { left, right in
             switch sort {
             case .cpu:
                 if left.cpu != right.cpu { return left.cpu > right.cpu }
@@ -23,6 +31,12 @@ extension RunningProcess {
             }
             return left.pid < right.pid
         }
+    }
+}
+
+extension RunningProcess: ProcessMeasured {
+    public static func sorted(_ processes: [RunningProcess], by sort: ProcessSort) -> [RunningProcess] {
+        processes.sorted(by: sort)
     }
 }
 
@@ -44,6 +58,11 @@ public enum ProcessPolicy {
 
     public static func requiresConfirmation(names: [String], force: Bool = false) -> Bool {
         !force || names.contains(where: isSystemProcess)
+    }
+
+    /// For one row that signals all of `members`: more than one process always asks, even forced.
+    public static func requiresConfirmation(members: [String], force: Bool = false) -> Bool {
+        members.count > 1 || requiresConfirmation(names: members, force: force)
     }
 }
 

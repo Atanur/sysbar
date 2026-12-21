@@ -77,15 +77,22 @@ public enum AppSortKey: String, CaseIterable, Sendable {
 }
 
 public enum AppGrouping {
+    /// The first ".app" bundle in an executable's path, so helpers inside an app resolve to the
+    /// outer app. Nil for an executable outside any bundle.
+    public static func bundlePath(inExecutablePath path: String) -> String? {
+        let components = path.split(separator: "/")
+        guard let index = components.firstIndex(where: { $0.hasSuffix(".app") }) else { return nil }
+        return "/" + components[...index].joined(separator: "/")
+    }
+
     /// Names the app a process belongs to: the first ".app" bundle in its path, so helper processes
     /// fold into their parent app. Plain executables use their file name.
     public static func name(forExecutablePath path: String, fallback: String) -> String {
         guard !path.isEmpty else { return fallback }
-        let components = path.split(separator: "/")
-        if let bundle = components.first(where: { $0.hasSuffix(".app") }) {
-            return String(bundle.dropLast(".app".count))
+        if let bundle = bundlePath(inExecutablePath: path), let file = bundle.split(separator: "/").last {
+            return String(file.dropLast(".app".count))
         }
-        return components.last.map(String.init) ?? fallback
+        return path.split(separator: "/").last.map(String.init) ?? fallback
     }
 }
 
@@ -123,15 +130,16 @@ public enum AppUsageCalculator {
                 }
             )
         }
-        return Dictionary(grouping: perProcess, by: \.name).map { name, items in
+        return AppGrouping.groups(perProcess, by: \.name).map { group in
+            let items = group.members
             let inbound = items.compactMap(\.networkInbound)
             let outbound = items.compactMap(\.networkOutbound)
             return AppUsage(
-                name: name,
-                cpu: items.map(\.cpu).reduce(0, +),
-                memoryBytes: items.map(\.memoryBytes).reduce(0, +),
-                gpu: items.map(\.gpu).reduce(0, +),
-                powerWatts: items.map(\.powerWatts).reduce(0, +),
+                name: group.key,
+                cpu: group.total(\.cpu),
+                memoryBytes: group.total(\.memoryBytes),
+                gpu: group.total(\.gpu),
+                powerWatts: group.total(\.powerWatts),
                 networkInbound: inbound.isEmpty ? nil : inbound.reduce(0, +),
                 networkOutbound: outbound.isEmpty ? nil : outbound.reduce(0, +)
             )

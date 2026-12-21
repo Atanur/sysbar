@@ -31,6 +31,7 @@
 "%@ of %@ set" = "%@ of %@ set";
 "%@ on" = "%@ on";
 "%@ per second" = "%@ per second";
+"%@ processes" = "%@ processes";
 "%@ rounds" = "%@ rounds";
 "%@ rpm" = "%@ rpm";
 "%@ s" = "%@ s";
@@ -55,6 +56,7 @@
 "1 item" = "1 item";
 "1 minute" = "1 minute";
 "1 month" = "1 month";
+"1 process" = "1 process";
 "1 week" = "1 week";
 "2 minutes" = "2 minutes";
 "3 months" = "3 months";
@@ -146,6 +148,7 @@
 "Appearance" = "Appearance";
 "Application" = "Application";
 "Applications" = "Applications";
+"Apps" = "Apps";
 "Apps list" = "Apps list";
 "Apps, files, tools and Sysbar's actions, from one shortcut" = "Apps, files, tools and Sysbar's actions, from one shortcut";
 "Around the notch" = "Around the notch";
@@ -303,13 +306,16 @@
 "Could not change the setting: %@" = "Could not change the setting: %@";
 "Could not check for updates: %@" = "Could not check for updates: %@";
 "Could not export the profiles" = "Could not export the profiles";
+"Could not force quit %@: some processes are still running." = "Could not force quit %@: some processes are still running.";
 "Could not force quit %@: the process is still running." = "Could not force quit %@: the process is still running.";
 "Could not import the profiles" = "Could not import the profiles";
 "Could not quit %1$@: %2$@" = "Could not quit %1$@: %2$@";
+"Could not quit %@: some processes are still running." = "Could not quit %@: some processes are still running.";
 "Could not quit %@: the process is still running." = "Could not quit %@: the process is still running.";
 "Could not reach Google Translate. Check the connection and try again." = "Could not reach Google Translate. Check the connection and try again.";
 "Could not remove the helper: %@" = "Could not remove the helper: %@";
 "Could not restart %@." = "Could not restart %@.";
+"Could not restart %@: some processes are still running." = "Could not restart %@: some processes are still running.";
 "Could not restart %@: the process is still running." = "Could not restart %@: the process is still running.";
 "Could not set up the helper: %@" = "Could not set up the helper: %@";
 "Could not show %@ in Finder." = "Could not show %@ in Finder.";
@@ -870,10 +876,13 @@
 "Press" = "Press";
 "Press Return again to confirm" = "Press Return again to confirm";
 "Press Return again to quit" = "Press Return again to quit";
+"Press Return again to quit %@ processes" = "Press Return again to quit %@ processes";
 "Press Return at each question to keep the defaults." = "Press Return at each question to keep the defaults.";
 "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged." = "Press a half again for two thirds, then one third. Restore puts a window back where it was before it was first arranged.";
 "Press it to pick a color from the screen. Without one, use the Command Bar." = "Press it to pick a color from the screen. Without one, use the Command Bar.";
 "Press it, then draw a rectangle. Without one, use the Command Bar." = "Press it, then draw a rectangle. Without one, use the Command Bar.";
+"Press ⌘R again to restart %@ processes" = "Press ⌘R again to restart %@ processes";
+"Press ⌘↩ again to force quit %@ processes" = "Press ⌘↩ again to force quit %@ processes";
 "Previous Display" = "Previous Display";
 "Privacy" = "Privacy";
 "Processes" = "Processes";
@@ -1055,6 +1064,8 @@
 "Show port %@" = "Show port %@";
 "Show table" = "Show table";
 "Show the island" = "Show the island";
+"Showing apps." = "Showing apps.";
+"Showing processes." = "Showing processes.";
 "Shown" = "Shown";
 "Shown on its tab in the popover. Leave it empty to use This Mac." = "Shown on its tab in the popover. Leave it empty to use This Mac.";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low.";
@@ -1342,6 +1353,7 @@
 "Version" = "Version";
 "Version %@" = "Version %@";
 "Version, Mac and settings for a problem report; no device addresses" = "Version, Mac and settings for a problem report; no device addresses";
+"View" = "View";
 "Visibility of %@" = "Visibility of %@";
 "Volume" = "Volume";
 "Volume %@%%" = "Volume %@%%";
@@ -1468,6 +1480,6 @@
 "“time in tokyo”, “saat london”." = "“time in tokyo”, “saat london”.";
 "↓ Download · ↑ Upload" = "↓ Download · ↑ Upload";
 "↓ Read · ↑ Write" = "↓ Read · ↑ Write";
-"↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort" = "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort";
+"↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort · ⌘G Apps/Processes" = "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort · ⌘G Apps/Processes";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port";
 "⇧Return starts a new line." = "⇧Return starts a new line.";

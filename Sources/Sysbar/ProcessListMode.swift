@@ -3,8 +3,8 @@ import os
 import SwiftUI
 import SysbarCore
 
-/// The processes, or the ports being listened on, with a search. Processes can be sorted by CPU or
-/// memory, quit with SIGTERM or force quit, killed all at once by name, restarted, copied or shown
+/// The processes, or the ports being listened on, with a search. Processes are shown one row for
+/// each app or one for each process, can be sorted by CPU or memory, quit with SIGTERM or force quit, killed all at once by name, restarted, copied or shown
 /// in Finder. Ports can be quit, have their parent quit, and be named.
 @MainActor
 final class ProcessListMode: CommandMode {
@@ -24,6 +24,11 @@ final class ProcessListMode: CommandMode {
         let cpu: Double
         let memory: UInt64
         let isSystem: Bool
+        /// The processes a quit on this row signals, and their names.
+        let pids: [Int32]
+        let memberNames: [String]
+        /// True when the row stands for a whole app.
+        var isAppGroup = false
         /// Where a listening process runs from, with the home folder shown as `~`.
         var directory: String?
     }
@@ -71,9 +76,20 @@ final class ProcessListMode: CommandMode {
         didSet {
             guard sort != oldValue else { return }
             preferences.commandBarProcessSort = sort
-            resortRows()
+            rebuildRows()
         }
     }
+    @Published var grouping: ProcessGroupingMode {
+        didSet {
+            guard grouping != oldValue else { return }
+            preferences.commandBarProcessView = grouping
+            selection = 0
+            confirming = nil
+            rebuildRows()
+        }
+    }
+    /// Every process read, which the rows are built from. Empty for the port list.
+    private var processes: [RunningProcess] = []
     @Published private(set) var rows: [Row] = []
     @Published var selection = 0 {
         didSet { if selection != oldValue { confirming = nil } }
@@ -97,6 +113,7 @@ final class ProcessListMode: CommandMode {
         self.filter = filter
         self.pendingKillPort = pendingKillPort
         self.sort = preferences.commandBarProcessSort
+        self.grouping = preferences.commandBarProcessView
         super.init(
             title: kind == .processes ? L("Quit a Process") : L("Listening Ports"),
             symbol: kind == .processes ? "xmark.octagon" : "network"
@@ -109,7 +126,7 @@ final class ProcessListMode: CommandMode {
         if namingPort != nil { return L("Return saves the name. Escape cancels.") }
         switch kind {
         case .processes:
-            return L("↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort")
+            return L("↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort · ⌘G Apps/Processes")
         case .ports:
             return L("↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port")
         }
@@ -119,7 +136,7 @@ final class ProcessListMode: CommandMode {
         let typed = filter.trimmingCharacters(in: .whitespaces)
         guard !typed.isEmpty else { return rows }
         return rows.filter {
-            CommandMatch.score(typed, title: $0.title, keywords: [$0.detail, $0.processName, $0.path, $0.parentName ?? "", $0.directory ?? ""]) != nil
+            CommandMatch.score(typed, title: $0.title, keywords: [$0.detail, $0.processName, $0.path, $0.parentName ?? "", $0.directory ?? ""] + $0.memberNames) != nil
         }
     }
 
@@ -131,11 +148,16 @@ final class ProcessListMode: CommandMode {
     private func reload(reset: Bool = false) {
         let kind = kind
         let named = preferences.commandBarNamedPorts
-        let sort = preferences.commandBarProcessSort
         Task { [weak self] in
-            let found = await Self.load(kind, named: named, sort: sort)
+            let found = await Self.load(kind, named: named)
             guard let self else { return }
-            self.rows = found
+            switch found {
+            case .processes(let processes):
+                self.processes = processes
+                self.rebuildRows()
+            case .ports(let rows):
+                self.rows = rows
+            }
             self.loading = false
             self.selection = min(self.selection, max(self.shown.count - 1, 0))
             if reset, let port = self.pendingKillPort {
@@ -203,7 +225,9 @@ final class ProcessListMode: CommandMode {
             }
         case 40 where chord == .command: // ⌘K
             guard list.indices.contains(selection) else { return true }
-            perform(.killAll, row: list[selection], force: false)
+            // An app's row already stands for all of its processes.
+            let row = list[selection]
+            perform(row.isAppGroup ? .quit : .killAll, row: row, force: false)
         case 15 where chord == .command: // ⌘R
             guard kind == .processes, list.indices.contains(selection) else { return true }
             perform(.restart, row: list[selection], force: false)
@@ -216,6 +240,9 @@ final class ProcessListMode: CommandMode {
         case 1 where chord == .command: // ⌘S
             guard kind == .processes else { return true }
             toggleSort()
+        case 5 where chord == .command: // ⌘G
+            guard kind == .processes else { return true }
+            toggleGrouping()
         case 35 where chord == .command: // ⌘P
             guard kind == .ports, list.indices.contains(selection) else { return true }
             perform(.killParent, row: list[selection], force: false)
@@ -241,10 +268,7 @@ final class ProcessListMode: CommandMode {
         }
         if confirmationRequired(action, row: row, force: force) {
             if confirming?.rowID != row.id || confirming?.action != action {
-                confirming = Confirmation(
-                    rowID: row.id, action: action,
-                    prompt: action == .quit ? L("Press Return again to quit") : L("Press Return again to confirm")
-                )
+                confirming = Confirmation(rowID: row.id, action: action, prompt: prompt(for: action, row: row))
                 return
             }
         }
@@ -252,12 +276,25 @@ final class ProcessListMode: CommandMode {
         execute(action, row: row, force: force)
     }
 
+    private func prompt(for action: Action, row: Row) -> String {
+        let count = "\(row.pids.count)"
+        if row.pids.count > 1 {
+            switch action {
+            case .quit: return L("Press Return again to quit %@ processes", count)
+            case .forceKill: return L("Press ⌘↩ again to force quit %@ processes", count)
+            case .restart: return L("Press ⌘R again to restart %@ processes", count)
+            default: break
+            }
+        }
+        return action == .quit ? L("Press Return again to quit") : L("Press Return again to confirm")
+    }
+
     private func confirmationRequired(_ action: Action, row: Row, force: Bool) -> Bool {
         switch action {
         case .quit, .forceKill, .restart:
-            return ProcessPolicy.requiresConfirmation(name: row.processName, force: force)
+            return ProcessPolicy.requiresConfirmation(members: row.memberNames, force: force)
         case .killAll:
-            let names = rows.filter { $0.processName == row.processName }.map(\.processName)
+            let names = namesakes(of: row).map { _ in row.processName }
             return ProcessPolicy.requiresConfirmation(names: names.isEmpty ? [row.processName] : names, force: force)
         case .killParent:
             return ProcessPolicy.requiresConfirmation(name: row.parentName ?? "", force: force)
@@ -269,9 +306,9 @@ final class ProcessListMode: CommandMode {
     private func execute(_ action: Action, row: Row, force: Bool) {
         switch action {
         case .quit:
-            quitSingle(row, signal: SIGTERM, force: false)
+            quitRow(row, signal: SIGTERM, force: false)
         case .forceKill:
-            quitSingle(row, signal: SIGKILL, force: true)
+            quitRow(row, signal: SIGKILL, force: true)
         case .killAll:
             quitAll(row)
         case .restart:
@@ -289,39 +326,52 @@ final class ProcessListMode: CommandMode {
         }
     }
 
-    private func quitSingle(_ row: Row, signal: Int32, force: Bool) {
+    /// Signals every process of the row.
+    private func quitRow(_ row: Row, signal: Int32, force: Bool) {
         busy = true
         notice = .info(L("Waiting for %@ to exit…", row.title))
-        let result = Self.signal([row.pid], signal)
-        if let code = result.failed[row.pid] {
+        let result = Self.signal(row.pids, signal)
+        if result.succeeded.isEmpty, let failure = result.failed.first {
             busy = false
-            Self.log.error("Could not signal \(row.pid): \(String(cString: strerror(code)), privacy: .public)")
-            notice = .failure(L("Could not quit %1$@: %2$@", row.title, String(cString: strerror(code))))
+            let reason = String(cString: strerror(failure.value))
+            Self.log.error("Could not signal \(failure.key): \(reason, privacy: .public)")
+            notice = .failure(L("Could not quit %1$@: %2$@", row.title, reason))
             NSSound.beep()
             return
         }
         Task { [weak self] in
-            let survivors = await Self.waitForExit([row.pid])
+            let waited = await Self.waitForExit(result.succeeded)
             guard let self else { return }
             self.busy = false
+            let survivors = Set(waited).union(result.failed.keys)
+            let exited = Set(row.pids).subtracting(survivors)
+            self.survived.subtract(exited)
+            self.survived.formUnion(survivors)
+            self.removeProcesses(exited)
             if survivors.isEmpty {
-                self.survived.remove(row.pid)
-                self.removeRows { $0.pid == row.pid }
                 self.notice = .success(L("Quit %@.", row.title))
             } else {
-                self.survived.insert(row.pid)
-                self.notice = .failure(
-                    force ? L("Could not force quit %@: the process is still running.", row.title)
-                        : L("Could not quit %@: the process is still running.", row.title)
-                )
+                let several = row.pids.count > 1
+                let forced = several ? L("Could not force quit %@: some processes are still running.", row.title)
+                    : L("Could not force quit %@: the process is still running.", row.title)
+                let asked = several ? L("Could not quit %@: some processes are still running.", row.title)
+                    : L("Could not quit %@: the process is still running.", row.title)
+                self.notice = .failure(force ? forced : asked)
                 NSSound.beep()
             }
         }
     }
 
+    /// What Kill All takes: every process, or every port's process, with the row's name.
+    private func namesakes(of row: Row) -> [Int32] {
+        switch kind {
+        case .processes: processes.filter { $0.name == row.processName }.map(\.pid)
+        case .ports: rows.filter { $0.processName == row.processName }.map(\.pid)
+        }
+    }
+
     private func quitAll(_ row: Row) {
-        let targets = rows.filter { $0.processName == row.processName }
-        let pids = targets.map(\.pid)
+        let pids = namesakes(of: row)
         guard !pids.isEmpty else { return }
         busy = true
         notice = .info(L("Waiting for %@ to exit…", row.processName))
@@ -333,9 +383,7 @@ final class ProcessListMode: CommandMode {
             let failed = Set(result.failed.keys)
             let survivors = Set(survivorsSent).union(failed)
             let exited = Set(pids).subtracting(survivors)
-            if !exited.isEmpty {
-                self.removeRows { exited.contains($0.pid) }
-            }
+            self.removeProcesses(exited)
             self.survived.formUnion(survivors)
             if survivors.isEmpty {
                 self.notice = .success(L("Quit all processes named %@.", row.processName))
@@ -390,26 +438,31 @@ final class ProcessListMode: CommandMode {
         }
         busy = true
         notice = .info(L("Waiting for %@ to exit…", row.title))
-        let result = Self.signal([row.pid], SIGTERM)
-        if let code = result.failed[row.pid] {
+        let result = Self.signal(row.pids, SIGTERM)
+        if result.succeeded.isEmpty, let failure = result.failed.first {
             busy = false
-            Self.log.error("Could not signal \(row.pid): \(String(cString: strerror(code)), privacy: .public)")
+            Self.log.error("Could not signal \(failure.key): \(String(cString: strerror(failure.value)), privacy: .public)")
             notice = .failure(L("Could not restart %@.", row.title))
             NSSound.beep()
             return
         }
         Task { [weak self] in
-            let survivors = await Self.waitForExit([row.pid])
+            let waited = await Self.waitForExit(result.succeeded)
             guard let self else { return }
             self.busy = false
+            let survivors = Set(waited).union(result.failed.keys)
+            let exited = Set(row.pids).subtracting(survivors)
+            self.survived.subtract(exited)
+            self.survived.formUnion(survivors)
+            self.removeProcesses(exited)
             guard survivors.isEmpty else {
-                self.survived.insert(row.pid)
-                self.notice = .failure(L("Could not restart %@: the process is still running.", row.title))
+                self.notice = .failure(
+                    row.pids.count > 1 ? L("Could not restart %@: some processes are still running.", row.title)
+                        : L("Could not restart %@: the process is still running.", row.title)
+                )
                 NSSound.beep()
                 return
             }
-            self.survived.remove(row.pid)
-            self.removeRows { $0.pid == row.pid }
             let url = URL(fileURLWithPath: appPath)
             let mode = self
             let title = row.title
@@ -466,49 +519,53 @@ final class ProcessListMode: CommandMode {
         notice = .info(L("Sorted by %@.", sort == .cpu ? L("CPU") : L("Memory")))
     }
 
-    private func resortRows() {
-        guard kind == .processes else { return }
-        let key = sort
-        rows = rows.sorted { left, right in
-            switch key {
-            case .cpu:
-                if left.cpu != right.cpu { return left.cpu > right.cpu }
-                if left.memory != right.memory { return left.memory > right.memory }
-            case .memory:
-                if left.memory != right.memory { return left.memory > right.memory }
-                if left.cpu != right.cpu { return left.cpu > right.cpu }
-            }
-            if left.title != right.title {
-                return left.title.localizedStandardCompare(right.title) == .orderedAscending
-            }
-            return left.pid < right.pid
-        }
+    private func toggleGrouping() {
+        grouping = grouping == .apps ? .processes : .apps
+        notice = .info(grouping == .apps ? L("Showing apps.") : L("Showing processes."))
     }
 
-    private func removeRows(where matches: (Row) -> Bool) {
-        rows.removeAll(where: matches)
+    private func rebuildRows() {
+        guard kind == .processes else { return }
+        rows = ProcessEntry.list(processes, view: grouping).sorted(by: sort).map(Self.row)
+    }
+
+    private nonisolated static func row(_ entry: ProcessEntry) -> Row {
+        let process = entry.members.first
+        let usage = "\(Format.decimal(entry.cpu, digits: 1))% · \(Format.memory(entry.memory))"
+        return Row(
+            id: entry.id, pid: entry.pid, title: entry.name,
+            detail: entry.isAppGroup ? usage : "\(entry.pid) · \(usage)",
+            path: entry.path, appPath: entry.appPath,
+            parentPID: process.flatMap { $0.parentPID > 0 ? $0.parentPID : nil }, parentName: nil,
+            processName: entry.name, port: nil, cpu: entry.cpu, memory: entry.memory,
+            isSystem: entry.isSystem, pids: entry.pids, memberNames: entry.memberNames,
+            isAppGroup: entry.isAppGroup
+        )
+    }
+
+    /// Drops processes that exited, so an app's row adds up what is left of it.
+    private func removeProcesses(_ exited: Set<Int32>) {
+        guard !exited.isEmpty else { return }
+        processes.removeAll { exited.contains($0.pid) }
+        if kind == .ports { rows.removeAll { exited.contains($0.pid) } }
+        rebuildRows()
         confirming = nil
         selection = min(selection, max(shown.count - 1, 0))
     }
 
     // MARK: Loading and signals
 
-    private nonisolated static func load(_ kind: Kind, named: [NamedPort], sort: ProcessSort) async -> [Row] {
+    private enum Loaded: Sendable {
+        case processes([RunningProcess])
+        case ports([Row])
+    }
+
+    private nonisolated static func load(_ kind: Kind, named: [NamedPort]) async -> Loaded {
         switch kind {
         case .processes:
             let output = run("/bin/ps", ["-axo", "pid=,ppid=,pcpu=,rss=,comm="])
             let own = getpid()
-            return RunningProcess.sorted(RunningProcess.parse(ps: output).filter { $0.pid != own }, by: sort)
-                .map { process in
-                    Row(
-                        id: "\(process.pid)", pid: process.pid, title: process.name,
-                        detail: "\(process.pid) · \(Format.decimal(process.cpu, digits: 1))% · \(Format.memory(process.memory))",
-                        path: process.path, appPath: process.applicationPath,
-                        parentPID: process.parentPID > 0 ? process.parentPID : nil, parentName: nil,
-                        processName: process.name, port: nil, cpu: process.cpu, memory: process.memory,
-                        isSystem: ProcessPolicy.isSystemProcess(process.name)
-                    )
-                }
+            return .processes(RunningProcess.parse(ps: output).filter { $0.pid != own })
         case .ports:
             let psOutput = run("/bin/ps", ["-axo", "pid=,ppid=,pcpu=,rss=,comm="])
             let processes = RunningProcess.parse(ps: psOutput)
@@ -535,11 +592,12 @@ final class ProcessListMode: CommandMode {
                     processName: port.command, port: port.port,
                     cpu: process?.cpu ?? 0, memory: process?.memory ?? 0,
                     isSystem: ProcessPolicy.isSystemProcess(port.command),
+                    pids: [port.pid], memberNames: [port.command],
                     directory: directories[port.pid].map { ListeningPort.display(directory: $0, home: home) }
                 )
             }
             let order = PortTree.order(directories: rows.map(\.directory), ports: rows.map { $0.port ?? 0 })
-            return order.map { rows[$0] }
+            return .ports(order.map { rows[$0] })
         }
     }
 
@@ -627,6 +685,14 @@ private struct ProcessListView: View {
                     .textFieldStyle(.roundedBorder)
                     .focused($focus, equals: .filter)
                 if mode.kind == .processes {
+                    Picker(L("View"), selection: $mode.grouping) {
+                        Text(L("Apps")).tag(ProcessGroupingMode.apps)
+                        Text(L("Processes")).tag(ProcessGroupingMode.processes)
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+                    .controlSize(.small)
+                    .fixedSize()
                     Picker(L("Sort"), selection: $mode.sort) {
                         Text(L("CPU")).tag(ProcessSort.cpu)
                         Text(L("Memory")).tag(ProcessSort.memory)
@@ -725,6 +791,12 @@ private struct ProcessListView: View {
         return HStack(spacing: 10) {
             if mode.kind == .processes {
                 Text(row.title).lineLimit(1).help(row.path)
+                if row.isAppGroup {
+                    Text(row.pids.count == 1 ? L("1 process") : L("%@ processes", "\(row.pids.count)"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
                 if row.isSystem {
                     Image(systemName: "lock.fill")
                         .font(.caption2)
@@ -738,7 +810,7 @@ private struct ProcessListView: View {
                         .foregroundStyle(.orange)
                         .lineLimit(1)
                 } else {
-                    if mode.survived.contains(row.pid) {
+                    if !mode.survived.isDisjoint(with: row.pids) {
                         Text(L("Still running"))
                             .font(.caption)
                             .foregroundStyle(.red)
@@ -750,7 +822,7 @@ private struct ProcessListView: View {
                     Text(Format.memory(row.memory))
                         .frame(width: 52, alignment: .trailing)
                         .monospacedDigit()
-                    Text("\(row.pid)")
+                    Text(row.isAppGroup ? "" : "\(row.pid)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .frame(width: 52, alignment: .trailing)

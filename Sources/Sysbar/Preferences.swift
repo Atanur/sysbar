@@ -86,6 +86,7 @@ final class Preferences: ObservableObject {
         static let commandBarPinnedFolders = "commandBarPinnedFolders"
         static let commandBarNamedPorts = "commandBarNamedPorts"
         static let commandBarProcessSort = "commandBarProcessSort"
+        static let commandBarProcessView = "commandBarProcessView"
         static let switcherShortcut = "switcherShortcut"
         static let arrangeEnabled = "arrangeEnabled"
         static let arrangeShortcuts = "arrangeShortcuts"
@@ -434,6 +435,10 @@ final class Preferences: ObservableObject {
     /// Whether the process list sorts by CPU or by memory.
     @Published var commandBarProcessSort: ProcessSort {
         didSet { defaults.set(commandBarProcessSort.rawValue, forKey: Key.commandBarProcessSort) }
+    }
+    /// Whether the process list shows one row for each app or one for each process.
+    @Published var commandBarProcessView: ProcessGroupingMode {
+        didSet { defaults.set(commandBarProcessView.rawValue, forKey: Key.commandBarProcessView) }
     }
 
     /// Exactly `appSlotCount` slots, padded with free ones.
@@ -845,6 +850,8 @@ final class Preferences: ObservableObject {
         )
         commandBarProcessSort = defaults.string(forKey: Key.commandBarProcessSort)
             .flatMap(ProcessSort.init(rawValue:)) ?? .cpu
+        commandBarProcessView = defaults.string(forKey: Key.commandBarProcessView)
+            .flatMap(ProcessGroupingMode.init(rawValue:)) ?? .apps
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
@@ -1014,6 +1021,7 @@ final class Preferences: ObservableObject {
         commandBarPinnedFolders = []
         commandBarNamedPorts = []
         commandBarProcessSort = .cpu
+        commandBarProcessView = .apps
         arrangeEnabled = false
         arrangeShortcuts = [:]
         arrangeModifiers = .standard
