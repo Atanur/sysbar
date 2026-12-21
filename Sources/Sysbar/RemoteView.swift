@@ -43,7 +43,7 @@ struct RemoteView: View {
                 AppsTable(
                     title: L("Top processes"),
                     apps: Self.apps(from: latest.processes, cores: latest.cores),
-                    columns: [.cpu, .memory], rowLimit: rowLimit, sort: sort, onSort: { sort = $0 }
+                    columns: latest.processColumns, rowLimit: rowLimit, sort: sort, onSort: { sort = $0 }
                 )
             } else if case .connecting = monitor.state {
                 RemoteSkeleton(cards: cards, layout: layout, isWide: isWide, rowLimit: rowLimit)
@@ -214,11 +214,15 @@ struct RemoteView: View {
     /// of one core, so it is divided over the server's cores to match its CPU card.
     private static func apps(from processes: [RemoteProcess], cores: Int) -> [AppUsage] {
         Dictionary(grouping: processes, by: \.name).map { name, items in
-            AppUsage(
+            let inbound = items.compactMap(\.networkInbound)
+            let outbound = items.compactMap(\.networkOutbound)
+            return AppUsage(
                 name: name,
                 cpu: items.map(\.cpu).reduce(0, +) / Double(max(cores, 1)),
                 memoryBytes: items.map(\.memoryBytes).reduce(0, +),
-                gpu: 0, powerWatts: 0
+                gpu: items.map(\.gpu).reduce(0, +), powerWatts: 0,
+                networkInbound: inbound.isEmpty ? nil : inbound.reduce(0, +),
+                networkOutbound: outbound.isEmpty ? nil : outbound.reduce(0, +)
             )
         }
     }

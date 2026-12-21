@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The apps using the most of the selected resource, highest first. Clicking a column header
 /// chooses which column sorts. Which columns exist is up to the caller: the settings let the user
-/// hide GPU and power, and remote machines only report CPU and memory.
+/// hide GPU and power, and remote machines show only what they report.
 struct AppsTable: View {
     let title: String
     let apps: [AppUsage]

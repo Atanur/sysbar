@@ -27,6 +27,16 @@ public struct RemoteProcess: Equatable, Sendable {
     /// Share of a single core.
     public let cpu: Double
     public let memoryBytes: UInt64
+    /// Share of GPU time, and bytes per second. All need two samples, and only Macs report them.
+    public var gpu: Double = 0
+    public var networkInbound: Double?
+    public var networkOutbound: Double?
+}
+
+/// A cumulative counter of one process, with the app it belongs to.
+public struct RemoteProcessCounter<Value: Equatable & Sendable>: Equatable, Sendable {
+    public let name: String
+    public let value: Value
 }
 
 /// One parsed run of the remote script, before any rates are computed.
@@ -54,6 +64,9 @@ public struct RemoteRawSample: Equatable, Sendable {
     /// The battery of a Mac laptop; nil for a Mac without one.
     public var battery: BatteryInfo?
     public var processes: [RemoteProcess] = []
+    /// By process id. Empty on machines that report no per-process network or GPU counters.
+    public var processNetwork: [Int32: RemoteProcessCounter<ByteCounters>] = [:]
+    public var processGPU: [Int32: RemoteProcessCounter<UInt64>] = [:]
 }
 
 /// Reads the `key=value` lines printed by `RemoteScript`. Fields that are missing or unreadable
@@ -62,9 +75,12 @@ public enum RemoteMetricsParser {
     /// The script sends the eight busiest apps by CPU and the eight largest by memory, so the table
     /// is right whichever column it is sorted by.
     private static let maxProcesses = 16
+    /// Apps with network or GPU counters are listed too, as their rates are only known after two
+    /// samples; this only bounds a runaway reply.
+    private static let maxCountedProcesses = 256
     /// Tools the script itself runs; they would otherwise show up as busy processes.
     private static let scriptToolNames: Set<String> = [
-        "ps", "sh", "sudo", "powermetrics", "ioreg", "base64", "top", "awk", "sed", "sort", "head", "tail", "grep", "tr", "netstat", "vm_stat", "sysctl", "uname",
+        "ps", "sh", "sudo", "powermetrics", "ioreg", "base64", "top", "awk", "sed", "sort", "head", "tail", "grep", "tr", "netstat", "nettop", "vm_stat", "sysctl", "uname",
     ]
 
     public static func parse(_ output: String) -> RemoteRawSample? {
@@ -95,6 +111,14 @@ public enum RemoteMetricsParser {
         sample.power = fields["power"]?.first.flatMap(chipPower)
         sample.battery = fields["battery"]?.first.flatMap(battery)
         sample.processes = Array((fields["proc"] ?? []).compactMap(process).prefix(maxProcesses))
+        var listed = Set(sample.processes.map(\.name))
+        sample.processes += (fields["ioproc"] ?? []).compactMap(process)
+            .filter { listed.insert($0.name).inserted }
+            .prefix(maxCountedProcesses)
+        sample.processNetwork = processCounters(fields["pnet"], values: 2) { numbers in
+            ByteCounters(received: numbers[0], sent: numbers[1])
+        }
+        sample.processGPU = processCounters(fields["pgpu"], values: 1) { $0[0] }
         return sample
     }
 
@@ -191,6 +215,22 @@ public enum RemoteMetricsParser {
         return RemoteProcess(name: name, cpu: percent / 100, memoryBytes: rssKilobytes * 1_024)
     }
 
+    /// "<pid> <counter>... <app name>"
+    private static func processCounters<Value>(
+        _ lines: [String]?, values: Int, make: ([UInt64]) -> Value
+    ) -> [Int32: RemoteProcessCounter<Value>] {
+        var counters: [Int32: RemoteProcessCounter<Value>] = [:]
+        for line in lines ?? [] {
+            let tokens = words(line)
+            guard tokens.count >= values + 2, let pid = Int32(tokens[0]) else { continue }
+            let numbers = tokens[1...values].compactMap { UInt64($0) }
+            guard numbers.count == values else { continue }
+            let name = tokens.dropFirst(values + 1).joined(separator: " ")
+            counters[pid] = RemoteProcessCounter(name: name, value: make(numbers))
+        }
+        return counters
+    }
+
     // MARK: Memory
 
     private static func applyMemory(from fields: [String: [String]], to sample: inout RemoteRawSample) {
@@ -257,6 +297,13 @@ public struct RemoteSnapshot: Equatable, Sendable {
     public let power: PowerReading?
     public let battery: BatteryInfo?
     public let processes: [RemoteProcess]
+    public let reportsProcessGPU: Bool
+    public let reportsProcessNetwork: Bool
+
+    /// The process table's columns: GPU and Net only where the machine reports them.
+    public var processColumns: [AppSortKey] {
+        [.cpu, .memory] + (reportsProcessGPU ? [.gpu] : []) + (reportsProcessNetwork ? [.network] : [])
+    }
 
     /// Whole-machine power: a remote Mac reports the chip's draw, not the wall.
     public var headlinePower: Double? { power?.packageTotal }
@@ -323,6 +370,7 @@ public struct RemoteTracker {
     private var previousTicks: LinuxCPUTicks?
     private var previousNetwork: (counters: ByteCounters, nanos: UInt64)?
     private var previousDisk: (counters: ByteCounters, nanos: UInt64)?
+    private var processRates = RemoteProcessRates()
 
     public init() {}
 
@@ -330,6 +378,8 @@ public struct RemoteTracker {
         let cpu = raw.directCPUUsage ?? linuxUsage(raw.linuxTicks)
         let network = rate(raw.network, nanos: nanos, previous: &previousNetwork)
         let disk = rate(raw.disk, nanos: nanos, previous: &previousDisk)
+
+        let processes = processRates.apply(to: raw, atNanos: nanos)
 
         var memory: RemoteMemory?
         if let used = raw.memoryUsedBytes, let total = raw.memoryTotalBytes {
@@ -340,7 +390,8 @@ public struct RemoteTracker {
             uptime: raw.uptime, network: network, disk: disk, reportsDisk: raw.disk != nil,
             diskSpace: raw.diskSpace, diskSpaceExcludesPurgeable: raw.diskSpaceExcludesPurgeable,
             gpuUsage: raw.gpuUsage, cpuTemperature: raw.cpuTemperature, power: raw.power, battery: raw.battery,
-            processes: raw.processes
+            processes: processes,
+            reportsProcessGPU: !raw.processGPU.isEmpty, reportsProcessNetwork: !raw.processNetwork.isEmpty
         )
     }
 

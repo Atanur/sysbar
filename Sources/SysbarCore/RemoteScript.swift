@@ -77,16 +77,40 @@ public enum RemoteScript {
       esac
       ioreg -r -d1 -c IOAccelerator -w0 </dev/null 2>/dev/null | grep -o '"Device Utilization %"=[0-9]*' | head -n 1 | awk -F= '{print "gpu=" $2}'
       netstat -ibn </dev/null | awk '$1 ~ /^en[0-9]+$/ && $3 ~ /^<Link/ {rx+=$(NF-4); tx+=$(NF-1)} END {printf "net=%.0f %.0f\n", rx, tx}'
-      groups=$({ ps -Ao pid=,comm= </dev/null 2>/dev/null; echo '--'; printf '%s\n' "$t" | awk '/^PID/ {n++; next} n == 2'; } | awk '
+      # "<pid> <app>": helpers fold into their app.
+      apps=$(ps -Ao pid=,comm= </dev/null 2>/dev/null | awk '{ p = $1; sub(/^[ ]*[0-9]+[ ]+/, ""); n = $0
+        if (match(n, /[^\/]*\.app\//)) n = substr(n, RSTART, RLENGTH - 5); else sub(/.*\//, "", n)
+        print p, n }')
+      groups=$({ printf '%s\n' "$apps"; echo '--'; printf '%s\n' "$t" | awk '/^PID/ {n++; next} n == 2'; } | awk '
         $0 == "--" { s = 1; next }
-        s == 0 { p = $1; sub(/^[ ]*[0-9]+[ ]+/, ""); n = $0
-          if (match(n, /[^\/]*\.app\//)) n = substr(n, RSTART, RLENGTH - 5); else sub(/.*\//, "", n)
-          app[p] = n; next }
+        s == 0 { p = $1; sub(/^[^ ]+ /, ""); app[p] = $0; next }
         NF >= 3 && ($1 in app) { m = $3; sub(/[+-]$/, "", m); u = substr(m, length(m)); v = substr(m, 1, length(m) - 1) + 0
           k = (u == "K") ? v : ((u == "M") ? v * 1024 : ((u == "G") ? v * 1048576 : ((u == "T") ? v * 1073741824 : v / 1024)))
           cpu[app[$1]] += $2; mem[app[$1]] += k }
         END { for (n in cpu) if (cpu[n] > 0 || mem[n] > 0) printf "%.1f %.0f %s\n", cpu[n], mem[n], n }')
       pick "$groups" | awk 'NF && !seen[$0]++' | sed 's/^/proc=/'
+      # Cumulative network bytes and GPU time per process; neither needs root. nettop's process
+      # column is "name.pid", followed by two empty columns. GPU time is in the accelerator's client entries.
+      io=$({ printf '%s\n' "$apps"; echo '--'
+        nettop -P -L 1 -x -n -t external </dev/null 2>/dev/null | awk -F, '{ for (i = 1; i + 4 <= NF; i++)
+          if ($i ~ /\.[0-9]+$/ && $(i+1) == "" && $(i+2) == "" && $(i+3) ~ /^[0-9]+$/) { p = $i; sub(/.*\./, "", p); print "pnet", p, $(i+3), $(i+4); break } }'
+        ioreg -r -c IOAccelerator -l -w0 </dev/null 2>/dev/null | awk '
+          function flush() { if (pid != "" && seen) total[pid] += ns; pid = ""; seen = 0; ns = 0 }
+          /\+-o / { flush() }
+          /"IOUserClientCreator" = "pid [0-9]+/ { pid = $0; sub(/.*"pid /, "", pid); sub(/[^0-9].*/, "", pid) }
+          /"AppUsage" = / { seen = 1; line = $0
+            while (match(line, /"accumulatedGPUTime"=[0-9]+/)) { ns += substr(line, RSTART + 21, RLENGTH - 21); line = substr(line, RSTART + RLENGTH) } }
+          END { flush(); for (p in total) printf "pgpu %s %.0f\n", p, total[p] }'
+      } | awk '
+        $0 == "--" { s = 1; next }
+        s == 0 { p = $1; sub(/^[^ ]+ /, ""); app[p] = $0; next }
+        $2 in app { if ($1 == "pnet") print "pnet=" $2, $3, $4, app[$2]; else print "pgpu=" $2, $3, app[$2] }')
+      printf '%s\n' "$io"
+      # CPU and memory of every app with such counters, so the table can sort by them.
+      { printf '%s\n' "$io"; echo '--'; printf '%s\n' "$groups"; } | awk '
+        $0 == "--" { s = 1; next }
+        s == 0 { if (/^pnet=/) sub(/^[^ ]+ [^ ]+ [^ ]+ /, ""); else sub(/^[^ ]+ [^ ]+ /, ""); counted[$0] = 1; next }
+        { n = $0; sub(/^[^ ]+ [^ ]+ /, "", n); if (n in counted) print "ioproc=" $0 }'
     fi
     """#
 }
