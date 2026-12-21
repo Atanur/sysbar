@@ -556,7 +556,7 @@ struct PopoverView: View {
     }
 
     /// The room left turns amber, then red, as the disk fills up; plenty of room stays quiet.
-    private static func noteColor(for space: DiskSpace) -> Color? {
+    static func noteColor(for space: DiskSpace) -> Color? {
         switch space.level {
         case .plenty: nil
         case .low: LoadLevel.moderate.color

@@ -140,11 +140,18 @@ struct RemoteView: View {
 
     private func diskCard(_ samples: [RemoteSnapshot], _ latest: RemoteSnapshot) -> some View {
         let flow = samples.compactMap(\.disk)
+        let space = latest.diskSpace
+        let spaceHelp = space.map {
+            L("%1$@ free of %2$@", Format.diskSize($0.availableBytes), Format.diskSize($0.totalBytes))
+        }
+        let sourceHelp = latest.diskSpaceExcludesPurgeable ? L("Space macOS can free on its own is not counted") : nil
         return card(
             title: L("Disk"), symbol: "internaldrive",
             value: latest.disk.map { "↓\(Format.rate($0.inbound)) ↑\(Format.rate($0.outbound))" } ?? "–", unit: "/s",
             spokenValue: latest.disk.map { L("read %1$@, write %2$@", spokenRate($0.inbound), spokenRate($0.outbound)) },
-            note: "", help: L("↓ Read · ↑ Write"),
+            note: space.map { L("%@ free", Format.diskSize($0.availableBytes)) } ?? "",
+            noteColor: space.flatMap(PopoverView.noteColor(for:)),
+            help: [L("↓ Read · ↑ Write"), spaceHelp, sourceHelp].compactMap { $0 }.joined(separator: "\n"),
             series: flow.map(\.inbound), secondary: flow.map(\.outbound),
             readouts: flowReadouts(latest.disk), range: nil, load: nil, tint: FlowColors.inbound
         )
@@ -184,13 +191,13 @@ struct RemoteView: View {
 
     private func card(
         title: String, symbol: String, value: String, unit: String = "", spokenValue: String? = nil,
-        note: String, noteSymbol: NoteSymbol? = nil, help: String,
+        note: String, noteColor: Color? = nil, noteSymbol: NoteSymbol? = nil, help: String,
         series: [Double], secondary: [Double]? = nil, secondaryTint: Color = FlowColors.outbound, readouts: [Readout] = [],
         range: ClosedRange<Double>?, load: LoadLevel?, tint: Color? = nil
     ) -> some View {
         MetricCard(
             title: title, symbol: symbol, value: value, unit: unit, spokenValue: spokenValue, note: note,
-            noteSymbol: noteSymbol,
+            noteColor: noteColor, noteSymbol: noteSymbol,
             series: series, secondary: secondary, secondaryTint: secondaryTint, readouts: readouts,
             capacity: monitor.history.capacity, range: range,
             tint: tint ?? load?.cardColor ?? FlowColors.inbound, help: help

@@ -302,6 +302,7 @@
 "Moving the mouse needs Sysbar to be allowed in System Settings → Privacy & Security → Accessibility." = "마우스를 움직이려면 시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 Sysbar를 허용해야 합니다.";
 "%@ free" = "%@ 사용 가능";
 "%1$@ free of %2$@" = "%2$@ 중 %1$@ 사용 가능";
+"Space macOS can free on its own is not counted" = "macOS가 자동으로 확보할 수 있는 공간은 포함되지 않습니다";
 "Wi-Fi" = "Wi-Fi";
 "Ethernet" = "이더넷";
 "Above the line: what the Mac uses · Below: going into the battery" = "선 위: Mac 사용량 · 아래: 배터리 충전";

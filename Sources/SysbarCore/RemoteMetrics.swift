@@ -42,6 +42,10 @@ public struct RemoteRawSample: Equatable, Sendable {
     public var uptime: TimeInterval?
     public var network: ByteCounters?
     public var disk: ByteCounters?
+    /// Room left on the system volume (Linux `/`, macOS the data volume).
+    public var diskSpace: DiskSpace?
+    /// True when a Mac could only be read with `df`, which leaves out the space it can free on its own.
+    public var diskSpaceExcludesPurgeable = false
     public var gpuUsage: Double?
     /// CPU temperature in °C, when the machine exposes a sensor (most virtual servers do not).
     public var cpuTemperature: Double?
@@ -81,6 +85,10 @@ public enum RemoteMetricsParser {
         sample.uptime = uptime(from: fields)
         sample.network = fields["net"]?.first.flatMap(counters)
         sample.disk = fields["disk"]?.first.flatMap(counters)
+        if let space = fields["space"]?.first {
+            sample.diskSpace = diskSpace(space)
+            sample.diskSpaceExcludesPurgeable = words(space).last == "df"
+        }
         sample.gpuUsage = fields["gpu"]?.first.flatMap { Double($0.trimmingCharacters(in: .whitespaces)) }
             .map { min(max($0 / 100, 0), 1) }
         sample.cpuTemperature = fields["temp"]?.first.flatMap(temperature)
@@ -152,6 +160,13 @@ public enum RemoteMetricsParser {
         let numbers = words(value).compactMap { UInt64($0) }
         guard numbers.count >= 2 else { return nil }
         return ByteCounters(received: numbers[0], sent: numbers[1])
+    }
+
+    /// "<available bytes> <total bytes>", followed by "df" when that is where they came from.
+    private static func diskSpace(_ value: String) -> DiskSpace? {
+        let numbers = words(value).compactMap { UInt64($0) }
+        guard numbers.count >= 2, numbers[1] > 0 else { return nil }
+        return DiskSpace(availableBytes: numbers[0], totalBytes: numbers[1])
     }
 
     private static func uptime(from fields: [String: [String]]) -> TimeInterval? {
@@ -235,6 +250,8 @@ public struct RemoteSnapshot: Equatable, Sendable {
     /// True when the machine reports disk counters at all. The rate itself needs two samples, so
     /// `disk` is nil on the first one; this lets the disk card be offered from the start.
     public let reportsDisk: Bool
+    public let diskSpace: DiskSpace?
+    public let diskSpaceExcludesPurgeable: Bool
     public let gpuUsage: Double?
     public let cpuTemperature: Double?
     public let power: PowerReading?
@@ -321,6 +338,7 @@ public struct RemoteTracker {
         return RemoteSnapshot(
             timestamp: date, os: raw.os, cores: raw.cores, cpuUsage: cpu, memory: memory, load: raw.load,
             uptime: raw.uptime, network: network, disk: disk, reportsDisk: raw.disk != nil,
+            diskSpace: raw.diskSpace, diskSpaceExcludesPurgeable: raw.diskSpaceExcludesPurgeable,
             gpuUsage: raw.gpuUsage, cpuTemperature: raw.cpuTemperature, power: raw.power, battery: raw.battery,
             processes: raw.processes
         )

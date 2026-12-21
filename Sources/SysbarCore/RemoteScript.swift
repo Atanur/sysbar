@@ -22,6 +22,7 @@ public enum RemoteScript {
       awk '{print "load=" $1, $2, $3}' /proc/loadavg
       awk '{print "uptime=" $1}' /proc/uptime
       awk -F'[: ]+' 'NR>2 && $2!="lo" && $2 !~ /^(docker|veth|br-|virbr|cni|flannel|cali)/ {rx+=$3; tx+=$11} END {printf "net=%.0f %.0f\n", rx, tx}' /proc/net/dev
+      df -Pk / </dev/null 2>/dev/null | awk 'NR==2 {printf "space=%.0f %.0f\n", $4*1024, $2*1024}'
       awk '$3 ~ /^(sd[a-z]+|vd[a-z]+|xvd[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+)$/ {r+=$6; w+=$10} END {printf "disk=%.0f %.0f\n", r*512, w*512}' /proc/diskstats
       if command -v nvidia-smi >/dev/null 2>&1; then
         nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits </dev/null 2>/dev/null | head -n 1 | awk '{print "gpu=" $1}'
@@ -67,6 +68,13 @@ public enum RemoteScript {
       if [ -n "$bat" ]; then echo "battery=$bat"; fi
       # Disk bytes read and written, summed over the storage drivers; GPU load from the accelerator. Neither needs root.
       ioreg -rd1 -c IOBlockStorageDriver -w0 </dev/null 2>/dev/null | grep -o '"Bytes (Read)"=[0-9]*\|"Bytes (Write)"=[0-9]*' | awk -F= '/Read/ {r+=$2} /Write/ {w+=$2} END {printf "disk=%.0f %.0f\n", r, w}'
+      # Room left on the data volume, as This Mac counts it: what macOS can free on its own is included.
+      # Foundation is reached through the built-in osascript; `df` reads lower, so it is only the fallback.
+      space=$(osascript -l JavaScript -e 'ObjC.import("Foundation"); var u = $.NSURL.fileURLWithPath("/System/Volumes/Data"); function g(k) { var r = Ref(); return u.getResourceValueForKeyError(r, k, null) && r[0] ? ObjC.unwrap(r[0]) : 0 } g($.NSURLVolumeAvailableCapacityForImportantUsageKey) + " " + g($.NSURLVolumeTotalCapacityKey)' </dev/null 2>/dev/null)
+      case "$space" in
+        [1-9]*" "[1-9]*) echo "space=$space" ;;
+        *) df -Pk /System/Volumes/Data </dev/null 2>/dev/null | awk 'NR==2 {printf "space=%.0f %.0f df\n", $4*1024, $2*1024}' ;;
+      esac
       ioreg -r -d1 -c IOAccelerator -w0 </dev/null 2>/dev/null | grep -o '"Device Utilization %"=[0-9]*' | head -n 1 | awk -F= '{print "gpu=" $2}'
       netstat -ibn </dev/null | awk '$1 ~ /^en[0-9]+$/ && $3 ~ /^<Link/ {rx+=$(NF-4); tx+=$(NF-1)} END {printf "net=%.0f %.0f\n", rx, tx}'
       groups=$({ ps -Ao pid=,comm= </dev/null 2>/dev/null; echo '--'; printf '%s\n' "$t" | awk '/^PID/ {n++; next} n == 2'; } | awk '

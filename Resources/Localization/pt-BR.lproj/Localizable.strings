@@ -302,6 +302,7 @@
 "Moving the mouse needs Sysbar to be allowed in System Settings → Privacy & Security → Accessibility." = "Para mover o mouse, o Sysbar precisa ser permitido em Ajustes do Sistema → Privacidade e Segurança → Acessibilidade.";
 "%@ free" = "%@ livres";
 "%1$@ free of %2$@" = "%1$@ livres de %2$@";
+"Space macOS can free on its own is not counted" = "Não inclui o espaço que o macOS pode liberar sozinho";
 "Wi-Fi" = "Wi-Fi";
 "Ethernet" = "Ethernet";
 "Above the line: what the Mac uses · Below: going into the battery" = "Acima da linha: consumo do Mac · Abaixo: carga da bateria";
