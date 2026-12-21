@@ -26,7 +26,6 @@ import Testing
     @Test func cardShowsOneMinuteLargeAndAllThreeBeside() {
         let content = LoadCardContent(samples: [sample(1), sample(6, 2, 1)], isLinux: false)
         #expect(content.value == "150%")
-        #expect(content.detail == "150% · 50% · 25%")
         #expect(content.note == "Cores: 4")
         #expect(content.series == [0.25, 1.5])
         #expect(content.range == 0...1.5)
@@ -47,7 +46,6 @@ import Testing
     @Test func unknownCoreCountShowsADashAndKeepsTheRawValues() {
         let content = LoadCardContent(samples: [sample(1, cores: 0)], isLinux: false)
         #expect(content.value == "–")
-        #expect(content.detail.isEmpty)
         #expect(content.note.isEmpty)
         #expect(content.series.isEmpty)
         #expect(content.load == nil)

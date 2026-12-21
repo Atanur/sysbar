@@ -120,7 +120,7 @@ struct RemoteView: View {
         )
         return card(
             title: L("Load"), symbol: "gauge.with.dots.needle.33percent",
-            value: content.value, detail: content.detail, note: content.note, help: content.help,
+            value: content.value, note: content.note, help: content.help,
             series: content.series, range: content.range, load: content.load
         )
     }
@@ -189,13 +189,13 @@ struct RemoteView: View {
     }
 
     private func card(
-        title: String, symbol: String, value: String, unit: String = "", detail: String = "", spokenValue: String? = nil,
+        title: String, symbol: String, value: String, unit: String = "", spokenValue: String? = nil,
         note: String, noteColor: Color? = nil, noteSymbol: NoteSymbol? = nil, help: String,
         series: [Double], secondary: [Double]? = nil, secondaryTint: Color = FlowColors.outbound, readouts: [Readout] = [],
         range: ClosedRange<Double>?, load: LoadLevel?, tint: Color? = nil
     ) -> some View {
         MetricCard(
-            title: title, symbol: symbol, value: value, unit: unit, detail: detail, spokenValue: spokenValue, note: note,
+            title: title, symbol: symbol, value: value, unit: unit, spokenValue: spokenValue, note: note,
             noteColor: noteColor, noteSymbol: noteSymbol,
             series: series, secondary: secondary, secondaryTint: secondaryTint, readouts: readouts,
             capacity: monitor.history.capacity, range: range,

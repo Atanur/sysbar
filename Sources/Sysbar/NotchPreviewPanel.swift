@@ -101,7 +101,7 @@ struct NotchPreviewPanel: View {
     private func card(_ metric: LocalCard) -> some View {
         let sample = Self.sample(metric)
         return MetricCard(
-            title: metric.title, symbol: metric.symbol, value: sample.value, unit: sample.unit, detail: sample.detail, note: sample.note,
+            title: metric.title, symbol: metric.symbol, value: sample.value, unit: sample.unit, note: sample.note,
             series: sample.series, secondary: sample.secondary, readouts: sample.readouts,
             capacity: Self.samples, range: sample.range, tint: sample.tint, fillsHeight: true, revealsGraph: false
         )
@@ -131,7 +131,6 @@ struct NotchPreviewPanel: View {
     private struct Sample {
         var value: String
         var unit = ""
-        var detail = ""
         var note = ""
         var series: [Double]
         var secondary: [Double]?
@@ -152,7 +151,7 @@ struct NotchPreviewPanel: View {
         switch metric {
         case .load:
             Sample(
-                value: "31%", detail: "31% · 28% · 25%", note: L("Cores: %@", "8"),
+                value: "31%", note: L("Cores: %@", "8"),
                 series: wave(0.31, swing: 0.1, phase: 8), tint: LoadLevel.low.cardColor
             )
         case .cpu:

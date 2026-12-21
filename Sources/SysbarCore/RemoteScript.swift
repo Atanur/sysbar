@@ -36,6 +36,25 @@ public enum RemoteScript {
         { c = $1; m = $2; sub(/^[ ]*[^ ]+[ ]+[^ ]+[ ]+/, ""); cpu[$0] += c; mem[$0] += m }
         END { for (n in cpu) if (cpu[n] > 0 || mem[n] > 0) printf "%.1f %.0f %s\n", cpu[n], mem[n], n }')
       pick "$groups" | awk 'NF && !seen[$0]++' | sed 's/^/proc=/'
+      # Cumulative TCP bytes of each connection that leaves the machine, keyed by its socket. Only root
+      # sees every process's sockets, so others get no Net column rather than a partial one.
+      if [ "$(id -u)" = 0 ] && command -v ss >/dev/null 2>&1; then
+        io=$(ss -tinpeH state established </dev/null 2>/dev/null | awk '
+          /^[^ \t]/ { key = ""; if ($4 ~ /^(127\.|\[::1\]|\[::ffff:127\.)/) next
+            if (match($0, /users:\(\("[^"]*"/)) name = substr($0, RSTART + 9, RLENGTH - 10); else next
+            if (match($0, /ino:[0-9]+/)) key = substr($0, RSTART + 4, RLENGTH - 4)
+            next }
+          key != "" { rx = 0; tx = 0
+            if (match($0, /bytes_received:[0-9]+/)) rx = substr($0, RSTART + 15, RLENGTH - 15)
+            if (match($0, /bytes_acked:[0-9]+/)) tx = substr($0, RSTART + 12, RLENGTH - 12)
+            print "pnet=" key, rx, tx, name; key = "" }')
+        printf '%s\n' "$io"
+        # CPU and memory of every app with such counters, so the table can sort by them.
+        { printf '%s\n' "$io"; echo '--'; printf '%s\n' "$groups"; } | awk '
+          $0 == "--" { s = 1; next }
+          s == 0 { sub(/^[^ ]+ [^ ]+ [^ ]+ /, ""); counted[$0] = 1; next }
+          { n = $0; sub(/^[^ ]+ [^ ]+ /, "", n); if (n in counted) print "ioproc=" $0 }'
+      fi
       t=""
       for h in /sys/class/hwmon/hwmon*; do
         case "$(cat "$h/name" 2>/dev/null)" in

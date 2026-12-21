@@ -53,8 +53,6 @@ public struct LoadCardSample: Equatable, Sendable {
 public struct LoadCardContent: Equatable, Sendable {
     /// The 1 minute load as a share of the cores.
     public let value: String
-    /// The 1, 5 and 15 minute shares.
-    public let detail: String
     /// The core count, for the card's header.
     public let note: String
     /// The raw values and what they mean.
@@ -67,15 +65,14 @@ public struct LoadCardContent: Equatable, Sendable {
         let latest = samples.last
         let cores = latest?.cores ?? 0
         let average = latest?.load
-        let shares = average.map { [$0.one, $0.five, $0.fifteen].compactMap { LoadPercent.fraction($0, cores: cores) } } ?? []
+        let share = average.flatMap { LoadPercent.fraction($0.one, cores: cores) }
 
         series = samples.compactMap { sample in
             sample.load.flatMap { LoadPercent.fraction($0.one, cores: sample.cores) }
         }
         range = LoadPercent.graphRange(series)
-        value = shares.first.map(Format.percent) ?? "–"
-        detail = shares.map(Format.percent).joined(separator: " · ")
-        load = shares.first.map { LoadLevel(fraction: $0) }
+        value = share.map(Format.percent) ?? "–"
+        load = share.map { LoadLevel(fraction: $0) }
         let coreCount = cores > 0 ? L("Cores: %@", "\(cores)") : ""
         note = coreCount
         help = average.map { average in

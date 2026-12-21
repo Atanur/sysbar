@@ -27,7 +27,8 @@ public struct RemoteProcess: Equatable, Sendable {
     /// Share of a single core.
     public let cpu: Double
     public let memoryBytes: UInt64
-    /// Share of GPU time, and bytes per second. All need two samples, and only Macs report them.
+    /// Share of GPU time, and bytes per second. All need two samples. Macs report both; Linux only the
+    /// network, when read as root.
     public var gpu: Double = 0
     public var networkInbound: Double?
     public var networkOutbound: Double?
@@ -64,7 +65,7 @@ public struct RemoteRawSample: Equatable, Sendable {
     /// The battery of a Mac laptop; nil for a Mac without one.
     public var battery: BatteryInfo?
     public var processes: [RemoteProcess] = []
-    /// By process id. Empty on machines that report no per-process network or GPU counters.
+    /// By process id, or by socket for Linux network counters. Empty on machines that report none.
     public var processNetwork: [Int32: RemoteProcessCounter<ByteCounters>] = [:]
     public var processGPU: [Int32: RemoteProcessCounter<UInt64>] = [:]
 }
