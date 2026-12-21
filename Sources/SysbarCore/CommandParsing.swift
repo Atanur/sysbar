@@ -356,9 +356,7 @@ public struct RunningProcess: Equatable, Sendable {
 
     /// The `.app` bundle the executable is inside, found from its path, if it is in one.
     public var applicationPath: String? {
-        let parts = path.split(separator: "/", omittingEmptySubsequences: true)
-        guard let index = parts.firstIndex(where: { $0.hasSuffix(".app") }) else { return nil }
-        return "/" + parts[...index].joined(separator: "/")
+        AppGrouping.bundlePath(inExecutablePath: path)
     }
 
     /// `ps -axo pid=,ppid=,pcpu=,rss=,comm=` (or the older four columns `pid pcpu rss comm`):

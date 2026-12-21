@@ -19,7 +19,7 @@ import Testing
         let names = raw.processes.map(\.name)
 
         #expect(raw.directCPUUsage != nil)
-        #expect(!names.isEmpty && names.count <= 16)
+        #expect(!names.isEmpty)
         #expect(Set(names).count == names.count)
         #expect(raw.processes.contains { $0.memoryBytes > 0 })
         #expect(!names.contains { $0.hasSuffix(".app") || $0.contains("/") })

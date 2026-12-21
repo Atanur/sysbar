@@ -98,6 +98,13 @@ public struct RemoteDevice: Codable, Equatable, Identifiable, Sendable {
         self.interval = SamplingInterval.normalizedRemote(interval)
     }
 
+    /// Whether a session started for this device still serves `other`: the same device, reached the
+    /// same way at the same pace. Its name and cards can change without reconnecting.
+    public func samples(like other: RemoteDevice) -> Bool {
+        id == other.id && host == other.host && user == other.user && port == other.port
+            && identityFile == other.identityFile && interval == other.interval
+    }
+
     private enum CodingKeys: String, CodingKey {
         case id, name, host, user, port, identityFile, cards, cardOrder, interval, keepMonitoring, icon, cardLayout
     }

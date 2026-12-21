@@ -12,7 +12,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     /// Created each time it opens and released once it has closed, so its window and SwiftUI graph
     /// do not stay in memory between uses.
     private var popover: NSPopover?
-    private let remoteMonitor = RemoteMonitor()
+    private let remoteMonitors = RemoteMonitors()
     private let updater = UpdateChecker()
     /// The one link to the privileged helper, shared by fan control and keep-awake.
     private let helper: HelperConnection
@@ -107,7 +107,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     /// it is drawn once per sample, which keeps it cheap.
     private lazy var animator = SampleAnimator { [weak self] frame in self?.viewModel?.live.snapshot = frame }
     /// Ends remote monitoring once the device's keep-monitoring time after closing is up.
-    private var remoteStopTask: Task<Void, Never>?
+    private var devicesSubscription: AnyCancellable?
     /// The tab shown last, so the popover reopens where the user left it.
     private var lastSelection: DeviceSelection = .thisMac
     /// The tab the panel showed when it last closed: System, Stash or Clipboard.
@@ -169,11 +169,15 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.refreshNotchFeatures() } }
         }
 
+        devicesSubscription = preferences.$devices.dropFirst().sink { [weak self] devices in
+            MainActor.assumeIsolated { self?.remoteMonitors.reconcile(with: devices) }
+        }
+
         terminationObserver = NotificationCenter.default.addObserver(
             forName: NSApplication.willTerminateNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                self?.remoteMonitor.closeConnections()
+                self?.remoteMonitors.closeConnections()
                 self?.modules.forEach { $0.appWillTerminate() }
                 self?.profilesService.appWillTerminate()
             }
@@ -530,48 +534,25 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
     // MARK: Device selection
 
     /// Switching to a remote machine starts polling it (or picks up the session already running)
-    /// and pauses this Mac's per-app sampling. Switching back to this Mac leaves the remote session
-    /// running, so its history is still there on the way back; it ends when another device is
-    /// chosen, or when its keep-monitoring time runs out after the popover closes.
+    /// and pauses this Mac's per-app sampling. Sessions of other devices keep running, so their
+    /// history is still there on the way back.
     private func select(_ selection: DeviceSelection) {
         viewModel?.selection = selection
         lastSelection = selection
-        remoteStopTask?.cancel()
+        remoteMonitors.cancelScheduledStops()
         switch selection {
         case .thisMac:
             startLocalProcessMonitor()
         case .remote(let id):
             processMonitor?.stop()
             guard let device = preferences.device(id: id) else { return }
-            // Still being monitored from before the popover closed: keep its history going.
-            if remoteMonitor.isMonitoring(device.id) { return }
-            remoteMonitor.start(device, interval: device.interval)
-        }
-    }
-
-    /// After the popover closes, a remote device keeps being sampled for as long as it is set to,
-    /// so its graphs cover that time when the popover opens again.
-    private func keepRemoteMonitoringAfterClose() {
-        remoteStopTask?.cancel()
-        guard
-            let id = remoteMonitor.deviceID,
-            let device = preferences.device(id: id),
-            let seconds = device.keepMonitoring.seconds
-        else { return }
-        guard seconds > 0 else {
-            remoteMonitor.stop()
-            return
-        }
-        remoteStopTask = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
-            guard !Task.isCancelled else { return }
-            self?.remoteMonitor.stop()
+            remoteMonitors.watch(device)
         }
     }
 
     private func retryRemote() {
         guard case .remote(let id) = viewModel?.selection, let device = preferences.device(id: id) else { return }
-        remoteMonitor.start(device, interval: device.interval)
+        remoteMonitors.restart(device)
     }
 
     private func startLocalProcessMonitor() {
@@ -892,7 +873,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
             rootView: PopoverView(
                 model: model,
                 preferences: preferences,
-                remote: remoteMonitor,
+                remote: remoteMonitors,
                 updater: updater,
                 fans: fans,
                 keepAwake: keepAwake,
@@ -1013,7 +994,7 @@ final class StatusController: NSObject, NSPopoverDelegate, ModuleHost {
         sectionSubscription = nil
         notch.features.active = nil
         processMonitor?.stop()
-        keepRemoteMonitoringAfterClose()
+        remoteMonitors.scheduleStops(for: preferences.devices)
         viewModel = nil
         returnFreedMemory()
     }

@@ -103,7 +103,7 @@ struct PopoverView: View {
 
     @ObservedObject var model: PopoverViewModel
     @ObservedObject var preferences: Preferences
-    @ObservedObject var remote: RemoteMonitor
+    @ObservedObject var remote: RemoteMonitors
     @ObservedObject var updater: UpdateChecker
     @ObservedObject var fans: FanController
     @ObservedObject var keepAwake: KeepAwakeController
@@ -361,7 +361,7 @@ struct PopoverView: View {
     private var content: some View {
         if case .remote(let id) = model.selection, let device = preferences.device(id: id) {
             RemoteView(
-                monitor: remote, cards: device.cards, layout: device.cardLayout ?? preferences.cardLayout, isWide: isWide,
+                monitor: remote.monitor(for: id), cards: device.cards, layout: device.cardLayout ?? preferences.cardLayout, isWide: isWide,
                 temperatureUnit: preferences.temperatureUnit, rowLimit: preferences.appRows, onRetry: onRetry
             )
         } else {
@@ -397,8 +397,7 @@ struct PopoverView: View {
 
     /// The session state of a remote device, shown as a dot on its tab; nil when it has none.
     private func status(of device: RemoteDevice) -> SessionStatus? {
-        guard remote.deviceID == device.id else { return nil }
-        switch remote.state {
+        switch remote.monitor(for: device.id).state {
         case .idle: return nil
         case .connecting: return .connecting
         case .live: return .live
@@ -464,8 +463,9 @@ struct PopoverView: View {
     }
 
     @ViewBuilder
-    private func card(for metric: MenuBarMetric, _ samples: [Snapshot], _ latest: Snapshot?) -> some View {
-        switch metric {
+    private func card(for chosen: LocalCard, _ samples: [Snapshot], _ latest: Snapshot?) -> some View {
+        switch chosen {
+        case .load: loadCard(samples, latest)
         case .cpu: cpuCard(samples, latest)
         case .gpu: gpuCard(samples, latest)
         case .memory: memoryCard(samples, latest)
@@ -484,6 +484,18 @@ struct PopoverView: View {
             help: statsHelp(series, Format.percent),
             series: series, range: 0...1,
             load: latest.map { LoadLevel(fraction: $0.cpuUsage) }
+        )
+    }
+
+    /// Clicking it opens Activity Monitor, as the CPU card does.
+    private func loadCard(_ samples: [Snapshot], _ latest: Snapshot?) -> some View {
+        let content = LoadCardContent(
+            samples: samples.map { LoadCardSample(load: $0.load, cores: $0.cores) }, isLinux: false
+        )
+        return card(
+            .cpu, title: L("Load"), symbol: "gauge.with.dots.needle.33percent",
+            value: content.value, note: content.note, help: content.help,
+            series: content.series, range: content.range, load: content.load
         )
     }
 
@@ -556,7 +568,7 @@ struct PopoverView: View {
     }
 
     /// The room left turns amber, then red, as the disk fills up; plenty of room stays quiet.
-    private static func noteColor(for space: DiskSpace) -> Color? {
+    static func noteColor(for space: DiskSpace) -> Color? {
         switch space.level {
         case .plenty: nil
         case .low: LoadLevel.moderate.color

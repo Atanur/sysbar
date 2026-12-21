@@ -2,8 +2,8 @@ import Foundation
 import SysbarCore
 
 /// Polls one remote device. It starts when the device's tab is chosen and keeps going while other
-/// tabs are shown; it stops when another remote device is chosen, or once the device's
-/// keep-monitoring time after the popover closes runs out (`StatusController` decides when).
+/// tabs are shown, other devices included; it stops once the device's keep-monitoring time after
+/// the popover closes runs out (`RemoteMonitors` decides when).
 ///
 /// A failed sample ends the session instead of retrying: repeating a rejected login every few
 /// seconds is what gets an address banned by tools like fail2ban. The user retries explicitly.
@@ -25,7 +25,8 @@ final class RemoteMonitor: ObservableObject {
     private let runner = SSHRunner()
     private var task: Task<Void, Never>?
     /// The device being sampled, or nil when nothing is.
-    private(set) var deviceID: UUID?
+    private var device: RemoteDevice?
+    var deviceID: UUID? { device?.id }
     /// Devices contacted since launch, so their connections can be closed when the app quits.
     private var contacted: [UUID: RemoteDevice] = [:]
 
@@ -33,7 +34,7 @@ final class RemoteMonitor: ObservableObject {
         stop()
         let interval = max(interval, Self.minimumInterval)
         contacted[device.id] = device
-        deviceID = device.id
+        self.device = device
         state = .connecting
         history = BoundedHistory(capacity: SamplingInterval.historyPoints)
         task = Task { await poll(device, interval: interval) }
@@ -46,13 +47,19 @@ final class RemoteMonitor: ObservableObject {
         task?.cancel()
         task = nil
         runner.cancel()
-        deviceID = nil
+        device = nil
         state = .idle
     }
 
-    /// True while `id` is being sampled without having failed.
-    func isMonitoring(_ id: UUID) -> Bool {
-        deviceID == id && state != .idle && !isFailed
+    /// True while `target` is being sampled, over the same connection, without having failed.
+    func isMonitoring(_ target: RemoteDevice) -> Bool {
+        device?.samples(like: target) == true && state != .idle && !isFailed
+    }
+
+    /// True when a session that is still running was started with other connection settings. A
+    /// failed one is left alone: only the user retries.
+    func isOutdated(by target: RemoteDevice) -> Bool {
+        device?.samples(like: target) == false && !isFailed
     }
 
     private var isFailed: Bool {

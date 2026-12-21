@@ -3,6 +3,13 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.24.0 — 2026-12-22
+
+- **Watch several remote devices at once.** Choosing another device no longer disconnects the one you were looking at. Each stops after its own keep-monitoring time once the panel closes.
+- **The process list groups by app.** The Command Bar's process list now shows one row per app with its total CPU and memory; press ⌘G to see every process. Quitting an app with several processes asks first.
+- **Load as a percentage.** The Load card shows the 1 minute load as a share of the cores, with the raw averages in its tooltip, and you can now switch it on for this Mac too.
+- **More from remote machines.** The Disk card shows free space. The process table gains Net and GPU columns for Macs, and Net for Linux servers you reach as root.
+
 ## 0.23.1 — 2026-12-21
 
 - **Timers and the stash can show only while they are in use.** In the notch's ear settings, Timer and Stash now offer "While on, and when open": the icon is on the closed island while a timer runs or the stash holds something, and always on the open island. Before, a running timer could only be shown always or not until the island opened.

@@ -86,6 +86,7 @@ final class Preferences: ObservableObject {
         static let commandBarPinnedFolders = "commandBarPinnedFolders"
         static let commandBarNamedPorts = "commandBarNamedPorts"
         static let commandBarProcessSort = "commandBarProcessSort"
+        static let commandBarProcessView = "commandBarProcessView"
         static let switcherShortcut = "switcherShortcut"
         static let arrangeEnabled = "arrangeEnabled"
         static let arrangeShortcuts = "arrangeShortcuts"
@@ -141,7 +142,7 @@ final class Preferences: ObservableObject {
     /// Every metric in the menu bar's order; the pinned ones are shown. At least one stays pinned.
     @Published private(set) var menuBarArrangement: Arrangement<MenuBarMetric>
     /// Every metric in the popover's order; the visible ones become cards. May have none visible.
-    @Published private(set) var cardArrangement: Arrangement<MenuBarMetric>
+    @Published private(set) var cardArrangement: Arrangement<LocalCard>
     /// Columns of the apps table. Never empty.
     @Published private(set) var appColumns: [AppSortKey]
     /// Machines that can be monitored over SSH. Always valid: see `init`.
@@ -435,6 +436,10 @@ final class Preferences: ObservableObject {
     @Published var commandBarProcessSort: ProcessSort {
         didSet { defaults.set(commandBarProcessSort.rawValue, forKey: Key.commandBarProcessSort) }
     }
+    /// Whether the process list shows one row for each app or one for each process.
+    @Published var commandBarProcessView: ProcessGroupingMode {
+        didSet { defaults.set(commandBarProcessView.rawValue, forKey: Key.commandBarProcessView) }
+    }
 
     /// Exactly `appSlotCount` slots, padded with free ones.
     private static func slots(_ stored: [String]) -> [String] {
@@ -717,7 +722,7 @@ final class Preferences: ObservableObject {
         cardArrangement = Arrangement(
             storedOrder: defaults.stringArray(forKey: Key.cardOrder),
             storedSelection: defaults.stringArray(forKey: Key.visibleCards),
-            defaultSelection: MenuBarMetric.allCases, emptyMeansDefault: false
+            defaultSelection: LocalCard.defaults, emptyMeansDefault: false
         )
         cardLayout = defaults.string(forKey: Key.cardLayout).flatMap(CardLayoutMode.init(rawValue:)) ?? .automatic
         let storedColumns: [AppSortKey]? = OrderedSelection.ordered(fromStored: defaults.stringArray(forKey: Key.appColumns))
@@ -845,6 +850,8 @@ final class Preferences: ObservableObject {
         )
         commandBarProcessSort = defaults.string(forKey: Key.commandBarProcessSort)
             .flatMap(ProcessSort.init(rawValue:)) ?? .cpu
+        commandBarProcessView = defaults.string(forKey: Key.commandBarProcessView)
+            .flatMap(ProcessGroupingMode.init(rawValue:)) ?? .apps
         thisMacName = LocalDeviceName.normalized(defaults.string(forKey: Key.thisMacName) ?? "")
         searchesLocalNetwork = defaults.bool(forKey: Key.searchesLocalNetwork)
         hiddenSuggestions = defaults.stringArray(forKey: Key.hiddenSuggestions) ?? []
@@ -866,7 +873,7 @@ final class Preferences: ObservableObject {
     /// Metrics pinned to the menu bar, in their order. Never empty.
     var menuBarMetrics: [MenuBarMetric] { menuBarArrangement.selected }
     /// Cards shown in the popover, in their order. May be empty.
-    var visibleCards: [MenuBarMetric] { cardArrangement.selected }
+    var visibleCards: [LocalCard] { cardArrangement.selected }
 
     func isPinned(_ metric: MenuBarMetric) -> Bool {
         menuBarArrangement.contains(metric)
@@ -889,20 +896,20 @@ final class Preferences: ObservableObject {
         setMenuBar(menuBarArrangement.moving(metric, by: offset))
     }
 
-    func isCardVisible(_ metric: MenuBarMetric) -> Bool {
-        cardArrangement.contains(metric)
+    func isCardVisible(_ card: LocalCard) -> Bool {
+        cardArrangement.contains(card)
     }
 
-    func toggleCard(_ metric: MenuBarMetric) {
-        setCards(cardArrangement.toggling(metric, minimum: 0))
+    func toggleCard(_ card: LocalCard) {
+        setCards(cardArrangement.toggling(card, minimum: 0))
     }
 
-    func moveCard(_ metric: MenuBarMetric, to target: MenuBarMetric) {
-        setCards(cardArrangement.moving(metric, to: target))
+    func moveCard(_ card: LocalCard, to target: LocalCard) {
+        setCards(cardArrangement.moving(card, to: target))
     }
 
-    func moveCard(_ metric: MenuBarMetric, by offset: Int) {
-        setCards(cardArrangement.moving(metric, by: offset))
+    func moveCard(_ card: LocalCard, by offset: Int) {
+        setCards(cardArrangement.moving(card, by: offset))
     }
 
     private func setMenuBar(_ arrangement: Arrangement<MenuBarMetric>) {
@@ -911,7 +918,7 @@ final class Preferences: ObservableObject {
         defaults.set(arrangement.storedOrder, forKey: Key.menuBarOrder)
     }
 
-    private func setCards(_ arrangement: Arrangement<MenuBarMetric>) {
+    private func setCards(_ arrangement: Arrangement<LocalCard>) {
         cardArrangement = arrangement
         defaults.set(arrangement.storedSelection, forKey: Key.visibleCards)
         defaults.set(arrangement.storedOrder, forKey: Key.cardOrder)
@@ -945,7 +952,7 @@ final class Preferences: ObservableObject {
 
     func resetToDefaults(keepingDevices: Bool) {
         setMenuBar(Arrangement(order: MenuBarMetric.allCases, selected: MenuBarMetric.defaults))
-        setCards(Arrangement(order: MenuBarMetric.allCases, selected: MenuBarMetric.allCases))
+        setCards(Arrangement(order: LocalCard.allCases, selected: LocalCard.defaults))
         cardLayout = .automatic
         appColumns = AppSortKey.allCases
         defaults.set(OrderedSelection.storedValue(of: appColumns), forKey: Key.appColumns)
@@ -1014,6 +1021,7 @@ final class Preferences: ObservableObject {
         commandBarPinnedFolders = []
         commandBarNamedPorts = []
         commandBarProcessSort = .cpu
+        commandBarProcessView = .apps
         arrangeEnabled = false
         arrangeShortcuts = [:]
         arrangeModifiers = .standard
@@ -1212,6 +1220,11 @@ extension MenuBarMetric {
         case .network: L("Network")
         }
     }
+}
+
+extension LocalCard {
+    /// Full name used in the settings window.
+    var displayName: String { metric?.displayName ?? L("Load average") }
 }
 
 extension AppSortKey {

@@ -43,7 +43,7 @@ struct RemoteView: View {
                 AppsTable(
                     title: L("Top processes"),
                     apps: Self.apps(from: latest.processes, cores: latest.cores),
-                    columns: [.cpu, .memory], rowLimit: rowLimit, sort: sort, onSort: { sort = $0 }
+                    columns: latest.processColumns, rowLimit: rowLimit, sort: sort, onSort: { sort = $0 }
                 )
             } else if case .connecting = monitor.state {
                 RemoteSkeleton(cards: cards, layout: layout, isWide: isWide, rowLimit: rowLimit)
@@ -115,14 +115,13 @@ struct RemoteView: View {
     }
 
     private func loadCard(_ samples: [RemoteSnapshot], _ latest: RemoteSnapshot) -> some View {
-        let average = latest.load
+        let content = LoadCardContent(
+            samples: samples.map { LoadCardSample(load: $0.load, cores: $0.cores) }, isLinux: latest.os == .linux
+        )
         return card(
             title: L("Load"), symbol: "gauge.with.dots.needle.33percent",
-            value: average.map { Format.decimal($0.one, digits: 2) } ?? "–",
-            note: average.map { "\(Format.decimal($0.five, digits: 2)) · \(Format.decimal($0.fifteen, digits: 2))" } ?? "",
-            help: L("Load average: 1 min (large number), 5 min and 15 min"),
-            series: samples.compactMap { $0.load?.one }, range: nil,
-            load: latest.loadFraction.map { LoadLevel(fraction: $0) }
+            value: content.value, note: content.note, help: content.help,
+            series: content.series, range: content.range, load: content.load
         )
     }
 
@@ -140,11 +139,18 @@ struct RemoteView: View {
 
     private func diskCard(_ samples: [RemoteSnapshot], _ latest: RemoteSnapshot) -> some View {
         let flow = samples.compactMap(\.disk)
+        let space = latest.diskSpace
+        let spaceHelp = space.map {
+            L("%1$@ free of %2$@", Format.diskSize($0.availableBytes), Format.diskSize($0.totalBytes))
+        }
+        let sourceHelp = latest.diskSpaceExcludesPurgeable ? L("Space macOS can free on its own is not counted") : nil
         return card(
             title: L("Disk"), symbol: "internaldrive",
             value: latest.disk.map { "↓\(Format.rate($0.inbound)) ↑\(Format.rate($0.outbound))" } ?? "–", unit: "/s",
             spokenValue: latest.disk.map { L("read %1$@, write %2$@", spokenRate($0.inbound), spokenRate($0.outbound)) },
-            note: "", help: L("↓ Read · ↑ Write"),
+            note: space.map { L("%@ free", Format.diskSize($0.availableBytes)) } ?? "",
+            noteColor: space.flatMap(PopoverView.noteColor(for:)),
+            help: [L("↓ Read · ↑ Write"), spaceHelp, sourceHelp].compactMap { $0 }.joined(separator: "\n"),
             series: flow.map(\.inbound), secondary: flow.map(\.outbound),
             readouts: flowReadouts(latest.disk), range: nil, load: nil, tint: FlowColors.inbound
         )
@@ -184,13 +190,13 @@ struct RemoteView: View {
 
     private func card(
         title: String, symbol: String, value: String, unit: String = "", spokenValue: String? = nil,
-        note: String, noteSymbol: NoteSymbol? = nil, help: String,
+        note: String, noteColor: Color? = nil, noteSymbol: NoteSymbol? = nil, help: String,
         series: [Double], secondary: [Double]? = nil, secondaryTint: Color = FlowColors.outbound, readouts: [Readout] = [],
         range: ClosedRange<Double>?, load: LoadLevel?, tint: Color? = nil
     ) -> some View {
         MetricCard(
             title: title, symbol: symbol, value: value, unit: unit, spokenValue: spokenValue, note: note,
-            noteSymbol: noteSymbol,
+            noteColor: noteColor, noteSymbol: noteSymbol,
             series: series, secondary: secondary, secondaryTint: secondaryTint, readouts: readouts,
             capacity: monitor.history.capacity, range: range,
             tint: tint ?? load?.cardColor ?? FlowColors.inbound, help: help
@@ -208,11 +214,15 @@ struct RemoteView: View {
     /// of one core, so it is divided over the server's cores to match its CPU card.
     private static func apps(from processes: [RemoteProcess], cores: Int) -> [AppUsage] {
         Dictionary(grouping: processes, by: \.name).map { name, items in
-            AppUsage(
+            let inbound = items.compactMap(\.networkInbound)
+            let outbound = items.compactMap(\.networkOutbound)
+            return AppUsage(
                 name: name,
                 cpu: items.map(\.cpu).reduce(0, +) / Double(max(cores, 1)),
                 memoryBytes: items.map(\.memoryBytes).reduce(0, +),
-                gpu: 0, powerWatts: 0
+                gpu: items.map(\.gpu).reduce(0, +), powerWatts: 0,
+                networkInbound: inbound.isEmpty ? nil : inbound.reduce(0, +),
+                networkOutbound: outbound.isEmpty ? nil : outbound.reduce(0, +)
             )
         }
     }

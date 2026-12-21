@@ -24,7 +24,9 @@ extension Snapshot {
             battery: to.battery,
             thermal: to.thermal,
             diskSpace: to.diskSpace,
-            networkLink: to.networkLink
+            networkLink: to.networkLink,
+            load: lerp(from.load, to.load, t),
+            cores: to.cores
         )
     }
 
@@ -45,6 +47,11 @@ extension Snapshot {
     private static func lerp(_ a: IOThroughput?, _ b: IOThroughput?, _ t: Double) -> IOThroughput? {
         guard let a, let b else { return b }
         return IOThroughput(inbound: lerp(a.inbound, b.inbound, t), outbound: lerp(a.outbound, b.outbound, t))
+    }
+
+    private static func lerp(_ a: LoadAverage?, _ b: LoadAverage?, _ t: Double) -> LoadAverage? {
+        guard let a, let b else { return b }
+        return LoadAverage(one: lerp(a.one, b.one, t), five: lerp(a.five, b.five, t), fifteen: lerp(a.fifteen, b.fifteen, t))
     }
 
     private static func lerp(_ a: PowerReading?, _ b: PowerReading?, _ t: Double) -> PowerReading? {

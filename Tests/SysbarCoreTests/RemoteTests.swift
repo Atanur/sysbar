@@ -459,3 +459,70 @@ private extension RemoteTracker {
         ingest(raw, atNanos: 1_000_000_000, date: Date())
     }
 }
+
+@Suite struct RemoteDiskSpaceTests {
+    @Test func readsLinuxSpaceInBytes() throws {
+        let sample = try #require(RemoteMetricsParser.parse("os=Linux\nspace=32931377152 80290492416"))
+
+        #expect(sample.diskSpace == DiskSpace(availableBytes: 32_931_377_152, totalBytes: 80_290_492_416))
+        #expect(!sample.diskSpaceExcludesPurgeable)
+    }
+
+    @Test func readsMacSpaceThatCountsPurgeableRoom() throws {
+        let sample = try #require(RemoteMetricsParser.parse("os=Darwin\nspace=158384813561 494332366848"))
+
+        #expect(sample.diskSpace == DiskSpace(availableBytes: 158_384_813_561, totalBytes: 494_332_366_848))
+        #expect(!sample.diskSpaceExcludesPurgeable)
+    }
+
+    @Test func marksAMacReadingThatCameFromDf() throws {
+        let sample = try #require(RemoteMetricsParser.parse("os=Darwin\nspace=155115868160 494332366848 df"))
+
+        #expect(sample.diskSpace?.availableBytes == 155_115_868_160)
+        #expect(sample.diskSpaceExcludesPurgeable)
+    }
+
+    @Test(arguments: ["os=Linux", "os=Linux\nspace=", "os=Linux\nspace=12", "os=Linux\nspace=a b", "os=Linux\nspace=0 0"])
+    func aMissingOrUnreadableValueIsNil(output: String) throws {
+        let sample = try #require(RemoteMetricsParser.parse(output))
+
+        #expect(sample.diskSpace == nil)
+    }
+
+    @Test func theSnapshotCarriesTheSpaceFromTheFirstSample() throws {
+        var tracker = RemoteTracker()
+        let raw = try #require(RemoteMetricsParser.parse("os=Darwin\nspace=10 100 df"))
+
+        let snapshot = tracker.ingest(raw, atNanos: 1, date: Date())
+
+        #expect(snapshot.diskSpace == DiskSpace(availableBytes: 10, totalBytes: 100))
+        #expect(snapshot.diskSpaceExcludesPurgeable)
+    }
+
+    @Test func theScriptReadsTheRootVolumeOnLinuxAndTheDataVolumeOnAMac() {
+        let source = RemoteScript.source
+
+        #expect(source.contains("df -Pk / "))
+        #expect(source.contains("NSURLVolumeAvailableCapacityForImportantUsageKey"))
+        #expect(source.contains("df -Pk /System/Volumes/Data"))
+    }
+}
+
+@Suite struct RemoteSessionReuseTests {
+    private let device = RemoteDevice(name: "mini", host: "mini", user: "a", port: nil, identityFile: "")
+
+    @Test func aRenameKeepsTheSession() {
+        var renamed = device
+        renamed.name = "Studio"
+        #expect(device.samples(like: renamed))
+    }
+
+    @Test func anotherHostOrDeviceNeedsANewOne() {
+        var moved = device
+        moved.host = "studio"
+        #expect(!device.samples(like: moved))
+        var other = device
+        other.id = UUID()
+        #expect(!device.samples(like: other))
+    }
+}
