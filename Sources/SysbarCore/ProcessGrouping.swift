@@ -69,10 +69,16 @@ public struct ProcessEntry: Equatable, Sendable, ProcessMeasured {
 
     /// The rows for `processes`, unsorted. In the apps view processes are grouped by bundle path, so
     /// two apps with one name stay apart, and those outside a bundle keep a row each.
+    ///
+    /// A bundle inside a framework is an interpreter's (Homebrew's Python.app), not an app: unrelated
+    /// scripts share it, so they keep a row each too.
     public static func list(_ processes: [RunningProcess], view: ProcessGroupingMode) -> [ProcessEntry] {
         guard view == .apps else { return processes.map { ProcessEntry(single: $0) } }
-        let singles = processes.filter { $0.applicationPath == nil }.map { ProcessEntry(single: $0) }
-        let bundled = processes.filter { $0.applicationPath != nil }
+        let isApp = { (process: RunningProcess) in
+            process.applicationPath.map { !$0.contains(".framework/") } ?? false
+        }
+        let singles = processes.filter { !isApp($0) }.map { ProcessEntry(single: $0) }
+        let bundled = processes.filter(isApp)
         let apps = AppGrouping.groups(bundled) { $0.applicationPath ?? $0.path }
             .map { ProcessEntry(bundle: $0.key, group: $0) }
         return apps + singles

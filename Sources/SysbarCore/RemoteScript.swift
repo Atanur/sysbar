@@ -79,7 +79,8 @@ public enum RemoteScript {
       netstat -ibn </dev/null | awk '$1 ~ /^en[0-9]+$/ && $3 ~ /^<Link/ {rx+=$(NF-4); tx+=$(NF-1)} END {printf "net=%.0f %.0f\n", rx, tx}'
       # "<pid> <app>": helpers fold into their app.
       apps=$(ps -Ao pid=,comm= </dev/null 2>/dev/null | awk '{ p = $1; sub(/^[ ]*[0-9]+[ ]+/, ""); n = $0
-        if (match(n, /[^\/]*\.app\//)) n = substr(n, RSTART, RLENGTH - 5); else sub(/.*\//, "", n)
+        if (match(n, /[^\/]*\.app\//)) n = substr(n, RSTART, RLENGTH - 5)
+        else { sub(/ +-.*/, "", n); if (n !~ /^\//) sub(/ .*/, "", n); sub(/:$/, "", n); sub(/.*\//, "", n) }
         print p, n }')
       groups=$({ printf '%s\n' "$apps"; echo '--'; printf '%s\n' "$t" | awk '/^PID/ {n++; next} n == 2'; } | awk '
         $0 == "--" { s = 1; next }

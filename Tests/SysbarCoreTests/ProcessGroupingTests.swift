@@ -44,6 +44,13 @@ import Testing
         #expect(Set(entries.map(\.id)) == ["1", "2"])
     }
 
+    @Test func keepsScriptsOfAFrameworkInterpreterOnTheirOwnRows() {
+        let python = "/opt/homebrew/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python"
+        let entries = ProcessEntry.list([process(1, python), process(2, python)], view: .apps)
+        #expect(entries.count == 2)
+        #expect(entries.allSatisfy { !$0.isAppGroup })
+    }
+
     @Test func neverMergesAppsOfTheSameNameAtDifferentPaths() {
         let entries = ProcessEntry.list(
             [
