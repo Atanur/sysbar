@@ -5,7 +5,8 @@ Settings › About, and the website and GitHub releases show the same text.
 
 ## 0.23.1 — 2026-12-21
 
-- **Timers and the stash can show only while they are in use.** In the notch's ear settings, Timer and Stash now offer "While on, and when open": the icon is on the closed island while a timer runs or the stash holds something, and always on the open island. Before, a running timer could only be shown always or not until the island opened. Every other item's "Always", "While on", "Only when open" and "Never" choices were checked and are unchanged.
+- **Timers and the stash can show only while they are in use.** In the notch's ear settings, Timer and Stash now offer "While on, and when open": the icon is on the closed island while a timer runs or the stash holds something, and always on the open island. Before, a running timer could only be shown always or not until the island opened.
+- **Leave a tab off the island.** Timer, Stash, Clipboard, the fans, Keep awake and Keyboard light can now be set to "Never", as Agent usage already could; their shortcuts, the Command Bar and the menu bar still open them. System and Extensions stay.
 
 ## 0.23.0 — 2026-12-20
 
