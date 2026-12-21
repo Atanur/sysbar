@@ -925,6 +925,8 @@
 "Shows while the Mac is hot or the fans are set by hand" = "Показывается, когда Mac горячий или вентиляторы настроены вручную";
 "Shows while the Mac is kept awake" = "Показывается, пока Mac не даёт засыпать";
 "Shows while you dictate" = "Показывается, пока вы диктуете";
+"Shows while a timer runs" = "Показывается, пока идёт таймер";
+"Shows while the stash holds something" = "Показывается, пока в хранилище что-то есть";
 "Switcher is off" = "Переключатель выключен";
 "Temperature and fans is off" = "Температура и вентиляторы выключены";
 "While on" = "Когда включено";

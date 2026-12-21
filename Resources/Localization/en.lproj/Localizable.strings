@@ -1061,6 +1061,8 @@
 "Shows while the Mac is kept awake" = "Shows while the Mac is kept awake";
 "Shows while the keyboard light is on" = "Shows while the keyboard light is on";
 "Shows while you dictate" = "Shows while you dictate";
+"Shows while a timer runs" = "Shows while a timer runs";
+"Shows while the stash holds something" = "Shows while the stash holds something";
 "Shut Down" = "Shut Down";
 "Signals" = "Signals";
 "Size and position" = "Size and position";

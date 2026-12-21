@@ -32,6 +32,17 @@ import Testing
         #expect(Set(NotchItem.allCases.filter { $0.kind == .tab }) == everyTab)
     }
 
+    @Test func aRunningTimerOrAFilledStashCanBeTheReasonTheyShowClosed() {
+        for item in [NotchItem.timer, .stash] {
+            #expect(item.visibilities == [.always, .activeOrOpen, .whenOpen])
+            let layout = NotchEarLayout.standard.setting(item, to: .activeOrOpen)
+            #expect(layout.visibility(of: item) == .activeOrOpen)
+            #expect(layout.shows(item, available: true, active: true, open: false))
+            #expect(!layout.shows(item, available: true, active: false, open: false))
+            #expect(layout.shows(item, available: true, active: false, open: true))
+        }
+    }
+
     @Test func everyVisibilityDecidesBothStates() {
         let item = NotchItem.keepAwake
         func shown(_ visibility: NotchVisibility, active: Bool, open: Bool) -> Bool {

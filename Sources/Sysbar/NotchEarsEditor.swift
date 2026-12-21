@@ -51,7 +51,9 @@ extension NotchItem {
     /// What the item's visibility choices mean for it, under its name.
     var visibilityNote: String? {
         switch self {
-        case .system, .stash, .clipboard, .timer: nil
+        case .system, .clipboard: nil
+        case .timer: L("Shows while a timer runs")
+        case .stash: L("Shows while the stash holds something")
         case .temperature: L("Shows while the Mac is hot or the fans are set by hand")
         case .keepAwake: L("Shows while the Mac is kept awake")
         case .dictation: L("Shows while you dictate")

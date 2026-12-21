@@ -925,6 +925,8 @@
 "Shows while the Mac is hot or the fans are set by hand" = "Mac이 뜨겁거나 팬을 수동으로 설정했을 때 표시됩니다";
 "Shows while the Mac is kept awake" = "Mac을 깨어 있게 유지하는 동안 표시됩니다";
 "Shows while you dictate" = "받아쓰는 동안 표시됩니다";
+"Shows while a timer runs" = "타이머가 실행되는 동안 표시됩니다";
+"Shows while the stash holds something" = "스태시에 항목이 있는 동안 표시됩니다";
 "Switcher is off" = "전환기가 꺼져 있습니다";
 "Temperature and fans is off" = "온도 및 팬이 꺼져 있습니다";
 "While on" = "켜져 있을 때";

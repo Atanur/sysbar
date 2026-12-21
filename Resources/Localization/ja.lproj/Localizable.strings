@@ -925,6 +925,8 @@
 "Shows while the Mac is hot or the fans are set by hand" = "Macが熱いときやファンを手動で設定しているときに表示されます";
 "Shows while the Mac is kept awake" = "Macをスリープさせないあいだ表示されます";
 "Shows while you dictate" = "音声入力中に表示されます";
+"Shows while a timer runs" = "タイマーの動作中に表示されます";
+"Shows while the stash holds something" = "スタッシュに何かある間表示されます";
 "Switcher is off" = "スイッチャーはオフです";
 "Temperature and fans is off" = "温度とファンはオフです";
 "While on" = "オンのとき";

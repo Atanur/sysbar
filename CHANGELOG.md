@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## 0.23.1 — 2026-12-21
+
+- **Timers and the stash can show only while they are in use.** In the notch's ear settings, Timer and Stash now offer "While on, and when open": the icon is on the closed island while a timer runs or the stash holds something, and always on the open island. Before, a running timer could only be shown always or not until the island opened. Every other item's "Always", "While on", "Only when open" and "Never" choices were checked and are unchanged.
+
 ## 0.23.0 — 2026-12-20
 
 - **An arrow for what does not fit beside the notch.** The right ear shows its first three icons and puts the rest behind an arrow; rest the pointer on it and they slide out beside it. The readouts do the same on the left, so "Bars and values" and "Values only" no longer cut some off. The "Readouts shown" setting is gone: every readout you turn on is shown, and the battery comes on top.

@@ -34,7 +34,9 @@ struct NotchFeature: Equatable {
         case .keyboardLight(let isOn): isOn
         case .agentUsage(let icons): icons.contains { $0.level != .normal }
         case .extensionValue(let value): value != nil
-        case .stash, .clipboard, .timer: false
+        case .timer(let count): count > 0
+        case .stash(let items): items > 0
+        case .clipboard: false
         }
     }
 }
