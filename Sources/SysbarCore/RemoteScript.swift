@@ -49,6 +49,7 @@ public enum RemoteScript {
             if (match($0, /bytes_acked:[0-9]+/)) tx = substr($0, RSTART + 12, RLENGTH - 12)
             print "pnet=" key, rx, tx, name; key = "" }')
         printf '%s\n' "$io"
+        awk '{printf "clock=%.0f\n", $1 * 1e9}' /proc/uptime
         # CPU and memory of every app with such counters, so the table can sort by them.
         { printf '%s\n' "$io"; echo '--'; printf '%s\n' "$groups"; } | awk '
           $0 == "--" { s = 1; next }
@@ -126,6 +127,8 @@ public enum RemoteScript {
         s == 0 { p = $1; sub(/^[^ ]+ /, ""); app[p] = $0; next }
         $2 in app { if ($1 == "pnet") print "pnet=" $2, $3, $4, app[$2]; else print "pgpu=" $2, $3, app[$2] }')
       printf '%s\n' "$io"
+      # This machine's clock at that reading, so rates do not depend on how long the reply takes.
+      perl -MTime::HiRes=clock_gettime,CLOCK_MONOTONIC -e 'printf "clock=%.0f\n", clock_gettime(CLOCK_MONOTONIC) * 1e9' </dev/null 2>/dev/null
       # CPU and memory of every app with such counters, so the table can sort by them.
       { printf '%s\n' "$io"; echo '--'; printf '%s\n' "$groups"; } | awk '
         $0 == "--" { s = 1; next }

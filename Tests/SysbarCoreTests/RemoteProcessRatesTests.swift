@@ -123,3 +123,33 @@ ioproc=1.0 3000 WindowServer
         #expect(raw.processNetwork.keys.allSatisfy { $0 > 0 })
     }
 }
+
+@Suite struct RemoteProcessClockTests {
+    private func later(_ first: String, _ second: String, atNanos nanos: UInt64) throws -> RemoteProcess {
+        var tracker = RemoteTracker()
+        _ = tracker.ingest(try #require(RemoteMetricsParser.parse(first)), atNanos: 0, date: .distantPast)
+        let snapshot = tracker.ingest(try #require(RemoteMetricsParser.parse(second)), atNanos: nanos, date: .distantPast)
+        return try #require(snapshot.processes.first)
+    }
+
+    @Test func ratesUseTheRemoteClockNotTheArrivalTimes() throws {
+        // Four seconds passed on the machine; the replies arrived two seconds apart.
+        let app = try later(
+            "os=Darwin\nproc=1 1 A\npgpu=1 0 A\npnet=1 0 0 A\nclock=1000000000",
+            "os=Darwin\nproc=1 1 A\npgpu=1 2000000000 A\npnet=1 4000 8000 A\nclock=5000000000",
+            atNanos: 2_000_000_000
+        )
+        #expect(app.gpu == 0.5)
+        #expect(app.networkInbound == 1_000)
+        #expect(app.networkOutbound == 2_000)
+    }
+
+    @Test func aGPUShareStopsAtTheWholeInterval() throws {
+        // Queues that run side by side can add up to more than the time that passed.
+        let app = try later(
+            "os=Darwin\nproc=1 1 A\npgpu=1 0 A", "os=Darwin\nproc=1 1 A\npgpu=1 3000000000 A",
+            atNanos: 2_000_000_000
+        )
+        #expect(app.gpu == 1)
+    }
+}

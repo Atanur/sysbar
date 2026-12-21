@@ -7,8 +7,12 @@ struct RemoteProcessRates {
     mutating func apply(to raw: RemoteRawSample, atNanos nanos: UInt64) -> [RemoteProcess] {
         let last = previous
         previous = (raw, nanos)
-        guard let last, nanos > last.nanos else { return raw.processes }
-        let seconds = Double(nanos - last.nanos) / 1e9
+        guard let last else { return raw.processes }
+        // Replies take a varying time to arrive, so the machine's own clock times the counters best.
+        let remote = Self.both(last.sample.processClock, raw.processClock)
+        let (start, end) = remote ?? (last.nanos, nanos)
+        guard end > start else { return raw.processes }
+        let seconds = Double(end - start) / 1e9
 
         let inbound = Self.rates(last.sample.processNetwork, raw.processNetwork) {
             CounterRate.perSecond(previous: $0.received, current: $1.received, seconds: seconds)
@@ -24,13 +28,18 @@ struct RemoteProcessRates {
 
         return raw.processes.map { process in
             var process = process
-            process.gpu = gpu[process.name] ?? 0
+            process.gpu = min(gpu[process.name] ?? 0, 1)
             if hasNetwork {
                 process.networkInbound = inbound[process.name] ?? 0
                 process.networkOutbound = outbound[process.name] ?? 0
             }
             return process
         }
+    }
+
+    private static func both(_ first: UInt64?, _ second: UInt64?) -> (UInt64, UInt64)? {
+        guard let first, let second else { return nil }
+        return (first, second)
     }
 
     private static func rates<Value>(
