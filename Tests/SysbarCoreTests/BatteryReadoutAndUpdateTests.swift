@@ -102,7 +102,6 @@ import Testing
         #expect(release.version == AppVersion("0.2.0"))
         #expect(release.pageURL.absoluteString.hasSuffix("/tag/v0.2.0"))
         #expect(release.downloadURL?.lastPathComponent == "Sysbar-0.2.0.zip")
-        #expect(release.notes == ["Faster", "Smaller"])
     }
 
     @Test func ignoresDraftsPrereleasesAndForeignLinks() {
@@ -135,12 +134,10 @@ import Testing
 
     @Test func offersOnlyNewerReleasesThatWereNotSkipped() throws {
         let release = try #require(UpdateCheck.parseRelease(reply()))
-        #expect(UpdateCheck.offer(release, current: AppVersion("0.1.0"), skipped: nil) == release)
-        #expect(UpdateCheck.offer(release, current: AppVersion("0.2.0"), skipped: nil) == nil)
-        #expect(UpdateCheck.offer(release, current: AppVersion("0.3.0"), skipped: nil) == nil)
-        #expect(UpdateCheck.offer(release, current: AppVersion("0.1.0"), skipped: AppVersion("0.2.0")) == nil)
-        #expect(UpdateCheck.offer(release, current: AppVersion("0.1.0"), skipped: AppVersion("0.1.5")) == release)
-        #expect(UpdateCheck.offer(release, current: nil, skipped: nil) == nil)
+        #expect(UpdateCheck.offer(release, current: AppVersion("0.1.0")) == release)
+        #expect(UpdateCheck.offer(release, current: AppVersion("0.2.0")) == nil)
+        #expect(UpdateCheck.offer(release, current: AppVersion("0.3.0")) == nil)
+        #expect(UpdateCheck.offer(release, current: nil) == nil)
     }
 
     @Test func checksAtMostEveryThirtyMinutes() {

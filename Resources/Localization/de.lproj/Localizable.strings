@@ -172,7 +172,6 @@
 "Installing…" = "Wird installiert…";
 "Every 30 minutes" = "Alle 30 Minuten";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Wird nur im Akkubetrieb angezeigt. Bleibt neutral und wechselt mit sinkender Ladung zu Bernstein und Rot.";
-"Skip this version" = "Diese Version überspringen";
 "Sysbar %@ is available" = "Sysbar %@ ist verfügbar";
 "Sysbar is up to date" = "Sysbar ist auf dem neuesten Stand";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar fragt GitHub nur nach der neuesten Version. Über diesen Mac wird nichts gesendet.";
@@ -375,10 +374,8 @@
 "Laptop" = "Laptop";
 "%@ per second" = "%@ pro Sekunde";
 "Close" = "Schließen";
-"Collapsed" = "Eingeklappt";
 "Copy command" = "Befehl kopieren";
 "Cut" = "Ausschneiden";
-"Expanded" = "Ausgeklappt";
 "Fan speed" = "Lüftergeschwindigkeit";
 "Minimize" = "Im Dock ablegen";
 "Paste" = "Einsetzen";

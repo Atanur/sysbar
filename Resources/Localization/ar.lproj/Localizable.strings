@@ -172,7 +172,6 @@
 "Installing…" = "جارٍ التثبيت…";
 "Every 30 minutes" = "كل 30 دقيقة";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "يظهر فقط عند العمل على البطارية. يبقى محايدًا ثم يتحول إلى الكهرماني والأحمر كلما انخفض الشحن.";
-"Skip this version" = "تخطي هذا الإصدار";
 "Sysbar %@ is available" = "يتوفر Sysbar %@";
 "Sysbar is up to date" = "Sysbar محدَّث";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "يسأل Sysbar موقع GitHub عن أحدث إصدار فقط، ولا يُرسَل أي شيء عن هذا الـ Mac.";
@@ -375,10 +374,8 @@
 "Laptop" = "حاسوب محمول";
 "%@ per second" = "%@ في الثانية";
 "Close" = "إغلاق";
-"Collapsed" = "مطوي";
 "Copy command" = "نسخ الأمر";
 "Cut" = "قص";
-"Expanded" = "موسّع";
 "Fan speed" = "سرعة المراوح";
 "Minimize" = "تصغير";
 "Paste" = "لصق";

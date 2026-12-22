@@ -214,9 +214,6 @@ struct PopoverView: View {
     private var systemContent: some View {
         VStack(alignment: .leading, spacing: 12) {
             if !isWide { topBar }
-            if let release = updater.offered {
-                UpdateBanner(updater: updater, release: release)
-            }
             content
         }
     }

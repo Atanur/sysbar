@@ -23,7 +23,6 @@ final class UpdateChecker: ObservableObject {
     private enum Key {
         static let automatic = "checksForUpdates"
         static let lastCheck = "lastUpdateCheck"
-        static let skipped = "skippedUpdateVersion"
     }
 
     /// Lets the menu bar settle after launch before the first automatic check.
@@ -33,7 +32,7 @@ final class UpdateChecker: ObservableObject {
     private static let archiveName = "Sysbar.app"
 
     @Published private(set) var state: State = .idle
-    /// The release suggested in the popover; nil when there is none or the user skipped it.
+    /// The newer release the panel offers; nil when there is none.
     @Published private(set) var offered: ReleaseInfo?
     @Published var isAutomatic: Bool {
         didSet {
@@ -76,7 +75,7 @@ final class UpdateChecker: ObservableObject {
         else { return }
         let release = ReleaseInfo(
             version: version, pageURL: URL(string: "https://github.com/atanur/sysbar/releases")!,
-            downloadURL: nil, notes: ["A made-up release for trying the update controls."]
+            downloadURL: nil
         )
         offered = release
         state = .available(release)
@@ -109,8 +108,7 @@ final class UpdateChecker: ObservableObject {
         Task { await check(userInitiated: false) }
     }
 
-    /// An automatic check respects a skipped version and stays quiet on failure; "Check now"
-    /// shows every result.
+    /// An automatic check stays quiet on failure; "Check now" shows every result.
     func check(userInitiated: Bool) async {
         guard !AppIdentity.isBeta else { return }
         guard state != .checking, state != .installing else { return }
@@ -127,8 +125,7 @@ final class UpdateChecker: ObservableObject {
             guard (response as? HTTPURLResponse)?.statusCode == 200, let release = UpdateCheck.parseRelease(data) else {
                 throw UpdateError.unexpectedReply
             }
-            let skipped = userInitiated ? nil : defaults.string(forKey: Key.skipped).flatMap(AppVersion.init)
-            offered = UpdateCheck.offer(release, current: currentVersion, skipped: skipped)
+            offered = UpdateCheck.offer(release, current: currentVersion)
             state = offered.map(State.available) ?? .upToDate
         } catch {
             guard state == .checking else { return }
@@ -136,17 +133,9 @@ final class UpdateChecker: ObservableObject {
         }
     }
 
-    /// Back to checking automatically, with no version skipped.
+    /// Back to checking automatically.
     func resetToDefaults() {
-        defaults.removeObject(forKey: Key.skipped)
         isAutomatic = true
-    }
-
-    /// Hides the suggestion until a newer release than this one appears.
-    func skip(_ release: ReleaseInfo) {
-        defaults.set(release.version.description, forKey: Key.skipped)
-        offered = nil
-        state = .idle
     }
 
     func openReleasePage(_ release: ReleaseInfo) {
