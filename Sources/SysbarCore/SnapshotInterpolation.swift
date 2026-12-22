@@ -13,6 +13,7 @@ extension Snapshot {
             cpuUsage: lerp(from.cpuUsage, to.cpuUsage, t),
             memory: MemoryReading(
                 usedBytes: lerp(from.memory.usedBytes, to.memory.usedBytes, t),
+                inUseBytes: lerp(from.memory.inUseBytes, to.memory.inUseBytes, t),
                 totalBytes: to.memory.totalBytes,
                 pressure: to.memory.pressure
             ),

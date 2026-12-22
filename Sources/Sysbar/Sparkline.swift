@@ -10,6 +10,8 @@ struct Sparkline: View {
     let range: ClosedRange<Double>?
     let color: Color
     var height: CGFloat = 36
+    /// A second, thinner line on the same scale, such as a total the first is part of.
+    var overlay: [Double]?
 
     var body: some View {
         Canvas { context, size in
@@ -19,11 +21,14 @@ struct Sparkline: View {
             let span = max(upper - lower, .leastNonzeroMagnitude)
             let step = size.width / CGFloat(capacity - 1)
 
-            let points = values.enumerated().map { index, value -> CGPoint in
-                let x = size.width - CGFloat(values.count - 1 - index) * step
-                let fraction = min(max((value - lower) / span, 0), 1)
-                return CGPoint(x: x, y: size.height * (1 - fraction))
+            func plot(_ values: [Double]) -> [CGPoint] {
+                values.enumerated().map { index, value -> CGPoint in
+                    let x = size.width - CGFloat(values.count - 1 - index) * step
+                    let fraction = min(max((value - lower) / span, 0), 1)
+                    return CGPoint(x: x, y: size.height * (1 - fraction))
+                }
             }
+            let points = plot(values)
 
             var line = Path()
             line.addLines(points)
@@ -35,6 +40,12 @@ struct Sparkline: View {
 
             context.fill(area, with: .color(color.opacity(0.15)))
             context.stroke(line, with: .color(color), style: StrokeStyle(lineWidth: 1.5, lineJoin: .round))
+
+            if let overlay, overlay.count > 1 {
+                var second = Path()
+                second.addLines(plot(overlay))
+                context.stroke(second, with: .color(color.opacity(0.55)), style: StrokeStyle(lineWidth: 1, lineJoin: .round))
+            }
         }
         .frame(height: height)
         .accessibilityHidden(true)

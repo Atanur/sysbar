@@ -2,7 +2,6 @@
 
 " or " = " or ";
 "%1$@ %2$@" = "%1$@ %2$@";
-"%1$@ / %2$@ · Pressure %3$@" = "%1$@ / %2$@ · Pressure %3$@";
 "%1$@ free / %2$@" = "%1$@ free / %2$@";
 "%1$@ free of %2$@" = "%1$@ free of %2$@";
 "%1$@ in %2$@" = "%1$@ in %2$@";
@@ -1474,3 +1473,5 @@
 "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort · ⌘G Apps/Processes" = "↩ Quit · ⌘↩ Force Kill · ⌘K Kill All · ⌘R Restart · ⌘C Copy Path · ⌘F Show in Finder · ⌘S Sort · ⌘G Apps/Processes";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port";
 "⇧Return starts a new line." = "⇧Return starts a new line.";
+"%1$@ in use (apps and system) · %2$@ used, with compressed · %3$@ total · Pressure %4$@" = "%1$@ in use (apps and system) · %2$@ used, with compressed · %3$@ total · Pressure %4$@";
+"%1$@ in use (apps and system) · %2$@ used, with compressed" = "%1$@ in use (apps and system) · %2$@ used, with compressed";

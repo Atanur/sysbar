@@ -1,7 +1,6 @@
 /* Sysbar — Dutch. Keys are the English source text. */
 
 "%1$@ %2$@" = "%1$@ %2$@";
-"%1$@ / %2$@ · Pressure %3$@" = "%1$@ / %2$@ · Geheugendruk %3$@";
 "%1$@ free / %2$@" = "%1$@ vrij / %2$@";
 "%1$@ · %2$@ performance + %3$@ efficiency" = "%1$@ · %2$@ performance + %3$@ efficiëntie";
 "%1$@d %2$@h" = "%1$@ d %2$@ u";
@@ -1492,3 +1491,5 @@
 "Showing processes." = "Processen worden getoond.";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Stoppen · ⌘↩ Geforceerd stoppen · ⌘P Bovenliggend stoppen · ⌘N Poort benoemen";
 "Use last pair" = "Laatste talenpaar gebruiken";
+"%1$@ in use (apps and system) · %2$@ used, with compressed · %3$@ total · Pressure %4$@" = "%1$@ in gebruik (apps en systeem) · %2$@ bezet, met gecomprimeerd geheugen · %3$@ totaal · Druk %4$@";
+"%1$@ in use (apps and system) · %2$@ used, with compressed" = "%1$@ in gebruik (apps en systeem) · %2$@ bezet, met gecomprimeerd geheugen";

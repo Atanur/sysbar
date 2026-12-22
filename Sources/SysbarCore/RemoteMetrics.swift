@@ -43,6 +43,8 @@ public struct RemoteRawSample: Equatable, Sendable {
     public var directCPUUsage: Double?
     public var memoryTotalBytes: UInt64?
     public var memoryUsedBytes: UInt64?
+    /// App and wired memory; only a Mac tells it apart from the used figure.
+    public var memoryInUseBytes: UInt64?
     public var uptime: TimeInterval?
     public var network: ByteCounters?
     public var disk: ByteCounters?
@@ -232,11 +234,13 @@ public enum RemoteMetricsParser {
         }
         guard let total = fields["memtotal"]?.first.flatMap({ UInt64($0.trimmingCharacters(in: .whitespaces)) }) else { return }
         sample.memoryTotalBytes = total
-        sample.memoryUsedBytes = macUsedBytes(vmLines: fields["vm"] ?? [])
+        let mac = macMemory(vmLines: fields["vm"] ?? [])
+        sample.memoryUsedBytes = mac?.used
+        sample.memoryInUseBytes = mac?.inUse
     }
 
-    /// Activity Monitor's "Memory Used": app memory (anonymous - purgeable) + wired + compressed.
-    private static func macUsedBytes(vmLines: [String]) -> UInt64? {
+    /// App memory (anonymous - purgeable) + wired, and with compressed added, Activity Monitor's "Memory Used".
+    private static func macMemory(vmLines: [String]) -> (inUse: UInt64, used: UInt64)? {
         guard
             let header = vmLines.first(where: { $0.contains("page size of") }),
             let sizeRange = header.range(of: #"(?<=page size of )[0-9]+"#, options: .regularExpression),
@@ -247,7 +251,7 @@ public enum RemoteMetricsParser {
         else { return nil }
         let purgeable = pages("Pages purgeable", in: vmLines) ?? 0
         let app = anonymous > purgeable ? anonymous - purgeable : 0
-        return (app + wired + compressed) * pageSize
+        return ((app + wired) * pageSize, (app + wired + compressed) * pageSize)
     }
 
     private static func pages(_ key: String, in lines: [String]) -> UInt64? {
@@ -260,6 +264,12 @@ public enum RemoteMetricsParser {
 public struct RemoteMemory: Equatable, Sendable {
     public let usedBytes: UInt64
     public let totalBytes: UInt64
+    /// Nil where the machine does not tell it apart from the used figure, as on Linux.
+    public var inUseBytes: UInt64? = nil
+
+    public var inUseFraction: Double? {
+        inUseBytes.map { totalBytes == 0 ? 0 : Double($0) / Double(totalBytes) }
+    }
 
     public var fraction: Double {
         totalBytes == 0 ? 0 : Double(usedBytes) / Double(totalBytes)
@@ -365,7 +375,7 @@ public struct RemoteTracker {
 
         var memory: RemoteMemory?
         if let used = raw.memoryUsedBytes, let total = raw.memoryTotalBytes {
-            memory = RemoteMemory(usedBytes: used, totalBytes: total)
+            memory = RemoteMemory(usedBytes: used, totalBytes: total, inUseBytes: raw.memoryInUseBytes)
         }
         return RemoteSnapshot(
             timestamp: date, os: raw.os, cores: raw.cores, cpuUsage: cpu, memory: memory,

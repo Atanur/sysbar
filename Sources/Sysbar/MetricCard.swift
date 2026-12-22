@@ -37,6 +37,8 @@ struct MetricCard: View {
     var secondary: [Double]?
     var secondaryTint: Color = FlowColors.outbound
     var readouts: [Readout] = []
+    /// A thinner second line on the same scale as the series.
+    var overlay: [Double]?
     let capacity: Int
     let range: ClosedRange<Double>?
     let tint: Color
@@ -133,7 +135,7 @@ struct MetricCard: View {
                 upperColor: tint, lowerColor: secondaryTint, height: Self.graphHeight
             )
         } else {
-            Sparkline(values: series, capacity: capacity, range: range, color: tint, height: Self.graphHeight)
+            Sparkline(values: series, capacity: capacity, range: range, color: tint, height: Self.graphHeight, overlay: overlay)
         }
     }
 }

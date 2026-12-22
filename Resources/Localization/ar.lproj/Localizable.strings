@@ -1,7 +1,6 @@
 /* Sysbar — Arabic (Modern Standard). Keys are the English source text. */
 
 "%1$@ %2$@" = "%1$@ %2$@";
-"%1$@ / %2$@ · Pressure %3$@" = "%1$@ / %2$@ · ضغط الذاكرة %3$@";
 "%1$@ free / %2$@" = "%1$@ متاح / %2$@";
 "%1$@ · %2$@ performance + %3$@ efficiency" = "%1$@ · %2$@ أداء + %3$@ كفاءة";
 "%1$@d %2$@h" = "%1$@ ي %2$@ س";
@@ -1492,3 +1491,5 @@
 "Showing processes." = "يتم عرض العمليات.";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ إنهاء · ⌘↩ إنهاء قسري · ⌘P إنهاء العملية الأب · ⌘N تسمية المنفذ";
 "Use last pair" = "استخدام آخر زوج";
+"%1$@ in use (apps and system) · %2$@ used, with compressed · %3$@ total · Pressure %4$@" = "%1$@ قيد الاستخدام (التطبيقات والنظام) · %2$@ مشغولة مع المضغوطة · الإجمالي %3$@ · الضغط %4$@";
+"%1$@ in use (apps and system) · %2$@ used, with compressed" = "%1$@ قيد الاستخدام (التطبيقات والنظام) · %2$@ مشغولة مع المضغوطة";

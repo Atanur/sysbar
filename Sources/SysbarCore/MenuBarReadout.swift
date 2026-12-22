@@ -107,8 +107,8 @@ public enum MenuBarReadouts {
             return snapshot.gpuUsage.map { make(Format.percent($0), level: $0, load: LoadLevel(fraction: $0)) }
         case .memory:
             return make(
-                Format.compactGigabytes(snapshot.memory.usedBytes),
-                level: snapshot.memory.fraction,
+                Format.compactGigabytes(snapshot.memory.inUseBytes),
+                level: snapshot.memory.inUseFraction,
                 load: .memory(fraction: snapshot.memory.fraction, pressure: snapshot.memory.pressure)
             )
         case .power:

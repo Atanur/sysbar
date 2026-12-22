@@ -104,12 +104,20 @@ struct RemoteView: View {
     }
 
     private func memoryCard(_ samples: [RemoteSnapshot], _ latest: RemoteSnapshot) -> some View {
-        card(
+        let split = latest.memory?.inUseBytes != nil
+        return card(
             title: L("Memory"), symbol: "memorychip",
-            value: latest.memory.map { Format.gigabytes($0.usedBytes) } ?? "–",
-            note: latest.memory.map { Format.totalMemory($0.totalBytes) } ?? "", help: "",
-            series: samples.compactMap { $0.memory?.fraction }, range: 0...1,
-            load: latest.memory.map { LoadLevel(fraction: $0.fraction) }
+            value: latest.memory.map { Format.gigabytes($0.inUseBytes ?? $0.usedBytes) } ?? "–",
+            note: latest.memory.map { Format.totalMemory($0.totalBytes) } ?? "",
+            help: latest.memory.flatMap { memory in
+                memory.inUseBytes.map {
+                    L("%1$@ in use (apps and system) · %2$@ used, with compressed",
+                      Format.gigabytes($0), Format.gigabytes(memory.usedBytes))
+                }
+            } ?? "",
+            series: samples.compactMap { $0.memory.map { $0.inUseFraction ?? $0.fraction } }, range: 0...1,
+            load: latest.memory.map { LoadLevel(fraction: $0.fraction) },
+            overlay: split ? samples.compactMap { $0.memory?.fraction } : nil
         )
     }
 
@@ -180,12 +188,12 @@ struct RemoteView: View {
         title: String, symbol: String, value: String, unit: String = "", spokenValue: String? = nil,
         note: String, noteColor: Color? = nil, noteSymbol: NoteSymbol? = nil, help: String,
         series: [Double], secondary: [Double]? = nil, secondaryTint: Color = FlowColors.outbound, readouts: [Readout] = [],
-        range: ClosedRange<Double>?, load: LoadLevel?, tint: Color? = nil
+        range: ClosedRange<Double>?, load: LoadLevel?, tint: Color? = nil, overlay: [Double]? = nil
     ) -> some View {
         MetricCard(
             title: title, symbol: symbol, value: value, unit: unit, spokenValue: spokenValue, note: note,
             noteColor: noteColor, noteSymbol: noteSymbol,
-            series: series, secondary: secondary, secondaryTint: secondaryTint, readouts: readouts,
+            series: series, secondary: secondary, secondaryTint: secondaryTint, readouts: readouts, overlay: overlay,
             capacity: monitor.history.capacity, range: range,
             tint: tint ?? load?.cardColor ?? FlowColors.inbound, help: help
         )
