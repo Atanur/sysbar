@@ -1,0 +1,94 @@
+{
+ "general": [
+  "Language, startup, updates and reset",
+  "Reset all settings"
+ ],
+ "notch": [
+  "Where Sysbar lives, and what sits beside",
+  "Show Sysbar in"
+ ],
+ "extensions": [
+  "Every feature, and whether it is on",
+  "An extension you add runs JavaScript"
+ ],
+ "devices": [
+  "This Mac and the machines Sysbar watches over",
+  "A machine you add is watched over SSH"
+ ],
+ "about": [
+  "A system monitor that lives around the notch",
+  "Report a problem"
+ ],
+ "system": [
+  "The processor, memory, disk, network, battery",
+  "Card layout"
+ ],
+ "fans": [
+  "Temperature readings and fan control",
+  "Warn about heat"
+ ],
+ "keepAwake": [
+  "Keeps the Mac from sleeping",
+  "End on low battery"
+ ],
+ "shelf": [
+  "Keeps files and copies close at hand",
+  "Activate with shake gesture"
+ ],
+ "clipboard": [
+  "Keeps what you copy, on this Mac only",
+  "Items to keep"
+ ],
+ "timer": [
+  "Focus rounds, countdowns and a stopwatch",
+  "Long break after"
+ ],
+ "switcher": [
+  "Every open window under the notch",
+  "Window previews"
+ ],
+ "commandBar": [
+  "Apps, files, tools and Sysbar",
+  "Maximum results"
+ ],
+ "arrange": [
+  "Moves and sizes the front window",
+  "Restore when displays change"
+ ],
+ "dictation": [
+  "Speak, and the words are typed where you are",
+  "Spoken language"
+ ],
+ "meetings": [
+  "Record calls and write them down",
+  "Keep the audio"
+ ],
+ "agentUsage": [
+  "How much of your coding tools",
+  "Read the limits"
+ ],
+ "textRecognition": [
+  "Reads the text in a region you draw",
+  "Remove Text from screen"
+ ],
+ "keyboardLight": [
+  "Makes the keyboard backlight react",
+  "Flash when a timer ends"
+ ],
+ "colorPicker": [
+  "Picks a color from the screen",
+  "Menu bar button"
+ ],
+ "profiles": [
+  "settings on and off for you",
+  "Creates a profile and opens its editor"
+ ],
+ "thisMac": [
+  "Its name is shown on its tab in the popover",
+  "Cores"
+ ],
+ "findDevices": [
+  "Macs on this network and machines in your Tailscale",
+  "Look for Macs on this network"
+ ]
+}
