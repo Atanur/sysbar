@@ -1,7 +1,6 @@
 /* Sysbar — Brazilian Portuguese. Keys are the English source text. */
 
 "%1$@ %2$@" = "%1$@ %2$@";
-"%1$@ / %2$@ · Pressure %3$@" = "%1$@ / %2$@ · Pressão %3$@";
 "%1$@ free / %2$@" = "%1$@ livres / %2$@";
 "%1$@ · %2$@ performance + %3$@ efficiency" = "%1$@ · %2$@ de desempenho + %3$@ de eficiência";
 "%1$@d %2$@h" = "%1$@ d %2$@ h";
@@ -1492,3 +1491,5 @@
 "Showing processes." = "Mostrando processos.";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ Encerrar · ⌘↩ Forçar encerramento · ⌘P Encerrar pai · ⌘N Nomear porta";
 "Use last pair" = "Usar o último par";
+"· %@ used" = "· %@ ocupada";
+"%1$@ in use (apps and system) · %2$@ used, with compressed · %3$@ total · Pressure %4$@" = "%1$@ em uso (apps e sistema) · %2$@ ocupada, com a comprimida · %3$@ no total · Pressão %4$@";

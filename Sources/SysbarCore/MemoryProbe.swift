@@ -15,10 +15,15 @@ public struct VMPages: Equatable, Sendable {
 }
 
 public enum MemoryProbe {
-    /// Activity Monitor's "Memory Used": app memory (internal - purgeable) + wired + compressed.
-    public static func usedBytes(pages: VMPages, pageSize: UInt64) -> UInt64 {
+    /// App memory (internal - purgeable) + wired.
+    public static func inUseBytes(pages: VMPages, pageSize: UInt64) -> UInt64 {
         let appPages = pages.internal > pages.purgeable ? pages.internal - pages.purgeable : 0
-        return (appPages + pages.wired + pages.compressed) * pageSize
+        return (appPages + pages.wired) * pageSize
+    }
+
+    /// Activity Monitor's "Memory Used": app memory + wired + compressed.
+    public static func usedBytes(pages: VMPages, pageSize: UInt64) -> UInt64 {
+        inUseBytes(pages: pages, pageSize: pageSize) + pages.compressed * pageSize
     }
 
     public static func read() -> MemoryReading? {
@@ -26,6 +31,7 @@ public enum MemoryProbe {
         let level = sysctlValue("kern.memorystatus_vm_pressure_level", as: Int32.self) ?? 1
         return MemoryReading(
             usedBytes: usedBytes(pages: pages, pageSize: UInt64(getpagesize())),
+            inUseBytes: inUseBytes(pages: pages, pageSize: UInt64(getpagesize())),
             totalBytes: total,
             pressure: MemoryPressure(kernelLevel: level)
         )

@@ -14,18 +14,26 @@ public enum MemoryPressure: Equatable, Sendable {
 }
 
 public struct MemoryReading: Equatable, Sendable {
+    /// Activity Monitor's "Memory Used": what is in use plus the compressed pages.
     public let usedBytes: UInt64
+    /// App and wired memory: what is in RAM uncompressed.
+    public let inUseBytes: UInt64
     public let totalBytes: UInt64
     public let pressure: MemoryPressure
 
-    public init(usedBytes: UInt64, totalBytes: UInt64, pressure: MemoryPressure) {
+    public init(usedBytes: UInt64, inUseBytes: UInt64? = nil, totalBytes: UInt64, pressure: MemoryPressure) {
         self.usedBytes = usedBytes
+        self.inUseBytes = inUseBytes ?? usedBytes
         self.totalBytes = totalBytes
         self.pressure = pressure
     }
 
     public var fraction: Double {
         totalBytes == 0 ? 0 : Double(usedBytes) / Double(totalBytes)
+    }
+
+    public var inUseFraction: Double {
+        totalBytes == 0 ? 0 : Double(inUseBytes) / Double(totalBytes)
     }
 }
 

@@ -1,7 +1,6 @@
 /* Sysbar — Simplified Chinese. Keys are the English source text. */
 
 "%1$@ %2$@" = "%1$@ %2$@";
-"%1$@ / %2$@ · Pressure %3$@" = "%1$@ / %2$@ · 内存压力 %3$@";
 "%1$@ free / %2$@" = "可用 %1$@ / %2$@";
 "%1$@ · %2$@ performance + %3$@ efficiency" = "%1$@ · %2$@ 个性能核心 + %3$@ 个能效核心";
 "%1$@d %2$@h" = "%1$@天 %2$@小时";
@@ -1492,3 +1491,5 @@
 "Showing processes." = "正在显示进程。";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ 退出 · ⌘↩ 强制退出 · ⌘P 退出父进程 · ⌘N 命名端口";
 "Use last pair" = "使用上次的语言组合";
+"· %@ used" = "· 已占用 %@";
+"%1$@ in use (apps and system) · %2$@ used, with compressed · %3$@ total · Pressure %4$@" = "使用中 %1$@（应用和系统）· 含压缩内存共占用 %2$@ · 总计 %3$@ · 压力 %4$@";

@@ -508,15 +508,18 @@ struct PopoverView: View {
     /// graph colour.
     private func memoryCard(_ samples: [Snapshot], _ latest: Snapshot?) -> some View {
         let tooltip = latest.map {
-            L("%1$@ / %2$@ · Pressure %3$@",
-              Format.gigabytes($0.memory.usedBytes), Format.gigabytes($0.memory.totalBytes), pressureText($0.memory.pressure))
+            L("%1$@ in use (apps and system) · %2$@ used, with compressed · %3$@ total · Pressure %4$@",
+              Format.gigabytes($0.memory.inUseBytes), Format.gigabytes($0.memory.usedBytes),
+              Format.gigabytes($0.memory.totalBytes), pressureText($0.memory.pressure))
         } ?? ""
         return card(
             .memory, title: L("Memory"), symbol: "memorychip",
-            value: latest.map { Format.gigabytes($0.memory.usedBytes) } ?? "–",
+            value: latest.map { Format.gigabytes($0.memory.inUseBytes) } ?? "–",
+            unit: latest.map { L("· %@ used", Format.gigabytes($0.memory.usedBytes)) } ?? "",
             note: latest.map { Format.totalMemory($0.memory.totalBytes) } ?? "", help: tooltip,
-            series: samples.map(\.memory.fraction), range: 0...1,
-            load: latest.map { .memory(fraction: $0.memory.fraction, pressure: $0.memory.pressure) }
+            series: samples.map(\.memory.inUseFraction), range: 0...1,
+            load: latest.map { .memory(fraction: $0.memory.fraction, pressure: $0.memory.pressure) },
+            overlay: samples.map(\.memory.fraction)
         )
     }
 
@@ -594,12 +597,12 @@ struct PopoverView: View {
         _ metric: MenuBarMetric, title: String, symbol: String, value: String, unit: String = "",
         spokenValue: String? = nil, note: String, noteColor: Color? = nil, noteSymbol: NoteSymbol? = nil, help: String, series: [Double],
         secondary: [Double]? = nil, secondaryTint: Color = FlowColors.outbound, readouts: [Readout] = [],
-        range: ClosedRange<Double>?, load: LoadLevel?, tint: Color? = nil
+        range: ClosedRange<Double>?, load: LoadLevel?, tint: Color? = nil, overlay: [Double]? = nil
     ) -> some View {
         MetricCard(
             title: title, symbol: symbol, value: value, unit: unit, spokenValue: spokenValue, note: note,
             noteColor: noteColor, noteSymbol: noteSymbol,
-            series: series, secondary: secondary, secondaryTint: secondaryTint, readouts: readouts,
+            series: series, secondary: secondary, secondaryTint: secondaryTint, readouts: readouts, overlay: overlay,
             capacity: model.history.capacity, range: range,
             tint: tint ?? load?.cardColor ?? FlowColors.inbound,
             help: help.isEmpty ? L("Show details") : L("%@\nClick to show details", help),

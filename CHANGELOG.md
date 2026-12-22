@@ -5,6 +5,7 @@ Settings › About, and the website and GitHub releases show the same text.
 
 ## Unreleased
 
+- **Memory in use, beside what is taken.** The Memory card shows app and system memory in large figures and Memory Used, which adds compressed pages, beside it. The menu bar and the notch show the first. Remote Macs do the same.
 - **The Load card is gone.** It mostly repeated the CPU card, so it has been removed from this Mac and from remote devices.
 
 ## 0.25.0 — 2026-12-22
