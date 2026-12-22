@@ -4,8 +4,8 @@ import SysbarCore
 
 /// Looks for a newer release on GitHub and, when the user agrees, installs it.
 ///
-/// A check is one small HTTPS request for the latest release, made at most once a day (or when
-/// "Check now" is pressed); nothing about this Mac is sent. Installing downloads the release
+/// A check is one small HTTPS request for the latest release, made at launch, every 30 minutes and when
+/// "Check now" is pressed; nothing about this Mac is sent. Installing downloads the release
 /// archive, accepts it only if it is signed by the same developer as the running app and holds the
 /// expected version, swaps the app bundle in place and relaunches. When the app cannot be replaced
 /// (no write access, or a development build) the release page is opened instead.
@@ -28,8 +28,8 @@ final class UpdateChecker: ObservableObject {
 
     /// Lets the menu bar settle after launch before the first automatic check.
     private static let firstCheckDelay: Duration = .seconds(30)
-    /// How often the app looks at whether a day has passed since the last check.
-    private static let wakeInterval: TimeInterval = 60 * 60
+    /// How often the app looks at whether the next check is due: short, so a check is at most this late.
+    private static let wakeInterval: TimeInterval = 60
     private static let archiveName = "Sysbar.app"
 
     @Published private(set) var state: State = .idle
@@ -62,7 +62,24 @@ final class UpdateChecker: ObservableObject {
     }
 
     func start() {
+        if AppIdentity.isBeta { offerFakeRelease() }
         schedule()
+    }
+
+    /// For trying the update controls in Sysbar Beta, which never updates itself:
+    /// `--fake-update 9.9.9` offers a made-up release and only pretends to install it.
+    private func offerFakeRelease() {
+        let arguments = CommandLine.arguments
+        guard
+            let flag = arguments.firstIndex(of: "--fake-update"), flag + 1 < arguments.count,
+            let version = AppVersion(arguments[flag + 1])
+        else { return }
+        let release = ReleaseInfo(
+            version: version, pageURL: URL(string: "https://github.com/atanur/sysbar/releases")!,
+            downloadURL: nil, notes: ["A made-up release for trying the update controls."]
+        )
+        offered = release
+        state = .available(release)
     }
 
     // MARK: Checking
@@ -78,9 +95,11 @@ final class UpdateChecker: ObservableObject {
         timer.tolerance = Self.wakeInterval / 10
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
+        // Whatever the last check's time: the offered release is not kept across launches.
         Task { [weak self] in
             try? await Task.sleep(for: Self.firstCheckDelay)
-            self?.checkIfDue()
+            guard let self, self.isAutomatic else { return }
+            await self.check(userInitiated: false)
         }
     }
 
@@ -97,6 +116,8 @@ final class UpdateChecker: ObservableObject {
         guard state != .checking, state != .installing else { return }
         let previous = state
         state = .checking
+        // Counted when it starts: a failing check must not be retried every time the timer fires.
+        defaults.set(Date(), forKey: Key.lastCheck)
         do {
             var request = URLRequest(url: UpdateCheck.latestReleaseURL)
             request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -106,7 +127,6 @@ final class UpdateChecker: ObservableObject {
             guard (response as? HTTPURLResponse)?.statusCode == 200, let release = UpdateCheck.parseRelease(data) else {
                 throw UpdateError.unexpectedReply
             }
-            defaults.set(Date(), forKey: Key.lastCheck)
             let skipped = userInitiated ? nil : defaults.string(forKey: Key.skipped).flatMap(AppVersion.init)
             offered = UpdateCheck.offer(release, current: currentVersion, skipped: skipped)
             state = offered.map(State.available) ?? .upToDate
@@ -136,7 +156,7 @@ final class UpdateChecker: ObservableObject {
     // MARK: Installing
 
     func install(_ release: ReleaseInfo) async {
-        guard !AppIdentity.isBeta else { return }
+        if AppIdentity.isBeta { return await pretendToInstall() }
         guard state != .installing, state != .checking else { return }
         guard let archive = release.downloadURL, Self.canReplaceRunningApp else {
             openReleasePage(release)
@@ -155,6 +175,18 @@ final class UpdateChecker: ObservableObject {
             try Self.relaunch()
             // Still running: quitting was put off. The new copy is in place and opens once Sysbar quits.
             state = .failed(L("Quit and reopen Sysbar to finish updating."))
+        } catch {
+            state = .failed(L("The update could not be installed: %@", error.localizedDescription))
+        }
+    }
+
+    /// The fake release's install: waits as a download would, then relaunches without the flag.
+    private func pretendToInstall() async {
+        guard state != .installing else { return }
+        state = .installing
+        try? await Task.sleep(for: .seconds(4))
+        do {
+            try Self.relaunch()
         } catch {
             state = .failed(L("The update could not be installed: %@", error.localizedDescription))
         }

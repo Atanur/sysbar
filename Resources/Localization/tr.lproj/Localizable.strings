@@ -170,7 +170,7 @@
 "Could not check for updates: %@" = "Güncellemeler denetlenemedi: %@";
 "GitHub sent an unexpected reply." = "GitHub beklenmeyen bir yanıt gönderdi.";
 "Installing…" = "Yükleniyor…";
-"Once a day" = "Günde bir kez";
+"Every 30 minutes" = "30 dakikada bir";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Yalnızca pille çalışırken gösterilir. Nötr kalır; şarj azaldıkça kehribar ve kırmızıya döner.";
 "Skip this version" = "Bu sürümü atla";
 "Sysbar %@ is available" = "Sysbar %@ hazır";

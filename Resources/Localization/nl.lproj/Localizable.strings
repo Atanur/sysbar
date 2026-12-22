@@ -170,7 +170,7 @@
 "Could not check for updates: %@" = "Kon niet naar updates zoeken: %@";
 "GitHub sent an unexpected reply." = "GitHub gaf een onverwacht antwoord.";
 "Installing…" = "Installeren…";
-"Once a day" = "Eén keer per dag";
+"Every 30 minutes" = "Elke 30 minuten";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Alleen zichtbaar op batterij. Blijft neutraal en kleurt amber en rood naarmate de lading afneemt.";
 "Skip this version" = "Deze versie overslaan";
 "Sysbar %@ is available" = "Sysbar %@ is beschikbaar";

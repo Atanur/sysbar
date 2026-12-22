@@ -46,12 +46,19 @@ public struct ReleaseInfo: Equatable, Sendable {
     public let downloadURL: URL?
     /// The release's notes as plain items, shown before updating; empty when it has none.
     public let notes: [String]
+
+    public init(version: AppVersion, pageURL: URL, downloadURL: URL?, notes: [String]) {
+        self.version = version
+        self.pageURL = pageURL
+        self.downloadURL = downloadURL
+        self.notes = notes
+    }
 }
 
 public enum UpdateCheck {
     public static let latestReleaseURL = URL(string: "https://api.github.com/repos/atanur/sysbar/releases/latest")!
     /// Automatic checks happen at most this often.
-    public static let checkInterval: TimeInterval = 24 * 60 * 60
+    public static let checkInterval: TimeInterval = 30 * 60
     /// Only links into this repository are ever opened or downloaded.
     private static let repositoryPath = "/atanur/sysbar/"
     /// The update banner shows at most this many of a release's notes.

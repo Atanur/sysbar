@@ -80,6 +80,42 @@ struct UpdateBanner: View {
     }
 }
 
+/// Beside Settings while a release is on offer, on every tab: a click installs it.
+struct UpdateButton: View {
+    @ObservedObject var updater: UpdateChecker
+    let release: ReleaseInfo
+    /// The side of an icon under the notch; nil in the menu bar's popover.
+    let side: CGFloat?
+
+    var body: some View {
+        Group {
+            if updater.state == .installing {
+                ProgressView().controlSize(.small)
+                    .frame(width: side, height: side)
+                    .help(L("Installing…"))
+                    .accessibilityLabel(L("Installing…"))
+            } else {
+                Button { Task { await updater.install(release) } } label: {
+                    Image(systemName: "arrow.down.circle.fill")
+                        .font(side.map { Font.system(size: $0 * 0.55) } ?? .body)
+                        .frame(width: side, height: side)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(PressScaleButtonStyle())
+                .foregroundStyle(.tint)
+                .help(help)
+                .accessibilityLabel(help)
+            }
+        }
+    }
+
+    /// The last failure, so it can be read on the tabs without the banner.
+    private var help: String {
+        if case .failed(let message) = updater.state { return message }
+        return L("Sysbar %@ is available", release.version.description)
+    }
+}
+
 /// The General page's update controls: the automatic check and a manual one with its result.
 struct UpdateSettingsGroup: View {
     @ObservedObject var updater: UpdateChecker
@@ -89,7 +125,7 @@ struct UpdateSettingsGroup: View {
             title: L("Updates"),
             footer: L("Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent.")
         ) {
-            SettingsRow(title: L("Check automatically"), subtitle: L("Once a day")
+            SettingsRow(title: L("Check automatically"), subtitle: L("Every 30 minutes")
             ) {
                 RowToggle(isOn: $updater.isAutomatic)
             }

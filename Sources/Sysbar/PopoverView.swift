@@ -324,7 +324,15 @@ struct PopoverView: View {
         Image(systemName: section.symbol)
     }
 
+    /// Settings, with the update's button before it while there is one to install.
     private var settingsButton: some View {
+        HStack(spacing: isWide ? 4 : 2) {
+            if let release = updater.offered { UpdateButton(updater: updater, release: release, side: isWide ? topRow.iconSide : nil) }
+            gearButton
+        }
+    }
+
+    private var gearButton: some View {
         // Under the notch it is as big as an ear's icon; in the menu bar's popover it is a plain button.
         let side: CGFloat? = isWide ? topRow.iconSide : nil
         return Button { onSettings(settingsPage) } label: {

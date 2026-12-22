@@ -170,7 +170,7 @@
 "Could not check for updates: %@" = "无法检查更新：%@";
 "GitHub sent an unexpected reply." = "GitHub 返回了意外的响应。";
 "Installing…" = "正在安装…";
-"Once a day" = "每天一次";
+"Every 30 minutes" = "每 30 分钟";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "仅在使用电池时显示。保持中性色，电量降低时依次变为琥珀色和红色。";
 "Skip this version" = "跳过此版本";
 "Sysbar %@ is available" = "Sysbar %@ 现已推出";

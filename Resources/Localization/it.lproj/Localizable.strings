@@ -170,7 +170,7 @@
 "Could not check for updates: %@" = "Impossibile cercare aggiornamenti: %@";
 "GitHub sent an unexpected reply." = "GitHub ha inviato una risposta inattesa.";
 "Installing…" = "Installazione…";
-"Once a day" = "Una volta al giorno";
+"Every 30 minutes" = "Ogni 30 minuti";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Visibile solo a batteria. Resta neutro, poi passa all'ambra e al rosso man mano che la carica scende.";
 "Skip this version" = "Salta questa versione";
 "Sysbar %@ is available" = "Sysbar %@ è disponibile";

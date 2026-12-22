@@ -143,10 +143,11 @@ import Testing
         #expect(UpdateCheck.offer(release, current: nil, skipped: nil) == nil)
     }
 
-    @Test func checksAtMostOnceADay() {
+    @Test func checksAtMostEveryThirtyMinutes() {
         let now = Date(timeIntervalSinceReferenceDate: 1_000_000)
         #expect(UpdateCheck.isDue(lastCheck: nil, now: now))
-        #expect(!UpdateCheck.isDue(lastCheck: now.addingTimeInterval(-3_600), now: now))
+        #expect(!UpdateCheck.isDue(lastCheck: now.addingTimeInterval(-29 * 60), now: now))
+        #expect(UpdateCheck.isDue(lastCheck: now.addingTimeInterval(-30 * 60), now: now))
         #expect(UpdateCheck.isDue(lastCheck: now.addingTimeInterval(-UpdateCheck.checkInterval), now: now))
         #expect(UpdateCheck.isDue(lastCheck: now.addingTimeInterval(86_400 * 3), now: now))
     }

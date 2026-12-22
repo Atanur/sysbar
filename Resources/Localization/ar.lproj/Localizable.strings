@@ -170,7 +170,7 @@
 "Could not check for updates: %@" = "تعذّر التحقق من وجود تحديثات: %@";
 "GitHub sent an unexpected reply." = "أرسل GitHub ردًا غير متوقع.";
 "Installing…" = "جارٍ التثبيت…";
-"Once a day" = "مرة يوميًا";
+"Every 30 minutes" = "كل 30 دقيقة";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "يظهر فقط عند العمل على البطارية. يبقى محايدًا ثم يتحول إلى الكهرماني والأحمر كلما انخفض الشحن.";
 "Skip this version" = "تخطي هذا الإصدار";
 "Sysbar %@ is available" = "يتوفر Sysbar %@";
