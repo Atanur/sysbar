@@ -16,12 +16,6 @@ public struct ByteCounters: Equatable, Sendable {
     public let sent: UInt64
 }
 
-public struct LoadAverage: Equatable, Sendable {
-    public let one: Double
-    public let five: Double
-    public let fifteen: Double
-}
-
 public struct RemoteProcess: Equatable, Sendable {
     public let name: String
     /// Share of a single core.
@@ -49,7 +43,6 @@ public struct RemoteRawSample: Equatable, Sendable {
     public var directCPUUsage: Double?
     public var memoryTotalBytes: UInt64?
     public var memoryUsedBytes: UInt64?
-    public var load: LoadAverage?
     public var uptime: TimeInterval?
     public var network: ByteCounters?
     public var disk: ByteCounters?
@@ -100,7 +93,6 @@ public enum RemoteMetricsParser {
         sample.linuxTicks = fields["cpu"]?.first.flatMap(ticks)
         sample.directCPUUsage = fields["cpuline"]?.first.flatMap(usage(fromTopLine:))
         applyMemory(from: fields, to: &sample)
-        sample.load = fields["load"]?.first.flatMap(loadAverage)
         sample.uptime = uptime(from: fields)
         sample.network = fields["net"]?.first.flatMap(counters)
         sample.disk = fields["disk"]?.first.flatMap(counters)
@@ -176,12 +168,6 @@ public enum RemoteMetricsParser {
               let idle = Double(line[range])
         else { return nil }
         return min(max((100 - idle) / 100, 0), 1)
-    }
-
-    private static func loadAverage(_ value: String) -> LoadAverage? {
-        let numbers = words(value).compactMap { Double($0) }
-        guard numbers.count >= 3 else { return nil }
-        return LoadAverage(one: numbers[0], five: numbers[1], fifteen: numbers[2])
     }
 
     private static func counters(_ value: String) -> ByteCounters? {
@@ -287,7 +273,6 @@ public struct RemoteSnapshot: Equatable, Sendable {
     public let cores: Int
     public let cpuUsage: Double?
     public let memory: RemoteMemory?
-    public let load: LoadAverage?
     public let uptime: TimeInterval?
     public let network: IOThroughput?
     public let disk: IOThroughput?
@@ -311,20 +296,14 @@ public struct RemoteSnapshot: Equatable, Sendable {
 
     /// Whole-machine power: a remote Mac reports the chip's draw, not the wall.
     public var headlinePower: Double? { power?.packageTotal }
-
-    /// One-minute load per core: 1 means every core is busy on average.
-    public var loadFraction: Double? {
-        guard let load, cores > 0 else { return nil }
-        return load.one / Double(cores)
-    }
 }
 
 /// The cards a remote machine can show, in their default order. Each device keeps its own choice and order.
 public enum RemoteCard: String, CaseIterable, Sendable {
-    case cpu, memory, load, network, disk, gpu, power
+    case cpu, memory, network, disk, gpu, power
 
     /// Cards every machine reports, so they can be drawn before its first sample arrives.
-    public static let alwaysReported: [RemoteCard] = [.cpu, .memory, .load, .network]
+    public static let alwaysReported: [RemoteCard] = [.cpu, .memory, .network]
 
     /// Cards that have something to show for these samples. Disk and GPU exist only on machines
     /// that report them (Linux servers report disk, those with an NVIDIA card report GPU).
@@ -334,7 +313,7 @@ public enum RemoteCard: String, CaseIterable, Sendable {
             case .disk: samples.contains { $0.reportsDisk }
             case .gpu: samples.contains { $0.gpuUsage != nil }
             case .power: samples.contains { $0.headlinePower != nil || $0.battery != nil }
-            case .cpu, .memory, .load, .network: alwaysReported.contains(card)
+            case .cpu, .memory, .network: alwaysReported.contains(card)
             }
         }
     }
@@ -347,7 +326,6 @@ public enum RemoteCard: String, CaseIterable, Sendable {
         let hasValue = switch self {
         case .cpu: latest.cpuUsage != nil
         case .memory: latest.memory != nil
-        case .load: latest.load != nil
         case .network: latest.network != nil
         case .disk: latest.disk != nil
         case .gpu: latest.gpuUsage != nil
@@ -390,7 +368,7 @@ public struct RemoteTracker {
             memory = RemoteMemory(usedBytes: used, totalBytes: total)
         }
         return RemoteSnapshot(
-            timestamp: date, os: raw.os, cores: raw.cores, cpuUsage: cpu, memory: memory, load: raw.load,
+            timestamp: date, os: raw.os, cores: raw.cores, cpuUsage: cpu, memory: memory,
             uptime: raw.uptime, network: network, disk: disk, reportsDisk: raw.disk != nil,
             diskSpace: raw.diskSpace, diskSpaceExcludesPurgeable: raw.diskSpaceExcludesPurgeable,
             gpuUsage: raw.gpuUsage, cpuTemperature: raw.cpuTemperature, power: raw.power, battery: raw.battery,

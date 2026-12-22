@@ -149,11 +149,6 @@ struct NotchPreviewPanel: View {
 
     private static func sample(_ metric: LocalCard) -> Sample {
         switch metric {
-        case .load:
-            Sample(
-                value: "31%", note: L("Cores: %@", "8"),
-                series: wave(0.31, swing: 0.1, phase: 8), tint: LoadLevel.low.cardColor
-            )
         case .cpu:
             Sample(value: "23", unit: "%", note: "52°C", series: wave(0.3, swing: 0.14, phase: 0), tint: LoadLevel.low.cardColor)
         case .gpu:

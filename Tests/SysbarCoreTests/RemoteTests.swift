@@ -76,7 +76,6 @@ proc=1.0 3000 ps
         #expect(raw.linuxTicks == LinuxCPUTicks(busy: 1000 + 20 + 300 + 0 + 10 + 0, idle: 5000 + 100))
         #expect(raw.memoryTotalBytes == 8_000_000 * 1_024)
         #expect(raw.memoryUsedBytes == 2_000_000 * 1_024)
-        #expect(raw.load == LoadAverage(one: 0.52, five: 0.40, fifteen: 0.35))
         #expect(raw.uptime == 93_784.12)
         #expect(raw.network == ByteCounters(received: 1_500_000, sent: 600_000))
         #expect(raw.disk == ByteCounters(received: 2_000_000, sent: 1_000_000))
@@ -96,7 +95,6 @@ proc=1.0 3000 ps
         #expect(raw.memoryTotalBytes == 17_179_869_184)
         // (anonymous - purgeable + wired + compressor) pages of 16 KiB
         #expect(raw.memoryUsedBytes == UInt64(180_000 - 10_000 + 90_000 + 60_000) * 16_384)
-        #expect(raw.load == LoadAverage(one: 1.23, five: 1.45, fifteen: 1.67))
         #expect(raw.uptime == 3_600)
         #expect(raw.network == ByteCounters(received: 9_000, sent: 3_000))
         #expect(raw.disk == nil)
@@ -117,7 +115,6 @@ proc=1.0 3000 ps
 
         #expect(raw.cores == 0)
         #expect(raw.memoryTotalBytes == nil)
-        #expect(raw.load == nil)
     }
 }
 
@@ -145,14 +142,12 @@ proc=1.0 3000 ps
 
         #expect(snapshot.cpuUsage == (100 - 85.96) / 100)
         #expect(snapshot.memory?.totalBytes == 17_179_869_184)
-        #expect(snapshot.load?.one == 1.23)
     }
 
     @Test func loadPerCoreDrivesTheLoadLevel() throws {
         var tracker = RemoteTracker()
         let snapshot = tracker.ingest(try #require(RemoteMetricsParser.parse(macOutput)), atNanos: 0, date: .distantPast)
 
-        #expect(snapshot.loadFraction == 1.23 / 10)
     }
 }
 
@@ -345,8 +340,8 @@ proc=1.0 3000 ps
         let mac = macTracker.ingest(try #require(RemoteMetricsParser.parse(macOutput)), atNanos: 0, date: .distantPast)
 
         // Disk is reported on the very first sample even though its rate needs a second one.
-        #expect(RemoteCard.available(in: [linux]) == [.cpu, .memory, .load, .network, .disk, .gpu])
-        #expect(RemoteCard.available(in: [mac]) == [.cpu, .memory, .load, .network])
+        #expect(RemoteCard.available(in: [linux]) == [.cpu, .memory, .network, .disk, .gpu])
+        #expect(RemoteCard.available(in: [mac]) == [.cpu, .memory, .network])
     }
 
     @Test func powerIsAvailableOnlyWhenTheMacReportsIt() throws {
@@ -355,7 +350,7 @@ proc=1.0 3000 ps
         let mac = tracker.ingest(raw, atNanos: 0, date: .distantPast)
 
         #expect(mac.headlinePower == 1.103)
-        #expect(RemoteCard.available(in: [mac]) == [.cpu, .memory, .load, .network, .power])
+        #expect(RemoteCard.available(in: [mac]) == [.cpu, .memory, .network, .power])
     }
 }
 
