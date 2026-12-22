@@ -66,7 +66,6 @@
 "Load average" = "平均负载";
 "Cores: %@" = "核心：%@";
 "Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "平均负载：%1$@ · %2$@ · %3$@（1、5、15 分钟）";
-"Above 100% work is waiting for a core." = "超过 100% 表示有任务在等待核心。";
 "On Linux, load also counts waiting for disks." = "在 Linux 上，负载还包括等待磁盘的任务。";
 "Low" = "低";
 "Measuring…" = "正在测量…";

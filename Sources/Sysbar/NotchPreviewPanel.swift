@@ -151,7 +151,7 @@ struct NotchPreviewPanel: View {
         switch metric {
         case .load:
             Sample(
-                value: "31%", note: L("Cores: %@", "8"),
+                value: "31%",
                 series: wave(0.31, swing: 0.1, phase: 8), tint: LoadLevel.low.cardColor
             )
         case .cpu:

@@ -120,7 +120,7 @@ struct RemoteView: View {
         )
         return card(
             title: L("Load"), symbol: "gauge.with.dots.needle.33percent",
-            value: content.value, note: content.note, help: content.help,
+            value: content.value, note: "", help: content.help,
             series: content.series, range: content.range, load: content.load
         )
     }

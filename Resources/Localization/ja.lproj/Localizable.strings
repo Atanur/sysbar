@@ -66,7 +66,6 @@
 "Load average" = "ロードアベレージ";
 "Cores: %@" = "コア数: %@";
 "Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "ロードアベレージ: %1$@ · %2$@ · %3$@（1分、5分、15分）";
-"Above 100% work is waiting for a core." = "100%を超えると、コアの空きを待つ処理があります。";
 "On Linux, load also counts waiting for disks." = "Linuxでは、ディスクの待ち時間も負荷に含まれます。";
 "Low" = "低";
 "Measuring…" = "計測中…";

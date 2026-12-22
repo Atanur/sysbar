@@ -3,6 +3,10 @@
 What changed in each release of Sysbar, newest first. The app shows the notes of its own version in
 Settings › About, and the website and GitHub releases show the same text.
 
+## Unreleased
+
+- **Load stays between 0 and 100%.** The Load card now stops at 100% and no longer shows the core count in its header; the tooltip still has the raw averages and the cores.
+
 ## 0.25.0 — 2026-12-22
 
 - **A download button beside Settings.** When a new version is out, the panel shows a download button next to the gear, on every tab; one click installs it. It replaces the update banner, so "Skip this version" is gone.

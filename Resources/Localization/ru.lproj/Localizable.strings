@@ -66,7 +66,6 @@
 "Load average" = "Средняя нагрузка";
 "Cores: %@" = "Ядра: %@";
 "Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Средняя нагрузка: %1$@ · %2$@ · %3$@ (1, 5 и 15 мин)";
-"Above 100% work is waiting for a core." = "Выше 100% задачи ждут свободное ядро.";
 "On Linux, load also counts waiting for disks." = "В Linux нагрузка учитывает и ожидание дисков.";
 "Low" = "Низкая";
 "Measuring…" = "Измерение…";

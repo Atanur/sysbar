@@ -66,7 +66,6 @@
 "Load average" = "Carga média";
 "Cores: %@" = "Núcleos: %@";
 "Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Carga média: %1$@ · %2$@ · %3$@ (1, 5 e 15 min)";
-"Above 100% work is waiting for a core." = "Acima de 100% há trabalho esperando por um núcleo.";
 "On Linux, load also counts waiting for disks." = "No Linux, a carga também conta a espera por disco.";
 "Low" = "Baixa";
 "Measuring…" = "Medindo…";

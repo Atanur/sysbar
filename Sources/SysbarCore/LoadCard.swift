@@ -24,17 +24,12 @@ extension LoadAverage {
     }
 }
 
-/// Load averages read against the number of cores: 1 means every core was busy on average, and
-/// more than 1 that work was waiting.
+/// Load averages read against the number of cores, from 0 to 1: 1 means every core was busy on
+/// average or more, as any work left waiting is not counted past it.
 public enum LoadPercent {
     /// Nil when the core count is unknown.
     public static func fraction(_ load: Double, cores: Int) -> Double? {
-        cores > 0 ? load / Double(cores) : nil
-    }
-
-    /// 0 to 100%, stretched only when a sample is higher.
-    public static func graphRange(_ fractions: [Double]) -> ClosedRange<Double> {
-        0...max(1, fractions.max() ?? 1)
+        cores > 0 ? min(load / Double(cores), 1) : nil
     }
 }
 
@@ -51,14 +46,12 @@ public struct LoadCardSample: Equatable, Sendable {
 
 /// What the Load card says, the same for this Mac and a remote device.
 public struct LoadCardContent: Equatable, Sendable {
-    /// The 1 minute load as a share of the cores.
+    /// The 1 minute load as a share of the cores, at most 100%.
     public let value: String
-    /// The core count, for the card's header.
-    public let note: String
     /// The raw values and what they mean.
     public let help: String
     public let series: [Double]
-    public let range: ClosedRange<Double>
+    public let range: ClosedRange<Double> = 0...1
     public let load: LoadLevel?
 
     public init(samples: [LoadCardSample], isLinux: Bool) {
@@ -70,17 +63,14 @@ public struct LoadCardContent: Equatable, Sendable {
         series = samples.compactMap { sample in
             sample.load.flatMap { LoadPercent.fraction($0.one, cores: sample.cores) }
         }
-        range = LoadPercent.graphRange(series)
         value = share.map(Format.percent) ?? "–"
         load = share.map { LoadLevel(fraction: $0) }
         let coreCount = cores > 0 ? L("Cores: %@", "\(cores)") : ""
-        note = coreCount
         help = average.map { average in
             let raw = [average.one, average.five, average.fifteen].map { Format.decimal($0, digits: 2) }
             return [
                 L("Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)", raw[0], raw[1], raw[2]),
                 coreCount,
-                L("Above 100% work is waiting for a core."),
                 isLinux ? L("On Linux, load also counts waiting for disks.") : "",
             ].filter { !$0.isEmpty }.joined(separator: "\n")
         } ?? ""

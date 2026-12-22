@@ -9,7 +9,7 @@ import Testing
 
     @Test func loadIsAShareOfTheCores() {
         #expect(LoadPercent.fraction(2, cores: 8) == 0.25)
-        #expect(LoadPercent.fraction(12, cores: 4) == 3)
+        #expect(LoadPercent.fraction(12, cores: 4) == 1)
     }
 
     @Test func loadHasNoShareWithoutACoreCount() {
@@ -17,19 +17,12 @@ import Testing
         #expect(LoadPercent.fraction(1, cores: -1) == nil)
     }
 
-    @Test func graphStaysAtOneHundredPercentUntilASampleGoesOver() {
-        #expect(LoadPercent.graphRange([]) == 0...1)
-        #expect(LoadPercent.graphRange([0.1, 0.4]) == 0...1)
-        #expect(LoadPercent.graphRange([0.2, 2.5, 1.1]) == 0...2.5)
-    }
-
     @Test func cardShowsOneMinuteLargeAndAllThreeBeside() {
         let content = LoadCardContent(samples: [sample(1), sample(6, 2, 1)], isLinux: false)
-        #expect(content.value == "150%")
-        #expect(content.note == "Cores: 4")
-        #expect(content.series == [0.25, 1.5])
-        #expect(content.range == 0...1.5)
-        #expect(content.load == LoadLevel(fraction: 1.5))
+        #expect(content.value == "100%")
+        #expect(content.series == [0.25, 1])
+        #expect(content.range == 0...1)
+        #expect(content.load == LoadLevel(fraction: 1))
     }
 
     @Test func tooltipGivesRawValuesAndCoresAndOnlyLinuxMentionsDisks() {
@@ -38,7 +31,6 @@ import Testing
         let raw = [0.5, 0.25, 0.75].map { Format.decimal($0, digits: 2) }
         #expect(raw.allSatisfy { mac.contains($0) })
         #expect(mac.contains("Cores: 4"))
-        #expect(mac.contains("Above 100%"))
         #expect(!mac.contains("disk"))
         #expect(linux.contains("disk"))
     }
@@ -46,7 +38,6 @@ import Testing
     @Test func unknownCoreCountShowsADashAndKeepsTheRawValues() {
         let content = LoadCardContent(samples: [sample(1, cores: 0)], isLinux: false)
         #expect(content.value == "–")
-        #expect(content.note.isEmpty)
         #expect(content.series.isEmpty)
         #expect(content.load == nil)
         #expect(content.help.contains(Format.decimal(1, digits: 2)))

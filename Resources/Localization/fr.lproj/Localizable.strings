@@ -66,7 +66,6 @@
 "Load average" = "Charge moyenne";
 "Cores: %@" = "Cœurs : %@";
 "Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Charge moyenne : %1$@ · %2$@ · %3$@ (1, 5 et 15 min)";
-"Above 100% work is waiting for a core." = "Au-delà de 100 %, des tâches attendent un cœur.";
 "On Linux, load also counts waiting for disks." = "Sous Linux, la charge compte aussi les attentes disque.";
 "Low" = "Faible";
 "Measuring…" = "Mesure en cours…";
