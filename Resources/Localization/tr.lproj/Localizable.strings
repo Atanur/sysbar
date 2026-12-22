@@ -63,10 +63,6 @@
 "Language" = "Dil";
 "Limits" = "Sınırlar";
 "Load" = "Yük";
-"Load average" = "Yük ortalaması";
-"Cores: %@" = "Çekirdek: %@";
-"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Yük ortalaması: %1$@ · %2$@ · %3$@ (1, 5 ve 15 dk)";
-"On Linux, load also counts waiting for disks." = "Linux’ta yük, disk beklemelerini de sayar.";
 "Low" = "Düşük";
 "Measuring…" = "Ölçülüyor…";
 "Memory" = "Bellek";

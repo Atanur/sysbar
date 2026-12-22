@@ -300,7 +300,6 @@
 "Copy diagnostic info" = "Copy diagnostic info";
 "Copy to the clipboard" = "Copy to the clipboard";
 "Cores" = "Cores";
-"Cores: %@" = "Cores: %@";
 "Could not change the setting: %@" = "Could not change the setting: %@";
 "Could not check for updates: %@" = "Could not check for updates: %@";
 "Could not export the profiles" = "Could not export the profiles";
@@ -621,8 +620,6 @@
 "Live" = "Live";
 "Load" = "Load";
 "Load Folder…" = "Load Folder…";
-"Load average" = "Load average";
-"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)";
 "Loading rates…" = "Loading rates…";
 "Loading…" = "Loading…";
 "Local network" = "Local network";
@@ -787,7 +784,6 @@
 "Off: each break and each round starts with a click." = "Off: each break and each round starts with a click.";
 "Off: the timers carry on where they stopped." = "Off: the timers carry on where they stopped.";
 "On" = "On";
-"On Linux, load also counts waiting for disks." = "On Linux, load also counts waiting for disks.";
 "On battery" = "On battery";
 "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it." = "On battery power, keeping awake always ends when the battery runs low, so a closed lid in a bag cannot drain it.";
 "On hover" = "On hover";

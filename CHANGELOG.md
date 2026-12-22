@@ -5,7 +5,7 @@ Settings › About, and the website and GitHub releases show the same text.
 
 ## Unreleased
 
-- **Load stays between 0 and 100%.** The Load card now stops at 100% and no longer shows the core count in its header; the tooltip still has the raw averages and the cores.
+- **The Load card is gone.** It mostly repeated the CPU card, so it has been removed from this Mac and from remote devices.
 
 ## 0.25.0 — 2026-12-22
 

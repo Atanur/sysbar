@@ -80,17 +80,13 @@ public struct Snapshot: Equatable, Sendable {
     public let diskSpace: DiskSpace?
     /// How the Mac reaches the network; nil when offline.
     public let networkLink: NetworkLink?
-    /// Load averages, and the logical cores they are read against.
-    public let load: LoadAverage?
-    public let cores: Int
 
     public init(
         timestamp: Date, cpuUsage: Double, memory: MemoryReading,
         power: PowerReading?, systemPower: Double?,
         gpuUsage: Double? = nil, disk: IOThroughput? = nil, network: IOThroughput? = nil,
         battery: BatteryInfo? = nil, thermal: ThermalReading? = nil,
-        diskSpace: DiskSpace? = nil, networkLink: NetworkLink? = nil,
-        load: LoadAverage? = nil, cores: Int = 0
+        diskSpace: DiskSpace? = nil, networkLink: NetworkLink? = nil
     ) {
         self.diskSpace = diskSpace
         self.networkLink = networkLink
@@ -104,8 +100,6 @@ public struct Snapshot: Equatable, Sendable {
         self.gpuUsage = gpuUsage
         self.disk = disk
         self.network = network
-        self.load = load
-        self.cores = cores
     }
 
     /// CPU temperature in °C: the hotter half of the CPU core sensors.

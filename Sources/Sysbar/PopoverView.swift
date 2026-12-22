@@ -470,7 +470,6 @@ struct PopoverView: View {
     @ViewBuilder
     private func card(for chosen: LocalCard, _ samples: [Snapshot], _ latest: Snapshot?) -> some View {
         switch chosen {
-        case .load: loadCard(samples, latest)
         case .cpu: cpuCard(samples, latest)
         case .gpu: gpuCard(samples, latest)
         case .memory: memoryCard(samples, latest)
@@ -489,18 +488,6 @@ struct PopoverView: View {
             help: statsHelp(series, Format.percent),
             series: series, range: 0...1,
             load: latest.map { LoadLevel(fraction: $0.cpuUsage) }
-        )
-    }
-
-    /// Clicking it opens Activity Monitor, as the CPU card does.
-    private func loadCard(_ samples: [Snapshot], _ latest: Snapshot?) -> some View {
-        let content = LoadCardContent(
-            samples: samples.map { LoadCardSample(load: $0.load, cores: $0.cores) }, isLinux: false
-        )
-        return card(
-            .cpu, title: L("Load"), symbol: "gauge.with.dots.needle.33percent",
-            value: content.value, note: "", help: content.help,
-            series: content.series, range: content.range, load: content.load
         )
     }
 

@@ -63,10 +63,6 @@
 "Language" = "اللغة";
 "Limits" = "الحدود";
 "Load" = "الحمل";
-"Load average" = "متوسط الحمل";
-"Cores: %@" = "الأنوية: %@";
-"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "متوسط الحمل: %1$@ · %2$@ · %3$@ (1 و5 و15 دقيقة)";
-"On Linux, load also counts waiting for disks." = "في Linux يشمل الحمل أيضًا انتظار الأقراص.";
 "Low" = "منخفض";
 "Measuring…" = "جارٍ القياس…";
 "Memory" = "الذاكرة";

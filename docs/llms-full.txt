@@ -976,7 +976,6 @@ The ssh connection is shared between samples, so reopening the panel does not lo
 
 Each device has its own cards, with a graph for each:
 - CPU and memory;
-- load average;
 - network, download and upload;
 - disk and NVIDIA GPU, where the machine reports them;
 - a table of the busiest processes.
@@ -1009,7 +1008,7 @@ A device is sampled while its tab is shown, and for the keep-monitoring time aft
 
 **How can I monitor a Linux server from my Mac menu bar?**
 
-Add it in Settings › Devices with its address and your user name. Sysbar connects over SSH with your own key or ssh-agent, and the server gets its own tab beside This Mac with CPU, memory, load average, network, disk and NVIDIA GPU where available, plus its busiest processes.
+Add it in Settings › Devices with its address and your user name. Sysbar connects over SSH with your own key or ssh-agent, and the server gets its own tab beside This Mac with CPU, memory, network, disk and NVIDIA GPU where available, plus its busiest processes.
 
 **Do I need to install an agent on the server?**
 

@@ -135,7 +135,6 @@ if let flag = CommandLine.arguments.firstIndex(of: "--remote-test") {
                 print("round \(round): os=\(snapshot.os) cores=\(snapshot.cores)",
                       "cpu=\(snapshot.cpuUsage.map(Format.percent) ?? "-")",
                       "mem=\(snapshot.memory.map { Format.gigabytes($0.usedBytes) } ?? "-")",
-                      "load=\(snapshot.load?.one ?? -1)",
                       "net=\(snapshot.network.map { Format.rate($0.total) } ?? "-")",
                       "uptime=\(snapshot.uptime.map(Format.uptime) ?? "-")",
                       "procs=\(snapshot.processes.prefix(3).map(\.name))")

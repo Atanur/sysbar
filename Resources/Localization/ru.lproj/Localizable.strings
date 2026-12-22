@@ -63,10 +63,6 @@
 "Language" = "Язык";
 "Limits" = "Ограничения";
 "Load" = "Нагрузка";
-"Load average" = "Средняя нагрузка";
-"Cores: %@" = "Ядра: %@";
-"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Средняя нагрузка: %1$@ · %2$@ · %3$@ (1, 5 и 15 мин)";
-"On Linux, load also counts waiting for disks." = "В Linux нагрузка учитывает и ожидание дисков.";
 "Low" = "Низкая";
 "Measuring…" = "Измерение…";
 "Memory" = "Память";

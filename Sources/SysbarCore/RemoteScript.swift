@@ -19,7 +19,6 @@ public enum RemoteScript {
       echo "cores=$(getconf _NPROCESSORS_ONLN </dev/null 2>/dev/null)"
       awk 'NR==1 {printf "cpu=%.0f %.0f %.0f %.0f %.0f %.0f %.0f %.0f\n", $2, $3, $4, $5, $6, $7, $8, $9}' /proc/stat
       awk '/^MemTotal:/ {t=$2} /^MemAvailable:/ {a=$2} END {print "mem=" t, a}' /proc/meminfo
-      awk '{print "load=" $1, $2, $3}' /proc/loadavg
       awk '{print "uptime=" $1}' /proc/uptime
       awk -F'[: ]+' 'NR>2 && $2!="lo" && $2 !~ /^(docker|veth|br-|virbr|cni|flannel|cali)/ {rx+=$3; tx+=$11} END {printf "net=%.0f %.0f\n", rx, tx}' /proc/net/dev
       df -Pk / </dev/null 2>/dev/null | awk 'NR==2 {printf "space=%.0f %.0f\n", $4*1024, $2*1024}'
@@ -77,7 +76,6 @@ public enum RemoteScript {
       printf '%s\n' "$t" | grep '^CPU usage' | tail -n 1 | sed 's/^/cpuline=/'
       echo "memtotal=$(sysctl -n hw.memsize </dev/null)"
       vm_stat </dev/null | sed 's/^/vm=/'
-      echo "load=$(sysctl -n vm.loadavg </dev/null | tr -d '{}')"
       echo "boottime=$(sysctl -n kern.boottime </dev/null | sed 's/^{ sec = \([0-9]*\),.*/\1/')"
       echo "now=$(date +%s)"
       # Chip power in mW (CPU, GPU, ANE) needs root; only read when sudo works without a password.

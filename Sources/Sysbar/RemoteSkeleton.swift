@@ -94,7 +94,6 @@ extension RemoteCard {
         switch self {
         case .cpu: L("CPU")
         case .memory: L("Memory")
-        case .load: L("Load")
         case .network: L("Network")
         case .disk: L("Disk")
         case .gpu: L("GPU")
@@ -106,7 +105,6 @@ extension RemoteCard {
         switch self {
         case .cpu: "cpu"
         case .memory: "memorychip"
-        case .load: "gauge.with.dots.needle.33percent"
         case .network: "arrow.up.arrow.down"
         case .disk: "internaldrive"
         case .gpu: "display"

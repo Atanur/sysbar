@@ -63,10 +63,6 @@
 "Language" = "Idioma";
 "Limits" = "Limites";
 "Load" = "Carga";
-"Load average" = "Carga média";
-"Cores: %@" = "Núcleos: %@";
-"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Carga média: %1$@ · %2$@ · %3$@ (1, 5 e 15 min)";
-"On Linux, load also counts waiting for disks." = "No Linux, a carga também conta a espera por disco.";
 "Low" = "Baixa";
 "Measuring…" = "Medindo…";
 "Memory" = "Memória";

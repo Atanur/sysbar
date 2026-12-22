@@ -84,7 +84,6 @@ struct RemoteView: View {
         switch card {
         case .cpu: cpuCard(samples, latest)
         case .memory: memoryCard(samples, latest)
-        case .load: loadCard(samples, latest)
         case .network: networkCard(samples, latest)
         case .disk: diskCard(samples, latest)
         case .gpu: gpuCard(samples, latest)
@@ -111,17 +110,6 @@ struct RemoteView: View {
             note: latest.memory.map { Format.totalMemory($0.totalBytes) } ?? "", help: "",
             series: samples.compactMap { $0.memory?.fraction }, range: 0...1,
             load: latest.memory.map { LoadLevel(fraction: $0.fraction) }
-        )
-    }
-
-    private func loadCard(_ samples: [RemoteSnapshot], _ latest: RemoteSnapshot) -> some View {
-        let content = LoadCardContent(
-            samples: samples.map { LoadCardSample(load: $0.load, cores: $0.cores) }, isLinux: latest.os == .linux
-        )
-        return card(
-            title: L("Load"), symbol: "gauge.with.dots.needle.33percent",
-            value: content.value, note: "", help: content.help,
-            series: content.series, range: content.range, load: content.load
         )
     }
 

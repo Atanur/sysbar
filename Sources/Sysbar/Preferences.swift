@@ -722,7 +722,7 @@ final class Preferences: ObservableObject {
         cardArrangement = Arrangement(
             storedOrder: defaults.stringArray(forKey: Key.cardOrder),
             storedSelection: defaults.stringArray(forKey: Key.visibleCards),
-            defaultSelection: LocalCard.defaults, emptyMeansDefault: false
+            defaultSelection: LocalCard.allCases, emptyMeansDefault: false
         )
         cardLayout = defaults.string(forKey: Key.cardLayout).flatMap(CardLayoutMode.init(rawValue:)) ?? .automatic
         let storedColumns: [AppSortKey]? = OrderedSelection.ordered(fromStored: defaults.stringArray(forKey: Key.appColumns))
@@ -952,7 +952,7 @@ final class Preferences: ObservableObject {
 
     func resetToDefaults(keepingDevices: Bool) {
         setMenuBar(Arrangement(order: MenuBarMetric.allCases, selected: MenuBarMetric.defaults))
-        setCards(Arrangement(order: LocalCard.allCases, selected: LocalCard.defaults))
+        setCards(Arrangement(order: LocalCard.allCases, selected: LocalCard.allCases))
         cardLayout = .automatic
         appColumns = AppSortKey.allCases
         defaults.set(OrderedSelection.storedValue(of: appColumns), forKey: Key.appColumns)
@@ -1224,7 +1224,7 @@ extension MenuBarMetric {
 
 extension LocalCard {
     /// Full name used in the settings window.
-    var displayName: String { metric?.displayName ?? L("Load average") }
+    var displayName: String { metric?.displayName ?? title }
 }
 
 extension AppSortKey {

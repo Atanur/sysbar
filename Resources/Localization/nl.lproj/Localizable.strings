@@ -63,10 +63,6 @@
 "Language" = "Taal";
 "Limits" = "Limieten";
 "Load" = "Belasting";
-"Load average" = "Gemiddelde belasting";
-"Cores: %@" = "Cores: %@";
-"Load average: %1$@ · %2$@ · %3$@ (1, 5 and 15 min)" = "Gemiddelde belasting: %1$@ · %2$@ · %3$@ (1, 5 en 15 min)";
-"On Linux, load also counts waiting for disks." = "Op Linux telt de belasting ook het wachten op schijven mee.";
 "Low" = "Laag";
 "Measuring…" = "Meten…";
 "Memory" = "Geheugen";
