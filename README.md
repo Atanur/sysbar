@@ -35,7 +35,7 @@ Or download the latest zip from [Releases](https://github.com/Atanur/sysbar/rele
 - **Glanceable.** Thin level bars and fixed-width numbers, so the menu bar never jumps.
 - **Light.** Under 1% of one core and about 20 MB of memory at rest, with only Monitoring on; each extension you turn on adds its own. It stops sampling while the Mac sleeps.
 - **Honest.** It shows what can be measured, and labels estimates as estimates.
-- **Private.** No accounts, no analytics. The only requests it makes are a daily update check, which you can turn off, the speech models you choose to download and the SSH sessions you set up. With Agent usage on, your own coding tools contact their own services, and only the optional OpenCode Go switch makes Sysbar send a key, to opencode.ai. Dictation runs on your Mac.
+- **Private.** No accounts, no analytics. The only requests it makes are an update check every 30 minutes, which you can turn off, the speech models you choose to download and the SSH sessions you set up. With Agent usage on, your own coding tools contact their own services, and only the optional OpenCode Go switch makes Sysbar send a key, to opencode.ai. Dictation runs on your Mac.
 
 ## What it does
 

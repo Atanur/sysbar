@@ -170,9 +170,8 @@
 "Could not check for updates: %@" = "Kon niet naar updates zoeken: %@";
 "GitHub sent an unexpected reply." = "GitHub gaf een onverwacht antwoord.";
 "Installing…" = "Installeren…";
-"Once a day" = "Eén keer per dag";
+"Every 30 minutes" = "Elke 30 minuten";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Alleen zichtbaar op batterij. Blijft neutraal en kleurt amber en rood naarmate de lading afneemt.";
-"Skip this version" = "Deze versie overslaan";
 "Sysbar %@ is available" = "Sysbar %@ is beschikbaar";
 "Sysbar is up to date" = "Sysbar is up-to-date";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar vraagt GitHub alleen naar de nieuwste versie. Er wordt niets over deze Mac verstuurd.";
@@ -375,10 +374,8 @@
 "Laptop" = "Laptop";
 "%@ per second" = "%@ per seconde";
 "Close" = "Sluit";
-"Collapsed" = "Samengevouwen";
 "Copy command" = "Kopieer opdracht";
 "Cut" = "Knip";
-"Expanded" = "Uitgevouwen";
 "Fan speed" = "Ventilatorsnelheid";
 "Minimize" = "Minimaliseer";
 "Paste" = "Plak";

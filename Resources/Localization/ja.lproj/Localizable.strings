@@ -170,9 +170,8 @@
 "Could not check for updates: %@" = "アップデートを確認できませんでした: %@";
 "GitHub sent an unexpected reply." = "GitHub から予期しない応答がありました。";
 "Installing…" = "インストール中…";
-"Once a day" = "1日に1回";
+"Every 30 minutes" = "30分ごと";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "バッテリー駆動中のみ表示されます。中立色のまま、残量が減ると琥珀色、赤に変わります。";
-"Skip this version" = "このバージョンをスキップ";
 "Sysbar %@ is available" = "Sysbar %@ を利用できます";
 "Sysbar is up to date" = "Sysbar は最新です";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar は GitHub に最新リリースを問い合わせるだけです。この Mac に関する情報は送信されません。";
@@ -375,10 +374,8 @@
 "Laptop" = "ノートパソコン";
 "%@ per second" = "毎秒 %@";
 "Close" = "閉じる";
-"Collapsed" = "折りたたみ";
 "Copy command" = "コマンドをコピー";
 "Cut" = "カット";
-"Expanded" = "展開";
 "Fan speed" = "ファンの速度";
 "Minimize" = "しまう";
 "Paste" = "ペースト";

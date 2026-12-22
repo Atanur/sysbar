@@ -170,9 +170,8 @@
 "Could not check for updates: %@" = "Güncellemeler denetlenemedi: %@";
 "GitHub sent an unexpected reply." = "GitHub beklenmeyen bir yanıt gönderdi.";
 "Installing…" = "Yükleniyor…";
-"Once a day" = "Günde bir kez";
+"Every 30 minutes" = "30 dakikada bir";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Yalnızca pille çalışırken gösterilir. Nötr kalır; şarj azaldıkça kehribar ve kırmızıya döner.";
-"Skip this version" = "Bu sürümü atla";
 "Sysbar %@ is available" = "Sysbar %@ hazır";
 "Sysbar is up to date" = "Sysbar güncel";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar yalnızca GitHub'dan en son sürümünü sorar. Bu Mac hakkında hiçbir şey gönderilmez.";
@@ -375,10 +374,8 @@
 "Laptop" = "Dizüstü";
 "%@ per second" = "saniyede %@";
 "Close" = "Kapat";
-"Collapsed" = "Daraltılmış";
 "Copy command" = "Komutu kopyala";
 "Cut" = "Kes";
-"Expanded" = "Genişletilmiş";
 "Fan speed" = "Fan hızı";
 "Minimize" = "Küçült";
 "Paste" = "Yapıştır";

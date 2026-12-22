@@ -263,7 +263,6 @@
 "Clipboard history is off" = "Clipboard history is off";
 "Close" = "Close";
 "Cloud server" = "Cloud server";
-"Collapsed" = "Collapsed";
 "Color" = "Color";
 "Color names" = "Color names";
 "Color picker" = "Color picker";
@@ -402,7 +401,6 @@
 "Everything is running cool." = "Everything is running cool.";
 "Example" = "Example";
 "Exchange rate" = "Exchange rate";
-"Expanded" = "Expanded";
 "Export" = "Export";
 "Export all…" = "Export all…";
 "Export profiles" = "Export profiles";
@@ -804,7 +802,6 @@
 "On this Mac: copy the key over" = "On this Mac: copy the key over";
 "On this Mac: make an ssh key" = "On this Mac: make an ssh key";
 "On this macOS version it cannot be read without privileges, so it is not shown" = "On this macOS version it cannot be read without privileges, so it is not shown";
-"Once a day" = "Once a day";
 "One breath takes" = "One breath takes";
 "One column" = "One column";
 "Only Sysbar forgets it; nothing changes on the device" = "Only Sysbar forgets it; nothing changes on the device";
@@ -1081,7 +1078,6 @@
 "Signals" = "Signals";
 "Size and position" = "Size and position";
 "Skip break" = "Skip break";
-"Skip this version" = "Skip this version";
 "Skip to break" = "Skip to break";
 "Sleep" = "Sleep";
 "Slowing down to cool" = "Slowing down to cool";

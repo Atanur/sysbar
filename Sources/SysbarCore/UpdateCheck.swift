@@ -44,18 +44,20 @@ public struct ReleaseInfo: Equatable, Sendable {
     /// The `Sysbar-<version>.zip` asset; nil when the release has none, in which case the update
     /// is offered through the release page.
     public let downloadURL: URL?
-    /// The release's notes as plain items, shown before updating; empty when it has none.
-    public let notes: [String]
+
+    public init(version: AppVersion, pageURL: URL, downloadURL: URL?) {
+        self.version = version
+        self.pageURL = pageURL
+        self.downloadURL = downloadURL
+    }
 }
 
 public enum UpdateCheck {
     public static let latestReleaseURL = URL(string: "https://api.github.com/repos/atanur/sysbar/releases/latest")!
     /// Automatic checks happen at most this often.
-    public static let checkInterval: TimeInterval = 24 * 60 * 60
+    public static let checkInterval: TimeInterval = 30 * 60
     /// Only links into this repository are ever opened or downloaded.
     private static let repositoryPath = "/atanur/sysbar/"
-    /// The update banner shows at most this many of a release's notes.
-    private static let maxNotes = 6
 
     public static func isDue(lastCheck: Date?, now: Date) -> Bool {
         guard let lastCheck else { return true }
@@ -79,15 +81,13 @@ public enum UpdateCheck {
             .flatMap { URL(string: $0.browserDownloadURL) }
             .flatMap { isRepositoryLink($0) && $0.path.contains("/releases/download/") ? $0 : nil }
         return ReleaseInfo(
-            version: version, pageURL: page, downloadURL: archive,
-            notes: Changelog.items(in: reply.body ?? "", limit: maxNotes)
+            version: version, pageURL: page, downloadURL: archive
         )
     }
 
-    /// The release to suggest, if it is newer than the running version and not one the user skipped.
-    public static func offer(_ release: ReleaseInfo?, current: AppVersion?, skipped: AppVersion?) -> ReleaseInfo? {
+    /// The release to suggest, if it is newer than the running version.
+    public static func offer(_ release: ReleaseInfo?, current: AppVersion?) -> ReleaseInfo? {
         guard let release, let current, current < release.version else { return nil }
-        if let skipped, skipped == release.version { return nil }
         return release
     }
 
@@ -106,10 +106,9 @@ public enum UpdateCheck {
         let draft: Bool?
         let prerelease: Bool?
         let assets: [Asset]?
-        let body: String?
 
         enum CodingKeys: String, CodingKey {
-            case tagName = "tag_name", htmlURL = "html_url", draft, prerelease, assets, body
+            case tagName = "tag_name", htmlURL = "html_url", draft, prerelease, assets
         }
     }
 

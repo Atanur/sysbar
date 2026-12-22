@@ -1,82 +1,44 @@
 import SysbarCore
 import SwiftUI
 
-/// The popover's suggestion to update: shown only when a newer release was found and not skipped.
-struct UpdateBanner: View {
+/// Beside Settings while a release is on offer, on every tab: a click installs it.
+struct UpdateButton: View {
     @ObservedObject var updater: UpdateChecker
     let release: ReleaseInfo
-    @State private var showsNotes = false
+    /// The side of an icon under the notch; nil in the menu bar's popover.
+    let side: CGFloat?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            summary
-            if showsNotes {
-                ReleaseNotesList(items: release.notes)
-                    .font(.caption)
-                Button(L("Release notes")) { updater.openReleasePage(release) }
-                    .buttonStyle(.link)
-                    .font(.caption)
-            }
-        }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color.primary.opacity(0.06)))
-    }
-
-    private var summary: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "arrow.down.circle.fill")
-                .foregroundStyle(.tint)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(L("Sysbar %@ is available", release.version.description))
-                    .font(.callout.weight(.medium))
-                if case .failed(let message) = updater.state {
-                    Text(message).font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                } else {
-                    whatsNew
-                }
-            }
-            Spacer(minLength: 4)
+        Group {
             if updater.state == .installing {
                 ProgressView().controlSize(.small)
-                Text(L("Installing…")).font(.caption).foregroundStyle(.secondary)
+                    .frame(width: side, height: side)
+                    .help(L("Installing…"))
+                    .accessibilityLabel(L("Installing…"))
             } else {
-                Button(L("Update")) { Task { await updater.install(release) } }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
-                Button { updater.skip(release) } label: {
-                    Image(systemName: "xmark").font(.caption.weight(.semibold))
+                Button { Task { await updater.install(release) } } label: {
+                    // The only place a failure shows in the panel, so it changes the icon too.
+                    Image(systemName: failed ? "exclamationmark.circle.fill" : "arrow.down.circle.fill")
+                        .font(side.map { Font.system(size: $0 * 0.55) } ?? .body)
+                        .frame(width: side, height: side)
+                        .contentShape(Circle())
                 }
-                .buttonStyle(.plain)
-                .foregroundStyle(.secondary)
-                .help(L("Skip this version"))
-                .accessibilityLabel(L("Skip this version"))
+                .buttonStyle(PressScaleButtonStyle())
+                .foregroundStyle(.tint)
+                .help(help)
+                .accessibilityLabel(help)
             }
         }
     }
 
-    /// Unfolds the release's notes in place; a release without notes opens its page instead.
-    private var whatsNew: some View {
-        Button {
-            if release.notes.isEmpty {
-                updater.openReleasePage(release)
-            } else {
-                showsNotes.toggle()
-            }
-        } label: {
-            HStack(spacing: 2) {
-                Text(L("What's new"))
-                if !release.notes.isEmpty {
-                    Image(systemName: "chevron.down")
-                        .font(.caption2.weight(.semibold))
-                        .rotationEffect(.degrees(showsNotes ? 180 : 0))
-                }
-            }
-        }
-        .buttonStyle(.link)
-        .font(.caption)
-        .accessibilityValue(release.notes.isEmpty ? "" : (showsNotes ? L("Expanded") : L("Collapsed")))
-        .motion(.snappy(duration: 0.2), value: showsNotes)
+    private var failed: Bool {
+        if case .failed = updater.state { true } else { false }
+    }
+
+    /// The last failure, in the tooltip.
+    private var help: String {
+        if case .failed(let message) = updater.state { return message }
+        return L("Sysbar %@ is available", release.version.description)
     }
 }
 
@@ -89,7 +51,7 @@ struct UpdateSettingsGroup: View {
             title: L("Updates"),
             footer: L("Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent.")
         ) {
-            SettingsRow(title: L("Check automatically"), subtitle: L("Once a day")
+            SettingsRow(title: L("Check automatically"), subtitle: L("Every 30 minutes")
             ) {
                 RowToggle(isOn: $updater.isAutomatic)
             }

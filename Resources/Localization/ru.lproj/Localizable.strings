@@ -170,9 +170,8 @@
 "Could not check for updates: %@" = "Не удалось проверить обновления: %@";
 "GitHub sent an unexpected reply." = "GitHub прислал неожиданный ответ.";
 "Installing…" = "Установка…";
-"Once a day" = "Раз в день";
+"Every 30 minutes" = "Каждые 30 минут";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Показывается только при работе от батареи. Остаётся нейтральным, а по мере разряда становится янтарным и красным.";
-"Skip this version" = "Пропустить эту версию";
 "Sysbar %@ is available" = "Доступна Sysbar %@";
 "Sysbar is up to date" = "Sysbar обновлена";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar запрашивает у GitHub только номер последней версии. Никакие данные об этом Mac не отправляются.";
@@ -375,10 +374,8 @@
 "Laptop" = "Ноутбук";
 "%@ per second" = "%@ в секунду";
 "Close" = "Закрыть";
-"Collapsed" = "Свёрнуто";
 "Copy command" = "Скопировать команду";
 "Cut" = "Вырезать";
-"Expanded" = "Развёрнуто";
 "Fan speed" = "Скорость вентиляторов";
 "Minimize" = "Свернуть";
 "Paste" = "Вставить";

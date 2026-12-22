@@ -170,9 +170,8 @@
 "Could not check for updates: %@" = "Impossible de rechercher des mises à jour : %@";
 "GitHub sent an unexpected reply." = "GitHub a envoyé une réponse inattendue.";
 "Installing…" = "Installation…";
-"Once a day" = "Une fois par jour";
+"Every 30 minutes" = "Toutes les 30 minutes";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "Affichée seulement sur batterie. Elle reste neutre puis passe à l'ambre et au rouge à mesure que la charge baisse.";
-"Skip this version" = "Ignorer cette version";
 "Sysbar %@ is available" = "Sysbar %@ est disponible";
 "Sysbar is up to date" = "Sysbar est à jour";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar demande seulement à GitHub sa dernière version. Rien sur ce Mac n'est envoyé.";
@@ -375,10 +374,8 @@
 "Laptop" = "Portable";
 "%@ per second" = "%@ par seconde";
 "Close" = "Fermer";
-"Collapsed" = "Replié";
 "Copy command" = "Copier la commande";
 "Cut" = "Couper";
-"Expanded" = "Déplié";
 "Fan speed" = "Vitesse des ventilateurs";
 "Minimize" = "Placer dans le Dock";
 "Paste" = "Coller";

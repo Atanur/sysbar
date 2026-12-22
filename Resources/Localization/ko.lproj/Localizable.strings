@@ -170,9 +170,8 @@
 "Could not check for updates: %@" = "업데이트를 확인할 수 없습니다: %@";
 "GitHub sent an unexpected reply." = "GitHub에서 예상치 못한 응답을 보냈습니다.";
 "Installing…" = "설치 중…";
-"Once a day" = "하루에 한 번";
+"Every 30 minutes" = "30분마다";
 "Shown only while running on battery. It stays neutral, then turns amber and red as the charge runs low." = "배터리로 작동할 때만 표시됩니다. 중립 색을 유지하다가 잔량이 줄어들면 호박색과 빨간색으로 바뀝니다.";
-"Skip this version" = "이 버전 건너뛰기";
 "Sysbar %@ is available" = "Sysbar %@ 사용 가능";
 "Sysbar is up to date" = "Sysbar가 최신 상태입니다";
 "Sysbar only asks GitHub for its latest release. Nothing about this Mac is sent." = "Sysbar는 GitHub에 최신 릴리스만 물어봅니다. 이 Mac에 관한 정보는 전송되지 않습니다.";
@@ -375,10 +374,8 @@
 "Laptop" = "노트북";
 "%@ per second" = "초당 %@";
 "Close" = "닫기";
-"Collapsed" = "접힘";
 "Copy command" = "명령어 복사";
 "Cut" = "오려두기";
-"Expanded" = "펼쳐짐";
 "Fan speed" = "팬 속도";
 "Minimize" = "최소화";
 "Paste" = "붙여넣기";
