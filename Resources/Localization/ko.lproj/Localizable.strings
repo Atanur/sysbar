@@ -1491,5 +1491,5 @@
 "Showing processes." = "프로세스를 표시합니다.";
 "↩ Quit · ⌘↩ Force Kill · ⌘P Kill Parent · ⌘N Name Port" = "↩ 종료 · ⌘↩ 강제 종료 · ⌘P 상위 프로세스 종료 · ⌘N 포트 이름 지정";
 "Use last pair" = "마지막 언어 쌍 사용";
-"· %@ used" = "· 점유 %@";
 "%1$@ in use (apps and system) · %2$@ used, with compressed · %3$@ total · Pressure %4$@" = "사용 중 %1$@(앱과 시스템) · 압축 포함 점유 %2$@ · 전체 %3$@ · 압력 %4$@";
+"%1$@ in use (apps and system) · %2$@ used, with compressed" = "사용 중 %1$@(앱과 시스템) · 압축 포함 점유 %2$@";

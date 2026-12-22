@@ -515,7 +515,6 @@ struct PopoverView: View {
         return card(
             .memory, title: L("Memory"), symbol: "memorychip",
             value: latest.map { Format.gigabytes($0.memory.inUseBytes) } ?? "–",
-            unit: latest.map { L("· %@ used", Format.gigabytes($0.memory.usedBytes)) } ?? "",
             note: latest.map { Format.totalMemory($0.memory.totalBytes) } ?? "", help: tooltip,
             series: samples.map(\.memory.inUseFraction), range: 0...1,
             load: latest.map { .memory(fraction: $0.memory.fraction, pressure: $0.memory.pressure) },

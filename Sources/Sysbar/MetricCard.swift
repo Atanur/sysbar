@@ -110,8 +110,6 @@ struct MetricCard: View {
                     Text(unit).font(.caption).foregroundStyle(.secondary)
                 }
             }
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
         } else {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 ForEach(readouts.indices, id: \.self) { index in

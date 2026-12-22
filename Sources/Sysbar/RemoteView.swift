@@ -108,8 +108,13 @@ struct RemoteView: View {
         return card(
             title: L("Memory"), symbol: "memorychip",
             value: latest.memory.map { Format.gigabytes($0.inUseBytes ?? $0.usedBytes) } ?? "–",
-            unit: latest.memory.flatMap { split ? L("· %@ used", Format.gigabytes($0.usedBytes)) : nil } ?? "",
-            note: latest.memory.map { Format.totalMemory($0.totalBytes) } ?? "", help: "",
+            note: latest.memory.map { Format.totalMemory($0.totalBytes) } ?? "",
+            help: latest.memory.flatMap { memory in
+                memory.inUseBytes.map {
+                    L("%1$@ in use (apps and system) · %2$@ used, with compressed",
+                      Format.gigabytes($0), Format.gigabytes(memory.usedBytes))
+                }
+            } ?? "",
             series: samples.compactMap { $0.memory.map { $0.inUseFraction ?? $0.fraction } }, range: 0...1,
             load: latest.memory.map { LoadLevel(fraction: $0.fraction) },
             overlay: split ? samples.compactMap { $0.memory?.fraction } : nil
