@@ -1,0 +1,19 @@
+{
+  "name": "settings-check",
+  "description": "Open each Sysbar settings page in a beta build and check its content with code.",
+  "when": "A change touches the settings window or a settings page, or before a release. MacBook only.",
+  "steps": [
+    {"id": "build", "title": "Build the beta app",
+     "instruction": "Run DEV_SIGN_IDENTITY=HASH scripts/bundle.sh. HASH is the SHA-1 of an Apple Development identity.",
+     "check": "test -x 'build/Sysbar Beta.app/Contents/MacOS/Sysbar'"},
+    {"id": "tests", "title": "Test the checker",
+     "instruction": "The checker fails on a missing page and on markers that match two pages.",
+     "check": "python3 {skill_dir}/test_check.py"},
+    {"id": "pages", "title": "Check each settings page",
+     "instruction": "Tell the owner: the installed Sysbar quits for this step and starts again, and windows open.",
+     "check": "python3 {skill_dir}/check.py run"},
+    {"id": "fault", "title": "Prove that a wrong page fails",
+     "instruction": "Open another page where the About page is expected. The run must fail.",
+     "check": "! python3 {skill_dir}/check.py run --fault about=general"}
+  ]
+}
