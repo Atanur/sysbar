@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Checks whether anything has changed since the last release and, if so, ships it: version, build,
 # signing, notarization, GitHub release, Homebrew tap and website. Without --publish it only prints
-# the plan and changes nothing.
+# the plan and changes nothing. With --publish it first builds Sysbar Beta from the same commit and
+# checks every settings page in it; a wrong page stops the script before anything is published.
 #
 #   scripts/ship.sh                      plan: commits since the last tag, the next version, what is missing
 #   scripts/ship.sh --publish            run every step, asking once before anything leaves this Mac
-#   scripts/ship.sh --publish --yes      the same without the question
+#   scripts/ship.sh --publish --yes      the same without the question (the settings check still runs)
 #   --bump patch|minor|major             how far to raise the version (default patch)
 #   --version X.Y.Z                      release exactly this version
 #
@@ -17,6 +18,7 @@
 #   SIGN_IDENTITY     Developer ID Application certificate (its SHA-1 if the name has non-ASCII letters)
 #   NOTARY_PROFILE    profile saved by `xcrun notarytool store-credentials` (default: sysbar)
 #   EXPECTED_TEAM_ID  optional; the build must be signed by this team
+#   DEV_SIGN_IDENTITY Apple Development certificate (its SHA-1) for the beta that the settings check opens
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -48,9 +50,14 @@ PROBLEMS=()
 problem() { PROBLEMS+=("$1"); }
 
 CURRENT_STEP="checking the repository"
+RELEASING=0
 on_error() {
   echo >&2
   echo "Stopped while: $CURRENT_STEP." >&2
+  if [[ $RELEASING -eq 0 ]]; then
+    echo "Nothing was published, and no version, commit or tag was made; fix the cause and run scripts/ship.sh again." >&2
+    return
+  fi
   echo "Steps before it are done and stay done; fix the cause and finish the rest by hand (see the end of scripts/release.sh)." >&2
 }
 trap on_error ERR
@@ -102,6 +109,8 @@ BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 git rev-parse "v$VERSION" >/dev/null 2>&1 && problem "tag v$VERSION already exists"
 ./scripts/changelog.py check "$VERSION" >/dev/null 2>&1 || problem "CHANGELOG.md has no notes for $VERSION (write them from the list above, then commit)"
 [[ -n "${SIGN_IDENTITY:-}" ]] || problem "SIGN_IDENTITY is not set (environment or $CONFIG); an ad-hoc build is rejected by the in-app updater"
+[[ -n "${DEV_SIGN_IDENTITY:-}" ]] || problem "DEV_SIGN_IDENTITY is not set (environment or $CONFIG); the settings check needs a beta signed with an Apple Development identity"
+command -v cua-driver >/dev/null || problem "cua-driver is not installed; the settings check reads the pages with it"
 command -v gh >/dev/null || problem "gh is not installed"
 gh auth status >/dev/null 2>&1 || problem "gh is not logged in"
 
@@ -111,23 +120,42 @@ if [[ ${#PROBLEMS[@]} -gt 0 ]]; then
   exit 1
 fi
 if [[ $PUBLISH -eq 0 ]]; then
-  echo "Ready. Run with --publish to: test, build, sign and notarize, tag and push, create the GitHub"
-  echo "release, update the Homebrew tap and deploy the website."
+  echo "Ready. Run with --publish to: test, check the settings pages in a beta build, build, sign and"
+  echo "notarize, tag and push, create the GitHub release, update the Homebrew tap and deploy the website."
   exit 0
 fi
 
 # --- ship ----------------------------------------------------------------------------------------
+CHECKED_COMMIT="$(git rev-parse HEAD)"
+
 CURRENT_STEP="running the tests"
 swift test
 ./scripts/strings.py check
 
+# The beta goes to build/Sysbar Beta.app; release.sh builds build/Sysbar.app again without this identity.
+CURRENT_STEP="building the beta for the settings check"
+DEV_SIGN_IDENTITY="$DEV_SIGN_IDENTITY" ./scripts/bundle.sh
+
+CURRENT_STEP="checking the settings pages"
+echo
+echo "Checking the settings pages, about two minutes. The installed Sysbar quits, settings windows open"
+echo "on this screen, and the installed Sysbar starts again at the end."
+python3 .hq/job-skills/settings-check/check.py run
+
+CURRENT_STEP="asking before the release"
 if [[ $ASSUME_YES -eq 0 ]]; then
   echo
   read -r -p "Build $VERSION, then push, tag, publish the release, update the tap and deploy the site? [y/N] " ANSWER
   [[ "$ANSWER" =~ ^[Yy]$ ]] || { echo "Cancelled; nothing was published."; exit 1; }
 fi
 
+if [[ "$(git rev-parse HEAD)" != "$CHECKED_COMMIT" || -n "$(git status --porcelain)" ]]; then
+  echo "The repository changed after the tests and the settings check; nothing was published. Run scripts/ship.sh again." >&2
+  exit 1
+fi
+
 CURRENT_STEP="building, signing and notarizing"
+RELEASING=1
 SIGN_IDENTITY="$SIGN_IDENTITY" NOTARY_PROFILE="$NOTARY_PROFILE" ./scripts/release.sh "$VERSION"
 
 CURRENT_STEP="verifying the signature"
