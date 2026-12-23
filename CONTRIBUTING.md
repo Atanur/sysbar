@@ -45,7 +45,7 @@ defaults export com.atanur.sysbar - | defaults import com.atanur.sysbar.beta -
 
 Beta skips release updates and cannot use fan control or closed-lid keep awake.
 Without a development identity, the ad hoc build remains `build/Sysbar.app`.
-Release scripts ignore the development identity.
+`scripts/release.sh` ignores the development identity; `scripts/ship.sh` uses it for the settings check.
 
 To verify Accessibility after a rebuild or release, quit both apps and run
 `open "build/Sysbar Beta.app" --args --switcher-list "$TMPDIR/sysbar-beta-windows.txt"`.
@@ -157,13 +157,16 @@ or wake the CPU when nothing is shown.
 1. Write the notes in [CHANGELOG.md](CHANGELOG.md): a `## <version> — <date>` heading and a few
    `- ` items for people who use the app. `scripts/changelog.py draft` lists the commits to write
    them from. Commit them as `docs: changelog for <version>` and push.
-2. Run `scripts/ship.sh` to see the plan, then `scripts/ship.sh --publish`. It sets the version,
+2. Run `scripts/ship.sh` to see the plan, then `scripts/ship.sh --publish`. It runs the
+   tests, builds Sysbar Beta from the same commit and checks every settings page in it (the installed
+   Sysbar quits for about two minutes). A wrong page stops it. Then it asks once, sets the version,
    builds, signs and notarizes the app, tags and publishes the GitHub release, updates the Homebrew
    tap, and deploys the website.
 
 Signing needs `SIGN_IDENTITY` (a Developer ID Application certificate) and `NOTARY_PROFILE` (from
 `xcrun notarytool store-credentials`), set in the environment or in `~/.config/sysbar/release.env`.
-Without them the build is ad-hoc signed and the in-app updater will not accept it.
+Without them the build is ad-hoc signed and the in-app updater will not accept it. The settings check
+needs `DEV_SIGN_IDENTITY` (an Apple Development certificate) in the same place, and `cua-driver`.
 
 ## Code of conduct
 

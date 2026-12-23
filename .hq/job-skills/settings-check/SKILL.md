@@ -11,6 +11,8 @@ It runs on the MacBook. It needs `cua-driver` and an Apple Development identity.
 
 Code decides the result. No model is used.
 
+`scripts/ship.sh --publish` builds the beta and does the `pages` check before each release.
+
 Limits and traps:
 
 - The installed Sysbar and the beta do not run together. The check quits the installed app and starts it again.
@@ -25,7 +27,7 @@ Do the steps in order. Record each step with `hq job-skill step settings-check S
 - [ ] `build` — Build the beta app.
   `DEV_SIGN_IDENTITY=HASH scripts/bundle.sh`
 
-- [ ] `tests` — Test the checker.
+- [ ] `tests` — Test the checker and its use in `scripts/ship.sh`.
 
 - [ ] `pages` — Check each settings page.
 
