@@ -3,17 +3,37 @@ import IOKit
 
 /// GPU readings from the IORegistry. Both are readable without elevated privileges.
 public enum GPUProbe {
-    /// Device utilization (0...1) from the accelerator's `PerformanceStatistics`.
-    public static func utilization() -> Double? {
-        var highest: Double?
-        forEachAccelerator { accelerator in
-            guard
-                let statistics = property(accelerator, "PerformanceStatistics") as? [String: Any],
-                let percent = (statistics["Device Utilization %"] as? NSNumber)?.doubleValue
-            else { return }
-            highest = max(highest ?? 0, percent / 100)
+    /// Whole-device utilization for the interval between two readings of the per-client
+    /// accumulated GPU time counters (the same counters the per-app GPU column uses). Only
+    /// processes present in both readings contribute, so a closed app stops counting at once
+    /// instead of leaving its last share behind, and a counter that goes backwards counts as zero.
+    /// Stateful: use from one queue.
+    public struct Sampler {
+        private var previous: (nanos: UInt64, clients: [Int32: UInt64])?
+
+        public init() {}
+
+        /// Utilization 0...1 since the previous call, or nil on the first call (the baseline).
+        public mutating func sample(clients: [Int32: UInt64], atNanos nanos: UInt64) -> Double? {
+            let last = previous
+            previous = (nanos, clients)
+            guard let last else { return nil }
+            guard nanos > last.nanos else { return 0 }
+            return GPUProbe.utilization(
+                previous: last.clients, current: clients, seconds: Double(nanos - last.nanos) / 1e9
+            )
         }
-        return highest.map { min($0, 1) }
+    }
+
+    /// Sums the per-process GPU time deltas over `seconds` as a 0...1 share of the interval.
+    public static func utilization(previous: [Int32: UInt64], current: [Int32: UInt64], seconds: Double) -> Double {
+        guard seconds > 0 else { return 0 }
+        let nanosecondsPerSecond = 1e9
+        let busy = current.reduce(0.0) { total, item in
+            guard let before = previous[item.key] else { return total }
+            return total + CounterRate.perSecond(previous: before, current: item.value, seconds: seconds)
+        }
+        return min(max(busy / nanosecondsPerSecond, 0), 1)
     }
 
     /// Accumulated GPU time in nanoseconds per client process, from the accelerator's user clients.

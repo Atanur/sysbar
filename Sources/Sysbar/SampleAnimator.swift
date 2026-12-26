@@ -4,7 +4,8 @@ import SysbarCore
 /// Moves the popover's reading smoothly from what is on screen to the newest sample, over one
 /// sampling interval, so card values count up or down step by step and the graphs' last points
 /// glide instead of jumping. The cards therefore trail the newest sample by one interval, and
-/// never stall between them. The menu bar is not animated; it is drawn once per sample.
+/// never stall between them; per-interval readings such as GPU utilization come from the newest
+/// sample so they do not trail. The menu bar is not animated; it is drawn once per sample.
 @MainActor
 final class SampleAnimator {
     /// Each frame recomputes the cards, so this is kept low; it is still smooth for a graph's end point.

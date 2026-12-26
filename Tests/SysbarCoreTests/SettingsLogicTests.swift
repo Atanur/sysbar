@@ -109,9 +109,23 @@ import Testing
         #expect(half.memory.usedBytes == 9 * gib)
         #expect(half.memory.pressure == .warning, "states that are not numbers come from the newer sample")
         #expect(half.systemPower == 8)
-        #expect(half.gpuUsage.map { abs($0 - 0.3) < 1e-12 } == true)
+        #expect(half.gpuUsage == 0.4, "GPU utilization is a current reading and comes from the newer sample")
         #expect(half.network == IOThroughput(inbound: 2_000, outbound: 100))
         #expect(half.timestamp == Date(timeIntervalSince1970: 1))
+    }
+
+    @Test func gpuUsageDropsWithTheNewestSampleWithoutTrailingTheAnimation() {
+        let from = snapshot(cpu: 0.1, used: gib, systemPower: 5, gpu: 0.36, network: nil, at: 0)
+        let to = snapshot(cpu: 0.1, used: gib, systemPower: 5, gpu: 0, network: nil, at: 2)
+
+        let early = Snapshot.interpolated(from: from, to: to, fraction: 0.1)
+
+        #expect(early.gpuUsage == 0, "the value drops with the newest sample instead of staying near the previous value")
+        #expect(early.gpuUsage == to.gpuUsage)
+        // The GPU card takes its large value and the graph's last point from this same frame.
+        let series = [from, early].compactMap(\.gpuUsage)
+        #expect(series.last == early.gpuUsage)
+        #expect(Snapshot.interpolated(from: from, to: to, fraction: 0).gpuUsage == 0)
     }
 
     @Test func fractionIsClampedSoTheAnimationNeverOvershoots() {
