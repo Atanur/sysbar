@@ -94,6 +94,57 @@ private let gib = 1_073_741_824.0
     }
 }
 
+@Suite struct GPUUtilizationTests {
+    @Test func sumsPerProcessGPUTimeIntoTheWholeDeviceShare() {
+        let share = GPUProbe.utilization(
+            previous: [1: 0, 2: 0], current: [1: 1_000_000_000, 2: 500_000_000], seconds: 2
+        )
+
+        #expect(abs(share - 0.75) < 1e-12)
+    }
+
+    @Test func aClosedAppStopsCountingAsSoonAsItLeavesTheRegistry() {
+        var sampler = GPUProbe.Sampler()
+
+        // Baseline: the first reading has no previous interval to compare against.
+        #expect(sampler.sample(clients: [10: 0, 20: 0], atNanos: 0) == nil)
+        // A heavy app (20) uses 600 ms of GPU time and a light app (10) uses 1.2 s over 2 s.
+        let busy = sampler.sample(clients: [10: 1_200_000_000, 20: 600_000_000], atNanos: 2_000_000_000)
+        #expect(busy.map { abs($0 - 0.9) < 1e-12 } == true)
+        // The heavy app closes; the light app keeps 800 ms of GPU time over the next 2 s.
+        let afterClose = sampler.sample(clients: [10: 2_000_000_000], atNanos: 4_000_000_000)
+        #expect(afterClose.map { abs($0 - 0.4) < 1e-12 } == true, "the closed app's last share must not stay in the total")
+        // Then GPU work stops completely: the next interval is zero, not the previous 0.9.
+        #expect(sampler.sample(clients: [10: 2_000_000_000], atNanos: 6_000_000_000) == 0)
+    }
+
+    @Test func utilizationDropsToZeroWhenTheOnlyGPUBusyAppCloses() {
+        var sampler = GPUProbe.Sampler()
+        #expect(sampler.sample(clients: [1: 0], atNanos: 0) == nil)
+        let busy = sampler.sample(clients: [1: 3_000_000_000], atNanos: 5_000_000_000)
+        #expect(busy.map { abs($0 - 0.6) < 1e-12 } == true)
+        #expect(sampler.sample(clients: [:], atNanos: 10_000_000_000) == 0)
+    }
+
+    @Test func countersThatGoBackwardsOrNewProcessesCountAsZero() {
+        #expect(GPUProbe.utilization(previous: [1: 5_000_000_000], current: [1: 1_000_000_000], seconds: 1) == 0)
+        #expect(GPUProbe.utilization(previous: [1: 0], current: [1: 0, 2: 9_000_000_000], seconds: 1) == 0)
+    }
+
+    @Test func gpuShareIsCappedAtTheWholeIntervalAndNeedsPositiveTime() {
+        #expect(
+            GPUProbe.utilization(
+                previous: [1: 0, 2: 0], current: [1: 1_000_000_000, 2: 1_000_000_000], seconds: 1
+            ) == 1
+        )
+        #expect(GPUProbe.utilization(previous: [1: 0], current: [1: 1_000_000_000], seconds: 0) == 0)
+
+        var sampler = GPUProbe.Sampler()
+        _ = sampler.sample(clients: [1: 0], atNanos: 100)
+        #expect(sampler.sample(clients: [1: 1_000_000_000], atNanos: 100) == 0)
+    }
+}
+
 @Suite struct AppGroupingTests {
     @Test func nestedHelperGroupsUnderTheTopLevelApp() {
         let path = "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/"

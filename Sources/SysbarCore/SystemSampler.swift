@@ -4,6 +4,7 @@ import Foundation
 public final class SystemSampler {
     private let energy = EnergyMeter()
     private var previousTicks: CPUTicks?
+    private var gpu = GPUProbe.Sampler()
     /// Battery state changes slowly, and reading its registry entry is the costliest probe, so it is
     /// refreshed every few seconds rather than on every sample.
     private static let batteryRefreshNanos: UInt64 = 10_000_000_000
@@ -41,13 +42,14 @@ public final class SystemSampler {
         previousTicks = ticks
 
         let nanos = clock_gettime_nsec_np(CLOCK_UPTIME_RAW)
+        let gpuUsage = gpu.sample(clients: GPUProbe.clientGPUNanoseconds(), atNanos: nanos)
         return Snapshot(
             timestamp: date,
             cpuUsage: cpu,
             memory: MemoryProbe.read() ?? MemoryReading(usedBytes: 0, totalBytes: 0, pressure: .normal),
             power: energy?.read(),
             systemPower: SystemPower.watts(),
-            gpuUsage: GPUProbe.utilization(),
+            gpuUsage: gpuUsage,
             disk: diskThroughput(at: nanos),
             network: networkThroughput(at: nanos),
             battery: battery(at: nanos),

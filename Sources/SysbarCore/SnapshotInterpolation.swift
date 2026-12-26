@@ -2,8 +2,10 @@ import Foundation
 
 extension Snapshot {
     /// The reading `fraction` of the way from `from` to `to`, for animating between samples.
-    /// Numbers move linearly; states that are not numbers (memory pressure, battery) and values
-    /// missing on either side are taken from the newer sample. `fraction` is clamped to 0...1.
+    /// Numbers move linearly; states that are not numbers (memory pressure, battery, thermal,
+    /// links), GPU utilization (a per-interval reading that must match the newest sample rather
+    /// than trail it), and values missing on either side are taken from the newer sample.
+    /// `fraction` is clamped to 0...1.
     public static func interpolated(from: Snapshot, to: Snapshot, fraction: Double) -> Snapshot {
         let t = min(max(fraction.isFinite ? fraction : 1, 0), 1)
         if t == 1 { return to }
@@ -19,7 +21,7 @@ extension Snapshot {
             ),
             power: lerp(from.power, to.power, t),
             systemPower: lerp(from.systemPower, to.systemPower, t),
-            gpuUsage: lerp(from.gpuUsage, to.gpuUsage, t),
+            gpuUsage: to.gpuUsage,
             disk: lerp(from.disk, to.disk, t),
             network: lerp(from.network, to.network, t),
             battery: to.battery,
